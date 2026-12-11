@@ -1,0 +1,22 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "5c83dd7f-36a9-4532-8f13-d8d139f15e99",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	ETH_OutfeedToFiller						: ETH_DATE;
+	
+	ETH_OutfeedToFiller_rejectConvRun : BOOL;
+	ETH_OutfeedToFiller_rejectConvSpeed : REAL;
+	
+	ETH_OutfeedToFiller_labellerConvRun : BOOL;
+	ETH_OutfeedToFiller_labellerConvSpeed : REAL;
+END_VAR

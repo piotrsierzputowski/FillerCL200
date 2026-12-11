@@ -1,0 +1,36 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "ac871827-46e3-4ef8-9e74-a79eac9c8784",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	ETH_MCToRotator1_SDI_In			: ST_SDI_In;
+	ETH_MCToRotator1_Path1			: BOOL;
+	ETH_MCToRotator1_Path2			: BOOL;
+	ETH_MCToRotator2_SDI_In			: ST_SDI_In;
+	ETH_MCToRotator2_Path1			: BOOL;
+	ETH_MCToRotator2_Path2			: BOOL;	
+	ETH_MCToRotator1_On				: BOOL;
+	ETH_MCToRotator2_On				: BOOL;
+	ETH_MCToRotatorCameraErr		: BOOL;
+	ETH_MCToRotatorNoProduct	    : BOOL;
+	ETH_MCToRotatorReleasingMode	: BOOL;
+	ETH_MCToRotator1_VacumLev		: WORD;
+	ETH_MCToRotator2_VacumLev		: WORD;
+	ETH_PackMLToFl1_RotCmd			: ETH_PACKML_CMD;
+	ETH_PackMLToFl1_ROTpackMLState	: PackML_CurrState_Type;
+	
+	ETH_FL1RotToPackML_Ack			: ETH_PACKML_Ack;
+	ETH_FL1RotToPackML_State 		: ETH_PACKML_STATE; 
+	ETH_Rotator1ToMC_SDI_Out		: ST_SDI_Out;
+	ETH_Rotator2ToMC_SDI_Out		: ST_SDI_Out;
+	
+END_VAR

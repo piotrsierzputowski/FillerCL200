@@ -1,0 +1,29 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "5a3c37f3-675d-4b36-b0ec-7f1b660664d1",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE MOVE_VEL_PARAM :
+STRUCT
+	target			: REAL;
+	speed			: REAL;
+	accUp			: REAL;
+	dccUp			: REAL;
+	accDown			: REAL;
+	dccDown			: REAL;
+	maxTimeMove		: REAL;
+
+	wCTRL_I_max		: WORD;
+	wp_diff			: WORD;
+	maxTorque		: INT;
+	
+END_STRUCT
+END_TYPE

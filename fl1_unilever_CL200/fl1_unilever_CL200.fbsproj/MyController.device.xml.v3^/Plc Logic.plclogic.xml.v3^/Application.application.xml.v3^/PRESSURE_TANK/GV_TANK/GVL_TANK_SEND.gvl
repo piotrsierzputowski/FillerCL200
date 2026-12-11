@@ -1,0 +1,19 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "82dcab1b-b225-4721-85fd-fc3bdb50f29a",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	xTANK_Send_MFILL_Working			: BOOL;
+	xTANK_Send_MFILL_TankOK				: BOOL;
+	xTANK_Send_MFILL_TankMinLevel		: BOOL;
+	wTANK_Send_MFILL_TankVolumeLevel	: WORD;
+END_VAR

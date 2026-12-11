@@ -1,0 +1,89 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "b4903e4a-5ce5-4886-bbd5-43c47f1d02ad",
+    "objectTypeGuid": "6f9dac99-8de1-4efc-8465-68ac443b7d08",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94",
+      "3b83b776-fb25-43b8-99f2-3c507c9143fc"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+PROGRAM worker_flowmeter
+VAR
+	R_TRIG_StartDosing: R_TRIG;
+	
+	xCntEnable		: BOOL;
+	xCntRst			: BOOL;
+	xCntRstAll		: BOOL;
+	TON_ClrCntRst	: TON;
+	
+	xClrCorDosing: BOOL;
+	
+	rTotalDose : REAL;
+	
+	rNozzleCorr : ARRAY[1..MAX_NR_NOZZLES] OF REAL;
+	rInitialDose : REAL;
+	rMainDose : REAL;
+	rDosDelayCalcCorrection : REAL;
+	rDosingCorrFactor : REAL;
+	rDosDelayCycle : REAL;
+	rDosMaxTimeCycle : REAL;
+	
+	idxNozzle : INT;
+	idxStat : INT;
+	idxErr	: INT;
+	
+	inx     : UINT;
+	
+	distep_checkDoseChange	: DINT:= 0;
+	rOldTotalDose			: REAL;
+	
+	leakNozzleNR			: INT;
+	
+	xClrLeakError	: BOOL;
+END_VAR
+__IMPLEMENTATION__
+(* ###################################################################################################################### *)
+(* ###################################################################################################################### *)
+(*
+xOut_DosingPLCModule:= wMB_Plc_FlowCtrlByPlc;
+IF NOT(wMB_Plc_FlowCtrlByPlc) THEN 	
+	FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
+		fillerMachine.nozzleDosing[idxNozzle].drive.closeNozzle();
+	END_FOR
+	RETURN;	
+END_IF 
+*)
+worker_festo_io ();
+
+FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
+	fillerMachine.nozzles[idxNozzle].opened:= xOut_Nozzle[idxNozzle];
+	
+	IF fillerMachine.nozzles[idxNozzle].open THEN
+		fillerMachine.nozzleDosing[idxNozzle].drive.openNozzle(FALSE);
+		fillerMachine.nozzles[idxNozzle].open:=FALSE;
+	END_IF
+	
+	IF fillerMachine.nozzles[idxNozzle].close THEN
+		fillerMachine.nozzleDosing[idxNozzle].drive.closeNozzle();
+		fillerMachine.nozzles[idxNozzle].close:=FALSE;
+	END_IF
+END_FOR
+
+(* ###################################################################################################################### *)
+(* ###################################################################################################################### *)
+cntRst();
+clrCor();
+param();
+manual();
+FBhandling();
+errorHandling();
+statistics();
+
+(* ###################################################################################################################### *)
+(* ###################################################################################################################### *)
+(* ###################################################################################################################### *)

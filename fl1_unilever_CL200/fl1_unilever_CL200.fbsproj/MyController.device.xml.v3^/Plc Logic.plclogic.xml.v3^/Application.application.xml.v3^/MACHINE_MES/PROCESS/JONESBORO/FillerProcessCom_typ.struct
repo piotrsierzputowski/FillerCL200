@@ -1,0 +1,19 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "9255605c-6ae4-4d13-8f94-9cf68a654b6c",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE FillerProcessCom_typ :
+STRUCT
+	Command : FillerProcessComCommand;
+	Status : FillerProcessComStatus;
+END_STRUCT
+END_TYPE

@@ -1,0 +1,193 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "4d6e8013-2f0d-46be-922a-ae6900b8f2ac",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE MACHINE_STATE :
+STRUCT
+	initializationRunning			: BOOL;
+	initializationStatus			: BOOL;	
+	
+	manualMode						: BOOL;
+	firstRun						: BOOL;
+	active							: BOOL;	
+	stoping							: BOOL;
+	ready							: BOOL;	
+	globalAlarm						: BOOL;
+	alarmStopNextMachine			: BOOL;
+	emergencyDelayed				: BOOL;	
+	clearing						: BOOL;
+	finishProduction				: BOOL;
+	transparentMode					: BOOL;
+
+	startDosing						: BOOL;
+	runningDosing 					: BOOL;
+	doneDosing						: BOOL;
+	dosingStarted					: BOOL;
+	pushMoveBackDisable				: BOOL;
+	firstCycle						: BOOL;
+	inputConveyorSlowDown			: BOOL;
+	inputConveyorEndSlowDown		: BOOL;
+	backConveyorSlowDown			: BOOL;
+	
+	
+	inputConv2Runing				: BOOL;
+	backConvRuning					: BOOL;
+	
+	produces						: BOOL;
+	cycleTime						: TIME;
+	
+	convSlowModeForCleaning			: BOOL;
+	
+	startProduction					: BOOL;
+	iCntPushAfterStartProduction	: INT;
+	cycleCountAfterStart			: INT;
+	cycleCountAfterFinish			: INT;
+	
+	autocleaning_step				: INT;
+	
+	ventilationRun					: BOOL;
+	
+	lastDraining					: BOOL;
+	endBatchSignalActive			: BOOL;
+	
+	endProductionTankCancel			: BOOL;
+	
+	mainCounter						: WORD;
+	
+	paxDistance						: REAL;
+	paxCountOnConveyor				: INT;
+	
+	tankPressureOK					: BOOL;
+	tankVolumeOK					: BOOL;
+	
+	
+	iPaxInputCnt					: INT;
+	
+	
+	
+	cleaningModeNozleDown			: BOOL;
+	
+	
+	//packOS_NozzleDosingCnt			: DINT;
+	//packOS_NozzleSetValue			: ARRAY[1..16] OF DWORD;
+	//packOS_NozzleActValue			: ARRAY[1..16] OF DWORD;
+	//packOS_NozzleOvrValue			: ARRAY[1..16] OF DWORD;
+	
+	
+	capper_CycleStart				: BOOL;
+	capper_CycleEnd					: BOOL;
+	
+	capper_CycleRuning				: BOOL;
+	capper_CycleDone				: BOOL;
+	
+	capper_CenterON					: BOOL;
+	capper_CenterDevice				: BOOL;
+	capper_CenterOpen				: BOOL;
+	
+	capper_YAxisSafetyPos			: BOOL;
+	
+	paxFeederTrig					: BOOL;
+	
+	
+	containerLevel					: REAL;
+	liquidCycleVolume				: REAL;
+	containerOK						: BOOL;
+	containerCmdSubLiquidCycle		: BOOL;
+	
+	
+	paxChangingMode					: BOOL;
+	paxAdjustingCounter				: INT;
+	paxAdjustingenableMovePax		: BOOL;
+	
+	tankRefillProductionMode		: BOOL;
+	
+	containerEmpty					: BOOL;
+	
+	
+	//nozzleTmpSetValue				: ARRAY[1..8] OF DWORD;
+	//nozzleSetValue					: ARRAY[1..8] OF REAL;
+	
+	
+	
+	readyForPickPlace				: BOOL;
+	pickPlaceRuning					: BOOL;
+	pickPlaceDone					: BOOL;
+	safePickPlaceZone				: BOOL;
+	
+	readyForFilling					: BOOL;
+	startFilling					: BOOL;
+	endFilling						: BOOL;
+	nozzleOnDownPos					: BOOL;
+
+	pushAxisHomed					: BOOL;
+	
+	pickPlaceMCSimulation			: BOOL;
+	pickPlaceMCInterface			: BOOL;
+	
+	fillerToMC_SDI_Out				: ST_SDI_Out;
+	
+	nozzleSafetyPos					: BOOL;
+	nozzleH_FillingPos				: BOOL;
+	nozzleH_CleaningPos				: BOOL;
+	nozzleH_moving					: BOOL;
+
+	centerPseSafetyPos				: BOOL;
+	
+	nozzleMoveToOutside				: BOOL;
+	
+	hmiSafetyStatus					: SAFETY_STRUCT_STATUS;
+	
+	hmiReset						: BOOL;
+	
+	mainAirValve_pdp				: BOOL;
+	mainAirValve_fl					: BOOL;
+	mainAirValve_tank1				: BOOL;
+	mainAirValve_tank2				: BOOL;
+	mainAirValve_cap				: BOOL;
+	mainAirValve_tm					: BOOL;
+	mainAirValve_outfeeed			: BOOL;
+	mainAirValve_cdp				: BOOL;
+	mainAirValve_bunkerCdp			: BOOL;
+	fillerPSE_safetyOK				: BOOL;
+	
+	
+	nozzleSealingCleanValve			: BOOL;
+	
+	heldCondition					: BOOL;	
+	suspendCondition				: BOOL;
+	
+	pigStart						: BOOL;
+	completingRequest				: BOOL;
+	fillerCycleCounter				: INT;
+	
+	vacumPump12Rdy					: BOOL;
+	vacumPump34Rdy					: BOOL;
+	
+	overflowStopPumps12				: BOOL;
+	overflowStopPumps34				: BOOL;
+
+	traplockStatus					: BOOL;
+	
+	pigLevel						: REAL;
+	
+	nozzleOnCleaningPos				: BOOL;
+	
+	blockedTime						: REAL;
+	starvedTime						: REAL;
+	
+	axisYhomed						: BOOL;	
+	axisPhomed						: BOOL;	
+	
+	HH_TankLevSensor				: BOOL;	
+	
+END_STRUCT
+END_TYPE

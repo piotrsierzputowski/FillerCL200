@@ -1,0 +1,22 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "ca9d5834-f64c-47cb-8d20-3c8b9741563d",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE POS_VALVE :
+STRUCT
+	
+	state 		: POS_VALVE_STATE;
+	param 		: POS_VALVE_PARAM;
+	drive		: FB_POS_VALVE;
+	
+END_STRUCT
+END_TYPE

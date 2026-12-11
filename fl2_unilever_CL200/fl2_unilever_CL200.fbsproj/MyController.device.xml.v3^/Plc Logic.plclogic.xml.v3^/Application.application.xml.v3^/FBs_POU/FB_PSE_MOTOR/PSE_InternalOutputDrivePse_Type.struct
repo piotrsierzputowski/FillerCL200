@@ -1,0 +1,25 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "de393c42-53e1-4788-9cb0-6edc315b82ff",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PSE_InternalOutputDrivePse_Type :
+STRUCT
+	ControlWord 		: UINT;
+	TargetPosition 		: DINT;
+	ParamIdent 			: UINT; (*PKE - Parameter identifier*)
+	Index 				: UINT; (*IND - Index*)
+	ParamValue 			: UDINT; (*PWE - Parameter value*)
+	RequestIdent 		: PseRequestIdent_enum; (*AK - Request identifier (read from PKE - bits 12,13,14,15)*)
+	ParamNumber 		: UINT; (*PNU - Parameter number (read from PKE - bits 0-10)*)
+	Param 				: PseParamNumber_enum; (*PNU - Parameter number (read from PKE - bits 0-10)*)
+END_STRUCT
+END_TYPE

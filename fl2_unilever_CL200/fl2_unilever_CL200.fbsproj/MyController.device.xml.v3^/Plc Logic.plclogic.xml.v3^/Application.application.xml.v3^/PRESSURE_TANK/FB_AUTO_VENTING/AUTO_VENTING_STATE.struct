@@ -1,0 +1,26 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "c12df204-50ed-4c0d-9c2f-06aba190112f",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE AUTO_VENTING_STATE :
+STRUCT
+	runing				: BOOL;
+	done				: BOOL;
+	flushing			: BOOL;
+	step				: DINT;
+	errDosingTime		: BOOL;
+	errNoFlow			: BOOL;
+	testCyclesRunning	: BOOL;
+	firstNozzleTestCycles		: BOOL;
+	productSum			: UDINT;
+END_STRUCT
+END_TYPE

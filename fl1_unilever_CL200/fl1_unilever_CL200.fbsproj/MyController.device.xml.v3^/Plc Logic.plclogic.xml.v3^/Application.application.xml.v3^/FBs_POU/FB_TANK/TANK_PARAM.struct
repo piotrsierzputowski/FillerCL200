@@ -1,0 +1,30 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "085fece8-68f2-4ed3-add6-18ec4d2bbd56",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE TANK_PARAM :
+STRUCT
+	workMode			: BOOL;
+	extPumpON			: BOOL;
+	maxTimeWork			: WORD;
+	timSensUpON			: WORD;
+	timSensUpOFF		: WORD;
+	timSensDownON		: WORD;
+	timSensDownOFF		: WORD;
+	timSensLowON		: WORD;
+	timSensLowOFF		: WORD;
+	timSensOvrON		: WORD;
+	timSensOvrOFF		: WORD;
+	
+	
+END_STRUCT
+END_TYPE

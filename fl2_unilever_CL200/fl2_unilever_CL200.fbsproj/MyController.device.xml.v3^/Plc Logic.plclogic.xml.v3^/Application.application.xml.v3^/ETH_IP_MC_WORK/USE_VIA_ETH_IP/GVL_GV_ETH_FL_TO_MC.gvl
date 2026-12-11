@@ -1,0 +1,26 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "5a327feb-d2d2-4e06-bc27-32c303b2aaff",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	ETH_FLToMC						: ETH_DATE;
+	ETH_FLToMC_fillerMCSimulation	: BOOL;
+	ETH_FLToMC_fillerMCInterface	: BOOL;
+	ETH_FLToMC_Active				: BOOL;
+	ETH_FLToMC_SDI_Out				: ST_SDI_Out;
+	ETH_FLToMC_uns_blockTag			: BOOL;
+	ETH_FLToPackML_Ack				: ETH_PACKML_Ack;
+	ETH_FLToPackML_State 			: ETH_PACKML_STATE; 
+	ETH_FLToMC_FillingMode			: WORD;
+	
+	
+END_VAR

@@ -1,0 +1,605 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "29663dda-8d14-4aac-9423-e5d787287625",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+(* MODBUS *)
+	
+(* ######################################################################################### *)
+	R40001		AT 		%MW0:WORD;
+	xMB_PRACA					 	 	(*AT  %MX0.0*) : BOOL;
+	xMB_Z7_Active						(*AT  %MX0.1*) : BOOL;		(* 1 - zakrecarka aktywna , 0 - nie aktywna *)
+	xMB_START					 	 	(*AT  %MX0.2*) : BOOL;   		(* 1-wcisniety ,  0-niewcisniety *)
+	xMB_DOOR1							(*AT  %MX0.3*) : BOOL;   		(* Stan otwarcia drzwi *)
+	xMB_DOOR2							(*AT  %MX0.4*) : BOOL;   		(* Stan otwarcia drzwi *)
+	xMB_PWR					 			(*AT  %MX0.5*) : BOOL;
+	xMB_Tank_Empty						(*AT  %MX0.6*) : BOOL;   		(* Stan zbiornika buforowego *)
+	xMB_Pump_Empty						(*AT  %MX0.6*) : BOOL;   		(* Stan  - pompa nie zalana  *)
+	xMB_Ovr_Nal							(*AT  %MX0.7*) : BOOL;    	(*Nalewarka*)
+	xMB_Ovr_Zakr							(*AT  %MX0.8*) : BOOL;    	(*Zakrecarka*)
+	xMB_OpWait							(*AT  %MX0.9*) : BOOL; 		(*Oczekiwanie na opakowania*)
+	xMB_Kolejka						 	(*AT  %MX0.10*) : BOOL;		(* Kolejka opakowan *)
+	xMB_Max_Czas_Pompy_Zewn	 			(*AT  %MX0.11*) : BOOL;		(* Maksymalny czas pracy pompy zewnetrznej *)
+	xMB_STOP								(*AT  %MX0.12*) : BOOL; 		(* Trwa zatrzymywanie *)
+	xMB_ExtStart_EN						(*AT  %MX0.13*) : BOOL; 		(* Zezwolenie na zewnetrzny START *)
+	xMB_NozzleColision						(*AT  %MX0.14*) : BOOL; 		(* Kolizja wylewek z centrownikiem/ rynienka *)
+	xMB_InitDrives						(*AT  %MX0.15*) : BOOL; 		(* Inicjalizacja napedow *)
+
+(* ######################################################################################### *)
+	R40002 		AT 		%MW1:WORD;
+	xMBErr_FromZ2						(*AT  %MX1.3*) : BOOL;
+	xMB_ESTOP_NotRealesed					: BOOL;
+	xMB_GUARD_Opened						: BOOL;
+	xMB_FormatChange						: BOOL;
+	xMB_TransparentMode						: BOOL;
+	xMB_START_HMI							: BOOL;
+	xMB_BurkertConfigurating				: BOOL;
+	xMB_PressureNotOk						: BOOL;
+	xMB_StopTankEmptying					: BOOL;
+	xMB_LineControlPurgeNotReady			: BOOL;
+	
+	
+(* ######################################################################################### *)
+	R40007 		AT 		%MW6:WORD;
+	g_W_Wydajnosc_ALL					AT  %MW6 : WORD;
+
+(* ######################################################################################### *)
+	R40008 		AT 		%MW7:WORD;
+	xMB_MANUAL					 	 	(*AT  %MX7.0*) : BOOL;
+	xMB_Odp_Start					 	(*AT  %MX7.1*) : BOOL;
+	xMB_Odp_Stop					 	 	(*AT  %MX7.2*) : BOOL;
+	xMB_AutoVentingStart					(*AT  %MX54.2*) : BOOL;		(* Uruchom oproznianie *)
+	xMB_AutoVentingStop					(*AT  %MX54.2*) : BOOL;		(* Uruchom oproznianie *)
+	xMB_SepWeNal	     		 	 	    (*AT  %MX7.5*) : BOOL; (*Separator przy nalewarce*)
+	xMB_Pompa_PAUZA					 	(*AT  %MX7.6*) : BOOL;
+	xMB_Pompa_PRACA					 	(*AT  %MX7.7*) : BOOL;
+	xMB_SepWyNal				 	 	 	(*AT  %MX7.8 *): BOOL; (*Separator przy nalewarce*)
+	xMB_TRN								(*AT  %MX7.9*) : BOOL;
+	xMB_Wyl_GD_EN						(*AT  %MX7.10*) : BOOL;
+	xMB_Centr_GD_EN					 	(*AT  %MX7.11*) : BOOL;
+	xMB_Wyl_Otw					 	 	(*AT  %MX7.12*) : BOOL;
+	xMB_SepWyNal_2			 	 	 	(*AT  %MX7.8 *): BOOL; (*Separator przy nalewarce*)
+	xMB_Ryn					 	 		(*AT  %MX7.13*) : BOOL;
+	xMB_INIT_Start					 	(*AT  %MX7.14*) : BOOL;
+	xMB_INIT_Stop					 	(*AT  %MX7.15*) : BOOL;
+
+(* ######################################################################################### *)
+	R40009 		AT 		%MW8:WORD;
+	xMB_Wyl_Home_Start				 	(*AT  %MX8.0*) : BOOL;
+	xMB_Wyl_Home_Stop				 	(*AT  %MX8.1*) : BOOL;
+	xMB_Wyl_Poz_Max				 	 	(*AT  %MX8.2*) : BOOL;
+	xMB_Wyl_Poz_Posr2				 	(*AT  %MX8.3*) : BOOL;
+	xMB_Wyl_Poz_Min				 	 	(*AT  %MX8.4*) : BOOL;
+	xMB_Centr						 	(*AT  %MX8.5*) : BOOL;
+	xMB_Azot						 		(*AT  %MX8.6*) : BOOL;
+	xMB_Rozdz							(*AT  %MX8.7*) : BOOL;
+	xMB_Zaw_Ssanie					 	(*AT  %MX8.8*) : BOOL;			(*  Zawor ssanie *)
+	xMB_Zaw_Tloczenie					(*AT  %MX8.9*) : BOOL;			(*  Zawor tloczenie *)
+	xMB_MZ_Sil_Glowicy					(*AT  %MX8.10*) : BOOL;
+	xMB_RESET_NAP			 	 	 	(*AT  %MX8.11*) : BOOL:= FALSE;
+	xMB_CzSep_ON							(*AT  %MX8.12*) : BOOL;
+	xMB_MainZawor1						(*AT  %MX8.13*) : BOOL;
+	xMB_Wyl_Poz_Posr1				 	(*AT  %MX8.14*) : BOOL;
+	xMB_MainZawor2						(*AT  %MX8.15*) : BOOL;
+
+(* ######################################################################################### *)
+	R40010 		AT 		%MW9:WORD;
+	xMB_SilPrzep_Home_Start				(*AT  %MX9.0*) : BOOL;
+	xMB_SilPrzep_Home_Stop				(*AT  %MX9.1*) : BOOL;
+	xMB_SilPrzep_Cykl					(*AT  %MX9.2*) : BOOL;
+	xMB_Trn_Home_Start					(*AT  %MX9.3*) : BOOL;
+	xMB_Trn_Home_Stop					(*AT  %MX9.4*) : BOOL;
+	xMB_Trn_Cykl							(*AT  %MX9.5*) : BOOL;
+	xMB_Trn_Fast							(*AT  %MX9.6*) : BOOL;
+	xMB_Cleaning							(*AT  %MX9.7*) : BOOL;
+	xMB_Mieszadlo						(*AT  %MX9.8*) : BOOL;
+	xMB_CENTR_Home_Start					(*AT  %MX9.9*) : BOOL;
+	xMB_CENTR_Home_Stop					(*AT  %MX9.10*) : BOOL;
+	xMB_CENTR_Poz_Ocz					(*AT  %MX9.11*) : BOOL;
+	xMB_CENTR_Poz_Chw					(*AT  %MX9.12*) : BOOL;
+	xMB_DOOR_DIS							(*AT  %MX9.13*) : BOOL;			(* Deaktyeacja drzwi *)
+	xMB_Pompa_1_PAUZA					(*AT  %MX9.14*) : BOOL;
+	xMB_Pompa_1_PRACA					(*AT  %MX9.15*) : BOOL;
+
+(* ######################################################################################### *)
+(* ######################################################################################### *)
+	R40011					AT	%MW10:WORD;
+	g_D_CNT_GOOD		 	AT 	%MD10:UDINT;
+	wCNT_GOOD_L			AT	%MW10:WORD;
+	wCNT_GOOD_H			AT	%MW11:WORD;
+	
+	R40013					AT	%MW12:WORD;
+	g_W_CNT_BAD_BUF	 	AT 	%MD12:UDINT;
+
+(* ######################################################################################### *)
+	R40014 		AT 		%MW13:WORD;
+	xMB_Odsysanie_EZ1				(*AT  %MX13.0*) : BOOL;
+	xMB_Odsysanie_EZ2				(*AT  %MX13.1*) : BOOL;
+	xMB_Odsysanie_EZ3				(*AT  %MX13.2*) : BOOL;
+	xMB_KartoniarkaWork				(*AT  %MX13.3*) : BOOL;
+	xMB_ExtDeviceWork				(*AT  %MX13.3*) : BOOL;
+	xMBSt_RotatorsSetingZero						: BOOL;
+
+	xMB_BlokadaSuchoBieguState		(*AT  %MX13.11*) : BOOL;
+	xMB_STAT_PRZERWA_PAX				(*AT  %MX13.12*) : BOOL;
+	//xMB_CyklTestDozownika_EN			(*AT  %MX13.13*) : BOOL;
+	xMB_AutoFillerTest				(*AT  %MX13.13*) : BOOL;
+	xMB_FillerTestCycleRunning		(*AT  %MX13.14*) : BOOL;
+
+(* ######################################################################################### *)
+	R40015 		AT 		%MW14:WORD;
+	wMBInfoClean_ConfirmContainerProductRecycleConnected : BOOL;
+	wMBInfoClean_ConfirmContainerDirtyWaterConnected	 : BOOL;	
+	
+	xMB_UNS_Block									: BOOL;
+	xMB_VentingRequest								: BOOL;
+
+
+	xMB_FirstPush									: BOOL;
+	xMB_CenterPseMoveConfirm						: BOOL;
+	
+
+	xMB_FirstCycle					(*AT  %MX14.14*) : BOOL;
+	xMB_EndOfLiquid					(*AT  %MX14.15*) : BOOL;
+
+(* ######################################################################################### *)
+	R40016 		AT 		%MW15:WORD;
+	xMB_EZ_Wylewka1						(*AT  %MX15.0*) : BOOL;
+	xMB_EZ_Wylewka2						(*AT  %MX15.1*) : BOOL;
+	xMB_EZ_Wylewka3						(*AT  %MX15.2*) : BOOL;
+	xMB_EZ_Wylewka4						(*AT  %MX15.3*) : BOOL;
+	xMB_EZ_Wylewka5						(*AT  %MX15.4*) : BOOL;
+	xMB_EZ_Wylewka6						(*AT  %MX15.5*) : BOOL;
+	xMB_DV1_CyklTestowy					(*AT  %MX15.6*) : BOOL;
+	xMB_DV2_CyklTestowy					(*AT  %MX15.7*) : BOOL;
+	xMB_DV3_CyklTestowy					(*AT  %MX15.8*) : BOOL;
+	xMB_DV1_OdpowCykl					(*AT  %MX15.8*) : BOOL;
+	xMB_DV4_CyklTestowy					(*AT  %MX15.9*) : BOOL;	
+	xMB_DV2_OdpowCykl					(*AT  %MX15.9*) : BOOL;
+	xMB_DV5_CyklTestowy					(*AT  %MX15.10*) : BOOL;
+	xMB_DV6_CyklTestowy					(*AT  %MX15.11*) : BOOL;
+	xMB_CleanOnWork						(*AT  %MX15.12*) : BOOL;
+	xMB_Sanityzacja						(*AT  %MX15.13*) : BOOL;
+
+	
+(* ######################################################################################### *)
+	R40017					AT	%MW16:WORD;
+	//g_D_CNT_Zakr	 		AT 	%MD16:UDINT;			(* Licznik - zakrecarka *)
+	xMB_VacumCleaner						(*AT  %MX16.1*) : BOOL;
+	xMB_DV1_Odp_Start				 	(*AT  %MX16.5*) : BOOL;
+	xMB_DV1_Odp_Stop					 	(*AT  %MX16.6*) : BOOL;
+	xMB_DV1_Mycie						(*AT  %MX16.7*) : BOOL;
+	
+	
+	xMB_Homing_Run_DV1					(*AT  %MX16.10*) : BOOL;
+	xMB_Homing_End_DV1					(*AT  %MX16.11*) : BOOL;
+	
+	xMB_DV2_Odp_Start				 	(*AT  %MX16.15*) : BOOL;
+
+	
+(* ######################################################################################### *)
+	R40018					AT	%MW17:WORD;
+	xMB_DV2_Odp_Stop					 	(*AT  %MX17.0*) : BOOL;
+	xMB_DV2_Mycie						(*AT  %MX17.1*) : BOOL;
+
+	xMB_PackBlow							(*AT  %MX17.3*) : BOOL;
+	xMB_Homing_Run_DV2					(*AT  %MX17.4*) : BOOL;
+	xMB_Homing_End_DV2					(*AT  %MX17.5*) : BOOL;
+
+(* ######################################################################################### *)
+	R40019 		AT 		%MW18:WORD;
+	
+	xMB_EZ_SepPrzygrzewanie1			(*AT  %MX18.0*) : BOOL;
+	xMB_EZ_SilPrzygrzewanie1			(*AT  %MX18.1*) : BOOL;
+	xMB_EZ_CentrPrzygrzewanie1		(*AT  %MX18.2*) : BOOL;
+	xMB_EZ_ProzniaPrzygrzewanie1		(*AT  %MX18.3*) : BOOL;
+	xMB_EZ_SilPodPrzygrzewanie1		(*AT  %MX18.4*) : BOOL;
+
+	xMB_EZ_SepZgrzewanie1				(*AT  %MX18.6*) : BOOL;
+	xMB_EZ_SilZgrzewanie1				(*AT  %MX18.7*) : BOOL;
+	xMB_Pompa_2_PAUZA				(*AT  %MX7.8*) : BOOL;
+	xMB_Pompa_2_PRACA				(*AT  %MX7.9*) : BOOL;
+
+	xMB_EZ_SepZasyp					(*AT  %MX18.10*) : BOOL;
+	xMB_StartZasyp					(*AT  %MX18.11*) : BOOL;
+	xMB_EndTank						(*AT  %MX18.13*) : BOOL;
+	xMB_Err_Max_CzasZark_Z5			(*AT  %MX18.15*) : BOOL;	
+	
+(* ######################################################################################### *)
+	R40020 		AT 		%MW19:WORD;
+	R40021 		AT 		%MW20:WORD;
+	
+	
+(* ######################################################################################### *)
+	R40022					AT	%MW21:WORD;
+	xMBHoldUp_All					: BOOL;
+	xMBHoldUp_NoPackage				: BOOL;
+	xMBHoldUp_Overflow				: BOOL;
+	xMBHoldUp_TankLowLevel			: BOOL;
+	xMBHoldUp_TankPressureOutRange	: BOOL;
+	
+	
+
+(* ######################################################################################### *)
+	R40023					AT	%MW22:WORD;
+	xMBEndProd							(*AT  %MX22.0*) : BOOL;
+	xMB_StartProduction								: BOOL;
+	
+		
+	R40024					AT	%MW23:WORD;
+	xMB_EZ_Doz1						(*AT  %MX23.0*) : BOOL;
+	xMB_EZ_Doz2						(*AT  %MX23.1*) : BOOL;
+	xMB_EZ_Rozdz1					(*AT  %MX23.2*) : BOOL;
+	xMB_EZ_Rozdz2					(*AT  %MX23.3*) : BOOL;
+	
+	xMB_EZ_ZaworIN_1					(*AT  %MX23.4*) : BOOL;
+	xMB_EZ_ZaworIN_2					(*AT  %MX23.5*) : BOOL;
+	xMB_EZ_WylewkiDoMycia			(*AT  %MX23.6*) : BOOL;
+	xMB_EZ_PrzelewR					(*AT  %MX23.7*) : BOOL;
+
+	xMB_EmptingPipeAfterFinish			: BOOL;
+	xMB_CancelOrder						: BOOL;
+	
+(* ######################################################################################### *)
+	R40025					AT	%MW24:WORD;
+	
+	xMB_FrontDoor1							: BOOL;
+	xMB_FrontDoor2							: BOOL;
+	xMB_FrontDoor3							: BOOL;
+	xMB_RearDoor1							: BOOL;
+	xMB_RearDoor2							: BOOL;
+	xMB_RearDoor3							: BOOL;
+	xMB_EstopSwitch1						: BOOL;
+	xMB_EstopSwitch2						: BOOL;
+	xMB_EstopSwitch3						: BOOL;
+	xMB_EstopSwitch4						: BOOL;
+	
+	xMB_OutPaxFeederNotEmpty				: BOOL;
+	xMB_TrawersingCycleMax								: BOOL;
+	
+(* ######################################################################################### *)
+	R40026					AT	%MW25:WORD;
+	xMB_ActCntProd_ToStop			AT	%MW25:WORD;
+	
+(* ######################################################################################### *)
+	R40027 				     			AT	%MW26:WORD;
+	g_DW_AKTUALA_PREDKOSC_PRZEPLYWU  	AT	%MD26:DWORD;	(*  L/sek*100000, 1.00000 L/sek*)
+
+	R40029  				      		AT	%MW28:WORD;
+	g_W_AKTUALA_DOZA  					AT	%MW28:WORD;	(* %*100, 0-100.00% *)
+	
+(* ######################################################################################### *)
+(* ######################################################################################### *)
+	R40030  				      AT	%MW29:WORD;
+	R40031  				      AT	%MW30:WORD;
+	R40032  				      AT	%MW31:WORD;
+	R40033  				      AT	%MW32:WORD;
+
+	g_W_Act_Pos_TRN		AT	%MW29:WORD;
+	g_W_Act_Pos_WYL		AT	%MW30:WORD;
+	g_W_Act_Pos_POMPA	AT	%MW31:WORD;
+	g_W_Act_Pos_CENTR	AT	%MW32:WORD;
+
+(* ######################################################################################### *)
+	R40034  				      AT	%MW33:WORD;
+	R40035  				      AT	%MW34:WORD;
+	
+	wAct_Pos_Push			AT	%MW33:WORD;
+	g_W_Act_Pos_DV2			AT	%MW34:WORD;
+	
+
+(* ######################################################################################### *)
+	R40036  				      AT	%MW35:WORD;
+	
+	
+(* ######################################################################################### *)	
+	R40037  				      AT	%MW36:WORD;
+	R40038  				      AT	%MW37:WORD;
+	
+(* ######################################################################################### *)
+	R40039  				      AT	%MW38:WORD;
+	R40040  				      AT	%MW39:WORD;
+	g_W_LiczPAX_OUT			AT	%MW38:WORD;
+	g_W_LiczPAX_IN			AT	%MW39:WORD;
+	
+(* ######################################################################################### *)
+	R40041					AT	%MW40:WORD;
+	g_W_CNT_BAD		 	AT 	%MW40:UINT;
+
+(* ######################################################################################### *)
+	R40043					AT	%MW42:WORD;
+	g_D_CNT_CONST		AT %MD42:UDINT;
+	wCNT_CONST_L			AT %MW42:WORD;
+	wCNT_CONST_H			AT %MW43:WORD;
+	
+	
+(* ######################################################################################### *)
+	R40045					AT	%MW44:WORD;
+	
+	xMB_EmptyingTankAutoClean					: BOOL;
+	xMB_PressureTankAutoClean					: BOOL;
+	xMB_NozzlesAutoClean						: BOOL;
+	xMB_BlowingAutoClean						: BOOL;
+	xMB_AutoCleaning							: BOOL;
+	xMB_ConnectionTankAutoClean					: BOOL;
+	xMB_RefillingTank							: BOOL;
+	xMB_NozzlesAutoVenting						: BOOL;
+	xMB_SlowConveyorsAll						: BOOL;
+	xMB_EndAutoCleaning							: BOOL;
+	xMB_SimpleTestCleaning						: BOOL;
+	xMB_NozzlesState							: BOOL;
+	xMB_DrainAutoClean							: BOOL;
+	xMB_OilFlush								: BOOL;
+	
+	xMB_In_DS_FillingActive						: BOOL;
+	xMB_In_DS_CipActive							: BOOL;
+	xMB_In_DS_LastCycle							: BOOL;
+	xMB_In_DS_DrainActive						: BOOL;
+	
+	
+	
+	
+(* ######################################################################################### *)
+	R40046					AT	%MW45:WORD;
+	
+	xMB_InLoopRefillingTank						: BOOL;
+	xMB_InLoopTankCleaning						: BOOL;
+	xMB_InLoopDraining							: BOOL;
+	xMB_InLoopNozzlesCleaning					: BOOL;
+	
+	
+(* ######################################################################################### *)
+	R40047					AT	%MW46:WORD;
+	
+	xMB_EZ_Sil_WbWieczk1				(*AT  %MX18.15*) : BOOL;
+
+	//wMB_IN0 							AT %MW45 : WORD;  (*PLC*)
+	//wMB_IN1							AT %MW46 : WORD;  (*STB_IN1*)
+	
+	
+(* ######################################################################################### *)
+	R40048					AT	%MW47:WORD;
+	wMB_InputPaxCount					AT	%MW47:WORD;
+	
+	
+(* ######################################################################################### *)
+	R40049					AT	%MW48:WORD;
+	wMB_AirPressure					AT	%MW48:WORD;
+	
+
+(*######################################################################################### *)
+R41210					AT	%MW1209:WORD;
+(*
+wMB_AvgFlowNozzle1				AT	%MW1209:WORD;
+wMB_AvgFlowNozzle2				AT	%MW1210:WORD;
+wMB_AvgFlowNozzle3				AT	%MW1211:WORD;
+wMB_AvgFlowNozzle4				AT	%MW1212:WORD;
+wMB_AvgFlowNozzle5				AT	%MW1213:WORD;
+wMB_AvgFlowNozzle6				AT	%MW1214:WORD;
+wMB_AvgFlowNozzle7				AT	%MW1215:WORD;
+wMB_AvgFlowNozzle8				AT	%MW1216:WORD;
+wMB_AvgFlowNozzle9				AT	%MW1217:WORD;
+wMB_AvgFlowNozzle10				AT	%MW1218:WORD;
+wMB_AvgFlowNozzle11				AT	%MW1219:WORD;
+wMB_AvgFlowNozzle12				AT	%MW1220:WORD;
+wMB_AvgFlowNozzle13				AT	%MW1221:WORD;
+wMB_AvgFlowNozzle14				AT	%MW1222:WORD;
+wMB_AvgFlowNozzle15				AT	%MW1223:WORD;
+wMB_AvgFlowNozzle16				AT	%MW1224:WORD;
+*)
+
+(* ######################################################################################### *)
+R41226					AT	%MW1225:WORD;
+wMB_HmiEstopStatus1				AT	%MW1225:WORD;
+wMB_HmiEstopStatus2				AT	%MW1226:WORD;
+wMB_HmiTraplockStatus			AT	%MW1227:WORD;
+
+(*	
+(* ######################################################################################### *)
+R41228					AT	%MW1227:WORD;
+xMB_EX_CONCENTRATION_MEDIUM				(*b0*) 	: BOOL; 
+xMB_EX_CONCENTRATION_HIGH				(*b1*)	: BOOL;
+xMB_EX_SIG_VAP_EXTRACTION_ON 			(*b2*)	: BOOL;
+xMB_EX_VAP_EXTRACTION_VALUE_OK			(*b3*)	: BOOL;	
+xMB_EX_SPILL_SENSOR						(*b4*)	: BOOL;
+xMB_EX_STATUS							(*b5*)	: BOOL;
+xMB_EX_In_ExWorkEnable							(*b6*)	: BOOL;
+xMB_EX_WindowExCicuitBreak						: BOOL;
+xMB_ExSensorNotReady							: BOOL;
+xMB_EX_RESET_FAILED								: BOOL;
+xMB_EX_CONCENTRATION_LEVEL_RISED			(*b15*)	: BOOL;
+(* ######################################################################################### *)
+R41229					AT	%MW1228:WORD;
+wMB_ConcentrationValue					AT	%MW1228:WORD;
+	
+*)
+
+	
+(* ######################################################################################### *)
+	R41230					AT	%MW1229:WORD;
+	
+	xMB_SEP_CTRL_CAP					(*AT  %MW1229.6*) : BOOL;
+	xMB_Reject						(*AT  %MW1229.6*) : BOOL;
+	xMB_RejectConveyor				(*AT  %MW1229.6*) : BOOL;
+	xMB_NoCommWithCPU					(*AT  %MW1229.15*) : BOOL;
+(* ######################################################################################### *)
+	R41231					AT	%MW1230:WORD;
+	//wMB_AirPressure						AT	%MW1230:WORD;
+	
+(* ######################################################################################### *)
+	R41233					AT	%MW1232:WORD;
+	
+	xMB_EZ_NozzleSealingCleanValve		: BOOL;	//1233.8
+	
+	xMB_Density				AT %MW1233 : WORD;
+
+(* ######################################################################################### *)
+	R41235					AT	%MW1234:WORD;
+	
+	xMB_ATEX_Ready				: BOOL;
+	xMB_ATEX_Fault				: BOOL;	
+	xMB_AutoVentingProcedure	: BOOL;		// 5
+	xMB_FastPumpClean			: BOOL;
+	
+(* ######################################################################################### *)
+	R41236					AT	%MW1235:WORD;
+	R41237					AT	%MW1236:WORD;
+	
+	wMB_IN0 							AT %MW1235 : WORD;  (*PLC*)
+	wMB_IN1								AT %MW1236 : WORD;  (*STB_IN1*)
+	//wMB_IN2								AT %MW1238 : WORD;  (*STB_IN1*)
+
+(* ######################################################################################### *)
+	R41238					AT	%MW1237:WORD;
+	xMB_PackMLGLmodeState		AT	%MW1237:WORD;
+	
+(* ######################################################################################### *)
+	R41239					AT	%MW1238:WORD;
+	xMB_RotatorPackMLmodeState		AT	%MW1238:WORD;
+	
+	
+(* ######################################################################################### *)
+	R41240					AT	%MW1239:WORD;
+	xMB_PackMLmodeState		AT	%MW1239:WORD;
+	
+(* ######################################################################################### *)
+	R41241					AT	%MW1240:WORD;
+	
+	wMB_ActPosFillerCentr_PSE				AT	%MW1240:WORD;
+	wMB_ActPosFillerCentrL_PSE				AT	%MW1241:WORD;
+	wMB_ActPosFillerCentrM_PSE				AT	%MW1242:WORD;
+	wMB_ActPosFillerCentrR_PSE				AT	%MW1243:WORD;
+	wMB_ActPosCapperCentr_PSE				AT	%MW1244:WORD;
+	wMB_ActPosCapperCentrL_PSE				AT	%MW1245:WORD;
+	wMB_ActPosCapperCentrR_PSE				AT	%MW1246:WORD;
+	//wMB_ActPosOutVerif_PSE					AT	%MW1247:WORD;
+	wMB_ActPosRotatorCam_PSE				AT	%MW1247:WORD;
+		
+(* ######################################################################################### *)
+R41249					AT	%MW1248:WORD;
+
+	wMB_HmiDoors1Status						AT	%MW1248:WORD;
+	wMB_HmiDoors2Status						AT	%MW1249:WORD;
+
+(* ######################################################################################### *)
+R41251					AT	%MW1250:WORD;
+R41252					AT	%MW1251:WORD;
+R41253					AT	%MW1252:WORD;
+R41254					AT	%MW1253:WORD;
+R41255					AT	%MW1254:WORD;
+R41256					AT	%MW1255:WORD;
+R41257					AT	%MW1256:WORD;
+R41258					AT	%MW1257:WORD;
+R41259					AT	%MW1258:WORD;
+R41260					AT	%MW1259:WORD;
+R41261					AT	%MW1260:WORD;
+R41262					AT	%MW1261:WORD;
+R41263					AT	%MW1262:WORD;
+R41264					AT	%MW1263:WORD;
+R41265					AT	%MW1264:WORD;
+R41266					AT	%MW1265:WORD;
+R41267					AT	%MW1266:WORD;
+R41268					AT	%MW1267:WORD;
+R41269					AT	%MW1268:WORD;
+R41270					AT	%MW1269:WORD;
+R41271					AT	%MW1270:WORD;
+R41272					AT	%MW1271:WORD;
+R41273					AT	%MW1272:WORD;
+R41274					AT	%MW1273:WORD;
+R41275					AT	%MW1274:WORD;
+R41276					AT	%MW1275:WORD;
+R41277					AT	%MW1276:WORD;
+R41278					AT	%MW1277:WORD;
+R41279					AT	%MW1278:WORD;
+R41280					AT	%MW1279:WORD;
+R41281					AT	%MW1280:WORD;
+R41282					AT	%MW1281:WORD;
+R41283					AT	%MW1282:WORD;
+
+wMB_Burkert1ActPos					AT	%MW1250:WORD;
+wMB_Burkert2ActPos					AT	%MW1251:WORD;
+wMB_Burkert3ActPos					AT	%MW1252:WORD;
+wMB_Burkert4ActPos					AT	%MW1253:WORD;
+wMB_Burkert5ActPos					AT	%MW1254:WORD;
+wMB_Burkert6ActPos					AT	%MW1255:WORD;
+wMB_Burkert7ActPos					AT	%MW1256:WORD;
+wMB_Burkert8ActPos					AT	%MW1257:WORD;
+wMB_Burkert9ActPos					AT	%MW1258:WORD;
+wMB_Burkert10ActPos					AT	%MW1259:WORD;
+wMB_Burkert11ActPos					AT	%MW1260:WORD;
+wMB_Burkert12ActPos					AT	%MW1261:WORD;
+wMB_Burkert13ActPos					AT	%MW1262:WORD;
+wMB_Burkert14ActPos					AT	%MW1263:WORD;
+wMB_Burkert15ActPos					AT	%MW1264:WORD;
+wMB_Burkert16ActPos					AT	%MW1265:WORD;
+wMB_Burkert17ActPos					AT	%MW1266:WORD;
+wMB_Burkert18ActPos					AT	%MW1267:WORD;
+wMB_Burkert19ActPos					AT	%MW1268:WORD;
+wMB_Burkert20ActPos					AT	%MW1269:WORD;
+wMB_Burkert21ActPos					AT	%MW1270:WORD;
+wMB_Burkert22ActPos					AT	%MW1271:WORD;
+wMB_Burkert23ActPos					AT	%MW1272:WORD;
+wMB_Burkert24ActPos					AT	%MW1273:WORD;
+wMB_Burkert25ActPos					AT	%MW1274:WORD;
+wMB_Burkert26ActPos					AT	%MW1275:WORD;
+wMB_Burkert27ActPos					AT	%MW1276:WORD;
+wMB_Burkert28ActPos					AT	%MW1277:WORD;
+wMB_Burkert29ActPos					AT	%MW1278:WORD;
+wMB_Burkert30ActPos					AT	%MW1279:WORD;
+wMB_Burkert31ActPos					AT	%MW1280:WORD;
+wMB_Burkert32ActPos					AT	%MW1281:WORD;
+wMB_BurkertAllActPos				AT	%MW1282:WORD;
+	
+(* ######################################################################################### *)
+R41301					AT	%MW1300:WORD;
+wMB_AvgFlowNozzle1				AT	%MW1300:WORD;
+wMB_AvgFlowNozzle2				AT	%MW1301:WORD;
+wMB_AvgFlowNozzle3				AT	%MW1302:WORD;
+wMB_AvgFlowNozzle4				AT	%MW1303:WORD;
+wMB_AvgFlowNozzle5				AT	%MW1304:WORD;
+wMB_AvgFlowNozzle6				AT	%MW1305:WORD;
+wMB_AvgFlowNozzle7				AT	%MW1306:WORD;
+wMB_AvgFlowNozzle8				AT	%MW1307:WORD;
+wMB_AvgFlowNozzle9				AT	%MW1308:WORD;
+wMB_AvgFlowNozzle10				AT	%MW1309:WORD;
+wMB_AvgFlowNozzle11				AT	%MW1310:WORD;
+wMB_AvgFlowNozzle12				AT	%MW1311:WORD;
+wMB_AvgFlowNozzle13				AT	%MW1312:WORD;
+wMB_AvgFlowNozzle14				AT	%MW1313:WORD;
+wMB_AvgFlowNozzle15				AT	%MW1314:WORD;
+wMB_AvgFlowNozzle16				AT	%MW1315:WORD;
+wMB_AvgFlowNozzle17				AT	%MW1316:WORD;
+wMB_AvgFlowNozzle18				AT	%MW1317:WORD;
+wMB_AvgFlowNozzle19				AT	%MW1318:WORD;
+wMB_AvgFlowNozzle20				AT	%MW1319:WORD;
+wMB_AvgFlowNozzle21				AT	%MW1320:WORD;
+wMB_AvgFlowNozzle22				AT	%MW1321:WORD;
+wMB_AvgFlowNozzle23				AT	%MW1322:WORD;
+wMB_AvgFlowNozzle24				AT	%MW1323:WORD;
+wMB_AvgFlowNozzle25				AT	%MW1324:WORD;
+wMB_AvgFlowNozzle26				AT	%MW1325:WORD;
+wMB_AvgFlowNozzle27				AT	%MW1326:WORD;
+wMB_AvgFlowNozzle28				AT	%MW1327:WORD;
+wMB_AvgFlowNozzle29				AT	%MW1328:WORD;
+wMB_AvgFlowNozzle30				AT	%MW1329:WORD;
+wMB_AvgFlowNozzle31				AT	%MW1330:WORD;
+wMB_AvgFlowNozzle32				AT	%MW1331:WORD;
+	
+	
+R41333					AT %MW1332:WORD;
+R41334					AT %MW1333:WORD;
+wMB_vacumPumpRotator_THR_12		AT %MW1332:WORD;
+wMB_vacumPumpRotator_THR_34		AT %MW1333:WORD;
+
+
+	
+END_VAR

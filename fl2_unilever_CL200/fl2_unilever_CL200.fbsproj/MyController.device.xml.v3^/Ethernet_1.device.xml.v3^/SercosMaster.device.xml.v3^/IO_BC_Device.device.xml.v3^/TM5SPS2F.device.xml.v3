@@ -1,0 +1,2333 @@
+__V3_META__
+{
+  "objectGuid": "b3da7e1e-65f9-4d91-8c00-40de300e9088",
+  "objectTypeGuid": "225bfe47-7336-4dbc-9419-4105a7c831fa",
+  "embeddedObjectTypeGuids": [],
+  "properties": {
+    "_3S.CoDeSys.DeviceObject.DeviceProperty": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{cdadfc2b-8598-4621-ad56-5b1df7db910f}\" Method=\"IArchivable\"><Single Name=\"DeviceIdentification\" Type=\"{05ee0b98-6639-4276-bc32-b75578b819ef}\" Method=\"IArchivable\"><Single Name=\"Type\" Type=\"int\">72</Single><Single Name=\"Id\" Type=\"string\">2_0x2017</Single><Single Name=\"Version\" Type=\"string\">1.56.15.8</Single><Null Name=\"BaseName\" /></Single></Single>",
+    "schneider.Automation.OEM.MSDIOManager.IOHarmonizationProperty": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{275991af-8cbe-452b-ad98-cb6842331ae4}\" Method=\"IArchivable\"><Single Name=\"InitialModuleName\" Type=\"string\">TM5SPS2F</Single><Single Name=\"InitialTemplate\" Type=\"string\">#X#T#D_#C</Single></Single>",
+    "schneiderAutomation.Platform.Core.ObjectProperty.AlreadyHandledObjectProperty": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{f34a3cea-eaf7-46ee-9371-24d10b0ab1d5}\" Method=\"IArchivable\"><List2 Name=\"PropertyList\"><Single Type=\"string\">IOHarmonizationService</Single><Single Type=\"string\">LibDiagnosticService</Single></List2></Single>",
+    "schneiderElectric.CtrlIo.Diagnostic.plugin.AddedLibraryProperty": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{6979e330-d689-4b4f-94da-a58b29003f3a}\" Method=\"IArchivable\"><Single Name=\"FBName\" Type=\"string\">_status</Single><Single Name=\"FBType\" Type=\"string\">FB_Diagnostic</Single><Single Name=\"InitMethodName\" Type=\"string\">Initialize</Single><Single Name=\"CyclicMethodName\" Type=\"string\">Cyclic</Single><Single Name=\"CyclicCall\" Type=\"string\">BeforeReadInputs</Single><Single Name=\"LibName\" Type=\"string\">Diagnostic Device Support</Single><Single Name=\"FBDiagType\" Type=\"string\"></Single><Single Name=\"CyclicTask\" Type=\"string\">MAST</Single><Single Name=\"parameterId\" Type=\"string\">0</Single></Single>"
+  },
+  "subObjects": {}
+}
+__V3_CONTENT__
+<?xml version="1.0" encoding="utf-8"?>
+<Single xml:space="preserve" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
+  <Single Name="UniqueIdGenerator" Type="string">4286</Single>
+  <Null Name="TypeList" />
+  <Single Name="NeedsBusCycle" Type="bool">False</Single>
+  <Single Name="Id" Type="{05ee0b98-6639-4276-bc32-b75578b819ef}" Method="IArchivable">
+    <Single Name="Type" Type="int">72</Single>
+    <Single Name="Id" Type="string">2_0x2017</Single>
+    <Single Name="Version" Type="string">1.56.15.8</Single>
+    <Null Name="BaseName" />
+  </Single>
+  <Single Name="DefaultDeviceInfo" Type="{59a90934-c888-40db-a9df-306fcf36d75c}" Method="IArchivable">
+    <Single Name="Name" Type="string">TM5SPS2F</Single>
+    <Single Name="Description" Type="string">24 VDC power supply module for internal IO supply and bus, fuse</Single>
+    <Single Name="Vendor" Type="string">Schneider Electric</Single>
+    <Single Name="OrderNumber" Type="string">TM5SPS2F</Single>
+    <Array Name="Categories" Type="int">AQAAAA==</Array>
+    <Array Name="Families" Type="string">
+      <Single Type="string">4099:1270</Single>
+    </Array>
+    <Single Name="Custom" Type="string">&lt;Catalog name="Devices &amp;amp; Modules" xmlns="http://www.3s-software.com/schemas/DeviceDescription-1.0.xsd"&gt;
+            &lt;Section name="I/O Modules"&gt;
+              &lt;Category name="Power and common"&gt;
+                &lt;SubCategory name="TM5" /&gt;
+              &lt;/Category&gt;
+            &lt;/Section&gt;
+          &lt;/Catalog&gt;&lt;SupportedDevices xmlns="http://www.3s-software.com/schemas/DeviceDescription-1.0.xsd"&gt;
+            &lt;SupportedDevice TargetDevice="TM5SPS2F" /&gt;
+          &lt;/SupportedDevices&gt;&lt;se:EIPIoMap xmlns:se="http://www.schneider-electric.com/schemas/OEMcCustom.xsd"&gt;
+            &lt;se:NetworkState&gt;
+              &lt;se:DataItem Name="ModuleOK" Size="8" Type="Digital"&gt;
+                &lt;se:DevdescLink ConnectorId="0" Offset="0" ParameterId="33554433" SubElementId="Ident_DiagIn_0" /&gt;
+              &lt;/se:DataItem&gt;
+            &lt;/se:NetworkState&gt;
+            &lt;se:Input&gt;
+              &lt;se:DataItem Name="StatusInput01; StatusInput02; " Size="8" Type="Digital"&gt;
+                &lt;se:DevdescLink ConnectorId="0" Offset="8" ParameterId="33554433" SubElementId="Ident_DiagIn_1" /&gt;
+              &lt;/se:DataItem&gt;
+            &lt;/se:Input&gt;
+            &lt;se:Output /&gt;
+          &lt;/se:EIPIoMap&gt;</Single>
+    <Null Name="DefaultInstanceName" />
+  </Single>
+  <Single Name="DeviceParameterSet" Type="{abc12bfe-e34e-4b2c-a058-42c6e7e03a13}" Method="IArchivable">
+    <List2 Name="Params" />
+    <Single Name="LmGuid" Type="System.Guid">335924c0-0e8d-5787-86d5-98664109d0bc</Single>
+    <Null Name="Sections" />
+    <Single Name="InitOnOnlineChange" Type="bool">False</Single>
+    <Single Name="AlwaysMapping" Type="bool">False</Single>
+    <Null Name="EditorName" />
+    <Single Name="AlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+    <Single Name="CreateBitChannels" Type="bool">False</Single>
+  </Single>
+  <Single Name="Disable" Type="bool">False</Single>
+  <Single Name="Exclude" Type="bool">False</Single>
+  <List Name="Connectors" Type="System.Collections.ArrayList" />
+  <Single Name="ConnectorList" Type="{52a6325f-063a-4748-86b6-ec8aa02d3232}" Method="IArchivable">
+    <List Name="InnerList" Type="System.Collections.ArrayList">
+      <Single Type="{850f737d-2abf-45f4-89c1-63ed6b29593d}" Method="IArchivable">
+        <Single Name="VisibleInterfaceName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+          <Single Name="Namespace" Type="string">local</Single>
+          <Single Name="Identifier" Type="string">SercosIIIModule</Single>
+          <Single Name="Default" Type="string">TM5 Module</Single>
+        </Single>
+        <Single Name="ConnectorObjectGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="IsExplicit" Type="bool">False</Single>
+        <Single Name="ModuleType" Type="ushort">72</Single>
+        <Single Name="Interface" Type="string">Common.Sercos3.Module.2.2017</Single>
+        <Single Name="Role" Type="{6827a808-5967-49c4-a827-10f6c446e075}">Child</Single>
+        <Single Name="ConnectorId" Type="int">0</Single>
+        <Single Name="Hostpath" Type="int">-1</Single>
+        <Single Name="Adapters" Type="{1da2f14a-1c63-4268-9171-3b6869b8ccd6}" Method="IArchivable">
+          <List Name="Adapters" Type="System.Collections.ArrayList">
+            <Single Type="{6d49a564-d0d1-4914-86ee-4465387ab144}" Method="IArchivable">
+              <Single Name="AllowEmptySlot" Type="bool">False</Single>
+              <Null Name="DefaultModules" />
+              <Array Name="Modules" Type="System.Guid">
+                <Single Type="System.Guid">48f53f0a-6db6-40ec-bc73-704adacaedc4</Single>
+              </Array>
+              <Single Name="IncludeSlotNumber" Type="bool">False</Single>
+              <Single Name="StartSlotNumber" Type="uint">0</Single>
+              <Null Name="SlotNames" />
+              <Single Name="HiddenSlot" Type="bool">False</Single>
+            </Single>
+          </List>
+        </Single>
+        <Single Name="HostParameterSet" Type="{abc12bfe-e34e-4b2c-a058-42c6e7e03a13}" Method="IArchivable">
+          <List2 Name="Params">
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">0</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                <Single Name="PositionId" Type="long">4285</Single>
+                <Single Name="EditorPositionId" Type="long">4286</Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Default" Type="string">DiagnosticInstance</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">0</Single>
+                <Single Name="Type" Type="string">__XWORD</Single>
+              </Single>
+              <Single Name="ParamType" Type="string">std:__XWORD</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">1</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                <Single Name="PositionId" Type="long">4103</Single>
+                <Single Name="EditorPositionId" Type="long">4104</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">Dummy1</Single>
+                  <Single Name="Default" Type="string">Dummy Parameter</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">Dummy1</Single>
+                  <Single Name="Default" Type="string">Dummy Parameter</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">1</Single>
+                <Single Name="Value" Type="string">0</Single>
+                <Single Name="Type" Type="string">DWORD</Single>
+                <Single Name="Default" Type="string">0</Single>
+              </Single>
+              <Single Name="ParamType" Type="string">std:DWORD</Single>
+              <Single Name="IndexInDevDesc" Type="long">0</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">16</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+              <Single Name="Download" Type="bool">False</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                <Single Name="PositionId" Type="long">4105</Single>
+                <Single Name="EditorPositionId" Type="long">4106</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">DialogSwitch</Single>
+                  <Single Name="Default" Type="string">Switch for dialogs</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">DialogSwitch</Single>
+                  <Single Name="Default" Type="string">Switch for dialogs</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">16</Single>
+                <Single Name="Value" Type="string">0</Single>
+                <Single Name="Type" Type="string">DWORD</Single>
+                <Single Name="Default" Type="string">0</Single>
+              </Single>
+              <Single Name="ParamType" Type="string">std:DWORD</Single>
+              <Single Name="IndexInDevDesc" Type="long">1</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">65536</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">4107</Single>
+                <Single Name="EditorPositionId" Type="long">4108</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">ModulTypeCode</Single>
+                  <Single Name="Default" Type="string">Modul Type Code</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">ModulTypeCode</Single>
+                  <Single Name="Default" Type="string">Modul Type Code</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">65536</Single>
+                <Single Name="Value" Type="string">8215</Single>
+                <Single Name="Type" Type="string">LWORD</Single>
+                <Single Name="Default" Type="string">8215</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">std:LWORD</Single>
+              <Single Name="IndexInDevDesc" Type="long">2</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">65616</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">4109</Single>
+                <Single Name="EditorPositionId" Type="long">4110</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NbrOfFunctionGroups</Single>
+                  <Single Name="Default" Type="string">Number of Function Groups</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NbrOfFunctionGroups</Single>
+                  <Single Name="Default" Type="string">Number of Function Groups</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">65616</Single>
+                <Single Name="Value" Type="string">1</Single>
+                <Single Name="Type" Type="string">WORD</Single>
+                <Single Name="Default" Type="string">1</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">1</Single>
+              <Single Name="ParamType" Type="string">std:WORD</Single>
+              <Single Name="IndexInDevDesc" Type="long">5</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">65617</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{87130527-d8a8-4a3f-a43d-fabaec05f356}" Method="IArchivable">
+                <Single Name="SubElements" Type="{45b6f676-61a0-4c78-a679-8c725851fa1e}" Method="IArchivable">
+                  <List2 Name="elements">
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4113</Single>
+                      <Single Name="EditorPositionId" Type="long">4114</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_LengthOfStruct</Single>
+                        <Single Name="Default" Type="string">Length of struct</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">LengthOfStruct</Single>
+                      <Single Name="Value" Type="string">28</Single>
+                      <Single Name="Type" Type="string">DWORD</Single>
+                      <Single Name="Default" Type="string">28</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4115</Single>
+                      <Single Name="EditorPositionId" Type="long">4116</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_CONFIGWRITEABLE</Single>
+                        <Single Name="Default" Type="string">Config Writeable</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">CONFIGWRITEABLE</Single>
+                      <Single Name="Value" Type="string">0</Single>
+                      <Single Name="Type" Type="string">WORD</Single>
+                      <Single Name="Default" Type="string">0</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4117</Single>
+                      <Single Name="EditorPositionId" Type="long">4118</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_CONFIGFG</Single>
+                        <Single Name="Default" Type="string">Config Function Group</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">CONFIGFG</Single>
+                      <Single Name="Value" Type="string">3</Single>
+                      <Single Name="Type" Type="string">WORD</Single>
+                      <Single Name="Default" Type="string">3</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4119</Single>
+                      <Single Name="EditorPositionId" Type="long">4120</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_IDN</Single>
+                        <Single Name="Default" Type="string">IDN</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">IDN</Single>
+                      <Single Name="Value" Type="string">16#050005DF</Single>
+                      <Single Name="Type" Type="string">DWORD</Single>
+                      <Single Name="Default" Type="string">16#5df</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4121</Single>
+                      <Single Name="EditorPositionId" Type="long">4122</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_OUTCHANNELNBR</Single>
+                        <Single Name="Default" Type="string">Numbers of Outchannels</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">OUTCHANNELNBR</Single>
+                      <Single Name="Value" Type="string">0</Single>
+                      <Single Name="Type" Type="string">WORD</Single>
+                      <Single Name="Default" Type="string">0</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4123</Single>
+                      <Single Name="EditorPositionId" Type="long">4124</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_OUTCHANNELWIDTH</Single>
+                        <Single Name="Default" Type="string">Width of one Outchannel</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">OUTCHANNELWIDTH</Single>
+                      <Single Name="Value" Type="string">0</Single>
+                      <Single Name="Type" Type="string">WORD</Single>
+                      <Single Name="Default" Type="string">0</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4125</Single>
+                      <Single Name="EditorPositionId" Type="long">4126</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_OUTSERCOSATTRIBUTE</Single>
+                        <Single Name="Default" Type="string">SercosAttribute Out</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">OUTSERCOSATTRIBUTE</Single>
+                      <Single Name="Value" Type="string">16#0</Single>
+                      <Single Name="Type" Type="string">DWORD</Single>
+                      <Single Name="Default" Type="string">16#0</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4127</Single>
+                      <Single Name="EditorPositionId" Type="long">4128</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_INCHANNELNBR</Single>
+                        <Single Name="Default" Type="string">Numbers of Inchannels</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">INCHANNELNBR</Single>
+                      <Single Name="Value" Type="string">0</Single>
+                      <Single Name="Type" Type="string">WORD</Single>
+                      <Single Name="Default" Type="string">0</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4129</Single>
+                      <Single Name="EditorPositionId" Type="long">4130</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_INCHANNELWIDTH</Single>
+                        <Single Name="Default" Type="string">Width of one Inchannel</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">INCHANNELWIDTH</Single>
+                      <Single Name="Value" Type="string">0</Single>
+                      <Single Name="Type" Type="string">WORD</Single>
+                      <Single Name="Default" Type="string">0</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4131</Single>
+                      <Single Name="EditorPositionId" Type="long">4132</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_INSERCOSATTRIBUTE</Single>
+                        <Single Name="Default" Type="string">SercosAttribute In</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">INSERCOSATTRIBUTE</Single>
+                      <Single Name="Value" Type="string">16#0</Single>
+                      <Single Name="Type" Type="string">DWORD</Single>
+                      <Single Name="Default" Type="string">16#0</Single>
+                    </Single>
+                  </List2>
+                </Single>
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">4111</Single>
+                <Single Name="EditorPositionId" Type="long">4112</Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">FunctionGroup0_0</Single>
+                  <Single Name="Default" Type="string">ModuleOk, StatusInput01</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">65617</Single>
+                <Single Name="TypeName" Type="string">StructInOutChannel</Single>
+                <Single Name="LmStructTypeGuid" Type="System.Guid">d4e3997e-5a59-59d3-a41a-90738acb28a6</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">1</Single>
+              <Single Name="ParamType" Type="string">localTypes:StructInOutChannel</Single>
+              <Single Name="IndexInDevDesc" Type="long">6</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">66897</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{87130527-d8a8-4a3f-a43d-fabaec05f356}" Method="IArchivable">
+                <Single Name="SubElements" Type="{45b6f676-61a0-4c78-a679-8c725851fa1e}" Method="IArchivable">
+                  <List2 Name="elements">
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4135</Single>
+                      <Single Name="EditorPositionId" Type="long">4136</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_LengthOfStruct</Single>
+                        <Single Name="Default" Type="string">Length of struct</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">LengthOfStruct</Single>
+                      <Single Name="Value" Type="string">70</Single>
+                      <Single Name="Type" Type="string">DWORD</Single>
+                      <Single Name="Default" Type="string">70</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4137</Single>
+                      <Single Name="EditorPositionId" Type="long">4138</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_CONFIGWRITEABLE</Single>
+                        <Single Name="Default" Type="string">Config Writeable</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">CONFIGWRITEABLE</Single>
+                      <Single Name="Value" Type="string">0</Single>
+                      <Single Name="Type" Type="string">WORD</Single>
+                      <Single Name="Default" Type="string">0</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4139</Single>
+                      <Single Name="EditorPositionId" Type="long">4140</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_CONFIGFG</Single>
+                        <Single Name="Default" Type="string">Config Function Group</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">CONFIGFG</Single>
+                      <Single Name="Value" Type="string">3</Single>
+                      <Single Name="Type" Type="string">WORD</Single>
+                      <Single Name="Default" Type="string">3</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4141</Single>
+                      <Single Name="EditorPositionId" Type="long">4142</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_IDN</Single>
+                        <Single Name="Default" Type="string">IDN</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">IDN</Single>
+                      <Single Name="Value" Type="string">16#050005DF</Single>
+                      <Single Name="Type" Type="string">DWORD</Single>
+                      <Single Name="Default" Type="string">16#5df</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4143</Single>
+                      <Single Name="EditorPositionId" Type="long">4144</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_Removable</Single>
+                        <Single Name="Default" Type="string">Function group removable</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">Removable</Single>
+                      <Single Name="Value" Type="string">True</Single>
+                      <Single Name="Type" Type="string">BOOL</Single>
+                      <Single Name="Default" Type="string">True</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4145</Single>
+                      <Single Name="EditorPositionId" Type="long">4146</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_Replace</Single>
+                        <Single Name="Default" Type="string">Function group replace</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">Replace</Single>
+                      <Single Name="Value" Type="string">False</Single>
+                      <Single Name="Type" Type="string">BOOL</Single>
+                      <Single Name="Default" Type="string">False</Single>
+                    </Single>
+                    <Single Type="{87130527-d8a8-4a3f-a43d-fabaec05f356}" Method="IArchivable">
+                      <Single Name="SubElements" Type="{45b6f676-61a0-4c78-a679-8c725851fa1e}" Method="IArchivable">
+                        <List2 Name="elements">
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4149</Single>
+                            <Single Name="EditorPositionId" Type="long">4150</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">InOutChannel_LengthOfStruct</Single>
+                              <Single Name="Default" Type="string">Length of struct</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">LengthOfStruct</Single>
+                            <Single Name="Value" Type="string">14</Single>
+                            <Single Name="Type" Type="string">DWORD</Single>
+                            <Single Name="Default" Type="string">14</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4151</Single>
+                            <Single Name="EditorPositionId" Type="long">4152</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">InOutChannel_IDN</Single>
+                              <Single Name="Default" Type="string">IDN</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">IDN</Single>
+                            <Single Name="Value" Type="string">16#00000000</Single>
+                            <Single Name="Type" Type="string">DWORD</Single>
+                            <Single Name="Default" Type="string">16#0</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4153</Single>
+                            <Single Name="EditorPositionId" Type="long">4154</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">CHANNELNBR</Single>
+                              <Single Name="Default" Type="string">Number of channels</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">CHANNELNBR</Single>
+                            <Single Name="Value" Type="string">0</Single>
+                            <Single Name="Type" Type="string">WORD</Single>
+                            <Single Name="Default" Type="string">0</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4155</Single>
+                            <Single Name="EditorPositionId" Type="long">4156</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">CHANNELWIDTH</Single>
+                              <Single Name="Default" Type="string">Width of channels</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">CHANNELWIDTH</Single>
+                            <Single Name="Value" Type="string">0</Single>
+                            <Single Name="Type" Type="string">WORD</Single>
+                            <Single Name="Default" Type="string">0</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4157</Single>
+                            <Single Name="EditorPositionId" Type="long">4158</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">ConfigurableAsCC</Single>
+                              <Single Name="Default" Type="string">Configurable as cross communication</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">ConfigurableAsCC</Single>
+                            <Single Name="Value" Type="string">False</Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">False</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4159</Single>
+                            <Single Name="EditorPositionId" Type="long">4160</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">ConfigurableOutsideContaine</Single>
+                              <Single Name="Default" Type="string">Configurable outside container</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">ConfigurableOutsideContaine</Single>
+                            <Single Name="Value" Type="string">False</Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">False</Single>
+                          </Single>
+                        </List2>
+                      </Single>
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4147</Single>
+                      <Single Name="EditorPositionId" Type="long">4148</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_PDOut</Single>
+                        <Single Name="Default" Type="string">Process data out</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">PDOut</Single>
+                      <Single Name="TypeName" Type="string">StructFunctionGroupData</Single>
+                      <Single Name="LmStructTypeGuid" Type="System.Guid">53a8e59c-5976-5078-9cb5-1ecae5447e21</Single>
+                    </Single>
+                    <Single Type="{87130527-d8a8-4a3f-a43d-fabaec05f356}" Method="IArchivable">
+                      <Single Name="SubElements" Type="{45b6f676-61a0-4c78-a679-8c725851fa1e}" Method="IArchivable">
+                        <List2 Name="elements">
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4163</Single>
+                            <Single Name="EditorPositionId" Type="long">4164</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">InOutChannel_LengthOfStruct</Single>
+                              <Single Name="Default" Type="string">Length of struct</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">LengthOfStruct</Single>
+                            <Single Name="Value" Type="string">14</Single>
+                            <Single Name="Type" Type="string">DWORD</Single>
+                            <Single Name="Default" Type="string">14</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4165</Single>
+                            <Single Name="EditorPositionId" Type="long">4166</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">InOutChannel_IDN</Single>
+                              <Single Name="Default" Type="string">IDN</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">IDN</Single>
+                            <Single Name="Value" Type="string">16#00000000</Single>
+                            <Single Name="Type" Type="string">DWORD</Single>
+                            <Single Name="Default" Type="string">16#0</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4167</Single>
+                            <Single Name="EditorPositionId" Type="long">4168</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">CHANNELNBR</Single>
+                              <Single Name="Default" Type="string">Number of channels</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">CHANNELNBR</Single>
+                            <Single Name="Value" Type="string">0</Single>
+                            <Single Name="Type" Type="string">WORD</Single>
+                            <Single Name="Default" Type="string">0</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4169</Single>
+                            <Single Name="EditorPositionId" Type="long">4170</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">CHANNELWIDTH</Single>
+                              <Single Name="Default" Type="string">Width of channels</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">CHANNELWIDTH</Single>
+                            <Single Name="Value" Type="string">0</Single>
+                            <Single Name="Type" Type="string">WORD</Single>
+                            <Single Name="Default" Type="string">0</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4171</Single>
+                            <Single Name="EditorPositionId" Type="long">4172</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">ConfigurableAsCC</Single>
+                              <Single Name="Default" Type="string">Configurable as cross communication</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">ConfigurableAsCC</Single>
+                            <Single Name="Value" Type="string">False</Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">False</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4173</Single>
+                            <Single Name="EditorPositionId" Type="long">4174</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">ConfigurableOutsideContaine</Single>
+                              <Single Name="Default" Type="string">Configurable outside container</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">ConfigurableOutsideContaine</Single>
+                            <Single Name="Value" Type="string">False</Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">False</Single>
+                          </Single>
+                        </List2>
+                      </Single>
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4161</Single>
+                      <Single Name="EditorPositionId" Type="long">4162</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_PDIn</Single>
+                        <Single Name="Default" Type="string">Process data in</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">PDIn</Single>
+                      <Single Name="TypeName" Type="string">StructFunctionGroupData</Single>
+                      <Single Name="LmStructTypeGuid" Type="System.Guid">d06cf9c6-502f-532e-a26e-0e009a2c96f9</Single>
+                    </Single>
+                    <Single Type="{87130527-d8a8-4a3f-a43d-fabaec05f356}" Method="IArchivable">
+                      <Single Name="SubElements" Type="{45b6f676-61a0-4c78-a679-8c725851fa1e}" Method="IArchivable">
+                        <List2 Name="elements">
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4177</Single>
+                            <Single Name="EditorPositionId" Type="long">4178</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">InOutChannel_LengthOfStruct</Single>
+                              <Single Name="Default" Type="string">Length of struct</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">LengthOfStruct</Single>
+                            <Single Name="Value" Type="string">14</Single>
+                            <Single Name="Type" Type="string">DWORD</Single>
+                            <Single Name="Default" Type="string">14</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4179</Single>
+                            <Single Name="EditorPositionId" Type="long">4180</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">InOutChannel_IDN</Single>
+                              <Single Name="Default" Type="string">IDN</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">IDN</Single>
+                            <Single Name="Value" Type="string">16#00000000</Single>
+                            <Single Name="Type" Type="string">DWORD</Single>
+                            <Single Name="Default" Type="string">16#0</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4181</Single>
+                            <Single Name="EditorPositionId" Type="long">4182</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">CHANNELNBR</Single>
+                              <Single Name="Default" Type="string">Number of channels</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">CHANNELNBR</Single>
+                            <Single Name="Value" Type="string">0</Single>
+                            <Single Name="Type" Type="string">WORD</Single>
+                            <Single Name="Default" Type="string">0</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4183</Single>
+                            <Single Name="EditorPositionId" Type="long">4184</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">CHANNELWIDTH</Single>
+                              <Single Name="Default" Type="string">Width of channels</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">CHANNELWIDTH</Single>
+                            <Single Name="Value" Type="string">0</Single>
+                            <Single Name="Type" Type="string">WORD</Single>
+                            <Single Name="Default" Type="string">0</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4185</Single>
+                            <Single Name="EditorPositionId" Type="long">4186</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">ConfigurableAsCC</Single>
+                              <Single Name="Default" Type="string">Configurable as cross communication</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">ConfigurableAsCC</Single>
+                            <Single Name="Value" Type="string">False</Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">False</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4187</Single>
+                            <Single Name="EditorPositionId" Type="long">4188</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">ConfigurableOutsideContaine</Single>
+                              <Single Name="Default" Type="string">Configurable outside container</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">ConfigurableOutsideContaine</Single>
+                            <Single Name="Value" Type="string">False</Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">False</Single>
+                          </Single>
+                        </List2>
+                      </Single>
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4175</Single>
+                      <Single Name="EditorPositionId" Type="long">4176</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_DiagOut</Single>
+                        <Single Name="Default" Type="string">Diag out</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">DiagOut</Single>
+                      <Single Name="TypeName" Type="string">StructFunctionGroupData</Single>
+                      <Single Name="LmStructTypeGuid" Type="System.Guid">1af2e1b5-66fd-5a27-ac25-791b7b488d78</Single>
+                    </Single>
+                    <Single Type="{87130527-d8a8-4a3f-a43d-fabaec05f356}" Method="IArchivable">
+                      <Single Name="SubElements" Type="{45b6f676-61a0-4c78-a679-8c725851fa1e}" Method="IArchivable">
+                        <List2 Name="elements">
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4191</Single>
+                            <Single Name="EditorPositionId" Type="long">4192</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">InOutChannel_LengthOfStruct</Single>
+                              <Single Name="Default" Type="string">Length of struct</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">LengthOfStruct</Single>
+                            <Single Name="Value" Type="string">14</Single>
+                            <Single Name="Type" Type="string">DWORD</Single>
+                            <Single Name="Default" Type="string">14</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4193</Single>
+                            <Single Name="EditorPositionId" Type="long">4194</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">InOutChannel_IDN</Single>
+                              <Single Name="Default" Type="string">IDN</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">IDN</Single>
+                            <Single Name="Value" Type="string">16#051105DF</Single>
+                            <Single Name="Type" Type="string">DWORD</Single>
+                            <Single Name="Default" Type="string">16#1105df</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4195</Single>
+                            <Single Name="EditorPositionId" Type="long">4196</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">CHANNELNBR</Single>
+                              <Single Name="Default" Type="string">Number of channels</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">CHANNELNBR</Single>
+                            <Single Name="Value" Type="string">2</Single>
+                            <Single Name="Type" Type="string">WORD</Single>
+                            <Single Name="Default" Type="string">2</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4197</Single>
+                            <Single Name="EditorPositionId" Type="long">4198</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">CHANNELWIDTH</Single>
+                              <Single Name="Default" Type="string">Width of channels</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">CHANNELWIDTH</Single>
+                            <Single Name="Value" Type="string">8</Single>
+                            <Single Name="Type" Type="string">WORD</Single>
+                            <Single Name="Default" Type="string">8</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4199</Single>
+                            <Single Name="EditorPositionId" Type="long">4200</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">ConfigurableAsCC</Single>
+                              <Single Name="Default" Type="string">Configurable as cross communication</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">ConfigurableAsCC</Single>
+                            <Single Name="Value" Type="string">True</Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">True</Single>
+                          </Single>
+                          <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4201</Single>
+                            <Single Name="EditorPositionId" Type="long">4202</Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">ConfigurableOutsideContaine</Single>
+                              <Single Name="Default" Type="string">Configurable outside container</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">ConfigurableOutsideContaine</Single>
+                            <Single Name="Value" Type="string">True</Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">True</Single>
+                          </Single>
+                        </List2>
+                      </Single>
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4189</Single>
+                      <Single Name="EditorPositionId" Type="long">4190</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">InOutChannel_DiagIn</Single>
+                        <Single Name="Default" Type="string">Diag in</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">DiagIn</Single>
+                      <Single Name="TypeName" Type="string">StructFunctionGroupData</Single>
+                      <Single Name="LmStructTypeGuid" Type="System.Guid">a838d956-9add-58ef-af49-71aed995ba7a</Single>
+                    </Single>
+                  </List2>
+                </Single>
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">4133</Single>
+                <Single Name="EditorPositionId" Type="long">4134</Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">FunctionGroup0_0</Single>
+                  <Single Name="Default" Type="string">ModuleOk, StatusInput01</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">66897</Single>
+                <Single Name="TypeName" Type="string">StructExtendedChannel</Single>
+                <Single Name="LmStructTypeGuid" Type="System.Guid">5f4a40a6-105c-57cc-a774-a7ffe379bafc</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">1</Single>
+              <Single Name="ParamType" Type="string">localTypes:StructExtendedChannel</Single>
+              <Single Name="IndexInDevDesc" Type="long">7</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">1048592</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="Download" Type="bool">False</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">4203</Single>
+                <Single Name="EditorPositionId" Type="long">4204</Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">MajorRevision</Single>
+                  <Single Name="Default" Type="string">MajorRevision</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">1048592</Single>
+                <Single Name="Value" Type="string">1</Single>
+                <Single Name="Type" Type="string">WORD</Single>
+                <Single Name="Default" Type="string">1</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">std:WORD</Single>
+              <Single Name="IndexInDevDesc" Type="long">3</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">1048593</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="Download" Type="bool">False</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">4205</Single>
+                <Single Name="EditorPositionId" Type="long">4206</Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">MinorRevision</Single>
+                  <Single Name="Default" Type="string">MinorRevision</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">1048593</Single>
+                <Single Name="Value" Type="string">4</Single>
+                <Single Name="Type" Type="string">WORD</Single>
+                <Single Name="Default" Type="string">4</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">std:WORD</Single>
+              <Single Name="IndexInDevDesc" Type="long">4</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">16777216</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">4207</Single>
+                <Single Name="EditorPositionId" Type="long">4208</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NumberOutputs</Single>
+                  <Single Name="Default" Type="string">Number of Output Channels</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NumberOutputs</Single>
+                  <Single Name="Default" Type="string">Number of Output Channels</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">16777216</Single>
+                <Single Name="Value" Type="string">0</Single>
+                <Single Name="Type" Type="string">DWORD</Single>
+                <Single Name="Default" Type="string">0</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">2</Single>
+              <Single Name="ParamType" Type="string">std:DWORD</Single>
+              <Single Name="IndexInDevDesc" Type="long">16</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">33554432</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">4209</Single>
+                <Single Name="EditorPositionId" Type="long">4210</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NumberInputs</Single>
+                  <Single Name="Default" Type="string">Number of Input Channels</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NumberInputs</Single>
+                  <Single Name="Default" Type="string">Number of Input Channels</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">33554432</Single>
+                <Single Name="Value" Type="string">1</Single>
+                <Single Name="Type" Type="string">DWORD</Single>
+                <Single Name="Default" Type="string">1</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">2</Single>
+              <Single Name="ParamType" Type="string">std:DWORD</Single>
+              <Single Name="IndexInDevDesc" Type="long">15</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">33554433</Single>
+              <Single Name="ChannelType" Type="{abf9b454-3972-4b82-88a2-feef15a02f10}">Input</Single>
+              <Single Name="DalaElement" Type="{87130527-d8a8-4a3f-a43d-fabaec05f356}" Method="IArchivable">
+                <Single Name="SubElements" Type="{45b6f676-61a0-4c78-a679-8c725851fa1e}" Method="IArchivable">
+                  <List2 Name="elements">
+                    <Single Type="{bd387d12-7a68-42ff-9fa4-1e4e26e0dc37}" Method="IArchivable">
+                      <Single Name="SubElements" Type="{45b6f676-61a0-4c78-a679-8c725851fa1e}" Method="IArchivable">
+                        <List2 Name="elements">
+                          <Single Type="{1944b378-8867-41f4-b1f4-6e5b1e6547ba}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4215</Single>
+                            <Single Name="EditorPositionId" Type="long">4216</Single>
+                            <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">ModuleOKDCOK</Single>
+                              <Single Name="Default" Type="string">TM5 Link power supply voltage range: 0 ... invalid, 1 ... valid</Single>
+                            </Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">Bit0ModuleOK</Single>
+                              <Single Name="Default" Type="string">TM5LinkDcOk</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">Bit0</Single>
+                            <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                              <Null Name="FilterFlags" />
+                              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">ModuleOKDCOK</Single>
+                                <Single Name="Default" Type="string">TM5 Link power supply voltage range: 0 ... invalid, 1 ... valid</Single>
+                              </Single>
+                              <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">Bit0ModuleOK</Single>
+                                <Single Name="Default" Type="string">TM5LinkDcOk</Single>
+                              </Single>
+                              <Single Name="Identifier" Type="string">Bit0</Single>
+                              <Single Name="Value" Type="string">FALSE</Single>
+                              <Single Name="Type" Type="string">BOOL</Single>
+                              <Single Name="Default" Type="string">FALSE</Single>
+                            </Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">FALSE</Single>
+                          </Single>
+                          <Single Type="{1944b378-8867-41f4-b1f4-6e5b1e6547ba}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4217</Single>
+                            <Single Name="EditorPositionId" Type="long">4218</Single>
+                            <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">reserved</Single>
+                              <Single Name="Default" Type="string">reserved</Single>
+                            </Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">reserved</Single>
+                              <Single Name="Default" Type="string">reserved</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">Bit1</Single>
+                            <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                              <Null Name="FilterFlags" />
+                              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">reserved</Single>
+                                <Single Name="Default" Type="string">reserved</Single>
+                              </Single>
+                              <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">reserved</Single>
+                                <Single Name="Default" Type="string">reserved</Single>
+                              </Single>
+                              <Single Name="Identifier" Type="string">Bit1</Single>
+                              <Single Name="Value" Type="string">FALSE</Single>
+                              <Single Name="Type" Type="string">BOOL</Single>
+                              <Single Name="Default" Type="string">FALSE</Single>
+                            </Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">FALSE</Single>
+                          </Single>
+                          <Single Type="{1944b378-8867-41f4-b1f4-6e5b1e6547ba}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4219</Single>
+                            <Single Name="EditorPositionId" Type="long">4220</Single>
+                            <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">ModuleOKTM5</Single>
+                              <Single Name="Default" Type="string">TM5 Bus 0 ... not Ok, 1 ... OK</Single>
+                            </Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">Bit2ModuleOK</Single>
+                              <Single Name="Default" Type="string">NetworkOk</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">Bit2</Single>
+                            <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                              <Null Name="FilterFlags" />
+                              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">ModuleOKTM5</Single>
+                                <Single Name="Default" Type="string">TM5 Bus 0 ... not Ok, 1 ... OK</Single>
+                              </Single>
+                              <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">Bit2ModuleOK</Single>
+                                <Single Name="Default" Type="string">NetworkOk</Single>
+                              </Single>
+                              <Single Name="Identifier" Type="string">Bit2</Single>
+                              <Single Name="Value" Type="string">FALSE</Single>
+                              <Single Name="Type" Type="string">BOOL</Single>
+                              <Single Name="Default" Type="string">FALSE</Single>
+                            </Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">FALSE</Single>
+                          </Single>
+                          <Single Type="{1944b378-8867-41f4-b1f4-6e5b1e6547ba}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4221</Single>
+                            <Single Name="EditorPositionId" Type="long">4222</Single>
+                            <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">ModuleOKDataValid</Single>
+                              <Single Name="Default" Type="string">0 ... valid, 1 ... invalid</Single>
+                            </Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">Bit3ModuleOK</Single>
+                              <Single Name="Default" Type="string">I/O Data valid</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">Bit3</Single>
+                            <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                              <Null Name="FilterFlags" />
+                              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">ModuleOKDataValid</Single>
+                                <Single Name="Default" Type="string">0 ... valid, 1 ... invalid</Single>
+                              </Single>
+                              <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">Bit3ModuleOK</Single>
+                                <Single Name="Default" Type="string">I/O Data valid</Single>
+                              </Single>
+                              <Single Name="Identifier" Type="string">Bit3</Single>
+                              <Single Name="Value" Type="string">FALSE</Single>
+                              <Single Name="Type" Type="string">BOOL</Single>
+                              <Single Name="Default" Type="string">FALSE</Single>
+                            </Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">FALSE</Single>
+                          </Single>
+                          <Single Type="{1944b378-8867-41f4-b1f4-6e5b1e6547ba}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4223</Single>
+                            <Single Name="EditorPositionId" Type="long">4224</Single>
+                            <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">reserved</Single>
+                              <Single Name="Default" Type="string">reserved</Single>
+                            </Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">reserved</Single>
+                              <Single Name="Default" Type="string">reserved</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">Bit4</Single>
+                            <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                              <Null Name="FilterFlags" />
+                              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">reserved</Single>
+                                <Single Name="Default" Type="string">reserved</Single>
+                              </Single>
+                              <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">reserved</Single>
+                                <Single Name="Default" Type="string">reserved</Single>
+                              </Single>
+                              <Single Name="Identifier" Type="string">Bit4</Single>
+                              <Single Name="Value" Type="string">FALSE</Single>
+                              <Single Name="Type" Type="string">BOOL</Single>
+                              <Single Name="Default" Type="string">FALSE</Single>
+                            </Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">FALSE</Single>
+                          </Single>
+                          <Single Type="{1944b378-8867-41f4-b1f4-6e5b1e6547ba}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4225</Single>
+                            <Single Name="EditorPositionId" Type="long">4226</Single>
+                            <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">reserved</Single>
+                              <Single Name="Default" Type="string">reserved</Single>
+                            </Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">reserved</Single>
+                              <Single Name="Default" Type="string">reserved</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">Bit5</Single>
+                            <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                              <Null Name="FilterFlags" />
+                              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">reserved</Single>
+                                <Single Name="Default" Type="string">reserved</Single>
+                              </Single>
+                              <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">reserved</Single>
+                                <Single Name="Default" Type="string">reserved</Single>
+                              </Single>
+                              <Single Name="Identifier" Type="string">Bit5</Single>
+                              <Single Name="Value" Type="string">FALSE</Single>
+                              <Single Name="Type" Type="string">BOOL</Single>
+                              <Single Name="Default" Type="string">FALSE</Single>
+                            </Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">FALSE</Single>
+                          </Single>
+                          <Single Type="{1944b378-8867-41f4-b1f4-6e5b1e6547ba}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4227</Single>
+                            <Single Name="EditorPositionId" Type="long">4228</Single>
+                            <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">reserved</Single>
+                              <Single Name="Default" Type="string">reserved</Single>
+                            </Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">reserved</Single>
+                              <Single Name="Default" Type="string">reserved</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">Bit6</Single>
+                            <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                              <Null Name="FilterFlags" />
+                              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">reserved</Single>
+                                <Single Name="Default" Type="string">reserved</Single>
+                              </Single>
+                              <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">reserved</Single>
+                                <Single Name="Default" Type="string">reserved</Single>
+                              </Single>
+                              <Single Name="Identifier" Type="string">Bit6</Single>
+                              <Single Name="Value" Type="string">FALSE</Single>
+                              <Single Name="Type" Type="string">BOOL</Single>
+                              <Single Name="Default" Type="string">FALSE</Single>
+                            </Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">FALSE</Single>
+                          </Single>
+                          <Single Type="{1944b378-8867-41f4-b1f4-6e5b1e6547ba}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4229</Single>
+                            <Single Name="EditorPositionId" Type="long">4230</Single>
+                            <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">reserved</Single>
+                              <Single Name="Default" Type="string">reserved</Single>
+                            </Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">reserved</Single>
+                              <Single Name="Default" Type="string">reserved</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">Bit7</Single>
+                            <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                              <Null Name="FilterFlags" />
+                              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">reserved</Single>
+                                <Single Name="Default" Type="string">reserved</Single>
+                              </Single>
+                              <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">reserved</Single>
+                                <Single Name="Default" Type="string">reserved</Single>
+                              </Single>
+                              <Single Name="Identifier" Type="string">Bit7</Single>
+                              <Single Name="Value" Type="string">FALSE</Single>
+                              <Single Name="Type" Type="string">BOOL</Single>
+                              <Single Name="Default" Type="string">FALSE</Single>
+                            </Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">FALSE</Single>
+                          </Single>
+                        </List2>
+                      </Single>
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4213</Single>
+                      <Single Name="EditorPositionId" Type="long">4214</Single>
+                      <Single Name="IoMapping" Type="{d6d934cf-5ec0-42c3-b628-2a7aea7d364c}" Method="IArchivable">
+                        <Single Name="Mappings" Type="{8a62c05c-4fee-4b4a-8600-a677aedc92c7}" Method="IArchivable">
+                          <List2 Name="Mappings">
+                            <Single Type="{47edf8ea-3f84-452c-b998-e18f878578d3}" Method="IArchivable">
+                              <Single Name="Id" Type="long">4213</Single>
+                              <Single Name="CreateVariable" Type="bool">True</Single>
+                              <Single Name="Variable" Type="string">ibTM5SPS2F_ModuleOK</Single>
+                            </Single>
+                          </List2>
+                        </Single>
+                      </Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">CahnnelOK</Single>
+                        <Single Name="Default" Type="string">ModuleOK</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">Ident_DiagIn_0</Single>
+                      <Single Name="BaseType" Type="string">BYTE</Single>
+                    </Single>
+                    <Single Type="{bd387d12-7a68-42ff-9fa4-1e4e26e0dc37}" Method="IArchivable">
+                      <Single Name="SubElements" Type="{45b6f676-61a0-4c78-a679-8c725851fa1e}" Method="IArchivable">
+                        <List2 Name="elements">
+                          <Single Type="{1944b378-8867-41f4-b1f4-6e5b1e6547ba}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4233</Single>
+                            <Single Name="EditorPositionId" Type="long">4234</Single>
+                            <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">Bit0StatusInputDesc</Single>
+                              <Single Name="Default" Type="string">BusPowerSupplyWarning</Single>
+                            </Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">Bit0StatusInput</Single>
+                              <Single Name="Default" Type="string">Buspowersupplywarning</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">Bit0</Single>
+                            <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                              <Null Name="FilterFlags" />
+                              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">Bit0StatusInputDesc</Single>
+                                <Single Name="Default" Type="string">BusPowerSupplyWarning</Single>
+                              </Single>
+                              <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">Bit0StatusInput</Single>
+                                <Single Name="Default" Type="string">Buspowersupplywarning</Single>
+                              </Single>
+                              <Single Name="Identifier" Type="string">Bit0</Single>
+                              <Single Name="Value" Type="string">FALSE</Single>
+                              <Single Name="Type" Type="string">BOOL</Single>
+                              <Single Name="Default" Type="string">FALSE</Single>
+                            </Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">FALSE</Single>
+                          </Single>
+                          <Single Type="{1944b378-8867-41f4-b1f4-6e5b1e6547ba}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4235</Single>
+                            <Single Name="EditorPositionId" Type="long">4236</Single>
+                            <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">reserved</Single>
+                              <Single Name="Default" Type="string">reserved</Single>
+                            </Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">Bit1StatusInput</Single>
+                              <Single Name="Default" Type="string">reserved</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">Bit1</Single>
+                            <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                              <Null Name="FilterFlags" />
+                              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">reserved</Single>
+                                <Single Name="Default" Type="string">reserved</Single>
+                              </Single>
+                              <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">Bit1StatusInput</Single>
+                                <Single Name="Default" Type="string">reserved</Single>
+                              </Single>
+                              <Single Name="Identifier" Type="string">Bit1</Single>
+                              <Single Name="Value" Type="string">FALSE</Single>
+                              <Single Name="Type" Type="string">BOOL</Single>
+                              <Single Name="Default" Type="string">FALSE</Single>
+                            </Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">FALSE</Single>
+                          </Single>
+                          <Single Type="{1944b378-8867-41f4-b1f4-6e5b1e6547ba}" Method="IArchivable">
+                            <Null Name="FilterFlags" />
+                            <Single Name="PositionId" Type="long">4237</Single>
+                            <Single Name="EditorPositionId" Type="long">4238</Single>
+                            <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">Bit2StatusInputDesc</Single>
+                              <Single Name="Default" Type="string">IOPowerSupplyWarning</Single>
+                            </Single>
+                            <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                              <Single Name="Namespace" Type="string">local</Single>
+                              <Single Name="Identifier" Type="string">Bit2StatusInput</Single>
+                              <Single Name="Default" Type="string">I/Opowersupplywarning</Single>
+                            </Single>
+                            <Single Name="Identifier" Type="string">Bit2</Single>
+                            <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                              <Null Name="FilterFlags" />
+                              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">Bit2StatusInputDesc</Single>
+                                <Single Name="Default" Type="string">IOPowerSupplyWarning</Single>
+                              </Single>
+                              <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                                <Single Name="Namespace" Type="string">local</Single>
+                                <Single Name="Identifier" Type="string">Bit2StatusInput</Single>
+                                <Single Name="Default" Type="string">I/Opowersupplywarning</Single>
+                              </Single>
+                              <Single Name="Identifier" Type="string">Bit2</Single>
+                              <Single Name="Value" Type="string">FALSE</Single>
+                              <Single Name="Type" Type="string">BOOL</Single>
+                              <Single Name="Default" Type="string">FALSE</Single>
+                            </Single>
+                            <Single Name="Type" Type="string">BOOL</Single>
+                            <Single Name="Default" Type="string">FALSE</Single>
+                            <Single Name="Value" Type="string">FALSE</Single>
+                          </Single>
+                        </List2>
+                      </Single>
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4231</Single>
+                      <Single Name="EditorPositionId" Type="long">4232</Single>
+                      <Single Name="IoMapping" Type="{d6d934cf-5ec0-42c3-b628-2a7aea7d364c}" Method="IArchivable">
+                        <Single Name="Mappings" Type="{8a62c05c-4fee-4b4a-8600-a677aedc92c7}" Method="IArchivable">
+                          <List2 Name="Mappings">
+                            <Single Type="{47edf8ea-3f84-452c-b998-e18f878578d3}" Method="IArchivable">
+                              <Single Name="Id" Type="long">4231</Single>
+                              <Single Name="CreateVariable" Type="bool">True</Single>
+                              <Single Name="Variable" Type="string">ibTM5SPS2F_Status</Single>
+                            </Single>
+                          </List2>
+                        </Single>
+                      </Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">StatusInput1</Single>
+                        <Single Name="Default" Type="string">Status</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">Ident_DiagIn_1</Single>
+                      <Single Name="BaseType" Type="string">BYTE</Single>
+                    </Single>
+                  </List2>
+                </Single>
+                <Null Name="FilterFlags" />
+                <Single Name="PositionId" Type="long">4211</Single>
+                <Single Name="EditorPositionId" Type="long">4212</Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">ModuleOK</Single>
+                  <Single Name="Default" Type="string">ModuleOK</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">33554433</Single>
+                <Single Name="TypeName" Type="string">TFunctionGroupDiagIn_0_0</Single>
+                <Single Name="LmStructTypeGuid" Type="System.Guid">403db858-40f8-5197-bc46-c75d695f1f85</Single>
+              </Single>
+              <Single Name="ParamType" Type="string">localTypes:TFunctionGroupDiagIn_0_0</Single>
+              <Single Name="IndexInDevDesc" Type="long">8</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">268435456</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">4239</Single>
+                <Single Name="EditorPositionId" Type="long">4240</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NumberParamsPhase2</Single>
+                  <Single Name="Default" Type="string">Number of Parameters For Phase 2</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NumberParamsPhase2</Single>
+                  <Single Name="Default" Type="string">Number of Parameters For Phase 2</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">268435456</Single>
+                <Single Name="Value" Type="string">1</Single>
+                <Single Name="Type" Type="string">DWORD</Single>
+                <Single Name="Default" Type="string">1</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">3</Single>
+              <Single Name="ParamType" Type="string">std:DWORD</Single>
+              <Single Name="IndexInDevDesc" Type="long">17</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">268435457</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{87130527-d8a8-4a3f-a43d-fabaec05f356}" Method="IArchivable">
+                <Single Name="SubElements" Type="{45b6f676-61a0-4c78-a679-8c725851fa1e}" Method="IArchivable">
+                  <List2 Name="elements">
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4243</Single>
+                      <Single Name="EditorPositionId" Type="long">4244</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">SercosParameter_LengthOfStruct</Single>
+                        <Single Name="Default" Type="string">Length of struct</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">LengthOfStruct</Single>
+                      <Single Name="Value" Type="string">14</Single>
+                      <Single Name="Type" Type="string">DWORD</Single>
+                      <Single Name="Default" Type="string">14</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4245</Single>
+                      <Single Name="EditorPositionId" Type="long">4246</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">SercosParameter_IDN</Single>
+                        <Single Name="Default" Type="string">IDN</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">IDN</Single>
+                      <Single Name="Value" Type="string">16#051405DF</Single>
+                      <Single Name="Type" Type="string">DWORD</Single>
+                      <Single Name="Default" Type="string">16#1405df</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4247</Single>
+                      <Single Name="EditorPositionId" Type="long">4248</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">SercosParameter_Size</Single>
+                        <Single Name="Default" Type="string">Size in Bytes</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">Size</Single>
+                      <Single Name="Value" Type="string">19</Single>
+                      <Single Name="Type" Type="string">DWORD</Single>
+                      <Single Name="Default" Type="string">19</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4249</Single>
+                      <Single Name="EditorPositionId" Type="long">4250</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">SercosParameter_AbortIfError</Single>
+                        <Single Name="Default" Type="string">Abort if error</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">AbortIfError</Single>
+                      <Single Name="Value" Type="string">FALSE</Single>
+                      <Single Name="Type" Type="string">BOOL</Single>
+                      <Single Name="Default" Type="string">FALSE</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4251</Single>
+                      <Single Name="EditorPositionId" Type="long">4252</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">SercosParameter_JumpToLine</Single>
+                        <Single Name="Default" Type="string">Jump to line if error</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">JumpToLine</Single>
+                      <Single Name="Value" Type="string">FALSE</Single>
+                      <Single Name="Type" Type="string">BOOL</Single>
+                      <Single Name="Default" Type="string">FALSE</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4253</Single>
+                      <Single Name="EditorPositionId" Type="long">4254</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">SercosParameter_Line</Single>
+                        <Single Name="Default" Type="string">Line</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">Line</Single>
+                      <Single Name="Value" Type="string">0</Single>
+                      <Single Name="Type" Type="string">UINT</Single>
+                      <Single Name="Default" Type="string">0</Single>
+                    </Single>
+                    <Single Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                      <Null Name="FilterFlags" />
+                      <Single Name="PositionId" Type="long">4255</Single>
+                      <Single Name="EditorPositionId" Type="long">4256</Single>
+                      <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                        <Single Name="Namespace" Type="string">local</Single>
+                        <Single Name="Identifier" Type="string">SercosParameter_SercosAttribute</Single>
+                        <Single Name="Default" Type="string">SercosAttribute</Single>
+                      </Single>
+                      <Single Name="Identifier" Type="string">SercosAttribute</Single>
+                      <Single Name="Value" Type="string">16#340001</Single>
+                      <Single Name="Type" Type="string">DWORD</Single>
+                      <Single Name="Default" Type="string">16#340001</Single>
+                    </Single>
+                  </List2>
+                </Single>
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">4241</Single>
+                <Single Name="EditorPositionId" Type="long">4242</Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">paramPhase2_ModuleOk_StatusInput01_0</Single>
+                  <Single Name="Default" Type="string">PropritaryParameterSet_S-0-1503.0.20</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">268435457</Single>
+                <Single Name="TypeName" Type="string">StructSercosParameter</Single>
+                <Single Name="LmStructTypeGuid" Type="System.Guid">eb229ec7-d8b7-5d35-b53f-459a72956215</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">3</Single>
+              <Single Name="ParamType" Type="string">localTypes:StructSercosParameter</Single>
+              <Single Name="IndexInDevDesc" Type="long">18</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">268435458</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="PositionId" Type="long">4257</Single>
+                <Single Name="EditorPositionId" Type="long">4258</Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">paramPhase2_ModuleOk_StatusInput01_0</Single>
+                  <Single Name="Default" Type="string">PropritaryParameterSet_S-0-1503.0.20</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">268435458</Single>
+                <Single Name="Value" Type="string">[16#02,16#00,16#00,16#17,16#20,16#00,16#02,16#12,16#FF,16#FF,16#01,16#02,16#02,16#02,16#01,16#00,16#01,16#02,16#02]</Single>
+                <Single Name="Type" Type="string">ARRAY [0..18] OF BYTE</Single>
+                <Single Name="Default" Type="string">[16#02,16#00,16#00,16#17,16#20,16#00,16#02,16#12,16#FF,16#FF,16#01,16#02,16#02,16#02,16#01,16#00,16#01,16#02,16#02]</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">3</Single>
+              <Single Name="ParamType" Type="string">std:ARRAY [0..18] OF BYTE</Single>
+              <Single Name="IndexInDevDesc" Type="long">19</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">268439552</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">4259</Single>
+                <Single Name="EditorPositionId" Type="long">4260</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NumberParamsPhase3</Single>
+                  <Single Name="Default" Type="string">Number of Parameters For Phase 3</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NumberParamsPhase3</Single>
+                  <Single Name="Default" Type="string">Number of Parameters For Phase 3</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">268439552</Single>
+                <Single Name="Value" Type="string">0</Single>
+                <Single Name="Type" Type="string">DWORD</Single>
+                <Single Name="Default" Type="string">0</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">4</Single>
+              <Single Name="ParamType" Type="string">std:DWORD</Single>
+              <Single Name="IndexInDevDesc" Type="long">20</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">268443648</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">4261</Single>
+                <Single Name="EditorPositionId" Type="long">4262</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NumberParamsPhase4</Single>
+                  <Single Name="Default" Type="string">Number of Parameters For Phase 4</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NumberParamsPhase4</Single>
+                  <Single Name="Default" Type="string">Number of Parameters For Phase 4</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">268443648</Single>
+                <Single Name="Value" Type="string">0</Single>
+                <Single Name="Type" Type="string">DWORD</Single>
+                <Single Name="Default" Type="string">0</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">5</Single>
+              <Single Name="ParamType" Type="string">std:DWORD</Single>
+              <Single Name="IndexInDevDesc" Type="long">21</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">536870912</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="Download" Type="bool">False</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">4263</Single>
+                <Single Name="EditorPositionId" Type="long">4264</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NumberOfAvailabeParams</Single>
+                  <Single Name="Default" Type="string">Number of available Parameters</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NumberOfAvailabeParams</Single>
+                  <Single Name="Default" Type="string">Number of available Parameters</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">536870912</Single>
+                <Single Name="Value" Type="string">0</Single>
+                <Single Name="Type" Type="string">DWORD</Single>
+                <Single Name="Default" Type="string">0</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">6</Single>
+              <Single Name="ParamType" Type="string">std:DWORD</Single>
+              <Single Name="IndexInDevDesc" Type="long">22</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">536936448</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">4265</Single>
+                <Single Name="EditorPositionId" Type="long">4266</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NumberOfCIPParams</Single>
+                  <Single Name="Default" Type="string">Number of CIP Parameters</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">NumberOfCIPParams</Single>
+                  <Single Name="Default" Type="string">Number of CIP Parameters</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">536936448</Single>
+                <Single Name="Value" Type="string">0</Single>
+                <Single Name="Type" Type="string">DWORD</Single>
+                <Single Name="Default" Type="string">0</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">7</Single>
+              <Single Name="ParamType" Type="string">std:DWORD</Single>
+              <Single Name="IndexInDevDesc" Type="long">23</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">2147483904</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">4267</Single>
+                <Single Name="EditorPositionId" Type="long">4268</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">I/Opowersupplywarning</Single>
+                  <Single Name="Default" Type="string">I/Opowersupplywarning</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">I/Opowersupplywarning</Single>
+                  <Single Name="Default" Type="string">I/Opowersupplywarning</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">2147483904</Single>
+                <Single Name="Value" Type="string">10</Single>
+                <Single Name="Type" Type="string">DWORD</Single>
+                <Single Name="Default" Type="string">10</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">8</Single>
+              <Single Name="ParamType" Type="string">std:DWORD</Single>
+              <Single Name="IndexInDevDesc" Type="long">24</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">2415919104</Single>
+              <Single Name="Download" Type="bool">False</Single>
+              <Single Name="DalaElement" Type="{4322e2a3-55e5-4e47-9fcd-b70eb1e6bfee}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="PositionId" Type="long">4269</Single>
+                <Single Name="EditorPositionId" Type="long">4270</Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">localStrings</Single>
+                  <Single Name="Identifier" Type="string">TM5SPS2F.BusBase.Name</Single>
+                  <Single Name="Default" Type="string">Bus base</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">2415919104</Single>
+                <Single Name="LmEnumTypeGuid" Type="System.Guid">b6428cf4-db08-5048-b584-804acaeffa6d</Single>
+                <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                  <Null Name="FilterFlags" />
+                  <Single Name="PositionId" Type="long">4269</Single>
+                  <Single Name="EditorPositionId" Type="long">4270</Single>
+                  <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">localStrings</Single>
+                    <Single Name="Identifier" Type="string">TM5SPS2F.BusBase.Name</Single>
+                    <Single Name="Default" Type="string">Bus base</Single>
+                  </Single>
+                  <Single Name="Identifier" Type="string">2415919104</Single>
+                  <Single Name="Value" Type="string">01</Single>
+                  <Single Name="Type" Type="string">BYTE</Single>
+                  <Single Name="Default" Type="string">01</Single>
+                </Single>
+                <Array Name="Values" Type="{b955cc99-aa13-473b-b43f-7c76a865c138}">
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">local</Single>
+                      <Single Name="Identifier" Type="string">dummy</Single>
+                      <Single Name="Default" Type="string">TM5ACBM01R</Single>
+                    </Single>
+                    <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable" />
+                    <Single Name="Identifier" Type="string">TM5ACBM01R</Single>
+                    <Single Name="Value" Type="string">01</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">local</Single>
+                      <Single Name="Identifier" Type="string">dummy</Single>
+                      <Single Name="Default" Type="string">TM5ACBM05R</Single>
+                    </Single>
+                    <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable" />
+                    <Single Name="Identifier" Type="string">TM5ACBM05R</Single>
+                    <Single Name="Value" Type="string">05</Single>
+                  </Single>
+                </Array>
+              </Single>
+              <Single Name="ParamType" Type="string">localTypes:TM5SPS2F.EnumBusBase</Single>
+              <Single Name="IndexInDevDesc" Type="long">9</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">2415919106</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+              <Single Name="Download" Type="bool">False</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                <Single Name="PositionId" Type="long">4271</Single>
+                <Single Name="EditorPositionId" Type="long">4272</Single>
+                <Single Name="Unit" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">dummy</Single>
+                  <Single Name="Default" Type="string">mA</Single>
+                </Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">dummy</Single>
+                  <Single Name="Default" Type="string">24V I/O segment external current on TM5 power supply bus</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">dummy</Single>
+                  <Single Name="Default" Type="string">24V I/O segment external current</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">2415919106</Single>
+                <Single Name="Value" Type="string">0</Single>
+                <Single Name="Type" Type="string">UINT</Single>
+                <Single Name="Default" Type="string">0</Single>
+              </Single>
+              <Single Name="ParamType" Type="string">std:UINT</Single>
+              <Single Name="IndexInDevDesc" Type="long">10</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">2415919107</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+              <Single Name="Download" Type="bool">False</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                <Single Name="PositionId" Type="long">4273</Single>
+                <Single Name="EditorPositionId" Type="long">4274</Single>
+                <Single Name="Unit" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">dummy</Single>
+                  <Single Name="Default" Type="string">mA</Single>
+                </Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">dummy</Single>
+                  <Single Name="Default" Type="string">Current provided on TM5 power bus</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">dummy</Single>
+                  <Single Name="Default" Type="string">Current provided on TM5 power bus</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">2415919107</Single>
+                <Single Name="Value" Type="string">1136</Single>
+                <Single Name="Type" Type="string">UINT</Single>
+                <Single Name="Default" Type="string">1136</Single>
+              </Single>
+              <Single Name="ParamType" Type="string">std:UINT</Single>
+              <Single Name="IndexInDevDesc" Type="long">11</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">2415919108</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+              <Single Name="Download" Type="bool">False</Single>
+              <Single Name="DalaElement" Type="{c2659c15-b6d3-41a4-88b2-50a445913e2e}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                <Single Name="PositionId" Type="long">4275</Single>
+                <Single Name="EditorPositionId" Type="long">4276</Single>
+                <Single Name="Unit" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">localStrings</Single>
+                  <Single Name="Identifier" Type="string">TM5SPS2F.CurrentProvided.Unit</Single>
+                  <Single Name="Default" Type="string">mA</Single>
+                </Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">localStrings</Single>
+                  <Single Name="Identifier" Type="string">TM5SPS2F.CurrentProvided.Description</Single>
+                  <Single Name="Default" Type="string">24V I/O segment power supply</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">localStrings</Single>
+                  <Single Name="Identifier" Type="string">TM5SPS2F.CurrentProvided.Name</Single>
+                  <Single Name="Default" Type="string">Current provided on 24V I/O segment</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">2415919108</Single>
+                <Single Name="Min" Type="string">0</Single>
+                <Single Name="Max" Type="string">6300</Single>
+                <Single Name="SimpleType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                  <Null Name="FilterFlags" />
+                  <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                  <Single Name="Unit" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">localStrings</Single>
+                    <Single Name="Identifier" Type="string">TM5SPS2F.CurrentProvided.Unit</Single>
+                    <Single Name="Default" Type="string">mA</Single>
+                  </Single>
+                  <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">localStrings</Single>
+                    <Single Name="Identifier" Type="string">TM5SPS2F.CurrentProvided.Description</Single>
+                    <Single Name="Default" Type="string">24V I/O segment power supply</Single>
+                  </Single>
+                  <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">localStrings</Single>
+                    <Single Name="Identifier" Type="string">TM5SPS2F.CurrentProvided.Name</Single>
+                    <Single Name="Default" Type="string">Current provided on 24V I/O segment</Single>
+                  </Single>
+                  <Single Name="Identifier" Type="string">2415919108</Single>
+                  <Single Name="Value" Type="string">6300</Single>
+                  <Single Name="Type" Type="string">UINT</Single>
+                  <Single Name="Default" Type="string">6300</Single>
+                </Single>
+              </Single>
+              <Single Name="ParamType" Type="string">localTypes:TM5SPS2F.RangeSupply</Single>
+              <Single Name="IndexInDevDesc" Type="long">12</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">2415919109</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+              <Single Name="Download" Type="bool">False</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                <Single Name="PositionId" Type="long">4277</Single>
+                <Single Name="EditorPositionId" Type="long">4278</Single>
+                <Single Name="Unit" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">dummy</Single>
+                  <Single Name="Default" Type="string">mA</Single>
+                </Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">dummy</Single>
+                  <Single Name="Default" Type="string">TM5 power bus internal current</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">dummy</Single>
+                  <Single Name="Default" Type="string">TM5 power bus internal current</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">2415919109</Single>
+                <Single Name="Value" Type="string">0</Single>
+                <Single Name="Type" Type="string">UINT</Single>
+                <Single Name="Default" Type="string">0</Single>
+              </Single>
+              <Single Name="ParamType" Type="string">std:UINT</Single>
+              <Single Name="IndexInDevDesc" Type="long">13</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">2415919110</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+              <Single Name="Download" Type="bool">False</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Null Name="FilterFlags" />
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                <Single Name="PositionId" Type="long">4279</Single>
+                <Single Name="EditorPositionId" Type="long">4280</Single>
+                <Single Name="Unit" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">dummy</Single>
+                  <Single Name="Default" Type="string">mA</Single>
+                </Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">dummy</Single>
+                  <Single Name="Default" Type="string">24V I/O segment internal current</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">local</Single>
+                  <Single Name="Identifier" Type="string">dummy</Single>
+                  <Single Name="Default" Type="string">24V I/O segment internal current</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">2415919110</Single>
+                <Single Name="Value" Type="string">34</Single>
+                <Single Name="Type" Type="string">UINT</Single>
+                <Single Name="Default" Type="string">34</Single>
+              </Single>
+              <Single Name="ParamType" Type="string">std:UINT</Single>
+              <Single Name="IndexInDevDesc" Type="long">14</Single>
+            </Single>
+          </List2>
+          <Single Name="LmGuid" Type="System.Guid">c251f3c4-4741-5b20-8df6-1572eea62543</Single>
+          <List2 Name="Sections">
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">local</Single>
+                <Single Name="Identifier" Type="string">GeneralParameters</Single>
+                <Single Name="Default" Type="string">General Parameters</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable" />
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">local</Single>
+                <Single Name="Identifier" Type="string">Functiongroups</Single>
+                <Single Name="Default" Type="string">Function Groups</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable" />
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">1</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">local</Single>
+                <Single Name="Identifier" Type="string">InOutSection</Single>
+                <Single Name="Default" Type="string">Parameters for input and output channels</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable" />
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">2</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">local</Single>
+                <Single Name="Identifier" Type="string">Phase2</Single>
+                <Single Name="Default" Type="string">Parameters for Phase 2</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable" />
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">3</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">local</Single>
+                <Single Name="Identifier" Type="string">Phase3</Single>
+                <Single Name="Default" Type="string">Parameters for Phase 3</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable" />
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">4</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">local</Single>
+                <Single Name="Identifier" Type="string">Phase4</Single>
+                <Single Name="Default" Type="string">Parameters for Phase 4</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable" />
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">5</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">local</Single>
+                <Single Name="Identifier" Type="string">AvailableParameter</Single>
+                <Single Name="Default" Type="string">Available Parameters</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable" />
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">6</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">local</Single>
+                <Single Name="Identifier" Type="string">CIPParameters</Single>
+                <Single Name="Default" Type="string">CIP Parameters</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable" />
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">7</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">local</Single>
+                <Single Name="Identifier" Type="string">VendorSpecificParameter</Single>
+                <Single Name="Default" Type="string">Vendor Specific Parameters</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable" />
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">8</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+          </List2>
+          <Single Name="InitOnOnlineChange" Type="bool">False</Single>
+          <Single Name="AlwaysMapping" Type="bool">False</Single>
+          <Null Name="EditorName" />
+          <Single Name="AlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+          <Single Name="CreateBitChannels" Type="bool">False</Single>
+        </Single>
+        <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="DriverInfo" Type="{4f958885-8d0a-4b58-83b6-29cfd1c9cfca}" Method="IArchivable">
+          <List Name="RequiredLibs" Type="System.Collections.ArrayList">
+            <Single Type="{94d8f601-f8e4-4aaa-8f48-f3c3ec33bec1}" Method="IArchivable">
+              <Single Name="LibName" Type="string">Diagnostic Device Support</Single>
+              <Single Name="Vendor" Type="string">Schneider Electric</Single>
+              <Single Name="Version" Type="string">*</Single>
+              <Single Name="Identifier" Type="string">Diagnostic Device Support</Single>
+              <List Name="FbInstances" Type="System.Collections.ArrayList">
+                <Single Type="{1a6d9caa-30e2-4c6c-aa84-7bcee3627153}" Method="IArchivable">
+                  <Single Name="FbName" Type="string">FB_Diagnostic(paramId:=0)</Single>
+                  <Single Name="BaseName" Type="string">$(DeviceName)_status</Single>
+                  <Single Name="Instance" Type="{47edf8ea-3f84-452c-b998-e18f878578d3}" Method="IArchivable">
+                    <Single Name="CreateVariable" Type="bool">True</Single>
+                    <Single Name="Variable" Type="string">TM5SPS2F_status</Single>
+                  </Single>
+                  <Single Name="InitMethod" Type="string">Initialize</Single>
+                  <List Name="CyclicCalls" Type="System.Collections.ArrayList">
+                    <Single Type="{58ff2753-3af6-4814-bcc4-9ed585515754}" Method="IArchivable">
+                      <Single Name="MethodName" Type="string">Cyclic</Single>
+                      <Single Name="WhenToCall" Type="string">BeforeReadInputs</Single>
+                      <Single Name="Task" Type="string">MAST</Single>
+                    </Single>
+                  </List>
+                  <Single Name="Location" Type="{4da2c5bd-5291-436b-b8b0-6a4480112db7}">GVL</Single>
+                  <Single Name="FbNameDiag" Type="string"></Single>
+                  <Single Name="PositionId" Type="long">-1</Single>
+                </Single>
+              </List>
+              <Single Name="PlaceHolderLib" Type="string">Diagnostic Device Support</Single>
+              <Single Name="loadAsSystemLibrary" Type="bool">True</Single>
+              <Single Name="IsDiagnosisLib" Type="bool">False</Single>
+              <Single Name="AddedByAP" Type="bool">True</Single>
+              <Single Name="Client" Type="string"></Single>
+            </Single>
+          </List>
+          <Null Name="RequiredTasks" />
+          <Single Name="NeedsBusCycle" Type="bool">False</Single>
+          <Single Name="BusCycleTask" Type="string"></Single>
+          <Single Name="IoApp" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+          <Single Name="IoAppSet" Type="bool">False</Single>
+          <Array Name="PositionIds" Type="long">BBAAAAAAAAAFEAAAAAAAAAYQAAAAAAAA</Array>
+          <Single Name="UseSlowestTask" Type="bool">False</Single>
+          <Single Name="NeedsBusCycleBeforeRead" Type="bool">False</Single>
+          <Single Name="GenerateForceVariables" Type="bool">False</Single>
+          <Single Name="EnableDiagnosis" Type="bool">False</Single>
+          <Single Name="AdditionalParameterSetting" Type="uint">0</Single>
+          <Single Name="ShowWarningsAsErrors" Type="bool">False</Single>
+          <Single Name="DiagnosisCheckboxMode" Type="{96a7290c-b036-44e1-a965-c279cddf134b}">Enabled</Single>
+          <Single Name="SkipOverlapCheck" Type="bool">False</Single>
+          <Single Name="SymbolicAccessMode" Type="{866ccdec-84a7-4590-aeab-383c7bd79437}">Disabled</Single>
+          <Single Name="DeviceScanSupported" Type="bool">False</Single>
+          <Single Name="DeviceNominateSupported" Type="bool">False</Single>
+          <Single Name="DeviceIdentifySupported" Type="bool">False</Single>
+          <Single Name="DeviceUploadDescriptionSupported" Type="bool">False</Single>
+          <Single Name="UpdateIOsInStop" Type="bool">False</Single>
+          <Single Name="StopResetBehaviourSetting" Type="{f333ad6d-dc68-4baa-a3a3-20be74eb2e18}">KeepCurrentValues</Single>
+          <Single Name="StopResetBehaviourUserProgram" Type="string"></Single>
+          <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+          <Single Name="PlcAlwaysMapping" Type="bool">False</Single>
+          <Single Name="PlCAlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+        </Single>
+        <List Name="CustomItems" Type="{7d23305a-7bb9-46e6-b58b-01ea5694add1}">
+          <Single Type="{dd6be685-9be1-40f4-855e-c5c0352a5200}" Method="IArchivable">
+            <Single Name="Name" Type="string">se:ExternalBusType</Single>
+            <Single Name="Data" Type="string">&lt;se:ExternalBusType value="none" xmlns:se="http://www.schneider-electric.com/schemas/OEMcCustom.xsd" /&gt;</Single>
+          </Single>
+        </List>
+        <Single Name="ModuleId" Type="int">-1</Single>
+        <Null Name="IoUpdateTask" />
+        <List Name="AdditionalInterfaces" Type="System.Collections.ArrayList">
+          <Single Type="string">Common.Sercos3.Module.2.2017</Single>
+        </List>
+        <List Name="Constraints" Type="System.Collections.ArrayList" />
+        <Single Name="hideInStatusPage" Type="bool">False</Single>
+        <Single Name="updateAllowed" Type="bool">True</Single>
+        <Single Name="fixedInputAddress" Type="string"></Single>
+        <Single Name="fixedOutputAddress" Type="string"></Single>
+        <Single Name="DownloadParamsDevDescOrder" Type="bool">False</Single>
+        <List Name="AllowOnlyDevices" Type="System.Collections.ArrayList" />
+        <Single Name="InitialStatusFlag" Type="uint">1</Single>
+        <Single Name="UseBlobInitConst" Type="bool">False</Single>
+        <Single Name="AlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+        <Single Name="ConnectorGroup" Type="uint">0</Single>
+        <Array Name="AllowedPages" Type="string">
+          <Single Type="string">IOMappingEditor</Single>
+          <Single Type="string">SercosIIIModuleInitPage</Single>
+          <Single Type="string">DeviceInformation</Single>
+        </Array>
+        <Single Name="AlwaysMapping" Type="bool">True</Single>
+        <Single Name="Client" Type="string"></Single>
+        <Single Name="MaxInputSize" Type="uint">0</Single>
+        <Single Name="MaxOutputSize" Type="uint">0</Single>
+        <Single Name="MaxInOutputSize" Type="uint">0</Single>
+        <Single Name="ClientTypeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="ClientConnectorInterface" Type="string"></Single>
+        <Single Name="ClientConnectorId" Type="int">-1</Single>
+        <Single Name="AlwaysMappingDisabled" Type="bool">True</Single>
+      </Single>
+    </List>
+  </Single>
+  <Single Name="Attributes" Type="{1fdbedd8-b518-4ebd-99df-805f2f77c071}" Method="IArchivable">
+    <Dictionary Type="System.Collections.Hashtable" Name="Attributes" />
+  </Single>
+  <Single Name="CommunicationSettings" Type="{58f2b04d-505d-4589-9fcf-0ec83491f9b2}" Method="IArchivable">
+    <Single Name="SaveLocally" Type="bool">False</Single>
+    <Single Name="CommunicationSettingFilter" Type="int">1</Single>
+    <Single Name="CommunicationSettingSorting" Type="int">0</Single>
+    <Single Name="TrackingMode" Type="int">5</Single>
+    <Single Name="GatewayGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+    <Null Name="Address" />
+    <Single Name="PromptAtLogin" Type="bool">False</Single>
+    <Single Name="SimulationMode" Type="bool">False</Single>
+    <Single Name="SecureOnlineMode" Type="bool">False</Single>
+    <Single Name="SecureOnlineModeExplicitelySet" Type="bool">False</Single>
+    <Single Name="Name" Type="string"></Single>
+    <Single Name="MonitoringIntervalMsec" Type="int">200</Single>
+    <Null Name="ScanInformation" />
+    <Single Name="IsCommunicationEncrypted" Type="bool">False</Single>
+    <Single Name="IsDefaultNameTrackingFromScanActive" Type="bool">False</Single>
+  </Single>
+  <Single Name="IoProviderBase" Type="{848f25ec-eecf-4290-8329-7f6500fd2e0f}" Method="IArchivable">
+    <Array Name="UserBaseAddress" Type="string">
+      <Null />
+      <Null />
+      <Null />
+    </Array>
+  </Single>
+  <Single Name="GuidBusCycleTask" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+  <Single Name="DriverInfo" Type="{4f958885-8d0a-4b58-83b6-29cfd1c9cfca}" Method="IArchivable">
+    <List Name="RequiredLibs" Type="System.Collections.ArrayList" />
+    <Null Name="RequiredTasks" />
+    <Single Name="NeedsBusCycle" Type="bool">False</Single>
+    <Single Name="BusCycleTask" Type="string"></Single>
+    <Single Name="IoApp" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+    <Single Name="IoAppSet" Type="bool">False</Single>
+    <Array Name="PositionIds" Type="long">ARAAAAAAAAACEAAAAAAAAAMQAAAAAAAA</Array>
+    <Single Name="UseSlowestTask" Type="bool">False</Single>
+    <Single Name="NeedsBusCycleBeforeRead" Type="bool">False</Single>
+    <Single Name="GenerateForceVariables" Type="bool">False</Single>
+    <Single Name="EnableDiagnosis" Type="bool">False</Single>
+    <Single Name="AdditionalParameterSetting" Type="uint">0</Single>
+    <Single Name="ShowWarningsAsErrors" Type="bool">False</Single>
+    <Single Name="DiagnosisCheckboxMode" Type="{96a7290c-b036-44e1-a965-c279cddf134b}">Enabled</Single>
+    <Single Name="SkipOverlapCheck" Type="bool">False</Single>
+    <Single Name="SymbolicAccessMode" Type="{866ccdec-84a7-4590-aeab-383c7bd79437}">Disabled</Single>
+    <Single Name="DeviceScanSupported" Type="bool">False</Single>
+    <Single Name="DeviceNominateSupported" Type="bool">False</Single>
+    <Single Name="DeviceIdentifySupported" Type="bool">False</Single>
+    <Single Name="DeviceUploadDescriptionSupported" Type="bool">False</Single>
+    <Single Name="UpdateIOsInStop" Type="bool">False</Single>
+    <Single Name="StopResetBehaviourSetting" Type="{f333ad6d-dc68-4baa-a3a3-20be74eb2e18}">KeepCurrentValues</Single>
+    <Single Name="StopResetBehaviourUserProgram" Type="string"></Single>
+    <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+    <Single Name="PlcAlwaysMapping" Type="bool">False</Single>
+    <Single Name="PlCAlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+  </Single>
+  <List Name="CustomItems" Type="{7d23305a-7bb9-46e6-b58b-01ea5694add1}" />
+  <Single Name="IoConfigGlobalsGuid" Type="System.Guid">b2487626-9174-5add-8f17-8914af3a8f01</Single>
+  <Single Name="IoConfigGlobalsMappingGuid" Type="System.Guid">b0170468-ecd2-503b-b182-4582844f77db</Single>
+  <Single Name="IoConfigVarConfigGuid" Type="System.Guid">5a24b680-5647-5e0c-9716-cf52a64e04e7</Single>
+  <Single Name="IoConfigErrorPouGuid" Type="System.Guid">71b884a0-6bd6-5225-b7a7-1190e34cdd16</Single>
+  <Single Name="ModuleId" Type="int">-1</Single>
+  <Null Name="IoUpdateTask" />
+  <Array Name="FunctionalChildren" Type="System.Guid" />
+  <Null Name="UserManagement" />
+  <Null Name="RightsManagement" />
+  <Single Name="showParamsInDevDescOrder" Type="bool">False</Single>
+  <Single Name="fixedInputAddress" Type="string"></Single>
+  <Single Name="fixedOutputAddress" Type="string"></Single>
+  <Single Name="HostObjectGuid" Type="System.Guid">1d1d47c7-91c6-4215-b551-a213c2aab65d</Single>
+  <Single Name="DownloadParamsDevDescOrder" Type="bool">False</Single>
+  <Single Name="CreateBitChannels" Type="bool">False</Single>
+  <Null Name="AdditionalStringTable" />
+  <Null Name="OnlineHelpUrl" />
+  <Single Name="InteractiveLoginMode" Type="int">-1</Single>
+  <Single Name="UseDeviceApplicationStructure" Type="bool">False</Single>
+  <Single Name="AllowSymbolicVarAccessInSyncWithIecCycle" Type="bool">False</Single>
+  <Single Name="LogicalDeviceList" Type="{ec1f8a3a-98c6-404c-883e-ce9e54b42542}" Method="IArchivable">
+    <List Name="InnerList" Type="System.Collections.ArrayList" />
+  </Single>
+  <Single Name="LogicalLanguageModelPositionId" Type="long">-1</Single>
+  <List Name="SupportedLogicalBusSystems" Type="System.Collections.ArrayList" />
+  <Single Name="MappingPossible" Type="bool">False</Single>
+  <Single Name="HidePropertiesDialog" Type="bool">False</Single>
+  <Null Name="PlaceholderResolution" />
+  <Null Name="RedirectedPlaceholderResolution" />
+</Single>

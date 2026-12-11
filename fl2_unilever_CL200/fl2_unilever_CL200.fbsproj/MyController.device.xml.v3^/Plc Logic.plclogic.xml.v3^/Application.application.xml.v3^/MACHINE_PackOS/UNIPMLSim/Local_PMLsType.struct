@@ -1,0 +1,26 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "9e6af37b-7985-4625-b4ca-29ea7b5e0676",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE Local_PMLsType :
+STRUCT
+		UnitModeCurrent : DINT; 	(* Unit Mode in current use [0=Invalid, 1=Production, 2=Maintenance, 3=Manual, 4-31=User definable) [Covered by MpPackMLCore PackTags] *)
+		StateCurrent : DINT; 		(* Current State Number [0=Undefined, 1=Clearing, 2=Stopped, 3=Starting, 4=Idle, 5=Suspended, 6=Execute, 7=Stopping, 8=Aborting, 9=Aborted, 10=Holding, 11=Held, 12=Unholding, 13=Suspending, 14=Unsuspending, 15=Resetting, 16=Completing, 17=Complete] [Covered by MpPackMLCore PackTags]  *)
+		MachSpeed : REAL; 			(* Machine Design Speed [Primary Packages/minute]  *)
+		CurMachSpeed : REAL; 		(* PackML Current Machine Speed  *)		 
+		MaterialInterlocked : BOOL;
+		MaterialInterlock : ARRAY[0..MAX_INTERLOCK_NUM_1] OF BOOL;
+		EquipmentInterlock : PML_EquipmentInterlockBasicType; 		(* UpStream or downstream status  *)
+		RemoteInterface : ARRAY[0..4]OF PML_RemoteInterfaceType; 	(* (Advanced) Upstream or downstream machine  *)
+		Parameter : ARRAY[0..PARAMETERS_NUM_1]OF PML_ParameterType;
+END_STRUCT
+END_TYPE

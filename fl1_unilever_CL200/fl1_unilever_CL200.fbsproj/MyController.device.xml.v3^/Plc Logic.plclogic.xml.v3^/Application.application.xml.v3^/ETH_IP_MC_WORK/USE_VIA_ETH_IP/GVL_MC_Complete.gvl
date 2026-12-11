@@ -1,0 +1,23 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "a12adaff-e698-45c9-a71a-e7335f5bedfb",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	ETH_PackMLToFl_pdpChangeOver		: BOOL;
+	ETH_PackMLToFl_mcChangeOver			: BOOL;
+	ETH_PackMLToFl_flChangeOver			: BOOL;
+	ETH_PackMLToFl_capChangeOver		: BOOL;
+	ETH_PackMLToFl_cdpChangeOver		: BOOL;
+	ETH_PackMLToFl_outChangeOver		: BOOL;
+	ETH_PackMLToFl_completingState		: BOOL;
+	ETH_PackMLToFl_completeState		: BOOL;	
+END_VAR

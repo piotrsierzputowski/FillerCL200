@@ -1,0 +1,170 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "48fbb3c5-92aa-47dd-b00e-e58ce9c6e4ed",
+    "objectTypeGuid": "6f9dac99-8de1-4efc-8465-68ac443b7d08",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94",
+      "3b83b776-fb25-43b8-99f2-3c507c9143fc"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+PROGRAM MAN_AX_PUSH_POS
+VAR
+	distep_ManMovePush 	: DINT:= 0;
+	iCntMoveP1:  INT;
+	rNozzleHomeSpeed: REAL;
+	rNozzleHomePos: REAL;
+	rNozzleP1Safety: REAL;
+	
+END_VAR
+__IMPLEMENTATION__
+(* ################################################################################################################################ *)
+xMBRun_PushPosOut			:= R40081.10;
+xMBRun_PushPosIn			:= R40081.11;
+
+xMBStop_PushPosOut			:= R40082.10;
+xMBStop_PushPosIn			:= R40082.11;
+
+(* ################################################################################################################################ *)
+rNozzleHomeSpeed:=	1000;
+rNozzleHomePos:= 0;
+rNozzleP1Safety:= -100.0;
+
+(* ################################################################################################################################ *)
+CASE distep_ManMovePush OF
+
+(* ################### *)
+0:
+IF (NOT machine.state.active) AND machine.state.initializationStatus AND xMBRun_PushPosIn THEN
+	CLR_MAN_GO_POS ();
+	machine.MovePos_P1.param.speed:=  WORD_TO_REAL (wMB_ServoPush_SpeedWait);
+	machine.MovePos_P1.param.target:= WORD_TO_REAL (wMB_ServoPush_PosWait);
+	distep_ManMovePush:= 10;
+ELSIF (NOT machine.state.active) AND machine.state.initializationStatus AND xMBRun_PushPosOut THEN
+	CLR_MAN_GO_POS ();	
+	machine.MovePos_P1.param.speed:=  WORD_TO_REAL (wMB_ServoPush_SpeedFilling);
+	machine.MovePos_P1.param.target:= WORD_TO_REAL (wMB_ServoPush_PosFilling);
+	distep_ManMovePush:= 10;
+ELSIF machine.state.active OR (NOT machine.state.initializationStatus) THEN
+	IF xMBRun_PushPosIn OR xMBRun_PushPosOut THEN
+		distep_ManMovePush:= 1000;	
+	END_IF
+END_IF
+
+(* ################### *)
+10:
+machine.MovePos_Nozzle.drive.init ();
+machine.MovePos_Nozzle.param.speed:= rNozzleHomeSpeed/2;
+machine.MovePos_Nozzle.param.target:= rNozzleP1Safety;
+distep_ManMovePush:= 20;
+
+(* ################### *)
+20:
+machine.MovePos_Nozzle.drive.startMove ();
+IF machine.MovePos_Nozzle.state.done THEN
+	machine.MovePos_Nozzle.drive.init ();
+	distep_ManMovePush:= 30;
+ELSIF machine.MovePos_Nozzle.state.error THEN
+	xMBErr_NozzlePositioning:= TRUE;
+	distep_ManMovePush:= 1000;
+ELSIF machine.state.globalAlarm THEN
+	machine.MovePos_Nozzle.drive.stopMove ();
+	distep_ManMovePush:= 1000;
+END_IF
+
+(* ################### *)
+30:
+iCntMoveP1:= iCntMoveP1 + 1;
+distep_ManMovePush:= 40;
+
+(* ################### *)
+40:
+IF iuDRV_Y_DigInput.0 THEN
+	machine.MovePos_P1.drive.startMove ();
+END_IF
+IF machine.MovePos_P1.state.done THEN
+	machine.MovePos_P1.drive.init ();
+	distep_ManMovePush:= 50;
+ELSIF machine.MovePos_P1.state.error THEN
+	machine.MovePos_P1.drive.init ();
+	distep_ManMovePush:= 1000;
+ELSIF machine.state.globalAlarm THEN
+	machine.MovePos_P1.drive.stopMove ();
+	machine.MovePos_P1.drive.init ();
+	distep_ManMovePush:= 1000;
+ELSIF xMBStop_PushPosIn OR xMBStop_PushPosOut THEN
+	machine.MovePos_C1.drive.stopMove ();
+	machine.MovePos_C1.drive.init ();
+	distep_ManMovePush:= 1000;
+ELSIF (NOT machine.state.initializationStatus) THEN
+	distep_ManMovePush:= 1000;
+END_IF
+
+(* ################### *)
+50:
+machine.MovePos_Nozzle.drive.init ();
+machine.MovePos_Nozzle.param.speed:= rNozzleHomeSpeed/2;
+machine.MovePos_Nozzle.param.target:= rNozzleHomePos;
+distep_ManMovePush:= 60;
+
+(* ################### *)
+60:
+machine.MovePos_Nozzle.drive.startMove ();
+IF machine.MovePos_Nozzle.state.done THEN
+	machine.MovePos_Nozzle.drive.init ();
+	distep_ManMovePush:= 70;
+ELSIF machine.MovePos_Nozzle.state.error THEN
+	xMBErr_NozzlePositioning:= TRUE;
+	distep_ManMovePush:= 1000;
+ELSIF machine.state.globalAlarm THEN
+	machine.MovePos_Nozzle.drive.stopMove ();
+	distep_ManMovePush:= 1000;
+END_IF
+
+(* ################### *)
+70:
+machine.MovePos_Nozzle.drive.init ();
+distep_ManMovePush:= 1000;
+
+(* ################### *)
+1000:
+CLR_MAN_GO_POS ();
+distep_ManMovePush:= 0;
+
+END_CASE
+
+(* ################################################################################################################################ *)
+xMBRun_Go_Step_In			:= R40081.12;
+xMBRun_Go_Step_Out			:= R40081.13;
+
+xMBStop_Go_Step_In			:= R40082.12;
+xMBStop_Go_Step_Out			:= R40082.13;
+
+(* ###################################################################################################################### *)
+IF xMBRun_Go_Step_In THEN
+	xMBRun_Go_Step_In:= FALSE;
+	xCw_Push:= TRUE;
+	R40081:= R40081 AND ( 2#1110_1111_1111_1111);
+END_IF
+IF xMBStop_Go_Step_In THEN
+	xMBStop_Go_Step_In:= FALSE;
+	xCw_Push:= FALSE;
+	R40082:= R40082 AND ( 2#1110_1111_1111_1111);
+END_IF
+
+IF xMBRun_Go_Step_Out THEN
+	xMBRun_Go_Step_Out:= FALSE;
+	xCcw_Push:= TRUE;
+	R40081:= R40081 AND ( 2#1101_1111_1111_1111);
+END_IF
+IF xMBStop_Go_Step_Out THEN
+	xMBStop_Go_Step_Out:= FALSE;
+	xCcw_Push:= FALSE;
+	R40082:= R40082 AND ( 2#1101_1111_1111_1111);
+END_IF
+
+(* ################################################################################################################################ *)

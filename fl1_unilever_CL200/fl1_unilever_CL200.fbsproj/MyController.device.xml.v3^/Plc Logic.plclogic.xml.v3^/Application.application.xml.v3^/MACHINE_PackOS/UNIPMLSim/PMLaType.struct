@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "1ac9c980-28f4-419f-86f3-506d8fdf0be2",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PMLaType :
+STRUCT
+	ProdProcessedCount 	: ARRAY[0..4]OF PML_ProdCountBasicType; (*Array of data type ProdCount*)
+	ProdDefectiveCount	: ARRAY[0..7]OF PML_ProdCountBasicType; (*Array of data type ProdCount*)
+	StopReason 			: PML_AlarmBasicType; (*Machine stop reason is typically used for “First Out Fault” reporting and other stoppage events. The stop reason is the first event captured during an abort, held, suspended or stop event*)
+END_STRUCT
+END_TYPE

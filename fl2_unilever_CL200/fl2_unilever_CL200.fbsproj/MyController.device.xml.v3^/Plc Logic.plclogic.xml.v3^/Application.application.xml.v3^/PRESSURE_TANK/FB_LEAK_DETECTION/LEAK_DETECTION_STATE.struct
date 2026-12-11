@@ -1,0 +1,26 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "64cc212f-9430-44c6-9b1a-eeb88ec7fd9a",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE LEAK_DETECTION_STATE :
+STRUCT
+	running					: BOOL;
+	done					: BOOL;
+	error					: BOOL;
+	error_leak				: BOOL;
+	
+	distep					: DINT;
+
+	
+	
+END_STRUCT
+END_TYPE

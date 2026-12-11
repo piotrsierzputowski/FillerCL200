@@ -1,0 +1,21 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "5d0a1de6-e168-4018-a768-f6831f7d5b55",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE LAMP :
+STRUCT
+	green	: FB_LAMP;
+	red		: FB_LAMP;
+	white	: FB_LAMP;
+	blue	: FB_LAMP;	
+END_STRUCT
+END_TYPE

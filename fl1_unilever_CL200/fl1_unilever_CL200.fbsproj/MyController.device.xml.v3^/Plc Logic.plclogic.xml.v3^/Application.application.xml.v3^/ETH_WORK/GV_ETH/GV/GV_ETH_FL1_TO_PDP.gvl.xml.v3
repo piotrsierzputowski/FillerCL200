@@ -1,0 +1,81 @@
+__V3_META__
+{
+  "objectGuid": "28aa9bd3-abf8-45d7-9dfa-fc104ebbc559",
+  "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+  "embeddedObjectTypeGuids": [
+    "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+  ],
+  "properties": {
+    "_3S.CoDeSys.GVLObject.FileLink": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{0e9188e9-4f07-4676-afb5-399bcddbc44b}\" Method=\"IArchivable\"><Single Name=\"FileName\" Type=\"string\">C:\\PLC_ETH\\4105\\ETH_FL1_TO_PDP.gvl</Single><Single Name=\"LinkType\" Type=\"{926664ef-7286-4d12-8220-5000ab511fa6}\">ExportBeforeCompile</Single><Single Name=\"lTimeStamp\" Type=\"long\">639325878611463670</Single></Single>"
+  },
+  "subObjects": {}
+}
+__V3_CONTENT__
+<?xml version="1.0" encoding="utf-8"?>
+<Single xml:space="preserve" Type="{ffbfa93a-b94d-45fc-a329-229860183b1d}" Method="IArchivable">
+  <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+    <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+      <Single Name="TextBlobForSerialisation" Type="string">VAR_GLOBAL
+	ETH_FillerToPDP					: ETH_DATE;
+	
+	ETH_FL1ToPDP_KeyResetES12		: BOOL;
+	ETH_FL1ToPDP_KeyUnlockCoverES12	: BOOL;
+	ETH_FL1ToPDP_KeyResetES13		: BOOL;
+	ETH_FL1ToPDP_KeyUnlockCoverES13	: BOOL;
+	ETH_FL1ToPDP_KeyResetES14		: BOOL;
+	ETH_FL1ToPDP_KeyUnlockCoverES14	: BOOL;
+	ETH_FL1ToPDP_wMBErrRot1			: WORD;
+	ETH_FL1ToPDP_wMBErrRot0			: WORD;
+	ETH_FL1ToPDP_RotatorGlobalAlarm	: BOOL;
+END_VAR
+</Single>
+      <Single Name="LineInfoPersistence" Type="string">28aa9bd3-abf8-45d7-9dfa-fc104ebbc559_Decl_LineIds</Single>
+    </Single>
+  </Single>
+  <Single Name="NetVarProperties" Type="{8f15ad89-8dd4-4cde-8ce8-e2f84059acb3}" Method="IArchivable">
+    <Single Name="ProtocolName" Type="string">UDP</Single>
+    <Single Name="TaskName" Type="string">ETH_CHG</Single>
+    <Single Name="ListIdentifier" Type="string">35</Single>
+    <Single Name="PackVariables" Type="bool">True</Single>
+    <Single Name="Checksum" Type="bool">False</Single>
+    <Single Name="Acknowledge" Type="bool">False</Single>
+    <Single Name="TransmitCyclic" Type="bool">True</Single>
+    <Single Name="TransmitOnChange" Type="bool">True</Single>
+    <Single Name="TransmitOnEvent" Type="bool">False</Single>
+    <Single Name="Interval" Type="string">T#50ms</Single>
+    <Single Name="MinimumGap" Type="string">T#20ms</Single>
+    <Single Name="EventVariable" Type="string"></Single>
+    <Single Name="ImportFileName" Type="string"></Single>
+    <Single Name="GuidTaskStartSlot" Type="System.Guid">671fc1ab-366d-4a48-88f2-63401ccef1bc</Single>
+    <Single Name="GuidTaskEndSlot" Type="System.Guid">e8d8d448-1f6b-4b4a-84d3-bff43c72e551</Single>
+    <Dictionary Type="System.Collections.Hashtable" Name="ProtocolParameterValues">
+      <Entry>
+        <Key>
+          <Single Type="string">UDP</Single>
+        </Key>
+        <Value>
+          <Dictionary Type="System.Collections.Hashtable">
+            <Entry>
+              <Key>
+                <Single Type="string">Broadcast Adr.</Single>
+              </Key>
+              <Value>
+                <Single Type="string">172.16.111.245</Single>
+              </Value>
+            </Entry>
+            <Entry>
+              <Key>
+                <Single Type="string">Port</Single>
+              </Key>
+              <Value>
+                <Single Type="string">1235</Single>
+              </Value>
+            </Entry>
+          </Dictionary>
+        </Value>
+      </Entry>
+    </Dictionary>
+  </Single>
+  <Single Name="ParameterList" Type="bool">False</Single>
+  <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
+</Single>

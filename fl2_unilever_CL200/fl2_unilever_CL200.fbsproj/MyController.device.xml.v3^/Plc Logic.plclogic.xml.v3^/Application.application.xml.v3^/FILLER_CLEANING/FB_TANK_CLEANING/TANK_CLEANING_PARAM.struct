@@ -1,0 +1,26 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "b4a73a37-6a21-47f8-8f33-44d3acc389fa",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE TANK_CLEANING_PARAM :
+STRUCT
+	sprayballDuration   : REAL;
+	sprayballBreakDuration   : REAL;
+	airReleaseValveDuration	: REAL;
+	nrSprayballCycles	: INT;
+	timeAfterEmptying	: REAL;
+	setTankLvlMax		: REAL;
+	setTankLvlMin		: REAL;
+	CIPreturnPumpSpeed		: WORD;
+	CIPsupplyPumpSpeed		: WORD;
+END_STRUCT
+END_TYPE

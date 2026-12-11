@@ -1,0 +1,22 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "5cf99449-905f-4036-b75b-6ad6b5391aa0",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE LINE_MES_CONFIG_ENUM :
+(
+	JEFFERSON_CITY := 0,
+	MONTERREY := 1,
+	BYDGOSZCZ := 2,
+	JONESBORO := 3,
+	SIMULATION := 10
+);
+END_TYPE

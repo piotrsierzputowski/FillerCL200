@@ -1,0 +1,32 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "cf439834-c0d3-40e8-985b-0ba6836068b3",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE TANK_STATE :
+STRUCT
+	xUpLevel		: BOOL;
+	xDownLevel		: BOOL;
+	xOvrLevel		: BOOL;
+	xLowLevel		: BOOL;
+	tankLowLevel	: BOOL;
+	tankEmpty		: BOOL;
+	tankRunPause	: BOOL;
+	tankRunWork		: BOOL;
+	errOpenValve	: BOOL;
+	errCloseValve	: BOOL;
+	errMaxTimePump	: BOOL;
+	
+	outPump			: BOOL;
+	outValvePump	: BOOL;
+	
+END_STRUCT
+END_TYPE

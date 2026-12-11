@@ -1,0 +1,28 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "9502f48a-230d-4108-b4f1-6af4a23ddf98",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE TANK_PRESSURE_STATE :
+STRUCT
+	iAdjValvePressureRelease	: INT;
+	xPressureIncreaseValve		: BOOL;
+	xPressureValueOk			: BOOL;
+	rPressureValue				: REAL;
+	xStart 						: BOOL;
+	safety						: BOOL;
+	distep_down					: DINT;
+	distep_up					: DINT;
+	rDiff						: REAL;
+	MaxPressureExceeded			: BOOL;	
+		
+END_STRUCT
+END_TYPE

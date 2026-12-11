@@ -1,0 +1,21 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "39eb5e84-6308-4e1f-97f7-b4b0bf37e6ef",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PML_RemoteInterfaceType :
+STRUCT
+	Number : DINT; (*Identification number of upstream or downstream unit machine*)
+	ControlCmdNumber : DINT; (*Control command for upstream or downstream machine*)
+	CmdValue : DINT; (*Control command value associated ControlCmdNumber*)
+	Parameter : ARRAY[0..4]OF PML_ParameterType; (*Parameter tags associated to commanded remote interface*)
+END_STRUCT
+END_TYPE

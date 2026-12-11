@@ -1,0 +1,29 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "06b9a1ae-f889-442f-906f-68e513eefffd",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	ETH_MCToFl						: ETH_DATE;	
+	ETH_MCToFl_SDI_In				: ST_SDI_In;
+	ETH_PackMLToFl_Cmd 			: ETH_PACKML_CMD;
+	ETH_PackMLToFl_PDPpackMLState	: PackML_CurrState_Type;
+	ETH_PackMLToFl_MCpackMLState	: PackML_CurrState_Type;
+	ETH_PackMLToFl_FL1packMLState	: PackML_CurrState_Type;
+	ETH_PackMLToFl_FL2packMLState	: PackML_CurrState_Type;
+	ETH_PackMLToFl_CAP1packMLState	: PackML_CurrState_Type;
+	ETH_PackMLToFl_CAP2packMLState	: PackML_CurrState_Type;
+	ETH_PackMLToFl_CDPpackMLState	: PackML_CurrState_Type;
+	ETH_PackMLToFl_OUTpackMLState	: PackML_CurrState_Type;
+	ETH_PackMLToFl_FirstCarrierNr		: WORD;
+	ETH_PackMLToFl_LastCarrierNr		: WORD;
+	
+END_VAR

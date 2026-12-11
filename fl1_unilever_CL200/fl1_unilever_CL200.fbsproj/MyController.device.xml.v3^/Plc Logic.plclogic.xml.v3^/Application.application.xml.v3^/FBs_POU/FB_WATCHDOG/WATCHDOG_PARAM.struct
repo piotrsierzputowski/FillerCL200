@@ -1,0 +1,21 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "41870688-dd8a-46f5-8ae2-a64f86d559cb",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE WATCHDOG_PARAM :
+STRUCT
+	watchdog_type			: INT; //0 - brak, 1 - BOOL, 2 - Counter
+	timeout					: REAL;
+	watchdog_bool			: BOOL;
+	watchdog_cnt			: INT;
+END_STRUCT
+END_TYPE

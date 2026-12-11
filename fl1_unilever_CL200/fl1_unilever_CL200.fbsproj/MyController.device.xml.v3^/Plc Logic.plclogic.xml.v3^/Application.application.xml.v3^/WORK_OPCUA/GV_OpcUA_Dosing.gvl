@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "87201ca5-aaf8-404c-8b24-c8a57eb61e7c",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	
+	dosingStat			: ARRAY [1..10] OF NOZZLE_STAT;
+	fillingStatistic	: ARRAY [1..32] OF opcUA_Dosing;
+
+END_VAR
+

@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "a9bc7dc8-4714-4f65-a893-6543a9a66a5d",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE MCSimulate :
+STRUCT
+	drive : FB_MCSimulate;
+	state : MCSimulate_STATE;
+	param : MCSimulate_PARAM;
+END_STRUCT
+END_TYPE

@@ -1,0 +1,207 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "a3415bdc-9b95-4bd2-8c7c-cb77ff96afc4",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE MACHINE_GENERAL : 
+STRUCT
+(* ################################################################################## *)
+	lineConfig					: LINE_CONFIG;
+	config						: MACHINE_CONFIG;	
+	state						: MACHINE_STATE;
+	param						: MACHINE_PARAM;
+	
+	// #############################################################
+	filler_station1				: StationDataInterfaceFiller;
+	filler_data_station			: ST_StationDataInterface;
+	filler_mcSim				: MCSimulate;
+	
+	// #############################################################
+	cmd							: MACHINE_CMD;
+	
+(* ################################################################################## *)
+	axis_N1_PwrON				: SERVO_PWR;
+	axis_P1_PwrON				: SERVO_PWR;
+	axis_C1_PwrON				: SERVO_PWR;
+	
+(* ################################################################################## *)
+	// #############################################################
+	actOrderParam				: ORDER_PARAM;
+	// #############################################################	
+	conveyorSpeed				: REAL;
+	conveyorSpeed_m_s			: REAL;
+
+	// #############################################################	
+	tray						: FB_ACTUATOR;
+	center						: FB_ACTUATOR;
+	
+	// #############################################################
+	fillerQue					: FB_QUE;
+	fillerShortQue				: FB_QUE;
+	fillerOvr					: FB_OVR;		
+	fillerOutDevice				: FB_QUE;
+
+	
+	// #############################################################
+	// #############################################################
+	inputValve					: FB_ACTUATOR;
+	pumpDryControl				: PUMP_CONTROL;	
+	TankBuffer					: TANK;
+	
+	// #############################################################
+	//rotatorVacumPump			: ATV;
+	MovePos_Nozzle				: MOVE_POS;
+	MovePos_C1					: MOVE_POS;
+	MovePos_P1					: MOVE_POS;
+	
+	nozzleManagement			: NOZZLE_MANAGEMENT;
+		
+		
+	Jog_N1						: XYZ_Jog_FB;
+	Jog_C1						: XYZ_Jog_FB;
+	Jog_P1						: XYZ_Jog_FB;
+	
+		(* ################################################################################## *)
+	Y_errorCode					: FB_Axis_ErrorCode;
+	P_errorCode					: FB_Axis_ErrorCode;
+	
+	// #############################################################
+	pseFillerCentr_L			: PSE_MOTOR;
+	pseFillerCentr_M			: PSE_MOTOR;
+	pseFillerCentr_R			: PSE_MOTOR;
+	pseCentrFiller				: PSE_x3;
+
+	// #############################################################
+	// #############################################################	
+	centerNozzleSafetyPos		: BOOL;
+	
+	// #############################################################
+	// #############################################################	
+	lamp						: LAMP;
+
+	// #############################################################	
+	preformanceOut				: PERFORMANCE;
+	preformanceFiller			: PERFORMANCE;
+	producesCheck				: FB_CHECK_PERFORMANCE;
+
+	// #############################################################	
+	airPressure					: FB_AIR_CTRL;
+	tankFL1_airPressure			: FB_AIR_CTRL;
+	tankFL2_airPressure			: FB_AIR_CTRL;
+	nozzleBreakFL1_airPressure	: FB_AIR_CTRL;
+	nozzleBreakFL2_airPressure	: FB_AIR_CTRL;
+	
+	mainAirValveCheck			: FB_AIR_VALVE_CHECK;
+	tankFL1AirValveCheck		: FB_AIR_VALVE_CHECK;
+	tankFL2AirValveCheck		: FB_AIR_VALVE_CHECK;
+	
+	xMainAirValve				: BOOL;
+	xTankFL1AirValveCheck		: BOOL;
+	xTankFL2AirValveCheck		: BOOL;
+	
+	utilSafety					: FB_UTIL_SAFETY;
+	
+	// #############################################################
+	
+	// #############################################################
+	// Cleaning
+	nozzlePosCleaning			: NOZZLE_POS_CLEAN;
+	sealingCleanValve			: FB_ACTUATOR;
+	nozzleSequenceOpening		: NOZZLE_SEQUENCE;
+	
+	fillerAutoVenting			: AUTO_VENTING;
+	
+	// #############################################################
+	tankPressure				: TANK_PRESSURE;
+	productFeedingValve			: FB_ACTUATOR;
+	
+	// #############################################################
+	vA_MainInletValve			: FB_ACTUATOR;
+	vD_inletDrainValve			: FB_ACTUATOR;
+	vF_TankDrainValve			: FB_ACTUATOR;
+	vH_sprayBollsValve			: FB_ACTUATOR;
+	vI_sprayBollsValve			: FB_ACTUATOR;
+	vT_CIPValve					: FB_ACTUATOR;
+	vN_ManifoldValve			: FB_ACTUATOR;
+	vO_ManifoldValve			: FB_ACTUATOR;
+	vP_ManifoldValve			: FB_ACTUATOR;
+	vR_ManifoldValve			: FB_ACTUATOR;
+	vS_ManifoldValve			: FB_ACTUATOR;
+	vJ1_colectorDrainValve		: FB_ACTUATOR;	
+	vJ2_colectorDrainValve		: FB_ACTUATOR;	
+	vJ_CleaningManifoldValve	: FB_ACTUATOR;
+	vK_cleaningValve			: FB_ACTUATOR;
+	
+	vX_RinsingCollectorValve	: FB_ACTUATOR;
+	vY_RinsingCollectorValve	: FB_ACTUATOR;
+	vZ_RinsingCollectorValve	: FB_ACTUATOR;
+
+	// #############################################################
+	vBurkPos					: ARRAY[1..MAX_NR_NOZZLES] OF FB_POS_VALVE;
+	// #############################################################
+	CorrectPositions			: FB_POS_CORRECTION;
+	correctionValves			: ARRAY [1..MAX_NR_NOZZLES] OF REAL;
+	
+	// #############################################################
+	// #############################################################
+	vD_tankDirectInput			: FB_ACTUATOR;	
+
+	// #############################################################
+	tankVolume					: TANK_VOLUME;
+	tankEmpting					: TANK_EMPTYING;
+	tankCleaning				: TANK_CLEANING;
+	connectionCleaning			: CLEAN_CONNECTION;
+	nozzlesCleaning				: CLEAN_NOZZLES;
+	nozzlesBlowing				: BLOW_NOZZLES;
+	oilFlushing					: OIL_FLUSH;
+	
+	leakDetectionModule			: LEAK_DETECTION;
+	
+	// #############################################################
+	packML_u2					: PackML_U2;
+	
+	packTagStCtrl 				: ARRAY[0..NBR_STATIONS_1] OF PACKTAG_ST_CTRL_STRUCT;
+
+	PDPpackMLState				: PackML_CurrState_Type;
+	MCpackMLState				: PackML_CurrState_Type;
+	FL1packMLState				: PackML_CurrState_Type;
+	FL2packMLState				: PackML_CurrState_Type;
+	CAP1packMLState				: PackML_CurrState_Type;
+	CAP2packMLState				: PackML_CurrState_Type;
+	CDPpackMLState				: PackML_CurrState_Type;
+	OUTpackMLState				: PackML_CurrState_Type;
+
+	// #############################################################
+	safetyStatus				: SAFETY_STRUCT_STATUS;
+	
+	es12_keysLamp				: FB_KeysLampModule;
+	es13_keysLamp				: FB_KeysLampModule;
+	es14_keysLamp				: FB_KeysLampModule;
+	
+	rstBottleSorter				: BOOL;
+	// #############################################################
+	watchdog_FL					: FB_WATCHDOG;
+	watchdog_PDP				: FB_WATCHDOG;
+	watchdog_MC					: FB_WATCHDOG;
+	
+	// #############################################################
+	stacklight			        : FB_Stacklight;	
+
+	
+	CPX_1						: CPX;
+	CPX_1_1						: CPX;
+	CPX_1_2						: CPX;
+
+	// #############################################################
+	printf_flData				: TCP_PRINTF;
+		
+END_STRUCT
+END_TYPE

@@ -1,0 +1,27 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "29a40582-c138-4b62-8753-bc34998a8434",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PseCmd_Type :
+STRUCT
+		Home 			: BOOL; (*Direct homing*)
+		ServiceHome 	: BOOL;
+		Stop	 		: BOOL; (*Stop movement*)
+		MoveAbsolute 	: BOOL; (*Move to target position*)
+		JogPositive 	: BOOL;
+		JogNegative 	: BOOL;
+		AckError 		: BOOL; (*Acknowledge Error*)
+		SetDirection 	: BOOL;
+		SetStopReaction : BOOL;
+		SaveParam		: BOOL;
+END_STRUCT
+END_TYPE

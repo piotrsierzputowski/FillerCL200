@@ -1,0 +1,44 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "2faa386a-12a4-4feb-91dc-975d4d3b4267",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE TANK_VOLUME_STATE :
+STRUCT
+	minStopLevel			: BOOL;
+	tankLowLevel			: BOOL;
+	tankPressureOK			: BOOL;
+	tankMinLevel			: BOOL;
+		
+	outProductFeeding		: BOOL;
+	outSprayBall			: BOOL;
+	done					: BOOL;
+	running					: BOOL;
+
+	tankEmpty				: BOOL;
+	tankRunPause			: BOOL;
+	tankRunWork				: BOOL;
+	
+	errOpenValve			: BOOL;
+	errCloseValve			: BOOL;
+	errMaxTimePump			: BOOL;
+	errHighHigh				: BOOL;
+	
+	tankActlevel			: REAL;
+	tankActPressure			: REAL;
+	
+	distep_FB_TankVolume	: DINT;
+	
+	externalRefillPump	 	: BOOL;
+	alarm					: BOOL;
+	
+END_STRUCT
+END_TYPE

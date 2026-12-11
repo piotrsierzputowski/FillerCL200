@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "bf316696-57b1-49de-9b7e-c528dea2f0fd",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+
+TYPE ST_SDI_In :
+STRUCT
+	Start 		: ARRAY [ 0..2] OF BOOL;
+	ProductOk : ARRAY [ 1 .. 32 ] OF EN_ProductOk;
+END_STRUCT
+END_TYPE

@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "5e1bdca2-488e-4adc-9fd5-dea368842a50",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PLC_DOSING :
+STRUCT
+	state 		: PLC_DOSING_STATE;
+	param 		: PLC_DOSING_PARAM;
+	drive		: FB_PLC_DOSING;
+END_STRUCT
+END_TYPE

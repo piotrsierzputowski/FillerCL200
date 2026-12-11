@@ -1,0 +1,26 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "f8488027-9eb8-4374-bdc5-4aa95faee671",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+(* MODBUS *)
+(* ######################################################################################### *)
+	R45010 		AT 		%MW5009:WORD;
+	R45011 		AT 		%MW5010:WORD;
+
+wMB_ActVacumRot1		AT 		%MW5009:WORD;
+wMB_ActVacumRot2		AT 		%MW5010:WORD;
+
+(* ######################################################################################### *)
+	
+	
+END_VAR

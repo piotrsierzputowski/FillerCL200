@@ -1,0 +1,26 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "c0be515c-1139-43b7-8c21-5614d0bc29ca",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PMLcType :
+STRUCT
+	UnitMode 				: DINT; (*Unit Mode target [Covered by MpPackMLCore PackTags]*)
+	UnitModeChangeRequest 	: BOOL; (*Request Unit Mode change [Covered by MpPackMLCore PackTags]*)
+	MachSpeed 				: REAL; (*Current Machine Speed [Primary packages/minute]*)
+	CntrlCmd 				: DINT; (*Control Command [0=Undefined, 1=Reset, 2=Start, 3=Stop, 4=Hold, 5=Unhold, 6=Suspend, 7=Unsuspend, 8=Abort, 9=Clear] [Covered by MpPackMLCore PackTags]*)
+	CmdChangeRequest 		: BOOL; (*State change request [Covered by MpPackMLCore PackTags]*)
+	RemoteInterface 		: ARRAY[0..4]OF PML_RemoteInterfaceType; (*(Advanced) Upstream or downstream machine*)
+	ProdDefectiveCountReset : BOOL;
+	ProdProcessedCountReset	: BOOL;
+	
+END_STRUCT
+END_TYPE

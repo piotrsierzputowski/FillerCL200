@@ -1,0 +1,35 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "8830d50a-ad4c-4b20-9a81-8b617a296fbc",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE NOZZLE_MANAGEMENT_PARAM :
+STRUCT
+	pushON					: BOOL;
+	
+	push_SpeedWait			: REAL;
+	push_PosWait			: REAL;
+	push_SpeedFilling		: REAL;
+	push_PosFilling			: REAL;
+	
+	nozzle_SpeedHome		: REAL;
+	nozzle_PosHome			: REAL;
+	nozzle_PosSafetyPush	: REAL;
+	nozzle_PosWait			: REAL;
+	nozzle_PosCleaning		: REAL;
+	nozzle_SpeedWait		: REAL;
+	nozzle_SpeedCleaning	: REAL;
+	
+
+	maxMoveTime				: REAL;
+
+END_STRUCT
+END_TYPE

@@ -1,0 +1,27 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "141d102a-e567-4147-b844-a69b43f0855d",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE MpPackMLCommandEnum :
+(
+	mpPACKML_CMD_UNDEFINED := 0, (*No command active*)
+	mpPACKML_CMD_RESET := 1, (*Command reset*)
+	mpPACKML_CMD_START := 2, (*Command start*)
+	mpPACKML_CMD_STOP := 3, (*Command stop*)
+	mpPACKML_CMD_HOLD := 4, (*Command hold*)
+	mpPACKML_CMD_UNHOLD := 5, (*Command unhold*)
+	mpPACKML_CMD_SUSPEND := 6, (*Command suspend*)
+	mpPACKML_CMD_UNSUSPEND := 7, (*Command unsuspend*)
+	mpPACKML_CMD_ABORT := 8, (*Command abort*)
+	mpPACKML_CMD_CLEAR := 9 (*Command clear*)
+);
+END_TYPE

@@ -1,0 +1,19 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "6f300cb6-79cc-4e0c-9af7-4572fc203c23",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PERFORMANCE :
+STRUCT
+	status 	: PERFORMANCE_STATE;
+	main	: FB_Performance;	
+END_STRUCT
+END_TYPE

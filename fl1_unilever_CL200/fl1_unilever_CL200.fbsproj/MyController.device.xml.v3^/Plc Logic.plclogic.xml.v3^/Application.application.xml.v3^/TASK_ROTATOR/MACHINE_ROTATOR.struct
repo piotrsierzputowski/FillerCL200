@@ -1,0 +1,67 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "42c768e2-cb76-4aa1-832f-91dcc707bfd8",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE MACHINE_ROTATOR :
+STRUCT
+(* ################################################################################## *)
+	config						: MACHINE_CONFIG;	
+	state						: MACHINE_STATE;
+	param						: MACHINE_PARAM;
+	
+	// #############################################################
+	cmd							: MACHINE_CMD;
+	
+	rotator_packML_u2			: PackML_U2;
+	
+	// #############################################################	
+	conveyorSpeed				: REAL;
+	conveyorSpeed_m_s			: REAL;
+	
+(* ################################################################################## *)
+	axis_R1_PwrON				: SERVO_PWR;
+	axis_R2_PwrON				: SERVO_PWR;
+	axis_R3_PwrON				: SERVO_PWR;
+	axis_R4_PwrON				: SERVO_PWR;
+	
+(* ################################################################################## *)
+	// #############################################################
+	rotator12VacumPump			: ATV;
+	rotator34VacumPump			: ATV;
+	
+	// #############################################################
+	pseRotatorCamera			: PSE_MOTOR;
+	
+	// #############################################################
+	rotator1Module				: ROTATOR_MODULE;
+	rotator2Module				: ROTATOR_MODULE;
+	rotator3Module				: ROTATOR_MODULE;
+	rotator4Module				: ROTATOR_MODULE;
+	
+	setZeroRotator1				: FB_EncoderSetPosition_SIII_M262_1v2;
+	xSetZeroRotator1			: BOOL;
+	setZeroRotator2				: FB_EncoderSetPosition_SIII_M262_1v2;
+	xSetZeroRotator2			: BOOL;
+	setZeroRotator3				: FB_EncoderSetPosition_SIII_M262_1v2;
+	xSetZeroRotator3			: BOOL;
+	setZeroRotator4				: FB_EncoderSetPosition_SIII_M262_1v2;
+	xSetZeroRotator4			: BOOL;
+
+	R1_errorCode				: FB_Axis_ErrorCode;
+	R2_errorCode				: FB_Axis_ErrorCode;
+	R3_errorCode				: FB_Axis_ErrorCode;
+	R4_errorCode				: FB_Axis_ErrorCode;
+	
+	rotator1Cam					: CAM_TCP;
+	rotator2Cam					: CAM_TCP;
+END_STRUCT
+END_TYPE

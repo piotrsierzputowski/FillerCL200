@@ -1,0 +1,48 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "89d2d7c8-f5be-43b1-9791-cd20d9fdd932",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE SAFETY_STRUCT_STATUS :
+STRUCT
+	estopStatus			: DWORD;
+	doorsStatus			: DWORD;
+	traplockStatus		: WORD;
+	
+	bottleSorterRDY		: BOOL;
+	fillerRDY			: BOOL;
+	capperRDY			: BOOL;
+	capsSorterRDY		: BOOL;
+	outfeedRDY			: BOOL;
+	multicarrierRDY		: BOOL;
+	robot6axisCap1RDY	: BOOL;
+	robot6axisCap2RDY	: BOOL;
+	robot6axisOutfeedRDY: BOOL;
+	pdpBunkerRDY		: BOOL;
+	cdpBunkerRDY		: BOOL;
+	
+	
+	manMoveTrack		: BOOL;
+	manMoveCapsFeeder	: BOOL;
+	
+
+	estopComplete		: BOOL;
+	doorsComplete		: BOOL;
+	
+	
+	globalReset			: BOOL;
+	globalStop			: BOOL;
+
+	resetStatus			: DWORD;
+	stopStatus			: DWORD;
+	
+END_STRUCT
+END_TYPE

@@ -1,0 +1,425 @@
+{
+  "references": {
+    "MTB": {
+      "$type": "ManagedLibrary",
+      "libraryId": "PD_MultiBelt, 1.8.1.0 (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    },
+    "MTBM": {
+      "$type": "ManagedLibrary",
+      "libraryId": "PD_MultibeltModule, 1.7.3.0 (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    },
+    "PDL": {
+      "$type": "ManagedLibrary",
+      "libraryId": "PD_PacDriveLib, 1.13.4.0 (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    },
+    "SMG": {
+      "$type": "ManagedLibrary",
+      "libraryId": "PD_SoMotionGenerator, 1.10.3.0 (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    },
+    "SPM": {
+      "$type": "ManagedLibrary",
+      "libraryId": "Sercos3PlcOpenMc, 1.4.2.0 (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    },
+    "SystemUserFunctionsItf": {
+      "$type": "ManagedLibrary",
+      "libraryId": "SystemUserFunctionsItf, 1.84.1.2 (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    },
+    "TPL": {
+      "$type": "ManagedLibrary",
+      "libraryId": "PD_Template, 2.0.6.0 (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    }
+  },
+  "placeholderOverrides": {
+    "AsynchronousJobManager ": "Asynchronous Job  Manager, 4.0.0.0 (CODESYS)",
+    "CAA Behaviour Model": "CAA Behaviour Model, 3.5.19.0 (CAA Technical Workgroup)",
+    "CAA Callback": "CAA Callback Extern, 3.5.17.0 (CAA Technical Workgroup)",
+    "CAA CANopen Manager": "CAA CANopen Manager, 4.1.0.0 (CAA Technical Workgroup)",
+    "CAA CANopen Stack": "CAA CanOpen Stack, 4.1.0.0 (CAA Technical Workgroup)",
+    "CAA CiA405": "CAA CiA 405, 4.1.0.0 (CAA Technical Workgroup)",
+    "CAA Device Diagnosis": "CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)",
+    "CAA FB Factory": "CAA FB Factory, 3.5.19.0 (CAA Technical Workgroup)",
+    "CAA Mathematics": "CAA Mathematics, 3.5.19.0 (CAA Technical Workgroup)",
+    "CAA MemBlockMan": "CAA Memory Block Manager Extern, 3.5.18.0 (CAA Technical Workgroup)",
+    "CAA ResMan": "CAA Ressource Manager Extern, 3.5.17.0 (CAA Technical Workgroup)",
+    "CAA Storage": "CAA Storage, 3.5.17.0 (CAA Technical Workgroup)",
+    "CAA Storage Imp": "3S Storage, 3.5.17.0 (3S - Smart Software Solutions GmbH)",
+    "CAA Tick": "CAA Tick Extern, 3.5.17.0 (CAA Technical Workgroup)",
+    "CAA TickUtil": "CAA TickUtil Extern, 3.5.17.0 (CAA Technical Workgroup)",
+    "CAA Types": "CAA Types Extern, 3.5.17.0 (CAA Technical Workgroup)",
+    "CBML": "Common Behaviour Model, 3.5.17.0 (3S - Smart Software Solutions GmbH)",
+    "CmpApp": "CmpApp, 3.5.21.0 (System)",
+    "CmpAsyncMgr": "CmpAsyncMgr, 3.5.21.0 (System)",
+    "CmpBinTagUtilIec": "CmpBinTagUtilIec, 3.5.17.0 (System)",
+    "CmpBitmapPool": "CmpBitmapPool, 3.5.17.0 (System)",
+    "CmpDynamicText": "CmpDynamicText, 3.5.17.0 (System)",
+    "CmpErrors": "CmpErrors, 3.3.1.40 (System)",
+    "CmpEventMgr": "CmpEventMgr, 3.5.17.0 (System)",
+    "CmpEventMgr Implementation": "CmpEventMgr Implementation, 3.5.17.0 (System)",
+    "CmpIecTask": "CmpIecTask, 3.5.21.0 (System)",
+    "CmpIoMgr Implementation": "CmpIoMgr Implementation, 3.5.17.0 (System)",
+    "CmpLog": "CmpLog, 3.5.21.0 (System)",
+    "CmpSchedule": "CmpSchedule, 3.5.17.0 (System)",
+    "CmpSettings": "CmpSettings, 3.5.17.0 (System)",
+    "CmpSrv": "CmpSrv, 3.5.17.0 (System)",
+    "CmpTraceMgr": "CmpTraceMgr, 3.5.17.0 (System)",
+    "CmpUserMgr Implementation": "CmpUserMgr Implementation, 3.5.19.0 (System)",
+    "CmpVisuHandler": "CmpVisuHandler, 3.5.19.0 (System)",
+    "Collections": "Collections, 3.5.17.0 (System)",
+    "CommFB": "CommFB, 3.5.18.0 (3S - Smart Software Solutions GmbH)",
+    "Component Manager": "Component Manager, 3.5.21.0 (System)",
+    "ElementCollections": "Element Collections, 3.5.17.0 (3S - Smart Software Solutions GmbH)",
+    "FloatingPointUtils": "FloatingPointUtils, 4.0.0.0 (System)",
+    "IoStandard": "IoStandard, 3.5.17.0 (System)",
+    "MemoryUtils": "MemoryUtils, 3.5.18.0 (3S - Smart Software Solutions GmbH)",
+    "PD_TemplateImplementation": "PD_TemplateImplementationLMC, 1.0.2.0 (Schneider Electric)",
+    "Rts Service Handler": "Rts Service Handler, 3.5.17.0 (3S - Smart Software Solutions GmbH)",
+    "SE_PLCSystem": "NotImplementedByDevice, 3.5.17.0 (System)",
+    "Standard": "Standard, 3.5.18.0 (System)",
+    "Standard64": "Standard64, 3.5.17.0 (System)",
+    "StringUtils": "StringUtils, 3.5.18.0 (System)",
+    "SysCpuHandling": "SysCpuHandling, 3.5.17.0 (System)",
+    "SysEvent": "SysEvent, 3.5.17.0 (System)",
+    "SysFile": "SysFile, 3.5.17.0 (System)",
+    "SysMem": "SysMem, 3.5.17.0 (System)",
+    "SysProcess": "SysProcess, 3.5.17.0 (System)",
+    "SysProcess Implementation": "SysProcess Implementation, 3.5.17.0 (System)",
+    "SysSem": "SysSem, 3.5.17.0 (System)",
+    "SysSem Implementation": "SysSem Implementation, 3.5.17.0 (System)",
+    "SysShm": "SysShm, 3.5.17.0 (System)",
+    "SysShm Implementation": "SysShm Implementation, 3.5.17.0 (System)",
+    "SysTarget": "SysTarget, 3.5.17.0 (System)",
+    "SysTask": "SysTask, 3.5.17.0 (System)",
+    "System_VisuElem3DPath": "VisuElem3DPath, 4.7.0.0 (System)",
+    "System_VisuElemCamDisplayer": "VisuElemCamDisplayer, 4.7.0.0 (System)",
+    "System_VisuElemMeter": "VisuElemMeter, 4.10.0.0 (System)",
+    "System_VisuElems": "VisuElems, 4.10.0.0 (System)",
+    "System_VisuElemsAlarm": "VisuElemsAlarm, 4.10.0.0 (System)",
+    "System_VisuElemsDateTime": "VisuElemsDateTime, 4.9.0.0 (System)",
+    "System_VisuElemsSpecialControls": "VisuElemsSpecialControls, 4.7.0.0 (System)",
+    "System_VisuElemsWinControls": "VisuElemsWinControls, 4.10.0.0 (System)",
+    "System_VisuElemTextEditor": "VisuElemTextEditor, 4.8.0.0 (System)",
+    "System_VisuElemTrace": "VisuElemTrace, 4.10.0.0 (System)",
+    "System_VisuElemXYChart": "VisuElemXYChart, 4.10.0.0 (System)",
+    "System_VisuInputs": "VisuInputs, 4.7.0.0 (System)",
+    "System_VisuNativeControl": "VisuNativeControl, 4.9.0.0 (System)",
+    "SystemConfiguration": "SystemConfiguration, 1.86.8.1 (Schneider Electric)",
+    "SystemConfigurationAddExtends": "SystemConfigurationAddExtends, 1.82.1.5 (Schneider Electric)",
+    "SystemConfigurationItf": "SystemConfigurationItf, 1.76.25.0 (Schneider Electric)",
+    "SystemInterface": "SystemInterface, 1.84.4.0 (Schneider Electric)",
+    "SystemUserFunctionsItf": "SystemUserFunctionsItf, 1.84.1.2 (Schneider Electric)",
+    "SysTime": "SysTime, 3.5.17.0 (System)",
+    "SysTimeCore": "SysTimeCore, 3.5.17.0 (System)",
+    "SysTimeRtc": "SysTimeRtc, 3.5.21.30 (System)",
+    "SysTypes": "SysTypes Interfaces, 3.5.2.0 (System)",
+    "Util": "Util, 3.5.21.0 (System)"
+  },
+  "v3Meta": {
+    "objectName": null,
+    "objectGuid": "9b013319-66de-499c-8dd8-9e9f91550be9",
+    "objectTypeGuid": "adb5cb65-8e1d-4a00-b70a-375ea27582f3",
+    "embeddedObjectTypeGuids": [],
+    "properties": {
+      "_3S.CoDeSys.BaseLibraries.BaseLibrariesProperty": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{61a44170-da69-49a8-99a4-c61280b4559c}\" Method=\"IArchivable\"><Dictionary2 Name=\"PlaceholderResolution\"><Entry><Key><Single Type=\"string\">MemoryBlockManager</Single></Key><Value><Single Type=\"string\">Memory Block Manager, 3.5.21.30 (CODESYS)</Single></Value></Entry><Entry><Key><Single Type=\"string\">SharedDataUtilities</Single></Key><Value><Single Type=\"string\">SharedData Utilities for MultiCore, 4.0.0.0 (CODESYS)</Single></Value></Entry></Dictionary2></Single>",
+      "_3S.CoDeSys.ControlElementLibraries.ControlElementsLibrariesProperty": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{07a009bb-92f4-4b02-8e68-e29c9820896a}\" Method=\"IArchivable\"><Dictionary2 Name=\"PlaceholderResolution\"><Entry><Key><Single Type=\"string\">CtrlLib</Single></Key><Value><Single Type=\"string\">ControlLoopLibrary, 4.0.0.0 (CODESYS)</Single></Value></Entry></Dictionary2></Single>",
+      "Elau.Epas5.LibraryConfiguration.CoDeSysInterface.MappingTableObject": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{c8edade9-a049-4800-a2d4-edc2b2aca694}\" Method=\"IArchivable\"><Array Name=\"LibraryMappings\" Type=\"string\"><Single Type=\"string\">PD_MultiBelt, 1.8.1.0 (Schneider Electric)</Single><Single Type=\"string\">CommonMotionInterface, 1.4.5.0 (Schneider Electric)</Single><Single Type=\"string\">PD_SoMotionGenerator, 1.10.3.0 (Schneider Electric)</Single><Single Type=\"string\">PD_GlobalDiagnostics, 1.6.0.0 (Schneider Electric)</Single><Single Type=\"string\">CommonMotionTypes, 1.1.1.0 (Schneider Electric)</Single><Single Type=\"string\">PD_PacDriveLib, 1.13.4.0 (Schneider Electric)</Single><Single Type=\"string\">ApplicationLogger, 2.1.1.0 (Schneider Electric)</Single><Single Type=\"string\">ApplicationLoggerBase, 1.0.10.0 (Schneider Electric)</Single><Single Type=\"string\">Mathematics, 1.1.15.0 (Schneider Electric)</Single><Single Type=\"string\">PD_Template, 2.0.6.0 (Schneider Electric)</Single><Single Type=\"string\">CommonToolbox, 1.3.1.0 (Schneider Electric)</Single><Single Type=\"string\">Toolbox, 3.2.1.0 (Schneider Electric)</Single><Single Type=\"string\">ApplicationLogger2, 1.1.2.0 (Schneider Electric)</Single><Single Type=\"string\">CommonPouTypes, 1.1.4.0 (Schneider Electric)</Single><Single Type=\"string\">PD_TemplateCommonTypes, 1.0.3.0 (Schneider Electric)</Single><Single Type=\"string\">PD_MultibeltModule, 1.7.3.0 (Schneider Electric)</Single><Single Type=\"string\">Sercos3PlcOpenMc, 1.4.2.0 (Schneider Electric)</Single></Array></Single>"
+    },
+    "subObjects": {}
+  },
+  "libraryParameters": {
+    "PD_MultiBelt, 1.6.0.0 (Schneider Electric)": {
+      "GC_LRMAXTRAINOVERLAPPING": "2",
+      "GC_LRMINACCELERATION": "10",
+      "GC_LRMINDECELERATION": "10",
+      "GC_LRMINJERK": "100",
+      "GC_LRMINVELOCITY": "5",
+      "GC_LRZEROTOLERANCE": "0.001",
+      "GC_UILOGSTRINGLENGTH": "80",
+      "GC_UIMAXNUMBEROFBELTS": "8",
+      "GC_UIMAXNUMBEROFLOGLINES": "200",
+      "GC_UIMAXNUMBEROFSTATIONS": "8",
+      "GC_UIMAXNUMBEROFSTEPS": "128",
+      "GC_UIPRODUCTBUFFERSIZE": "16"
+    },
+    "PD_MultiBelt, 1.7.3.0 (Schneider Electric)": {
+      "GC_LRMAXTRAINOVERLAPPING": "2",
+      "GC_LRMINACCELERATION": "10",
+      "GC_LRMINDECELERATION": "10",
+      "GC_LRMINJERK": "100",
+      "GC_LRMINVELOCITY": "5",
+      "GC_LRZEROTOLERANCE": "0.001",
+      "GC_UILOGSTRINGLENGTH": "80",
+      "GC_UIMAXNUMBEROFBELTS": "8",
+      "GC_UIMAXNUMBEROFLOGLINES": "200",
+      "GC_UIMAXNUMBEROFSTATIONS": "8",
+      "GC_UIMAXNUMBEROFSTEPS": "128",
+      "GC_UIPRODUCTBUFFERSIZE": "16"
+    },
+    "PD_MultibeltModule, 1.6.0.0 (Schneider Electric)": {
+      "GC_DWBUTTONCOLOROFF": "16#D4D0C8",
+      "GC_DWBUTTONCOLORON": "16#FF00",
+      "GC_DWGROUPBG": "16#EBEBEB",
+      "GC_DWTRAIN1COLOR": "16#FF00",
+      "GC_DWTRAIN2COLOR": "16#FF",
+      "GC_DWTRAIN3COLOR": "16#FF0000",
+      "GC_DWTRAIN4COLOR": "16#FF8000",
+      "GC_DWTRAIN5COLOR": "16#8CFF",
+      "GC_DWTRAIN6COLOR": "16#8B008B",
+      "GC_DWTRAIN7COLOR": "16#FFFF",
+      "GC_DWTRAIN8COLOR": "16#9314FF"
+    },
+    "PD_MultibeltModule, 1.7.3.0 (Schneider Electric)": {
+      "GC_DWBUTTONCOLOROFF": "16#D4D0C8",
+      "GC_DWBUTTONCOLORON": "16#FF00",
+      "GC_DWGROUPBG": "16#EBEBEB",
+      "GC_DWTRAIN1COLOR": "16#FF00",
+      "GC_DWTRAIN2COLOR": "16#FF",
+      "GC_DWTRAIN3COLOR": "16#FF0000",
+      "GC_DWTRAIN4COLOR": "16#FF8000",
+      "GC_DWTRAIN5COLOR": "16#8CFF",
+      "GC_DWTRAIN6COLOR": "16#8B008B",
+      "GC_DWTRAIN7COLOR": "16#FFFF",
+      "GC_DWTRAIN8COLOR": "16#9314FF"
+    },
+    "PD_PacDriveLib, 1.10.1.0 (Schneider Electric)": {
+      "GC_DIADDOVERRUNTIMEFBBRAKE": "100",
+      "GC_DIADDOVERRUNTIMEFBCRANK": "50",
+      "GC_DIADDOVERRUNTIMEFBHOMEABS": "400",
+      "GC_DIADDOVERRUNTIMEFBHOMETORQUE": "200",
+      "GC_DIADDWDOGFACTORFBBRAKE": "0",
+      "GC_DIADDWDOGFACTORFBCRANK": "0",
+      "GC_DIADDWDOGFACTORFBHOMEABS": "0",
+      "GC_DIADDWDOGFACTORFBHOMETORQUE": "0",
+      "GC_DIMAXGRIDSIZE": "1000",
+      "GC_DIMAXNUMBEROFELEMENTSINFIFO": "16",
+      "GC_DIMAXNUMBEROFITERATIONS": "100",
+      "GC_DIMAXNUMBEROFSLAVES": "10",
+      "GC_DIMAXNUMBEROFVERTICES": "100",
+      "GC_TIMACCEPTABLESIGNALEDIFFERENCETIME": "TIME#200ms",
+      "GC_TIMTIMEOUTCONTROLLERENABLE": "TIME#2s0ms",
+      "GC_UDIMAXNUMOFREUSABLEOBJECTS": "100",
+      "GC_UDINUMOFASYNCTASKS": "1",
+      "GC_UIMOVINGAVERAGEMAXORDER": "16",
+      "GC_XENABLEASYNCCALLS": "FALSE"
+    },
+    "PD_PacDriveLib, 1.11.2.0 (Schneider Electric)": {
+      "GC_DIADDOVERRUNTIMEFBBRAKE": "100",
+      "GC_DIADDOVERRUNTIMEFBCRANK": "50",
+      "GC_DIADDOVERRUNTIMEFBHOMEABS": "400",
+      "GC_DIADDOVERRUNTIMEFBHOMETORQUE": "200",
+      "GC_DIADDWDOGFACTORFBBRAKE": "0",
+      "GC_DIADDWDOGFACTORFBCRANK": "0",
+      "GC_DIADDWDOGFACTORFBHOMEABS": "0",
+      "GC_DIADDWDOGFACTORFBHOMETORQUE": "0",
+      "GC_DIMAXGRIDSIZE": "1000",
+      "GC_DIMAXNUMBEROFELEMENTSINFIFO": "16",
+      "GC_DIMAXNUMBEROFITERATIONS": "100",
+      "GC_DIMAXNUMBEROFSLAVES": "10",
+      "GC_DIMAXNUMBEROFVERTICES": "100",
+      "GC_TIMACCEPTABLESIGNALEDIFFERENCETIME": "TIME#200ms",
+      "GC_TIMTIMEOUTCONTROLLERENABLE": "TIME#2s0ms",
+      "GC_UDIMAXNUMOFREUSABLEOBJECTS": "100",
+      "GC_UDINUMOFASYNCTASKS": "1",
+      "GC_UIMOVINGAVERAGEMAXORDER": "16",
+      "GC_XENABLEASYNCCALLS": "FALSE"
+    },
+    "PD_PacDriveLib, 1.11.3.0 (Schneider Electric)": {
+      "GC_DIADDOVERRUNTIMEFBBRAKE": "100",
+      "GC_DIADDOVERRUNTIMEFBCRANK": "50",
+      "GC_DIADDOVERRUNTIMEFBHOMEABS": "400",
+      "GC_DIADDOVERRUNTIMEFBHOMETORQUE": "200",
+      "GC_DIADDWDOGFACTORFBBRAKE": "0",
+      "GC_DIADDWDOGFACTORFBCRANK": "0",
+      "GC_DIADDWDOGFACTORFBHOMEABS": "0",
+      "GC_DIADDWDOGFACTORFBHOMETORQUE": "0",
+      "GC_DIMAXGRIDSIZE": "1000",
+      "GC_DIMAXNUMBEROFELEMENTSINFIFO": "16",
+      "GC_DIMAXNUMBEROFITERATIONS": "100",
+      "GC_DIMAXNUMBEROFSLAVES": "10",
+      "GC_DIMAXNUMBEROFVERTICES": "100",
+      "GC_TIMACCEPTABLESIGNALEDIFFERENCETIME": "TIME#200ms",
+      "GC_TIMTIMEOUTCONTROLLERENABLE": "TIME#2s0ms",
+      "GC_UDIMAXNUMOFREUSABLEOBJECTS": "100",
+      "GC_UDINUMOFASYNCTASKS": "1",
+      "GC_UIMOVINGAVERAGEMAXORDER": "16",
+      "GC_XENABLEASYNCCALLS": "FALSE"
+    },
+    "PD_Template, 1.8.0.0 (Schneider Electric)": {
+      "GC_UDIMAXNUMBEROFCMDSTEPSTPI": "17",
+      "GC_UDIMAXNUMBEROFDELAY": "99",
+      "GC_UDIMAXNUMBEROFDIAGSOURCES": "50",
+      "GC_UDIMAXNUMBEROFEXCEPTIONS": "100",
+      "GC_UDIMAXNUMBEROFLOGDATA": "100",
+      "GC_UDIMAXNUMBEROFREACTIONS": "32",
+      "GC_UDIMAXNUMBEROFTRANSLATIONJOBS": "32",
+      "GC_UDIMAXSTRINGSIZEOFEXCEPTIONMSG": "80",
+      "GC_UDINUMBEROFGROUPMEMBERSTPI": "10",
+      "GC_UDINUMBEROFGROUPSTPI": "5"
+    },
+    "PD_Template, 1.9.0.0 (Schneider Electric)": {
+      "GC_UDIMAXNUMBEROFCMDSTEPSTPI": "17",
+      "GC_UDIMAXNUMBEROFDELAY": "99",
+      "GC_UDIMAXNUMBEROFDIAGSOURCES": "50",
+      "GC_UDIMAXNUMBEROFEXCEPTIONS": "100",
+      "GC_UDIMAXNUMBEROFLOGDATA": "100",
+      "GC_UDIMAXNUMBEROFREACTIONS": "32",
+      "GC_UDIMAXNUMBEROFTRANSLATIONJOBS": "32",
+      "GC_UDIMAXSTRINGSIZEOFEXCEPTIONMSG": "80",
+      "GC_UDINUMBEROFGROUPMEMBERSTPI": "10",
+      "GC_UDINUMBEROFGROUPSTPI": "5"
+    },
+    "PD_TemplateCommonTypes, 1.0.3.0 (Schneider Electric)": {
+      "GC_UDIMAXNUMBEROFCMDSTEPSTPI": "17",
+      "GC_UDIMAXNUMBEROFDELAY": "99",
+      "GC_UDIMAXNUMBEROFDIAGSOURCES": "50",
+      "GC_UDIMAXNUMBEROFEXCEPTIONS": "100",
+      "GC_UDIMAXNUMBEROFLOGDATA": "100",
+      "GC_UDIMAXNUMBEROFREACTIONS": "32",
+      "GC_UDIMAXNUMBEROFTRANSLATIONJOBS": "32",
+      "GC_UDIMAXSTRINGSIZEOFEXCEPTIONMSG": "80",
+      "GC_UDINUMBEROFGROUPMEMBERSTPI": "10",
+      "GC_UDINUMBEROFGROUPSTPI": "5"
+    },
+    "Sercos3PlcOpenMc, 1.4.1.0 (Schneider Electric)": {
+      "GC_UIMAXNUMBEROFDRIVES": "16"
+    }
+  },
+  "v3SystemLibraries": [
+    {
+      "namespace": "VisuElem3DPath",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElem3DPath",
+        "defaultResolution": "VisuElem3DPath, 4.7.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemCamDisplayer",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemCamDisplayer",
+        "defaultResolution": "VisuElemCamDisplayer, 4.7.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemMeter",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemMeter",
+        "defaultResolution": "VisuElemMeter, 4.10.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElems",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElems",
+        "defaultResolution": "VisuElems, 4.10.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemsAlarm",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemsAlarm",
+        "defaultResolution": "VisuElemsAlarm, 4.10.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemsDateTime",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemsDateTime",
+        "defaultResolution": "VisuElemsDateTime, 4.9.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemsSpecialControls",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemsSpecialControls",
+        "defaultResolution": "VisuElemsSpecialControls, 4.7.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemsWinControls",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemsWinControls",
+        "defaultResolution": "VisuElemsWinControls, 4.10.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemTextEditor",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemTextEditor",
+        "defaultResolution": "VisuElemTextEditor, 4.8.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemTrace",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemTrace",
+        "defaultResolution": "VisuElemTrace, 4.10.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemXYChart",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemXYChart",
+        "defaultResolution": "VisuElemXYChart, 4.10.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuInputs",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuInputs",
+        "defaultResolution": "VisuInputs, 4.7.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuNativeControl",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuNativeControl",
+        "defaultResolution": "VisuNativeControl, 4.9.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    }
+  ]
+}

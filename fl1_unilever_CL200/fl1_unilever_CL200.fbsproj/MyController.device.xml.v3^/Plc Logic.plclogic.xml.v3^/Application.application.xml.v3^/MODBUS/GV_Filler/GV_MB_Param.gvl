@@ -1,0 +1,1359 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "c9efc6f6-29d8-461f-bb9c-0f7ed9a6755b",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+(* PARAMETRY *)
+xMBParam_WorkWithoutMES : BOOL;
+
+(* ############################################### *)
+R40100		AT		%MW99:		WORD;
+xMBPar_FillerON				: BOOL;		(* Nalewarka ON/OFF *)
+xMBPar_NozzleMode			: BOOL;		(* Tryb pracy wylewek - ruchome / nie ruchome *)
+xMBPar_TrayMode				: BOOL;		(* Tryb pracy rynienki - bez  chowania / z chowaniem *)
+xMBPar_ExtStart_EN			: BOOL;		(* Start zewnetrzny aktywny/ nie aktywny *)
+xMBPar_CycleMode			: BOOL;		(* Sterowanie cyklem  -  Przycisk / AUTO *)
+
+xMBPar_Pump					: BOOL;		(* Sterowanie pompa - normal/  takt *)
+xMBPar_ZamWyl				: BOOL;		(* Sterowanie grzybkami wylewek -  zamk/ otwarte po zadozowaniu *)
+xMBPar_PumpInit				: BOOL;		(* Inicjalizacja pompy   odpowietrzanie / zadozowanie *)
+
+xMBParam_NozzleSynchro		: BOOL;	(* Synchronizacja wylewek z plynem *)	
+xMBPar_DosingON				: BOOL;	(* Dozowanie ON/OFF *)
+xMBPar_LeakErrON			: BOOL;
+xMBPar_LeakDetection		: BOOL;
+
+(* ###################################################################### *)
+R40101		AT		%MW100:	WORD;
+R40102		AT		%MW101:	WORD;
+R40103		AT		%MW102:	WORD;
+R40104		AT		%MW103:	WORD;
+R40105		AT		%MW104:	WORD;
+R40106		AT		%MW105:	WORD;
+R40107		AT		%MW106:	WORD;
+R40108		AT		%MW107:	WORD;
+R40109		AT		%MW108:	WORD;
+R40110		AT		%MW109:	WORD;
+R40111		AT		%MW110:	WORD;
+R40112		AT		%MW111:	WORD;
+R40113		AT		%MW112:	WORD;
+R40114		AT		%MW113:	WORD;
+R40115		AT		%MW114:	WORD;
+R40116		AT		%MW115:	WORD;
+R40117		AT		%MW116:	WORD;
+R40118		AT		%MW117:	WORD;
+R40119		AT		%MW118:	WORD;
+R40120		AT		%MW119:	WORD;
+R40121		AT		%MW120:	WORD;
+R40122		AT		%MW121:	WORD;
+R40123		AT		%MW122:	WORD;
+R40124		AT		%MW123:	WORD;
+R40125		AT		%MW124:	WORD;
+R40126		AT		%MW125:	WORD;
+R40127		AT		%MW126:	WORD;
+R40128		AT		%MW127:	WORD;
+R40129		AT		%MW128:	WORD;
+
+(* ###################################################################### *)
+
+wMB_TimeCheckPackageIn			AT	%MW100:	WORD;		(*Czas sprawdzania opakowania*)
+wMB_TimeCheckPackageFCIn		AT	%MW101:	WORD;		(*Czas sprawdzania opakowania - pierwszy cykl*)
+wMB_StartOutSeparator			AT	%MW102:	WORD;
+wMB_TimeNoPackageOutSep			AT	%MW103:	WORD;
+wMB_CountPackageOut				AT	%MW104:	WORD;
+wMB_NozzleCount					AT	%MW105:	WORD;
+wMB_MaxTimeExtPumpWork 			AT 	%MW106 : WORD;
+wMB_MaxTimeNozzleInit 			AT %MW107 : WORD;
+wMB_MaxTimeNozzleCycle 			AT %MW108 : WORD;
+wMB_NozzleMinPos 				AT %MW109 : WORD;
+wMB_NozzleMiddlePos2			AT %MW110 : WORD;
+wMB_NozzleMaxPos 				AT %MW111 : WORD;
+wMB_NozzleSpeed_Down			AT %MW112 : WORD;
+wMB_NozzleSpeedMainDose2		AT %MW113 : WORD;
+wMB_NozzleSpeed_Up				AT %MW114 : WORD;
+wMB_CzasPrzejscia_SpeedSLOW		AT %MW115 : WORD;
+wMB_SepWE_Start					AT %MW116 : WORD;
+wMB_TRN_Speed_SLOW 				AT %MW117 : WORD;
+wMB_TRN_Speed_FAST 				AT %MW118 : WORD;
+wMB_Czas_kolejki_MFILL_ON 		AT %MW119 : WORD;
+wMB_Czas_kolejki_MFILL_OFF		AT %MW120 : WORD;
+wMB_Czas_przep_MFILL_ON 		AT %MW121 : WORD;
+wMB_Czas_przep_MFILL_OFF		AT %MW122 : WORD;
+wMB_OilFlush_Volume				AT %MW123 : WORD;
+(*
+g_W_Wyl_Acc 								AT %MW124 : WORD;
+g_W_Wyl_Dcc 								AT %MW125 : WORD;
+*)	
+wMB_OpoznienieStartuCentr		AT %MW124 : WORD;
+
+(* ###################################################################### *)
+wMB_Viscosity					AT %MW125 : WORD;
+
+//wMB_Start_Imp_Azot				AT %MW126 : WORD;
+//wMB_Stop_Imp_Azot				AT %MW127 : WORD;
+
+wMB_Filler1_Mode				AT %MW126 : WORD;
+wMB_Filler2_Mode				AT %MW127 : WORD;
+
+(* ###################################################################### *)
+R40130		AT		%MW129:	WORD;
+R40131		AT		%MW130:	WORD;
+R40132		AT		%MW131:	WORD;
+R40133		AT		%MW132:	WORD;
+R40134		AT		%MW133:	WORD;
+R40135		AT		%MW134:	WORD;
+R40136		AT		%MW135:	WORD;
+R40137		AT		%MW136:	WORD;
+R40138		AT		%MW137:	WORD;
+R40139		AT		%MW138:	WORD;
+R40140		AT		%MW139:	WORD;
+R40141		AT		%MW140:	WORD;
+R40142		AT		%MW141:	WORD;
+R40143		AT		%MW142:	WORD;
+R40144		AT		%MW143:	WORD;
+R40145		AT		%MW144:	WORD;
+R40146		AT		%MW145:	WORD;
+R40147		AT		%MW146:	WORD;
+R40148		AT		%MW147:	WORD;
+R40149		AT		%MW148:	WORD;
+
+(* ###################################################################### *)
+(* DV1 *)	
+wMB_HoldOilFlushTime				AT %MW129 : WORD;
+wMB_PompaSpeed_DozWst_DV1			AT %MW130 : WORD;
+wMB_PompaSpeed_DozZas_DV1			AT %MW131 : WORD;
+wMB_PompaSpeed_DozCalk_DV1			AT %MW132 : WORD;
+wMB_PompaSpeed_Ssanie_DV1			AT %MW133 : WORD;
+wMB_Opoz_Zaw_Ssanie_Otw_DV1	        AT %MW134 : WORD:=20;
+wMB_Opoz_Zaw_Dozowanie_DV1			AT %MW135 : WORD:=20;
+wMB_Opoz_Zaw_Wylewek_Otw_DV1			AT %MW136 : WORD:=20;
+wMB_Opoz_Zaw_Wylewek_Zam_DV1			AT %MW137 : WORD:=20;
+wMB_Opoz_Zaw_Ssanie_DV1				AT %MW138 : WORD:=20;
+wMB_PompaAcc_DV1						AT %MW139 : WORD;
+wMB_PompaDcc_DV1						AT %MW140 : WORD;
+wMB_CzasSsania_DV1					AT %MW141 : WORD;
+wMB_CzasDozWst_DV1					AT %MW142 : WORD;
+wMB_Czas_Rozdzielaczy_DV1			AT %MW143 : WORD:= 50;
+wMB_CzasSsaniaOdp_DV1				AT %MW144 : WORD;
+wMB_CzasTloczOdp_DV1					AT %MW145 : WORD;
+wMB_MaxCzasTlocz_DV1					AT %MW146 : WORD;
+wMB_Czas_Imp_Dozy_DV1				AT %MW147 : WORD;
+wMB_Min_Czas_Cyklu_DV1				AT %MW148 : WORD;
+
+
+(* ###################################################################### *)
+R40150		AT		%MW149:	WORD;
+R40151		AT		%MW150:	WORD;
+R40152		AT		%MW151:	WORD;
+R40153		AT		%MW152:	WORD;
+R40154		AT		%MW153:	WORD;
+R40155		AT		%MW154:	WORD;
+R40156		AT		%MW155:	WORD;
+R40157		AT		%MW156:	WORD;
+R40158		AT		%MW157:	WORD;
+R40159		AT		%MW158:	WORD;
+R40160		AT		%MW159:	WORD;
+R40161		AT		%MW160:	WORD;
+R40162		AT		%MW161:	WORD;
+R40163		AT		%MW162:	WORD;
+R40164		AT		%MW163:	WORD;
+R40165		AT		%MW164:	WORD;
+
+xMB_Zakr_ON							(*AT  %MX149.0*) : BOOL;
+xMB_ExtPompa_ON						(*AT  %MX149.2*) : BOOL;
+xMB_Centrownik						(*AT  %MX149.7*) : BOOL;
+xMB_PompaStartStop					(*AT  %MX149.9*) : BOOL;
+xMB_TypPompy							(*AT  %MX149.11*) : BOOL;		(* 0- wirowa , 1- krzywkowa *)
+xMB_PrzelewCloseCycle				(*AT  %MX149.12*) : BOOL;
+
+wMB_NozzleSpeedMainDose1			AT %MW150 : WORD;
+wMB_NozzleMiddlePos1					AT %MW151 : WORD;
+
+wMB_OpPodnWylewek					AT %MW152 : WORD;
+
+g_TIME_OpPodnWylewek				:TIME;
+
+wMB_OpStartuCykluSTM				AT	%MW153:	WORD;
+wMB_Stop_Sep_WY_Nal					AT	%MW154:	WORD;
+wMB_OpPodnWylewekPrzedCyklem		AT %MW155 : WORD;
+g_TIME_OpPodnWylewekPrzedCyklem				:TIME;
+wMB_RefillmaxTimeWork				AT %MW157 : WORD;
+
+
+
+
+
+(* ###################################################################### *)
+(* ###################################################################### *)
+(* Kontrola opakowania w PAX'ie *)
+R40166		AT		%MW165:	WORD;
+R40167		AT		%MW166:	WORD;
+R40168		AT		%MW167:	WORD;
+wMB_StartSepKontr						AT %MW165 : WORD;
+wMB_StopSepKontr						AT %MW166 : WORD;
+wMB_CzasWyjsciaSepKontr					AT %MW167 : WORD;
+
+g_TIME_StartSepKontr				: TIME;
+g_TIME_StopSepKontr					: TIME;
+g_TIME_CzasWyjsciaSepKontr			: TIME;
+
+(* ###################################################################### *)
+(* ###################################################################### *)
+R40170		AT		%MW169:		WORD;
+
+xMBSt_FillerDemoMode					: BOOL;
+xMBPar_MainZawClose_StartStop_ON			(*AT %MX169.3*) : BOOL;
+xMBPar_KolektorPrawy						(*AT %MX169.4*) : BOOL;
+
+xMBPar_DV1_ExtPump_ON					(*AT %MX169.6*) : BOOL;
+xMBPar_DV2_ExtPump_ON					(*AT %MX169.7*) : BOOL;
+xMBPar_VacumCleaner_ON					(*AT %MX169.8*) : BOOL;
+xMBPar_PackageBlow_ON					(*AT %MX169.9*) : BOOL;
+
+
+(* ###################################################################### *)
+(* ###################################################################### *)
+(* ODSYSANIE *)
+R40171		AT		%MW170:		WORD;
+xMBPar_Odsysanie_ON				(*AT %MX170.1*) : BOOL;
+xMBPar_KontrOpakPAX				(*AT %MX170.2*) : BOOL;
+xMBPar_PumpCzPozMinMaxON		(*AT %MX170.3*) : BOOL;
+xMBPar_ExtDevice_Enable			(*AT %MX170.4*) : BOOL;
+xMBPar_BurkertCorrection_Enable		(*AT %MX170.5*) : BOOL;
+xMBPar_DosingWithOneNozzle		(*AT %MX170.7*) : BOOL;
+xMBPar_PRZYGRZEWANIE_1_ON			(*AT %MX170.8*) : BOOL;
+xMBPar_ZGRZEWANIE_1_ON				(*AT %MX170.9*) : BOOL;
+xMBPar_Suchobieg_Err				(*AT %MX170.10*) : BOOL;
+xMBPar_Suchobieg_Oddzielny		(*AT %MX170.11*) : BOOL;
+(*xMBPar_Suchobieg_CzMin			AT %MX170.11 : BOOL;*)
+xMBPar_OvrStopZakr				(*AT %MX170.13*) : BOOL;
+xMBPar_KontrCentrClose			(*AT %MX170.14*) : BOOL;
+xMBPar_Suchobieg_ON				(*AT %MX170.15*) : BOOL;
+xMBPar_NozzleCleaningBy8			(*AT %MX170.6*)	: BOOL;
+
+
+
+R40172		AT		%MW171:		WORD;
+R40173		AT		%MW172:		WORD;
+R40174		AT		%MW173:		WORD;
+R40175		AT		%MW174:		WORD;
+R40176		AT		%MW175:		WORD;
+
+wMB_CzasPrzelOdsysania			AT %MW171 : WORD;
+wMB_CentrOdsysStart				AT %MW172 : WORD;
+wMB_CentrOdsysStop				AT %MW173 : WORD;
+wMB_WylewkiOdsysStart			AT %MW174 : WORD;
+wMB_WylewkiOdsysStop				AT %MW175 : WORD;
+
+g_TIME_CzasPrzelOdsysania			:TIME;
+g_TIME_CentrOdsysStart					:TIME;
+g_TIME_CentrOdsysStop					:TIME;
+g_TIME_WylewkiOdsysStart				:TIME;
+g_TIME_WylewkiOdsysStop				:TIME;
+
+(* ###################################################################### *)
+(* ###################################################################### *)
+R40177		AT		%MW176:		WORD;
+R40178		AT		%MW177:		WORD;
+
+wMB_CzasKontrSuchobieguON			AT %MW176 : WORD;
+wMB_CzasKontrSuchobieguOFF		AT %MW177 : WORD;
+
+g_TIME_CzasKontrSuchobieguON			:TIME;
+g_TIME_CzasKontrSuchobieguOFF			:TIME;
+
+
+(* ###################################################################### *)
+(* ###################################################################### *)
+R40180		AT		%MW179:	WORD;
+R40181		AT		%MW180:	WORD;
+R40182		AT		%MW181:	WORD;
+R40183		AT		%MW182:	WORD;
+R40184		AT		%MW183:	WORD;
+R40185		AT		%MW184:	WORD;
+R40186		AT		%MW185:	WORD;
+R40187		AT		%MW186:	WORD;
+R40188		AT		%MW187:	WORD;
+R40189		AT		%MW188:	WORD;
+R40190		AT		%MW189:	WORD;
+R40191		AT		%MW190:	WORD;
+R40192		AT		%MW191:	WORD;
+R40193		AT		%MW192:	WORD;
+R40194		AT		%MW193:	WORD;
+R40195		AT		%MW194:	WORD;
+R40196		AT		%MW195:	WORD;
+R40197		AT		%MW196:	WORD;
+R40198		AT		%MW197:	WORD;
+R40199		AT		%MW198:	WORD;
+R40200		AT		%MW199:	WORD;
+
+wMB_Rodzaj_Pompy						AT %MW179 : WORD;
+(*	Rodzaj nalewarki
+	0-Na siłowniku pneumatycznym
+	1-Na pompach pneumatycznych
+	2-Na przepływomierzach duże pojemności
+	3-Na przepływomierzach małe pojemności
+	4-Na serwo 
+*)
+wMB_N_Cykl_Slow 							AT %MW180 : WORD;
+wMB_Start_Sil_Dob 						AT %MW181 : WORD;
+wMB_Stop_Sil_Dob 						AT %MW182 : WORD;
+wMB_Max_Czas_Poz_Przepychacza 			AT %MW183 : WORD;
+wMB_Max_Czas_Cyklu_Przepychacza 			AT %MW184 : WORD;
+wMB_Max_Czas_Poz_TRN 					AT %MW185 : WORD;
+//wMB_TRN_Speed_Home 						AT %MW186 : WORD;
+xMB_CageConveyorSpeed						AT %MW187 : WORD;
+(*wMB_TRN_Speed_SLOW 					AT %MW187 : WORD;
+wMB_TRN_Speed_FAST 						AT %MW188 : WORD;*)
+
+//wMB_TRN_FirstPos 						AT %MW189 : WORD;
+xMB_CageConveyorStopPosition				AT %MW189 : WORD;
+//wMB_TRN_Acc 								AT %MW190 : WORD;
+xMB_CageConveyorAcc							AT %MW190 : WORD;
+//wMB_TRN_Dcc 								AT %MW191 : WORD;
+xMB_CageConveyorDcc							AT %MW191 : WORD;
+xMB_CageConveyorPaxCount					AT %MW192 : WORD;
+
+
+//wMB_Start_Sil_Pom 						AT %MW192 : WORD;
+wMB_Start_Zrzutu 						AT %MW193 : WORD;
+wMB_Stop_Zrzutu 							AT %MW194 : WORD;
+wMB_N_MAX_Zrzut 							AT %MW195 : WORD;
+
+xMB_CageConveyorImax						AT %MW196 : WORD;
+xMB_CageConveyorWpDiff						AT %MW197 : WORD;
+xMB_CageConveyorMaxTorque					AT %MW198 : WORD;
+
+//wMB_Max_Czas_Cykl_Dob 					AT %MW196 : WORD;
+//wMB_Max_Czas_Cykl_Pom 					AT %MW197 : WORD;
+//wMB_TRN_Offset_Vmax 						AT %MW198 : WORD;
+wMB_TRN_Offset_VHome 					AT %MW199 : WORD;
+
+(* ########################################################## *)
+(* ########################################################## *)
+R40201		AT		%MW200:	WORD;
+R40202		AT		%MW201:	WORD;
+R40203		AT		%MW202:	WORD;
+R40204		AT		%MW203:	WORD;
+
+wMB_Nozzle_Acc_Up 							AT %MW200 : WORD;
+wMB_Nozzle_Dcc_Up 							AT %MW201 : WORD;
+wMB_Nozzle_Acc_Down 						AT %MW202 : WORD;
+wMB_Nozzle_Dcc_Down							AT %MW203 : WORD;
+
+
+(* ########################################################## *)
+R40205		AT		%MW204:	WORD;
+R40206		AT		%MW205:	WORD;
+R40207		AT		%MW206:	WORD;
+R40208		AT		%MW207:	WORD;
+
+wMB_CzasCzPozMinOFF			AT %MW204 : WORD;
+wMB_CzasCzPozMinON			AT %MW205 : WORD;
+wMB_CzasCzPozMaxOFF			AT %MW206 : WORD;
+wMB_CzasCzPozMaxON			AT %MW207 : WORD;
+
+g_TIME_CzasCzPozMinON			:TIME;
+g_TIME_CzasCzPozMinOFF			:TIME;
+g_TIME_CzasCzPozMaxON			:TIME;
+g_TIME_CzasCzPozMaxOFF			:TIME;
+
+(* ########################################################## *)
+R40210		AT		%MW209:	WORD;
+R40211		AT		%MW210:	WORD;
+R40212		AT		%MW211:	WORD;
+R40213		AT		%MW212:	WORD;
+R40214		AT		%MW213:	WORD;
+R40215		AT		%MW214:	WORD;
+R40216		AT		%MW215:	WORD;
+R40217		AT		%MW216:	WORD;
+R40218		AT		%MW217:	WORD;
+R40219		AT		%MW218:	WORD;
+R40220		AT		%MW219:	WORD;
+R40221		AT		%MW220:	WORD;
+R40222		AT		%MW221:	WORD;
+R40223		AT		%MW222:	WORD;
+
+
+wMB_CENTR_Poz_Oczekiwania			AT %MW209 : WORD;			(* Oczekiwanie na opakowania *)
+wMB_CENTR_Poz_Chwytania				AT %MW210 : WORD;			(* Chwytanie opakowan *)
+wMB_Op_WYL_CENTR_mm					AT %MW211 : WORD;			(* Opoznienie wylewek do centrowników  w mm *)
+wMB_Op_WYL_CENTR						AT %MW212 : WORD;			(* Opoznienie wylewek do centrowników  w s *)
+wMB_Op_Powrotu_CENTR					AT %MW213 : WORD;			(* Opoznienie powrotu centrowników *)
+
+wMB_CENTR_Acc_Up 					AT %MW214 : WORD;
+wMB_CENTR_Dcc_Up 					AT %MW215 : WORD;
+wMB_CENTR_Acc_Down 					AT %MW216 : WORD;
+wMB_CENTR_Dcc_Down					AT %MW217 : WORD;
+
+wMB_CENTR_Speed_Opuszczanie			AT %MW218 : WORD;
+wMB_CENTR_Speed_Podnoszenie			AT %MW219 : WORD;
+
+wMB_DIST_MECH_WYL_CENTR				AT %MW220 : WORD;
+wMB_MIN_SAFETY_DIST_WYL_CENTR		AT %MW221 : WORD;
+
+(* ######################################################################################################## *)
+R40258		AT		%MW257:	WORD;
+R40259		AT		%MW258:	WORD;
+R40260		AT		%MW259:	WORD;
+R40261		AT		%MW260:	WORD;
+R40262		AT		%MW261:	WORD;
+R40263		AT		%MW262:	WORD;
+
+wMB_PREDK_PRZEPLYWU_ZAD_L		 	AT		%MW257:	WORD;
+wMB_PREDK_PRZEPLYWU_ZAD_H		 	AT		%MW258:	WORD;
+
+g_DW_MB_PREDK_PRZEPLYWU_ZAD: DWORD;
+
+(* ######################################################################################################## *)
+R40264		AT		%MW263:	WORD;
+
+xMBPar_DosingDuringNozzleMove				(*AT %MX169.3*) : BOOL;
+
+xMBPar_DosingCorectionTankLevel				(*AT %MX169.9*) : BOOL;
+xMBPar_DosingStopDuringRefill				(*AT %MX169.10*) : BOOL;
+
+(* ########################################################## *)
+R40270		AT		%MW269:	WORD;
+R40271		AT		%MW270:	WORD;
+R40272		AT		%MW271:	WORD;
+R40273		AT		%MW272:	WORD;
+R40274		AT		%MW273:	WORD;
+R40275		AT		%MW274:	WORD;
+R40276		AT		%MW275:	WORD;
+R40277		AT		%MW276:	WORD;
+R40278		AT		%MW277:	WORD;
+R40279		AT		%MW278:	WORD;
+R40280		AT		%MW279:	WORD;
+R40281		AT		%MW280:	WORD;
+R40282		AT		%MW281:	WORD;
+
+wMB_StartSepPrzygrzewanie1			AT %MW269 : WORD;
+wMB_StopSepPrzygrzewanie1			AT %MW270 : WORD;
+wMB_StartSilPrzygrzewanie1			AT %MW271 : WORD;
+wMB_StopSilPrzygrzewanie1			AT %MW272 : WORD;
+wMB_StartCentrPrzygrzewanie1			AT %MW273 : WORD;
+wMB_StopCentrPrzygrzewanie1			AT %MW274 : WORD;
+wMB_StartProzniPrzygrzewanie1		AT %MW275 : WORD;
+wMB_StopProzniPrzygrzewanie1			AT %MW276 : WORD;
+wMB_StartPodPlatynkiPrzygrzewanie1	AT %MW278 : WORD;
+wMB_StopPodPlatynkiPrzygrzewanie1	AT %MW279 : WORD;
+wMB_QUE_Platynki_1_ON				AT %MW280 : WORD;
+wMB_QUE_Platynki_1_OFF				AT %MW281 : WORD;
+
+
+(* ########################################################## *)
+R40283		AT		%MW282:	WORD;
+R40284		AT		%MW283:	WORD;
+R40285		AT		%MW284:	WORD;
+R40286		AT		%MW285:	WORD;
+R40287		AT		%MW286:	WORD;
+R40288		AT		%MW287:	WORD;
+R40289		AT		%MW288:	WORD;
+R40290		AT		%MW289:	WORD;
+
+wMB_StartSepZgrzewanie1			AT %MW282 : WORD;
+wMB_StopSepZgrzewanie1			AT %MW283 : WORD;
+wMB_StartSilZgrzewanie1			AT %MW284 : WORD;
+wMB_StopSilZrzewanie1			AT %MW285 : WORD;
+
+wMB_Czas_OVR_Zgrzw1_ON 			AT %MW286 : WORD;
+wMB_Czas_OVR_Zgrzw1_OFF 			AT %MW287 : WORD;
+
+(* ########################################################## *)
+R40296		AT		%MW295:	WORD;		
+
+(* ######################################################################################################### *)
+(* ######################################################################################################### *)
+(* ########################################################## *)
+(* ########################################################## *)
+R40300		AT		%MW299:	WORD;
+
+xMBPar_DozDV_ON					(*AT %MX299.0*) : BOOL;
+xMBPar_DozDV1_ON					(*AT %MX299.1*) : BOOL;
+xMBPar_DozDV2_ON					(*AT %MX299.2*) : BOOL;
+xMBPar_DozDV3_ON					(*AT %MX299.3*) : BOOL;
+xMBPar_DozDV4_ON					(*AT %MX299.4*) : BOOL;
+xMBPar_DozDV5_ON					(*AT %MX299.5*) : BOOL;
+xMBPar_DozDV6_ON					(*AT %MX299.6*) : BOOL;
+xMBPar_DozDV1_Wyl_EN				(*AT %MX299.7*) : BOOL;
+xMBPar_DozDV2_Wyl_EN				(*AT %MX299.8*): BOOL;
+xMBPar_DozDV3_Wyl_EN				(*AT %MX299.9*) : BOOL;
+xMBPar_DozDV4_Wyl_EN				(*AT %MX299.10*) : BOOL;
+xMBPar_DozDV5_Wyl_EN				(*AT %MX299.11*) : BOOL;
+xMBPar_DozDV6_Wyl_EN				(*AT %MX299.12*) : BOOL;
+
+(* ######################################################################################################### *)
+(* ########################################################## *)
+R40301		AT		%MW300:	WORD;
+R40302		AT		%MW301:	WORD;
+R40303		AT		%MW302:	WORD;
+R40304		AT		%MW303:	WORD;
+R40305		AT		%MW304:	WORD;
+R40306		AT		%MW305:	WORD;
+
+wMB_CzasDozDV1					AT %MW300 : WORD;
+wMB_CzasDozDV2					AT %MW301 : WORD;
+wMB_CzasDozDV3					AT %MW302 : WORD;
+wMB_CzasDozDV4					AT %MW303 : WORD;
+wMB_CzasDozDV5					AT %MW304 : WORD;
+wMB_CzasDozDV6					AT %MW305 : WORD;
+
+(* ########################################################## *)
+R40307		AT		%MW306:	WORD;
+R40308		AT		%MW307:	WORD;
+R40309		AT		%MW308:	WORD;
+R40310		AT		%MW309:	WORD;
+R40311		AT		%MW310:	WORD;
+R40312		AT		%MW311:	WORD;
+
+wMB_OpozDozDV1					AT %MW306 : WORD;
+wMB_OpozDozDV2					AT %MW307 : WORD;
+wMB_OpozDozDV3					AT %MW308 : WORD;
+wMB_OpozDozDV4					AT %MW309 : WORD;
+wMB_OpozDozDV5					AT %MW310 : WORD;
+wMB_OpozDozDV6					AT %MW311 : WORD;
+
+(* ########################################################## *)
+R40313		AT		%MW312:	WORD;
+R40314		AT		%MW313:	WORD;
+R40315		AT		%MW314:	WORD;
+R40316		AT		%MW315:	WORD;
+R40317		AT		%MW316:	WORD;
+R40318		AT		%MW317:	WORD;
+
+wMB_OpozSsaniaDV1				AT %MW312 : WORD;
+wMB_OpozSsaniaDV2				AT %MW313 : WORD;
+wMB_OpozSsaniaDV3				AT %MW314 : WORD;
+wMB_OpozSsaniaDV4				AT %MW315 : WORD;
+wMB_OpozSsaniaDV5				AT %MW316 : WORD;
+wMB_OpozSsaniaDV6				AT %MW317 : WORD;
+
+(* ########################################################## *)
+R40319		AT		%MW318:	WORD;
+
+wMB_WspSynchWyl					AT %MW318 : WORD;
+
+
+(* ########################################################## *)
+R40323		AT		%MW322:	WORD;
+R40324		AT		%MW323:	WORD;
+R40325		AT		%MW324:	WORD;
+R40326		AT		%MW325:	WORD;
+R40327		AT		%MW326:	WORD;
+R40328		AT		%MW327:	WORD;
+
+wMB_MaxCzasSsaniaDV1				AT %MW322 : WORD;
+wMB_MaxCzasSsaniaDV2				AT %MW323 : WORD;
+wMB_MaxCzasSsaniaDV3				AT %MW324 : WORD;
+wMB_MaxCzasSsaniaDV4				AT %MW325 : WORD;
+wMB_MaxCzasSsaniaDV5				AT %MW326 : WORD;
+wMB_MaxCzasSsaniaDV6				AT %MW327 : WORD;
+
+(* ######################################################################################################### *)
+(* ########################################################## *)
+g_TIME_CzasDozDV1: TIME;
+g_TIME_CzasDozDV2: TIME;
+g_TIME_CzasDozDV3: TIME;
+g_TIME_CzasDozDV4: TIME;
+g_TIME_CzasDozDV5: TIME;
+g_TIME_CzasDozDV6: TIME;
+
+g_TIME_OpozDozDV1: TIME;
+g_TIME_OpozDozDV2: TIME;
+g_TIME_OpozDozDV3: TIME;
+g_TIME_OpozDozDV4: TIME;
+g_TIME_OpozDozDV5: TIME;
+g_TIME_OpozDozDV6: TIME;
+
+g_TIME_OpozSsaniaDV1: TIME;
+g_TIME_OpozSsaniaDV2: TIME;
+g_TIME_OpozSsaniaDV3: TIME;
+g_TIME_OpozSsaniaDV4: TIME;
+g_TIME_OpozSsaniaDV5: TIME;
+g_TIME_OpozSsaniaDV6: TIME;
+
+g_TIME_MaxCzasSsaniaDV1: TIME;
+g_TIME_MaxCzasSsaniaDV2: TIME;
+g_TIME_MaxCzasSsaniaDV3: TIME;
+g_TIME_MaxCzasSsaniaDV4: TIME;
+g_TIME_MaxCzasSsaniaDV5: TIME;
+g_TIME_MaxCzasSsaniaDV6: TIME;
+
+(* ######################################################################################################### *)
+(* ########################################################## *)
+R40330		AT		%MW329:	WORD;
+R40331		AT		%MW330:	WORD;
+R40332		AT		%MW331:	WORD;
+R40333		AT		%MW332:	WORD;
+
+
+wMB_DV1_MAX_ZASSANE		AT %MW329 : WORD;
+wMB_DV1_MIN_WYTLOCZONE	AT %MW330 : WORD;
+wMB_DV2_MAX_ZASSANE		AT %MW331 : WORD;
+wMB_DV2_MIN_WYTLOCZONE	AT %MW332 : WORD;
+
+(* ######################################################################################################### *)
+(* ########################################################## *)
+R40334		AT		%MW333:	WORD;
+wMB_PosNozzleStartDosing 		AT %MW333 : WORD;	
+
+R40335		AT		%MW334:	WORD;
+wMB_VentingDose 		AT %MW334 : WORD;	
+
+(* ######################################################################################################### *)
+(* ######################################################################################################### *)
+
+
+
+(* ########################################################## *)
+R40350		AT		%MW349:	WORD;
+
+xMB_CleanOnWork_ON					(*AT %MX349.0*) : BOOL;
+xMB_OutCapVerification_ON			(*AT %MX349.0*) : BOOL;
+xMB_PlatineVerification_ON			(*AT %MX349.0*) : BOOL;
+
+
+(* ########################################################## *)
+R40351		AT		%MW350:	WORD;
+R40352		AT		%MW351:	WORD;
+R40353		AT		%MW352:	WORD;
+
+
+wMB_CleanOnWork_Time_S				AT %MW350 : WORD;
+wMB_CleanOnWork_Time_M				AT %MW351 : WORD;
+wMB_CleanOnWork_Time_H				AT %MW352 : WORD;
+
+g_TIME_CleanOnWork_Time					:TIME;
+
+(* ########################################################## *)
+R40354		AT		%MW353:	WORD;
+wMB_CntNozzleCycleClean					AT %MW353 : WORD;
+
+(* ########################################################## *)
+R40355		AT		%MW354:	WORD;
+R40356		AT		%MW355:	WORD;
+R40357		AT		%MW356:	WORD;
+R40358		AT		%MW357:	WORD;
+R40359		AT		%MW358:	WORD;
+R40360		AT		%MW359:	WORD;
+R40361		AT		%MW360:	WORD;
+R40362		AT		%MW361:	WORD;
+
+wMB_PumpSpeed_DosingLow				AT %MW354 : WORD;
+wMB_PumpSpeed_DosingHigh				AT %MW355 : WORD;
+wMB_PumpSpeed_DosingPause			AT %MW356 : WORD;
+wMB_PumpSpeed1_CleanOn				AT %MW357 : WORD;		(* Pompa srubowa *)
+wMB_PumpAcc							AT %MW358 : WORD;
+wMB_PumpDcc							AT %MW359 : WORD;
+wMB_PumpSpeed2_CleanOn				AT %MW360 : WORD;		(* Pompa wirowa *)
+wMB_CzasPrzelaczaniaMycia			AT %MW361 : WORD;
+
+g_TIME_CzasPrzelaczaniaMycia_Time		:TIME;
+
+(* ########################################################## *)
+R40363		AT		%MW362:	WORD;
+R40364		AT		%MW363:	WORD;
+R40365		AT		%MW364:	WORD;
+
+wMB_Sanitization_Time_S				AT %MW362 : WORD;
+wMB_Sanitization_Time_M				AT %MW363 : WORD;
+wMB_Sanitization_Time_H				AT %MW364 : WORD;
+
+g_TIME_Sanitization_Time					:TIME;
+
+
+
+(* ########################################################## *)
+//g_TIME_Czas_Spr_Opak_WE					:TIME;
+//g_TIME_Czas_Spr_Opak_FC_WE				:TIME;
+//g_TIME_Start_Sep_WY_Nal	 				:TIME;
+//g_TIME_Stop_Sep_WY_Nal	 				:TIME;
+g_TIME_Czas_braku_Opk_Sep_WY_Nal   		:TIME;
+g_TIME_Max_Czas_Poz_Wyl  				:TIME;
+timMaxTimeNozzleCycle 				:TIME;
+g_TIME_Start_Sep_WE						:TIME;
+
+
+g_TIME_OpoznienieStartuCentr			:TIME;
+g_TIME_CzasOczekiwaniaNaStartDoz		:TIME;
+
+
+
+g_TIME_Zakr_Start_Blokady				:TIME;
+g_TIME_Zakr_Start_Docisku				:TIME;
+g_TIME_Zakr_Start_Sil_Glowicy			:TIME;
+g_TIME_Zakr_Stop_Sil_Glowicy			:TIME;
+g_TIME_Zakr_Stop_Blokady				:TIME;
+g_TIME_Zakr_Max_Czas_Cyklu				:TIME;
+g_TIME_Zakr_Kolejka_ON					:TIME;
+g_TIME_Zakr_Kolejka_OFF					:TIME;
+g_TIME_Zakr_Czas_przep_ON				:TIME;
+g_TIME_Zakr_Czas_przep_OFF				:TIME;
+g_TIME_Zakr_Stop_Docisku				:TIME;
+
+g_TIME_Max_Czas_Poz_DV1					:TIME;
+g_TIME_Opoz_Zaw_Ssanie_Otw_DV1			:TIME;
+g_TIME_Opoz_Zaw_Dozowanie_DV1			:TIME;
+g_TIME_Opoz_Zaw_Wylewek_Otw_DV1			:TIME;
+g_TIME_Opoz_Zaw_Wylewek_Zam_DV1			:TIME;
+g_TIME_Opoz_Zaw_Ssanie_DV1				:TIME;
+g_TIME_CzasSsania_DV1					:TIME;
+g_TIME_CzasDozWst_DV1 					:TIME;
+g_TIME_Czas_Rozdzielaczy_DV1			:TIME;
+g_TIME_CzasSsaniaOdp_DV1				:TIME;
+g_TIME_CzasTloczOdp_DV1					:TIME;
+g_TIME_MaxCzasTlocz_DV1					:TIME;
+g_TIME_Czas_Imp_Dozy_DV1				:TIME;
+g_TIME_Min_Czas_Cyklu_DV1				:TIME;
+
+g_TIME_Max_Czas_Cyklu_Doz				: TIME;
+
+g_TIME_Op_Powrotu_CENTR					: TIME;
+
+
+
+//g_TIME_PrzepCzasWyjazduOpak_Nal			: TIME;
+
+
+(* ###################################################################### *)
+R40366		AT		%MW365:	WORD;
+R40367		AT		%MW366:	WORD;
+R40368		AT		%MW367:	WORD;
+R40369		AT		%MW368:	WORD;
+R40370		AT		%MW369:	WORD;
+R40371		AT		%MW370:	WORD;
+R40372		AT		%MW371:	WORD;
+R40373		AT		%MW372:	WORD;
+R40374		AT		%MW373:	WORD;
+R40375		AT		%MW374:	WORD;
+R40376		AT		%MW375:	WORD;
+R40377		AT		%MW376:	WORD;
+R40378		AT		%MW377:	WORD;
+R40379		AT		%MW378:	WORD;
+R40380		AT		%MW379:	WORD;
+R40381		AT		%MW380:	WORD;
+R40382		AT		%MW381:	WORD;
+R40383		AT		%MW382:	WORD;
+(* ###################################################################### *)
+(* DV2 *)	
+wMB_PompaSpeed_DozWst_DV2			AT %MW365 : WORD;
+wMB_PompaSpeed_DozZas_DV2			AT %MW366 : WORD;
+wMB_PompaSpeed_DozCalk_DV2			AT %MW367 : WORD;
+wMB_PompaSpeed_Ssanie_DV2			AT %MW368 : WORD;
+wMB_Opoz_Zaw_Ssanie_Otw_DV2	        AT %MW369 : WORD:=20;
+wMB_Opoz_Zaw_Dozowanie_DV2			AT %MW370 : WORD:=20;
+wMB_Opoz_Zaw_Wylewek_Otw_DV2			AT %MW371 : WORD:=20;
+wMB_Opoz_Zaw_Wylewek_Zam_DV2			AT %MW372 : WORD:=20;
+wMB_Opoz_Zaw_Ssanie_DV2				AT %MW373 : WORD:=20;
+wMB_PompaAcc_DV2						AT %MW374 : WORD;
+wMB_PompaDcc_DV2						AT %MW375 : WORD;
+wMB_CzasSsania_DV2					AT %MW376 : WORD;
+wMB_CzasDozWst_DV2					AT %MW377 : WORD;
+wMB_Czas_Rozdzielaczy_DV2			AT %MW378 : WORD:= 50;
+wMB_CzasSsaniaOdp_DV2				AT %MW379 : WORD;
+wMB_CzasTloczOdp_DV2					AT %MW380 : WORD;
+wMB_MaxCzasTlocz_DV2					AT %MW381 : WORD;
+
+
+g_TIME_Max_Czas_Poz_DV2					:TIME;
+g_TIME_Opoz_Zaw_Ssanie_Otw_DV2			:TIME;
+g_TIME_Opoz_Zaw_Dozowanie_DV2			:TIME;
+g_TIME_Opoz_Zaw_Wylewek_Otw_DV2			:TIME;
+g_TIME_Opoz_Zaw_Wylewek_Zam_DV2			:TIME;
+g_TIME_Opoz_Zaw_Ssanie_DV2				:TIME;
+g_TIME_CzasSsania_DV2					:TIME;
+g_TIME_CzasDozWst_DV2 					:TIME;
+g_TIME_Czas_Rozdzielaczy_DV2			:TIME;
+g_TIME_CzasSsaniaOdp_DV2				:TIME;
+g_TIME_CzasTloczOdp_DV2					:TIME;
+g_TIME_MaxCzasTlocz_DV2					:TIME;
+g_TIME_Czas_Imp_Dozy_DV2				:TIME;
+g_TIME_Min_Czas_Cyklu_DV2				:TIME;
+
+
+(* ###################################################################### *)
+R40384		AT		%MW383:	WORD;
+
+wMB_DV1_Servo_ON:	BOOL;
+wMB_DV2_Servo_ON:	BOOL;
+
+
+(* ###################################################################### *)
+R40385		AT		%MW384:	WORD;
+wMB_DV_Mode								AT %MW384 : WORD;
+
+
+(* ###################################################################### *)	
+R40386		AT		%MW385:	WORD;
+R40387		AT		%MW386:	WORD;
+
+wMB_DV1_Cyl_Type 	AT %MW385 : WORD;
+wMB_DV2_Cyl_Type 	AT %MW386 : WORD;		
+
+(* ###################################################################### *)
+R40388		AT		%MW387:	WORD;
+R40389		AT		%MW388:	WORD;
+
+(* ###################################################################### *)
+R40396		AT		%MW395:	WORD;
+R40397		AT		%MW396:	WORD;
+R40398		AT		%MW397:	WORD;
+R40399		AT		%MW398:	WORD;
+
+wMB_CS40_OvrPax_ON	AT %MW395 : WORD;
+wMB_CS40_OvrPax_OFF	AT %MW396 : WORD;
+
+wMB_CS40_OvrAfterBelt_ON		AT %MW397 : WORD;
+wMB_CS40_OvrAfterBelt_OFF	AT %MW398 : WORD;
+
+(* ###################################################################### *)	
+R40400		AT		%MW399:	WORD;
+R40401		AT		%MW400:	WORD;
+R40402		AT		%MW401:	WORD;
+R40403		AT		%MW402:	WORD;
+R40404		AT		%MW403:	WORD;
+R40405		AT		%MW404:	WORD;
+
+wMB_Pompa_DozCal_DV1_L			AT %MW399 : WORD;
+wMB_Pompa_DozCal_DV1_H			AT %MW400 : WORD;
+wMB_Pompa_DozZas_DV1_L			AT %MW401 : WORD;
+wMB_Pompa_DozZas_DV1_H			AT %MW402 : WORD;
+wMB_Pompa_DozWst_DV1_L			AT %MW403 : WORD;
+wMB_Pompa_DozWst_DV1_H			AT %MW404 : WORD;
+
+
+(* ###################################################################### *)	
+R40406		AT		%MW405:	WORD;
+R40407		AT		%MW406:	WORD;
+R40408		AT		%MW407:	WORD;
+R40409		AT		%MW408:	WORD;
+R40410		AT		%MW409:	WORD;	
+R40411		AT		%MW410:	WORD;	
+
+wMB_Pompa_DozCal_DV2_L			AT %MW405 : WORD;
+wMB_Pompa_DozCal_DV2_H			AT %MW406 : WORD;
+wMB_Pompa_DozZas_DV2_L			AT %MW407 : WORD;
+wMB_Pompa_DozZas_DV2_H			AT %MW408 : WORD;
+wMB_Pompa_DozWst_DV2_L			AT %MW409 : WORD;
+wMB_Pompa_DozWst_DV2_H			AT %MW410 : WORD;
+
+(* ###################################################################### *)	
+R40412		AT		%MW411:	WORD;
+R40413		AT		%MW412:	WORD;
+wMB_DV1_Imax						AT %MW411 : WORD;
+wMB_DV2_Imax						AT %MW412 : WORD;
+
+(* ###################################################################### *)	
+R40414		AT		%MW413:	WORD;
+R40415		AT		%MW414:	WORD;
+wMB_DV1_CntOdpMycie				AT %MW413 : WORD;
+wMB_DV2_CntOdpMycie				AT %MW414 : WORD;
+
+(* ###################################################################### *)	
+R40416		AT		%MW415:	WORD;
+
+xMBParam_Input1Conv_ON			: BOOL;
+xMBParam_Input2Conv_ON			: BOOL;
+xMBParam_PaxRetunConv_ON		: BOOL;
+xMBParam_Ventilation_ON			: BOOL;
+xMBParam_Venting_Way1			: BOOL;
+xMBParam_Venting_Way2			: BOOL;
+xMBParam_Venting_Drain			: BOOL;
+xMBParam_TestCyclesOnlyVenting	: BOOL;
+
+(* ###################################################################### *)
+(* ###################################################################### *)	
+(* ########################################################## *)
+R40417		AT		%MW416:	WORD;
+
+wMB_ServoPush_SpeedFilling			AT %MW416 : WORD;
+wMB_ServoPush_SpeedWait			AT %MW417 : WORD;
+wMB_ServoPush_Acc				AT %MW418 : WORD;
+wMB_ServoPush_Dcc				AT %MW419 : WORD;
+wMB_ServoPush_PosWait				AT %MW420 : WORD;
+wMB_ServoPush_PosFilling			AT %MW421 : WORD;			
+wMB_ServoPush_DelayFwd			AT %MW422 : WORD;
+
+
+(* ###################################################################### *)
+(* ###################################################################### *)	
+(* ########################################################## *)
+R40423		AT		%MW422:	WORD;
+R40424		AT		%MW423:	WORD;
+R40425		AT		%MW424:	WORD;
+R40426		AT		%MW425:	WORD;
+R40427		AT		%MW426:	WORD;
+R40428		AT		%MW427:	WORD;
+R40429		AT		%MW428:	WORD;
+R40430		AT		%MW429:	WORD;
+R40431		AT		%MW430:	WORD;
+R40432		AT		%MW431:	WORD;
+R40433		AT		%MW432:	WORD;
+R40434		AT		%MW433:	WORD;
+
+wMB_StartSepPrzygrzewanie2				AT %MW422 : WORD;
+wMB_StopSepPrzygrzewanie2				AT %MW423 : WORD;
+wMB_StartSilPrzygrzewanie2				AT %MW424 : WORD;
+wMB_StopSilPrzygrzewanie2				AT %MW425 : WORD;
+wMB_StartCentrPrzygrzewanie2				AT %MW426 : WORD;
+wMB_StopCentrPrzygrzewanie2				AT %MW427 : WORD;
+wMB_StartProzniPrzygrzewanie2			AT %MW428 : WORD;
+wMB_StopProzniPrzygrzewanie2				AT %MW429 : WORD;
+wMB_StartPodPlatynkiPrzygrzewanie2		AT %MW430 : WORD;
+wMB_StopPodPlatynkiPrzygrzewanie2		AT %MW431 : WORD;
+wMB_QUE_Platynki_2_ON					AT %MW432 : WORD;
+wMB_QUE_Platynki_2_OFF					AT %MW433 : WORD;
+
+
+g_TIME_StartSepPrzygrzewanie2				:TIME;
+g_TIME_StopSepPrzygrzewanie2				:TIME;
+(*	
+g_TIME_StartSilPrzygrzewanie2				:TIME;
+g_TIME_StopSilPrzygrzewanie2				:TIME;
+g_TIME_StartCentrPrzygrzewanie2				:TIME;
+g_TIME_StopCentrPrzygrzewanie2				:TIME;
+g_TIME_StartProzniPrzygrzewanie2			:TIME;
+g_TIME_StopProzniPrzygrzewanie2				:TIME;
+
+g_TIME_StartPodPlatynkiPrzygrzewanie2		:TIME;
+g_TIME_StopPodPlatynkiPrzygrzewanie2		:TIME;
+*)
+
+wMB_RelayTank : WORD;
+
+wMB_RELAY_TANK_SPEED_LOW : WORD;
+wMB_RELAY_TANK_SPEED_HIGH : WORD;
+
+
+(* ########################################################## *)
+R40435		AT		%MW434:	WORD;
+R40436		AT		%MW435:	WORD;
+R40437		AT		%MW436:	WORD;
+R40438		AT		%MW437:	WORD;
+R40439		AT		%MW438:	WORD;
+R40440		AT		%MW439:	WORD;
+
+
+wMB_StartSepZgrzewanie2			AT %MW434 : WORD;
+wMB_StopSepZgrzewanie2			AT %MW435 : WORD;
+wMB_StartSilZgrzewanie2			AT %MW436 : WORD;
+wMB_StopSilZrzewanie2			AT %MW437 : WORD;
+wMB_Czas_OVR_Zgrzw2_ON 			AT %MW438 : WORD;
+wMB_Czas_OVR_Zgrzw2_OFF 			AT %MW439 : WORD;
+
+
+g_TIME_StartSepZgrzewanie2					:TIME;
+g_TIME_StopSepZgrzewanie2					:TIME;
+g_TIME_StartSilZgrzewanie2					:TIME;
+g_TIME_StopSilZrzewanie2					:TIME;
+
+(* ########################################################## *)
+R40441		AT		%MW440:	WORD;
+
+xMBPar_PRZYGRZEWANIE_2_ON			(*AT %MX170.8*) : BOOL;
+xMBPar_ZGRZEWANIE_2_ON				(*AT %MX170.9*) : BOOL;
+
+(* ########################################################## *)	
+(* ########################################################## *)
+R40442		AT		%MW441:	WORD;
+R40443		AT		%MW442:	WORD;
+R40444		AT		%MW443:	WORD;
+R40445		AT		%MW444:	WORD;
+R40446		AT		%MW445:	WORD;
+R40447		AT		%MW446:	WORD;
+R40448		AT		%MW447:	WORD;
+R40449		AT		%MW448:	WORD;
+R40450		AT		%MW449:	WORD;
+R40451		AT		%MW450:	WORD;
+R40452		AT		%MW451:	WORD;
+R40453		AT		%MW452:	WORD;	
+
+wMB_StartSepNakWieczk1			AT %MW441 : WORD;
+wMB_StopSepNakWieczk1			AT %MW442 : WORD;
+wMB_StartSilNakWieczk1			AT %MW443 : WORD;
+wMB_StopSilNakWieczk1			AT %MW444 : WORD;
+wMB_StartCentrNakWieczk1			AT %MW445 : WORD;
+wMB_StopCentrNakWieczk1			AT %MW446 : WORD;
+wMB_StartProzniNakWieczk1		AT %MW447 : WORD;
+wMB_StopProzniNakWieczk1			AT %MW448 : WORD;
+wMB_StartPod_NakWieczk1			AT %MW449 : WORD;
+wMB_StopPod_NakWieczk1			AT %MW450 : WORD;
+wMB_QUE_Wieczk1_ON				AT %MW451 : WORD;
+wMB_QUE_Wieczk1_OFF				AT %MW452 : WORD;
+
+
+g_TIME_StartSepNakWieczk1			:TIME;
+g_TIME_StopSepNakWieczk1			:TIME;
+g_TIME_StartSilNakWieczk1			:TIME;
+g_TIME_StopSilNakWieczk1			:TIME;
+g_TIME_StartCentrNakWieczk1			:TIME;
+g_TIME_StopCentrNakWieczk1			:TIME;
+g_TIME_StartProzniNakWieczk1		:TIME;
+g_TIME_StopProzniNakWieczk1			:TIME;
+
+g_TIME_StartPod_NakWieczk1			:TIME;
+g_TIME_StopPod_NakWieczk1			:TIME;
+
+(* ########################################################## *)
+R40454		AT		%MW453:	WORD;
+R40455		AT		%MW454:	WORD;
+R40456		AT		%MW455:	WORD;
+R40457		AT		%MW456:	WORD;
+R40458		AT		%MW457:	WORD;
+R40459		AT		%MW458:	WORD;
+
+
+wMB_StartSepWbWieczk1				AT %MW453 : WORD;
+wMB_StopSepWbWieczk1					AT %MW454 : WORD;
+wMB_StartSilWbWieczk1				AT %MW455 : WORD;
+wMB_StopSilWbWieczk1					AT %MW456 : WORD;
+wMB_Czas_OVR_WbWieczk1_ON 			AT %MW457 : WORD;
+wMB_Czas_OVR_WbWieczk1_OFF 			AT %MW458 : WORD;
+
+
+g_TIME_StartSepWbWieczk1				:TIME;
+g_TIME_StopSepWbWieczk1					:TIME;
+g_TIME_StartSilWbWieczk1				:TIME;
+g_TIME_StopSilWbWieczk1					:TIME;
+
+(* ########################################################## *)
+R40460		AT		%MW459:	WORD;
+
+xMBPar_NAK_WIECZK_1_ON			(*AT %MX170.8*) : BOOL;
+xMBPar_WB_WIECZK_1_ON			(*AT %MX170.9*) : BOOL;
+
+(* ########################################################## *)
+R40461		AT		%MW460:	WORD;
+R40462		AT		%MW461:	WORD;
+R40463		AT		%MW462:	WORD;
+R40464		AT		%MW463:	WORD;	
+
+wMB_StartSep1_WbWieczk1				AT %MW460 : WORD;
+wMB_StopSep1_WbWieczk1				AT %MW461 : WORD;
+wMB_StartSep2_WbWieczk1				AT %MW462 : WORD;
+wMB_StopSep2_WbWieczk1				AT %MW463 : WORD;
+
+(* ########################################################## *)
+(*R40471		AT		%MW470:	WORD;
+R40472		AT		%MW471:	WORD;
+R40473		AT		%MW472:	WORD;
+R40474		AT		%MW473:	WORD;
+R40475		AT		%MW474:	WORD;
+R40476		AT		%MW475:	WORD;	*)
+
+wMB_OpZamkWylewkiDV1					AT %MW470 : WORD;
+wMB_OpZamkWylewkiDV2					AT %MW471 : WORD;
+wMB_OpZamkWylewkiDV3					AT %MW472 : WORD;
+wMB_OpZamkWylewkiDV4					AT %MW473 : WORD;
+wMB_TankDrainTime						AT %MW474 : WORD;
+wMB_ManifoldCleaningTime				AT %MW475 : WORD;
+
+(* ########################################################## *)
+R40468		AT		%MW467:	WORD;
+R40469		AT		%MW468:	WORD;
+R40470		AT		%MW469:	WORD;
+R40471		AT		%MW470:	WORD;	
+
+wMB_StartSepWeryfikacji				AT %MW467 : WORD;
+wMB_StopSepWeryfikacji				AT %MW468 : WORD;
+wMB_OvrRejectON						AT %MW469 : WORD;
+wMB_TestCyclesVenting				AT %MW470 : WORD;
+
+(* ########################################################## *)
+R40472		AT		%MW471:	WORD;
+R40473		AT		%MW472:	WORD;	
+
+wMB_AirPressureMin					AT %MW471 : WORD;
+wMB_AirPressureMax					AT %MW472 : WORD;	
+
+(* ########################################################## *)
+R40476		AT		%MW475:	WORD;
+R40477		AT		%MW476:	WORD;	
+R40478		AT		%MW477:	WORD;
+
+wMB_InputConv1Speed						AT %MW475 : WORD;
+wMB_InputConv1Acc						AT %MW476 : WORD;
+wMB_InputConv1Dcc						AT %MW477 : WORD;
+
+(* ########################################################## *)
+R40479		AT		%MW478:	WORD;
+R40480		AT		%MW479:	WORD;	
+R40481		AT		%MW480:	WORD;
+
+wMB_InputConv2Speed						AT %MW478 : WORD;
+wMB_InputConv2Acc						AT %MW479 : WORD;
+wMB_InputConv2Dcc						AT %MW480 : WORD;
+
+(* ########################################################## *)
+R40482		AT		%MW481:	WORD;
+R40483		AT		%MW482:	WORD;	
+R40484		AT		%MW483:	WORD;
+
+wMB_AutoVentRinseOn						AT %MW481 : WORD;
+wMB_AutoVentRinseOff					AT %MW482 : WORD;
+wMB_AutoVentFinalRinse					AT %MW483 : WORD;
+wMB_AutoVentNozzleGroup					AT %MW484 : WORD;
+
+(* ########################################################## *)
+R40486		AT		%MW485:	WORD;
+R40487		AT		%MW486:	WORD;
+wMB_NozzleCleanGroup					AT %MW485 : WORD;
+wMB_NozzleCleanTime						AT %MW486 : WORD;
+
+(* ########################################################## *)
+R40488		AT		%MW487:	WORD;
+
+wMB_AutoVentNozlleOpen					AT %MW487 : WORD;
+//wMB_AutoVentNozlleDelay					AT %MW487 : WORD;
+wMB_AutoVentCycleRepeat					AT %MW488 : WORD;
+
+(* ########################################################## *)
+(* ########################################################## *)
+R40490		AT		%MW489:	WORD;
+
+xMBRun_Go_Step_FillerCentr_Up		: BOOL;
+xMBRun_Go_Step_FillerCentr_Down		: BOOL;
+xMBRun_Go_Step_FillerCentrL_Up		: BOOL;
+xMBRun_Go_Step_FillerCentrL_Down	: BOOL;
+xMBRun_Go_Step_FillerCentrM_Up		: BOOL;
+xMBRun_Go_Step_FillerCentrM_Down	: BOOL;
+xMBRun_Go_Step_FillerCentrR_Up		: BOOL;
+xMBRun_Go_Step_FillerCentrR_Down	: BOOL;
+xMBRun_Go_Step_CapperCentr_Up		: BOOL;
+xMBRun_Go_Step_CapperCentr_Down		: BOOL;
+xMBRun_Go_Step_CapperCentrL_Up		: BOOL;
+xMBRun_Go_Step_CapperCentrL_Down	: BOOL;
+xMBRun_Go_Step_CapperCentrR_Up		: BOOL;
+xMBRun_Go_Step_CapperCentrR_Down	: BOOL;
+xMBRun_Go_Step_OutVerifCam_Up		: BOOL;
+xMBRun_Go_Step_OutVerifCam_Down		: BOOL;
+xMBRun_Go_Step_RotatorCam_Up		: BOOL;
+xMBRun_Go_Step_RotatorCam_Down		: BOOL;
+
+
+
+(* ########################################################## *)
+R40491		AT		%MW490:	WORD;
+
+xMBStop_Go_Step_FillerCentr_Up		: BOOL;
+xMBStop_Go_Step_FillerCentr_Down	: BOOL;
+xMBStop_Go_Step_FillerCentrL_Up		: BOOL;
+xMBStop_Go_Step_FillerCentrL_Down	: BOOL;
+xMBStop_Go_Step_FillerCentrM_Up		: BOOL;
+xMBStop_Go_Step_FillerCentrM_Down	: BOOL;
+xMBStop_Go_Step_FillerCentrR_Up		: BOOL;
+xMBStop_Go_Step_FillerCentrR_Down	: BOOL;
+xMBStop_Go_Step_CapperCentr_Up		: BOOL;
+xMBStop_Go_Step_CapperCentr_Down	: BOOL;
+xMBStop_Go_Step_CapperCentrL_Up		: BOOL;
+xMBStop_Go_Step_CapperCentrL_Down	: BOOL;
+xMBStop_Go_Step_CapperCentrR_Up		: BOOL;
+xMBStop_Go_Step_CapperCentrR_Down	: BOOL;
+xMBStop_Go_Step_OutVerifCam_Up		: BOOL;
+xMBStop_Go_Step_OutVerifCam_Down	: BOOL;
+xMBStop_Go_Step_RotatorCam_Up		: BOOL;
+xMBStop_Go_Step_RotatorCam_Down		: BOOL;
+
+
+
+(* ########################################################## *)
+R40492		AT		%MW491:	WORD;
+xMBRun_MoveTargetPos_FillerCentr	: BOOL;
+xMBRun_MoveTargetPos_FillerCentrL	: BOOL;
+xMBRun_MoveTargetPos_FillerCentrM	: BOOL;
+xMBRun_MoveTargetPos_FillerCentrR	: BOOL;
+xMBRun_MoveTargetPos_CapperCentr	: BOOL;
+xMBRun_MoveTargetPos_CapperCentrL	: BOOL;
+xMBRun_MoveTargetPos_CapperCentrR	: BOOL;
+xMBRun_MoveTargetPos_OutVerifCam	: BOOL;
+xMBRun_MoveTargetPos_RotatorCam		: BOOL;
+
+xMBRun_MoveCleaningPos_FillerCentr	: BOOL;
+
+
+(* ########################################################## *)
+R40493		AT		%MW492:	WORD;
+xMBStop_MoveTargetPos_FillerCentr	: BOOL;
+xMBStop_MoveTargetPos_FillerCentrL	: BOOL;
+xMBStop_MoveTargetPos_FillerCentrM	: BOOL;
+xMBStop_MoveTargetPos_FillerCentrR	: BOOL;
+xMBStop_MoveTargetPos_CapperCentr	: BOOL;
+xMBStop_MoveTargetPos_CapperCentrL	: BOOL;
+xMBStop_MoveTargetPos_CapperCentrR	: BOOL;
+xMBStop_MoveTargetPos_OutVerifCam	: BOOL;
+xMBStop_MoveTargetPos_RotatorCam	: BOOL;
+
+xMBStop_MoveCleaningPos_FillerCentr	: BOOL;
+
+
+(* ########################################################## *)
+R40494		AT		%MW493:	WORD;
+
+wMB_FillerCentrPosition			AT		%MW493:	WORD;
+wMB_FillerCentrLPosition		AT		%MW494:	WORD;
+wMB_FillerCentrMPosition		AT		%MW495:	WORD;
+wMB_FillerCentrRPosition		AT		%MW496:	WORD;
+
+wMB_RotatorCamPosition			AT		%MW497:	WORD;
+
+
+(* ########################################################## *)
+(*
+R40490		AT		%MW489:	WORD;
+
+xMBPar_fillerMCSimulation			(*AT %MX170.8*) : BOOL;
+xMBPar_fillerMCInterface			(*AT %MX170.9*) : BOOL;
+*)
+
+(* ########################################################## *)
+R40900		AT		%MW899:	WORD;
+R40901		AT		%MW900:	WORD;	
+R40902		AT		%MW901:	WORD;
+
+wMB_SorterOutConvSpeed					AT %MW899 : WORD;
+wMB_SorterOutConvAcc					AT %MW900 : WORD;
+wMB_SorterOutConvDcc					AT %MW901 : WORD;
+
+(* ########################################################## *)
+(* ########################################################## *)
+R40903		AT		%MW902:	WORD;
+
+wMB_ServoPushBack_Acc				AT %MW902 : WORD;
+wMB_ServoPushBack_Dcc				AT %MW903 : WORD;
+
+
+(* ########################################################## *)	
+//R40910		AT		%MD909:	UDINT;
+R40909		AT		%MW908:	WORD;
+R40910		AT		%MW909:	WORD;
+R40911		AT		%MW910:	WORD;
+R40912		AT		%MW911:	WORD;
+
+wMB_TotalDoseL		AT %MW909 : WORD;
+wMB_TotalDoseH		AT %MW910 : WORD;
+
+(* ########################################################## *)
+R40915		AT		%MW914:	WORD;
+R40916		AT		%MW915:	WORD;
+
+wMB_VentilationPumpSpeed				AT %MW914 : WORD;
+wMB_VentilationPumpAcc					AT %MW915 : WORD;
+wMB_VentilationPumpDcc					AT %MW916 : WORD;
+
+(* ########################################################## *)
+R40920		AT		%MW919:	WORD;
+
+wMB_BottlesMainCounter						AT %MW919 : WORD;
+
+(* ###################################################################### *)
+(* ########################################################## *)
+R40930		AT		%MW929:	WORD;
+
+xMB_Par_AutoCalcMode						: BOOL;
+
+(* ########################################################## *)
+R40931		AT		%MW930:	WORD;
+
+wMB_OuterMushroomLenght						AT %MW930 : WORD;
+wMB_BottleHigh								AT %MW931 : WORD;
+wMB_BottleWidth								AT %MW932 : WORD;
+wMB_BottleCenterPosition					AT %MW933 : WORD;
+
+(* ###################################################################### *)
+(* ########################################################## *)
+(* ########################################################## *)
+
+(* ########################################################## *)
+R40941		AT		%MW940:	WORD;
+
+wMB_PosValveDeltaPosProduction				AT %MW939 : WORD;
+wMB_PaxChg_AdjSpeed							AT %MW940 : WORD;
+wMB_PaxChg_PaxSize							AT %MW941 : WORD;
+wMB_PosValveCorrDeltaPos					AT %MW942 : WORD;
+wMB_PosValveCorrDosingTime					AT %MW943 : WORD;
+wMB_PosValveCorrDeadband					AT %MW944 : WORD;
+
+
+
+(* ###################################################################### *)
+(* ########################################################## *)
+(*R401451		AT 		%MW3300: 	WORD;
+R401452		AT		%MW1451:	WORD;
+R401453		AT		%MW1452:	WORD;
+R401454		AT		%MW1453:	WORD;
+R401455		AT		%MW1454:	WORD;
+R401456		AT		%MW1455:	WORD;
+R401457		AT		%MW1456:	WORD;
+R401458		AT		%MW1457:	WORD;
+R401459		AT		%MW1458:	WORD;
+R401460		AT		%MW1459:	WORD;
+R401461		AT		%MW1460:	WORD;
+R401462		AT		%MW1461:	WORD;
+R401463		AT		%MW1462:	WORD;
+R401464		AT		%MW1463:	WORD;
+R401465		AT		%MW1464:	WORD;
+R401466		AT		%MW1465:	WORD;
+R401467		AT		%MW1466:	WORD;
+R401468		AT		%MW1467:	WORD;
+R401469		AT		%MW1468:	WORD;
+R401470		AT		%MW1469:	WORD;
+R401471		AT		%MW1470:	WORD;
+R401472		AT		%MW1471:	WORD;
+R401473		AT		%MW1472:	WORD;
+R401474		AT		%MW1473:	WORD;
+R401475		AT		%MW1474:	WORD;
+R401476		AT		%MW1475:	WORD;
+R401477		AT		%MW1476:	WORD;
+R401478		AT		%MW1477:	WORD;
+R401479		AT		%MW1478:	WORD;
+R401480		AT		%MW1479:	WORD;
+R401481		AT		%MW1480:	WORD;
+R401482		AT		%MW1481:	WORD;*)
+
+wMB_BurkertAllSetPoint		AT		%MW945:		WORD;
+wMB_Burkert1Setpoint		AT 		%MW3300: 	INT;
+wMB_Burkert2Setpoint		AT		%MW3301:	INT;
+wMB_Burkert3Setpoint		AT		%MW3302:	INT;
+wMB_Burkert4Setpoint		AT		%MW3303:	INT;
+wMB_Burkert5Setpoint		AT		%MW3304:	INT;
+wMB_Burkert6Setpoint		AT		%MW3305:	INT;
+wMB_Burkert7Setpoint		AT		%MW3306:	INT;
+wMB_Burkert8Setpoint		AT		%MW3307:	INT;
+wMB_Burkert9Setpoint		AT		%MW3308:	INT;
+wMB_Burkert10Setpoint		AT		%MW3309:	INT;
+wMB_Burkert11Setpoint		AT		%MW3310:	INT;
+wMB_Burkert12Setpoint		AT		%MW3311:	INT;
+wMB_Burkert13Setpoint		AT		%MW3312:	INT;
+wMB_Burkert14Setpoint		AT		%MW3313:	INT;
+wMB_Burkert15Setpoint		AT		%MW3314:	INT;
+wMB_Burkert16Setpoint		AT		%MW3315:	INT;
+wMB_Burkert17Setpoint		AT		%MW3316:	INT;
+wMB_Burkert18Setpoint		AT		%MW3317:	INT;
+wMB_Burkert19Setpoint		AT		%MW3318:	INT;
+wMB_Burkert20Setpoint		AT		%MW3319:	INT;
+wMB_Burkert21Setpoint		AT		%MW3320:	INT;
+wMB_Burkert22Setpoint		AT		%MW3321:	INT;
+wMB_Burkert23Setpoint		AT		%MW3322:	INT;
+wMB_Burkert24Setpoint		AT		%MW3323:	INT;
+wMB_Burkert25Setpoint		AT		%MW3324:	INT;
+wMB_Burkert26Setpoint		AT		%MW3325:	INT;
+wMB_Burkert27Setpoint		AT		%MW3326:	INT;
+wMB_Burkert28Setpoint		AT		%MW3327:	INT;
+wMB_Burkert29Setpoint		AT		%MW3328:	INT;
+wMB_Burkert30Setpoint		AT		%MW3329:	INT;
+wMB_Burkert31Setpoint		AT		%MW3330:	INT;
+wMB_Burkert32Setpoint		AT		%MW3331:	INT;
+
+
+(* ###################################################################### *)
+END_VAR

@@ -1,0 +1,37 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "e350a589-4684-4950-b773-91b4dc97c015",
+    "objectTypeGuid": "6f9dac99-8de1-4efc-8465-68ac443b7d08",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94",
+      "3b83b776-fb25-43b8-99f2-3c507c9143fc"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+FUNCTION_BLOCK UTIL_FILTER
+VAR_INPUT
+	INPUT_TO_FILTER :BOOL;
+	TIME_ON : TIME;
+	TIME_OFF : TIME;
+END_VAR
+VAR_OUTPUT
+	FILTERED_OUTPUT : BOOL;
+END_VAR
+VAR
+	TON_ON :TON;
+	TON_OFF :TON;
+END_VAR
+__IMPLEMENTATION__
+TON_ON (IN:= INPUT_TO_FILTER, PT:= TIME_ON, Q=> , ET=> );
+IF TON_ON.Q THEN
+	FILTERED_OUTPUT:= TRUE;
+END_IF
+
+TON_OFF (IN:= (NOT INPUT_TO_FILTER), PT:= TIME_OFF, Q=> , ET=> );
+IF TON_OFF.Q THEN
+	FILTERED_OUTPUT:= FALSE;
+END_IF

@@ -1,0 +1,18 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "0823b3b2-8897-45a0-b9bc-c9535ea1c551",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	
+END_VAR
+
+

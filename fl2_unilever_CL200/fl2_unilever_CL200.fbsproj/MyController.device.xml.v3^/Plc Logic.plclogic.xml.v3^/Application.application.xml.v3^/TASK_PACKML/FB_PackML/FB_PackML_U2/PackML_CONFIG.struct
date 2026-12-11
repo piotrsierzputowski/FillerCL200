@@ -1,0 +1,19 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "4620178c-46ca-4c9b-bdce-94091859d9d7",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PackML_CONFIG :
+STRUCT
+	packMLType : PackML_TYPE;
+	machDesignSpeed : DINT;
+END_STRUCT
+END_TYPE

@@ -1,0 +1,23 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "7a27d36c-2e7e-44ab-81bb-c8682b5254cd",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PUMP_CONTROL_PARAM :
+STRUCT
+	pumpSafety			: BOOL;
+	pumpError			: BOOL;
+	tDrySensorCleanON	: REAL;
+	tDrySensorCleanOFF	: REAL;
+	tDrySensorWorkON	: REAL;
+	tDrySensorWorkOFF	: REAL;
+END_STRUCT
+END_TYPE

@@ -1,0 +1,24 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "69155939-2fae-48d7-b332-02df3539c6be",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	iTorqueRotoator1	: INT;
+	iCurrentRotator1	: INT;
+	iTorqueRotoator2	: INT;
+	iCurrentRotator2	: INT;
+	iTorqueRotoator3	: INT;
+	iCurrentRotator3	: INT;
+	iTorqueRotoator4	: INT;
+	iCurrentRotator4	: INT;
+
+END_VAR

@@ -1,0 +1,23 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "a07dc0b7-cc5e-4939-a03c-4132f2632e40",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	CIP_Inputs		: CIP_In;
+	CIP_Outputs		: CIP_Out;
+	CIP_DrainValveOpen	: BOOL;
+	
+	CIP_BypassCleaning_stage	: BOOL;
+	CIP_TankCleaning_stage	: BOOL;
+	CIP_NozzlesCleaning_stage	: BOOL;
+	CIP_Drain_Stage	: BOOL;
+END_VAR

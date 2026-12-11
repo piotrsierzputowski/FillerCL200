@@ -1,0 +1,22 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "5dbca622-b2a0-4c18-915f-3dad5f6fd891",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PACKTAG_STATUS_STRUCT :
+STRUCT
+	done : PACKTAG_STRUCT;
+	error : PACKTAG_STRUCT;
+	
+	packMLState : PackML_CurrState_Type;
+	packMLMode : PackML_CurrMode_Type;
+END_STRUCT
+END_TYPE

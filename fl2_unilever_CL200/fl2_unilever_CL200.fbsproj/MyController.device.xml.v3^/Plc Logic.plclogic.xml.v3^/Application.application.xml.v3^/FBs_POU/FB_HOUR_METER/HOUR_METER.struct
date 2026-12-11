@@ -1,0 +1,19 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "5338a760-f6ac-4b7e-8303-e8fb283e5d5b",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE HOUR_METER :
+STRUCT
+	state 		: HOUR_METER_STATE;
+	drive		: FB_HOUR_METER;
+END_STRUCT
+END_TYPE

@@ -1,0 +1,31 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "dd55bf16-e522-4e57-829c-88d0079de298",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE MACHINE_CMD :
+STRUCT
+	init		: BOOL;
+	manual		: BOOL;
+	run			: BOOL;
+	clearing	: BOOL;
+	//stop		: BOOL;
+	hold		: BOOL;
+	formatChange: BOOL;
+	//reset		: BOOL;
+	
+	reset 		: BOOL;
+	start 		: BOOL;
+	stop 		: BOOL;
+	abort 		: BOOL;
+	finishProd 	: BOOL;
+END_STRUCT
+END_TYPE

@@ -1,0 +1,21 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "f0661698-773b-434a-8455-22be15f5f9ee",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PML_ParameterType :
+STRUCT
+	ID : DINT; (*ID value of Parameter*)
+	Name : STRING[50]; (*String value assigned to Parameter*)
+	Unit : STRING[10]; (*String value of Parameter units*)
+	Value : REAL; (*Numeric value of Parameter*)
+END_STRUCT
+END_TYPE

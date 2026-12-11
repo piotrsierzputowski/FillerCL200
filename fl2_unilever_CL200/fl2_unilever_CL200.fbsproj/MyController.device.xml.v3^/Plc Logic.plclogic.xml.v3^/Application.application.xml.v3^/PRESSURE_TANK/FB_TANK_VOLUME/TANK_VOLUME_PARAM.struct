@@ -1,0 +1,41 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "6fa03329-8070-49e0-9572-4694daff2ec3",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE TANK_VOLUME_PARAM :
+STRUCT
+	
+	tankON				: BOOL;
+	setPointSTOP		: REAL;
+	setPoingLowLevel	: REAL;
+	setPointMIN			: REAL;
+	setPointMAX			: REAL;
+	setPointHIGHHIGH	: REAL;
+	setPointCLEAN		: REAL;
+	setPointRefillInLoop: REAL;
+	setPointRNSING		: REAL;
+	setPointVENTING		: REAL;
+	zeroLevel			: REAL;
+	
+	setPressure			: REAL;
+	setPressureHistLow	: REAL;
+	setPressureHistHigh	: REAL;
+	
+	extPump				: BOOL;
+	maxTimeWork			: REAL;	
+	delayPumpOn			: REAL;
+	delayValveOff		: REAL;
+	
+	valveA_prod_mode	: BOOL;
+	
+END_STRUCT
+END_TYPE

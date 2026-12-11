@@ -1,0 +1,44 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "bbc8344f-e5c4-4465-b72e-353ef5fea7f3",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE MACHINE_PARAM :
+STRUCT
+	paxCountInCycle					: WORD;
+	paxDistFillerPushEn				: REAL;
+	
+	fl1_workMode					: WORD;			//  0 - dosing ,  1- cleaning ,  2 - venting,	3 - stop
+	fl2_workMode					: WORD;			//  0 - dosing ,  1- cleaning ,  2 - standby,	3 - stop
+	
+	fl1_production					: BOOL;
+	fl1_cleaning					: BOOL;
+	fl1_venting						: BOOL;
+	fl1_stop						: BOOL;
+
+	fl2_production					: BOOL;
+	fl2_cleaning					: BOOL;
+	fl2_venting						: BOOL;
+	fl2_stop						: BOOL;
+	
+	//fl1_FillingMode					: BOOL;			//  1 - dosing ,  0- cleaning ,
+	//fl2_FillingMode					: BOOL;			//  1 - dosing ,  0- cleaning ,
+		
+	rotator1On						: BOOL;
+	rotator2On						: BOOL;
+	
+	centerPSE_SafetyPosition		: REAL;
+	
+	cleaning_param					: CIP_PARAM;
+
+	
+END_STRUCT
+END_TYPE

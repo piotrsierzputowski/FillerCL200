@@ -1,0 +1,299 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "528288e5-183b-4cd4-a961-6c50f8ca9f10",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+(* MODBUS *)
+(* ######################################################################################### *)
+	R41003 		AT 		%MW1002:WORD;
+	wMBErr0 								AT  %MW1002 : WORD;
+
+	xMBErr_AWARIA						(*AT %MX2.0*) : BOOL;		(* Awaria globalna *)
+	xMBErr_PLC   						(*AT %MX2.1*) : BOOL;		(* Brak komunikacji z PLC *)
+	xMBErr_NozzleAxis							(*AT %MX2.2*) : BOOL;		(* Blad napedu wylewek podczas pracy *)
+	xMBErr_NozzlePositioning						(*AT %MX2.3*) : BOOL;		(* Blad napedu wylewek podczas poozycjonowania - przekroczony czas pozycjonowania *)
+	xMBErr_PumpPositioning						(*AT %MX2.4*) : BOOL;		(* Blad napedu pompy - przekroczony czas pozycjonowania *)
+	xMBErr_ExternalPump					(*AT %MX2.5*) : BOOL;		(* Blad - przekroczony maksymalny czas pracy pompy zewnetrznej *)
+	xMBErr_TampTime									  : BOOL;
+	xMBErr_Bariera						(*AT %MX2.7*) : BOOL;		(* Blad - przerwanie bariery swietlnej *)
+	xMBErr_FillerDoor					(*AT %MX2.8*) : BOOL;		(* Otwarte drzwi przednie podczas pracy *)
+	//xMBErr_FillerUpCover					(*AT %MX2.9*) : BOOL;		(* Otwarte drzwi tylnie podczas pracy *)
+	xMBErr_TankFL1_AirPressure						: BOOL;
+	xMBErr_AirPressure    									: BOOL;
+	xMBErr_TankFL2_AirPressure						: BOOL;
+	xMBErr_EMRG_STOP						(*AT %MX2.12*) : BOOL;		(* Wcisnieto przycisk awaryjny *)
+	xMBErr_HMI_No_RDY					(*AT %MX2.13*) : BOOL;		(* Panel nie gotowy  *)
+	xMBErr_Ext_Err						(*AT %MX2.15*) : BOOL;		(* Blad zewnetrzny  *)
+
+
+(* ######################################################################################### *)
+	R41004 		AT 		%MW1003:WORD;
+	wMBErr1 								AT  %MW1003 : WORD;
+
+	xMBErr_Fal_Trn						(*AT  %MX3.0*) : BOOL;		(* Blad komunikacji z falownikiem transportera *)
+	xMBErr_Rynienka						(*AT  %MX3.1*) : BOOL;		(* Blad rynienki *)
+	xMBErr_TankOverfill					(*AT  %MX3.2*) : BOOL;		(* Przelanie zbiornika buforowego *)
+	xMBErr_ModDoz_NOT_Rdy				(*AT  %MX3.3*) : BOOL;		(* Modul dozujacy nie gotowy *)
+	xMBErr_ModDoz_Err					(*AT  %MX3.4*) : BOOL;		(* Modul dozujacy - awaria *)
+	xMBErr_PozCentr						(*AT %MX3.5*) : BOOL;		(* Blad napedu wylewek podczas poozycjonowania - przekroczony czas pozycjonowania *)
+	xMBErr_Centr							(*AT %MX3.6*) : BOOL;		(* Blad napedu wylewek podczas pracy *)
+	xMBErr_KolCentrWyl					(*AT %MX3.7*) : BOOL;		(* Blad kolizja podczas pracy  *)
+	xMBErr_KolCentrWyl_Pos				(*AT %MX3.8*) : BOOL;		(* Blad kolizja podczas ustawiania  *)
+	xMBErr_Brak_Plynu					(*AT %MX3.9*) : BOOL;		(* Aktywny czujnik sucho biegu w czasie pracy - brak plynu *)
+	xMBErr_CyklDoz						(*AT  %MX3.10*) : BOOL;		(* Error  cyklu dozowania *)		(* @@@ !!!! *)
+	xMBErr_PaxApproachSensor				: BOOL;
+	xMBErr_RozlaniePlynu					(*AT  %MX3.11*) : BOOL;		(* Rozlanie plynu  - zagrozenie wybuchem *)
+	xMBErr_CentrBariera					(*AT  %MX3.12*) : BOOL;
+	xMBErr_MainAirValveFault				: BOOL;
+	xMBErr_TankFL1AirValveFault				: BOOL;
+	xMBErr_TankFL2AirValveFault				: BOOL;
+
+(* ######################################################################################### *)
+	R41005 		AT 		%MW1004:WORD;
+	wMBErr2 								AT  %MW1004 : WORD;
+
+	xMBErr_SlideVacuumPumpFault						: BOOL;
+	xMBErr_RotatorVacuumPumpFault					: BOOL;
+	xMBErr_FestoCPXCommError						: BOOL;
+	
+	xMBErr_BreakValveAirPressureFL1					: BOOL;
+	xMBErr_BreakValveAirPressureFL2					: BOOL;
+	
+	xMBErr_RotatorAxisError							: BOOL;
+	xMBErr_RotatorTimeoutError						: BOOL;	
+	xMBErr_RotatorTorqueError						: BOOL;
+	xMBErr_NoCommCPU								: BOOL;
+	xMBErr_Brak_Plynu_AutoClean						: BOOL;	
+	xMBErr_pseFillerCentr_L					 		: BOOL;	
+	xMBErr_pseFillerCentr_M					 		: BOOL;	
+	xMBErr_pseFillerCentr_R					 		: BOOL;	
+	xMBErr_pseFillerCentr_MissingPwr				: BOOL;
+	xMBErr_pseFillerCentr_PosDifference				: BOOL;
+	xMBErr_pseCapperCentr_L							: BOOL;
+	xMBErr_pseCapperCentr_R							: BOOL;
+	
+
+(* ######################################################################################### *)
+(* ######################################################################################### *)
+	R41006 		AT 		%MW1005:WORD;
+	wMBErr3 								AT  %MW1005 : WORD;
+	
+	xMBErr_PushMotorTimeout									: BOOL;
+	xMBErr_PushMotorSafety									: BOOL;
+	xMBErr_AxisPaxFeeder									: BOOL;
+	xMBErr_PushMotorBadPos									: BOOL;
+	xMMErr_OverloadPaxFeeder								: BOOL;
+	xMBErr_OutSensPaxFeeder									: BOOL;
+	xMBErr_OutfeedOverflow									: BOOL;
+	xMBErr_ServoDV1											: BOOL;		(* Pompa w maksymalnym górnym polozeniu *)
+	xMBErr_ServoDV2											: BOOL;		(* Pompa w maksymalnym górnym polozeniu *)
+	
+	xMMErr_SensNotFoundPaxFeeder							: BOOL;
+	xMBErr_CapperActive										: BOOL;
+	xMBErr_CapperPush										: BOOL;
+	xMBErr_ToMatchPaxes										: BOOL;
+	xMBErr_BadPosPaxFeeder									: BOOL;
+	xMBErr_Vacum											: BOOL;		(* Pompa w maksymalnym górnym polozeniu *)
+	xMBErr_TimeoutPaxFeeder									: BOOL;
+	xMBErr_PaxBreak											: BOOL;
+	
+
+(* ######################################################################################### *)
+(* ######################################################################################### *)
+	R41007 		AT 		%MW1006:WORD;
+	wMBErr4								AT  %MW1006 : WORD;
+	xMBErr_Nozzle01_Burkert		: BOOL;
+	xMBErr_Nozzle02_Burkert		: BOOL;
+	xMBErr_Nozzle03_Burkert		: BOOL;
+	xMBErr_Nozzle04_Burkert		: BOOL;
+	xMBErr_Nozzle05_Burkert		: BOOL;
+	xMBErr_Nozzle06_Burkert		: BOOL;
+	xMBErr_Nozzle07_Burkert		: BOOL;
+	xMBErr_Nozzle08_Burkert		: BOOL;
+	xMBErr_Nozzle09_Burkert		: BOOL;
+	xMBErr_Nozzle10_Burkert		: BOOL;
+	xMBErr_Nozzle11_Burkert		: BOOL;
+	xMBErr_Nozzle12_Burkert		: BOOL;
+	xMBErr_Nozzle13_Burkert		: BOOL;
+	xMBErr_Nozzle14_Burkert		: BOOL;
+	xMBErr_Nozzle15_Burkert		: BOOL;
+	xMBErr_Nozzle16_Burkert		: BOOL;
+	
+(* ######################################################################################### *)
+	R41008 		AT 		%MW1007:WORD;
+	wMBErr5								AT  %MW1007 : WORD;
+	xMBErr_Nozzle17_Burkert		: BOOL;
+	xMBErr_Nozzle18_Burkert		: BOOL;
+	xMBErr_Nozzle19_Burkert		: BOOL;
+	xMBErr_Nozzle20_Burkert		: BOOL;
+	xMBErr_Nozzle21_Burkert		: BOOL;
+	xMBErr_Nozzle22_Burkert		: BOOL;
+	xMBErr_Nozzle23_Burkert		: BOOL;
+	xMBErr_Nozzle24_Burkert		: BOOL;
+	xMBErr_Nozzle25_Burkert		: BOOL;
+	xMBErr_Nozzle26_Burkert		: BOOL;
+	xMBErr_Nozzle27_Burkert		: BOOL;
+	xMBErr_Nozzle28_Burkert		: BOOL;
+	xMBErr_Nozzle29_Burkert		: BOOL;
+	xMBErr_Nozzle30_Burkert		: BOOL;
+	xMBErr_Nozzle31_Burkert		: BOOL;
+	xMBErr_Nozzle32_Burkert		: BOOL;
+
+(* ######################################################################################### *)
+	R41009 		AT 		%MW1008:WORD;
+	wMBErr6								AT  %MW1008 : WORD;
+	
+	xMBErr_Nozzle01_Extended		: BOOL;
+	xMBErr_Nozzle02_Extended		: BOOL;
+	xMBErr_Nozzle03_Extended		: BOOL;
+	xMBErr_Nozzle04_Extended		: BOOL;
+	xMBErr_Nozzle05_Extended		: BOOL;
+	xMBErr_Nozzle06_Extended		: BOOL;
+	xMBErr_Nozzle07_Extended		: BOOL;
+	xMBErr_Nozzle08_Extended		: BOOL;
+	xMBErr_Nozzle09_Extended		: BOOL;
+	xMBErr_Nozzle10_Extended		: BOOL;
+	xMBErr_Nozzle11_Extended		: BOOL;
+	xMBErr_Nozzle12_Extended		: BOOL;
+	xMBErr_Nozzle13_Extended		: BOOL;
+	xMBErr_Nozzle14_Extended		: BOOL;
+	xMBErr_Nozzle15_Extended		: BOOL;
+	xMBErr_Nozzle16_Extended		: BOOL;
+	
+
+(* ######################################################################################### *)
+	R41010 		AT 		%MW1009:WORD;
+	wMBErr7								AT  %MW1009 : WORD;
+
+	xMBErr_Nozzle17_Extended		: BOOL;
+	xMBErr_Nozzle18_Extended		: BOOL;
+	xMBErr_Nozzle19_Extended		: BOOL;
+	xMBErr_Nozzle20_Extended		: BOOL;
+	xMBErr_Nozzle21_Extended		: BOOL;
+	xMBErr_Nozzle22_Extended		: BOOL;
+	xMBErr_Nozzle23_Extended		: BOOL;
+	xMBErr_Nozzle24_Extended		: BOOL;
+	xMBErr_Nozzle25_Extended		: BOOL;
+	xMBErr_Nozzle26_Extended		: BOOL;
+	xMBErr_Nozzle27_Extended		: BOOL;
+	xMBErr_Nozzle28_Extended		: BOOL;
+	xMBErr_Nozzle29_Extended		: BOOL;
+	xMBErr_Nozzle30_Extended		: BOOL;
+	xMBErr_Nozzle31_Extended		: BOOL;
+	xMBErr_Nozzle32_Extended		: BOOL;
+
+
+(* ######################################################################################### *)
+	R41011 		AT 		%MW1010:WORD;
+	wMBErr8								AT  %MW1010 : WORD;
+
+	xMBErr_HNozzleDriveAxis			: BOOL;
+	xMBErr_HNozzleDriveTimeOut		: BOOL;
+	xMBErr_HNozzleDriveTorque		: BOOL;
+	xMBErr_HNozzleDriveSafetySensor	: BOOL;
+	xMBErr_HNozzleDriveCollision	: BOOL;
+	xMBErr_CommErrorFL1				: BOOL;
+	xMBErr_CommErrorPDP				: BOOL;
+	xMBErr_CommErrorMC				: BOOL;
+	xMBErr_CommErrorCAP1			: BOOL;
+	xMBErr_CommErrorCAP2			: BOOL;
+	xMBErr_DosingTimeVenting		: BOOL;
+	xMBErr_NoFlowDuringVenting		: BOOL;
+	
+	xMBErr_OtherFillerInWrongPos	: BOOL;
+	xMBErr_BurkerInitFault			: BOOL;
+	xMBErr_WorkModeSetFault			: BOOL;
+	xMBErr_PSERotatorCamera			: BOOL;
+
+
+(* ######################################################################################### *)
+	R41012 		AT 		%MW1011:WORD;
+	wMBErr9								AT  %MW1011 : WORD;
+
+	xMBErr_CenterDeviceOpenSensor	: BOOL;
+	xMBErr_CenterDeviceCloseSensor	: BOOL;
+
+	xMBErr_LeakDetection			: BOOL;
+	xMBErr_FestoCPX					: BOOL;
+	xMBErr_FestoCPX_Burkert1		: BOOL;
+	xMBErr_FestoCPX_Burkert2		: BOOL;
+	xMBErr_OilFlushingTmeOut		: BOOL;
+
+	xMBErr_Tank_HHLevelSesnor		: BOOL;
+(* ######################################################################################### *)
+	R49012		AT		%MW9011:WORD;
+	R49022		AT		%MW9021:WORD;
+	wErr9_CLR 		AT %MW9011 : WORD;
+	wErr9_SET 		AT %MW9021 : WORD;
+
+(* ######################################################################################### *)
+	R49011		AT		%MW9010:WORD;
+	R49021		AT		%MW9020:WORD;
+	wErr8_CLR 		AT %MW9010 : WORD;
+	wErr8_SET 		AT %MW9020 : WORD;
+
+(* ######################################################################################### *)
+	R49010		AT		%MW9009:WORD;
+	R49020		AT		%MW9019:WORD;
+	wErr7_CLR 		AT %MW9009 : WORD;
+	wErr7_SET 		AT %MW9019 : WORD;
+
+(* ######################################################################################### *)
+	R49009		AT		%MW9008:WORD;
+	R49019		AT		%MW9018:WORD;
+	wErr6_CLR 		AT %MW9008 : WORD;
+	wErr6_SET 		AT %MW9018 : WORD;
+
+(* ######################################################################################### *)
+	R49008		AT		%MW9007:WORD;
+	R49018		AT		%MW9017:WORD;
+	wErr5_CLR 		AT %MW9007 : WORD;
+	wErr5_SET 		AT %MW9017 : WORD;
+
+
+(* ######################################################################################### *)
+	R49007		AT		%MW9006:WORD;
+	R49017		AT		%MW9016:WORD;
+	wErr4_CLR 		AT %MW9006 : WORD;
+	wErr4_SET 		AT %MW9016 : WORD;
+
+	
+(* ######################################################################################### *)
+	R49006		AT		%MW9005:WORD;
+	R49016		AT		%MW9015:WORD;
+	wErr3_CLR 		AT %MW9005 : WORD;
+	wErr3_SET 		AT %MW9015 : WORD;
+
+(* ######################################################################################### *)
+	R49005		AT		%MW9004:WORD;
+	R49015		AT		%MW9014:WORD;
+	wErr2_CLR 		AT %MW9004 : WORD;
+	wErr2_SET 		AT %MW9014 : WORD;
+
+(* ######################################################################################### *)
+	R49004		AT		%MW9003:WORD;
+	R49014		AT		%MW9013:WORD;
+	wErr1_CLR 		AT %MW9003 : WORD;
+	wErr1_SET 		AT %MW9013 : WORD;
+
+(* ######################################################################################### *)
+	R49003		AT		%MW9002:WORD;
+	R49002		AT		%MW9001:WORD;
+	wErr0_CLR 		AT %MW9002 : WORD;
+	wErr0_SET 		AT %MW9001 : WORD;
+
+(* ######################################################################################### *)
+(* ######################################################################################### *)
+(* ######################################################################################### *)
+
+	
+END_VAR

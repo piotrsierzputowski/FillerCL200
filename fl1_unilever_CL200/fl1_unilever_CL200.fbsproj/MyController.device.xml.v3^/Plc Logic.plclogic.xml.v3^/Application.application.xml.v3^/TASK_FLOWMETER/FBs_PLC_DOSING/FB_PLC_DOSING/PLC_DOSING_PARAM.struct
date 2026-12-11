@@ -1,0 +1,47 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "18868390-4af3-4ac8-8624-32402022a5f8",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PLC_DOSING_PARAM :
+STRUCT
+	dosingON					: BOOL;
+	numberOfNozzles				: INT;
+	totalDose					: REAL;
+	
+	checkMinMax					: BOOL;
+	totalDoseMin				: REAL;
+	totalDoseMax				: REAL;
+	
+	initialDose					: REAL;
+	mainDose					: REAL;
+	dosingCorrectionFactor		: REAL;
+	delayOfDoseCalculation		: REAL;
+	firstCycleDoseDeifciency	: REAL;
+	dosingCycleDelay			: REAL;
+	maxTimeCylce				: REAL;
+	directionOfSequence			: BOOL;
+	nozzleOpeningDifference		: REAL;
+	doseCalibration				: BOOL;
+	numberOfCalibrationSteps	: WORD;
+	doseCompensationWithFlow	: BOOL;
+	doseCompensationFactor		: REAL;
+
+	simulateTimeCycle			: REAL;
+	firstDose					: REAL;
+	
+	pumpStartStop				: BOOL;
+	spillwayCloseCycle			: BOOL;
+	spillwayPressureDownEN		: BOOL;
+	externalPump				: BOOL;
+	
+END_STRUCT
+END_TYPE

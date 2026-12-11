@@ -1,0 +1,50 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "d96c76f9-9a35-484c-b36e-89f2a33979c5",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+(* MODBUS *)
+(* ######################################################################################### *)
+	R40550		AT		%MW549:WORD;
+	xMBStr_Clr_Buf_BAD_Zx			 (*AT  %MX549.0*) : BOOL;		(* Kasowanie bufora zlych opakowan *)
+	xMBStr_Clr_Cnt_Zx				 (*AT  %MX549.1*) : BOOL;		(* Kasowanie licznika dobrych opakowan *)
+	xMBStr_Clr_Cnt_BAD_Zx			 (*AT  %MX549.2*) : BOOL;		(* Kasowanie licznika zlych opakowan *)
+	xMBStr_START_Rcv_Zx				 (*AT  %MX549.3*) : BOOL;		(* Odebrano wcisniecie START *)
+	xMBStr_PLC_EN_Zx				 	 (*AT  %MX549.4*) : BOOL;		(* Ustaw sterownik PLC Enable *)
+	xMBStr_PLC_DIS_Zx				 (*AT  %MX549.5*) : BOOL;		(* Skasuj sterownik PLC Enable *)
+	xMBStr_Clr_Cnt_Z12				 (*AT  %MX549.6*) : BOOL;		(* Kasowanie licznika Z12 *)
+	xMBStr_Clr_Cnt_Z34				 (*AT  %MX549.7*) : BOOL;		(* Kasowanie licznika Z34 *)
+	xMBStr_Set_PRACA_Z1			 	 (*AT  %MX549.8*) : BOOL;		(* Ustaw PRACA Z1*)
+	xMBStr_Clr_PRACA_Z1			 	 (*AT  %MX549.9*) : BOOL;		(* Skasuj PRACA Z1*)
+	xMBStr_Set_PRACA_Z2			 	 (*AT  %MX549.10*) : BOOL;	(* Ustaw PRACA Z2*)
+	xMBStr_Clr_PRACA_Z2			 	 (*AT  %MX549.11*) : BOOL;	(* Skasuj PRACA Z2*)
+	xMBStr_Set_PRACA_Z3			 	 (*AT  %MX549.12*) : BOOL;	(* Ustaw PRACA Z3*)
+	xMBStr_Clr_PRACA_Z3			 	 (*AT  %MX549.13*) : BOOL;	(* Skasuj PRACA Z3*)
+	xMBStr_Set_PRACA_Z4			 	 (*AT  %MX549.14*) : BOOL;	(* Ustaw PRACA Z4*)
+	xMBStr_Clr_PRACA_Z4			 	 (*AT  %MX549.15*) : BOOL;	(* Skasuj PRACA Z4*)
+	xMBStr_Clr_Line					(*AT  %MX549.15*) : BOOL;	
+
+	
+(* ######################################################################################### *)
+(* ######################################################################################### *)
+R40551		AT		%MW550:WORD;
+
+xMBStr_Clr_FAIL_OF_RESET_EX			: BOOL;
+xMBStr_Clr_CONCENTRATION_RISED		: BOOL;
+xMBStr_Clr_ExCircuitError			: BOOL;
+	
+	xMBStr_ClrInfoTRN					 (*AT   %MX550.0*) : BOOL;   (* Kasuje okno informacjne o braku mozliwosci uruchomienia transportera *)
+	xMBStr_ClrErrTimeZ2					 (*AT   %MX550.9*) : BOOL;
+	xMBStr_ClrErrMFill					 (*AT   %MX550.11*) : BOOL;	
+	
+
+END_VAR

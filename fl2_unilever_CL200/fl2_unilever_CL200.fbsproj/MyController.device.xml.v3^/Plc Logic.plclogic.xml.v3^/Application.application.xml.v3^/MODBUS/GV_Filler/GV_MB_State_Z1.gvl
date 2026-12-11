@@ -1,0 +1,153 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "fb6a85d5-fa6c-4746-90bc-14a7b42ebf1c",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	
+(* ######################################################################################### *)	
+(* MODBUS *)
+(* ######################################################################################### *)
+	R40501		AT 		%MW500:WORD;
+	xMB_PRACA_Zx				 	 	(*AT  %MX500.0*) : BOOL;
+	xMB_InitDrives_Zx				(*AT  %MX500.1*) : BOOL; 	(* Inicjalizacja Axisow *)
+	xMB_START_Zx				 	 	(*AT  %MX500.2*) : BOOL;   	(* 1-wcisniety ,  0-niewcisniety *)
+	xMB_MFill_Active_Zx				(*AT  %MX500.3*) : BOOL; 	(* 1 - Auto,  0- MANUAL *)
+	xMB_STOP_Zx						(*AT  %MX500.4*) : BOOL; 	(* Trwa zatrzymywanie *)
+	xMB_PWR_Zx					 	(*AT  %MX500.5*) : BOOL;
+	xMB_Ovr_Z12_PAX					(*AT  %MX500.6*) : BOOL;  	(* Przepelnienie - zakrecarka Z12 *)
+	xMB_Ovr_Z12_OPAK				 	(*AT  %MX500.7*) : BOOL;  	(* Przepelnienie - zakrecarka Z34 *)
+	xMB_Wait_Z12						(*AT  %MX500.8*) : BOOL; 	(* Oczekiwanie na opakowania Z12 *)
+	xMB_Wait_Z34						(*AT  %MX500.9*) : BOOL; 	(* Oczekiwanie na opakowania Z34 *)
+	xMB_Que_Opak_Z12					(*AT  %MX500.10*) : BOOL;	(* Kolejka opakowan Z12 *)
+	xMB_Que_Opak_Z34					(*AT  %MX500.11*) : BOOL;	(* Kolejka opakowan Z34 *)
+	xMB_Oczk_na_Nakr_Z1				(*AT  %MX500.12*) : BOOL;	(* Oczekiwanie na nakretke Z1*)
+	xMB_Que_Nak_Z2					(*AT  %MX500.13*) : BOOL;	(* Kolejka nakretek Z2 *)
+	xMB_Que_Nakr_Sort_Down			(*AT  %MX500.14*) : BOOL;	(* Kolejka nakretek - sortownik  - czujnik dolny *)
+	xMB_Que_Nak_Sort_Up				(*AT  %MX500.15*) : BOOL;	(* Kolejka nakretek - sortownik  - czujnik gorny *)
+
+(* ######################################################################################### *)
+	R40502 		AT 		%MW501:WORD;
+	xMB_AIR_ON						(*AT  %MX501.0*) : BOOL;
+	xMB_FLEX_ON						(*AT	%MX501.1*) : BOOL;
+	xMB_DOOR1_Zx						(*AT  %MX501.2*) : BOOL; 	(* Drzwi przednie Z12 *)
+	xMB_DOOR2_Zx						(*AT  %MX501.3*) : BOOL; 	(* Drzwi tylne Z12 *)
+	xMB_DOOR3_Zx						(*AT  %MX501.4*) : BOOL; 	(* Drzwi przednie Z34 *)
+	xMB_DOOR4_Zx						(*AT  %MX501.5*) : BOOL; 	(* Drzwi tylne Z34 *)
+	xMB_DOOR5_Zx						(*AT  %MX501.6*) : BOOL; 	(* Drzwi 3 *)
+	xMB_DOOR6_Zx						(*AT  %MX501.7*) : BOOL; 	(* Drzwi 4 *)
+	xMB_Rdy_Z1						(*AT  %MX501.8*) : BOOL; 	(* Z1 - Gotowa *)
+	xMB_Rdy_Z2						(*AT  %MX501.9*) : BOOL; 	(* Z2 - Gotowa *)
+	xMB_Rdy_Z3						(*AT  %MX501.10*) : BOOL; 	(* Z3 - Gotowa *)
+	xMB_Rdy_Z4						(*AT  %MX501.11*) : BOOL; 	(* Z4 - Gotowa *)
+	xMB_Low_Nakr_Sort_Kosz			(*AT  %MX501.12*) : BOOL; 	(* Z1 - Malo zakretek *)
+
+	xMB_Low_Z2						(*AT  %MX501.13*) : BOOL; 	(* Z2 - Malo zakretek *)
+	xMB_Low_Z3						(*AT  %MX501.14*) : BOOL; 	(* Z3 - Malo zakretek *)
+	xMB_Low_Z4						(*AT  %MX501.15*) : BOOL; 	(* Z4 - Malo zakretek *)
+	xMB_Clr_Line						(*AT  %MX501.15*) : BOOL; 	(*  *)
+
+(* ######################################################################################### *)	
+	R40507 		AT 		%MW506:WORD;
+
+	R40508 		AT 		%MW507:WORD;
+
+(* ######################################################################################### *)	
+(* ######################################################################################### *)	
+	R40512					AT	%MW511:WORD;
+	wCurrentFlushStage		AT 	%MW511:WORD;
+(* ######################################################################################### *)	
+	R40513					AT	%MW512:WORD;
+	diRelayTankSelectedProductLevel 	AT 	%MD512:UDINT;
+	wRelayTankSelectedProductLevel_L			AT	%MW512:WORD;
+	wRelayTankSelectedProductLevel_H			AT	%MW513:WORD;
+(* ######################################################################################### *)	
+	R40515					AT	%MW514:WORD;
+	diProductTransferRelayTank 	AT 	%MD514:UDINT;
+	wProductTransferRelayTank_L			AT	%MW514:WORD;
+	wProductTransferRelayTank_H			AT	%MW515:WORD;
+(* ######################################################################################### *)	
+	R40517					AT	%MW516:WORD;
+	diCurrentCIPStage 	AT 	%MD516:UDINT;
+	wCurrentCIPStage_L			AT	%MW516:WORD;
+	wCurrentCIPStage_H			AT	%MW517:WORD;
+(* ######################################################################################### *)	
+	R40519					AT	%MW518:WORD;
+	diTimeRemainingInCIP 	AT 	%MD518:UDINT;
+	wTimeRemainingInCIP_L			AT	%MW518:WORD;
+	wTimeRemainingInCIP_H			AT	%MW519:WORD;
+(* ######################################################################################### *)	
+	R40521					AT	%MW520:WORD;
+	diCIPDestination 	AT 	%MD520:UDINT;
+	wCIPDestination_L			AT	%MW520:WORD;
+	wCIPDestination_H			AT	%MW521:WORD;
+(* ######################################################################################### *)	
+	R40523					AT	%MW522:WORD;
+	diCIPProcessState 	AT 	%MD522:UDINT;
+	wCIPProcessState_L			AT	%MW522:WORD;
+	wCIPProcessState_H			AT	%MW523:WORD;	
+(* ######################################################################################### *)	
+	R40525					AT	%MW524:WORD;
+	diFlushingProcessState 	AT 	%MD524:UDINT;
+	wFlushingProcessState_L			AT	%MW524:WORD;
+	wFlushingProcessState_H			AT	%MW525:WORD;	
+(* ######################################################################################### *)	
+	R40527					AT	%MW526:WORD;
+	diPiggingProcessState 	AT 	%MD526:UDINT;
+	wPiggingProcessState_L			AT	%MW526:WORD;
+	wPiggingProcessState_H			AT	%MW527:WORD;
+(* ######################################################################################### *)	
+	wAct_Pos_R1			AT	%MW531:WORD;
+	wAct_Pos_R2			AT	%MW532:WORD;
+	wAct_Pos_R3			AT	%MW533:WORD;
+	wAct_Pos_R4			AT	%MW534:WORD;
+
+	R40536					AT	%MW535:WORD;
+	diFeedPumpSpeed			AT 	%MD535:UDINT;
+	wFeedPumpSpeed_L			AT	%MW535:WORD;
+	wFeedPumpSpeed_H			AT	%MW536:WORD;	
+(* ######################################################################################### *)	
+	R40538					AT	%MW537:WORD;
+	diPigwWaterSideSelected			AT 	%MD537:UDINT;
+	wPigwWaterSideSelected_L			AT	%MW537:WORD;
+	wPigwWaterSideSelected_H			AT	%MW538:WORD;	
+(* ######################################################################################### *)	
+	R40540					AT	%MW539:WORD;
+	diTimeRemainingFlushing			AT 	%MD539:UDINT;
+	wTimeRemainingFlushing_L			AT	%MW539:WORD;
+	wTimeRemainingFlushing_H			AT	%MW540:WORD;	
+(* ######################################################################################### *)	
+	R40542					AT	%MW541:WORD;
+	diTimeRemainingPigging			AT 	%MD541:UDINT;
+	wTimeRemainingPigging_L			AT	%MW541:WORD;
+	wTimeRemainingPigging_H			AT	%MW542:WORD;
+(* ######################################################################################### *)	
+	R40544					AT	%MW543:WORD;
+	diDischargePressure			AT 	%MD543:UDINT;
+	wDischargePressure_L			AT	%MW543:WORD;
+	wDischargePressure_H			AT	%MW544:WORD;
+(* ######################################################################################### *)	
+	R40546					AT	%MW545:WORD;
+	diFlushDestination			AT 	%MD545:UDINT;
+	wFlushDestination_L			AT	%MW545:WORD;
+	wFlushDestination_H			AT	%MW546:WORD;
+(* ######################################################################################### *)	
+	R40548					AT	%MW547:WORD;
+	diProductCode			AT 	%MD547:UDINT;
+	wProductCode_L			AT	%MW547:WORD;
+	wProductCode_H			AT	%MW548:WORD;
+	
+	R40547 		AT 		%MW546:WORD;
+	wMB_IN1_Zx							AT %MW546 : WORD; 
+(* ######################################################################################### *)
+
+
+END_VAR

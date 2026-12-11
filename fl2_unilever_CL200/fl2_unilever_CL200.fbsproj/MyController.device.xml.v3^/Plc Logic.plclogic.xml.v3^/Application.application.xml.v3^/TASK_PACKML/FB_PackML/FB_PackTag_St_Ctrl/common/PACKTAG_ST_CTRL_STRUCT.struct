@@ -1,0 +1,19 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "683ed648-f349-4fc2-88a5-1bbaf64dae14",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PACKTAG_ST_CTRL_STRUCT :
+STRUCT
+	drive : FB_PackTag_St_Ctrl;
+	state : PACKTAG_ST_CTRL_STATE_STRUCT;
+END_STRUCT
+END_TYPE

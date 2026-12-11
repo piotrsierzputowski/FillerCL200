@@ -1,0 +1,26 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "d0638ee8-4009-418d-b4ca-e79d95e64ff8",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PSE_InternalInputDrivePse_Type :
+STRUCT
+	StatusWord 			: UINT;
+	ActualSpeed 		: UINT;
+	ActualPosition 		: DINT;
+	ParamIdent 			: UINT; (*PKE - Parameter identifier*)
+	Index 				: UINT; (*IND - Index*)
+	ParamValue 			: UDINT; (*PWE - Parameter value*)
+	ResponseIdent 		: PseResponseIdent_enum; (*AK - Response identifier (read from PKE - bits 12,13,14,15)*)
+	ParamNumber 		: UINT;
+	Param 				: PseParamNumber_enum; (*PNU - Parameter number (read from PKE - bits 0-10)*)
+END_STRUCT
+END_TYPE

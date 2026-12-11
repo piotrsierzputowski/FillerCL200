@@ -1,0 +1,28 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "d0bd8d3d-6e53-4ce6-a4c6-c6eb73281a18",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE MOVE_POS_PARAM :
+STRUCT
+	enable			: BOOL;
+	target			: REAL;
+	speed			: REAL;
+	accUp			: REAL;
+	dccUp			: REAL;
+	accDown			: REAL;
+	dccDown			: REAL;
+	jerk			: REAL;
+	maxTimeMove		: REAL;
+	maxTorque		: REAL;
+	
+END_STRUCT
+END_TYPE

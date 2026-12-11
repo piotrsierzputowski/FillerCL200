@@ -1,0 +1,25 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "c72bee94-6785-462b-b45f-aadd0ed1770d",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE TANK_EMPTYING_STATE :
+STRUCT
+	running				: BOOL;
+	done				: BOOL;
+	drain				: BOOL;
+
+	//tankEmpty			: BOOL;
+	
+	distep				: DINT;
+	
+END_STRUCT
+END_TYPE

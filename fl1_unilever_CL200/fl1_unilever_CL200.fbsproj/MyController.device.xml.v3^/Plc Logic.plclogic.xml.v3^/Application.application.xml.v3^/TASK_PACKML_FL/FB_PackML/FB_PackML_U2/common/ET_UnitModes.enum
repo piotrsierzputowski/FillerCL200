@@ -1,0 +1,26 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "4bd18ad1-9717-4d69-9121-a87ac0d34ddb",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+{attribute 'strict'}
+{attribute 'to_string'}
+TYPE ET_UnitModes :
+(
+	Production := 1,
+	Maintenance := 2,
+	Manual := 3,
+	Changeover := 4,
+	Cleaning := 5,
+	Venting := 6
+)DINT;
+END_TYPE

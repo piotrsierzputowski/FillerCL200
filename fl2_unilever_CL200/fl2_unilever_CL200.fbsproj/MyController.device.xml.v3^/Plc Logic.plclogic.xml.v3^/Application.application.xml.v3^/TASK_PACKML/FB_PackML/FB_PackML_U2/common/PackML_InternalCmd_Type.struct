@@ -1,0 +1,17 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "5ea3bc4a-431e-4d5e-a40a-247a3af54d30",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PackML_InternalCmd_Type :
+STRUCT
+END_STRUCT
+END_TYPE

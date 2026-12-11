@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "0d93b40e-073d-49da-8c43-357672213fc9",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE StationDataInterface_PARAM :
+STRUCT
+	xStation 			: BOOL; // Station side := 1, Multicarrier side = 0
+	udiStationNumber 	: UDINT; // Needed only on the MC side (xStation = 0)
+	faster				: BOOL;
+END_STRUCT
+END_TYPE

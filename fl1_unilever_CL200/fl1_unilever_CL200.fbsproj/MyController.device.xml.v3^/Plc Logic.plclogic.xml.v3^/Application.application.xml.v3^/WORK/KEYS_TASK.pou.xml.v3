@@ -1,0 +1,448 @@
+__V3_META__
+{
+  "objectGuid": "a930f5e9-381b-4943-a143-e2565a7f8b52",
+  "objectTypeGuid": "6f9dac99-8de1-4efc-8465-68ac443b7d08",
+  "embeddedObjectTypeGuids": [
+    "a9ed5b7e-75c5-4651-af16-d2c27e98cb94",
+    "25e509de-33d4-4447-93f8-c9e4ea381c8b"
+  ],
+  "properties": {},
+  "subObjects": {}
+}
+__V3_CONTENT__
+<?xml version="1.0" encoding="utf-8"?>
+<Single xml:space="preserve" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
+  <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
+  <Single Name="Implementation" Type="{25e509de-33d4-4447-93f8-c9e4ea381c8b}" Method="IArchivable">
+    <Single Name="NetworkListComment" Type="string"></Single>
+    <Single Name="DefaultViewMode" Type="string">Fbd</Single>
+    <List2 Name="NetworkList">
+      <Single Type="{d9a99d73-b633-47db-b876-a752acb25871}" Method="IArchivable">
+        <Single Name="ILActive" Type="bool">False</Single>
+        <Single Name="FBDValid" Type="bool">True</Single>
+        <Single Name="ILValid" Type="bool">False</Single>
+        <List2 Name="ILLines" />
+        <Single Name="Comment" Type="string"></Single>
+        <Single Name="Title" Type="string"></Single>
+        <Single Name="Label" Type="string"></Single>
+        <Single Name="OutCommented" Type="bool">False</Single>
+        <List2 Name="NetworkItems">
+          <Single Type="{9873c309-1f09-4ebf-9078-42d8057ef11b}" Method="IArchivable">
+            <Single Name="OutputItems" Type="{f40d3e09-c02c-4522-a88c-dac23558cfc4}" Method="IArchivable">
+              <List2 Name="OutputItems">
+                <Single Type="{c9b2f165-48a2-4a45-8326-3952d8a3d708}" Method="IArchivable">
+                  <Single Name="Operand" Type="string">xNozzleBarierOK</Single>
+                  <Single Name="Type" Type="string">BOOL</Single>
+                  <Single Name="Comment" Type="string"></Single>
+                  <Single Name="SymbolComment" Type="string"> ###############################################
+ ###############################################
+ ###############################################
+ Znaczniki     </Single>
+                  <Single Name="Address" Type="string"></Single>
+                  <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+                    <Single Name="Flags" Type="int">2</Single>
+                    <Single Name="Fixed" Type="bool">False</Single>
+                    <Single Name="Extensible" Type="bool">False</Single>
+                  </Single>
+                  <Single Name="LValue" Type="bool">True</Single>
+                  <Single Name="Boolean" Type="bool">False</Single>
+                  <Single Name="IsInstance" Type="bool">False</Single>
+                  <Single Name="Id" Type="long">320</Single>
+                </Single>
+              </List2>
+            </Single>
+            <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+              <Single Name="Flags" Type="int">0</Single>
+              <Single Name="Fixed" Type="bool">True</Single>
+              <Single Name="Extensible" Type="bool">False</Single>
+            </Single>
+            <Single Name="RValue" Type="{acfc6f68-8e3a-4af5-bf81-3dd512095a46}" Method="IArchivable">
+              <Single Name="BoxType" Type="string">TON</Single>
+              <Single Name="Instance" Type="{c9b2f165-48a2-4a45-8326-3952d8a3d708}" Method="IArchivable">
+                <Single Name="Operand" Type="string">TIME_BARIERA_ON</Single>
+                <Single Name="Type" Type="string">TON</Single>
+                <Single Name="Comment" Type="string"></Single>
+                <Single Name="SymbolComment" Type="string"></Single>
+                <Single Name="Address" Type="string"></Single>
+                <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+                  <Single Name="Flags" Type="int">0</Single>
+                  <Single Name="Fixed" Type="bool">False</Single>
+                  <Single Name="Extensible" Type="bool">False</Single>
+                </Single>
+                <Single Name="LValue" Type="bool">False</Single>
+                <Single Name="Boolean" Type="bool">False</Single>
+                <Single Name="IsInstance" Type="bool">True</Single>
+                <Single Name="Id" Type="long">315</Single>
+              </Single>
+              <Single Name="OutputItems" Type="{f40d3e09-c02c-4522-a88c-dac23558cfc4}" Method="IArchivable">
+                <List2 Name="OutputItems">
+                  <Null />
+                </List2>
+              </Single>
+              <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+                <Single Name="Flags" Type="int">0</Single>
+                <Single Name="Fixed" Type="bool">True</Single>
+                <Single Name="Extensible" Type="bool">False</Single>
+              </Single>
+              <Null Name="InputFlags" />
+              <List2 Name="InputItems">
+                <Single Type="{9de7f100-1b87-424c-a62e-45b0cfc85ed2}" Method="IArchivable">
+                  <Single Name="Operand" Type="{c9b2f165-48a2-4a45-8326-3952d8a3d708}" Method="IArchivable">
+                    <Single Name="Operand" Type="string">xIn_NozzleBarier</Single>
+                    <Single Name="Type" Type="string">BOOL</Single>
+                    <Single Name="Comment" Type="string"></Single>
+                    <Single Name="SymbolComment" Type="string"></Single>
+                    <Single Name="Address" Type="string"></Single>
+                    <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+                      <Single Name="Flags" Type="int">0</Single>
+                      <Single Name="Fixed" Type="bool">True</Single>
+                      <Single Name="Extensible" Type="bool">False</Single>
+                    </Single>
+                    <Single Name="LValue" Type="bool">False</Single>
+                    <Single Name="Boolean" Type="bool">False</Single>
+                    <Single Name="IsInstance" Type="bool">False</Single>
+                    <Single Name="Id" Type="long">312</Single>
+                  </Single>
+                  <Single Name="Id" Type="long">311</Single>
+                </Single>
+                <Single Type="{9de7f100-1b87-424c-a62e-45b0cfc85ed2}" Method="IArchivable">
+                  <Single Name="Operand" Type="{c9b2f165-48a2-4a45-8326-3952d8a3d708}" Method="IArchivable">
+                    <Single Name="Operand" Type="string">T#100ms</Single>
+                    <Single Name="Type" Type="string">TIME</Single>
+                    <Single Name="Comment" Type="string"></Single>
+                    <Single Name="SymbolComment" Type="string"></Single>
+                    <Single Name="Address" Type="string"></Single>
+                    <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+                      <Single Name="Flags" Type="int">0</Single>
+                      <Single Name="Fixed" Type="bool">True</Single>
+                      <Single Name="Extensible" Type="bool">False</Single>
+                    </Single>
+                    <Single Name="LValue" Type="bool">False</Single>
+                    <Single Name="Boolean" Type="bool">False</Single>
+                    <Single Name="IsInstance" Type="bool">False</Single>
+                    <Single Name="Id" Type="long">314</Single>
+                  </Single>
+                  <Single Name="Id" Type="long">313</Single>
+                </Single>
+              </List2>
+              <Single Name="InputParam" Type="{71496971-9e0c-4677-a832-b9583b571130}" Method="IArchivable">
+                <List2 Name="Names">
+                  <Single Type="string">IN</Single>
+                  <Single Type="string">PT</Single>
+                </List2>
+                <List2 Name="Types">
+                  <Single Type="string">BOOL</Single>
+                  <Single Type="string">TIME</Single>
+                </List2>
+              </Single>
+              <Single Name="OutputParam" Type="{71496971-9e0c-4677-a832-b9583b571130}" Method="IArchivable">
+                <List2 Name="Names">
+                  <Single Type="string">Q</Single>
+                </List2>
+                <List2 Name="Types">
+                  <Single Type="string">BOOL</Single>
+                </List2>
+              </Single>
+              <Single Name="CallType" Type="{bffb3c53-f105-4e85-aba2-e30df579d75f}">FunctionBlock</Single>
+              <Single Name="EN" Type="bool">False</Single>
+              <Single Name="ENO" Type="bool">False</Single>
+              <Null Name="STSnippet" />
+              <Single Name="ContainsExtensibleInputs" Type="bool">False</Single>
+              <Single Name="ProvidesSTSnippet" Type="bool">False</Single>
+              <Single Name="Id" Type="long">316</Single>
+            </Single>
+            <Single Name="Id" Type="long">319</Single>
+          </Single>
+        </List2>
+        <List2 Name="Connectors" />
+        <Single Name="Id" Type="long">308</Single>
+      </Single>
+      <Single Type="{d9a99d73-b633-47db-b876-a752acb25871}" Method="IArchivable">
+        <Single Name="ILActive" Type="bool">False</Single>
+        <Single Name="FBDValid" Type="bool">True</Single>
+        <Single Name="ILValid" Type="bool">False</Single>
+        <List2 Name="ILLines" />
+        <Single Name="Comment" Type="string"></Single>
+        <Single Name="Title" Type="string"></Single>
+        <Single Name="Label" Type="string"></Single>
+        <Single Name="OutCommented" Type="bool">False</Single>
+        <List2 Name="NetworkItems">
+          <Single Type="{9873c309-1f09-4ebf-9078-42d8057ef11b}" Method="IArchivable">
+            <Single Name="OutputItems" Type="{f40d3e09-c02c-4522-a88c-dac23558cfc4}" Method="IArchivable">
+              <List2 Name="OutputItems">
+                <Single Type="{c9b2f165-48a2-4a45-8326-3952d8a3d708}" Method="IArchivable">
+                  <Single Name="Operand" Type="string">xNozzleBarierOK</Single>
+                  <Single Name="Type" Type="string">BOOL</Single>
+                  <Single Name="Comment" Type="string"></Single>
+                  <Single Name="SymbolComment" Type="string"> ###############################################
+ ###############################################
+ ###############################################
+ Znaczniki     </Single>
+                  <Single Name="Address" Type="string"></Single>
+                  <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+                    <Single Name="Flags" Type="int">3</Single>
+                    <Single Name="Fixed" Type="bool">False</Single>
+                    <Single Name="Extensible" Type="bool">False</Single>
+                  </Single>
+                  <Single Name="LValue" Type="bool">True</Single>
+                  <Single Name="Boolean" Type="bool">False</Single>
+                  <Single Name="IsInstance" Type="bool">False</Single>
+                  <Single Name="Id" Type="long">335</Single>
+                </Single>
+              </List2>
+            </Single>
+            <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+              <Single Name="Flags" Type="int">0</Single>
+              <Single Name="Fixed" Type="bool">True</Single>
+              <Single Name="Extensible" Type="bool">False</Single>
+            </Single>
+            <Single Name="RValue" Type="{acfc6f68-8e3a-4af5-bf81-3dd512095a46}" Method="IArchivable">
+              <Single Name="BoxType" Type="string">F_TRIG</Single>
+              <Single Name="Instance" Type="{c9b2f165-48a2-4a45-8326-3952d8a3d708}" Method="IArchivable">
+                <Single Name="Operand" Type="string">FTRIG_BARIERA_ON</Single>
+                <Single Name="Type" Type="string">F_TRIG</Single>
+                <Single Name="Comment" Type="string"></Single>
+                <Single Name="SymbolComment" Type="string"></Single>
+                <Single Name="Address" Type="string"></Single>
+                <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+                  <Single Name="Flags" Type="int">0</Single>
+                  <Single Name="Fixed" Type="bool">False</Single>
+                  <Single Name="Extensible" Type="bool">False</Single>
+                </Single>
+                <Single Name="LValue" Type="bool">False</Single>
+                <Single Name="Boolean" Type="bool">False</Single>
+                <Single Name="IsInstance" Type="bool">True</Single>
+                <Single Name="Id" Type="long">336</Single>
+              </Single>
+              <Single Name="OutputItems" Type="{f40d3e09-c02c-4522-a88c-dac23558cfc4}" Method="IArchivable">
+                <List2 Name="OutputItems">
+                  <Null />
+                </List2>
+              </Single>
+              <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+                <Single Name="Flags" Type="int">0</Single>
+                <Single Name="Fixed" Type="bool">True</Single>
+                <Single Name="Extensible" Type="bool">False</Single>
+              </Single>
+              <Null Name="InputFlags" />
+              <List2 Name="InputItems">
+                <Single Type="{9de7f100-1b87-424c-a62e-45b0cfc85ed2}" Method="IArchivable">
+                  <Single Name="Operand" Type="{c9b2f165-48a2-4a45-8326-3952d8a3d708}" Method="IArchivable">
+                    <Single Name="Operand" Type="string">xIn_NozzleBarier</Single>
+                    <Single Name="Type" Type="string">BOOL</Single>
+                    <Single Name="Comment" Type="string"></Single>
+                    <Single Name="SymbolComment" Type="string"></Single>
+                    <Single Name="Address" Type="string"></Single>
+                    <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+                      <Single Name="Flags" Type="int">0</Single>
+                      <Single Name="Fixed" Type="bool">True</Single>
+                      <Single Name="Extensible" Type="bool">False</Single>
+                    </Single>
+                    <Single Name="LValue" Type="bool">False</Single>
+                    <Single Name="Boolean" Type="bool">False</Single>
+                    <Single Name="IsInstance" Type="bool">False</Single>
+                    <Single Name="Id" Type="long">331</Single>
+                  </Single>
+                  <Single Name="Id" Type="long">330</Single>
+                </Single>
+              </List2>
+              <Single Name="InputParam" Type="{71496971-9e0c-4677-a832-b9583b571130}" Method="IArchivable">
+                <List2 Name="Names">
+                  <Single Type="string">CLK</Single>
+                </List2>
+                <List2 Name="Types">
+                  <Single Type="string">BOOL</Single>
+                </List2>
+              </Single>
+              <Single Name="OutputParam" Type="{71496971-9e0c-4677-a832-b9583b571130}" Method="IArchivable">
+                <List2 Name="Names">
+                  <Single Type="string">Q</Single>
+                </List2>
+                <List2 Name="Types">
+                  <Single Type="string">BOOL</Single>
+                </List2>
+              </Single>
+              <Single Name="CallType" Type="{bffb3c53-f105-4e85-aba2-e30df579d75f}">FunctionBlock</Single>
+              <Single Name="EN" Type="bool">False</Single>
+              <Single Name="ENO" Type="bool">False</Single>
+              <Null Name="STSnippet" />
+              <Single Name="ContainsExtensibleInputs" Type="bool">False</Single>
+              <Single Name="ProvidesSTSnippet" Type="bool">False</Single>
+              <Single Name="Id" Type="long">337</Single>
+            </Single>
+            <Single Name="Id" Type="long">334</Single>
+          </Single>
+        </List2>
+        <List2 Name="Connectors" />
+        <Single Name="Id" Type="long">321</Single>
+      </Single>
+      <Single Type="{d9a99d73-b633-47db-b876-a752acb25871}" Method="IArchivable">
+        <Single Name="ILActive" Type="bool">False</Single>
+        <Single Name="FBDValid" Type="bool">True</Single>
+        <Single Name="ILValid" Type="bool">False</Single>
+        <List2 Name="ILLines" />
+        <Single Name="Comment" Type="string"></Single>
+        <Single Name="Title" Type="string"></Single>
+        <Single Name="Label" Type="string"></Single>
+        <Single Name="OutCommented" Type="bool">False</Single>
+        <List2 Name="NetworkItems">
+          <Single Type="{9873c309-1f09-4ebf-9078-42d8057ef11b}" Method="IArchivable">
+            <Single Name="OutputItems" Type="{f40d3e09-c02c-4522-a88c-dac23558cfc4}" Method="IArchivable">
+              <List2 Name="OutputItems">
+                <Single Type="{c9b2f165-48a2-4a45-8326-3952d8a3d708}" Method="IArchivable">
+                  <Single Name="Operand" Type="string">xNozzleBarierOK</Single>
+                  <Single Name="Type" Type="string">BOOL</Single>
+                  <Single Name="Comment" Type="string"></Single>
+                  <Single Name="SymbolComment" Type="string"> ###############################################
+ ###############################################
+ ###############################################
+ Znaczniki     </Single>
+                  <Single Name="Address" Type="string"></Single>
+                  <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+                    <Single Name="Flags" Type="int">3</Single>
+                    <Single Name="Fixed" Type="bool">False</Single>
+                    <Single Name="Extensible" Type="bool">False</Single>
+                  </Single>
+                  <Single Name="LValue" Type="bool">True</Single>
+                  <Single Name="Boolean" Type="bool">False</Single>
+                  <Single Name="IsInstance" Type="bool">False</Single>
+                  <Single Name="Id" Type="long">351</Single>
+                </Single>
+              </List2>
+            </Single>
+            <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+              <Single Name="Flags" Type="int">1</Single>
+              <Single Name="Fixed" Type="bool">True</Single>
+              <Single Name="Extensible" Type="bool">False</Single>
+            </Single>
+            <Single Name="RValue" Type="{acfc6f68-8e3a-4af5-bf81-3dd512095a46}" Method="IArchivable">
+              <Single Name="BoxType" Type="string">TOF</Single>
+              <Single Name="Instance" Type="{c9b2f165-48a2-4a45-8326-3952d8a3d708}" Method="IArchivable">
+                <Single Name="Operand" Type="string">TIME_BARIERA_OF</Single>
+                <Single Name="Type" Type="string">TOF</Single>
+                <Single Name="Comment" Type="string"></Single>
+                <Single Name="SymbolComment" Type="string"></Single>
+                <Single Name="Address" Type="string"></Single>
+                <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+                  <Single Name="Flags" Type="int">0</Single>
+                  <Single Name="Fixed" Type="bool">False</Single>
+                  <Single Name="Extensible" Type="bool">False</Single>
+                </Single>
+                <Single Name="LValue" Type="bool">False</Single>
+                <Single Name="Boolean" Type="bool">False</Single>
+                <Single Name="IsInstance" Type="bool">True</Single>
+                <Single Name="Id" Type="long">346</Single>
+              </Single>
+              <Single Name="OutputItems" Type="{f40d3e09-c02c-4522-a88c-dac23558cfc4}" Method="IArchivable">
+                <List2 Name="OutputItems">
+                  <Null />
+                </List2>
+              </Single>
+              <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+                <Single Name="Flags" Type="int">0</Single>
+                <Single Name="Fixed" Type="bool">True</Single>
+                <Single Name="Extensible" Type="bool">False</Single>
+              </Single>
+              <Null Name="InputFlags" />
+              <List2 Name="InputItems">
+                <Single Type="{9de7f100-1b87-424c-a62e-45b0cfc85ed2}" Method="IArchivable">
+                  <Single Name="Operand" Type="{c9b2f165-48a2-4a45-8326-3952d8a3d708}" Method="IArchivable">
+                    <Single Name="Operand" Type="string">xIn_NozzleBarier</Single>
+                    <Single Name="Type" Type="string">BOOL</Single>
+                    <Single Name="Comment" Type="string"></Single>
+                    <Single Name="SymbolComment" Type="string"></Single>
+                    <Single Name="Address" Type="string"></Single>
+                    <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+                      <Single Name="Flags" Type="int">0</Single>
+                      <Single Name="Fixed" Type="bool">True</Single>
+                      <Single Name="Extensible" Type="bool">False</Single>
+                    </Single>
+                    <Single Name="LValue" Type="bool">False</Single>
+                    <Single Name="Boolean" Type="bool">False</Single>
+                    <Single Name="IsInstance" Type="bool">False</Single>
+                    <Single Name="Id" Type="long">343</Single>
+                  </Single>
+                  <Single Name="Id" Type="long">342</Single>
+                </Single>
+                <Single Type="{9de7f100-1b87-424c-a62e-45b0cfc85ed2}" Method="IArchivable">
+                  <Single Name="Operand" Type="{c9b2f165-48a2-4a45-8326-3952d8a3d708}" Method="IArchivable">
+                    <Single Name="Operand" Type="string">T#20ms</Single>
+                    <Single Name="Type" Type="string">TIME</Single>
+                    <Single Name="Comment" Type="string"></Single>
+                    <Single Name="SymbolComment" Type="string"></Single>
+                    <Single Name="Address" Type="string"></Single>
+                    <Single Name="Flags" Type="{668066f2-6069-46b3-8962-8db8d13d7db2}" Method="IArchivable">
+                      <Single Name="Flags" Type="int">0</Single>
+                      <Single Name="Fixed" Type="bool">True</Single>
+                      <Single Name="Extensible" Type="bool">False</Single>
+                    </Single>
+                    <Single Name="LValue" Type="bool">False</Single>
+                    <Single Name="Boolean" Type="bool">False</Single>
+                    <Single Name="IsInstance" Type="bool">False</Single>
+                    <Single Name="Id" Type="long">345</Single>
+                  </Single>
+                  <Single Name="Id" Type="long">344</Single>
+                </Single>
+              </List2>
+              <Single Name="InputParam" Type="{71496971-9e0c-4677-a832-b9583b571130}" Method="IArchivable">
+                <List2 Name="Names">
+                  <Single Type="string">IN</Single>
+                  <Single Type="string">PT</Single>
+                </List2>
+                <List2 Name="Types">
+                  <Single Type="string">BOOL</Single>
+                  <Single Type="string">TIME</Single>
+                </List2>
+              </Single>
+              <Single Name="OutputParam" Type="{71496971-9e0c-4677-a832-b9583b571130}" Method="IArchivable">
+                <List2 Name="Names">
+                  <Single Type="string">Q</Single>
+                </List2>
+                <List2 Name="Types">
+                  <Single Type="string">BOOL</Single>
+                </List2>
+              </Single>
+              <Single Name="CallType" Type="{bffb3c53-f105-4e85-aba2-e30df579d75f}">FunctionBlock</Single>
+              <Single Name="EN" Type="bool">False</Single>
+              <Single Name="ENO" Type="bool">False</Single>
+              <Null Name="STSnippet" />
+              <Single Name="ContainsExtensibleInputs" Type="bool">False</Single>
+              <Single Name="ProvidesSTSnippet" Type="bool">False</Single>
+              <Single Name="Id" Type="long">347</Single>
+            </Single>
+            <Single Name="Id" Type="long">350</Single>
+          </Single>
+        </List2>
+        <List2 Name="Connectors" />
+        <Single Name="Id" Type="long">339</Single>
+      </Single>
+    </List2>
+    <Single Name="BranchCounter" Type="int">0</Single>
+    <Single Name="ValidIds" Type="bool">True</Single>
+  </Single>
+  <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+    <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+      <Single Name="TextBlobForSerialisation" Type="string">PROGRAM KEYS_TASK
+VAR
+	RTrig_Start: R_TRIG;
+	TON_StartFiltr: TON;
+	RTrig_Start_ATV_Pasy: R_TRIG;
+	RTrig_Stop: R_TRIG;
+	TON_NormalStop: TON;
+	TON_Cykl_Stop: TON;
+	RTrig_Start_ATV_Trn: R_TRIG;
+	RTrig_Stop1: R_TRIG;
+	TIME_BARIERA_ON: TON;
+	FTRIG_BARIERA_ON: F_TRIG;
+	TIME_BARIERA_OF: TOF;
+	TON_ESTOP_DOB: TP;
+END_VAR
+</Single>
+      <Single Name="LineInfoPersistence" Type="string">a930f5e9-381b-4943-a143-e2565a7f8b52_Decl_LineIds</Single>
+    </Single>
+  </Single>
+  <Single Name="UniqueIdGenerator" Type="string">400</Single>
+  <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
+  <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
+  <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
+</Single>

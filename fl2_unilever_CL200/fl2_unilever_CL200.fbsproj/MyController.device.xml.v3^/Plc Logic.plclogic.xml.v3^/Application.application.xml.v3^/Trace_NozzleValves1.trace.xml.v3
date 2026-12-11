@@ -1,0 +1,1305 @@
+__V3_META__
+{
+  "objectGuid": "3b4cb729-773f-4ae4-b008-3f8267838c99",
+  "objectTypeGuid": "f7aa3620-8073-4c91-b6ec-86ed9eb60303",
+  "embeddedObjectTypeGuids": [],
+  "properties": {},
+  "subObjects": {}
+}
+__V3_CONTENT__
+<?xml version="1.0" encoding="utf-8"?>
+<Single xml:space="preserve" Type="{f7aa3620-8073-4c91-b6ec-86ed9eb60303}" Method="IArchivable">
+  <Dictionary Type="System.Collections.Hashtable" Name="TraceDataConfig" />
+  <Dictionary Type="System.Collections.Hashtable" Name="TraceOutputConfig" />
+  <Single Name="TraceSettings" Type="{8aaaee37-d2e1-4e99-b58f-acd4f8bf698f}" Method="IArchivable">
+    <Single Name="AutoSave" Type="bool">False</Single>
+    <Null Name="AutoSaveFileName" />
+    <Single Name="RefreshDuration" Type="int">500</Single>
+    <Single Name="BufferPerVariable" Type="uint">180001</Single>
+    <Single Name="HorizontalOrder" Type="bool">True</Single>
+    <Single Name="OverrideRTSBufferSize" Type="bool">False</Single>
+  </Single>
+  <Null Name="RecordList" />
+  <Single Name="Record" Type="{988743cb-81f4-49a7-8a04-2490e2ab1c5e}" Method="IArchivable">
+    <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+    <Single Name="VariableList" Type="{adcdd50b-433c-4999-986a-b4c67e7333be}" Method="IArchivable">
+      <List Name="InnerList" Type="System.Collections.ArrayList">
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[1].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-4343957</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">352102f8-1bb5-4480-aa9c-ca435d67a1b4</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[2].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-7876885</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">0fd6a88b-0134-44c1-879f-6fb3de5adedb</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[3].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-16711936</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">c1aca724-4858-4c04-975c-1ecf372f9f06</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[4].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-40121</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">6a106fe4-8fa8-43f3-8866-3f13fd0401c9</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[5].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-1146130</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">a7934fc0-5bcc-4011-8bc5-804bbc9c74b7</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[6].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-16711936</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">8f854e40-4cc9-451d-a7e9-8fe9830bc876</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[7].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-16744448</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">6748dfa5-dbe9-4fbc-a212-f8aa4702a5d6</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[8].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-65281</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">a0883041-3e7d-4753-816b-84e48aa60967</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[9].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-16776961</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">4e9c11d4-9211-4814-9e73-473902631380</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[10].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-10510688</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">8f87f554-acf2-4708-acea-d1efc7ba9835</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[11].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-1015680</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">d553eca9-391e-4c9c-8216-07328ef2ec9b</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[12].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-38476</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">72353329-d6da-44aa-b945-f91154c06765</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[13].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-16713062</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">5f27979d-ab81-491e-9456-9b9bf40ca77c</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[14].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-16744448</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">4fb4cbc3-5cc8-4c11-8a58-af698a254f65</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[15].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-16711681</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">35b11f33-ae36-4f5f-8f2c-c662d50a07e0</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+        <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
+          <Single Name="VariableName" Type="string">GVL_MachineGeneral.fillerMachine.nozzleDosing[16].drive.state.valve</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
+          <Single Name="GraphColor" Type="int">-38476</Single>
+          <Single Name="GraphName" Type="string"></Single>
+          <Single Name="GraphType" Type="int">1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="MaxWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMaxWarning" Type="bool">False</Single>
+          <Single Name="MaxColor" Type="int">-65536</Single>
+          <Single Name="MinWarningArea" Type="float">0</Single>
+          <Single Name="ActivateMinWarning" Type="bool">False</Single>
+          <Single Name="MinColor" Type="int">-16777216</Single>
+          <Single Name="YAxis" Type="int">0</Single>
+          <Single Name="guid" Type="System.Guid">df44781f-504e-4d2d-9db8-d9e92c8c668d</Single>
+          <Single Name="YAxisSettings" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+            <Single Name="Mode" Type="int">0</Single>
+            <Single Name="Min" Type="double">-12</Single>
+            <Single Name="Max" Type="double">12</Single>
+            <Single Name="Range" Type="double">24</Single>
+            <Single Name="DrawDesc" Type="bool">False</Single>
+            <Single Name="Desc" Type="string"></Single>
+            <Single Name="Col" Type="int">-16777216</Single>
+            <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+              <Single Name="Name" Type="string">Arial</Single>
+              <Single Name="Size" Type="float">8</Single>
+              <Single Name="Flags" Type="uint">0</Single>
+            </Single>
+            <Single Name="Grid" Type="bool">True</Single>
+            <Single Name="GridCol" Type="int">-8355712</Single>
+            <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+            <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+            <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+          </Single>
+          <Single Name="Enabled" Type="bool">True</Single>
+        </Single>
+      </List>
+    </Single>
+    <Single Name="TriggerVariable" Type="string"></Single>
+    <Single Name="TriggerEdge" Type="{33a32e6c-d512-4195-9e73-520baca05512}">None</Single>
+    <Single Name="TriggerLevel" Type="string"></Single>
+    <Single Name="TriggerPosition" Type="byte">51</Single>
+    <Single Name="TriggerFlags" Type="{7be0d640-5118-4d1b-bbfd-95754f90c80d}">Undefined</Single>
+    <Single Name="TaskName" Type="string">MAST</Single>
+    <Single Name="BufferEntries" Type="uint">135</Single>
+    <Single Name="EveryNCycles" Type="uint">1</Single>
+    <Single Name="guidPOU" Type="System.Guid">acbb24c9-ae35-4a73-9d1b-e1f73dd0f500</Single>
+    <Single Name="Comment" Type="string"></Single>
+    <Single Name="Condition" Type="string"></Single>
+    <Single Name="MicroSeconds" Type="bool">False</Single>
+    <Single Name="Autostart" Type="bool">False</Single>
+    <Single Name="GenerateVisuCode" Type="bool">False</Single>
+    <Single Name="Visible" Type="bool">True</Single>
+    <Single Name="Selected" Type="bool">False</Single>
+    <Single Name="RecordName" Type="string">Trace_NozzleValves1</Single>
+    <Single Name="PostTriggerSamples" Type="uint">51</Single>
+    <Single Name="Appearance" Type="{99dff181-10ad-4b60-af8a-66ab1d5eebe9}" Method="IArchivable">
+      <Single Name="tAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+        <Single Name="Mode" Type="int">0</Single>
+        <Single Name="Min" Type="double">0</Single>
+        <Single Name="Max" Type="double">10000</Single>
+        <Single Name="Range" Type="double">10000</Single>
+        <Single Name="DrawDesc" Type="bool">False</Single>
+        <Single Name="Desc" Type="string"></Single>
+        <Single Name="Col" Type="int">-16777216</Single>
+        <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+          <Single Name="Name" Type="string">Arial</Single>
+          <Single Name="Size" Type="float">8</Single>
+          <Single Name="Flags" Type="uint">0</Single>
+        </Single>
+        <Single Name="Grid" Type="bool">True</Single>
+        <Single Name="GridCol" Type="int">-8355712</Single>
+        <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+        <Single Name="TickMarkFixedDistance" Type="double">1000</Single>
+        <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+      </Single>
+      <Single Name="yAxisCommon" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+        <Single Name="Mode" Type="int">0</Single>
+        <Single Name="Min" Type="double">-12</Single>
+        <Single Name="Max" Type="double">12</Single>
+        <Single Name="Range" Type="double">24</Single>
+        <Single Name="DrawDesc" Type="bool">False</Single>
+        <Single Name="Desc" Type="string"></Single>
+        <Single Name="Col" Type="int">-16777216</Single>
+        <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+          <Single Name="Name" Type="string">Arial</Single>
+          <Single Name="Size" Type="float">8</Single>
+          <Single Name="Flags" Type="uint">0</Single>
+        </Single>
+        <Single Name="Grid" Type="bool">True</Single>
+        <Single Name="GridCol" Type="int">-8355712</Single>
+        <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+        <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+        <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+      </Single>
+      <Single Name="diagSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+        <Single Name="Col" Type="int">-1</Single>
+        <Single Name="ColSel" Type="int">-657956</Single>
+      </Single>
+    </Single>
+    <Single Name="WrittenWithVersionGE_V3420" Type="bool">True</Single>
+    <Single Name="WrittenWithVersionGE_V3510" Type="bool">True</Single>
+    <Single Name="TimeAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+      <Single Name="Mode" Type="int">0</Single>
+      <Single Name="Min" Type="double">0</Single>
+      <Single Name="Max" Type="double">10000</Single>
+      <Single Name="Range" Type="double">10000</Single>
+      <Single Name="DrawDesc" Type="bool">False</Single>
+      <Single Name="Desc" Type="string"></Single>
+      <Single Name="Col" Type="int">-16777216</Single>
+      <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+        <Single Name="Name" Type="string">Arial</Single>
+        <Single Name="Size" Type="float">8</Single>
+        <Single Name="Flags" Type="uint">0</Single>
+      </Single>
+      <Single Name="Grid" Type="bool">True</Single>
+      <Single Name="GridCol" Type="int">-8355712</Single>
+      <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+      <Single Name="TickMarkFixedDistance" Type="double">1000</Single>
+      <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+    </Single>
+    <Single Name="Diagrams" Type="{09c4e4de-82a7-4bc3-b8ac-0eed481c722d}" Method="IArchivable">
+      <List2 Name="Diagrams">
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">352102f8-1bb5-4480-aa9c-ca435d67a1b4</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 1</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">5f779e4a-d427-4735-a2ef-45855a9387cb</Single>
+        </Single>
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">0fd6a88b-0134-44c1-879f-6fb3de5adedb</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 2</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">ebb446b6-e7a8-4729-8373-e81875126086</Single>
+        </Single>
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">c1aca724-4858-4c04-975c-1ecf372f9f06</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 3</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">10a8b5c4-7df1-427b-b2a4-1439c134e4d7</Single>
+        </Single>
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">6a106fe4-8fa8-43f3-8866-3f13fd0401c9</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 4</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">712eb09f-feb9-40db-a5b4-26b95af2b0f6</Single>
+        </Single>
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">a7934fc0-5bcc-4011-8bc5-804bbc9c74b7</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 5</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">4c44997f-1e2c-4a76-931d-026c9bc143dd</Single>
+        </Single>
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">8f854e40-4cc9-451d-a7e9-8fe9830bc876</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 6</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">f6c37884-7ac4-4fae-b422-69c87f3e1e81</Single>
+        </Single>
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">6748dfa5-dbe9-4fbc-a212-f8aa4702a5d6</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 7</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">e114f844-1ed2-40a6-be25-e073e8f01fbf</Single>
+        </Single>
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">a0883041-3e7d-4753-816b-84e48aa60967</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 8</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">d49c3002-7f6a-489d-a627-f0effb0d27fe</Single>
+        </Single>
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">4e9c11d4-9211-4814-9e73-473902631380</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 9</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">884c5c83-56a8-486b-91d4-55b941f78236</Single>
+        </Single>
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">8f87f554-acf2-4708-acea-d1efc7ba9835</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 10</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">286ba5a7-18ee-4e36-9692-be2942b8cb4c</Single>
+        </Single>
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">d553eca9-391e-4c9c-8216-07328ef2ec9b</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 11</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">3ab25479-f5f7-4b76-8857-d3fcedd72cf8</Single>
+        </Single>
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">72353329-d6da-44aa-b945-f91154c06765</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 12</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">54733b4c-434a-44d4-bd1a-6f42cadc89ae</Single>
+        </Single>
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">5f27979d-ab81-491e-9456-9b9bf40ca77c</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 13</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">f55df084-0fd1-414e-8753-74f064efe2e1</Single>
+        </Single>
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">4fb4cbc3-5cc8-4c11-8a58-af698a254f65</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 14</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">62193664-83f5-47eb-bdef-0207bc65fa78</Single>
+        </Single>
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">35b11f33-ae36-4f5f-8f2c-c662d50a07e0</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 15</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">a40c363d-0b20-4589-85a3-89ffaac351c2</Single>
+        </Single>
+        <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
+          <Single Name="Appearance" Type="{0ebf0881-00e4-43f4-9e5d-c297518b153e}" Method="IArchivable">
+            <Single Name="DiagramSettings" Type="{61889f9a-966b-4cce-8523-bdfa9a5ab097}" Method="IArchivable">
+              <Single Name="Col" Type="int">-1</Single>
+              <Single Name="ColSel" Type="int">-657956</Single>
+            </Single>
+            <Single Name="YAxis" Type="{6ace1446-1a6b-4117-97c0-65c2081a8054}" Method="IArchivable">
+              <Single Name="Mode" Type="int">0</Single>
+              <Single Name="Min" Type="double">-12</Single>
+              <Single Name="Max" Type="double">12</Single>
+              <Single Name="Range" Type="double">24</Single>
+              <Single Name="DrawDesc" Type="bool">False</Single>
+              <Single Name="Desc" Type="string"></Single>
+              <Single Name="Col" Type="int">-16777216</Single>
+              <Single Name="Font" Type="{3371a5fa-e13c-4960-9e27-0a2c6ba51cd5}" Method="IArchivable">
+                <Single Name="Name" Type="string">Arial</Single>
+                <Single Name="Size" Type="float">8</Single>
+                <Single Name="Flags" Type="uint">0</Single>
+              </Single>
+              <Single Name="Grid" Type="bool">True</Single>
+              <Single Name="GridCol" Type="int">-8355712</Single>
+              <Single Name="TickMarkFixedSpacing" Type="bool">False</Single>
+              <Single Name="TickMarkFixedDistance" Type="double">1</Single>
+              <Single Name="TickMarkFixedSubdivisions" Type="int">1</Single>
+            </Single>
+          </Single>
+          <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
+            <List2 Name="Variables">
+              <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
+                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="ReferencedVarGuid" Type="System.Guid">df44781f-504e-4d2d-9db8-d9e92c8c668d</Single>
+              </Single>
+            </List2>
+          </Single>
+          <Single Name="Name" Type="string">Diagram 16</Single>
+          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="DiagramGuid" Type="System.Guid">68a03c6b-28dc-4a42-b918-50a0d8a11444</Single>
+        </Single>
+      </List2>
+    </Single>
+  </Single>
+  <Single Name="AppGuid" Type="System.Guid">c600f22e-9ad1-4feb-a83d-847384399035</Single>
+  <Single Name="DownloadGuid" Type="System.Guid">2d3f86db-23ab-4581-a527-8ec3be8ba644</Single>
+  <Single Name="ExitGuid" Type="System.Guid">4b3487a1-6a10-4685-8a1f-950d55258fb9</Single>
+  <Dictionary Type="System.Collections.Hashtable" Name="VisuCodeGuids" />
+</Single>

@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "e0f231d9-b0c0-4df3-81d0-031b8a5e0d28",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE DUT_VisuFlow :
+STRUCT
+	index		 		: ARRAY [1..MAX_NR_NOZZLES+1] OF REAL;
+	dosingTime			: ARRAY [1..MAX_NR_NOZZLES+1] OF REAL;
+	avgFlow				: ARRAY [1..MAX_NR_NOZZLES+1] OF REAL;
+END_STRUCT
+END_TYPE

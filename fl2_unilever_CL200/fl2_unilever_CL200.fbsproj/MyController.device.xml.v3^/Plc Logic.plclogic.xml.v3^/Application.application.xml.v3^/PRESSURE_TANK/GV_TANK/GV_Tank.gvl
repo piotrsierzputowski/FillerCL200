@@ -1,0 +1,102 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "15ac50a0-e1e0-4dc4-90b1-acfad8a1ff4a",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	
+	//tankPressureBuffer
+			
+(* ###################################################################### *)	
+(* ###################################################################### *)
+	xCollectorCleaning			: BOOL;
+		
+(* ###################################################################### *)				
+(* ###################################################################### *)
+	xTank_Zn_MANUAL				: BOOL;
+		
+	xTank_Zn_PRACA				: BOOL;
+	xTank_Zn_PRACA_EN			: BOOL;
+	xTank_Zn_CYKL_END			: BOOL;
+	xTank_Zn_CYKL_END_STOP		: BOOL;
+	xTank_Zn_FirstCykl			: BOOL;
+	
+	xZn_ProductFeedingBuffertank: BOOL;
+	
+	xZn_MaxTime_Pump_STOP		: BOOL;
+	xStopTank					: BOOL;
+	xPressureContinuousRelease 	: BOOL;
+	xNoSignalFromPressureSensor	: BOOL;
+	iTankZeroLevel				: INT;
+	
+	xMan_AirpressureFeedingBuffertank : BOOL;
+
+(* ###################################################################### *)
+	TON_MaxTimeFeedingPump		: TON;
+	
+	xZn_LowTankLevel 			: BOOL;
+	xZnPressureOutOfTolerance 	: BOOL;
+	
+	QUE_Zn_LowTankLevel 		: FB_QUE;
+	QUE_Zn_LowTankLevel_IN 		: BOOL;
+(* ###################################################################### *)
+(* ###################################################################### *)
+	xPositionerValvesOpenAll							: BOOL;
+	xPositionerValvesCloseAll							: BOOL;
+	xPositionerValvesSetoPositionAll					: BOOL;
+
+(* ###################################################################### *)
+(* ###################################################################### *)
+(* ###################################################################### *)
+	distep_Tank_Work_ALL			: DINT:= 0;
+	distep_Tank_WorkAuto			: DINT:= 0;
+	distep_Tank_WorkCtrlPWR			: DINT:= 0;
+	distep_Tank_WorkCtrlLEVEL		: DINT:= 0;
+	
+	
+	distep_WorkPressure				: DINT:= 0;
+	distep_WorkPressureDown			: DINT:= 0;
+	distep_WorkVolBufferTank		: DINT:= 0;
+	
+	distep_WorkTankAuto				: DINT:= 0;
+	distep_WorkTankStep				: DINT:= 0;
+	distep_WorkTestValveClose		: DINT:= 0;
+	distep_WorkTestValveOpen		: DINT:= 0;
+	
+	
+	distep_WorkRinseWaterTank		: DINT:= 0;
+	
+	distep_WorkPumpAL25AP01			: DINT:= 0;
+	
+	distep_BMS_ProdInputValveTest	: DINT:= 0;
+	
+	distep_WorkSprayBolls			: DINT:= 0;
+	
+	distep_WorkCleanAuto			: DINT:= 0;
+	distep_WorkCleanAutoTankOnly 	: DINT := 0;
+(* ###################################################################### *)
+(* ###################################################################### *)
+(* ###################################################################### *)
+(* ###################################################################### *)	
+(* ###################################################################### *)
+(* ###################################################################### *)
+	g_TIME_CzasCyklu_StepAll 		: TIME;
+	g_REAL_CzasCyklu_StepAll 		: REAL;
+
+	g_TIME_CzasCyklu_StepAll_Act	: TIME;
+	g_TIME_CzasCyklu_StepN_Act		: TIME;
+	
+(* ###################################################################### *)
+(* ###################################################################### *)	
+(* ###################################################################### *)
+
+	
+END_VAR

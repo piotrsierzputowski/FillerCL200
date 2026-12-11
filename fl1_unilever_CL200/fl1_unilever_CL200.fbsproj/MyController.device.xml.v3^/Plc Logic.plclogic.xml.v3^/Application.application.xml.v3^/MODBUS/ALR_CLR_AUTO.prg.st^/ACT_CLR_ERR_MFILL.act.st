@@ -1,0 +1,187 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "0f69fcfd-f015-4cbd-a8c6-7c0a7142ccb5",
+    "objectTypeGuid": "8ac092e5-3128-4e26-9e7e-11016c6684f2",
+    "embeddedObjectTypeGuids": [
+      "3b83b776-fb25-43b8-99f2-3c507c9143fc"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__IMPLEMENTATION__
+(* ###################################################################################################################### *)
+(* ###################################################################################################################### *)
+xMBErr_PLC					:= FALSE;
+xMBErr_NozzleAxis					:= FALSE;
+xMBErr_NozzlePositioning				:= FALSE;
+xMBErr_PumpPositioning				:= FALSE;
+xMBErr_ExternalPump			:= FALSE;
+xMBErr_TampTime			:= FALSE;
+xMBErr_Bariera				:= FALSE;
+xMBErr_FillerDoor			:= FALSE;
+xMBErr_TankFL1_AirPressure				:= FALSE;
+xMBErr_TankFL2_AirPressure				:= FALSE;
+xMBErr_AirPressure				:= FALSE;
+xMBErr_EMRG_STOP				:= FALSE;
+xMBErr_HMI_No_RDY			:= FALSE;
+xMBErr_Ext_Err				:= FALSE;
+
+(* ######################################################################################### *)
+xMBErr_Fal_Trn				:= FALSE;
+xMBErr_Rynienka				:= FALSE;
+xMBErr_TankOverfill			:= FALSE;
+xMBErr_ModDoz_NOT_Rdy		:= FALSE;
+xMBErr_ModDoz_Err			:= FALSE;
+xMBErr_PozCentr				:= FALSE;
+xMBErr_Centr					:= FALSE;
+xMBErr_KolCentrWyl			:= FALSE;
+xMBErr_KolCentrWyl_Pos		:= FALSE;
+xMBErr_Brak_Plynu			:= FALSE;
+xMBErr_CyklDoz				:= FALSE;
+xMBErr_RozlaniePlynu			:= FALSE;
+xMBErr_CentrBariera			:= FALSE;
+xMBErr_MainAirValveFault			:= FALSE;
+xMBErr_TankFL1AirValveFault			:= FALSE;
+xMBErr_TankFL2AirValveFault			:= FALSE;
+
+
+
+(* ######################################################################################### *)
+xMBErr_BreakValveAirPressureFL1	:= FALSE;
+xMBErr_BreakValveAirPressureFL2	:= FALSE;
+xMBErr_NoCommCPU				:= FALSE;
+xMBErr_Brak_Plynu_AutoClean	:= FALSE;
+xMBErr_pseFillerCentr_L			:= FALSE;
+xMBErr_pseFillerCentr_M				:= FALSE;
+xMBErr_pseFillerCentr_R				:= FALSE;
+xMBErr_FestoCPXCommError		:= FALSE;
+xMBErr_RotatorAxisError			:= FALSE;
+xMBErr_RotatorTimeoutError		:= FALSE;
+xMBErr_RotatorTorqueError		:= FALSE;
+xMBErr_pseFillerCentr_MissingPwr:= FALSE;
+xMBErr_pseFillerCentr_PosDifference:= FALSE;
+
+(* ######################################################################################### *)
+xMBErr_PushMotorTimeout	    	:= FALSE;
+xMBErr_PushMotorSafety			:= FALSE;
+xMBErr_AxisPaxFeeder			:= FALSE;
+xMBErr_PushMotorBadPos			:= FALSE;
+xMMErr_OverloadPaxFeeder		:= FALSE;
+xMBErr_OutSensPaxFeeder			:= FALSE;
+xMBErr_OutfeedOverflow			:= FALSE;
+xMBErr_ServoDV2					:= FALSE;
+xMMErr_SensNotFoundPaxFeeder	:= FALSE;
+xMBErr_CapperActive				:= FALSE;
+xMBErr_CapperPush				:= FALSE;
+xMBErr_ToMatchPaxes				:= FALSE;
+xMBErr_BadPosPaxFeeder			:= FALSE;
+xMBErr_Vacum					:= FALSE;
+xMBErr_TimeoutPaxFeeder			:= FALSE;
+xMBErr_PaxBreak					:= FALSE;
+(* ######################################################################################### *)
+
+xMBErr_Nozzle01_Burkert		:= FALSE;
+xMBErr_Nozzle02_Burkert		:= FALSE;
+xMBErr_Nozzle03_Burkert		:= FALSE;
+xMBErr_Nozzle04_Burkert		:= FALSE;
+xMBErr_Nozzle05_Burkert		:= FALSE;
+xMBErr_Nozzle06_Burkert		:= FALSE;
+xMBErr_Nozzle07_Burkert		:= FALSE;
+xMBErr_Nozzle08_Burkert		:= FALSE;
+xMBErr_Nozzle09_Burkert		:= FALSE;
+xMBErr_Nozzle10_Burkert		:= FALSE;
+xMBErr_Nozzle11_Burkert		:= FALSE;
+xMBErr_Nozzle12_Burkert		:= FALSE;
+xMBErr_Nozzle13_Burkert		:= FALSE;
+xMBErr_Nozzle14_Burkert		:= FALSE;
+xMBErr_Nozzle15_Burkert		:= FALSE;
+xMBErr_Nozzle16_Burkert		:= FALSE;
+	
+(* ######################################################################################### *)
+	
+xMBErr_Nozzle17_Burkert		:= FALSE;
+xMBErr_Nozzle18_Burkert		:= FALSE;
+xMBErr_Nozzle19_Burkert		:= FALSE;
+xMBErr_Nozzle20_Burkert		:= FALSE;
+xMBErr_Nozzle21_Burkert		:= FALSE;
+xMBErr_Nozzle22_Burkert		:= FALSE;
+xMBErr_Nozzle23_Burkert		:= FALSE;
+xMBErr_Nozzle24_Burkert		:= FALSE;
+xMBErr_Nozzle25_Burkert		:= FALSE;
+xMBErr_Nozzle26_Burkert		:= FALSE;
+xMBErr_Nozzle27_Burkert		:= FALSE;
+xMBErr_Nozzle28_Burkert		:= FALSE;
+xMBErr_Nozzle29_Burkert		:= FALSE;
+xMBErr_Nozzle30_Burkert		:= FALSE;
+xMBErr_Nozzle31_Burkert		:= FALSE;
+xMBErr_Nozzle32_Burkert		:= FALSE;
+(* ######################################################################################### *)
+xMBErr_Nozzle01_Extended		:= FALSE;
+xMBErr_Nozzle02_Extended		:= FALSE;
+xMBErr_Nozzle03_Extended		:= FALSE;
+xMBErr_Nozzle04_Extended		:= FALSE;
+xMBErr_Nozzle05_Extended		:= FALSE;
+xMBErr_Nozzle06_Extended		:= FALSE;
+xMBErr_Nozzle07_Extended		:= FALSE;
+xMBErr_Nozzle08_Extended		:= FALSE;
+xMBErr_Nozzle09_Extended		:= FALSE;
+xMBErr_Nozzle10_Extended		:= FALSE;
+xMBErr_Nozzle11_Extended		:= FALSE;
+xMBErr_Nozzle12_Extended		:= FALSE;
+xMBErr_Nozzle13_Extended		:= FALSE;
+xMBErr_Nozzle14_Extended		:= FALSE;
+xMBErr_Nozzle15_Extended		:= FALSE;
+xMBErr_Nozzle16_Extended		:= FALSE;
+
+
+(* ######################################################################################### *)
+xMBErr_Nozzle17_Extended		:= FALSE;
+xMBErr_Nozzle18_Extended		:= FALSE;
+xMBErr_Nozzle19_Extended		:= FALSE;
+xMBErr_Nozzle20_Extended		:= FALSE;
+xMBErr_Nozzle21_Extended		:= FALSE;
+xMBErr_Nozzle22_Extended		:= FALSE;
+xMBErr_Nozzle23_Extended		:= FALSE;
+xMBErr_Nozzle24_Extended		:= FALSE;
+xMBErr_Nozzle25_Extended		:= FALSE;
+xMBErr_Nozzle26_Extended		:= FALSE;
+xMBErr_Nozzle27_Extended		:= FALSE;
+xMBErr_Nozzle28_Extended		:= FALSE;
+xMBErr_Nozzle29_Extended		:= FALSE;
+xMBErr_Nozzle30_Extended		:= FALSE;
+xMBErr_Nozzle31_Extended		:= FALSE;
+xMBErr_Nozzle32_Extended		:= FALSE;
+
+(* ######################################################################################### *)
+xMBErr_HNozzleDriveAxis			:= FALSE;
+xMBErr_HNozzleDriveTimeOut		:= FALSE;
+xMBErr_HNozzleDriveTorque		:= FALSE;
+xMBErr_HNozzleDriveSafetySensor	:= FALSE;
+xMBErr_HNozzleDriveCollision	:= FALSE;
+xMBErr_CommErrorFL1				:= FALSE;
+xMBErr_CommErrorPDP				:= FALSE;
+xMBErr_CommErrorMC				:= FALSE;
+xMBErr_CommErrorCAP1			:= FALSE;
+xMBErr_CommErrorCAP2			:= FALSE;
+xMBErr_DosingTimeVenting		:= FALSE;
+xMBErr_NoFlowDuringVenting		:= FALSE;
+
+xMBErr_OtherFillerInWrongPos	:= FALSE;
+xMBErr_BurkerInitFault			:= FALSE;
+xMBErr_WorkModeSetFault			:= FALSE;
+xMBErr_PSERotatorCamera			:= FALSE;
+
+(* ######################################################################################### *)
+xMBErr_CenterDeviceOpenSensor	:= FALSE;
+xMBErr_CenterDeviceCloseSensor	:= FALSE;
+xMBErr_LeakDetection			:= FALSE;
+xMBErr_FestoCPX					:= FALSE;
+xMBErr_FestoCPX_Burkert1		:= FALSE;
+xMBErr_FestoCPX_Burkert2		:= FALSE;
+xMBErr_OilFlushingTmeOut		:= FALSE;
+
+xMBErr_Tank_HHLevelSesnor		:= FALSE;
+
+(* ######################################################################################### *)

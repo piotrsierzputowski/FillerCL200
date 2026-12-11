@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "4f238ff9-870e-4dc6-95ea-ce77dce024ff",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	G_Alarm_Array			: ARRAY [0..G_AlarmDetailsMax] OF ALARM_DETAIL;	
+END_VAR
+
+VAR_GLOBAL CONSTANT
+	G_AlarmDetailsMax		: INT :=15;
+END_VAR

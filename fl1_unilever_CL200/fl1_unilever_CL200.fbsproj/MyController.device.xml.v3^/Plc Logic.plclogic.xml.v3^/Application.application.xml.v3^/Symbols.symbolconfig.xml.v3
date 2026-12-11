@@ -1,0 +1,343 @@
+__V3_META__
+{
+  "objectGuid": "9e65af6c-9a00-46eb-938d-cd441448d042",
+  "objectTypeGuid": "21d4fe94-4123-4e23-9091-ead220afbd1f",
+  "embeddedObjectTypeGuids": [],
+  "properties": {},
+  "subObjects": {}
+}
+__V3_CONTENT__
+<?xml version="1.0" encoding="utf-8"?>
+<Single xml:space="preserve" Type="{21d4fe94-4123-4e23-9091-ead220afbd1f}" Method="IArchivable">
+  <Single Name="GVLGuid" Type="System.Guid">39212633-7cfe-4cc5-9004-77637e472d23</Single>
+  <Single Name="POUGuid" Type="System.Guid">bfcf18cf-ea0e-45dd-b0ca-5cf59514036c</Single>
+  <List2 Name="SelectionSigns">
+    <Single Type="{a7616865-54da-4628-9587-695c8e270109}" Method="IArchivable">
+      <Single Name="SignName" Type="string">GVL_Packtag</Single>
+      <Single Name="SignLibIdIndex" Type="int">-1</Single>
+      <List2 Name="SignVariables">
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">MachineMES_typ</Single>
+          <Single Name="VarName" Type="string">MachineMES</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">ISATR880002_PMLa</Single>
+          <Single Name="VarName" Type="string">BottleSorter_Admin</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">ISATR880002_PMLc</Single>
+          <Single Name="VarName" Type="string">BottleSorter_Command</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">ISATR880002_PMLs</Single>
+          <Single Name="VarName" Type="string">BottleSorter_Status</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">ISATR880002_PMLa</Single>
+          <Single Name="VarName" Type="string">Filler1_Admin</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">ISATR880002_PMLc</Single>
+          <Single Name="VarName" Type="string">Filler1_Command</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">ISATR880002_PMLs</Single>
+          <Single Name="VarName" Type="string">Filler1_Status</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">ISATR880002_PMLa</Single>
+          <Single Name="VarName" Type="string">CapSorter_Admin</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">ISATR880002_PMLc</Single>
+          <Single Name="VarName" Type="string">CapSorter_Command</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">ISATR880002_PMLs</Single>
+          <Single Name="VarName" Type="string">CapSorter_Status</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">ISATR880002_PMLa</Single>
+          <Single Name="VarName" Type="string">Multicarrier_Admin</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">ISATR880002_PMLc</Single>
+          <Single Name="VarName" Type="string">Multicarrier_Command</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">ISATR880002_PMLs</Single>
+          <Single Name="VarName" Type="string">Multicarrier_Status</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">ISATR880002_PMLa</Single>
+          <Single Name="VarName" Type="string">Outfeed_Admin</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">ISATR880002_PMLc</Single>
+          <Single Name="VarName" Type="string">Outfeed_Command</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">ISATR880002_PMLs</Single>
+          <Single Name="VarName" Type="string">Outfeed_Status</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">DINT</Single>
+          <Single Name="VarName" Type="string">Machine_Safety_EStop</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">DINT</Single>
+          <Single Name="VarName" Type="string">Machine_Safety_Door</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">DINT</Single>
+          <Single Name="VarName" Type="string">Machine_Safety_TrapLock</Single>
+        </Single>
+      </List2>
+      <Single Name="SignGuid" Type="System.Guid">0c103457-f804-4f9f-9af4-a1b61ccd7620</Single>
+      <Null Name="SymbolSetName" />
+    </Single>
+    <Single Type="{a7616865-54da-4628-9587-695c8e270109}" Method="IArchivable">
+      <Single Name="SignName" Type="string">GVL_PackOS</Single>
+      <Single Name="SignLibIdIndex" Type="int">-1</Single>
+      <List2 Name="SignVariables">
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">MachineDescriptor_typ</Single>
+          <Single Name="VarName" Type="string">MachineDescriptor</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">PML_PT_Type</Single>
+          <Single Name="VarName" Type="string">MachinePackTag</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">Local_PML_PT_Type</Single>
+          <Single Name="VarName" Type="string">PackTag</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">BOOL</Single>
+          <Single Name="VarName" Type="string">uns_blockTag</Single>
+        </Single>
+      </List2>
+      <Single Name="SignGuid" Type="System.Guid">437c2d87-f40b-456b-9fe2-68cdd8abdf6e</Single>
+      <Null Name="SymbolSetName" />
+    </Single>
+    <Single Type="{a7616865-54da-4628-9587-695c8e270109}" Method="IArchivable">
+      <Single Name="SignName" Type="string">GVL_FillerProcess</Single>
+      <Single Name="SignLibIdIndex" Type="int">-1</Single>
+      <List2 Name="SignVariables">
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">FillerProcessCom_typ</Single>
+          <Single Name="VarName" Type="string">FillerProcessCom</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">TKR_TO_FLL</Single>
+          <Single Name="VarName" Type="string">TKR_TO_FLL_1</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">FLL_TO_TKR</Single>
+          <Single Name="VarName" Type="string">FLL_1_TO_TKR</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">CIP_FLL_TO_TKR</Single>
+          <Single Name="VarName" Type="string">CIP_FLL_1_TO_TKR</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">CIP_TKR_TO_FLL</Single>
+          <Single Name="VarName" Type="string">CIP_TKR_TO_FLL_1</Single>
+        </Single>
+      </List2>
+      <Single Name="SignGuid" Type="System.Guid">b23c8474-c2c4-4c60-b689-2b112d608df9</Single>
+      <Null Name="SymbolSetName" />
+    </Single>
+    <Single Type="{a7616865-54da-4628-9587-695c8e270109}" Method="IArchivable">
+      <Single Name="SignName" Type="string">GVL_OpcUA</Single>
+      <Single Name="SignLibIdIndex" Type="int">-1</Single>
+      <List2 Name="SignVariables">
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">OPCUA_MACHINE</Single>
+          <Single Name="VarName" Type="string">opcUA_machine</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">OPCUA_SAFETY</Single>
+          <Single Name="VarName" Type="string">opcUA_safety</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">DINT</Single>
+          <Single Name="VarName" Type="string">opcUA_test</Single>
+        </Single>
+      </List2>
+      <Single Name="SignGuid" Type="System.Guid">1ea95fe7-7ea9-4b94-a74c-cb8df6d73eae</Single>
+      <Null Name="SymbolSetName" />
+    </Single>
+    <Single Type="{a7616865-54da-4628-9587-695c8e270109}" Method="IArchivable">
+      <Single Name="SignName" Type="string">GVL_UAData_Fl1</Single>
+      <Single Name="SignLibIdIndex" Type="int">-1</Single>
+      <List2 Name="SignVariables">
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">INT</Single>
+          <Single Name="VarName" Type="string">UACounter_Fl1</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">BOOL</Single>
+          <Single Name="VarName" Type="string">UABit1_Fl1</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">BOOL</Single>
+          <Single Name="VarName" Type="string">UABit2_Fl1</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">STRING</Single>
+          <Single Name="VarName" Type="string">UAVersion_Fl1</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">STRING</Single>
+          <Single Name="VarName" Type="string">UAName_Fl1</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">INT</Single>
+          <Single Name="VarName" Type="string">UAVerMajor_Fl1</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">INT</Single>
+          <Single Name="VarName" Type="string">UAVerMinor_Fl1</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">INT</Single>
+          <Single Name="VarName" Type="string">UAVerServicePack_Fl1</Single>
+        </Single>
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">INT</Single>
+          <Single Name="VarName" Type="string">UAVerPatch_Fl1</Single>
+        </Single>
+      </List2>
+      <Single Name="SignGuid" Type="System.Guid">52d78b5f-87d2-4fbb-b53f-477bcb8d8f66</Single>
+      <Null Name="SymbolSetName" />
+    </Single>
+  </List2>
+  <List2 Name="SelectionTypeSigns">
+    <Single Type="{a7616865-54da-4628-9587-695c8e270109}" Method="IArchivable">
+      <Single Name="SignName" Type="string">PackML_U2</Single>
+      <Single Name="SignLibIdIndex" Type="int">-1</Single>
+      <List2 Name="SignVariables">
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">PackML_STATE</Single>
+          <Single Name="VarName" Type="string">state</Single>
+        </Single>
+      </List2>
+      <Single Name="SignGuid" Type="System.Guid">9820ae2d-6c81-449b-a6a8-dd074a049ab9</Single>
+      <Null Name="SymbolSetName" />
+    </Single>
+    <Single Type="{a7616865-54da-4628-9587-695c8e270109}" Method="IArchivable">
+      <Single Name="SignName" Type="string">MACHINE_GENERAL</Single>
+      <Single Name="SignLibIdIndex" Type="int">-1</Single>
+      <List2 Name="SignVariables">
+        <Single Type="{d8f96a30-175d-4274-9fd9-f7db39255531}" Method="IArchivable">
+          <Single Name="VarAccess" Type="int">3</Single>
+          <Single Name="MaxVarAccess" Type="int">3</Single>
+          <Single Name="VarType" Type="string">PackML_U2</Single>
+          <Single Name="VarName" Type="string">packML_u2</Single>
+        </Single>
+      </List2>
+      <Single Name="SignGuid" Type="System.Guid">a3415bdc-9b95-4bd2-8c7c-cb77ff96afc4</Single>
+      <Null Name="SymbolSetName" />
+    </Single>
+  </List2>
+  <Single Name="LibraryIds" Type="{475e2d23-d370-486a-bf04-61cd7f272d63}" Method="IArchivable">
+    <Dictionary2 Name="Table" />
+  </Single>
+  <Single Name="ChangePouGuid" Type="System.Guid">5eff0907-794b-45a8-b25a-544706d1698a</Single>
+  <Single Name="ExportSymbolComments" Type="bool">False</Single>
+  <Single Name="SupportOPCUA" Type="bool">True</Single>
+  <Single Name="UseEmptyNamespaceByDefault" Type="bool">False</Single>
+  <Single Name="ContentFeatureFlagsPartial" Type="{e4a5ef04-a758-4433-87ed-33f95f57640a}">None</Single>
+  <Single Name="SymbolAttributeFilterType" Type="{920738ca-88e7-4433-88f7-4a50c373436a}">None</Single>
+  <Null Name="SymbolAttributeFilterData" />
+  <Single Name="SymbolCommentFilterType" Type="{b2765d18-2203-42fd-a97c-fd0297101580}">None</Single>
+  <Single Name="EnableDirectIoAccess" Type="bool">False</Single>
+  <Single Name="PreoareOnlineChangePouGuid" Type="System.Guid">a34e7efa-1d87-4caf-a2a3-1fedbc71f3a7</Single>
+  <Single Name="ClientSideLayoutCalculator" Type="System.Guid">0141eb75-141b-4ea1-9a8c-75f952b22a6c</Single>
+  <List2 Name="SelectionSignaturesConfig" />
+  <List2 Name="SelectionTypeSignaturesConfig" />
+  <List2 Name="SymbolSetNames" />
+</Single>

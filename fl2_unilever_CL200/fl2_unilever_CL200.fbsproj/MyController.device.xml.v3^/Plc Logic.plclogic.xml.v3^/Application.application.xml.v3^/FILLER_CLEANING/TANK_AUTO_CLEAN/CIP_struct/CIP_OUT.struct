@@ -1,0 +1,32 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "5cb60915-c452-466e-b72b-0bae7fdae6e2",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE CIP_OUT :
+STRUCT
+	CIP_return_pump_cmd		: BOOL;
+	CIP_ready				: BOOL;
+	CIP_supply				: BOOL;
+	CIP_purge_request		: BOOL;
+	CIP_open_drain			: BOOL;
+	CIP_blow_request		: BOOL;
+	CIP_ready_next_stage	: BOOL;
+	CIP_Ready_for_OilFlush	: BOOL;
+	CIP_OilFlush_Completed	: BOOL;
+	CIP_OilFlush_Drain		: BOOL;
+	
+	CIP_Circuit				: WORD;
+	CIP_Object				: WORD;
+	CIP_pump_speed			: WORD; //0-100%
+	CIP_return_pump_speed	: WORD; //0-100%
+END_STRUCT
+END_TYPE

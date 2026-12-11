@@ -1,0 +1,21 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "1f2c5d56-dfda-428b-926c-1f84f21077d2",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE LEAK_DETECTION_PARAM :
+STRUCT
+	detectionTime		: REAL;
+	minPressureDiff		: REAL;			
+
+	
+END_STRUCT
+END_TYPE

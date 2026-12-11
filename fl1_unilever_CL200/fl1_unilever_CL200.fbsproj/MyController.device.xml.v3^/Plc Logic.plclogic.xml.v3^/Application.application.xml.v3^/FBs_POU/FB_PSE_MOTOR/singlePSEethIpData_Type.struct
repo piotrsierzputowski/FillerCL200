@@ -1,0 +1,34 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "0a9a3b32-7ca9-46e6-8bed-c28ce7c0a470",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE singlePSEethIpData_Type :
+STRUCT
+	// =============================================================
+	wStatusWord				: WORD;
+	wActPos_Speed			: UINT;
+	wActualPosL				: WORD;
+	wActualPosH				: WORD;
+	wIn_PKE					: UINT;
+	wIn_IND					: UINT;
+	wIn_PWE_L				: UDINT;
+	wIn_PWE_H				: UDINT;
+	
+	wControlWord			: WORD;
+	wTargetPosL				: WORD;
+	wTargetPosH				: WORD;
+	wOut_PKE				: UINT;
+	wOut_IND				: UINT;
+	wOut_PWE_L				: WORD;
+	wOut_PWE_H				: WORD;
+END_STRUCT
+END_TYPE

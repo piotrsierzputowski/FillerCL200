@@ -1,0 +1,22 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "87e27637-fd14-44d8-b754-68a0924e3645",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PML_ProdCountBasicType :
+STRUCT
+	ID : DINT; (*ID value of ProdConsumedCount*)
+	Name : STRING[80]; (*Structured array of Names in ProdConsumedCount *)
+	Unit : STRING[5]; (*Structured array of units in ProdConsumedCount *)
+	Count : DINT; (*Structured array of values *)
+	AccCount : DINT; (*Structured array of values*)
+END_STRUCT
+END_TYPE

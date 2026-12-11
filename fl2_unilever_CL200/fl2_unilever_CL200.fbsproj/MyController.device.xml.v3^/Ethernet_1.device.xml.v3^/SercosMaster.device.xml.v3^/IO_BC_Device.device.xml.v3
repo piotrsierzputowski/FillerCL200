@@ -1,0 +1,2330 @@
+__V3_META__
+{
+  "objectGuid": "48f53f0a-6db6-40ec-bc73-704adacaedc4",
+  "objectTypeGuid": "225bfe47-7336-4dbc-9419-4105a7c831fa",
+  "embeddedObjectTypeGuids": [],
+  "properties": {
+    "_3S.CoDeSys.DeviceObject.DeviceProperty": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{cdadfc2b-8598-4621-ad56-5b1df7db910f}\" Method=\"IArchivable\"><Single Name=\"DeviceIdentification\" Type=\"{05ee0b98-6639-4276-bc32-b75578b819ef}\" Method=\"IArchivable\"><Single Name=\"Type\" Type=\"int\">71</Single><Single Name=\"Id\" Type=\"string\">101a 2110</Single><Single Name=\"Version\" Type=\"string\">2.22.1.3</Single><Null Name=\"BaseName\" /></Single></Single>",
+    "schneider.Automation.OEM.MSDIOManager.IOHarmonizationProperty": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{275991af-8cbe-452b-ad98-cb6842331ae4}\" Method=\"IArchivable\"><Single Name=\"InitialModuleName\" Type=\"string\">IO_BC_Device</Single><Single Name=\"InitialTemplate\" Type=\"string\">#X#T#D_#C</Single></Single>",
+    "schneiderAutomation.Platform.Core.ObjectProperty.AlreadyHandledObjectProperty": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{f34a3cea-eaf7-46ee-9371-24d10b0ab1d5}\" Method=\"IArchivable\"><List2 Name=\"PropertyList\"><Single Type=\"string\">IOHarmonizationService</Single><Single Type=\"string\">LibDiagnosticService</Single></List2></Single>",
+    "schneiderElectric.CtrlIo.Diagnostic.plugin.AddedLibraryProperty": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{6979e330-d689-4b4f-94da-a58b29003f3a}\" Method=\"IArchivable\"><Single Name=\"FBName\" Type=\"string\">_status</Single><Single Name=\"FBType\" Type=\"string\">FB_Diagnostic</Single><Single Name=\"InitMethodName\" Type=\"string\">Initialize</Single><Single Name=\"CyclicMethodName\" Type=\"string\">Cyclic</Single><Single Name=\"CyclicCall\" Type=\"string\">BeforeReadInputs</Single><Single Name=\"LibName\" Type=\"string\">Diagnostic Device Support</Single><Single Name=\"FBDiagType\" Type=\"string\"></Single><Single Name=\"CyclicTask\" Type=\"string\">MAST</Single><Single Name=\"parameterId\" Type=\"string\">0</Single></Single>"
+  },
+  "subObjects": {}
+}
+__V3_CONTENT__
+<?xml version="1.0" encoding="utf-8"?>
+<Single xml:space="preserve" Type="{225bfe47-7336-4dbc-9419-4105a7c831fa}" Method="IArchivable">
+  <Single Name="UniqueIdGenerator" Type="string">5321</Single>
+  <Null Name="TypeList" />
+  <Single Name="NeedsBusCycle" Type="bool">False</Single>
+  <Single Name="Id" Type="{05ee0b98-6639-4276-bc32-b75578b819ef}" Method="IArchivable">
+    <Single Name="Type" Type="int">71</Single>
+    <Single Name="Id" Type="string">101a 2110</Single>
+    <Single Name="Version" Type="string">2.22.1.3</Single>
+    <Null Name="BaseName" />
+  </Single>
+  <Single Name="DefaultDeviceInfo" Type="{59a90934-c888-40db-a9df-306fcf36d75c}" Method="IArchivable">
+    <Single Name="Name" Type="string">TM5NS31</Single>
+    <Single Name="Description" Type="string">SERCOS III bus interface module for TM5 distributed IOs</Single>
+    <Single Name="Vendor" Type="string">Schneider Electric</Single>
+    <Single Name="OrderNumber" Type="string">TM5NS31</Single>
+    <Array Name="Categories" Type="int">RwAAAA==</Array>
+    <Array Name="Families" Type="string">
+      <Single Type="string">4122:7320</Single>
+    </Array>
+    <Single Name="Custom" Type="string">&lt;DeviceIntegration xmlns="http://www.3s-software.com/schemas/DeviceDescription-1.0.xsd"&gt;
+            &lt;FbValueAssignment&gt;error&lt;/FbValueAssignment&gt;
+            &lt;CommonUserFunctionInterface Name="IF_UserFunction"&gt;
+              &lt;RequiredLib libname="UserFunctionsBase" placeholderlib="UserFunctionsBase" vendor="Schneider Electric" version="*"&gt;
+              &lt;/RequiredLib&gt;
+            &lt;/CommonUserFunctionInterface&gt;
+            &lt;UserFunctions&gt;
+              &lt;UserFunction Active="True" Id="DeviceAccess"&gt;
+                &lt;UserFunctionTypeSource&gt;
+                  &lt;RequiredLib libname="DeviceAbstractionLayer" placeholderlib="DeviceAbstractionLayer" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionTypeSource&gt;
+                &lt;UserFunctionImplementationSource&gt;
+                  &lt;RequiredLib libname="DeviceIntegrationCommon" placeholderlib="DeviceIntegrationCommon" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionImplementationSource&gt;
+              &lt;/UserFunction&gt;
+              &lt;UserFunction Active="True" Id="CoDeSysIoDriver_changed"&gt;
+                &lt;UserFunctionTypeSource&gt;
+                  &lt;RequiredLib libname="TM5Device" placeholderlib="TM5Device" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionTypeSource&gt;
+                &lt;UserFunctionImplementationSource&gt;
+                  &lt;RequiredLib libname="TM5Device" placeholderlib="TM5Device" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionImplementationSource&gt;
+              &lt;/UserFunction&gt;
+              &lt;UserFunction Active="True" Id="GenericBusSupport"&gt;
+                &lt;UserFunctionTypeSource&gt;
+                  &lt;RequiredLib libname="DeviceIntegrationCommon" placeholderlib="DeviceIntegrationCommon" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionTypeSource&gt;
+                &lt;UserFunctionImplementationSource&gt;
+                  &lt;RequiredLib libname="DeviceIntegrationCommon" placeholderlib="DeviceIntegrationCommon" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionImplementationSource&gt;
+              &lt;/UserFunction&gt;
+              &lt;UserFunction Active="True" Id="SercosBusSupport"&gt;
+                &lt;UserFunctionTypeSource&gt;
+                  &lt;RequiredLib libname="DeviceIntegrationSercos" placeholderlib="DeviceIntegrationSercos" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionTypeSource&gt;
+                &lt;UserFunctionImplementationSource&gt;
+                  &lt;RequiredLib libname="DeviceIntegrationSercos" placeholderlib="DeviceIntegrationSercos" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionImplementationSource&gt;
+              &lt;/UserFunction&gt;
+              &lt;UserFunction Active="True" Id="SercosTM5DeviceUserFunction"&gt;
+                &lt;UserFunctionTypeSource&gt;
+                  &lt;RequiredLib libname="DeviceAbstractionLayer" placeholderlib="DeviceAbstractionLayer" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionTypeSource&gt;
+                &lt;UserFunctionImplementationSource&gt;
+                  &lt;RequiredLib libname="TM5Device" placeholderlib="TM5Device" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionImplementationSource&gt;
+              &lt;/UserFunction&gt;
+              &lt;UserFunction Active="True" Id="Identification" ParameterAreaLength="100" ParameterAreaStart="50000"&gt;
+                &lt;UserFunctionTypeSource&gt;
+                  &lt;RequiredLib libname="DeviceAbstractionLayer" placeholderlib="DeviceAbstractionLayer" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionTypeSource&gt;
+                &lt;UserFunctionImplementationSource&gt;
+                  &lt;RequiredLib libname="DeviceIntegrationSercos" placeholderlib="DeviceIntegrationSercos" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionImplementationSource&gt;
+              &lt;/UserFunction&gt;
+              &lt;UserFunction Active="True" Id="SercosDiagnostics" ParameterAreaLength="100" ParameterAreaStart="50100"&gt;
+                &lt;UserFunctionTypeSource&gt;
+                  &lt;RequiredLib libname="DeviceAbstractionLayer" placeholderlib="DeviceAbstractionLayer" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionTypeSource&gt;
+                &lt;UserFunctionImplementationSource&gt;
+                  &lt;RequiredLib libname="DeviceIntegrationSercos" placeholderlib="DeviceIntegrationSercos" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionImplementationSource&gt;
+              &lt;/UserFunction&gt;
+              &lt;UserFunction Active="True" Id="BusCouplerConfiguration"&gt;
+                &lt;UserFunctionTypeSource&gt;
+                  &lt;RequiredLib libname="DeviceAbstractionLayer" placeholderlib="DeviceAbstractionLayer" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionTypeSource&gt;
+                &lt;UserFunctionImplementationSource&gt;
+                  &lt;RequiredLib libname="TM5Device" placeholderlib="TM5Device" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionImplementationSource&gt;
+              &lt;/UserFunction&gt;
+              &lt;UserFunction Active="True" Id="TM5Bus" ParameterAreaLength="100" ParameterAreaStart="50200"&gt;
+                &lt;UserFunctionTypeSource&gt;
+                  &lt;RequiredLib libname="DeviceAbstractionLayer" placeholderlib="DeviceAbstractionLayer" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionTypeSource&gt;
+                &lt;UserFunctionImplementationSource&gt;
+                  &lt;RequiredLib libname="TM5Device" placeholderlib="TM5Device" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionImplementationSource&gt;
+              &lt;/UserFunction&gt;
+              &lt;UserFunction Active="True" Id="TM5PacDriveCompatibility" ParameterAreaLength="100" ParameterAreaStart="50300"&gt;
+                &lt;UserFunctionTypeSource&gt;
+                  &lt;RequiredLib libname="SystemConfigurationItfPcrt" placeholderlib="SystemConfigurationItf" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionTypeSource&gt;
+                &lt;UserFunctionImplementationSource&gt;
+                  &lt;RequiredLib libname="TM5PacDriveCompatibility" placeholderlib="TM5PacDriveCompatibility" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionImplementationSource&gt;
+              &lt;/UserFunction&gt;
+              &lt;UserFunction Active="True" Id="ElectronicLabel" ParameterAreaLength="100" ParameterAreaStart="50400"&gt;
+                &lt;UserFunctionTypeSource&gt;
+                  &lt;RequiredLib libname="DeviceAbstractionLayer" placeholderlib="DeviceAbstractionLayer" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionTypeSource&gt;
+                &lt;UserFunctionImplementationSource&gt;
+                  &lt;RequiredLib libname="DeviceIntegrationSercos" placeholderlib="DeviceIntegrationSercos" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionImplementationSource&gt;
+              &lt;/UserFunction&gt;
+              &lt;UserFunction Active="True" Id="WorkingMode" ParameterAreaLength="100" ParameterAreaStart="50500"&gt;
+                &lt;UserFunctionTypeSource&gt;
+                  &lt;RequiredLib libname="DeviceAbstractionLayer" placeholderlib="DeviceAbstractionLayer" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionTypeSource&gt;
+                &lt;UserFunctionImplementationSource&gt;
+                  &lt;RequiredLib libname="DeviceIntegrationSercos" placeholderlib="DeviceIntegrationSercos" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionImplementationSource&gt;
+              &lt;/UserFunction&gt;
+              &lt;UserFunction Active="True" Id="IOStatusControl" ParameterAreaLength="100" ParameterAreaStart="50600"&gt;
+                &lt;UserFunctionTypeSource&gt;
+                  &lt;RequiredLib libname="DeviceAbstractionLayer" placeholderlib="DeviceAbstractionLayer" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionTypeSource&gt;
+                &lt;UserFunctionImplementationSource&gt;
+                  &lt;RequiredLib libname="DeviceIntegrationSercos" placeholderlib="DeviceIntegrationSercos" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionImplementationSource&gt;
+              &lt;/UserFunction&gt;
+              &lt;UserFunction Active="True" Id="DiagnosticUserFunction"&gt;
+                &lt;UserFunctionTypeSource&gt;
+                  &lt;RequiredLib libname="DeviceAbstractionLayer" placeholderlib="DeviceAbstractionLayer" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionTypeSource&gt;
+                &lt;UserFunctionImplementationSource&gt;
+                  &lt;RequiredLib libname="DeviceIntegrationCommon" placeholderlib="DeviceIntegrationCommon" vendor="Schneider Electric" version="*"&gt;
+                  &lt;/RequiredLib&gt;
+                &lt;/UserFunctionImplementationSource&gt;
+              &lt;/UserFunction&gt;
+            &lt;/UserFunctions&gt;
+            &lt;UI&gt;
+              &lt;TabName name="local:TM5_DeviceUI_TabName"&gt;Feature Configuration&lt;/TabName&gt;
+              &lt;TitleName name="local:TM5_DeviceUI_TitleName"&gt;TM5NS31 Feature Configuration&lt;/TitleName&gt;
+              &lt;Checkbox UserFunctionId="TM5PacDriveCompatibility" /&gt;
+            &lt;/UI&gt;
+          &lt;/DeviceIntegration&gt;&lt;Catalog name="Devices &amp;amp; Modules" xmlns="http://www.3s-software.com/schemas/DeviceDescription-1.0.xsd"&gt;
+            &lt;Section name="I/O Bus Coupler"&gt;
+              &lt;Category name="TM5" /&gt;
+            &lt;/Section&gt;
+          &lt;/Catalog&gt;&lt;SupportedDevices xmlns="http://www.3s-software.com/schemas/DeviceDescription-1.0.xsd"&gt;
+            &lt;SupportedDevice TargetDevice="TM5NS31" /&gt;
+          &lt;/SupportedDevices&gt;</Single>
+    <Single Name="DefaultInstanceName" Type="string">IO_BC_Device</Single>
+  </Single>
+  <Single Name="DeviceParameterSet" Type="{abc12bfe-e34e-4b2c-a058-42c6e7e03a13}" Method="IArchivable">
+    <List2 Name="Params" />
+    <Single Name="LmGuid" Type="System.Guid">120a3cc9-a349-53a0-a51c-7b9479ae4eef</Single>
+    <Null Name="Sections" />
+    <Single Name="InitOnOnlineChange" Type="bool">False</Single>
+    <Single Name="AlwaysMapping" Type="bool">False</Single>
+    <Null Name="EditorName" />
+    <Single Name="AlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+    <Single Name="CreateBitChannels" Type="bool">False</Single>
+  </Single>
+  <Single Name="Disable" Type="bool">False</Single>
+  <Single Name="Exclude" Type="bool">False</Single>
+  <List Name="Connectors" Type="System.Collections.ArrayList" />
+  <Single Name="ConnectorList" Type="{52a6325f-063a-4748-86b6-ec8aa02d3232}" Method="IArchivable">
+    <List Name="InnerList" Type="System.Collections.ArrayList">
+      <Single Type="{850f737d-2abf-45f4-89c1-63ed6b29593d}" Method="IArchivable">
+        <Single Name="VisibleInterfaceName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+          <Single Name="Namespace" Type="string">local</Single>
+          <Single Name="Identifier" Type="string">LanguageNotUsed</Single>
+        </Single>
+        <Single Name="ConnectorObjectGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="IsExplicit" Type="bool">False</Single>
+        <Single Name="ModuleType" Type="ushort">33040</Single>
+        <Single Name="Interface" Type="string">Schneider.Mxxx.Sercos</Single>
+        <Single Name="Role" Type="{6827a808-5967-49c4-a827-10f6c446e075}">Child</Single>
+        <Single Name="ConnectorId" Type="int">1</Single>
+        <Single Name="Hostpath" Type="int">-1</Single>
+        <Single Name="Adapters" Type="{1da2f14a-1c63-4268-9171-3b6869b8ccd6}" Method="IArchivable">
+          <List Name="Adapters" Type="System.Collections.ArrayList">
+            <Single Type="{6d49a564-d0d1-4914-86ee-4465387ab144}" Method="IArchivable">
+              <Single Name="AllowEmptySlot" Type="bool">True</Single>
+              <Array Name="DefaultModules" Type="{05ee0b98-6639-4276-bc32-b75578b819ef}" />
+              <Array Name="Modules" Type="System.Guid">
+                <Single Type="System.Guid">32ff521f-13ff-4dcc-aec6-6f235c77f04a</Single>
+              </Array>
+              <Single Name="IncludeSlotNumber" Type="bool">False</Single>
+              <Single Name="StartSlotNumber" Type="uint">0</Single>
+              <Null Name="SlotNames" />
+              <Single Name="HiddenSlot" Type="bool">False</Single>
+            </Single>
+          </List>
+        </Single>
+        <Single Name="HostParameterSet" Type="{abc12bfe-e34e-4b2c-a058-42c6e7e03a13}" Method="IArchivable">
+          <List2 Name="Params">
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">0</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">None</Single>
+                <Single Name="PositionId" Type="long">4964</Single>
+                <Single Name="EditorPositionId" Type="long">4965</Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Default" Type="string">DiagnosticInstance</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">0</Single>
+                <Single Name="Type" Type="string">__XWORD</Single>
+              </Single>
+              <Single Name="ParamType" Type="string">std:__XWORD</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="OnlineChangeEnable" Type="bool">True</Single>
+              <Single Name="Id" Type="uint">50001</Single>
+              <Single Name="DalaElement" Type="{c2659c15-b6d3-41a4-88b2-50a445913e2e}" Method="IArchivable">
+                <Single Name="PositionId" Type="long">5252</Single>
+                <Single Name="EditorPositionId" Type="long">5253</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_ConfiguredTopologyAddress</Single>
+                  <Single Name="Default" Type="string">Configured topological address</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_ConfiguredTopologyAddress</Single>
+                  <Single Name="Default" Type="string">ConfiguredTopologyAddress</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50001</Single>
+                <Single Name="Min" Type="string">1</Single>
+                <Single Name="Max" Type="string">256</Single>
+                <Single Name="SimpleType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                  <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_ConfiguredTopologyAddress</Single>
+                    <Single Name="Default" Type="string">Configured topological address</Single>
+                  </Single>
+                  <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_ConfiguredTopologyAddress</Single>
+                    <Single Name="Default" Type="string">ConfiguredTopologyAddress</Single>
+                  </Single>
+                  <Single Name="Identifier" Type="string">50001</Single>
+                  <Single Name="Value" Type="string">7</Single>
+                  <Single Name="Type" Type="string">UINT</Single>
+                  <Single Name="Default" Type="string">1</Single>
+                </Single>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">IdentificationTypes:Range_UINT_1_256</Single>
+              <Single Name="OnlineChangeEnabled" Type="bool">True</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50002</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5254</Single>
+                <Single Name="EditorPositionId" Type="long">5255</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_TopologyAddress</Single>
+                  <Single Name="Default" Type="string">Physical position in the SERCOS loop</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_TopologyAddress</Single>
+                  <Single Name="Default" Type="string">TopologyAddress</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50002</Single>
+                <Single Name="Type" Type="string">UINT</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">std:UINT</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="OnlineChangeEnable" Type="bool">True</Single>
+              <Single Name="Id" Type="uint">50003</Single>
+              <Single Name="DalaElement" Type="{c2659c15-b6d3-41a4-88b2-50a445913e2e}" Method="IArchivable">
+                <Single Name="PositionId" Type="long">5256</Single>
+                <Single Name="EditorPositionId" Type="long">5257</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_ConfiguredSercosAddress</Single>
+                  <Single Name="Default" Type="string">Configured Sercos address</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_ConfiguredSercosAddress</Single>
+                  <Single Name="Default" Type="string">ConfiguredSercosAddress</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50003</Single>
+                <Single Name="Min" Type="string">0</Single>
+                <Single Name="Max" Type="string">511</Single>
+                <Single Name="SimpleType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                  <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_ConfiguredSercosAddress</Single>
+                    <Single Name="Default" Type="string">Configured Sercos address</Single>
+                  </Single>
+                  <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_ConfiguredSercosAddress</Single>
+                    <Single Name="Default" Type="string">ConfiguredSercosAddress</Single>
+                  </Single>
+                  <Single Name="Identifier" Type="string">50003</Single>
+                  <Single Name="Value" Type="string">7</Single>
+                  <Single Name="Type" Type="string">UINT</Single>
+                  <Single Name="Default" Type="string">1</Single>
+                </Single>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">IdentificationTypes:Range_UINT_0_511</Single>
+              <Single Name="OnlineChangeEnabled" Type="bool">True</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50004</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5258</Single>
+                <Single Name="EditorPositionId" Type="long">5259</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_SercosAddress</Single>
+                  <Single Name="Default" Type="string">Sercos address (IDN S-0-1040.0.0, as read during phase-up)</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_SercosAddress</Single>
+                  <Single Name="Default" Type="string">SercosAddress</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50004</Single>
+                <Single Name="Type" Type="string">UINT</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">std:UINT</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="OnlineChangeEnable" Type="bool">True</Single>
+              <Single Name="Id" Type="uint">50005</Single>
+              <Single Name="DalaElement" Type="{4322e2a3-55e5-4e47-9fcd-b70eb1e6bfee}" Method="IArchivable">
+                <Single Name="PositionId" Type="long">5260</Single>
+                <Single Name="EditorPositionId" Type="long">5261</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_IdentificationMode</Single>
+                  <Single Name="Default" Type="string">Identification of slaves by topology or sercos address</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_IdentificationMode</Single>
+                  <Single Name="Default" Type="string">IdentificationMode</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50005</Single>
+                <Single Name="TypeName" Type="string">ENUM_IDENTIFICATION_MODE</Single>
+                <Single Name="LmEnumTypeGuid" Type="System.Guid">eb270607-13d7-5902-9557-0842347b84dd</Single>
+                <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                  <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_IdentificationMode</Single>
+                    <Single Name="Default" Type="string">Identification of slaves by topology or sercos address</Single>
+                  </Single>
+                  <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_IdentificationMode</Single>
+                    <Single Name="Default" Type="string">IdentificationMode</Single>
+                  </Single>
+                  <Single Name="Identifier" Type="string">50005</Single>
+                  <Single Name="Value" Type="string">0</Single>
+                  <Single Name="Type" Type="string">UINT</Single>
+                  <Single Name="Default" Type="string">0</Single>
+                </Single>
+                <Array Name="Values" Type="{b955cc99-aa13-473b-b43f-7c76a865c138}">
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                      <Single Name="Identifier" Type="string">Bitfield_VisibleName_nameENUM_IDENTIFICATION_TOPOLOGY_ADDRESS_0</Single>
+                      <Single Name="Default" Type="string">Topology mode</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_0</Single>
+                    <Single Name="Value" Type="string">0</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                      <Single Name="Identifier" Type="string">Bitfield_VisibleName_nameENUM_IDENTIFICATION_SERCOS_ADDRESS_1</Single>
+                      <Single Name="Default" Type="string">Sercos mode</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_1</Single>
+                    <Single Name="Value" Type="string">1</Single>
+                  </Single>
+                </Array>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">IdentificationTypes:ENUM_IDENTIFICATION_MODE</Single>
+              <Single Name="OnlineChangeEnabled" Type="bool">True</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50006</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5262</Single>
+                <Single Name="EditorPositionId" Type="long">5263</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_VendorCode</Single>
+                  <Single Name="Default" Type="string">Vendor Code (IDN S-0-1300.0.03, as read during phase-up)</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_VendorCode</Single>
+                  <Single Name="Default" Type="string">VendorCode</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50006</Single>
+                <Single Name="Value" Type="string">0</Single>
+                <Single Name="Type" Type="string">WORD</Single>
+                <Single Name="Default" Type="string">0</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">std:WORD</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50007</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5264</Single>
+                <Single Name="EditorPositionId" Type="long">5265</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_VendorDeviceId</Single>
+                  <Single Name="Default" Type="string">Sercos device identifier (IDN S-0-1300.0.05, as read during phase-up)</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_VendorDeviceId</Single>
+                  <Single Name="Default" Type="string">VendorDeviceId</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50007</Single>
+                <Single Name="Value" Type="string">''</Single>
+                <Single Name="Type" Type="string">STRING(80)</Single>
+                <Single Name="Default" Type="string">''</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">std:STRING(80)</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50008</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5266</Single>
+                <Single Name="EditorPositionId" Type="long">5267</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_ApplicationType</Single>
+                  <Single Name="Default" Type="string">Application type for identification (IDN S-0-1302.0.03, as read during phase-up)</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_ApplicationType</Single>
+                  <Single Name="Default" Type="string">ApplicationType</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50008</Single>
+                <Single Name="Value" Type="string">''</Single>
+                <Single Name="Type" Type="string">STRING(40)</Single>
+                <Single Name="Default" Type="string">''</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">std:STRING(40)</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50009</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5268</Single>
+                <Single Name="EditorPositionId" Type="long">5269</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_IpAddress</Single>
+                  <Single Name="Default" Type="string">IP-Address(IDN S-0-1020.0.0, as read during phase-up)</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_IpAddress</Single>
+                  <Single Name="Default" Type="string">IP-Address</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50009</Single>
+                <Single Name="Value" Type="string">''</Single>
+                <Single Name="Type" Type="string">STRING(80)</Single>
+                <Single Name="Default" Type="string">''</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">std:STRING(80)</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50010</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5270</Single>
+                <Single Name="EditorPositionId" Type="long">5271</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_Subnetmask</Single>
+                  <Single Name="Default" Type="string">Subnetmask(IDN S-0-1021.0.0, as read during phase-up)</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_Subnetmask</Single>
+                  <Single Name="Default" Type="string">Subnetmask</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50010</Single>
+                <Single Name="Value" Type="string">''</Single>
+                <Single Name="Type" Type="string">STRING(80)</Single>
+                <Single Name="Default" Type="string">''</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">std:STRING(80)</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50011</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5272</Single>
+                <Single Name="EditorPositionId" Type="long">5273</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_Gateway</Single>
+                  <Single Name="Default" Type="string">Gateway(IDN S-0-1022.0.0, as read during phase-up)</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_Gateway</Single>
+                  <Single Name="Default" Type="string">Gateway</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50011</Single>
+                <Single Name="Value" Type="string">''</Single>
+                <Single Name="Type" Type="string">STRING(80)</Single>
+                <Single Name="Default" Type="string">''</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">std:STRING(80)</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50012</Single>
+              <Single Name="DalaElement" Type="{4322e2a3-55e5-4e47-9fcd-b70eb1e6bfee}" Method="IArchivable">
+                <Single Name="PositionId" Type="long">5274</Single>
+                <Single Name="EditorPositionId" Type="long">5275</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_IPConfigMode</Single>
+                  <Single Name="Default" Type="string">Configuration mode of the IP address assignment</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_IPConfigMode</Single>
+                  <Single Name="Default" Type="string">IPConfigMode</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50012</Single>
+                <Single Name="TypeName" Type="string">ENUM_ENUM_IPCONFIGMODE</Single>
+                <Single Name="LmEnumTypeGuid" Type="System.Guid">37fa3966-7d82-58fe-92b0-22ba33827775</Single>
+                <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                  <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_IPConfigMode</Single>
+                    <Single Name="Default" Type="string">Configuration mode of the IP address assignment</Single>
+                  </Single>
+                  <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_IPConfigMode</Single>
+                    <Single Name="Default" Type="string">IPConfigMode</Single>
+                  </Single>
+                  <Single Name="Identifier" Type="string">50012</Single>
+                  <Single Name="Value" Type="string">0</Single>
+                  <Single Name="Type" Type="string">DINT</Single>
+                  <Single Name="Default" Type="string">0</Single>
+                </Single>
+                <Array Name="Values" Type="{b955cc99-aa13-473b-b43f-7c76a865c138}">
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                      <Single Name="Identifier" Type="string">Bitfield_VisibleName_nameENUM_ENUM_IPCONFIGMODEAutomatische_IP_Adressierung_0</Single>
+                      <Single Name="Default" Type="string">Automatic IP addressing / 0</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_0</Single>
+                    <Single Name="Value" Type="string">0</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                      <Single Name="Identifier" Type="string">Bitfield_VisibleName_nameENUM_ENUM_IPCONFIGMODEManuelle_IP_Adressierung_Hardware_1</Single>
+                      <Single Name="Default" Type="string">manual IP addressing (hardware) / 1</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_1</Single>
+                    <Single Name="Value" Type="string">1</Single>
+                  </Single>
+                </Array>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">IdentificationTypes:ENUM_ENUM_IPCONFIGMODE</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50013</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="PositionId" Type="long">5276</Single>
+                <Single Name="EditorPositionId" Type="long">5277</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_Description_IdentifyDevice</Single>
+                  <Single Name="Default" Type="string">Identifiy device by blinking S3-LED on the physical device</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#Identification#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_VisibleName_IdentifyDevice</Single>
+                  <Single Name="Default" Type="string">IdentifyDevice</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50013</Single>
+                <Single Name="Value" Type="string">FALSE</Single>
+                <Single Name="Type" Type="string">BOOL</Single>
+                <Single Name="Default" Type="string">FALSE</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Single Name="ParamType" Type="string">std:BOOL</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50101</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5278</Single>
+                <Single Name="EditorPositionId" Type="long">5279</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#SercosDiagnostics#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_SercosDiagnostics_Description_DiagnosticNumber</Single>
+                  <Single Name="Default" Type="string">Diagnostic number (IDN S-0-0390; use S3M.FB_ReadIDN to read)</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#SercosDiagnostics#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_SercosDiagnostics_VisibleName_DiagnosticNumber</Single>
+                  <Single Name="Default" Type="string">DiagnosticNumber</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50101</Single>
+                <Single Name="Value" Type="string">0</Single>
+                <Single Name="Type" Type="string">DWORD</Single>
+                <Single Name="Default" Type="string">0</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">1</Single>
+              <Single Name="ParamType" Type="string">std:DWORD</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50102</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{4322e2a3-55e5-4e47-9fcd-b70eb1e6bfee}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5280</Single>
+                <Single Name="EditorPositionId" Type="long">5281</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#SercosDiagnostics#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_SercosDiagnostics_Description_ConnectionState</Single>
+                  <Single Name="Default" Type="string">Communication state to device</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#SercosDiagnostics#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_SercosDiagnostics_VisibleName_ConnectionState</Single>
+                  <Single Name="Default" Type="string">ConnectionState</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50102</Single>
+                <Single Name="TypeName" Type="string">ENUM_SlaveCommunicationState</Single>
+                <Single Name="LmEnumTypeGuid" Type="System.Guid">b52e0bb8-b7e8-54a3-8712-9c5e234e0cb3</Single>
+                <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                  <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                  <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                  <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#SercosDiagnostics#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_SercosDiagnostics_Description_ConnectionState</Single>
+                    <Single Name="Default" Type="string">Communication state to device</Single>
+                  </Single>
+                  <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#SercosDiagnostics#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_SercosDiagnostics_VisibleName_ConnectionState</Single>
+                    <Single Name="Default" Type="string">ConnectionState</Single>
+                  </Single>
+                  <Single Name="Identifier" Type="string">50102</Single>
+                  <Single Name="Value" Type="string">4</Single>
+                  <Single Name="Type" Type="string">UINT</Single>
+                  <Single Name="Default" Type="string">4</Single>
+                </Single>
+                <Array Name="Values" Type="{b955cc99-aa13-473b-b43f-7c76a865c138}">
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#SercosDiagnostics#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_SercosDiagnostics_VisibleName_ENUM_SlaveCommunicationState_i_0</Single>
+                      <Single Name="Default" Type="string">Operational</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_0</Single>
+                    <Single Name="Value" Type="string">0</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#SercosDiagnostics#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_SercosDiagnostics_VisibleName_ENUM_SlaveCommunicationState_i_1</Single>
+                      <Single Name="Default" Type="string">PhasingUp</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_1</Single>
+                    <Single Name="Value" Type="string">1</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#SercosDiagnostics#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_SercosDiagnostics_VisibleName_ENUM_SlaveCommunicationState_i_2</Single>
+                      <Single Name="Default" Type="string">NoCommunication</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_2</Single>
+                    <Single Name="Value" Type="string">2</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#SercosDiagnostics#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_SercosDiagnostics_VisibleName_ENUM_SlaveCommunicationState_i_3</Single>
+                      <Single Name="Default" Type="string">NoData</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_3</Single>
+                    <Single Name="Value" Type="string">3</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#SercosDiagnostics#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_SercosDiagnostics_VisibleName_ENUM_SlaveCommunicationState_i_4</Single>
+                      <Single Name="Default" Type="string">NotRunning</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_4</Single>
+                    <Single Name="Value" Type="string">4</Single>
+                  </Single>
+                </Array>
+              </Single>
+              <Single Name="SectionId" Type="int">1</Single>
+              <Single Name="ParamType" Type="string">SercosDiagnosticsTypes:ENUM_SlaveCommunicationState</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="OnlineChangeEnable" Type="bool">True</Single>
+              <Single Name="Id" Type="uint">50201</Single>
+              <Single Name="DalaElement" Type="{c2659c15-b6d3-41a4-88b2-50a445913e2e}" Method="IArchivable">
+                <Single Name="PositionId" Type="long">5282</Single>
+                <Single Name="EditorPositionId" Type="long">5283</Single>
+                <Single Name="Unit" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Default" Type="string">ms</Single>
+                </Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_Description_LinkActiveDelayMS</Single>
+                  <Single Name="Default" Type="string">Link active delay in milliseconds</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_VisibleName_LinkActiveDelayMS</Single>
+                  <Single Name="Default" Type="string">LinkActiveDelayMS</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50201</Single>
+                <Single Name="Min" Type="string">3000</Single>
+                <Single Name="Max" Type="string">60000</Single>
+                <Single Name="SimpleType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                  <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_Description_LinkActiveDelayMS</Single>
+                    <Single Name="Default" Type="string">Link active delay in milliseconds</Single>
+                  </Single>
+                  <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_VisibleName_LinkActiveDelayMS</Single>
+                    <Single Name="Default" Type="string">LinkActiveDelayMS</Single>
+                  </Single>
+                  <Single Name="Identifier" Type="string">50201</Single>
+                  <Single Name="Value" Type="string">3000</Single>
+                  <Single Name="Type" Type="string">UINT</Single>
+                  <Single Name="Default" Type="string">3000</Single>
+                </Single>
+              </Single>
+              <Single Name="SectionId" Type="int">2</Single>
+              <Single Name="ParamType" Type="string">TM5BusTypes:Range_UINT_3000_60000</Single>
+              <Single Name="OnlineChangeEnabled" Type="bool">True</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="OnlineChangeEnable" Type="bool">True</Single>
+              <Single Name="Id" Type="uint">50202</Single>
+              <Single Name="DalaElement" Type="{c2659c15-b6d3-41a4-88b2-50a445913e2e}" Method="IArchivable">
+                <Single Name="PositionId" Type="long">5284</Single>
+                <Single Name="EditorPositionId" Type="long">5285</Single>
+                <Single Name="Unit" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Default" Type="string">m</Single>
+                </Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_Description_CableLength</Single>
+                  <Single Name="Default" Type="string">Cable length in Meter</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_VisibleName_CableLength</Single>
+                  <Single Name="Default" Type="string">CableLength</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50202</Single>
+                <Single Name="Min" Type="string">0</Single>
+                <Single Name="Max" Type="string">25300</Single>
+                <Single Name="SimpleType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                  <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_Description_CableLength</Single>
+                    <Single Name="Default" Type="string">Cable length in Meter</Single>
+                  </Single>
+                  <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_VisibleName_CableLength</Single>
+                    <Single Name="Default" Type="string">CableLength</Single>
+                  </Single>
+                  <Single Name="Identifier" Type="string">50202</Single>
+                  <Single Name="Value" Type="string">0</Single>
+                  <Single Name="Type" Type="string">UINT</Single>
+                  <Single Name="Default" Type="string">0</Single>
+                </Single>
+              </Single>
+              <Single Name="SectionId" Type="int">2</Single>
+              <Single Name="ParamType" Type="string">TM5BusTypes:Range_UINT_0_25300</Single>
+              <Single Name="OnlineChangeEnabled" Type="bool">True</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="OnlineChangeEnable" Type="bool">True</Single>
+              <Single Name="Id" Type="uint">50203</Single>
+              <Single Name="DalaElement" Type="{4322e2a3-55e5-4e47-9fcd-b70eb1e6bfee}" Method="IArchivable">
+                <Single Name="PositionId" Type="long">5286</Single>
+                <Single Name="EditorPositionId" Type="long">5287</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_Description_CycleTime</Single>
+                  <Single Name="Default" Type="string">Cycle time for TM5 input/output update</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_VisibleName_CycleTime</Single>
+                  <Single Name="Default" Type="string">CycleTime</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50203</Single>
+                <Single Name="TypeName" Type="string">ENUM_TM5_CYCLETIME</Single>
+                <Single Name="LmEnumTypeGuid" Type="System.Guid">53a6b4d4-c07f-564b-86fb-3d25d76f6bb9</Single>
+                <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                  <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_Description_CycleTime</Single>
+                    <Single Name="Default" Type="string">Cycle time for TM5 input/output update</Single>
+                  </Single>
+                  <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_VisibleName_CycleTime</Single>
+                    <Single Name="Default" Type="string">CycleTime</Single>
+                  </Single>
+                  <Single Name="Identifier" Type="string">50203</Single>
+                  <Single Name="Value" Type="string">6</Single>
+                  <Single Name="Type" Type="string">UDINT</Single>
+                  <Single Name="Default" Type="string">6</Single>
+                </Single>
+                <Array Name="Values" Type="{b955cc99-aa13-473b-b43f-7c76a865c138}">
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_VisibleName_ENUM_SLC_SAFETYRELEASE_i_0</Single>
+                      <Single Name="Default" Type="string">4000 us / 0</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_0</Single>
+                    <Single Name="Value" Type="string">0</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_VisibleName_ENUM_SLC_SAFETYRELEASE_i_1</Single>
+                      <Single Name="Default" Type="string">3500 us / 1</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_1</Single>
+                    <Single Name="Value" Type="string">1</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_VisibleName_ENUM_SLC_SAFETYRELEASE_i_2</Single>
+                      <Single Name="Default" Type="string">3000 us / 2</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_2</Single>
+                    <Single Name="Value" Type="string">2</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_VisibleName_ENUM_SLC_SAFETYRELEASE_i_3</Single>
+                      <Single Name="Default" Type="string">2500 us / 3</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_3</Single>
+                    <Single Name="Value" Type="string">3</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_VisibleName_ENUM_SLC_SAFETYRELEASE_i_4</Single>
+                      <Single Name="Default" Type="string">2000 us / 4</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_4</Single>
+                    <Single Name="Value" Type="string">4</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_VisibleName_ENUM_SLC_SAFETYRELEASE_i_5</Single>
+                      <Single Name="Default" Type="string">1500 us / 5</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_5</Single>
+                    <Single Name="Value" Type="string">5</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_VisibleName_ENUM_SLC_SAFETYRELEASE_i_6</Single>
+                      <Single Name="Default" Type="string">1000 us / 6</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_6</Single>
+                    <Single Name="Value" Type="string">6</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_VisibleName_ENUM_SLC_SAFETYRELEASE_i_7</Single>
+                      <Single Name="Default" Type="string">500 us / 7</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_7</Single>
+                    <Single Name="Value" Type="string">7</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_VisibleName_ENUM_SLC_SAFETYRELEASE_i_8</Single>
+                      <Single Name="Default" Type="string">250 us / 8</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_8</Single>
+                    <Single Name="Value" Type="string">8</Single>
+                  </Single>
+                </Array>
+              </Single>
+              <Single Name="SectionId" Type="int">2</Single>
+              <Single Name="ParamType" Type="string">TM5BusTypes:ENUM_TM5_CYCLETIME</Single>
+              <Single Name="OnlineChangeEnabled" Type="bool">True</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50401</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5288</Single>
+                <Single Name="EditorPositionId" Type="long">5289</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#ElectronicLabel#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_ElectronicLabel_Description_DeviceName</Single>
+                  <Single Name="Default" Type="string">Device Name (IDN S-0-1300.0.04, as read during phase-up)</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#ElectronicLabel#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_ElectronicLabel_VisibleName_DeviceName</Single>
+                  <Single Name="Default" Type="string">DeviceName</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50401</Single>
+                <Single Name="Value" Type="string">''</Single>
+                <Single Name="Type" Type="string">STRING(80)</Single>
+                <Single Name="Default" Type="string">''</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">3</Single>
+              <Single Name="ParamType" Type="string">std:STRING(80)</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50402</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5290</Single>
+                <Single Name="EditorPositionId" Type="long">5291</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#ElectronicLabel#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_ElectronicLabel_Description_SoftwareRevision</Single>
+                  <Single Name="Default" Type="string">Software Revision (IDN S-0-1300.0.09, as read during phase-up)</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#ElectronicLabel#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_ElectronicLabel_VisibleName_SoftwareRevision</Single>
+                  <Single Name="Default" Type="string">SoftwareRevision</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50402</Single>
+                <Single Name="Value" Type="string">''</Single>
+                <Single Name="Type" Type="string">STRING(80)</Single>
+                <Single Name="Default" Type="string">''</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">3</Single>
+              <Single Name="ParamType" Type="string">std:STRING(80)</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50403</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5292</Single>
+                <Single Name="EditorPositionId" Type="long">5293</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#ElectronicLabel#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_ElectronicLabel_Description_HardwareRevision</Single>
+                  <Single Name="Default" Type="string">Hardware Revision (IDN S-0-1300.0.08, as read during phase-up)</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#ElectronicLabel#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_ElectronicLabel_VisibleName_HardwareRevision</Single>
+                  <Single Name="Default" Type="string">HardwareRevision</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50403</Single>
+                <Single Name="Value" Type="string">''</Single>
+                <Single Name="Type" Type="string">STRING(80)</Single>
+                <Single Name="Default" Type="string">''</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">3</Single>
+              <Single Name="ParamType" Type="string">std:STRING(80)</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50404</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5294</Single>
+                <Single Name="EditorPositionId" Type="long">5295</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#ElectronicLabel#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_ElectronicLabel_Description_OrderNumber</Single>
+                  <Single Name="Default" Type="string">Order Number (IDN S-0-1300.0.11, as read during phase-up)</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#ElectronicLabel#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_ElectronicLabel_VisibleName_OrderNumber</Single>
+                  <Single Name="Default" Type="string">OrderNumber</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50404</Single>
+                <Single Name="Value" Type="string">''</Single>
+                <Single Name="Type" Type="string">STRING(80)</Single>
+                <Single Name="Default" Type="string">''</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">3</Single>
+              <Single Name="ParamType" Type="string">std:STRING(80)</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50405</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5296</Single>
+                <Single Name="EditorPositionId" Type="long">5297</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#ElectronicLabel#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_ElectronicLabel_Description_FirmwareLoaderRevision</Single>
+                  <Single Name="Default" Type="string">Firmware Loader Revision (IDN S-0-1300.0.10, as read during phase-up)</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#ElectronicLabel#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_ElectronicLabel_VisibleName_FirmwareLoaderRevision</Single>
+                  <Single Name="Default" Type="string">FirmwareLoaderRevision</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50405</Single>
+                <Single Name="Value" Type="string">''</Single>
+                <Single Name="Type" Type="string">STRING(80)</Single>
+                <Single Name="Default" Type="string">''</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">3</Single>
+              <Single Name="ParamType" Type="string">std:STRING(80)</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50406</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5298</Single>
+                <Single Name="EditorPositionId" Type="long">5299</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#ElectronicLabel#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_ElectronicLabel_Description_SerialNumber</Single>
+                  <Single Name="Default" Type="string">Serial Number (IDN S-0-1300.0.12, as read during phase-up)</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#ElectronicLabel#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_ElectronicLabel_VisibleName_SerialNumber</Single>
+                  <Single Name="Default" Type="string">SerialNumber</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50406</Single>
+                <Single Name="Value" Type="string">''</Single>
+                <Single Name="Type" Type="string">STRING(80)</Single>
+                <Single Name="Default" Type="string">''</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">3</Single>
+              <Single Name="ParamType" Type="string">std:STRING(80)</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50501</Single>
+              <Single Name="DalaElement" Type="{4322e2a3-55e5-4e47-9fcd-b70eb1e6bfee}" Method="IArchivable">
+                <Single Name="PositionId" Type="long">5300</Single>
+                <Single Name="EditorPositionId" Type="long">5301</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#WorkingMode#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_WorkingMode_VisibleName_DesiredStateDescription</Single>
+                  <Single Name="Default" Type="string">Desired Working Mode for next Sercos phase-up</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#WorkingMode#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_WorkingMode_VisibleName_DesiredState</Single>
+                  <Single Name="Default" Type="string">DesiredState</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50501</Single>
+                <Single Name="TypeName" Type="string">ENUM_WORKING_MODE</Single>
+                <Single Name="LmEnumTypeGuid" Type="System.Guid">1f390d2a-a0c9-5feb-acbd-92e4d71bcc2d</Single>
+                <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                  <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#WorkingMode#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_WorkingMode_VisibleName_DesiredStateDescription</Single>
+                    <Single Name="Default" Type="string">Desired Working Mode for next Sercos phase-up</Single>
+                  </Single>
+                  <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#WorkingMode#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_WorkingMode_VisibleName_DesiredState</Single>
+                    <Single Name="Default" Type="string">DesiredState</Single>
+                  </Single>
+                  <Single Name="Identifier" Type="string">50501</Single>
+                  <Single Name="Value" Type="string">0</Single>
+                  <Single Name="Type" Type="string">UINT</Single>
+                  <Single Name="Default" Type="string">1</Single>
+                </Single>
+                <Array Name="Values" Type="{b955cc99-aa13-473b-b43f-7c76a865c138}">
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#WorkingMode#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_WorkingMode_VisibleName_ENUM_WORKING_MODE_i_0</Single>
+                      <Single Name="Default" Type="string">Simulated working mode / 0</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_0</Single>
+                    <Single Name="Value" Type="string">0</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#WorkingMode#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_WorkingMode_VisibleName_ENUM_WORKING_MODE_i_1</Single>
+                      <Single Name="Default" Type="string">Activated working mode / 1</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_1</Single>
+                    <Single Name="Value" Type="string">1</Single>
+                  </Single>
+                </Array>
+              </Single>
+              <Single Name="SectionId" Type="int">4</Single>
+              <Single Name="ParamType" Type="string">WorkingModeTypes:ENUM_WORKING_MODE</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50502</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{4322e2a3-55e5-4e47-9fcd-b70eb1e6bfee}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5302</Single>
+                <Single Name="EditorPositionId" Type="long">5303</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#WorkingMode#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_WorkingMode_VisibleName_CurrentStateDescription</Single>
+                  <Single Name="Default" Type="string">Currently active Working Mode</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#WorkingMode#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_WorkingMode_VisibleName_CurrentState</Single>
+                  <Single Name="Default" Type="string">CurrentState</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50502</Single>
+                <Single Name="TypeName" Type="string">ENUM_WORKING_MODE</Single>
+                <Single Name="LmEnumTypeGuid" Type="System.Guid">4d1872d7-88e2-5b05-8ef5-623d3a939265</Single>
+                <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                  <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                  <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                  <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#WorkingMode#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_WorkingMode_VisibleName_CurrentStateDescription</Single>
+                    <Single Name="Default" Type="string">Currently active Working Mode</Single>
+                  </Single>
+                  <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#WorkingMode#local</Single>
+                    <Single Name="Identifier" Type="string">DeviceAbstructionLayer_WorkingMode_VisibleName_CurrentState</Single>
+                    <Single Name="Default" Type="string">CurrentState</Single>
+                  </Single>
+                  <Single Name="Identifier" Type="string">50502</Single>
+                  <Single Name="Value" Type="string">0</Single>
+                  <Single Name="Type" Type="string">UINT</Single>
+                  <Single Name="Default" Type="string">0</Single>
+                </Single>
+                <Array Name="Values" Type="{b955cc99-aa13-473b-b43f-7c76a865c138}">
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#WorkingMode#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_WorkingMode_VisibleName_ENUM_WORKING_MODE_i_0</Single>
+                      <Single Name="Default" Type="string">Simulated working mode / 0</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_0</Single>
+                    <Single Name="Value" Type="string">0</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#WorkingMode#local</Single>
+                      <Single Name="Identifier" Type="string">DeviceAbstructionLayer_WorkingMode_VisibleName_ENUM_WORKING_MODE_i_1</Single>
+                      <Single Name="Default" Type="string">Activated working mode / 1</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">i_1</Single>
+                    <Single Name="Value" Type="string">1</Single>
+                  </Single>
+                </Array>
+              </Single>
+              <Single Name="SectionId" Type="int">4</Single>
+              <Single Name="ParamType" Type="string">WorkingModeTypes:ENUM_WORKING_MODE</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50601</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="PositionId" Type="long">5304</Single>
+                <Single Name="EditorPositionId" Type="long">5305</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#IOStatusControl#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_IOStatusControl_Description_ConfiguredOutputsActive</Single>
+                  <Single Name="Default" Type="string">Configured Outputs activation</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#IOStatusControl#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_IOStatusControl_VisibleName_ConfiguredOutputsActive</Single>
+                  <Single Name="Default" Type="string">ConfiguredOutputsActive</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50601</Single>
+                <Single Name="Value" Type="string">FALSE</Single>
+                <Single Name="Type" Type="string">BOOL</Single>
+                <Single Name="Default" Type="string">FALSE</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">5</Single>
+              <Single Name="ParamType" Type="string">std:BOOL</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50602</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5306</Single>
+                <Single Name="EditorPositionId" Type="long">5307</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#IOStatusControl#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_IOStatusControl_Description_OutputsActive</Single>
+                  <Single Name="Default" Type="string">Current Outputs activation</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#IOStatusControl#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_IOStatusControl_VisibleName_OutputsActive</Single>
+                  <Single Name="Default" Type="string">OutputsActive</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50602</Single>
+                <Single Name="Value" Type="string">FALSE</Single>
+                <Single Name="Type" Type="string">BOOL</Single>
+                <Single Name="Default" Type="string">FALSE</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">5</Single>
+              <Single Name="ParamType" Type="string">std:BOOL</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50603</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5308</Single>
+                <Single Name="EditorPositionId" Type="long">5309</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#IOStatusControl#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_IOStatusControl_Description_InputsValid</Single>
+                  <Single Name="Default" Type="string">Inputs valid state</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#IOStatusControl#local</Single>
+                  <Single Name="Identifier" Type="string">DeviceAbstructionLayer_IOStatusControl_VisibleName_InputsValid</Single>
+                  <Single Name="Default" Type="string">InputsValid</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50603</Single>
+                <Single Name="Value" Type="string">FALSE</Single>
+                <Single Name="Type" Type="string">BOOL</Single>
+                <Single Name="Default" Type="string">FALSE</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">5</Single>
+              <Single Name="ParamType" Type="string">std:BOOL</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50701</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5310</Single>
+                <Single Name="EditorPositionId" Type="long">5311</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                  <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_Description_Name</Single>
+                  <Single Name="Default" Type="string">Device Name</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                  <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_Name_DeviceName</Single>
+                  <Single Name="Default" Type="string">DeviceName</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50701</Single>
+                <Single Name="Value" Type="string">''</Single>
+                <Single Name="Type" Type="string">STRING</Single>
+                <Single Name="Default" Type="string">''</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">6</Single>
+              <Single Name="ParamType" Type="string">std:STRING</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50702</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5312</Single>
+                <Single Name="EditorPositionId" Type="long">5313</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                  <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_Description_DiagId</Single>
+                  <Single Name="Default" Type="string">Unique diagnostic Id</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                  <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_Name_DiagId</Single>
+                  <Single Name="Default" Type="string">DiagId</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50702</Single>
+                <Single Name="Value" Type="string">0</Single>
+                <Single Name="Type" Type="string">DINT</Single>
+                <Single Name="Default" Type="string">0</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">6</Single>
+              <Single Name="ParamType" Type="string">std:DINT</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50703</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5314</Single>
+                <Single Name="EditorPositionId" Type="long">5315</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                  <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_Description_GroupId</Single>
+                  <Single Name="Default" Type="string">TBD</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                  <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_Name_GroupId</Single>
+                  <Single Name="Default" Type="string">GroupId</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50703</Single>
+                <Single Name="Value" Type="string">0</Single>
+                <Single Name="Type" Type="string">DINT</Single>
+                <Single Name="Default" Type="string">0</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">6</Single>
+              <Single Name="ParamType" Type="string">std:DINT</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50704</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5316</Single>
+                <Single Name="EditorPositionId" Type="long">5317</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                  <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_Description_Message</Single>
+                  <Single Name="Default" Type="string">Diagnostic message</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                  <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_Name_Message</Single>
+                  <Single Name="Default" Type="string">Message</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50704</Single>
+                <Single Name="Value" Type="string">''</Single>
+                <Single Name="Type" Type="string">STRING(255)</Single>
+                <Single Name="Default" Type="string">''</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">6</Single>
+              <Single Name="ParamType" Type="string">std:STRING(255)</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50705</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{4322e2a3-55e5-4e47-9fcd-b70eb1e6bfee}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5318</Single>
+                <Single Name="EditorPositionId" Type="long">5319</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                  <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_Description_Criticality</Single>
+                  <Single Name="Default" Type="string">Criticality of diagnostic message</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                  <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_Name_Status</Single>
+                  <Single Name="Default" Type="string">Status</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50705</Single>
+                <Single Name="TypeName" Type="string">ENUM_CRITICALITY</Single>
+                <Single Name="LmEnumTypeGuid" Type="System.Guid">e0db52a8-23ca-5991-b36e-79739a3987c4</Single>
+                <Single Name="BaseType" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                  <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                  <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                  <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                    <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_Description_Criticality</Single>
+                    <Single Name="Default" Type="string">Criticality of diagnostic message</Single>
+                  </Single>
+                  <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                    <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                    <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_Name_Status</Single>
+                    <Single Name="Default" Type="string">Status</Single>
+                  </Single>
+                  <Single Name="Identifier" Type="string">50705</Single>
+                  <Single Name="Value" Type="string">0</Single>
+                  <Single Name="Type" Type="string">DINT</Single>
+                  <Single Name="Default" Type="string">0</Single>
+                </Single>
+                <Array Name="Values" Type="{b955cc99-aa13-473b-b43f-7c76a865c138}">
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                      <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_ENUM_DIAG_STATUS_UNDEFINED</Single>
+                      <Single Name="Default" Type="string">Undefined / 0</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">DIAG_STATUS_UNDEFINED</Single>
+                    <Single Name="Value" Type="string">0</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                      <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_ENUM_DIAG_STATUS_OK</Single>
+                      <Single Name="Default" Type="string">Ok / 1</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">DIAG_STATUS_OK</Single>
+                    <Single Name="Value" Type="string">1</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                      <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_ENUM_DIAG_STATUS_INFO</Single>
+                      <Single Name="Default" Type="string">Info / 2</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">DIAG_STATUS_INFO</Single>
+                    <Single Name="Value" Type="string">2</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                      <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_ENUM_DIAG_STATUS_WARNING</Single>
+                      <Single Name="Default" Type="string">Warning / 3</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">DIAG_STATUS_WARNING</Single>
+                    <Single Name="Value" Type="string">3</Single>
+                  </Single>
+                  <Single Type="{b955cc99-aa13-473b-b43f-7c76a865c138}" Method="IArchivable">
+                    <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                      <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                      <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_ENUM_DIAG_STATUS_ERROR</Single>
+                      <Single Name="Default" Type="string">Error / 4</Single>
+                    </Single>
+                    <Null Name="Description" />
+                    <Single Name="Identifier" Type="string">DIAG_STATUS_ERROR</Single>
+                    <Single Name="Value" Type="string">4</Single>
+                  </Single>
+                </Array>
+              </Single>
+              <Single Name="SectionId" Type="int">6</Single>
+              <Single Name="ParamType" Type="string">localTypes:ENUM_CRITICALITY</Single>
+            </Single>
+            <Single Type="{8c994079-f3c6-4484-9643-9258628feecd}" Method="IArchivable">
+              <Single Name="Id" Type="uint">50706</Single>
+              <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+              <Single Name="DalaElement" Type="{08a69302-82ff-4bf9-a55d-a6014ee63990}" Method="IArchivable">
+                <Single Name="OfflineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="OnlineAccess" Type="{f7a1fdea-1444-4931-82ab-fdb68bf81bcf}">Read</Single>
+                <Single Name="PositionId" Type="long">5320</Single>
+                <Single Name="EditorPositionId" Type="long">5321</Single>
+                <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                  <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_Description_Timestamp</Single>
+                  <Single Name="Default" Type="string">Timestamp of diagnostic message</Single>
+                </Single>
+                <Single Name="VisibleName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                  <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                  <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_Name_Timestamp</Single>
+                  <Single Name="Default" Type="string">MessageTimestamp</Single>
+                </Single>
+                <Single Name="Identifier" Type="string">50706</Single>
+                <Single Name="Value" Type="string">LDT#1970-01-01-00:00</Single>
+                <Single Name="Type" Type="string">LDT</Single>
+                <Single Name="Default" Type="string">LDT#1970-01-01-00:00</Single>
+              </Single>
+              <Single Name="SectionId" Type="int">6</Single>
+              <Single Name="ParamType" Type="string">std:LDT</Single>
+            </Single>
+          </List2>
+          <Single Name="LmGuid" Type="System.Guid">4fcfd8a0-13c6-547e-b73b-20173dfa06e2</Single>
+          <List2 Name="Sections">
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.2.2.0 (Schneider Electric)#Identification#local</Single>
+                <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_FolderName</Single>
+                <Single Name="Default" Type="string">Identification</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.2.2.0 (Schneider Electric)#Identification#local</Single>
+                <Single Name="Identifier" Type="string">DeviceAbstructionLayer_Identification_FolderDescription</Single>
+                <Single Name="Default" Type="string">General Sercos Identification</Single>
+              </Single>
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">0</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.2.2.0 (Schneider Electric)#SercosDiagnostics#local</Single>
+                <Single Name="Identifier" Type="string">DeviceAbstructionLayer_SercosDiagnostics_FolderName</Single>
+                <Single Name="Default" Type="string">SercosDiagnostics</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.2.2.0 (Schneider Electric)#SercosDiagnostics#local</Single>
+                <Single Name="Identifier" Type="string">DeviceAbstructionLayer_SercosDiagnostics_FolderDescription</Single>
+                <Single Name="Default" Type="string">SercosDiagnostics</Single>
+              </Single>
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">1</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.2.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_FolderName</Single>
+                <Single Name="Default" Type="string">TM5Bus</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.2.2.0 (Schneider Electric)#TM5Bus#local</Single>
+                <Single Name="Identifier" Type="string">DeviceAbstructionLayer_TM5Bus_FolderDescription</Single>
+                <Single Name="Default" Type="string">TM5Bus Internal</Single>
+              </Single>
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">2</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.2.2.0 (Schneider Electric)#ElectronicLabel#local</Single>
+                <Single Name="Identifier" Type="string">DeviceAbstructionLayer_ElectronicLabel_FolderName</Single>
+                <Single Name="Default" Type="string">ElectronicLabel</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.2.2.0 (Schneider Electric)#ElectronicLabel#local</Single>
+                <Single Name="Identifier" Type="string">DeviceAbstructionLayer_ElectronicLabel_FolderDescription</Single>
+                <Single Name="Default" Type="string">Electronic Label of the device</Single>
+              </Single>
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">3</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.2.2.0 (Schneider Electric)#WorkingMode#local</Single>
+                <Single Name="Identifier" Type="string">DeviceAbstructionLayer_WorkingMode_FolderName</Single>
+                <Single Name="Default" Type="string">WorkingMode</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.2.2.0 (Schneider Electric)#WorkingMode#local</Single>
+                <Single Name="Identifier" Type="string">DeviceAbstructionLayer_WorkingMode_FolderDescription</Single>
+                <Single Name="Default" Type="string">Device working mode</Single>
+              </Single>
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">4</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.2.2.0 (Schneider Electric)#IOStatusControl#local</Single>
+                <Single Name="Identifier" Type="string">DeviceAbstructionLayer_IOStatusControl_FolderName</Single>
+                <Single Name="Default" Type="string">IOStatusControl</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.2.2.0 (Schneider Electric)#IOStatusControl#local</Single>
+                <Single Name="Identifier" Type="string">DeviceAbstructionLayer_IOStatusControl_FolderDescription</Single>
+                <Single Name="Default" Type="string">IO device Outputs activation handling</Single>
+              </Single>
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">5</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+            <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
+              <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.2.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_FolderName</Single>
+                <Single Name="Default" Type="string">Diagnostic</Single>
+              </Single>
+              <Single Name="Description" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+                <Single Name="Namespace" Type="string">DeviceAbstractionLayer, 2.2.2.0 (Schneider Electric)#DiagnosticUserFunction#local</Single>
+                <Single Name="Identifier" Type="string">Diagnostic_Poc_Diagnostic_Poc_FolderDescription</Single>
+                <Single Name="Default" Type="string">Shows diagnostic information about the device</Single>
+              </Single>
+              <Single Name="ParentId" Type="int">-1</Single>
+              <Single Name="SectionId" Type="int">6</Single>
+              <Null Name="SubSections" />
+              <Null Name="CustomItems" />
+            </Single>
+          </List2>
+          <Single Name="InitOnOnlineChange" Type="bool">False</Single>
+          <Single Name="AlwaysMapping" Type="bool">False</Single>
+          <Null Name="EditorName" />
+          <Single Name="AlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+          <Single Name="CreateBitChannels" Type="bool">False</Single>
+        </Single>
+        <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="DriverInfo" Type="{4f958885-8d0a-4b58-83b6-29cfd1c9cfca}" Method="IArchivable">
+          <List Name="RequiredLibs" Type="System.Collections.ArrayList">
+            <Single Type="{94d8f601-f8e4-4aaa-8f48-f3c3ec33bec1}" Method="IArchivable">
+              <Single Name="LibName" Type="string">TM5Device</Single>
+              <Single Name="Vendor" Type="string">Schneider Electric</Single>
+              <Single Name="Version" Type="string">*</Single>
+              <Single Name="Identifier" Type="string"></Single>
+              <List Name="FbInstances" Type="System.Collections.ArrayList">
+                <Single Type="{1a6d9caa-30e2-4c6c-aa84-7bcee3627153}" Method="IArchivable">
+                  <Single Name="FbName" Type="string">FB_TM5Device</Single>
+                  <Single Name="BaseName" Type="string">$(DeviceName)</Single>
+                  <Single Name="Instance" Type="{47edf8ea-3f84-452c-b998-e18f878578d3}" Method="IArchivable">
+                    <Single Name="CreateVariable" Type="bool">True</Single>
+                    <Single Name="Variable" Type="string">IO_BC_Device</Single>
+                  </Single>
+                  <Single Name="InitMethod" Type="string">Initialize</Single>
+                  <List Name="CyclicCalls" Type="System.Collections.ArrayList" />
+                  <Single Name="Location" Type="{4da2c5bd-5291-436b-b8b0-6a4480112db7}">GVL</Single>
+                  <Single Name="FbNameDiag" Type="string">FB_TM5Device</Single>
+                  <Single Name="PositionId" Type="long">4962</Single>
+                </Single>
+              </List>
+              <Single Name="PlaceHolderLib" Type="string">TM5Device</Single>
+              <Single Name="loadAsSystemLibrary" Type="bool">True</Single>
+              <Single Name="IsDiagnosisLib" Type="bool">False</Single>
+              <Single Name="AddedByAP" Type="bool">False</Single>
+              <Single Name="Client" Type="string"></Single>
+            </Single>
+            <Single Type="{94d8f601-f8e4-4aaa-8f48-f3c3ec33bec1}" Method="IArchivable">
+              <Single Name="LibName" Type="string">Diagnostic Device Support</Single>
+              <Single Name="Vendor" Type="string">Schneider Electric</Single>
+              <Single Name="Version" Type="string">*</Single>
+              <Single Name="Identifier" Type="string">Diagnostic Device Support</Single>
+              <List Name="FbInstances" Type="System.Collections.ArrayList">
+                <Single Type="{1a6d9caa-30e2-4c6c-aa84-7bcee3627153}" Method="IArchivable">
+                  <Single Name="FbName" Type="string">FB_Diagnostic(paramId:=0)</Single>
+                  <Single Name="BaseName" Type="string">$(DeviceName)_status</Single>
+                  <Single Name="Instance" Type="{47edf8ea-3f84-452c-b998-e18f878578d3}" Method="IArchivable">
+                    <Single Name="CreateVariable" Type="bool">True</Single>
+                    <Single Name="Variable" Type="string">IO_BC_Device_status</Single>
+                  </Single>
+                  <Single Name="InitMethod" Type="string">Initialize</Single>
+                  <List Name="CyclicCalls" Type="System.Collections.ArrayList">
+                    <Single Type="{58ff2753-3af6-4814-bcc4-9ed585515754}" Method="IArchivable">
+                      <Single Name="MethodName" Type="string">Cyclic</Single>
+                      <Single Name="WhenToCall" Type="string">BeforeReadInputs</Single>
+                      <Single Name="Task" Type="string">MAST</Single>
+                    </Single>
+                  </List>
+                  <Single Name="Location" Type="{4da2c5bd-5291-436b-b8b0-6a4480112db7}">GVL</Single>
+                  <Single Name="FbNameDiag" Type="string"></Single>
+                  <Single Name="PositionId" Type="long">4963</Single>
+                </Single>
+              </List>
+              <Single Name="PlaceHolderLib" Type="string">Diagnostic Device Support</Single>
+              <Single Name="loadAsSystemLibrary" Type="bool">True</Single>
+              <Single Name="IsDiagnosisLib" Type="bool">False</Single>
+              <Single Name="AddedByAP" Type="bool">True</Single>
+              <Single Name="Client" Type="string"></Single>
+            </Single>
+            <Single Type="{94d8f601-f8e4-4aaa-8f48-f3c3ec33bec1}" Method="IArchivable">
+              <Single Name="LibName" Type="string">UserFunctionsBase</Single>
+              <Single Name="Vendor" Type="string">Schneider Electric</Single>
+              <Single Name="Version" Type="string">2.2.1.0</Single>
+              <Single Name="Identifier" Type="string">User Functions</Single>
+              <List Name="FbInstances" Type="System.Collections.ArrayList" />
+              <Single Name="PlaceHolderLib" Type="string">UserFunctionsBase</Single>
+              <Single Name="loadAsSystemLibrary" Type="bool">True</Single>
+              <Single Name="IsDiagnosisLib" Type="bool">False</Single>
+              <Single Name="AddedByAP" Type="bool">True</Single>
+              <Single Name="Client" Type="string"></Single>
+            </Single>
+            <Single Type="{94d8f601-f8e4-4aaa-8f48-f3c3ec33bec1}" Method="IArchivable">
+              <Single Name="LibName" Type="string">DeviceAbstractionLayer</Single>
+              <Single Name="Vendor" Type="string">Schneider Electric</Single>
+              <Single Name="Version" Type="string">2.16.2.0</Single>
+              <Single Name="Identifier" Type="string">User Functions</Single>
+              <List Name="FbInstances" Type="System.Collections.ArrayList" />
+              <Single Name="PlaceHolderLib" Type="string">DeviceAbstractionLayer</Single>
+              <Single Name="loadAsSystemLibrary" Type="bool">True</Single>
+              <Single Name="IsDiagnosisLib" Type="bool">False</Single>
+              <Single Name="AddedByAP" Type="bool">True</Single>
+              <Single Name="Client" Type="string"></Single>
+            </Single>
+            <Single Type="{94d8f601-f8e4-4aaa-8f48-f3c3ec33bec1}" Method="IArchivable">
+              <Single Name="LibName" Type="string">DeviceIntegrationCommon</Single>
+              <Single Name="Vendor" Type="string">Schneider Electric</Single>
+              <Single Name="Version" Type="string">2.4.7.0</Single>
+              <Single Name="Identifier" Type="string">User Functions</Single>
+              <List Name="FbInstances" Type="System.Collections.ArrayList" />
+              <Single Name="PlaceHolderLib" Type="string">DeviceIntegrationCommon</Single>
+              <Single Name="loadAsSystemLibrary" Type="bool">True</Single>
+              <Single Name="IsDiagnosisLib" Type="bool">False</Single>
+              <Single Name="AddedByAP" Type="bool">True</Single>
+              <Single Name="Client" Type="string"></Single>
+            </Single>
+            <Single Type="{94d8f601-f8e4-4aaa-8f48-f3c3ec33bec1}" Method="IArchivable">
+              <Single Name="LibName" Type="string">TM5Device</Single>
+              <Single Name="Vendor" Type="string">Schneider Electric</Single>
+              <Single Name="Version" Type="string">2.2.4.0</Single>
+              <Single Name="Identifier" Type="string">User Functions</Single>
+              <List Name="FbInstances" Type="System.Collections.ArrayList" />
+              <Single Name="PlaceHolderLib" Type="string">TM5Device</Single>
+              <Single Name="loadAsSystemLibrary" Type="bool">True</Single>
+              <Single Name="IsDiagnosisLib" Type="bool">False</Single>
+              <Single Name="AddedByAP" Type="bool">True</Single>
+              <Single Name="Client" Type="string"></Single>
+            </Single>
+            <Single Type="{94d8f601-f8e4-4aaa-8f48-f3c3ec33bec1}" Method="IArchivable">
+              <Single Name="LibName" Type="string">DeviceIntegrationSercos</Single>
+              <Single Name="Vendor" Type="string">Schneider Electric</Single>
+              <Single Name="Version" Type="string">2.1.9.0</Single>
+              <Single Name="Identifier" Type="string">User Functions</Single>
+              <List Name="FbInstances" Type="System.Collections.ArrayList" />
+              <Single Name="PlaceHolderLib" Type="string">DeviceIntegrationSercos</Single>
+              <Single Name="loadAsSystemLibrary" Type="bool">True</Single>
+              <Single Name="IsDiagnosisLib" Type="bool">False</Single>
+              <Single Name="AddedByAP" Type="bool">True</Single>
+              <Single Name="Client" Type="string"></Single>
+            </Single>
+            <Single Type="{94d8f601-f8e4-4aaa-8f48-f3c3ec33bec1}" Method="IArchivable">
+              <Single Name="LibName" Type="string">SystemConfigurationItfPcrt</Single>
+              <Single Name="Vendor" Type="string">Schneider Electric</Single>
+              <Single Name="Version" Type="string">2.2.2.0</Single>
+              <Single Name="Identifier" Type="string">User Functions</Single>
+              <List Name="FbInstances" Type="System.Collections.ArrayList" />
+              <Single Name="PlaceHolderLib" Type="string">SystemConfigurationItf</Single>
+              <Single Name="loadAsSystemLibrary" Type="bool">True</Single>
+              <Single Name="IsDiagnosisLib" Type="bool">False</Single>
+              <Single Name="AddedByAP" Type="bool">True</Single>
+              <Single Name="Client" Type="string"></Single>
+            </Single>
+            <Single Type="{94d8f601-f8e4-4aaa-8f48-f3c3ec33bec1}" Method="IArchivable">
+              <Single Name="LibName" Type="string">TM5PacDriveCompatibility</Single>
+              <Single Name="Vendor" Type="string">Schneider Electric</Single>
+              <Single Name="Version" Type="string">2.1.2.0</Single>
+              <Single Name="Identifier" Type="string">User Functions</Single>
+              <List Name="FbInstances" Type="System.Collections.ArrayList" />
+              <Single Name="PlaceHolderLib" Type="string">TM5PacDriveCompatibility</Single>
+              <Single Name="loadAsSystemLibrary" Type="bool">True</Single>
+              <Single Name="IsDiagnosisLib" Type="bool">False</Single>
+              <Single Name="AddedByAP" Type="bool">True</Single>
+              <Single Name="Client" Type="string"></Single>
+            </Single>
+          </List>
+          <Null Name="RequiredTasks" />
+          <Single Name="NeedsBusCycle" Type="bool">False</Single>
+          <Single Name="BusCycleTask" Type="string"></Single>
+          <Single Name="IoApp" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+          <Single Name="IoAppSet" Type="bool">False</Single>
+          <Array Name="PositionIds" Type="long">XxMAAAAAAABgEwAAAAAAAGETAAAAAAAA</Array>
+          <Single Name="UseSlowestTask" Type="bool">False</Single>
+          <Single Name="NeedsBusCycleBeforeRead" Type="bool">False</Single>
+          <Single Name="GenerateForceVariables" Type="bool">False</Single>
+          <Single Name="EnableDiagnosis" Type="bool">False</Single>
+          <Single Name="AdditionalParameterSetting" Type="uint">0</Single>
+          <Single Name="ShowWarningsAsErrors" Type="bool">False</Single>
+          <Single Name="DiagnosisCheckboxMode" Type="{96a7290c-b036-44e1-a965-c279cddf134b}">Enabled</Single>
+          <Single Name="SkipOverlapCheck" Type="bool">False</Single>
+          <Single Name="SymbolicAccessMode" Type="{866ccdec-84a7-4590-aeab-383c7bd79437}">Disabled</Single>
+          <Single Name="DeviceScanSupported" Type="bool">False</Single>
+          <Single Name="DeviceNominateSupported" Type="bool">False</Single>
+          <Single Name="DeviceIdentifySupported" Type="bool">False</Single>
+          <Single Name="DeviceUploadDescriptionSupported" Type="bool">False</Single>
+          <Single Name="UpdateIOsInStop" Type="bool">False</Single>
+          <Single Name="StopResetBehaviourSetting" Type="{f333ad6d-dc68-4baa-a3a3-20be74eb2e18}">KeepCurrentValues</Single>
+          <Single Name="StopResetBehaviourUserProgram" Type="string"></Single>
+          <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+          <Single Name="PlcAlwaysMapping" Type="bool">False</Single>
+          <Single Name="PlCAlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+        </Single>
+        <List Name="CustomItems" Type="{7d23305a-7bb9-46e6-b58b-01ea5694add1}">
+          <Single Type="{dd6be685-9be1-40f4-855e-c5c0352a5200}" Method="IArchivable">
+            <Single Name="Name" Type="string">UserFunctions</Single>
+            <Single Name="Data" Type="string">&lt;UserFunctions MasterEnable="True" InitMethod=""&gt;&lt;UF Active="1" Valid="1" ID="DeviceAccess" Crc="997377520" Hist="Unknown" Offset="0" Added="" Lib="DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)" /&gt;&lt;UF Active="1" Valid="1" ID="CoDeSysIoDriver_changed" Crc="2894159116" Hist="Unknown" Offset="0" Added="" Lib="TM5Device, 2.2.4.0 (Schneider Electric)" /&gt;&lt;UF Active="1" Valid="1" ID="GenericBusSupport" Crc="3655734813" Hist="Unknown" Offset="0" Added="" Lib="DeviceIntegrationCommon, 2.4.7.0 (Schneider Electric)" /&gt;&lt;UF Active="1" Valid="1" ID="SercosBusSupport" Crc="792314388" Hist="Unknown" Offset="0" Added="" Lib="DeviceIntegrationSercos, 2.1.9.0 (Schneider Electric)" /&gt;&lt;UF Active="1" Valid="1" ID="SercosTM5DeviceUserFunction" Crc="1687092303" Hist="Unknown" Offset="0" Added="" Lib="DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)" /&gt;&lt;UF Active="1" Valid="1" ID="Identification" Crc="2701283535" Hist="Unknown" Offset="50000" Added="50001,50002,50003,50004,50005,50006,50007,50008,50009,50010,50011,50012,50013" Lib="DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)" /&gt;&lt;UF Active="1" Valid="1" ID="SercosDiagnostics" Crc="2325331496" Hist="Unknown" Offset="50100" Added="50101,50102" Lib="DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)" /&gt;&lt;UF Active="1" Valid="1" ID="BusCouplerConfiguration" Crc="3247880975" Hist="Unknown" Offset="0" Added="" Lib="DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)" /&gt;&lt;UF Active="1" Valid="1" ID="TM5Bus" Crc="2826271035" Hist="Unknown" Offset="50200" Added="50201,50202,50203" Lib="DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)" /&gt;&lt;UF Active="1" Valid="1" ID="TM5PacDriveCompatibility" Crc="3978023327" Hist="Unknown" Offset="50300" Added="" Lib="SystemConfigurationItfPcrt, 2.2.2.0 (Schneider Electric)" /&gt;&lt;UF Active="1" Valid="1" ID="ElectronicLabel" Crc="329369393" Hist="Unknown" Offset="50400" Added="50401,50402,50403,50404,50405,50406" Lib="DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)" /&gt;&lt;UF Active="1" Valid="1" ID="WorkingMode" Crc="2654268860" Hist="Unknown" Offset="50500" Added="50501,50502" Lib="DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)" /&gt;&lt;UF Active="1" Valid="1" ID="IOStatusControl" Crc="3971072488" Hist="Unknown" Offset="50600" Added="50601,50602,50603" Lib="DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)" /&gt;&lt;UF Active="1" Valid="1" ID="DiagnosticUserFunction" Crc="571401322" Hist="Unknown" Offset="50700" Added="50701,50702,50703,50704,50705,50706" Lib="DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)" /&gt;&lt;/UserFunctions&gt;</Single>
+          </Single>
+        </List>
+        <Single Name="ModuleId" Type="int">-1</Single>
+        <Null Name="IoUpdateTask" />
+        <List Name="AdditionalInterfaces" Type="System.Collections.ArrayList" />
+        <List Name="Constraints" Type="System.Collections.ArrayList" />
+        <Single Name="hideInStatusPage" Type="bool">False</Single>
+        <Single Name="updateAllowed" Type="bool">True</Single>
+        <Single Name="fixedInputAddress" Type="string"></Single>
+        <Single Name="fixedOutputAddress" Type="string"></Single>
+        <Single Name="DownloadParamsDevDescOrder" Type="bool">False</Single>
+        <List Name="AllowOnlyDevices" Type="System.Collections.ArrayList" />
+        <Single Name="InitialStatusFlag" Type="uint">1</Single>
+        <Single Name="UseBlobInitConst" Type="bool">False</Single>
+        <Single Name="AlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+        <Single Name="ConnectorGroup" Type="uint">0</Single>
+        <Array Name="AllowedPages" Type="string">
+          <Single Type="string">ParameterEditor</Single>
+          <Single Type="string">IoMappingEditor</Single>
+          <Single Type="string">GenericUserFunctions</Single>
+          <Single Type="string">DeviceInformation</Single>
+        </Array>
+        <Single Name="AlwaysMapping" Type="bool">False</Single>
+        <Single Name="Client" Type="string"></Single>
+        <Single Name="MaxInputSize" Type="uint">0</Single>
+        <Single Name="MaxOutputSize" Type="uint">0</Single>
+        <Single Name="MaxInOutputSize" Type="uint">0</Single>
+        <Single Name="ClientTypeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="ClientConnectorInterface" Type="string"></Single>
+        <Single Name="ClientConnectorId" Type="int">-1</Single>
+        <Single Name="AlwaysMappingDisabled" Type="bool">False</Single>
+      </Single>
+      <Single Type="{850f737d-2abf-45f4-89c1-63ed6b29593d}" Method="IArchivable">
+        <Single Name="VisibleInterfaceName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+          <Single Name="Namespace" Type="string">local</Single>
+          <Single Name="Identifier" Type="string">LanguageNotUsed</Single>
+        </Single>
+        <Single Name="ConnectorObjectGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="IsExplicit" Type="bool">False</Single>
+        <Single Name="ModuleType" Type="ushort">74</Single>
+        <Single Name="Interface" Type="string">Common.Sercos3.Module.2.1</Single>
+        <Single Name="Role" Type="{6827a808-5967-49c4-a827-10f6c446e075}">Parent</Single>
+        <Single Name="ConnectorId" Type="int">2</Single>
+        <Single Name="Hostpath" Type="int">-1</Single>
+        <Single Name="Adapters" Type="{1da2f14a-1c63-4268-9171-3b6869b8ccd6}" Method="IArchivable">
+          <List Name="Adapters" Type="System.Collections.ArrayList">
+            <Single Type="{3f828f0b-c67b-430a-8c93-1e9bc324df64}" Method="IArchivable">
+              <List Name="Modules" Type="System.Collections.ArrayList">
+                <Single Type="System.Guid">b0b2b15d-21e9-4469-bfec-f2b167c056a5</Single>
+                <Single Type="System.Guid">2baa15d1-67f3-450f-a583-293473851bd3</Single>
+                <Single Type="System.Guid">9cd931dd-31ab-47fa-8c23-63924275cf07</Single>
+                <Single Type="System.Guid">68b20e87-77ab-47d8-9e11-92c70d324a6d</Single>
+                <Single Type="System.Guid">b3da7e1e-65f9-4d91-8c00-40de300e9088</Single>
+                <Single Type="System.Guid">93dd8bd6-0dcc-402e-a5b2-a44be2029c26</Single>
+                <Single Type="System.Guid">69c5674d-36c7-42a3-98fb-5d29e959bcf8</Single>
+                <Single Type="System.Guid">3151e2b5-238f-4dee-88e2-04773d31f7b0</Single>
+                <Single Type="System.Guid">1f0d9695-b7dc-4f1b-bc47-be39edd3edee</Single>
+              </List>
+              <Single Name="MaxDevices" Type="int">255</Single>
+              <Single Name="SupportPlaceholderObjects" Type="bool">False</Single>
+            </Single>
+          </List>
+        </Single>
+        <Single Name="HostParameterSet" Type="{abc12bfe-e34e-4b2c-a058-42c6e7e03a13}" Method="IArchivable">
+          <List2 Name="Params" />
+          <Single Name="LmGuid" Type="System.Guid">2ea6897e-20c3-5eba-bede-9af377e8d58a</Single>
+          <Null Name="Sections" />
+          <Single Name="InitOnOnlineChange" Type="bool">False</Single>
+          <Single Name="AlwaysMapping" Type="bool">False</Single>
+          <Null Name="EditorName" />
+          <Single Name="AlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+          <Single Name="CreateBitChannels" Type="bool">False</Single>
+        </Single>
+        <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="DriverInfo" Type="{4f958885-8d0a-4b58-83b6-29cfd1c9cfca}" Method="IArchivable">
+          <List Name="RequiredLibs" Type="System.Collections.ArrayList" />
+          <Null Name="RequiredTasks" />
+          <Single Name="NeedsBusCycle" Type="bool">False</Single>
+          <Single Name="BusCycleTask" Type="string"></Single>
+          <Single Name="IoApp" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+          <Single Name="IoAppSet" Type="bool">False</Single>
+          <Array Name="PositionIds" Type="long">rBMAAAAAAACtEwAAAAAAAK4TAAAAAAAA</Array>
+          <Single Name="UseSlowestTask" Type="bool">False</Single>
+          <Single Name="NeedsBusCycleBeforeRead" Type="bool">False</Single>
+          <Single Name="GenerateForceVariables" Type="bool">False</Single>
+          <Single Name="EnableDiagnosis" Type="bool">False</Single>
+          <Single Name="AdditionalParameterSetting" Type="uint">0</Single>
+          <Single Name="ShowWarningsAsErrors" Type="bool">False</Single>
+          <Single Name="DiagnosisCheckboxMode" Type="{96a7290c-b036-44e1-a965-c279cddf134b}">Enabled</Single>
+          <Single Name="SkipOverlapCheck" Type="bool">False</Single>
+          <Single Name="SymbolicAccessMode" Type="{866ccdec-84a7-4590-aeab-383c7bd79437}">Disabled</Single>
+          <Single Name="DeviceScanSupported" Type="bool">False</Single>
+          <Single Name="DeviceNominateSupported" Type="bool">False</Single>
+          <Single Name="DeviceIdentifySupported" Type="bool">False</Single>
+          <Single Name="DeviceUploadDescriptionSupported" Type="bool">False</Single>
+          <Single Name="UpdateIOsInStop" Type="bool">False</Single>
+          <Single Name="StopResetBehaviourSetting" Type="{f333ad6d-dc68-4baa-a3a3-20be74eb2e18}">KeepCurrentValues</Single>
+          <Single Name="StopResetBehaviourUserProgram" Type="string"></Single>
+          <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+          <Single Name="PlcAlwaysMapping" Type="bool">False</Single>
+          <Single Name="PlCAlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+        </Single>
+        <List Name="CustomItems" Type="{7d23305a-7bb9-46e6-b58b-01ea5694add1}" />
+        <Single Name="ModuleId" Type="int">-1</Single>
+        <Null Name="IoUpdateTask" />
+        <List Name="AdditionalInterfaces" Type="System.Collections.ArrayList">
+          <Single Type="string">Common.Sercos3.Module.2.120e</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1b8d</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1b8e</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1b92</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1b93</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1b95</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1b96</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1b97</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1b98</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1b9a</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1b9b</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1b9c</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1b9d</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1b9e</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1ba0</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1ba1</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1ba2</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1ba3</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1ba4</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1ba5</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1ba6</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1ba7</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1ba8</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1ba9</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1baa</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1bab</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1bac</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1bad</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1baf</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1bb0</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1bbf</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1bc0</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1bc1</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1bc2</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1f43</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1f8c</Single>
+          <Single Type="string">Common.Sercos3.Module.2.2016</Single>
+          <Single Type="string">Common.Sercos3.Module.2.2017</Single>
+          <Single Type="string">Common.Sercos3.Module.2.20b9</Single>
+          <Single Type="string">Common.Sercos3.Module.2.20da</Single>
+          <Single Type="string">Common.Sercos3.Module.2.22a7</Single>
+          <Single Type="string">Common.Sercos3.Module.2.24c3</Single>
+          <Single Type="string">Common.Sercos3.Module.2.2544</Single>
+          <Single Type="string">Common.Sercos3.Module.2.2545</Single>
+          <Single Type="string">Common.Sercos3.Module.2.256f</Single>
+          <Single Type="string">Common.Sercos3.Module.2.267b</Single>
+          <Single Type="string">Common.Sercos3.Module.2.267d</Single>
+          <Single Type="string">Common.Sercos3.Module.2.267e</Single>
+          <Single Type="string">Common.Sercos3.Module.2.267f</Single>
+          <Single Type="string">Common.Sercos3.Module.2.2680</Single>
+          <Single Type="string">Common.Sercos3.Module.2.a238</Single>
+          <Single Type="string">Common.Sercos3.Module.2.a704</Single>
+          <Single Type="string">Common.Sercos3.Module.2.b0d4</Single>
+          <Single Type="string">Common.Sercos3.Module.2.b0d5</Single>
+          <Single Type="string">Common.Sercos3.Module.2.b0d6</Single>
+          <Single Type="string">Common.Sercos3.Module.2.b0d7</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1fcf</Single>
+          <Single Type="string">Common.Sercos3.Module.2.c5b4</Single>
+          <Single Type="string">Common.Sercos3.Module.2.c5e7</Single>
+          <Single Type="string">Common.Sercos3.Module.2.c5b3</Single>
+          <Single Type="string">Common.Sercos3.Module.2.16f2</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1486</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1488</Single>
+          <Single Type="string">Common.Sercos3.Module.2.16f1</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1466</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1467</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1465</Single>
+          <Single Type="string">Common.Sercos3.Module.2.16f4</Single>
+          <Single Type="string">Common.Sercos3.Module.2.16f3</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1434</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1a1b</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1a1a</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1311</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1a1d</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1a1c</Single>
+          <Single Type="string">Common.Sercos3.Module.2.ffff</Single>
+          <Single Type="string">Common.Sercos3.Module.2.c0e8</Single>
+          <Single Type="string">Common.Sercos3.Module.2.c0ea</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1cde</Single>
+          <Single Type="string">Common.Sercos3.Module.2.b8b5</Single>
+          <Single Type="string">Common.Sercos3.Module.2.cac1</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1f15</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1dbd</Single>
+          <Single Type="string">Common.Sercos3.Module.2.aec8</Single>
+          <Single Type="string">Common.Sercos3.Module.2.a7a4</Single>
+          <Single Type="string">Common.Sercos3.Module.2.bda5</Single>
+          <Single Type="string">Common.Sercos3.Module.2.d205</Single>
+          <Single Type="string">Common.Sercos3.Module.2.2009</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1f16</Single>
+          <Single Type="string">Common.Sercos3.Module.2.2007</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1dbe</Single>
+          <Single Type="string">Common.Sercos3.Module.2.b815</Single>
+          <Single Type="string">Common.Sercos3.Module.2.1dbf</Single>
+          <Single Type="string">Common.Sercos3.Module.2.b419</Single>
+          <Single Type="string">Common.Sercos3.Module.2.bb7c</Single>
+          <Single Type="string">Common.Sercos3.Module.2.a7a6</Single>
+          <Single Type="string">Common.Sercos3.Module.2.cac0</Single>
+          <Single Type="string">Common.Sercos3.Module.2.fffe</Single>
+        </List>
+        <List Name="Constraints" Type="System.Collections.ArrayList" />
+        <Single Name="hideInStatusPage" Type="bool">False</Single>
+        <Single Name="updateAllowed" Type="bool">True</Single>
+        <Single Name="fixedInputAddress" Type="string"></Single>
+        <Single Name="fixedOutputAddress" Type="string"></Single>
+        <Single Name="DownloadParamsDevDescOrder" Type="bool">False</Single>
+        <List Name="AllowOnlyDevices" Type="System.Collections.ArrayList" />
+        <Single Name="InitialStatusFlag" Type="uint">1</Single>
+        <Single Name="UseBlobInitConst" Type="bool">False</Single>
+        <Single Name="AlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+        <Single Name="ConnectorGroup" Type="uint">0</Single>
+        <Array Name="AllowedPages" Type="string" />
+        <Single Name="AlwaysMapping" Type="bool">False</Single>
+        <Single Name="Client" Type="string"></Single>
+        <Single Name="MaxInputSize" Type="uint">0</Single>
+        <Single Name="MaxOutputSize" Type="uint">0</Single>
+        <Single Name="MaxInOutputSize" Type="uint">0</Single>
+        <Single Name="ClientTypeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="ClientConnectorInterface" Type="string"></Single>
+        <Single Name="ClientConnectorId" Type="int">-1</Single>
+        <Single Name="AlwaysMappingDisabled" Type="bool">False</Single>
+      </Single>
+      <Single Type="{850f737d-2abf-45f4-89c1-63ed6b29593d}" Method="IArchivable">
+        <Single Name="VisibleInterfaceName" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
+          <Single Name="Default" Type="string">elau.S3IO</Single>
+        </Single>
+        <Single Name="ConnectorObjectGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="IsExplicit" Type="bool">False</Single>
+        <Single Name="ModuleType" Type="ushort">49292</Single>
+        <Single Name="Interface" Type="string">elau.S3IO</Single>
+        <Single Name="Role" Type="{6827a808-5967-49c4-a827-10f6c446e075}">Parent</Single>
+        <Single Name="ConnectorId" Type="int">3</Single>
+        <Single Name="Hostpath" Type="int">-1</Single>
+        <Single Name="Adapters" Type="{1da2f14a-1c63-4268-9171-3b6869b8ccd6}" Method="IArchivable">
+          <List Name="Adapters" Type="System.Collections.ArrayList">
+            <Single Type="{3f828f0b-c67b-430a-8c93-1e9bc324df64}" Method="IArchivable">
+              <List Name="Modules" Type="System.Collections.ArrayList" />
+              <Single Name="MaxDevices" Type="int">255</Single>
+              <Single Name="SupportPlaceholderObjects" Type="bool">False</Single>
+            </Single>
+          </List>
+        </Single>
+        <Single Name="HostParameterSet" Type="{abc12bfe-e34e-4b2c-a058-42c6e7e03a13}" Method="IArchivable">
+          <List2 Name="Params" />
+          <Single Name="LmGuid" Type="System.Guid">71624220-c7f3-5816-9631-44272c36a5f6</Single>
+          <Null Name="Sections" />
+          <Single Name="InitOnOnlineChange" Type="bool">False</Single>
+          <Single Name="AlwaysMapping" Type="bool">False</Single>
+          <Null Name="EditorName" />
+          <Single Name="AlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+          <Single Name="CreateBitChannels" Type="bool">False</Single>
+        </Single>
+        <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="DriverInfo" Type="{4f958885-8d0a-4b58-83b6-29cfd1c9cfca}" Method="IArchivable">
+          <List Name="RequiredLibs" Type="System.Collections.ArrayList" />
+          <Null Name="RequiredTasks" />
+          <Single Name="NeedsBusCycle" Type="bool">False</Single>
+          <Single Name="BusCycleTask" Type="string"></Single>
+          <Single Name="IoApp" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+          <Single Name="IoAppSet" Type="bool">False</Single>
+          <Array Name="PositionIds" Type="long">rxMAAAAAAACwEwAAAAAAALETAAAAAAAA</Array>
+          <Single Name="UseSlowestTask" Type="bool">False</Single>
+          <Single Name="NeedsBusCycleBeforeRead" Type="bool">False</Single>
+          <Single Name="GenerateForceVariables" Type="bool">False</Single>
+          <Single Name="EnableDiagnosis" Type="bool">False</Single>
+          <Single Name="AdditionalParameterSetting" Type="uint">0</Single>
+          <Single Name="ShowWarningsAsErrors" Type="bool">False</Single>
+          <Single Name="DiagnosisCheckboxMode" Type="{96a7290c-b036-44e1-a965-c279cddf134b}">Enabled</Single>
+          <Single Name="SkipOverlapCheck" Type="bool">False</Single>
+          <Single Name="SymbolicAccessMode" Type="{866ccdec-84a7-4590-aeab-383c7bd79437}">Disabled</Single>
+          <Single Name="DeviceScanSupported" Type="bool">False</Single>
+          <Single Name="DeviceNominateSupported" Type="bool">False</Single>
+          <Single Name="DeviceIdentifySupported" Type="bool">False</Single>
+          <Single Name="DeviceUploadDescriptionSupported" Type="bool">False</Single>
+          <Single Name="UpdateIOsInStop" Type="bool">False</Single>
+          <Single Name="StopResetBehaviourSetting" Type="{f333ad6d-dc68-4baa-a3a3-20be74eb2e18}">KeepCurrentValues</Single>
+          <Single Name="StopResetBehaviourUserProgram" Type="string"></Single>
+          <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+          <Single Name="PlcAlwaysMapping" Type="bool">False</Single>
+          <Single Name="PlCAlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+        </Single>
+        <List Name="CustomItems" Type="{7d23305a-7bb9-46e6-b58b-01ea5694add1}" />
+        <Single Name="ModuleId" Type="int">-1</Single>
+        <Null Name="IoUpdateTask" />
+        <List Name="AdditionalInterfaces" Type="System.Collections.ArrayList" />
+        <List Name="Constraints" Type="System.Collections.ArrayList" />
+        <Single Name="hideInStatusPage" Type="bool">False</Single>
+        <Single Name="updateAllowed" Type="bool">True</Single>
+        <Single Name="fixedInputAddress" Type="string"></Single>
+        <Single Name="fixedOutputAddress" Type="string"></Single>
+        <Single Name="DownloadParamsDevDescOrder" Type="bool">False</Single>
+        <List Name="AllowOnlyDevices" Type="System.Collections.ArrayList" />
+        <Single Name="InitialStatusFlag" Type="uint">1</Single>
+        <Single Name="UseBlobInitConst" Type="bool">False</Single>
+        <Single Name="AlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+        <Single Name="ConnectorGroup" Type="uint">0</Single>
+        <Array Name="AllowedPages" Type="string" />
+        <Single Name="AlwaysMapping" Type="bool">False</Single>
+        <Single Name="Client" Type="string"></Single>
+        <Single Name="MaxInputSize" Type="uint">0</Single>
+        <Single Name="MaxOutputSize" Type="uint">0</Single>
+        <Single Name="MaxInOutputSize" Type="uint">0</Single>
+        <Single Name="ClientTypeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="ClientConnectorInterface" Type="string"></Single>
+        <Single Name="ClientConnectorId" Type="int">-1</Single>
+        <Single Name="AlwaysMappingDisabled" Type="bool">False</Single>
+      </Single>
+    </List>
+  </Single>
+  <Single Name="Attributes" Type="{1fdbedd8-b518-4ebd-99df-805f2f77c071}" Method="IArchivable">
+    <Dictionary Type="System.Collections.Hashtable" Name="Attributes" />
+  </Single>
+  <Single Name="CommunicationSettings" Type="{58f2b04d-505d-4589-9fcf-0ec83491f9b2}" Method="IArchivable">
+    <Single Name="SaveLocally" Type="bool">False</Single>
+    <Single Name="CommunicationSettingFilter" Type="int">1</Single>
+    <Single Name="CommunicationSettingSorting" Type="int">0</Single>
+    <Single Name="TrackingMode" Type="int">5</Single>
+    <Single Name="GatewayGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+    <Null Name="Address" />
+    <Single Name="PromptAtLogin" Type="bool">False</Single>
+    <Single Name="SimulationMode" Type="bool">False</Single>
+    <Single Name="SecureOnlineMode" Type="bool">False</Single>
+    <Single Name="SecureOnlineModeExplicitelySet" Type="bool">False</Single>
+    <Single Name="Name" Type="string"></Single>
+    <Single Name="MonitoringIntervalMsec" Type="int">200</Single>
+    <Null Name="ScanInformation" />
+    <Single Name="IsCommunicationEncrypted" Type="bool">False</Single>
+    <Single Name="IsDefaultNameTrackingFromScanActive" Type="bool">False</Single>
+  </Single>
+  <Single Name="IoProviderBase" Type="{848f25ec-eecf-4290-8329-7f6500fd2e0f}" Method="IArchivable">
+    <Array Name="UserBaseAddress" Type="string">
+      <Null />
+      <Null />
+      <Null />
+    </Array>
+  </Single>
+  <Single Name="GuidBusCycleTask" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+  <Single Name="DriverInfo" Type="{4f958885-8d0a-4b58-83b6-29cfd1c9cfca}" Method="IArchivable">
+    <List Name="RequiredLibs" Type="System.Collections.ArrayList" />
+    <Null Name="RequiredTasks" />
+    <Single Name="NeedsBusCycle" Type="bool">False</Single>
+    <Single Name="BusCycleTask" Type="string"></Single>
+    <Single Name="IoApp" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+    <Single Name="IoAppSet" Type="bool">False</Single>
+    <Array Name="PositionIds" Type="long">XBMAAAAAAABdEwAAAAAAAF4TAAAAAAAA</Array>
+    <Single Name="UseSlowestTask" Type="bool">False</Single>
+    <Single Name="NeedsBusCycleBeforeRead" Type="bool">False</Single>
+    <Single Name="GenerateForceVariables" Type="bool">False</Single>
+    <Single Name="EnableDiagnosis" Type="bool">False</Single>
+    <Single Name="AdditionalParameterSetting" Type="uint">0</Single>
+    <Single Name="ShowWarningsAsErrors" Type="bool">False</Single>
+    <Single Name="DiagnosisCheckboxMode" Type="{96a7290c-b036-44e1-a965-c279cddf134b}">Enabled</Single>
+    <Single Name="SkipOverlapCheck" Type="bool">False</Single>
+    <Single Name="SymbolicAccessMode" Type="{866ccdec-84a7-4590-aeab-383c7bd79437}">Disabled</Single>
+    <Single Name="DeviceScanSupported" Type="bool">False</Single>
+    <Single Name="DeviceNominateSupported" Type="bool">False</Single>
+    <Single Name="DeviceIdentifySupported" Type="bool">False</Single>
+    <Single Name="DeviceUploadDescriptionSupported" Type="bool">False</Single>
+    <Single Name="UpdateIOsInStop" Type="bool">False</Single>
+    <Single Name="StopResetBehaviourSetting" Type="{f333ad6d-dc68-4baa-a3a3-20be74eb2e18}">KeepCurrentValues</Single>
+    <Single Name="StopResetBehaviourUserProgram" Type="string"></Single>
+    <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+    <Single Name="PlcAlwaysMapping" Type="bool">False</Single>
+    <Single Name="PlCAlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
+  </Single>
+  <List Name="CustomItems" Type="{7d23305a-7bb9-46e6-b58b-01ea5694add1}" />
+  <Single Name="IoConfigGlobalsGuid" Type="System.Guid">270be1c9-0b81-56ce-a49f-c9f998f0116f</Single>
+  <Single Name="IoConfigGlobalsMappingGuid" Type="System.Guid">4f6510ae-8878-5d11-b017-22be725c101c</Single>
+  <Single Name="IoConfigVarConfigGuid" Type="System.Guid">1c10ee95-ed8a-5beb-8a99-1465a3cb7287</Single>
+  <Single Name="IoConfigErrorPouGuid" Type="System.Guid">4cc0abcd-26f1-507d-8a1d-eea6b452e268</Single>
+  <Single Name="ModuleId" Type="int">-1</Single>
+  <Null Name="IoUpdateTask" />
+  <Array Name="FunctionalChildren" Type="System.Guid" />
+  <Null Name="UserManagement" />
+  <Null Name="RightsManagement" />
+  <Single Name="showParamsInDevDescOrder" Type="bool">False</Single>
+  <Single Name="fixedInputAddress" Type="string"></Single>
+  <Single Name="fixedOutputAddress" Type="string"></Single>
+  <Single Name="HostObjectGuid" Type="System.Guid">1d1d47c7-91c6-4215-b551-a213c2aab65d</Single>
+  <Single Name="DownloadParamsDevDescOrder" Type="bool">False</Single>
+  <Single Name="CreateBitChannels" Type="bool">False</Single>
+  <Null Name="AdditionalStringTable" />
+  <Null Name="OnlineHelpUrl" />
+  <Single Name="InteractiveLoginMode" Type="int">-1</Single>
+  <Single Name="UseDeviceApplicationStructure" Type="bool">False</Single>
+  <Single Name="AllowSymbolicVarAccessInSyncWithIecCycle" Type="bool">False</Single>
+  <Single Name="LogicalDeviceList" Type="{ec1f8a3a-98c6-404c-883e-ce9e54b42542}" Method="IArchivable">
+    <List Name="InnerList" Type="System.Collections.ArrayList" />
+  </Single>
+  <Single Name="LogicalLanguageModelPositionId" Type="long">-1</Single>
+  <List Name="SupportedLogicalBusSystems" Type="System.Collections.ArrayList" />
+  <Single Name="MappingPossible" Type="bool">False</Single>
+  <Single Name="HidePropertiesDialog" Type="bool">False</Single>
+  <Null Name="PlaceholderResolution" />
+  <Null Name="RedirectedPlaceholderResolution" />
+</Single>

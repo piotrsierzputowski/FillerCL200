@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "b8b1f875-beb0-4703-b3ac-29d5e34dbdc7",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE LAMPS_PACKML :
+STRUCT
+	state 		: LAMPS_PACKML_STATE;
+	param 		: LAMPS_PACKML_PARAM;
+	drive		: FB_LAMPS_PACKML;
+END_STRUCT
+END_TYPE

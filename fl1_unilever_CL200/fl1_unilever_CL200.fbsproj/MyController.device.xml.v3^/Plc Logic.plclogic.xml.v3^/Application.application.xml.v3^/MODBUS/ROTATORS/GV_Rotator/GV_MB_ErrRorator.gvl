@@ -1,0 +1,69 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "8308165b-159a-44ff-a92b-b8bf0fa2e4d6",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+(* MODBUS *)
+(* ######################################################################################### *)
+	R45003 		AT 		%MW5002:WORD;
+	wMBErrRot0 								AT  %MW5002 : WORD;
+	xMBErr_RotatorGlobal							: BOOL;
+	xMBErr_Rotator1AxisError						: BOOL;
+	xMBErr_Rotator1TimeoutError						: BOOL;	
+	xMBErr_Rotator1TorqueError						: BOOL;
+	xMBErr_Rotator2AxisError						: BOOL;
+	xMBErr_Rotator2TimeoutError						: BOOL;	
+	xMBErr_Rotator2TorqueError						: BOOL;
+	xMBErr_Rotator3AxisError						: BOOL;
+	xMBErr_Rotator3TimeoutError						: BOOL;	
+	xMBErr_Rotator3TorqueError						: BOOL;
+	xMBErr_Rotator4AxisError						: BOOL;
+	xMBErr_Rotator4TimeoutError						: BOOL;	
+	xMBErr_Rotator4TorqueError						: BOOL;
+	xMBErr_Rotator12VacuumPumpFault					: BOOL;
+	xMBErr_Rotator34VacuumPumpFault					: BOOL;
+	
+
+(* ######################################################################################### *)
+	R45004 		AT 		%MW5003:WORD;
+	wMBErrRot1 								AT  %MW5003 : WORD;
+	
+	xMBErr_RotatorCameraMotorAdj					: BOOL;
+	xMBErr_RotatorCamMotorAdjMissPwr				: BOOL;
+	xMBErr_Rotator1VacumSensor 						: BOOL;
+	xMBErr_Rotator2VacumSensor 						: BOOL;
+	xMBErr_Rotator3VacumSensor 						: BOOL;
+	xMBErr_Rotator4VacumSensor 						: BOOL;
+	xMBErr_RotatorCameraErr							: BOOL;
+	xMBErr_RotatorNoProduct							: BOOL;
+	
+
+(* ######################################################################################### *)
+	R45085		AT		%MW5084:WORD;
+	R45095		AT		%MW5094:WORD;
+	wErrRot1_CLR 		AT %MW5084 : WORD;
+	wErrRot1_SET 		AT %MW5094 : WORD;
+
+
+(* ######################################################################################### *)
+	R45084		AT		%MW5083:WORD;
+	R45094		AT		%MW5093:WORD;
+	wErrRot0_CLR 		AT %MW5083 : WORD;
+	wErrRot0_SET 		AT %MW5093 : WORD;
+
+
+(* ######################################################################################### *)
+(* ######################################################################################### *)
+(* ######################################################################################### *)
+
+	
+END_VAR

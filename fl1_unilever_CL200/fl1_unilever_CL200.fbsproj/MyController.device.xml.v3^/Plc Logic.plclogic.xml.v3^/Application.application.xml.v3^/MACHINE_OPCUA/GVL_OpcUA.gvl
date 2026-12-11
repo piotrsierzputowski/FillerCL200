@@ -1,0 +1,19 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "1ea95fe7-7ea9-4b94-a74c-cb8df6d73eae",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	opcUA_machine	: OPCUA_MACHINE;
+	opcUA_safety	: OPCUA_SAFETY;
+	
+	opcUA_test		: DINT;
+END_VAR

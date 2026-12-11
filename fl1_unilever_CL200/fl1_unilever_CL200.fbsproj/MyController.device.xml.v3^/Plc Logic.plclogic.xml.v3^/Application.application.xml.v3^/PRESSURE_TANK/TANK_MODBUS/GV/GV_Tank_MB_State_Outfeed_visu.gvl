@@ -1,0 +1,40 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "60c33133-301c-4a43-a1d1-f42ee381e95e",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	(* MODBUS *)
+(* ######################################################################################### *)
+
+FL_Pressure					AT	%MW19000: WORD;
+FL_Volume					AT	%MW19001: WORD;
+FL_Valves1					AT	%MW19002: WORD;
+FL_Nozzles1					AT	%MW19003: WORD;
+FL_Nozzles2					AT	%MW19004: WORD;
+FL_Valves2					AT	%MW19005: WORD;
+FL_cleaningstep				AT	%MW19006: WORD;
+FL_connectionCleaning_step	AT	%MW19007: WORD;
+FL_tank_cleaning_step		AT	%MW19008: WORD;
+FL_nozzles_cleaning_step	AT	%MW19009: WORD;
+FL_blowing_step				AT	%MW19010: WORD;
+FL_CIP_remaining_time		AT	%MW19011: WORD;
+FL_CIP_actual_stage			AT	%MW19012: WORD;
+FL_CIP_signals				AT	%MW19013: WORD;
+FL_CIP_total_stage_time		AT	%MW19014: WORD;
+FL_CIP_actual_state			AT	%MW19015: WORD;
+FL_OilFlush_HoldTimer		AT	%MW19016: WORD;
+(* ######################################################################################### *)
+
+
+(* ######################################################################################### *)
+	
+END_VAR

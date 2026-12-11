@@ -1,0 +1,78 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "673c3c88-4a32-4cd3-b4fe-2b6312990394",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE MACHINE_CONFIG :
+STRUCT
+	safetySim			: BOOL;	
+	festoEn				: BOOL;
+	burkertEn			: BOOL;
+
+	iNozzleNumbers		: INT;
+	axisC1En			: BOOL;
+	axisN1En			: BOOL;
+	axisP1En			: BOOL;
+	axisF1En			: BOOL;
+	axisMB1En			: BOOL;
+	axisMB2En			: BOOL;
+	capperPusherEn		: BOOL;
+	capperEn			: BOOL;
+	
+	axisN1Home			: BOOL;
+	axisP1Home			: BOOL;
+	
+	
+	airCheckEn			: BOOL;
+	trayCheckEn			: BOOL;
+	nozzleBarierEn		: BOOL;
+	
+	paxChangerEn		: BOOL;
+	fp60ModeEn			: BOOL;
+	mc12ModeEn			: BOOL;
+	
+		
+	xATVConveyorInput1			: BOOL;
+	xATVConveyorInput2			: BOOL;
+	xATVConveyorVerif			: BOOL;
+	xATVConveyorBack			: BOOL;
+	xATVPushMotor				: BOOL;
+	xATVPackagePutConveyor		: BOOL;
+	xATVConveyorLabeller		: BOOL;
+	xATVConveyorReject			: BOOL;
+	xATVInputTable				: BOOL;
+	xATVConveyorInput			: BOOL;
+	xATVrotatorVacumPump		: BOOL;
+	
+	
+	packML						: BOOL;
+	
+	capperStart					: BOOL;
+	cdpStart					: BOOL;
+	capperStop					: BOOL;
+	cdpStop						: BOOL;
+	
+	startFromCdp				: BOOL;
+	startFromCapper				: BOOL;
+	
+	fp60Mode					: BOOL;
+	
+	containerEn					: BOOL;
+	centerDownDuringHMove		: BOOL;
+	
+	uiMachineNr					: UINT;
+	
+	factorySim					: BOOL;
+	
+	nozzlesPos_Clean			: REAL;
+	enableValveT				: BOOL;
+END_STRUCT
+END_TYPE

@@ -1,0 +1,142 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "3f7a8f7b-23a0-485b-a164-b5f5290aed5f",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+VAR_GLOBAL
+
+EmulationEnabled					: BOOL;
+
+xOut_A_MainInletValve				: BOOL;	
+xIn_A_MainInletValveOpen			: BOOL;	
+xIn_A_MainInletValveClose			: BOOL;	
+
+xOut_D_InletDrainValve				: BOOL;	
+xIn_D_InletDrainValveOpen			: BOOL;	
+xIn_D_InletDrainValveClose			: BOOL;	
+
+xOut_F_TankDrainValve				: BOOL;				
+xIn_F_TankDrainValveOpen			: BOOL;	//FL1-B1811		
+xIn_F_TankDrainValveClose			: BOOL;	//FL1-B1812
+
+xOut_H_SprayballValve				: BOOL;			
+xIn_H_SprayballValveOpen			: BOOL;	//FL1-B1809	
+xIn_H_SprayballValveClose			: BOOL;	//FL1-B1810
+
+xOut_I_SprayballValve				: BOOL;			
+xIn_I_SprayballValveOpen			: BOOL;	//FL1-B1809	
+xIn_I_SprayballValveClose			: BOOL;	//FL1-B1810
+
+xOut_T_CIP_Valve					: BOOL;	
+xIn_T_CIP_ValveOpen					: BOOL;	
+xIn_T_CIP_ValveClose				: BOOL;	
+
+xOut_N_ManifoldValve				: BOOL;	
+xIn_N_ManifoldValveOpen				: BOOL;	
+xIn_N_ManifoldValveClose			: BOOL;	
+                        			
+xOut_O_ManifoldValve				: BOOL;	
+xIn_O_ManifoldValveOpen				: BOOL;	
+xIn_O_ManifoldValveClose			: BOOL;	
+                        			
+xOut_P_ManifoldValve				: BOOL;	
+xIn_P_ManifoldValveOpen				: BOOL;	
+xIn_P_ManifoldValveClose			: BOOL;	
+                        			
+xOut_R_ManifoldValve				: BOOL;	
+xIn_R_ManifoldValveOpen				: BOOL;	
+xIn_R_ManifoldValveClose			: BOOL;	
+                        			
+xOut_S_ManifoldValve				: BOOL;	
+xIn_S_ManifoldValveOpen				: BOOL;	
+xIn_S_ManifoldValveClose			: BOOL;	
+
+xOut_J1_CollectorDrainValve			: BOOL;
+xOut_J1_CollectorDrainValveOpen		: BOOL;
+xOut_J1_CollectorDrainValveClose	: BOOL;
+
+xOut_J2_CollectorDrainValve			: BOOL;
+xOut_J2_CollectorDrainValveOpen		: BOOL;
+xOut_J2_CollectorDrainValveClose	: BOOL;
+
+xOut_J_CleaningManifoldValve		: BOOL;	
+xIn_J_ManifoldValveOpen				: BOOL;	
+xIn_J_ManifoldValveClose			: BOOL;	
+
+xOut_L_samplingValve				: BOOL;	
+
+
+iIn_PressureMeasureBuffertank		: INT;	//FL1-B1801
+iIn_VolumeMeasureBuffertank			: INT;	//FL1-B1802	
+iOut_PressureMeasureBuffertank		: INT;
+
+
+xOut_M_AirReleaseValve				: INT;	//FL1-Y1701
+xOut_K_cleaningValve				: BOOL;	//FL1-Y1710
+xOut_AirpressureFeedingBuffertank	: BOOL;	//FL1-Y1720
+
+                           	
+ 
+xOut_Nozzle								: ARRAY[1..32] OF BOOL;
+xIn_NozzlePresent						: ARRAY[1..32] OF BOOL;
+        
+                        	
+xIn_VericalDrive_PositionZeroSenosr		: BOOL;	
+xIn_VericalDrive_VerticalBrake1			: BOOL;	
+xIn_VericalDrive_VerticalBrake2			: BOOL;	
+xIn_VericalDrive_VerticalBrake3			: BOOL;	
+xIn_VericalDrive_VerticalBrake4			: BOOL;	
+                                	
+xIn_HorizontalDrive_PositionZeroSenosr	: BOOL;	
+xIn_HorizontalDrive_VerticalBrake1		: BOOL;	
+xIn_HorizontalDrive_VerticalBrake2		: BOOL;	
+                                	
+xOut_CentringDevice						: BOOL;	 
+		
+xIn_CentringDeviceOpen1					: BOOL;
+xIn_CentringDeviceOpen2					: BOOL;
+xIn_CentringDeviceOpen3					: BOOL;
+                          		
+xIn_CentringDeviceClose1				: BOOL;
+xIn_CentringDeviceClose2				: BOOL;
+xIn_CentringDeviceClose3				: BOOL;
+                                                           
+xOut_Tray								: BOOL;	 	
+                    		
+xIn_TrayOpen1							: BOOL;
+xIn_TrayOpen2							: BOOL;
+xIn_TrayOpen3							: BOOL;
+xIn_TrayOpen4							: BOOL;
+xIn_TrayOpen5							: BOOL;
+xIn_TrayOpen6							: BOOL;
+    	            		
+xIn_NozzleBarier1						: BOOL;	 
+xIn_NozzleBarier2						: BOOL;	 
+                 		                
+xIn_NozzleBarier3						: BOOL;	 
+xIn_NozzleBarier4						: BOOL;	            
+                    			
+xOut_FL1_LampGreen						: BOOL;
+xOut_FL1_LampWhite						: BOOL;
+xOut_FL1_LampRed						: BOOL;
+xOut_FL1_LampBlue						: BOOL;
+
+xOut_FL2_LampGreen						: BOOL;
+xOut_FL2_LampWhite						: BOOL;
+xOut_FL2_LampRed						: BOOL;
+xOut_FL2_LampBlue						: BOOL;
+
+xIn_MainAirPressureSensor				: BOOL;
+xIn_Tank1AirPressureSensor				: BOOL;
+xIn_Tank2AirPressureSensor				: BOOL;
+
+END_VAR

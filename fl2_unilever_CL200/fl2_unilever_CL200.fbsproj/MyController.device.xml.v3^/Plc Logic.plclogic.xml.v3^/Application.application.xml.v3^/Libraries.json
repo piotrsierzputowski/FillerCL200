@@ -1,0 +1,732 @@
+{
+  "references": {
+    "CANbus": {
+      "$type": "ManagedLibrary",
+      "libraryId": "CANbus, 3.5.17.0 (3S - Smart Software Solutions GmbH)",
+      "allowUnqualifiedAccess": true
+    },
+    "CPXAP_EtherNetIP_Lib": {
+      "$type": "Placeholder",
+      "placeholder": "CXP_AP_EIP",
+      "defaultResolution": "Festo_CPX_AP_EIP, * (Festo)",
+      "allowUnqualifiedAccess": true
+    },
+    "PackML": {
+      "$type": "ManagedLibrary",
+      "libraryId": "PackML, 1.5.0.0 (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    },
+    "S3M": {
+      "$type": "Placeholder",
+      "placeholder": "SercosMaster",
+      "defaultResolution": "SercosMaster, * (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    },
+    "SE_EMail": {
+      "$type": "ManagedLibrary",
+      "libraryId": "EMailHandling, 2.2.0.0 (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    },
+    "SE_IRS": {
+      "$type": "ManagedLibrary",
+      "libraryId": "IecRtsServices, 1.0.5.0 (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    },
+    "SE_OPC": {
+      "$type": "ManagedLibrary",
+      "libraryId": "OpcUaHandling, 2.5.11.0 (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    },
+    "SE_TBX": {
+      "$type": "Placeholder",
+      "placeholder": "SE_Toolbox",
+      "defaultResolution": "Toolbox, * (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    },
+    "SERC": {
+      "$type": "ManagedLibrary",
+      "libraryId": "SercosCommunication, 1.4.0.0 (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    },
+    "SM3_Basic": {
+      "$type": "Placeholder",
+      "placeholder": "SM3_Basic",
+      "defaultResolution": "SM3_Basic, * (3S - Smart Software Solutions GmbH)",
+      "allowUnqualifiedAccess": true
+    },
+    "SM3_CNC": {
+      "$type": "Placeholder",
+      "placeholder": "SM3_CNC",
+      "defaultResolution": "SM3_CNC, * (3S - Smart Software Solutions GmbH)",
+      "allowUnqualifiedAccess": true
+    },
+    "SPM": {
+      "$type": "ManagedLibrary",
+      "libraryId": "Sercos3PlcOpenMc, 1.4.2.0 (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    },
+    "Standard64": {
+      "$type": "Placeholder",
+      "placeholder": "Standard64",
+      "defaultResolution": "Standard64, * (System)",
+      "allowUnqualifiedAccess": true
+    },
+    "SysTime": {
+      "$type": "ManagedLibrary",
+      "libraryId": "SysTime, 3.5.17.0 (System)",
+      "allowUnqualifiedAccess": true
+    },
+    "TCPUDP": {
+      "$type": "ManagedLibrary",
+      "libraryId": "TcpUdpCommunication, 2.3.6.0 (Schneider Electric)",
+      "allowUnqualifiedAccess": true
+    },
+    "VisuDialogs": {
+      "$type": "Placeholder",
+      "placeholder": "VisuDialogs",
+      "defaultResolution": "VisuDialogs, * (System)",
+      "allowUnqualifiedAccess": true
+    }
+  },
+  "placeholderOverrides": {
+    "Collections": "Collections, 3.5.17.0 (System)",
+    "CXP_AP_EIP": "Festo_CPX_AP_EIP, 2.2.110 (Festo)",
+    "FloatingPointUtils": "FloatingPointUtils, 4.0.0.0 (System)",
+    "Matrix": "Matrix, 4.0.0.0 (CODESYS)",
+    "MemoryBlockManager": "Memory Block Manager, 3.5.18.0 (3S - Smart Software Solutions GmbH)",
+    "RSMUtility": "RSM Utility, 3.5.19.30 (3S - Smart Software Solutions GmbH)",
+    "SE_Toolbox": "Toolbox, 3.1.0.0 (Schneider Electric)",
+    "Standard": "Standard, 3.5.18.0 (System)",
+    "Standard64": "Standard64, 3.5.20.0 (System)",
+    "System_VisuElem3DPath": "VisuElem3DPath, 4.7.0.0 (System)",
+    "System_VisuElemBase": "VisuElemBase, 4.10.0.0 (System)",
+    "System_VisuElemCamDisplayer": "VisuElemCamDisplayer, 4.7.0.0 (System)",
+    "System_VisuElemMeter": "VisuElemMeter, 4.10.0.0 (System)",
+    "System_VisuElems": "VisuElems, 4.10.0.0 (System)",
+    "System_VisuElemsAlarm": "VisuElemsAlarm, 4.10.0.0 (System)",
+    "System_VisuElemsDateTime": "VisuElemsDateTime, 4.9.0.0 (System)",
+    "System_VisuElemsSpecialControls": "VisuElemsSpecialControls, 4.7.0.0 (System)",
+    "System_VisuElemsWinControls": "VisuElemsWinControls, 4.10.0.0 (System)",
+    "System_VisuElemTextEditor": "VisuElemTextEditor, 4.8.0.0 (System)",
+    "System_VisuElemTrace": "VisuElemTrace, 4.10.0.0 (System)",
+    "System_VisuElemXYChart": "VisuElemXYChart, 4.10.0.0 (System)",
+    "System_VisuInputs": "VisuInputs, 4.7.0.0 (System)",
+    "System_VisuNativeControl": "VisuNativeControl, 4.9.0.0 (System)"
+  },
+  "v3Meta": {
+    "objectName": null,
+    "objectGuid": "bed295af-dab0-4f34-8a1b-6a22864d123f",
+    "objectTypeGuid": "adb5cb65-8e1d-4a00-b70a-375ea27582f3",
+    "embeddedObjectTypeGuids": [],
+    "properties": {
+      "Elau.Epas5.LibraryConfiguration.CoDeSysInterface.MappingTableObject": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{c8edade9-a049-4800-a2d4-edc2b2aca694}\" Method=\"IArchivable\"><Array Name=\"LibraryMappings\" Type=\"string\"><Single Type=\"string\">SercosCommunication, 1.4.0.0 (Schneider Electric)</Single><Single Type=\"string\">CommonMotionInterface, 1.4.5.0 (Schneider Electric)</Single><Single Type=\"string\">CommonPouTypes, 1.1.4.0 (Schneider Electric)</Single><Single Type=\"string\">CommonMotionTypes, 1.1.1.0 (Schneider Electric)</Single><Single Type=\"string\">Diagnostic, 1.0.1.0 (Schneider Electric)</Single><Single Type=\"string\">Diagnostic Dictionary, 1.0.9.0 (Schneider Electric)</Single><Single Type=\"string\">Diagnostic Interfaces, 1.0.3.0 (Schneider Electric)</Single><Single Type=\"string\">SercosCommunicationCommonTypes, 1.1.0.0 (Schneider Electric)</Single><Single Type=\"string\">PackML, 1.5.0.0 (Schneider Electric)</Single><Single Type=\"string\">ApplicationLogger2, 1.1.2.0 (Schneider Electric)</Single><Single Type=\"string\">ApplicationLoggerBase, 1.0.10.0 (Schneider Electric)</Single><Single Type=\"string\">TcpUdpCommunication, 2.3.6.0 (Schneider Electric)</Single><Single Type=\"string\">AsyncManager, 1.0.9.0 (Schneider Electric)</Single><Single Type=\"string\">CertificateHandling, 1.3.4.0 (Schneider Electric)</Single><Single Type=\"string\">Toolbox, 3.2.1.0 (Schneider Electric)</Single><Single Type=\"string\">Sercos3PlcOpenMc, 1.4.2.0 (Schneider Electric)</Single><Single Type=\"string\">PD_GlobalDiagnostics, 1.6.0.0 (Schneider Electric)</Single><Single Type=\"string\">PD_PacDriveLib, 1.13.4.0 (Schneider Electric)</Single><Single Type=\"string\">ApplicationLogger, 2.1.1.0 (Schneider Electric)</Single><Single Type=\"string\">Mathematics, 1.1.15.0 (Schneider Electric)</Single><Single Type=\"string\">EMailHandling, 2.2.0.0 (Schneider Electric)</Single><Single Type=\"string\">OpcUaHandling, 2.5.11.0 (Schneider Electric)</Single><Single Type=\"string\">Festo_CPX_AP_EIP, 2.2.110 (Festo)</Single><Single Type=\"string\">EtherNetIP Scanner, 1.0.1.1 (Schneider Electric)</Single><Single Type=\"string\">GMC Independent Interfaces, 1.4.1.0 (Schneider Electric)</Single><Single Type=\"string\">EtherNetIP Explicit Messaging, 1.2.0.0 (Schneider Electric)</Single><Single Type=\"string\">IecRtsServices, 1.0.5.0 (Schneider Electric)</Single><Single Type=\"string\">SE_NetVarUdp, 3.5.16.1 (System)</Single><Single Type=\"string\">PLCopen MC part 1, 2.33.3.0 (Schneider Electric)</Single><Single Type=\"string\">Diagnostic Device Support, 1.0.5.0 (Schneider Electric)</Single><Single Type=\"string\">M262 Encoder, 1.0.1.0 (Schneider Electric)</Single><Single Type=\"string\">TM3 HSC, 1.0.1.0 (Schneider Electric)</Single></Array></Single>"
+    },
+    "subObjects": {}
+  },
+  "libraryParameters": {
+    "#SE_Toolbox": {
+      "GC_UIMAXAVGESMPL": "100"
+    },
+    "#Util": {
+      "IBLOCKSIZE": "22800"
+    },
+    "EMailHandling, 2.1.3.0 (Schneider Electric)": {
+      "GC_TTIMEOUT": "TIME#10m0s0ms",
+      "GC_UDIMAXNUMBEROFATTACHMENTPATHS": "1",
+      "GC_UDIRECEIVEBUFFERSIZE": "1000",
+      "GC_UDIRECIPIENTEMAILSIZE": "200",
+      "GC_UIINBOXSIZE": "10",
+      "GC_UIIPSTRINGSIZE": "15",
+      "GC_XUSECONTROLLERTIME": "FALSE",
+      "GC_XUSETOP": "TRUE",
+      "GC_XUSEUNIQUEID": "TRUE"
+    },
+    "EMailHandling, 2.2.0.0 (Schneider Electric)": {
+      "GC_TTIMEOUT": "TIME#10m0s0ms",
+      "GC_UDIMAXNUMBEROFATTACHMENTPATHS": "1",
+      "GC_UDIRECEIVEBUFFERSIZE": "1000",
+      "GC_UDIRECIPIENTEMAILSIZE": "200",
+      "GC_UIINBOXSIZE": "10",
+      "GC_UIIPSTRINGSIZE": "15",
+      "GC_XUSECONTROLLERTIME": "FALSE",
+      "GC_XUSETOP": "TRUE",
+      "GC_XUSEUNIQUEID": "TRUE"
+    },
+    "OpcUaHandling, 2.2.6.0 (Schneider Electric)": {
+      "GC_UIMAXVARIABLESTIMESTAMPER": "64",
+      "GC_UIMAXVARNAMELENGTHTIMESTAMPER": "80",
+      "MAX_ELEMENTS_ARRAYDIMENSION": "3",
+      "MAX_ELEMENTS_BROWSERESULT": "5",
+      "MAX_ELEMENTS_INDEXRANGE": "4",
+      "MAX_ELEMENTS_MONITORLIST": "10",
+      "MAX_ELEMENTS_NAMESPACES": "20",
+      "MAX_ELEMENTS_NODELIST": "100",
+      "MAX_ELEMENTS_QUEUELIST": "1",
+      "MAX_ELEMENTS_RELATIVEPATH": "5",
+      "TIMEOUT": "TIME#30s0ms"
+    },
+    "OpcUaHandling, 2.3.0.0 (Schneider Electric)": {
+      "GC_UIMAXVARIABLESTIMESTAMPER": "64",
+      "GC_UIMAXVARNAMELENGTHTIMESTAMPER": "80",
+      "MAX_ELEMENTS_ARRAYDIMENSION": "3",
+      "MAX_ELEMENTS_BROWSERESULT": "5",
+      "MAX_ELEMENTS_INDEXRANGE": "4",
+      "MAX_ELEMENTS_MONITORLIST": "10",
+      "MAX_ELEMENTS_NAMESPACES": "20",
+      "MAX_ELEMENTS_NODELIST": "100",
+      "MAX_ELEMENTS_QUEUELIST": "1",
+      "MAX_ELEMENTS_RELATIVEPATH": "5",
+      "TIMEOUT": "TIME#30s0ms"
+    },
+    "OpcUaHandling, 2.5.11.0 (Schneider Electric)": {
+      "GC_UIMAXVARIABLESTIMESTAMPER": "64",
+      "GC_UIMAXVARNAMELENGTHTIMESTAMPER": "80",
+      "MAX_ELEMENTS_ARRAYDIMENSION": "3",
+      "MAX_ELEMENTS_BROWSERESULT": "5",
+      "MAX_ELEMENTS_INDEXRANGE": "4",
+      "MAX_ELEMENTS_MONITORLIST": "10",
+      "MAX_ELEMENTS_NAMESPACES": "20",
+      "MAX_ELEMENTS_NODELIST": "100",
+      "MAX_ELEMENTS_QUEUELIST": "1",
+      "MAX_ELEMENTS_RELATIVEPATH": "5",
+      "TIMEOUT": "TIME#30s0ms"
+    },
+    "PackML, 1.2.4.0 (Schneider Electric)": {
+      "GC_UDIBGCOLORALARMACKNOWLEDGED": "16#AAD7FF",
+      "GC_UDIBGCOLORALARMACTIVE": "16#FFCFCF",
+      "GC_UDIBGCOLORALARMHISTORYUNACKNOWLEDGED": "16#FFFF80",
+      "GC_UDIBGCOLORALARMINACTIVE": "16#FFFF80",
+      "GC_UDIBGCOLORWARNINGACKNOWLEDGED": "16#AAD7FF",
+      "GC_UDIBGCOLORWARNINGACTIVE": "16#FFD29B",
+      "GC_UDIBGCOLORWARNINGINACTIVE": "16#FFFF80",
+      "GC_UIMAXLENGTHOFALARMMESSAGE": "80",
+      "GC_UIMAXLENGTHOFPARAMETERNAME": "80",
+      "GC_UIMAXNUMBEROFALARMS": "100",
+      "GC_UIMAXNUMBEROFMODES": "10",
+      "GC_UIMAXNUMBEROFSTOPREASONS": "100",
+      "GC_UIMAXNUMBEROFWARNINGS": "100",
+      "GC_UINUMBEROFALARMHISTORY": "100",
+      "GC_UINUMBEROFCONSUMEDPRODUCTS": "10",
+      "GC_UINUMBEROFDEFECTIVEPRODUCTS": "10",
+      "GC_UINUMBEROFINGREDIENTPARAMETER": "50",
+      "GC_UINUMBEROFINGREDIENTS": "10",
+      "GC_UINUMBEROFINTERFACE": "2",
+      "GC_UINUMBEROFPARAMETER": "50",
+      "GC_UINUMBEROFPROCESSEDPRODUCTS": "10",
+      "GC_UINUMBEROFPROCESSVARIABLE": "50",
+      "GC_UINUMBEROFPRODUCTS": "3",
+      "GC_UINUMOFADMINPARMETER": "100",
+      "GC_UINUMOFPARAM": "10"
+    },
+    "PackML, 1.5.0.0 (Schneider Electric)": {
+      "GC_UDIBGCOLORALARMACKNOWLEDGED": "16#AAD7FF",
+      "GC_UDIBGCOLORALARMACTIVE": "16#FFCFCF",
+      "GC_UDIBGCOLORALARMHISTORYUNACKNOWLEDGED": "16#FFFF80",
+      "GC_UDIBGCOLORALARMINACTIVE": "16#FFFF80",
+      "GC_UDIBGCOLORWARNINGACKNOWLEDGED": "16#AAD7FF",
+      "GC_UDIBGCOLORWARNINGACTIVE": "16#FFD29B",
+      "GC_UDIBGCOLORWARNINGINACTIVE": "16#FFFF80",
+      "GC_UIMAXLENGTHOFALARMMESSAGE": "80",
+      "GC_UIMAXLENGTHOFPARAMETERNAME": "80",
+      "GC_UIMAXNUMBEROFALARMS": "100",
+      "GC_UIMAXNUMBEROFMODES": "10",
+      "GC_UIMAXNUMBEROFSTOPREASONS": "100",
+      "GC_UIMAXNUMBEROFWARNINGS": "100",
+      "GC_UINUMBEROFALARMHISTORY": "100",
+      "GC_UINUMBEROFCONSUMEDPRODUCTS": "10",
+      "GC_UINUMBEROFDEFECTIVEPRODUCTS": "10",
+      "GC_UINUMBEROFINGREDIENTPARAMETER": "50",
+      "GC_UINUMBEROFINGREDIENTS": "10",
+      "GC_UINUMBEROFINTERFACE": "2",
+      "GC_UINUMBEROFPARAMETER": "50",
+      "GC_UINUMBEROFPROCESSEDPRODUCTS": "10",
+      "GC_UINUMBEROFPROCESSVARIABLE": "50",
+      "GC_UINUMBEROFPRODUCTS": "3",
+      "GC_UINUMOFADMINPARMETER": "100",
+      "GC_UINUMOFPARAM": "10"
+    },
+    "TcpUdpCommunication, 2.2.13.0 (Schneider Electric)": {
+      "GC_SCOUNTRY": "'DE'",
+      "GC_SLOCALITY": "'Marktheidenfeld'",
+      "GC_SORGANIZATION": "'Schneider-Electric'",
+      "GC_SORGANIZATIONUNIT": "'MachineSolutions'",
+      "GC_TIMDNSTIMEOUT": "TIME#10s0ms",
+      "GC_UDITCPSERVERMAXSENDTOALLSIZE": "2000",
+      "GC_UIDNSBUFFERSIZE": "512",
+      "GC_UIDNSNUMBEROFIPS": "1",
+      "GC_UISOCKETMANAGEMENTLISTSIZE": "200",
+      "GC_UITCPSERVERMAXBACKLOG": "5",
+      "GC_UITCPSERVERMAXCONNECTIONS": "30",
+      "GC_ULISTARTTIME": "(DT_TO_ULINT(DATE_AND_TIME#2021-3-1-0:0) * 1000)",
+      "GC_ULIVALIDITYCERTIFICATE": "(((((15 * 365) * 24) * 60) * 60) * 1000)",
+      "GC_XDEBUG": "FALSE"
+    },
+    "TcpUdpCommunication, 2.3.6.0 (Schneider Electric)": {
+      "GC_SCOUNTRY": "'DE'",
+      "GC_SLOCALITY": "'Marktheidenfeld'",
+      "GC_SORGANIZATION": "'Schneider-Electric'",
+      "GC_SORGANIZATIONUNIT": "'MachineSolutions'",
+      "GC_TIMDNSTIMEOUT": "TIME#10s0ms",
+      "GC_UDITCPSERVERMAXSENDTOALLSIZE": "2000",
+      "GC_UIDNSBUFFERSIZE": "512",
+      "GC_UIDNSNUMBEROFIPS": "1",
+      "GC_UISOCKETMANAGEMENTLISTSIZE": "200",
+      "GC_UITCPSERVERMAXBACKLOG": "5",
+      "GC_UITCPSERVERMAXCONNECTIONS": "30",
+      "GC_ULISTARTTIME": "(DT_TO_ULINT(DATE_AND_TIME#2021-3-1-0:0) * 1000)",
+      "GC_ULIVALIDITYCERTIFICATE": "(((((15 * 365) * 24) * 60) * 60) * 1000)",
+      "GC_XDEBUG": "FALSE"
+    }
+  },
+  "v3SystemLibraries": [
+    {
+      "namespace": "BPLog",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "BreakpointLogging",
+        "defaultResolution": "Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "DAL",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "DeviceAbstractionLayer",
+        "defaultResolution": "DeviceAbstractionLayer, 2.16.2.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "DIA",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "DeviceIntegrationAxis",
+        "defaultResolution": "DeviceIntegrationAxis, 2.6.2.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "DIC",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "DeviceIntegrationCommon",
+        "defaultResolution": "DeviceIntegrationCommon, 2.4.7.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "DIM",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "DeviceIntegrationMotion",
+        "defaultResolution": "DeviceIntegrationMotion, 2.8.2.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "DIS",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "DeviceIntegrationSercos",
+        "defaultResolution": "DeviceIntegrationSercos, 2.1.9.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "DMF",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "DeviceMotionFunctions",
+        "defaultResolution": "DeviceMotionFunctions, 2.3.3.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "DMFI",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "DeviceMotionFunctionsInterface",
+        "defaultResolution": "DeviceMotionFunctionsInterface, 2.6.3.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "EIPRA",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "EtherNetIP Remote Adapter",
+        "defaultResolution": "EtherNetIP Remote Adapter, 1.2.1.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "EIPSC",
+      "libraryReference": {
+        "$type": "ManagedLibrary",
+        "libraryId": "EtherNetIP Scanner, 1.0.1.1 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "EIPXM",
+      "libraryReference": {
+        "$type": "ManagedLibrary",
+        "libraryId": "EtherNetIP Explicit Messaging, 1.2.0.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "IecVarAccessLibrary",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "IecVarAccess",
+        "defaultResolution": "IecVarAccess, 3.3.1.20 (System)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "IoDrvIoBusTM3",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "IoDrvIoBusTm3",
+        "defaultResolution": "IoDrvIoBusTM3, 1.2.1.1 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "IoStandard",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "IoStandard",
+        "defaultResolution": "IoStandard, 3.5.17.0 (System)",
+        "allowUnqualifiedAccess": true,
+        "linkAllContent": true
+      }
+    },
+    {
+      "namespace": "LXM32SD",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "LXM32SDevice",
+        "defaultResolution": "LXM32SDevice, 2.4.10.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "M262_ME",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "M262MotionExtension",
+        "defaultResolution": "M262MotionExtension, 2.1.9.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "MOIN",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "MotionInterface",
+        "defaultResolution": "MotionInterface, 2.39.10.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "NetVarUdp",
+      "libraryReference": {
+        "$type": "ManagedLibrary",
+        "libraryId": "SE_NetVarUdp, 3.5.16.1 (System)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "PLCO",
+      "libraryReference": {
+        "$type": "ManagedLibrary",
+        "libraryId": "PLCopen MC part 1, 2.33.3.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "SE_SCNDIAG",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "ScannerDiagnostic",
+        "defaultResolution": "Scanner Diagnostic, 1.0.2.1 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "SEC",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "SE_PLCSystem",
+        "defaultResolution": "M262 PLCSystem, 1.0.3.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "SEC_DIAG_DEVS",
+      "libraryReference": {
+        "$type": "ManagedLibrary",
+        "libraryId": "Diagnostic Device Support, 1.0.5.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "SEC_RELOC",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "SE_RelocationTable",
+        "defaultResolution": "Relocation Table, 1.0.3.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "SEC_SLSYS",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "SerialLineSystem",
+        "defaultResolution": "SerialLineSystem, 1.0.2.1 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "SEC_TM3HSC",
+      "libraryReference": {
+        "$type": "ManagedLibrary",
+        "libraryId": "TM3 HSC, 1.0.1.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "SEC_TM3SYS",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "TM3System",
+        "defaultResolution": "TM3System, 1.0.2.2 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "SEDL",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "SE_DataLogging",
+        "defaultResolution": "DataLogging, * (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "SEN",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "SE_PLCCommunication",
+        "defaultResolution": "PLCCommunication, 1.0.5.5 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "SMD",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "SercosMasterDevice",
+        "defaultResolution": "SercosMasterDevice, 2.1.4.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "Standard",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "Standard",
+        "defaultResolution": "Standard, 3.5.18.0 (System)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "SystemConfigurationItf",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "SystemConfigurationItf",
+        "defaultResolution": "SystemConfigurationItfPcrt, 2.2.2.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "TM5D",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "TM5Device",
+        "defaultResolution": "TM5Device, 2.2.4.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "TM5PacDriveCompatibility",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "TM5PacDriveCompatibility",
+        "defaultResolution": "TM5PacDriveCompatibility, 2.1.2.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "TMS",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "TMSSystem",
+        "defaultResolution": "TMSSystem, 1.0.2.1 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "UFB",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "UserFunctionsBase",
+        "defaultResolution": "UserFunctionsBase, 2.2.1.0 (Schneider Electric)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "Util",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "Util",
+        "defaultResolution": "Util, 3.5.21.0 (System)",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElem3DPath",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElem3DPath",
+        "defaultResolution": "VisuElem3DPath, 4.7.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemCamDisplayer",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemCamDisplayer",
+        "defaultResolution": "VisuElemCamDisplayer, 4.7.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemMeter",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemMeter",
+        "defaultResolution": "VisuElemMeter, 4.10.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElems",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElems",
+        "defaultResolution": "VisuElems, 4.10.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemsAlarm",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemsAlarm",
+        "defaultResolution": "VisuElemsAlarm, 4.10.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemsDateTime",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemsDateTime",
+        "defaultResolution": "VisuElemsDateTime, 4.9.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemsSpecialControls",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemsSpecialControls",
+        "defaultResolution": "VisuElemsSpecialControls, 4.7.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemsWinControls",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemsWinControls",
+        "defaultResolution": "VisuElemsWinControls, 4.10.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemTextEditor",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemTextEditor",
+        "defaultResolution": "VisuElemTextEditor, 4.8.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemTrace",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemTrace",
+        "defaultResolution": "VisuElemTrace, 4.10.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuElemXYChart",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuElemXYChart",
+        "defaultResolution": "VisuElemXYChart, 4.10.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuInputs",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuInputs",
+        "defaultResolution": "VisuInputs, 4.7.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    },
+    {
+      "namespace": "VisuNativeControl",
+      "libraryReference": {
+        "$type": "Placeholder",
+        "placeholder": "System_VisuNativeControl",
+        "defaultResolution": "VisuNativeControl, 4.9.0.0 (System)",
+        "resolverGuid": "2717eb6a-dd07-4c66-8d8d-cacebd7b18ae",
+        "allowUnqualifiedAccess": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "c9c1d9f4-4ebb-4391-b9f2-3d67e9c9b17c",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PML_EquipmentInterlockBasicType :
+STRUCT
+	Blocked : BOOL; (*This bit indicates that a downstream system is not able to accept product*)
+	Starved : BOOL; (*This bit indicates that an upstream system is not able to supply product*)
+END_STRUCT
+END_TYPE

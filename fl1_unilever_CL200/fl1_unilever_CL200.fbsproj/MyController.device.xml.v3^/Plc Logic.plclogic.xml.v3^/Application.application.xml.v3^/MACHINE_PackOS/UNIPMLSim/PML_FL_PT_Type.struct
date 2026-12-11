@@ -1,0 +1,21 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "6db85184-0a8f-4f1e-8548-a5921023a0a2",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PML_FL_PT_Type :
+STRUCT
+		//Command : PMLcType;
+		//Status 	: PMLsType;
+		//Admin 	: PMLaType;
+		Status		: PMLsFiller;
+END_STRUCT
+END_TYPE

@@ -1,0 +1,19 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "fe902b60-0f4e-45e3-9d6a-4922dd91ac8a",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE ST_StationDataInterface :
+STRUCT
+	StationIn 	: ST_SDI_StationIn;
+	StationOut 	: ST_SDI_StationOut;
+END_STRUCT
+END_TYPE

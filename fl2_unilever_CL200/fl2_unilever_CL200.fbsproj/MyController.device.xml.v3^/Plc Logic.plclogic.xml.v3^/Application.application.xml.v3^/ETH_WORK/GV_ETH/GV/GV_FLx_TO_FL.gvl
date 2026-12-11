@@ -1,0 +1,23 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "c48c52a6-3b78-47f2-99ac-3a34786410d3",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	ETH_OtherFL_ClnVentActive	: BOOL;
+	ETH_PDPToFl_estopStatus		: BOOL; 
+	ETH_PDPToFl_guardStatus		: BOOL;
+	ETH_PDPToFl_SafetyOff		: BOOL;
+	fl_production				: BOOL;
+	mainAirValve_tank			: BOOL;
+	MainValveAirPressureSensor	: BOOL;
+	ETH_PDPToFl_HH_TankLevSensor:BOOL;
+END_VAR

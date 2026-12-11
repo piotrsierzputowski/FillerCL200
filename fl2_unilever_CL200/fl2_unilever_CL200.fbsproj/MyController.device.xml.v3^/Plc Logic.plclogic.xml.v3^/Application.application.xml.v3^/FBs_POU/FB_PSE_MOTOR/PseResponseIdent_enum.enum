@@ -1,0 +1,24 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "20cf07ca-aba1-4080-8cc0-1c33a3c01ce5",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PseResponseIdent_enum :
+(
+	NO_RESPONSE 					:= 0, (*No response*)
+	TRANSFER_PARAM_WORD 			:= 1, (*Transfer parameter value (WORD)*)
+	TRANSFER_PARAM_DWORD 			:= 2, (*Transfer parameter value (DWORD)*)
+	TRANSF_PARAM_ARRAY_WORD 		:= 4, (*Transfer parameter value (array, WORD)*)
+	TRANSF_PARAM_ARRAY_DWORD 		:= 5, (*Transfer parameter value (array, DWORD)*)
+	TRANSF_NUM_OF_ARRAY_ELEMENTS 	:= 6, (*Transfer number of array elements*)
+	CANNOT_PROCESS_REQ 				:= 7 (*Cannot process request (with error number)*)
+);
+END_TYPE

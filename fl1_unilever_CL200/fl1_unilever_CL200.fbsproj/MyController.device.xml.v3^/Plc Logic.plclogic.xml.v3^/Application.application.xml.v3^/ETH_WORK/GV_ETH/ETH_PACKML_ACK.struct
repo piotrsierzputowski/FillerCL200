@@ -1,0 +1,26 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "b8976dee-80ac-4d20-94f3-023e990e26b8",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE ETH_PACKML_ACK :
+STRUCT
+	resetDone	: BOOL;
+	startDone 	: BOOL;
+	stopDone  	: BOOL;
+	abortDone 	: BOOL;
+	
+	resetError	: BOOL;
+	startError 	: BOOL;
+	stopError  	: BOOL;
+	abortError	: BOOL;
+END_STRUCT
+END_TYPE

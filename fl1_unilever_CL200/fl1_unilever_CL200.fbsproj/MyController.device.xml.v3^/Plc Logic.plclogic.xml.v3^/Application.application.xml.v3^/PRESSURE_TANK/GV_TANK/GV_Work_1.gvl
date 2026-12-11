@@ -1,0 +1,100 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "328b8079-bb02-4e4f-a854-c434df717e90",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+(* ###################################################################################################################### *)
+(* ###################################################################################################################### *)
+xAdjValvePressureControlBuffertank_SteringEN		: BOOL;
+xAdjValvePressureControlBuffertank_SteringViaHMI	: BOOL;
+xAdjValvePressureControlBuffertank_SteringViaPLC	: BOOL;
+
+(* ###################################################################################################################### *)
+(* ###################################################################################################################### *)
+
+(* ###################################################################### *)
+rPressureMeasureBuffertank_mA		: REAL;
+rPressureMeasureBuffertank_Bar		: REAL;
+wPressureMeasureBuffertank_Bar		: WORD;
+
+rVolumeMeasureBuffertank_mA			: REAL;
+rVolumeMeasureBuffertank_L			: REAL;
+wVolumeMeasureBuffertank_L			: WORD;
+
+wTemperatureMeasureBuffertank		: WORD;
+
+(* ###################################################################### *)	
+(* ###################################################################### *)
+(* ###################################################################################################################### *)
+(* ###################################################################################################################### *)
+(* LEVEL *)
+rHIGH_HIGH_Level_VolumeMeasureBuffertank	: REAL;
+
+rSetPointMIN_VolumeMeasureBuffertank		: REAL;
+rSetPointMAX_VolumeMeasureBuffertank		: REAL;
+rSetPointMAX_CLEAN_VolumeMeasureBuffertank	: REAL;
+rSetPointMIN_STOP_VolumeMeasureBuffertank	: REAL;
+rSetPointHighMAX_VolumeMeasureBuffertank	: REAL;
+
+rVolumeMeasureBuffertank_Hist_High			: REAL; 		(* 0.1 L *)
+rVolumeMeasureBuffertank_Hist_Low			: REAL; 		(* 0.1 L *)
+
+rSetPointVolumeMeasureBuffertank			: REAL;
+
+(* ###################################################################################################################### *)
+(* ###################################################################################################################### *)
+(* ###################################################################### *)	
+(* ###################################################################### *)
+(* PRESSURE *)
+rSetPointPressureMeasureBuffertank			: REAL;
+rMB_PressureTolerance						: REAL;
+rCleanSetPointPressureMeasureBuffertank		: REAL;
+rEmptyingSetPointPressureMeasureBuffertank	: REAL;
+rBlowinggSetPointPressureMeasureBuffertank	: REAL;
+rPressureMeasureBuffertank_Hist_High		: REAL; 		(* 0.01 Bar *)
+rPressureMeasureBuffertank_Hist_Low			: REAL; 		(* 0.01 Bar *)
+
+(* ###################################################################################################################### *)
+(* ###################################################################################################################### *)
+(* Zawor proporcjonalny *)
+iMax_AdjValvePressureControlBuffertank				: INT;
+iMin_AdjValvePressureControlBuffertank				: INT;
+iOffset_AdjValvePressureControlBuffertank			: INT;
+i50_AdjValvePressureControlBuffertank				: INT;
+iSetPointProcent_AdjValvePressureControlBuffertank	: INT;
+rSetPoint_AdjValvePressureControlBuffertank			: REAL;
+rSetPointPLC_AdjValvePressureControlBuffertank		: REAL:= 0;
+iSetPintHMI_AdjValvePressureControlBuffertank		: INT;
+iSetPintPLC_AdjValvePressureControlBuffertank		: INT;
+
+(* ###################################################################################################################### *)
+(* ###################################################################################################################### *)
+(* Parametry kroku *)
+(* ###################################################################################################################### *)
+(* ###################################################################### *)
+g_DINT_TimePhase: DINT;
+
+g_TIME_TimePhaseStep0: TIME;
+g_TIME_TimePhaseStepAll: TIME;
+
+
+
+g_DINT_TimePhaseStep0: DINT;
+g_DINT_TimePhaseStep1: DINT;
+g_DINT_TimePhaseStep2: DINT;
+g_DINT_TimePhaseStep3: DINT;
+g_DINT_TimePhaseStep4: DINT;
+
+(* ###################################################################################################################### *)
+(* ###################################################################################################################### *)
+	
+END_VAR

@@ -1,0 +1,21 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "babfb340-4d7f-49f6-9224-3e3ef13e35dc",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE Class_enum_typ :
+(
+	CLASS_INVALID := 0,
+	GENERAL := 1,
+	EXTENDED := 2,
+	ORDER := 3
+);
+END_TYPE

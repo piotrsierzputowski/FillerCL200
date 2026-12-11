@@ -1,0 +1,24 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "d948b7e2-e5e0-47b5-86b3-ac9cfd6daa0c",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PMLsFiller :
+STRUCT
+	CurMachSpeed 					: REAL; (*PackML Current Machine Speed*)
+	MachSpeed 						: REAL; (*Machine Design Speed [Primary Packages/minute]*)
+ 	EquipmentInterlock_StarvedTime	: REAL;
+	EquipmentInterlock_BlockedTime	: REAL;
+	Parameter 						: ARRAY[0..4]OF PML_ParameterType;
+
+	(* Parameter : ARRAY[0..PARAMETERS_NUM_1]OF PML_ParameterType; *)
+END_STRUCT
+END_TYPE

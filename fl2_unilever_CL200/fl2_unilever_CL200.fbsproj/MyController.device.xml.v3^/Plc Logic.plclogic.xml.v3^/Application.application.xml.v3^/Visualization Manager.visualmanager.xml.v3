@@ -1,0 +1,1126 @@
+__V3_META__
+{
+  "objectGuid": "af50c912-5bef-4974-88a6-663613d73704",
+  "objectTypeGuid": "4d3fdb8f-ab50-4c35-9d3a-d4bb9bb9a628",
+  "embeddedObjectTypeGuids": [],
+  "properties": {},
+  "subObjects": {}
+}
+__V3_CONTENT__
+<?xml version="1.0" encoding="utf-8"?>
+<Single xml:space="preserve" Type="{4d3fdb8f-ab50-4c35-9d3a-d4bb9bb9a628}" Method="IArchivable">
+  <Single Name="UseUnicodeStrings" Type="{19611221-ebd3-4607-86d2-9822fbe84c30}">Disabled</Single>
+  <Single Name="UseOverlay" Type="{05125339-dc8c-4673-b403-e21bec548370}">Disabled</Single>
+  <Single Name="ViewSettings" Type="{ec9b2ec6-92a2-4856-be72-7866fb274c64}" Method="IArchivable">
+    <Null Name="StartVisu" />
+    <Single Name="StartVisu33" Type="string">PackML_U2_visu</Single>
+    <Single Name="OpenTargetvisu" Type="bool">False</Single>
+    <Single Name="BestFit" Type="bool">False</Single>
+    <Single Name="ClientSizeMode" Type="{c37fe731-4f69-4d98-82fe-4f9aefbe200d}">AutoDetect</Single>
+    <Single Name="ClientSizeX" Type="int">2000</Single>
+    <Single Name="ClientSizeY" Type="int">2000</Single>
+    <Single Name="ExtendedSettings" Type="bool">False</Single>
+    <Single Name="PaintBufferSize" Type="int">50000</Single>
+    <Single Name="MemorybufferSize" Type="int">400000</Single>
+    <Single Name="VisuInternal" Type="bool">False</Single>
+    <Single Name="CurrentVisuGlobal" Type="bool">False</Single>
+    <Single Name="FileTransferMode" Type="bool">True</Single>
+    <Single Name="VisuStyle" Type="string">Default, 3.5.16.0 (3S-Smart Software Solutions GmbH)</Single>
+    <Single Name="MaxNumOfClients" Type="int">100</Single>
+    <Null Name="Language" />
+    <Single Name="NumpadDialog" Type="string">VisuDialogs.Numpad</Single>
+    <Single Name="KeypadDialog" Type="string">VisuDialogs.Keypad</Single>
+    <Single Name="InputWithLimitsDialog" Type="string">VisuDialogs.TextinputWithLimits</Single>
+    <Single Name="UseInputWithLimits" Type="bool">False</Single>
+    <Single Name="TouchHandlingActive" Type="bool">False</Single>
+    <Single Name="TouchScrollbarsActive" Type="bool">False</Single>
+    <Single Name="SemiTransparentDrawingActive" Type="bool">True</Single>
+    <Single Name="UpdateColorvariablesAfterActivationDone" Type="bool">True</Single>
+    <Single Name="TransferSvgAndConvertedImages" Type="bool">False</Single>
+    <Single Name="LoginDialog" Type="string">VisuUserManagement.VUM_Login</Single>
+    <Single Name="ChangePasswordDialog" Type="string">VisuUserManagement.VUM_ChangePassword</Single>
+    <Single Name="ChangeConfigDialog" Type="string">VisuUserManagement.VUM_UserManagement</Single>
+    <Single Name="GuidShowChangePasswordDialogFunction" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+    <Single Name="GuidShowChangeConfigDialogFunction" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+    <Single Name="UseStandardKeyboardHandling" Type="bool">True</Single>
+    <Single Name="PaintDeactiveElementsGrayedOut" Type="bool">True</Single>
+    <Single Name="GlobalOpenNumpadKeypadSettings" Type="{422ed780-41e9-4352-8132-b322b16154c1}" Method="IArchivable">
+      <Single Name="GlobalOpenNumpadKeypadType" Type="{550f8ee0-c42e-42f0-b253-4fadf0c12bdf}">OpenCentered</Single>
+      <Null Name="PositionX" />
+      <Null Name="PositionY" />
+    </Single>
+    <Single Name="UseBackgroundForModalDialog" Type="bool">True</Single>
+    <Single Name="AnimationDuration" Type="int">200</Single>
+    <Single Name="BackImage" Type="string"></Single>
+    <Single Name="BackImageTop" Type="int">0</Single>
+    <Single Name="BackImageLeft" Type="int">0</Single>
+    <Single Name="BackImageBot" Type="int">0</Single>
+    <Single Name="BackImageRight" Type="int">0</Single>
+    <Single Name="BackImageWarning" Type="bool">True</Single>
+    <Single Name="BackImageLimit" Type="bool">True</Single>
+    <Single Name="ResponsiveVisualizationSize" Type="bool">False</Single>
+  </Single>
+  <Single Name="RegisterDesc" Type="{40d6dd8d-dfd0-493a-8e29-c9a35e1e6539}" Method="IArchivable">
+    <Dictionary Type="{7df88604-7ac5-4e36-91c4-55e4fdad3e68}" Name="FbMethods">
+      <Entry>
+        <Key>
+          <Single Type="string">FB_Exit</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">c2bf362e-a22a-4b46-984e-3d6596dc5a87</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">FB_Init</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">35b3fc13-2d80-42c4-ad2a-145474f5f663</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">FB_Reinit</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">4813e145-8c3b-4b80-a7e8-7b2a73ef7a70</Single>
+        </Value>
+      </Entry>
+    </Dictionary>
+    <Dictionary Type="{7df88604-7ac5-4e36-91c4-55e4fdad3e68}" Name="FbProperties" />
+    <Single Name="FbName" Type="string">NotImportant</Single>
+    <Single Name="FbGuid" Type="System.Guid">9e608186-cc6a-49ce-abcb-c6545cf5ecf7</Single>
+  </Single>
+  <Single Name="TargetProperties" Type="{997fedbb-1888-4256-b61c-2933d8056bfd}" Method="IArchivable">
+    <Single Name="AvailableKeys" Type="{c91fc5aa-1e38-43b2-9a05-c52cc5d7f5b6}" Method="IArchivable">
+      <Single Name="Modifiers" Type="int">7</Single>
+      <Single Name="DevType" Type="int">4096</Single>
+      <Single Name="DevId" Type="string">101a 0812</Single>
+      <Single Name="DevVersion" Type="string">5.6.12.12</Single>
+      <Single Name="BaseProvider" Type="System.Guid">cb73a13e-6ccc-4bc6-8859-f5aa98bb116b</Single>
+      <List Name="Keys" Type="System.Collections.ArrayList">
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">48</Single>
+          <Single Name="CanonicalName" Type="string">0</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">49</Single>
+          <Single Name="CanonicalName" Type="string">1</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">50</Single>
+          <Single Name="CanonicalName" Type="string">2</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">51</Single>
+          <Single Name="CanonicalName" Type="string">3</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">52</Single>
+          <Single Name="CanonicalName" Type="string">4</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">53</Single>
+          <Single Name="CanonicalName" Type="string">5</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">54</Single>
+          <Single Name="CanonicalName" Type="string">6</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">55</Single>
+          <Single Name="CanonicalName" Type="string">7</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">56</Single>
+          <Single Name="CanonicalName" Type="string">8</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">57</Single>
+          <Single Name="CanonicalName" Type="string">9</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">65</Single>
+          <Single Name="CanonicalName" Type="string">A</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">107</Single>
+          <Single Name="CanonicalName" Type="string">ADDITION</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">66</Single>
+          <Single Name="CanonicalName" Type="string">B</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">8</Single>
+          <Single Name="CanonicalName" Type="string">BACKSPACE</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">67</Single>
+          <Single Name="CanonicalName" Type="string">C</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">110</Single>
+          <Single Name="CanonicalName" Type="string">COMMA</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">68</Single>
+          <Single Name="CanonicalName" Type="string">D</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">46</Single>
+          <Single Name="CanonicalName" Type="string">DELETE</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">111</Single>
+          <Single Name="CanonicalName" Type="string">DIVIDE</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">40</Single>
+          <Single Name="CanonicalName" Type="string">DOWN</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">69</Single>
+          <Single Name="CanonicalName" Type="string">E</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">35</Single>
+          <Single Name="CanonicalName" Type="string">END</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">27</Single>
+          <Single Name="CanonicalName" Type="string">ESCAPE</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">70</Single>
+          <Single Name="CanonicalName" Type="string">F</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">112</Single>
+          <Single Name="CanonicalName" Type="string">F1</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">121</Single>
+          <Single Name="CanonicalName" Type="string">F10</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">122</Single>
+          <Single Name="CanonicalName" Type="string">F11</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">123</Single>
+          <Single Name="CanonicalName" Type="string">F12</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">113</Single>
+          <Single Name="CanonicalName" Type="string">F2</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">114</Single>
+          <Single Name="CanonicalName" Type="string">F3</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">115</Single>
+          <Single Name="CanonicalName" Type="string">F4</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">116</Single>
+          <Single Name="CanonicalName" Type="string">F5</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">117</Single>
+          <Single Name="CanonicalName" Type="string">F6</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">118</Single>
+          <Single Name="CanonicalName" Type="string">F7</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">119</Single>
+          <Single Name="CanonicalName" Type="string">F8</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">120</Single>
+          <Single Name="CanonicalName" Type="string">F9</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">71</Single>
+          <Single Name="CanonicalName" Type="string">G</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">72</Single>
+          <Single Name="CanonicalName" Type="string">H</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">36</Single>
+          <Single Name="CanonicalName" Type="string">HOME</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">73</Single>
+          <Single Name="CanonicalName" Type="string">I</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">45</Single>
+          <Single Name="CanonicalName" Type="string">INSERT</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">74</Single>
+          <Single Name="CanonicalName" Type="string">J</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">75</Single>
+          <Single Name="CanonicalName" Type="string">K</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">76</Single>
+          <Single Name="CanonicalName" Type="string">L</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">37</Single>
+          <Single Name="CanonicalName" Type="string">LEFT</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">77</Single>
+          <Single Name="CanonicalName" Type="string">M</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">106</Single>
+          <Single Name="CanonicalName" Type="string">MULTIPLY</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">78</Single>
+          <Single Name="CanonicalName" Type="string">N</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">96</Single>
+          <Single Name="CanonicalName" Type="string">NUM0</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">97</Single>
+          <Single Name="CanonicalName" Type="string">NUM1</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">98</Single>
+          <Single Name="CanonicalName" Type="string">NUM2</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">99</Single>
+          <Single Name="CanonicalName" Type="string">NUM3</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">100</Single>
+          <Single Name="CanonicalName" Type="string">NUM4</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">101</Single>
+          <Single Name="CanonicalName" Type="string">NUM5</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">102</Single>
+          <Single Name="CanonicalName" Type="string">NUM6</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">103</Single>
+          <Single Name="CanonicalName" Type="string">NUM7</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">104</Single>
+          <Single Name="CanonicalName" Type="string">NUM8</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">105</Single>
+          <Single Name="CanonicalName" Type="string">NUM9</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">79</Single>
+          <Single Name="CanonicalName" Type="string">O</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">80</Single>
+          <Single Name="CanonicalName" Type="string">P</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">19</Single>
+          <Single Name="CanonicalName" Type="string">PAUSE</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">42</Single>
+          <Single Name="CanonicalName" Type="string">PRINT</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">81</Single>
+          <Single Name="CanonicalName" Type="string">Q</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">82</Single>
+          <Single Name="CanonicalName" Type="string">R</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">13</Single>
+          <Single Name="CanonicalName" Type="string">RETURN_KEY</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">39</Single>
+          <Single Name="CanonicalName" Type="string">RIGHT</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">83</Single>
+          <Single Name="CanonicalName" Type="string">S</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">32</Single>
+          <Single Name="CanonicalName" Type="string">SPACE</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">109</Single>
+          <Single Name="CanonicalName" Type="string">SUBTRACT</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">84</Single>
+          <Single Name="CanonicalName" Type="string">T</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">9</Single>
+          <Single Name="CanonicalName" Type="string">TAB</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">85</Single>
+          <Single Name="CanonicalName" Type="string">U</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">38</Single>
+          <Single Name="CanonicalName" Type="string">UP</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">86</Single>
+          <Single Name="CanonicalName" Type="string">V</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">87</Single>
+          <Single Name="CanonicalName" Type="string">W</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">88</Single>
+          <Single Name="CanonicalName" Type="string">X</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">89</Single>
+          <Single Name="CanonicalName" Type="string">Y</Single>
+        </Single>
+        <Single Type="{11a86981-4b02-4f98-b432-96e385cb41b7}" Method="IArchivable">
+          <Single Name="FromBase" Type="bool">True</Single>
+          <Single Name="KeyCode" Type="int">90</Single>
+          <Single Name="CanonicalName" Type="string">Z</Single>
+        </Single>
+      </List>
+    </Single>
+  </Single>
+  <Single Name="ConfiguredHotkeys" Type="{6b108d46-58af-4e41-a3f4-174d8f160cc4}" Method="IArchivable">
+    <Single Name="IdMin" Type="long">481037385728</Single>
+    <Single Name="IdMax" Type="long">549755813887</Single>
+    <Single Name="Id" Type="long">481037385728</Single>
+    <Single Name="IdMask" Type="long">549754765312</Single>
+    <Single Name="IdStep" Type="long">1048576</Single>
+    <List2 Name="Inputs" />
+  </Single>
+  <Single Name="DefInpHandlerGuids" Type="{40d6dd8d-dfd0-493a-8e29-c9a35e1e6539}" Method="IArchivable">
+    <Dictionary Type="{7df88604-7ac5-4e36-91c4-55e4fdad3e68}" Name="FbMethods">
+      <Entry>
+        <Key>
+          <Single Type="string">abstrGetDefaultCursor</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">842a1301-abba-4966-b86d-a0231d0c7317</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">ExecuteDialogClosed</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">81f85c9b-2b50-4d9b-bbb3-4d0f35cf6f18</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">ExecuteKeyDown</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">4ded153d-4c68-463c-a80e-bf555492d250</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">ExecuteKeyUp</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">dc4e80ff-ee3d-4277-b1fa-734f55a4ba90</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">ExecuteLooseCapture</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">f0e3533b-7137-418e-b822-ec14b6c09f99</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">ExecuteMouseClick</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">a6c543d0-4115-4273-a0e1-2982b53ce51c</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">ExecuteMouseDblClick</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">64017731-6418-4302-8dc2-3f01d9ba325e</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">ExecuteMouseDown</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">3a991572-4784-428d-8816-a569c1adb3e5</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">ExecuteMouseEnter</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">ee6de371-4df4-498d-a578-ec3de1004521</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">ExecuteMouseLeave</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">9eee55f0-ce05-4516-a5d7-0d22a3340cee</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">ExecuteMouseMove</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">a9be6f6c-b4c7-4a79-9f4f-69e57520444c</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">ExecuteMouseUp</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">96fbc5da-cdf2-4552-bbb9-5da02573d8b9</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">FB_Exit</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">a5528811-a204-4b00-9325-eb3da7d6ed01</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">FB_Init</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">50072f54-4ae2-4e16-bbc3-283abb9aec6e</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">FB_Reinit</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">1f67c4f9-6326-4278-88c6-e623ae5955d4</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">GetElementInfo</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">05963e55-b908-4a77-bbc3-9b22626d6953</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">Init</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">d6fd4a65-86cc-4af5-9e00-4af9da7f900d</Single>
+        </Value>
+      </Entry>
+      <Entry>
+        <Key>
+          <Single Type="string">Initialize</Single>
+        </Key>
+        <Value>
+          <Single Type="System.Guid">d07a8390-e827-4626-9048-530f0f897588</Single>
+        </Value>
+      </Entry>
+    </Dictionary>
+    <Dictionary Type="{7df88604-7ac5-4e36-91c4-55e4fdad3e68}" Name="FbProperties" />
+    <Single Name="FbName" Type="string">NotImportant</Single>
+    <Single Name="FbGuid" Type="System.Guid">c87276cf-3cbb-4692-995e-e90819c3a9b4</Single>
+  </Single>
+  <Single Name="InstantiationStorage" Type="{c09fe9ce-40ed-4120-834d-355161aee99b}" Method="IArchivable">
+    <Array Name="Data" Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}">
+      <Single Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}" Method="IArchivable">
+        <Single Name="NumberOfInstances" Type="int">1</Single>
+        <Single Name="ScalingFactor" Type="int">1000</Single>
+        <Single Name="Id" Type="long">549756862464</Single>
+        <Single Name="VisuId" Type="{393e8279-4352-49c8-bc4c-3007620081da}" Method="IArchivable">
+          <Single Name="LibDispName" Type="string"></Single>
+          <Single Name="ObjectGuid" Type="System.Guid">969c71cd-51df-4cc8-85c3-33dd59c088c5</Single>
+          <Single Name="ReadOnly" Type="bool">True</Single>
+          <Single Name="ObjectName" Type="string">PackML_U2_visu</Single>
+        </Single>
+        <Single Name="Behaviour" Type="{05f24a1d-3ae6-4a1f-b981-af176aa64fd0}" Method="IArchivable">
+          <Dictionary2 Name="Data">
+            <Entry>
+              <Key>
+                <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+                  <Array Name="ClientGuids" Type="System.Guid">
+                    <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+                  </Array>
+                </Single>
+              </Key>
+              <Value>
+                <Single Type="{2abb5429-ae01-4f1e-b2ef-8c7b0de49c60}">Deactivated</Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+        </Single>
+      </Single>
+      <Single Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}" Method="IArchivable">
+        <Single Name="NumberOfInstances" Type="int">1</Single>
+        <Single Name="ScalingFactor" Type="int">1000</Single>
+        <Single Name="Id" Type="long">549757911040</Single>
+        <Single Name="VisuId" Type="{393e8279-4352-49c8-bc4c-3007620081da}" Method="IArchivable">
+          <Single Name="LibDispName" Type="string">visudialogs, 4.3.0.0 (system)</Single>
+          <Single Name="ObjectGuid" Type="System.Guid">8f91c0d7-9c42-4fd7-811b-3072da066e1c</Single>
+          <Single Name="ReadOnly" Type="bool">True</Single>
+          <Single Name="ObjectName" Type="string">FileOpenSave</Single>
+        </Single>
+        <Single Name="Behaviour" Type="{05f24a1d-3ae6-4a1f-b981-af176aa64fd0}" Method="IArchivable">
+          <Dictionary2 Name="Data">
+            <Entry>
+              <Key>
+                <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+                  <Array Name="ClientGuids" Type="System.Guid">
+                    <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+                  </Array>
+                </Single>
+              </Key>
+              <Value>
+                <Single Type="{2abb5429-ae01-4f1e-b2ef-8c7b0de49c60}">Activated</Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+        </Single>
+      </Single>
+      <Single Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}" Method="IArchivable">
+        <Single Name="NumberOfInstances" Type="int">1</Single>
+        <Single Name="ScalingFactor" Type="int">1000</Single>
+        <Single Name="Id" Type="long">549758959616</Single>
+        <Single Name="VisuId" Type="{393e8279-4352-49c8-bc4c-3007620081da}" Method="IArchivable">
+          <Single Name="LibDispName" Type="string">visudialogs, 4.3.0.0 (system)</Single>
+          <Single Name="ObjectGuid" Type="System.Guid">7778b5cf-37e1-42e9-9fdb-6d3833412d09</Single>
+          <Single Name="ReadOnly" Type="bool">True</Single>
+          <Single Name="ObjectName" Type="string">Keypad</Single>
+        </Single>
+        <Single Name="Behaviour" Type="{05f24a1d-3ae6-4a1f-b981-af176aa64fd0}" Method="IArchivable">
+          <Dictionary2 Name="Data">
+            <Entry>
+              <Key>
+                <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+                  <Array Name="ClientGuids" Type="System.Guid">
+                    <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+                  </Array>
+                </Single>
+              </Key>
+              <Value>
+                <Single Type="{2abb5429-ae01-4f1e-b2ef-8c7b0de49c60}">Activated</Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+        </Single>
+      </Single>
+      <Single Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}" Method="IArchivable">
+        <Single Name="NumberOfInstances" Type="int">1</Single>
+        <Single Name="ScalingFactor" Type="int">1000</Single>
+        <Single Name="Id" Type="long">549760008192</Single>
+        <Single Name="VisuId" Type="{393e8279-4352-49c8-bc4c-3007620081da}" Method="IArchivable">
+          <Single Name="LibDispName" Type="string">visudialogs, 4.3.0.0 (system)</Single>
+          <Single Name="ObjectGuid" Type="System.Guid">bc02fbc2-8561-42b0-890a-dad1297cb6ed</Single>
+          <Single Name="ReadOnly" Type="bool">True</Single>
+          <Single Name="ObjectName" Type="string">Login</Single>
+        </Single>
+        <Single Name="Behaviour" Type="{05f24a1d-3ae6-4a1f-b981-af176aa64fd0}" Method="IArchivable">
+          <Dictionary2 Name="Data">
+            <Entry>
+              <Key>
+                <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+                  <Array Name="ClientGuids" Type="System.Guid">
+                    <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+                  </Array>
+                </Single>
+              </Key>
+              <Value>
+                <Single Type="{2abb5429-ae01-4f1e-b2ef-8c7b0de49c60}">Activated</Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+        </Single>
+      </Single>
+      <Single Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}" Method="IArchivable">
+        <Single Name="NumberOfInstances" Type="int">1</Single>
+        <Single Name="ScalingFactor" Type="int">1000</Single>
+        <Single Name="Id" Type="long">549761056768</Single>
+        <Single Name="VisuId" Type="{393e8279-4352-49c8-bc4c-3007620081da}" Method="IArchivable">
+          <Single Name="LibDispName" Type="string">visudialogs, 4.3.0.0 (system)</Single>
+          <Single Name="ObjectGuid" Type="System.Guid">ebf0a968-b29e-4ecb-8393-64738084f200</Single>
+          <Single Name="ReadOnly" Type="bool">True</Single>
+          <Single Name="ObjectName" Type="string">MessageBox</Single>
+        </Single>
+        <Single Name="Behaviour" Type="{05f24a1d-3ae6-4a1f-b981-af176aa64fd0}" Method="IArchivable">
+          <Dictionary2 Name="Data">
+            <Entry>
+              <Key>
+                <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+                  <Array Name="ClientGuids" Type="System.Guid">
+                    <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+                  </Array>
+                </Single>
+              </Key>
+              <Value>
+                <Single Type="{2abb5429-ae01-4f1e-b2ef-8c7b0de49c60}">Activated</Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+        </Single>
+      </Single>
+      <Single Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}" Method="IArchivable">
+        <Single Name="NumberOfInstances" Type="int">1</Single>
+        <Single Name="ScalingFactor" Type="int">1000</Single>
+        <Single Name="Id" Type="long">549762105344</Single>
+        <Single Name="VisuId" Type="{393e8279-4352-49c8-bc4c-3007620081da}" Method="IArchivable">
+          <Single Name="LibDispName" Type="string">visudialogs, 4.3.0.0 (system)</Single>
+          <Single Name="ObjectGuid" Type="System.Guid">1bf66efb-f74f-42f1-b35f-03458e1bb5b2</Single>
+          <Single Name="ReadOnly" Type="bool">True</Single>
+          <Single Name="ObjectName" Type="string">Numpad</Single>
+        </Single>
+        <Single Name="Behaviour" Type="{05f24a1d-3ae6-4a1f-b981-af176aa64fd0}" Method="IArchivable">
+          <Dictionary2 Name="Data">
+            <Entry>
+              <Key>
+                <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+                  <Array Name="ClientGuids" Type="System.Guid">
+                    <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+                  </Array>
+                </Single>
+              </Key>
+              <Value>
+                <Single Type="{2abb5429-ae01-4f1e-b2ef-8c7b0de49c60}">Activated</Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+        </Single>
+      </Single>
+      <Single Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}" Method="IArchivable">
+        <Single Name="NumberOfInstances" Type="int">1</Single>
+        <Single Name="ScalingFactor" Type="int">1000</Single>
+        <Single Name="Id" Type="long">549763153920</Single>
+        <Single Name="VisuId" Type="{393e8279-4352-49c8-bc4c-3007620081da}" Method="IArchivable">
+          <Single Name="LibDispName" Type="string">visudialogs, 4.3.0.0 (system)</Single>
+          <Single Name="ObjectGuid" Type="System.Guid">d4404a2a-267d-4897-95ca-35c08aeb5241</Single>
+          <Single Name="ReadOnly" Type="bool">True</Single>
+          <Single Name="ObjectName" Type="string">NumpadExtended</Single>
+        </Single>
+        <Single Name="Behaviour" Type="{05f24a1d-3ae6-4a1f-b981-af176aa64fd0}" Method="IArchivable">
+          <Dictionary2 Name="Data">
+            <Entry>
+              <Key>
+                <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+                  <Array Name="ClientGuids" Type="System.Guid">
+                    <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+                  </Array>
+                </Single>
+              </Key>
+              <Value>
+                <Single Type="{2abb5429-ae01-4f1e-b2ef-8c7b0de49c60}">Activated</Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+        </Single>
+      </Single>
+      <Single Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}" Method="IArchivable">
+        <Single Name="NumberOfInstances" Type="int">1</Single>
+        <Single Name="ScalingFactor" Type="int">1000</Single>
+        <Single Name="Id" Type="long">549764202496</Single>
+        <Single Name="VisuId" Type="{393e8279-4352-49c8-bc4c-3007620081da}" Method="IArchivable">
+          <Single Name="LibDispName" Type="string">visudialogs, 4.3.0.0 (system)</Single>
+          <Single Name="ObjectGuid" Type="System.Guid">9d3ca242-bca0-4b1c-84cf-06993c954e75</Single>
+          <Single Name="ReadOnly" Type="bool">True</Single>
+          <Single Name="ObjectName" Type="string">TextinputWithLimits</Single>
+        </Single>
+        <Single Name="Behaviour" Type="{05f24a1d-3ae6-4a1f-b981-af176aa64fd0}" Method="IArchivable">
+          <Dictionary2 Name="Data">
+            <Entry>
+              <Key>
+                <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+                  <Array Name="ClientGuids" Type="System.Guid">
+                    <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+                  </Array>
+                </Single>
+              </Key>
+              <Value>
+                <Single Type="{2abb5429-ae01-4f1e-b2ef-8c7b0de49c60}">Activated</Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+        </Single>
+      </Single>
+      <Single Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}" Method="IArchivable">
+        <Single Name="NumberOfInstances" Type="int">1</Single>
+        <Single Name="ScalingFactor" Type="int">1000</Single>
+        <Single Name="Id" Type="long">549765251072</Single>
+        <Single Name="VisuId" Type="{393e8279-4352-49c8-bc4c-3007620081da}" Method="IArchivable">
+          <Single Name="LibDispName" Type="string"></Single>
+          <Single Name="ObjectGuid" Type="System.Guid">8363d435-01e5-4b94-b90b-ef99a8e6a291</Single>
+          <Single Name="ReadOnly" Type="bool">True</Single>
+          <Single Name="ObjectName" Type="string">PaxChanger</Single>
+        </Single>
+        <Single Name="Behaviour" Type="{05f24a1d-3ae6-4a1f-b981-af176aa64fd0}" Method="IArchivable">
+          <Dictionary2 Name="Data">
+            <Entry>
+              <Key>
+                <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+                  <Array Name="ClientGuids" Type="System.Guid">
+                    <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+                  </Array>
+                </Single>
+              </Key>
+              <Value>
+                <Single Type="{2abb5429-ae01-4f1e-b2ef-8c7b0de49c60}">Deactivated</Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+        </Single>
+      </Single>
+      <Single Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}" Method="IArchivable">
+        <Single Name="NumberOfInstances" Type="int">1</Single>
+        <Single Name="ScalingFactor" Type="int">1000</Single>
+        <Single Name="Id" Type="long">549766299648</Single>
+        <Single Name="VisuId" Type="{393e8279-4352-49c8-bc4c-3007620081da}" Method="IArchivable">
+          <Single Name="LibDispName" Type="string"></Single>
+          <Single Name="ObjectGuid" Type="System.Guid">74450912-0311-4247-a115-b27ad87b0b28</Single>
+          <Single Name="ReadOnly" Type="bool">True</Single>
+          <Single Name="ObjectName" Type="string">Visu_CapsCamer</Single>
+        </Single>
+        <Single Name="Behaviour" Type="{05f24a1d-3ae6-4a1f-b981-af176aa64fd0}" Method="IArchivable">
+          <Dictionary2 Name="Data">
+            <Entry>
+              <Key>
+                <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+                  <Array Name="ClientGuids" Type="System.Guid">
+                    <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+                  </Array>
+                </Single>
+              </Key>
+              <Value>
+                <Single Type="{2abb5429-ae01-4f1e-b2ef-8c7b0de49c60}">Deactivated</Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+        </Single>
+      </Single>
+      <Single Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}" Method="IArchivable">
+        <Single Name="NumberOfInstances" Type="int">1</Single>
+        <Single Name="ScalingFactor" Type="int">1000</Single>
+        <Single Name="Id" Type="long">549767348224</Single>
+        <Single Name="VisuId" Type="{393e8279-4352-49c8-bc4c-3007620081da}" Method="IArchivable">
+          <Single Name="LibDispName" Type="string"></Single>
+          <Single Name="ObjectGuid" Type="System.Guid">464eca03-e671-4009-9202-bd57a636af75</Single>
+          <Single Name="ReadOnly" Type="bool">True</Single>
+          <Single Name="ObjectName" Type="string">Visu_Line</Single>
+        </Single>
+        <Single Name="Behaviour" Type="{05f24a1d-3ae6-4a1f-b981-af176aa64fd0}" Method="IArchivable">
+          <Dictionary2 Name="Data">
+            <Entry>
+              <Key>
+                <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+                  <Array Name="ClientGuids" Type="System.Guid">
+                    <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+                  </Array>
+                </Single>
+              </Key>
+              <Value>
+                <Single Type="{2abb5429-ae01-4f1e-b2ef-8c7b0de49c60}">Deactivated</Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+        </Single>
+      </Single>
+      <Single Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}" Method="IArchivable">
+        <Single Name="NumberOfInstances" Type="int">1</Single>
+        <Single Name="ScalingFactor" Type="int">1000</Single>
+        <Single Name="Id" Type="long">549768396800</Single>
+        <Single Name="VisuId" Type="{393e8279-4352-49c8-bc4c-3007620081da}" Method="IArchivable">
+          <Single Name="LibDispName" Type="string"></Single>
+          <Single Name="ObjectGuid" Type="System.Guid">09e67d92-3a71-4804-a0bf-5cfaa4b2c825</Single>
+          <Single Name="ReadOnly" Type="bool">True</Single>
+          <Single Name="ObjectName" Type="string">Visu_PID_Tank</Single>
+        </Single>
+        <Single Name="Behaviour" Type="{05f24a1d-3ae6-4a1f-b981-af176aa64fd0}" Method="IArchivable">
+          <Dictionary2 Name="Data">
+            <Entry>
+              <Key>
+                <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+                  <Array Name="ClientGuids" Type="System.Guid">
+                    <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+                  </Array>
+                </Single>
+              </Key>
+              <Value>
+                <Single Type="{2abb5429-ae01-4f1e-b2ef-8c7b0de49c60}">UseDefault</Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+        </Single>
+      </Single>
+      <Single Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}" Method="IArchivable">
+        <Single Name="NumberOfInstances" Type="int">1</Single>
+        <Single Name="ScalingFactor" Type="int">1000</Single>
+        <Single Name="Id" Type="long">549769445376</Single>
+        <Single Name="VisuId" Type="{393e8279-4352-49c8-bc4c-3007620081da}" Method="IArchivable">
+          <Single Name="LibDispName" Type="string"></Single>
+          <Single Name="ObjectGuid" Type="System.Guid">1806ec2e-435d-40f3-a6b2-fdc6547454e2</Single>
+          <Single Name="ReadOnly" Type="bool">True</Single>
+          <Single Name="ObjectName" Type="string">Visu_PLCDosing</Single>
+        </Single>
+        <Single Name="Behaviour" Type="{05f24a1d-3ae6-4a1f-b981-af176aa64fd0}" Method="IArchivable">
+          <Dictionary2 Name="Data">
+            <Entry>
+              <Key>
+                <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+                  <Array Name="ClientGuids" Type="System.Guid">
+                    <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+                  </Array>
+                </Single>
+              </Key>
+              <Value>
+                <Single Type="{2abb5429-ae01-4f1e-b2ef-8c7b0de49c60}">Deactivated</Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+        </Single>
+      </Single>
+      <Single Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}" Method="IArchivable">
+        <Single Name="NumberOfInstances" Type="int">1</Single>
+        <Single Name="ScalingFactor" Type="int">1000</Single>
+        <Single Name="Id" Type="long">549770493952</Single>
+        <Single Name="VisuId" Type="{393e8279-4352-49c8-bc4c-3007620081da}" Method="IArchivable">
+          <Single Name="LibDispName" Type="string"></Single>
+          <Single Name="ObjectGuid" Type="System.Guid">8b4d205b-40ab-487d-869a-17c0690a87ee</Single>
+          <Single Name="ReadOnly" Type="bool">True</Single>
+          <Single Name="ObjectName" Type="string">Visu_PSE_Motors</Single>
+        </Single>
+        <Single Name="Behaviour" Type="{05f24a1d-3ae6-4a1f-b981-af176aa64fd0}" Method="IArchivable">
+          <Dictionary2 Name="Data">
+            <Entry>
+              <Key>
+                <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+                  <Array Name="ClientGuids" Type="System.Guid">
+                    <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+                  </Array>
+                </Single>
+              </Key>
+              <Value>
+                <Single Type="{2abb5429-ae01-4f1e-b2ef-8c7b0de49c60}">Deactivated</Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+        </Single>
+      </Single>
+      <Single Type="{28102c5e-89a3-48b7-8c0c-c747111b6ab8}" Method="IArchivable">
+        <Single Name="NumberOfInstances" Type="int">1</Single>
+        <Single Name="ScalingFactor" Type="int">1000</Single>
+        <Single Name="Id" Type="long">549771542528</Single>
+        <Single Name="VisuId" Type="{393e8279-4352-49c8-bc4c-3007620081da}" Method="IArchivable">
+          <Single Name="LibDispName" Type="string"></Single>
+          <Single Name="ObjectGuid" Type="System.Guid">b63003f2-6d33-4204-a390-bdd714a256cc</Single>
+          <Single Name="ReadOnly" Type="bool">True</Single>
+          <Single Name="ObjectName" Type="string">Visu_TankPressure</Single>
+        </Single>
+        <Single Name="Behaviour" Type="{05f24a1d-3ae6-4a1f-b981-af176aa64fd0}" Method="IArchivable">
+          <Dictionary2 Name="Data">
+            <Entry>
+              <Key>
+                <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+                  <Array Name="ClientGuids" Type="System.Guid">
+                    <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+                  </Array>
+                </Single>
+              </Key>
+              <Value>
+                <Single Type="{2abb5429-ae01-4f1e-b2ef-8c7b0de49c60}">Deactivated</Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+        </Single>
+      </Single>
+    </Array>
+    <Single Name="Ids" Type="{2e25ebe8-bd76-4922-82a8-9e4b7ca5f741}" Method="IArchivable">
+      <Single Name="IdMin" Type="long">549756862464</Single>
+      <Single Name="IdMax" Type="long">618475290623</Single>
+      <Single Name="Id" Type="long">549772591104</Single>
+      <Single Name="IdMask" Type="long">618474242048</Single>
+      <Single Name="IdStep" Type="long">1048576</Single>
+    </Single>
+    <Single Name="DefaultHandling" Type="{f348a7f0-9602-490e-8c1b-295c0602e7a6}" Method="IArchivable">
+      <Dictionary2 Name="Data">
+        <Entry>
+          <Key>
+            <Single Type="{e559c373-06c0-4fb4-b835-72326b331748}" Method="IArchivable">
+              <Array Name="ClientGuids" Type="System.Guid">
+                <Single Type="System.Guid">d70c30f1-6d54-4f62-8393-14e681d94e6b</Single>
+              </Array>
+            </Single>
+          </Key>
+          <Value>
+            <Null />
+          </Value>
+        </Entry>
+      </Dictionary2>
+    </Single>
+  </Single>
+  <Null Name="VisuUserManagement" />
+  <Single Name="UseLocalUserMgmt" Type="bool">True</Single>
+  <Single Name="UseUserMgmtInPlc" Type="bool">True</Single>
+  <Null Name="RemoteUserMgmtPath" />
+  <Null Name="FontsConfig" />
+  <Null Name="FontDownloadConfig" />
+  <Null Name="VisuInitializationCode" />
+  <Null Name="FontSettings" />
+  <Single Name="GuidVisuSettingsPou" Type="System.Guid">80a751b4-9db1-422c-99bb-1ef3a0df7f12</Single>
+  <Single Name="GuidVisuSettingsPouInit" Type="System.Guid">85c8dfc1-8b3b-4af5-af73-2740b1905855</Single>
+  <Single Name="GuidVisuSettingsPouReInit" Type="System.Guid">dd9f6c28-6079-4e8f-a883-0f04133c1966</Single>
+  <Single Name="GuidVisuSettingsPouBoolMethod" Type="System.Guid">34f8b510-9db4-43e0-9c52-fd39f0e8481b</Single>
+  <Single Name="GuidVisuSettingsPouDIntMethod" Type="System.Guid">4cc9ee00-50e0-41c5-865b-9308897ce31e</Single>
+  <Single Name="GuidVisuSettingsPouStringMethod" Type="System.Guid">c893d3eb-aafd-461e-a313-9cc88d2b63e8</Single>
+  <Single Name="GuidVisuSettingsPouReservedMethod" Type="System.Guid">afbc2ed0-9ff6-4840-bb05-f21f77f4a472</Single>
+  <Single Name="GuidMemManInitPou" Type="System.Guid">1d03371f-48ed-4c64-be29-15b863bca4d6</Single>
+  <Single Name="GuidMemManInitPouInit" Type="System.Guid">59bf17f7-9749-417e-8d3c-c652a81d37ae</Single>
+  <Single Name="GuidMemManInitPouReInit" Type="System.Guid">6d784a69-c981-4283-b744-76311ae28e0f</Single>
+  <Single Name="GuidStartVisuInitPou" Type="System.Guid">e545957e-39e9-4dfb-a8e0-872023d1a2f4</Single>
+  <Single Name="GuidStartVisuInitPouInit" Type="System.Guid">fc6445f6-f833-466e-a4ea-768e74e5bbbc</Single>
+  <Single Name="GuidStartVisuInitPouReInit" Type="System.Guid">01eb91b6-51ba-4ef0-a8a6-83306d2aed12</Single>
+  <Single Name="GuidVisuGVL0" Type="System.Guid">b1b4fd85-8f15-488e-b107-3bb5ac23baf4</Single>
+  <Single Name="GuidVisuGVL1" Type="System.Guid">a4abcaa2-9f38-4d21-9d7d-4d88a86e0ec2</Single>
+  <Single Name="GuidVisuGVL2" Type="System.Guid">9e6f2593-05c8-45fa-a729-ca572ce7bb7b</Single>
+  <Single Name="GuidVisuGVL_3" Type="System.Guid">75c96e62-d155-4bb9-bedb-efdf227491e4</Single>
+  <Single Name="GuidReservedPou" Type="System.Guid">4cd92ddb-db6f-4e34-8db0-5f8635f1c6f2</Single>
+  <Single Name="GuidVisuGVL3" Type="System.Guid">709db6c8-ca6b-4acd-bad8-571d0145f92c</Single>
+  <Single Name="GuidReservedPouInit" Type="System.Guid">2b36b3b1-20d8-48bc-8e95-a64cf94b1220</Single>
+  <Single Name="GuidVisuGVL4" Type="System.Guid">4fa7fd9c-263f-4acb-82fd-a40eedaa1c71</Single>
+  <Single Name="GuidVisuGVL5" Type="System.Guid">7b83d0b0-321c-42ff-992d-91e2eee446c1</Single>
+  <Single Name="GuidLicenseGVL" Type="System.Guid">e99f378f-e67f-4134-9097-e2e361bd84cb</Single>
+  <Single Name="GuidGlobalClientManagerGVL" Type="System.Guid">0a349d7c-9699-44f8-8a03-d6246cca3a0c</Single>
+  <Single Name="GuidVisuUserMgmtInitPou" Type="System.Guid">7e785188-1400-4484-a6b0-d3cd57d2db18</Single>
+  <Single Name="GuidVisuUserMgmtInitPouInit" Type="System.Guid">134417a5-f64a-4506-b0fb-aa61ebc6b21b</Single>
+  <Single Name="GuidBeforeCompileCommonGVL" Type="System.Guid">bd3a8a0c-7eaa-40a5-909c-e9cd046d6989</Single>
+  <Single Name="GuidVisuGVL6" Type="System.Guid">e88cad0c-f947-4b45-8775-6ca0aebd8f12</Single>
+  <Single Name="GuidReservedPouMethod1" Type="System.Guid">c087308a-6053-4436-87f2-11ff4bf59ea1</Single>
+  <Single Name="GuidReservedPouReInit" Type="System.Guid">d69c12d8-2c3d-4be1-b2ea-a5dec8b7961d</Single>
+  <Single Name="GuidReservedPouMethod0" Type="System.Guid">203e185d-1bad-4dd1-84bd-0900329a3c30</Single>
+  <Single Name="GuidReservedPouMethod2" Type="System.Guid">a3e9a0f2-9367-4ee1-a38c-3f172f0c70da</Single>
+</Single>

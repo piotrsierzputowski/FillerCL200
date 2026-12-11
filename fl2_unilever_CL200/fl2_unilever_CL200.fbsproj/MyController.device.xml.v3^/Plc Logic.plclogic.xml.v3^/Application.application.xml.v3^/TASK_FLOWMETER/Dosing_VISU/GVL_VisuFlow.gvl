@@ -1,0 +1,27 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "6efac1de-3aa1-4f52-b3db-554b7a6f33b5",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	Visu_Trigger 		: BOOL;
+	Visu_reset			: BOOL;
+	Visu_NextTable		: BOOL;
+	Visu_PrevTable		: BOOL;
+	Visu_CursorValue1	: REAL;
+	Visu_CursorValue2	: REAL;
+	Visu_CursorNozzle	: INT;
+	Visu_TrendSelect	: INT :=10;
+	Visu_DataArray		: ARRAY [1..10] OF DUT_VisuFlow;
+	Visu_DataArrayToShow: DUT_VisuFlow;
+	Visu_Xmin			: REAL;
+	Visu_Xmax			: REAL;
+END_VAR

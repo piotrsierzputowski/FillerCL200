@@ -1,0 +1,39 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "555967a4-e5c6-492d-91e0-61408493d436",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE NOZZLE_POS_CLEAN_PARAM :
+STRUCT
+	delayCentrDown				: REAL;
+	delayNozzlesDown			: REAL;
+	delayNozzlesUpAfterFirstDose: REAL;
+	delayNozzlesUpAfterDosin	: REAL;
+	
+	CentrPos_Clean	 			: REAL;
+	CentrPos_Norm	 			: REAL;
+	NozzlesPos_Clean			: REAL;
+	NozzlesPos_Norm				: REAL;
+	NozzlesP1Pos_Clean			: REAL;
+	NozzlesP1Pos_Norm			: REAL;
+	
+	CentrDownSpeed				: REAL;
+	CentrUpSpeed				: REAL;
+	
+	NozzlesDownSpeed			: REAL;
+	NozzlesUpSpeed				: REAL;
+	
+	NozzlesInSpeed				: REAL;
+	NozzlesOutSpeed				: REAL;
+	
+END_STRUCT
+END_TYPE
+

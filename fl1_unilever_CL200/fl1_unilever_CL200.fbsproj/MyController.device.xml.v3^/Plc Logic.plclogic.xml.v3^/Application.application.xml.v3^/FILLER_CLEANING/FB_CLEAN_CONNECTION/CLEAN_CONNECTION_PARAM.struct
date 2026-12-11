@@ -1,0 +1,24 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "055e4caa-88f9-4c8d-9837-c8d59ca79135",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE CLEAN_CONNECTION_PARAM :
+STRUCT
+	timeAfterEmptying	: REAL;
+	setTankLvlMax		: REAL;
+	setTankLvlMin		: REAL;
+	inletDrainCleaningDuration : REAL;
+	mainInletValveCleaningDuration : REAL;
+	CIPreturnPumpSpeed		: WORD;
+	CIPsupplyPumpSpeed		: WORD;
+END_STRUCT
+END_TYPE

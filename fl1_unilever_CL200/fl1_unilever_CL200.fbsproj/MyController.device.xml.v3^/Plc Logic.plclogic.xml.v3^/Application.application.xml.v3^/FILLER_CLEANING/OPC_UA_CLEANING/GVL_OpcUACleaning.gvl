@@ -1,0 +1,56 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "b88956b2-4c79-49dc-9117-65635bb2e390",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	opcUA_FillerProcessCom 		: FillerProcessCom_typ;
+	opcUA_CIP_Inputs			: CIP_In;
+	opcUA_CIP_Outputs			: CIP_Out;
+	opcUA_CIP_DrainValveOpen	: BOOL;
+	
+	opcUA_distep_AutoCleaning			: DINT;
+	opcUA_distep_FB_NozzlesCleaning		: DINT;
+	opcUA_distep_FB_ConnectionClean		: DINT;
+	opcUA_distep_FB_TankCleaning		: DINT;
+	opcUA_distep_FB_NozzlesBlowing		: DINT;
+	
+	opcUA_rVolumeMeasureBuffertank_L	: REAL;
+	opcUA_rPressureMeasureBuffertank_Bar: REAL;
+
+	opcUA_vA_MainInletValve					: BOOL;
+	opcUA_vD_inletDrainValve				: BOOL;
+	opcUA_vF_TankDrainValve					: BOOL;
+	opcUA_vH_sprayBollsValve				: BOOL;
+	opcUA_vI_sprayBollsValve				: BOOL;
+	opcUA_vT_CIPValve						: BOOL;
+	opcUA_vN_ManifoldValve					: BOOL;
+	opcUA_vO_ManifoldValve					: BOOL;
+	opcUA_vP_ManifoldValve					: BOOL;
+	opcUA_vR_ManifoldValve					: BOOL;
+	opcUA_vS_ManifoldValve					: BOOL;
+	opcUA_vJ1_colectorDrainValve			: BOOL;
+	opcUA_vJ2_colectorDrainValve			: BOOL;
+	opcUA_vJ_CleaningManifoldValve			: BOOL;
+	opcUA_vK_cleaningValve					: BOOL;
+	opcUA_vX_RinsingCollectorValve			: BOOL;
+	opcUA_vY_RinsingCollectorValve			: BOOL;
+	opcUA_vZ_RinsingCollectorValve			: BOOL;
+	
+	opcUA_xOut_Nozzle						: ARRAY[1..32] OF BOOL;
+
+
+	opcUA_globalAlarm						: BOOL;
+	
+	
+
+
+END_VAR

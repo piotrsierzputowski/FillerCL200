@@ -1,0 +1,38 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "5ca09c6b-1cff-476b-bf27-90fba97f68c5",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE ATV_PARAM :
+STRUCT
+	config					: BOOL;
+	trackingConstant		: REAL;
+	moveEnable          	: BOOL;
+	acc						: REAL; // [s]                                                                             
+	dcc						: REAL; // [s]                                                                             
+	speed					: REAL; // [Hz] correct unit [m/min]                                                       
+	ratio_Hz				: REAL; //  [Hz / m/min]                                                                   
+	speed_slow          	: REAL; // [Hz]                                                                            
+	speed_clear         	: REAL; // [Hz]                                                                            
+	speed_ratio         	: REAL; // [Hz], probably for [m/min] to [rpm] conversion, so correct unit is [rpm]/[m/min]
+	currentITH				: REAL; // [A]                                                                             
+	rDelayedStopTime		: REAL; // [s]                                                                             
+	maxTorque				: REAL; // [%] - of motor nominal torque                                                   
+	simulation          	: BOOL; 
+	
+	synchronousMotor		: BOOL;  //set TRUE in line config if motor is synchronous
+	
+	RSAS					: WORD;
+	LQS						: WORD;
+	LDS						: WORD;
+	
+END_STRUCT
+END_TYPE

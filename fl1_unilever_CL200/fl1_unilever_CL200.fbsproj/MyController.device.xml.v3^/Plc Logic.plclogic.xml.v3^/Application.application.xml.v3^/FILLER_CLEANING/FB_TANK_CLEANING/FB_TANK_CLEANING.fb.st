@@ -1,0 +1,105 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "c82f59ef-cc7f-491e-9d7b-db11085fcbf3",
+    "objectTypeGuid": "6f9dac99-8de1-4efc-8465-68ac443b7d08",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94",
+      "3b83b776-fb25-43b8-99f2-3c507c9143fc"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+FUNCTION_BLOCK FB_TANK_CLEANING
+VAR_INPUT
+	volumeMeasureBuffertank	: REAL;
+	rSetPressure			: REAL;
+	xAlarm					: BOOL;
+	iNrNozzlesInMachine     : INT;
+	param					: TANK_CLEANING_PARAM;
+	CIP_input				: CIP_IN;
+	StageEnd				: BOOL;
+END_VAR
+VAR_IN_OUT
+	vA_MainInletValve			: FB_ACTUATOR;
+	vD_tankInletDrain			: FB_ACTUATOR;	
+	vE_inletDrainValve			: FB_ACTUATOR;
+	vF_TankDrainValve			: FB_ACTUATOR;
+	vH_sprayBolls				: FB_ACTUATOR;
+	vI_sprayBolls				: FB_ACTUATOR;
+	vJ1_colectorDrainValve		: FB_ACTUATOR;
+	vJ2_colectorDrainValve		: FB_ACTUATOR;
+	vK_cleaningValve			: FB_ACTUATOR;
+	vT_CIPValve					: FB_ACTUATOR;
+	vN_ManifoldValve		: FB_ACTUATOR;
+	
+	tankPressure			: TANK_PRESSURE;
+	nozzles					: ARRAY [1..MAX_NR_NOZZLES] OF ETH_NOZZLE;
+	CIP_output				: CIP_OUT;
+END_VAR
+VAR_OUTPUT
+	state					: TANK_CLEANING_STATE;	
+END_VAR
+VAR
+	distep_FB_TankCleaning	: DINT:= 0;
+	
+	xStartTankCleaning		: BOOL;
+	xCheckTankEmpty			: BOOL;
+	xTankEmpty				: BOOL;
+	
+	TON_VentingValveCleaning : TON;
+	TON_VentingValveCleaningDelay : TON;
+	TON_EmptyingTank		 : TON;
+	TON_Sprayball		 	 : TON;
+	TON_SprayballBreak		 : TON;
+	TON_CheckTankEmpty		 : TON;
+	
+	timSprayballDuration	: TIME;
+	timSprayballBreakDuration	: TIME;
+	timAirReleaseValveDuration	: TIME;
+	timWaitAfterEmpting		: TIME;
+	timVentingValveCleaning	: TIME;
+	
+	idx						: INT;
+	iActSprayballCycle		: INT;
+END_VAR
+__IMPLEMENTATION__
+(* ################################################################################################################################ *)
+(* ################################################################################################################################ *)
+timVentingValveCleaning		:= T#100MS;
+timWaitAfterEmpting			:= REAL_TO_TIME (param.timeAfterEmptying * 1000);
+timSprayballDuration		:= REAL_TO_TIME (param.sprayballDuration * 1000);
+timSprayballBreakDuration	:= REAL_TO_TIME (param.sprayballBreakDuration * 1000);
+timAirReleaseValveDuration	:= REAL_TO_TIME (param.airReleaseValveDuration * 1000);
+
+(* ################################################################################################################################ *)
+state.drain:= vF_TankDrainValve.state.out;// OR vF1_safetyPumpValve.state.out;
+state.distep:= distep_FB_TankCleaning;
+(* ################################################################################################################################ *)
+IF xStartTankCleaning THEN
+	CIP_output.CIP_pump_speed:=param.CIPsupplyPumpSpeed;
+	CIP_output.CIP_return_pump_speed:=param.CIPreturnPumpSpeed;
+END_IF
+(* ################################################################################################################################ *)
+IF (volumeMeasureBuffertank <= 10) THEN
+	xCheckTankEmpty:= TRUE;	
+ELSE
+	xCheckTankEmpty:= FALSE;
+END_IF
+
+TON_CheckTankEmpty (IN:= xCheckTankEmpty, PT:= T#1S, Q=> , ET=> );
+
+IF (volumeMeasureBuffertank <= 10) AND TON_CheckTankEmpty.Q THEN
+	xTankEmpty:= TRUE;
+ELSE
+	xTankEmpty:= FALSE;
+END_IF
+
+(* ################################################################################################################################ *)
+(* ################################################################################################################################ *)
+workTankCleaning ();
+
+(* ################################################################################################################################ *)
+(* ################################################################################################################################ *)

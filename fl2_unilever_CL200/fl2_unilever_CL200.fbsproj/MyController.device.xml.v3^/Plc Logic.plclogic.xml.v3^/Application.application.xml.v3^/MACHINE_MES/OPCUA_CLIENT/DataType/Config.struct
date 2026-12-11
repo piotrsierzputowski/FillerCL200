@@ -1,0 +1,21 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "18476637-4592-4202-8498-a53d1c1d3b8f",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE Config :
+STRUCT
+	varType : USINT;
+	varIdentifier : STRING(255);
+	varAdr : UDINT;;
+	varSize : UDINT;
+END_STRUCT
+END_TYPE

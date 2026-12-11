@@ -1,0 +1,92 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "66ec965a-bf49-4c80-9b3e-6c74fbf01ac8",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+(* ############################################################ *)	
+(*  Os C - centrownik  *)
+(* ############################################################ *)
+MC_PWR_C1				: PLCO.MC_Power;
+MC_STOP_C1				: PLCO.MC_Stop;
+MC_Reset_C1				: PLCO.MC_Reset;
+
+//MC_ReadStatus_C1		: MC_ReadStatus;
+MC_MoveABS_C1			: PLCO.MC_MoveAbsolute;
+
+(* ############################################################ *)
+xReset_C1				: BOOL;
+xStop_C1				: BOOL;
+
+(* ############################################################ *)
+wActual_Pos_C12			: INT;
+
+
+
+(* ############################################################ *)
+rV_Y12_Home_C1			: REAL:= 200;
+
+rACC_Up_C12				: REAL:= 50000;
+rDCC_Up_C12				: REAL:= 50000;
+rACC_Down_C12			: REAL:= 50000;
+rDCC_Down_C12			: REAL:= 50000;
+
+rVel_Up_C12				: REAL:= 300;
+rVel_Down_C12			: REAL:= 300;
+
+rVMan_C12				: REAL:= 500;
+
+(* ############################################################ *)
+xCw_Centr				: BOOL;
+xCcw_Centr				: BOOL;
+
+xFillerCentr_Up			: BOOL;
+xFillerCentr_Down		: BOOL;
+xFillerCentrL_Up		: BOOL;
+xFillerCentrL_Down		: BOOL;
+xFillerCentrM_Up		: BOOL;
+xFillerCentrM_Down		: BOOL;
+xFillerCentrR_Up		: BOOL;
+xFillerCentrR_Down		: BOOL;
+
+
+xJogCwFillerCenter			: BOOL;
+xJogCcwFillerCenter			: BOOL;
+xJogCwFillerCenterL			: BOOL;
+xJogCcwFillerCenterL		: BOOL;
+xJogCwFillerCenterM			: BOOL;
+xJogCcwFillerCenterM		: BOOL;
+xJogCwFillerCenterR			: BOOL;
+xJogCcwFillerCenterR		: BOOL;
+
+(* ############################################################ *)
+xCapperCentr_Up			: BOOL;
+xCapperCentr_Down		: BOOL;
+xCapperCentrL_Up		: BOOL;
+xCapperCentrL_Down		: BOOL;
+xCapperCentrR_Up		: BOOL;
+xCapperCentrR_Down		: BOOL;
+
+(* ############################################################ *)
+xOutVerifCam_Up			: BOOL;
+xOutVerifCam_Down		: BOOL;
+
+
+(* ############################################################ *)
+xComOk_C1				: BOOL; // Indicates if the communication is OK. If drive is set to optional, xComOk = TRUE if WorkingState = Real. Works only if diSercosStat is connected.
+diDiagCode_C1			: DINT; // Reflects the diagnosis code of the device.
+
+(* ############################################################ *)
+diSercosStat_C1			: BOOL;
+
+(* ############################################################ *)
+
+END_VAR

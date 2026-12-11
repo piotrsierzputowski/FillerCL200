@@ -1,0 +1,58 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "3da8d15d-58a4-4025-9e85-2e553f4c70c3",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+(* ############################################################ *)	
+(*  Os F1 - caps feeder *)
+(* ############################################################ *)
+MC_PWR_P1				: PLCO.MC_Power;
+MC_STOP_P1				: PLCO.MC_Stop;
+MC_Halt_P1				: PLCO.MC_Halt;
+MC_Reset_P1				: PLCO.MC_Reset;
+
+MC_MoveABS_P1			: PLCO.MC_MoveAbsolute;
+MC_MoveRel_P1			: PLCO.MC_MoveRelative;
+MC_Home_P1				: PLCO.MC_Home;
+MC_SetPos_P1			: PLCO.MC_SetPosition;
+
+(* ############################################################ *)
+xReset_P1				: BOOL;
+xStop_P1				: BOOL;
+
+(* ############################################################ *)
+wActual_Pos_P1			: WORD;
+
+rV_Home_P1				: REAL:= 200;
+rACC_P					: REAL:= 32000;
+rDCC_P					: REAL:= 32000;
+
+(* ############################################################ *)
+xCw_Push				: BOOL;
+xCcw_Push				: BOOL;
+
+(* ############################################################ *)
+(* ############################################################ *)
+iPush_Torque			: INT;
+iPush_Current			: INT;
+iPush_FollowingErr		: DINT;
+
+(* ############################################################ *)
+diSercosStat_P1			: BOOL;
+
+
+(* ############################################################ *)
+(* ############################################################ *)
+(* ############################################################ *)
+(* ############################################################ *)
+	
+END_VAR

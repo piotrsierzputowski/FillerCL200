@@ -1,0 +1,26 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "52d78b5f-87d2-4fbb-b53f-477bcb8d8f66",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	UACounter_Fl2		: INT;
+	UABit1_Fl2			: BOOL;
+	UABit2_Fl2			: BOOL;
+	UAVersion_Fl2		: STRING;
+	UAName_Fl2			: STRING;
+	
+	UAVerMajor_Fl2		: INT;
+	UAVerMinor_Fl2		: INT;
+	UAVerServicePack_Fl2: INT;
+	UAVerPatch_Fl2		: INT;
+	
+END_VAR

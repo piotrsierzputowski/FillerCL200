@@ -1,0 +1,36 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "4dd396ab-f0ef-4830-91d9-edad0e2c4c86",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PLC_DOSING_STATE :
+STRUCT
+	runing				: BOOL;
+	inCycle				: BOOL;
+	done				: BOOL;
+	doneCycle			: BOOL;
+	
+	flowNC				: BOOL;
+	flowWC				: BOOL;
+	flowLatchWC			: BOOL;
+	
+	distep_FB_Dosing	: DINT;
+	
+	actDosingTime		: REAL;
+
+	error				: BOOL;
+	err_DosingModule	: BOOL;
+	err_DosingCycle		: BOOL;
+	err_DryState		: BOOL;
+	err_Tray			: BOOL;
+
+END_STRUCT
+END_TYPE

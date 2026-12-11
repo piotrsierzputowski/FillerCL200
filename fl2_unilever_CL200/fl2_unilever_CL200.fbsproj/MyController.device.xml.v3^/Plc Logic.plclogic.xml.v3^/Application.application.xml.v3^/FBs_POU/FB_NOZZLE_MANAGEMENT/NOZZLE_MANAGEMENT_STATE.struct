@@ -1,0 +1,36 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "e39b3e4d-448b-4b31-90f7-a4c274d7b42e",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE NOZZLE_MANAGEMENT_STATE :
+STRUCT
+	runing			: BOOL;
+	moveToClean		: BOOL;
+	moveToFilling 	: BOOL;
+
+	error			: BOOL;
+	errNozzle		: BOOL;
+	errPush			: BOOL;
+	errTimeout		: BOOL;
+	errSafety		: BOOL;
+
+
+	done			: BOOL;
+	
+	actPosNozzle	: REAL;
+	actPosPush		: REAL;
+	
+	distep			: DINT;
+	
+
+END_STRUCT
+END_TYPE

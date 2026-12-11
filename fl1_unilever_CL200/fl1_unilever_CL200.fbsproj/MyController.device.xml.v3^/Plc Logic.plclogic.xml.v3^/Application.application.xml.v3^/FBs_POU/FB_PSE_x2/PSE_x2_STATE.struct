@@ -1,0 +1,41 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "b4e3270f-505d-4a28-a770-08b5130600a6",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PSE_x2_STATE :
+STRUCT
+	runing			: BOOL;
+	done			: BOOL;
+	
+	actPos			: WORD;
+	actPosL			: WORD;
+	actPosR			: WORD;
+	
+	actualPos_mm	: REAL;
+	actualPosL_mm	: REAL;
+	actualPosR_mm	: REAL;
+	
+	onPosition		: BOOL;
+	
+	//posDifference	: DINT;
+	posDifference	: REAL;
+
+	distep			: DINT;
+	
+	err				: BOOL;
+	errCentrL		: BOOL;
+	errCentrR		: BOOL;
+	errDiff			: BOOL;
+	
+END_STRUCT
+END_TYPE
+

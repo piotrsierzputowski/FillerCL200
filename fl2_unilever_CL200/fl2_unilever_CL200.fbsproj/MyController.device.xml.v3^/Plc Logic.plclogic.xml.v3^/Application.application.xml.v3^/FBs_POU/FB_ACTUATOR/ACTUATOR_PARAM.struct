@@ -1,0 +1,25 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "7065d703-696b-4f14-bac7-35d92d4c2595",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE ACTUATOR_PARAM :
+STRUCT
+	initActive		: BOOL;
+	timStart		: REAL;
+	timStop			: REAL;
+	speed			: REAL;
+	ctrl			: BOOL;
+	maxTimeIn		: REAL;
+	maxTimeOut		: REAL;
+	risingMode		: BOOL;
+END_STRUCT
+END_TYPE

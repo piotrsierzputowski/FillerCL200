@@ -1,0 +1,25 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "5d4f2476-c1b0-4a35-9110-026f257c3b0f",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PERFORMANCE_STATE :
+STRUCT
+	oneCycle		: REAL;
+	avr_OneCycle	: REAL;		
+	tenCycles		: REAL;		
+
+	performance3min		: REAL;
+	performance5min		: REAL;			// 5min
+	performance15min	: REAL;
+	performance1h		: REAL;			// 1h
+END_STRUCT
+END_TYPE

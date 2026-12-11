@@ -1,0 +1,21 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "b280196f-274e-4739-8fd6-fe4b9c763760",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE COLOR_LIGHT :
+STRUCT
+	white : BOOL;
+	red : BOOL;
+	green : BOOL;
+	blue : BOOL;
+END_STRUCT
+END_TYPE

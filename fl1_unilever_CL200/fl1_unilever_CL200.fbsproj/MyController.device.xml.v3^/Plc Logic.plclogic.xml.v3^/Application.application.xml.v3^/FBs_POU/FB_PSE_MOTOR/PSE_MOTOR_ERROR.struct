@@ -1,0 +1,28 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "c9b2612c-ce72-412a-a598-1268c0ab9768",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PSE_MOTOR_ERROR :
+STRUCT
+	DragError 				: BOOL;
+	TemperatureExceeded 	: BOOL;
+	GeneralError 			: BOOL;
+	PositioningError 		: BOOL;
+	ManualDisplacement 		: BOOL;
+	IncorrectTargetValue 	: BOOL;
+	MotorPowerMissing 		: BOOL;
+	PositiveRangeLimit 		: BOOL;
+	NegativeRangeLimit 		: BOOL;
+	InvalidRatio 			: BOOL;
+	HomeFailed				: BOOL;
+END_STRUCT
+END_TYPE

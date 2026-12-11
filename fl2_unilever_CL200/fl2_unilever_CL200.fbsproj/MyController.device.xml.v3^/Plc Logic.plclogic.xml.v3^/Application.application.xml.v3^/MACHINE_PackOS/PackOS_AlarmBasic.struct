@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "032f5704-9be5-4920-b845-61a83b77fd32",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PackOS_AlarmBasic :
+STRUCT
+	ID 			: DINT; (*Alarm message identification number *)
+	Active		: BOOL; (*Alarm Trigger should be turned on only when the alarm is currently active*)
+	Message 	: STRING[255]; (*Alarm message*)
+END_STRUCT
+END_TYPE

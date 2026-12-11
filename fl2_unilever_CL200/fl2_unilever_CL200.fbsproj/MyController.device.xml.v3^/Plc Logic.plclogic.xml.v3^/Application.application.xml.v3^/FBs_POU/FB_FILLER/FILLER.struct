@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "f5ab944f-ea10-43e6-8d62-131e3a18a548",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE FILLER :
+STRUCT
+	state 		: FILLER_STATE;
+	param 		: FILLER_PARAM;
+	drive		: FB_FILLER;
+END_STRUCT
+END_TYPE

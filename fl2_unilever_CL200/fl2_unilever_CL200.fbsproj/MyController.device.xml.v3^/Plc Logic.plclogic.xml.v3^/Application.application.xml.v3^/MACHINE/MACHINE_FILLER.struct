@@ -1,0 +1,42 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "0c3be5d6-bc0b-4ede-9815-ffd7237bfc79",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE MACHINE_FILLER : 
+STRUCT
+(* ################################################################################## *)
+	// #############################################################
+	//modbusMaster				: ModbusMasterRTU;	
+	analogLevelSensor			: LIQ_LEVEL_SENS;
+	
+	nozzles						: ARRAY [1..MAX_NR_NOZZLES] OF ETH_NOZZLE;
+
+	// #############################################################
+	// Filler dosing module PLC
+	HSCSimFlow					: ARRAY[1..MAX_NR_NOZZLES] OF HSCSimple_TM3;
+	nozzleDosing				: ARRAY[1..MAX_NR_NOZZLES] OF PLC_NOZZLE_DOSING;
+	
+	HSCDensity					: HSCMain_TM3;
+	Density						: REAL;
+	
+	arrCycleTime				: ARRAY [1..MAX_NR_NOZZLES] OF REAL;
+	
+	// #############################################################
+	dosingModule				: PLC_DOSING;
+	fillerModule				: FILLER;	
+
+	// #############################################################	
+	fillingPlate				: ARRAY[1..32] OF OPAK;
+		
+	// #############################################################
+END_STRUCT
+END_TYPE

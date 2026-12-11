@@ -1,0 +1,37 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "04db7438-27dd-41d8-967c-f1f3494d6026",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE LINE_CONFIG :
+STRUCT
+	rotator1Cam_IP					: STRING;
+	
+	BottleSorter_serverPLC_IPAdr	: STRING;
+	CapSorter_serverPLC_IPAdr		: STRING;
+	Outfeed_serverPLC_IPAdr			: STRING;
+	Multicarrier_serverPLC_IPAdr	: STRING;
+
+	hmi_ip							: STRING(80);
+	hmi_pdp_ip						: STRING(80);
+	
+	MES : LINE_MES_CONFIG_ENUM;
+	
+	tank_linearization_a			: REAL;
+	tank_linearization_b			: REAL;
+	
+	valveA_prod_mode				: BOOL; //0 - valve A still open during normal production; 1 - valve A opening and closing using hysteresis
+	valveF_venting_mode				: BOOL; //0 - valve F not opening during first phase of filling; 1 - valve F opens if level > 3% and closes if level <2% during filling in venting
+	
+	maintainTankLevel_bypass_Cleaning	: BOOL; //0 - control level by closing valve A; 1 - control level by opening bypass D
+	
+END_STRUCT
+END_TYPE

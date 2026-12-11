@@ -1,0 +1,101 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "4c63cdf6-8339-45fb-8674-c34a563d0621",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+(* ###############################################*)
+(* ###############################################*)
+stepVelXY1MAN			: REAL;
+(* ###############################################*)
+(* ###############################################*)
+(* ###############################################*)
+deltaC1: REAL;
+deltaY: REAL;
+
+(* ############################################################ *)
+MC_Power_N1				: PLCO.MC_Power;
+MC_Reset_N1				: PLCO.MC_Reset;
+MC_Stop_N1				: PLCO.MC_Stop;
+//MC_ReadStatus_WYL		: PLCO.MC_ReadStatus;
+MC_MoveABS_N1			: PLCO.MC_MoveAbsolute;
+MC_MoveRel_N1			: PLCO.MC_MoveRelative;
+MC_Home_N1				: PLCO.MC_Home;
+MC_SetPos_N1			: PLCO.MC_SetPosition;
+
+(* ############################################################ *)
+xReset_N1				: BOOL;
+xStop_N1				: BOOL;
+	
+(* ############################################################ *)	
+rNozzleP1Safety			: REAL;		
+		
+	
+(* ############################################################ *)
+(* ############################################################ *)	
+(* ############################################################ *)
+xNozzle_Man_Cw			: BOOL;
+xNozzle_Man_Ccw			: BOOL;
+
+(* ############################################################ *)	
+rActPosNozzle			: LREAL;
+
+(* ############################################################ *)
+rACC_Up_Nozzle			: REAL:=3000;
+rDCC_Up_Nozzle			: REAL:=6000;
+rACC_Down_Nozzle		: REAL:=3000;
+rDCC_Down_Nozzle		: REAL:=6000;
+
+(* ############################################################ *)
+rNozzle_PosMin			: REAL;
+rNozzle_PosPosr1		: REAL;
+rNozzle_PosPosr2		: REAL;
+rNozzle_PosMax			: REAL;
+rNozzle_PosStartDosing	: REAL;
+
+(* ############################################################ *)
+rNozzle_SpeedDown		: REAL;
+rNozzle_SpeedDosingMain1: REAL;
+rNozzle_SpeedDosingMain2: REAL;
+rNozzle_SpeedUp			: REAL;
+rNozzle_SpeedManual		: REAL:= 200;
+
+(* ############################################################ *)
+rNozzle_DelayCentr		: REAL;
+	
+(* ############################################################ *)	
+distep_WYL_Pos_Man:DINT:=0;  (* Krok wylewek - tryb manual *)
+
+distep_WYL_Auto: DINT:=0; (* Krok wylewek  - tryb auto *)
+
+	
+(* ############################################################ *)
+g_REAL_Vel_Calc_MainDRV: REAL:= 1000;
+(* ############################################################ *)
+
+
+(* ############################################################ *)
+xComOk_N1				: BOOL; // Indicates if the communication is OK. If drive is set to optional, xComOk = TRUE if WorkingState = Real. Works only if diSercosStat is connected.
+diDiagCode_N1			: DINT; // Reflects the diagnosis code of the device.
+
+(* ############################################################ *)
+diSercosStat_N1			: BOOL;
+
+
+
+iN1_Torque				: INT;
+iN1_Current				: INT;
+iN1_FollowingErr		: DINT;
+
+
+(* ############################################################ *)
+
+END_VAR

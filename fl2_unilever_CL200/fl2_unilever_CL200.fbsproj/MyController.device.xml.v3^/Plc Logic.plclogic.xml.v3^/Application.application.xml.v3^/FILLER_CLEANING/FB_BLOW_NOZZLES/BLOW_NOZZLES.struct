@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "88c8a8fc-8658-4628-880f-18b6775161ca",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE BLOW_NOZZLES :
+STRUCT
+	state 		: BLOW_NOZZLES_STATE;
+	param 		: BLOW_NOZZLES_PARAM;
+	drive		: FB_BLOW_NOZZLES;
+END_STRUCT
+END_TYPE

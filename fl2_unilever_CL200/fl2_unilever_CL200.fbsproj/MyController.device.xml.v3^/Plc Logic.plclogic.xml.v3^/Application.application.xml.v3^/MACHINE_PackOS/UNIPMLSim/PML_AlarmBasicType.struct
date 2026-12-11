@@ -1,0 +1,23 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "b77e8a90-201e-465b-953f-b600f4a71984",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PML_AlarmBasicType :
+STRUCT
+	ID : DINT; (*Alarm message identification number *)
+	Trigger : BOOL; (*Alarm Trigger should be turned on only when the alarm is currently active*)
+	Message : STRING[255]; (*Alarm message*)
+	Category : DINT;
+	DateTime : ARRAY[0..6] OF DINT;
+	AckDateTime : ARRAY[0..6] OF DINT;
+END_STRUCT
+END_TYPE

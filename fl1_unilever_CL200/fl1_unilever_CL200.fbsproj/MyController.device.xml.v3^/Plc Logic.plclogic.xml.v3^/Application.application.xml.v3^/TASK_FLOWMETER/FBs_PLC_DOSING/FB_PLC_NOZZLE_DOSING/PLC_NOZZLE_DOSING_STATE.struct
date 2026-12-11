@@ -1,0 +1,61 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "fabd1fbb-a3f6-4bff-8b53-aab9621222cd",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PLC_NOZZLE_DOSING_STATE :
+STRUCT
+	rDosingActValue		: REAL;
+	rDosingEndValue		: REAL;
+	rDosingOvrValue		: REAL;
+	rDosingCalcValue	: REAL;
+	rActDosingTime		: REAL;
+	rHmiDosingActValue  : REAL;
+	rAvgFlowSpeed		: REAL;
+	rDoseOverFill		: REAL;
+	valve				: BOOL;
+	
+	flow_Rdy			: BOOL;
+	flowNC				: BOOL;
+	flowWC				: BOOL;
+	flowLatchWC			: BOOL;
+	
+	runing				: BOOL;
+	dosing				: BOOL;
+	inCycle				: BOOL;
+	done				: BOOL;
+	doneCycle			: BOOL;
+	cntReset			: BOOL;
+	
+	error				: BOOL;
+	err_DosingCycle		: BOOL;
+	err_CalcCorrection	: BOOL;
+	err_FlowmeterCount	: BOOL;
+	err_LeakDetection	: BOOL;
+	
+	distep_FB_Dosing	: DINT;
+	
+	dosingStat			: ARRAY [1..10] OF NOZZLE_STAT;
+	inxStat				: INT:= 1;
+	
+	
+	rNozzleOpenActValue	: REAL;
+	rNozzleOpenEndValue	: REAL;
+	rActNozzleOpenTime	: REAL;
+	
+	distep_LeakDetection		: DINT:= 0;
+	dwLeakLevel					: DWORD;
+	oldLeakValue				: DWORD;
+	dwInitLeakValue				: DWORD;
+	dwDeltaLeak					: DWORD;
+	
+END_STRUCT
+END_TYPE

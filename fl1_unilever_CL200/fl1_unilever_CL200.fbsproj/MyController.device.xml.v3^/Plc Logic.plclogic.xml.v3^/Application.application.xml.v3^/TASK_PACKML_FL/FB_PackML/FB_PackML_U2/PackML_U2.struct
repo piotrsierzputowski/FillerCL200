@@ -1,0 +1,21 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "9820ae2d-6c81-449b-a6a8-dd074a049ab9",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PackML_U2 :
+STRUCT
+	drive		: FB_PackML_U2;
+	config		: PackML_CONFIG;
+	state		: PackML_STATE;
+	visu		: PackML_U2_visu_Type;
+END_STRUCT
+END_TYPE

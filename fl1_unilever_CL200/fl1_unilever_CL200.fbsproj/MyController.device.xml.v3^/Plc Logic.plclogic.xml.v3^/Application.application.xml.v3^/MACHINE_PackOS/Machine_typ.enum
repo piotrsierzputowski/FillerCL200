@@ -1,0 +1,23 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "72daf06e-6e6b-488a-8b91-abf5b1b762f5",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE Machine_typ :
+(
+	MACHINE_INVALID := 0,
+	BOTTLE_SORTER := 1,
+	FILLER := 2,
+	WELDING := 3,
+	CAPPER := 4,
+	TRAK := 5
+);
+END_TYPE

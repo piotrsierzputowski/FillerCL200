@@ -1,0 +1,52 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "e274b0a9-33d0-4b83-9480-ae29b086a7cc",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PackML_STATION :
+STRUCT
+	distep_Clearing : DINT:=0;
+	distep_Resetting : DINT:=0;
+	distep_Starting : DINT:=0;
+	distep_Stopping : DINT:=0;
+	distep_Aborting : DINT:=0;
+	distep_Completing : DINT:=0;
+	
+	clearingRequest : BOOL;
+	clearingDone : BOOL;
+	clearingError : BOOL;
+	
+	resettingRequest : BOOL;
+	resettingDone : BOOL;
+	resettingError : BOOL;
+	
+	startingRequest : BOOL;
+	startingDone : BOOL;
+	startingError : BOOL;
+	
+	stoppingRequest : BOOL;
+	stoppingDone : BOOL;
+	stoppingError : BOOL;
+	
+	abortingRequest : BOOL;
+	abortingDone : BOOL;
+	abortingError : BOOL;
+	
+	completingRequest : BOOL;
+	completingDone : BOOL;
+	completingError : BOOL;
+	
+	timeout : TON;
+	additinalDelay : TON;
+	
+	distep_StationCtrl : DINT:=0;
+END_STRUCT
+END_TYPE

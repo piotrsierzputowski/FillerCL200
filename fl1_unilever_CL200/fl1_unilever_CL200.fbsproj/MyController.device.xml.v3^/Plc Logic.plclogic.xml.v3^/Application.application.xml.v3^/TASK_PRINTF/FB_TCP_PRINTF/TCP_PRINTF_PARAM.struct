@@ -1,0 +1,21 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "11ce4cbc-6a19-4a00-9d69-9adb931ce95d",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE TCP_PRINTF_PARAM :
+STRUCT
+	hostIP					: STRING;
+	hostPort				: UINT;
+	timoutConnect			: REAL;
+
+END_STRUCT
+END_TYPE

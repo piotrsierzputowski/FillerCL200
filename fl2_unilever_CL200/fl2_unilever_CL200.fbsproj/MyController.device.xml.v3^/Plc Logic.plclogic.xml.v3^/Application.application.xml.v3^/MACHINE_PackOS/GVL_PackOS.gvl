@@ -1,0 +1,77 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "437c2d87-f40b-456b-9fe2-68cdd8abdf6e",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	Init 				: BOOL;
+	simPackML 			: simModePackML;
+	ElementNum 			: USINT;
+	StrEquipment 		: STRING[18];
+	StrEquipmentNum 	: STRING[2];
+	StrEquipmentParam 	: STRING[60];
+	indx 				: INT;
+	ZeroParamID 		: UDINT;
+	ID 					: UDINT;
+	i 					: USINT;
+	MachineDescriptor 	: MachineDescriptor_typ;
+	MachinePackTag		: PML_PT_Type;
+	PackTag 			: Local_PML_PT_Type;
+	
+	FillerPackTag		: PML_FL_PT_Type;
+	
+	uns_blockTag		: BOOL;
+	
+	//arrAlarm			: ARRAY[1..20] OF PML_AlarmBasicType;
+	arrAlarm			: ARRAY[0..319] OF PackOS_AlarmBasic;
+	
+END_VAR
+
+
+VAR_GLOBAL CONSTANT
+	MAX_INTERLOCK_NUM_1 : USINT := 7;	
+
+	INVERTERS_NUM : INT 	:= 1;
+	INVERTERS_NUM_1 : INT 	:= INVERTERS_NUM-1;
+	DELTA_NUM : INT 		:= 1;
+	DELTA_NUM_1 : INT 		:= DELTA_NUM-1;
+	ROBOT_6AX_NUM : INT 	:= 0;
+	ROBOT_6AX_NUM_1 : INT 	:= ROBOT_6AX_NUM-1;
+	
+	PACK_TAG_ID_STATISTICS : DINT	:= 500;
+	PACK_TAG_ID_COUNTERS : DINT 	:= 1000;	
+	PACK_TAG_ID_CNV : DINT 			:= 100000;
+	PACK_TAG_ID_ROBOTS : DINT 		:= 110000;
+	PACK_TAG_ID_VERTICAL : DINT 	:= 120000;
+	PACK_TAG_ID_HEADS : DINT 		:= 130000;
+	PACK_TAG_ID_MULTIBELT : DINT 	:= 140000;
+	PACK_TAG_ID_PSE : DINT 			:= 150000;
+	PACK_TAG_ID_NOZZLES	: DINT 		:= 160000;
+	PACK_TAG_ID_TANK : DINT 		:= 170000;	
+	
+	
+
+	PARAMETERS_NUM : USINT := 200;
+	PARAMETERS_NUM_1 : USINT := PARAMETERS_NUM-1;
+
+(*ProductOk2 from trak*)
+	PRODUCT_START_EMPTY : USINT := 1;
+	PRODUCT_START_NORMAL : USINT := 2;
+	PRODUCT_START_REJECT : USINT := 4;
+	PRODUCT_START_NO_PRODUCT : USINT := 8;
+(*ProductOk2 to trak*)
+
+	STATION_RX_FINISHED_NO_ERROR : USINT := 1;
+	STATION_RX_FINISHED_ERROR : USINT := 2;
+	STATION_RX_NONE : USINT := 4;
+	
+END_VAR
+

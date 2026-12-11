@@ -1,0 +1,57 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "7ebfd283-f794-427f-a77f-81482e976278",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE FillerProcessComStatus :
+STRUCT
+	Heartbeat : BOOL;
+	SideBowlLevelHiHi : BOOL;
+	SpeedBPM : DINT;
+	FillerReadyForCIP : BOOL;
+	FillerReadyForFlush : BOOL;
+	FillerReadyForPig : BOOL;
+	FillerReadyForProduct : BOOL;
+	EStopActive : BOOL;
+	SprayballValveOpen : BOOL;
+	SprayballValveClosed : BOOL;
+	MainInletValveOpen : BOOL;
+	MainInletValveClosed : BOOL;
+	InletDrainValveOpen : BOOL;
+	InletDrainValveClosed : BOOL;
+	CIPValveOpen : BOOL;
+	CIPValveClosed : BOOL;
+	SideSprayballValveOpen : BOOL;
+	SideSprayballValveClosed : BOOL;
+	SprayballValveFaulted : BOOL;
+	MainInletValveFaulted : BOOL;
+	InletDrainValveFaulted : BOOL;
+	CIPValveFaulted : BOOL;
+	SideSprayballValveFaulted : BOOL;
+	RequestToPurgeToTote : BOOL;
+	RequestToOpenDrainValve : BOOL;
+	ProductCodeConfirmation : DINT;
+	ConfirmationCodeRequestAcknowledged : BOOL;
+	RunPermissive : BOOL;
+	TankLevel : DINT;
+	VentingWay1 : BOOL;
+	VentingWay2 : BOOL;
+	VentingDrain : BOOL;
+	RequestToBlowing : BOOL;
+	ProductionSetpoint	: DINT;
+	CIP_Stage_running	: BOOL;
+	TankPressure	: DINT;
+	CIPStage	: DINT;
+	OilFlushInProgress	: BOOL;
+	OilFlushComplete	: BOOL;
+	OilFlush_Drain	: BOOL;
+END_STRUCT
+END_TYPE

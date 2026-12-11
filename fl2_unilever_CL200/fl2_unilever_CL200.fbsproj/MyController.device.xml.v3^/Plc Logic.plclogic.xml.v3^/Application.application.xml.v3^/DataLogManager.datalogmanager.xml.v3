@@ -1,0 +1,24 @@
+__V3_META__
+{
+  "objectGuid": "33b2659e-8dc1-418b-b226-c4a4f035409b",
+  "objectTypeGuid": "14560dfc-a2e7-4398-b1b6-35c01f4f5e1c",
+  "embeddedObjectTypeGuids": [],
+  "properties": {
+    "schneiderAutomation.Platform.Core.ObjectProperty.AlreadyHandledObjectProperty": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{f34a3cea-eaf7-46ee-9371-24d10b0ab1d5}\" Method=\"IArchivable\"><List2 Name=\"PropertyList\"><Single Type=\"string\">DataLoggingServices</Single></List2></Single>"
+  },
+  "subObjects": {}
+}
+__V3_CONTENT__
+<?xml version="1.0" encoding="utf-8"?>
+<Single xml:space="preserve" Type="{14560dfc-a2e7-4398-b1b6-35c01f4f5e1c}" Method="IArchivable">
+  <Array Name="SavingLocations" Type="{af895585-1657-425e-ae2a-ffb94f24e372}">
+    <Single Type="{af895585-1657-425e-ae2a-ffb94f24e372}" Method="IArchivable">
+      <Single Name="Label" Type="string">Internal Flash</Single>
+      <Single Name="Path" Type="string">/usr/Log</Single>
+    </Single>
+    <Single Type="{af895585-1657-425e-ae2a-ffb94f24e372}" Method="IArchivable">
+      <Single Name="Label" Type="string">SD Card</Single>
+      <Single Name="Path" Type="string">/sd0</Single>
+    </Single>
+  </Array>
+</Single>

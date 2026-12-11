@@ -1,0 +1,25 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "111f0cb8-97ef-46ee-9321-8d141743e326",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	
+(* ########################################################## *)
+R403101			AT		%MW3100:		WORD;
+
+wMB_CapperCentrPosition			AT		%MW4100:	WORD;
+wMB_CapperCentrLPosition		AT		%MW4101:	WORD;
+wMB_CapperCentrRPosition		AT		%MW4102:	WORD;
+
+wMB_OutVerifCamPosition			AT		%MW4103:	WORD;
+
+END_VAR

@@ -1,0 +1,34 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "3c406127-05e4-4e71-8711-adb2869be35e",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL CONSTANT
+	STATION_FILLER : USINT := 0;
+	
+	NBR_STATIONS_1 : USINT := 0;
+END_VAR
+
+VAR_GLOBAL
+	xResetGlobal : BOOL;
+	xStopGlobal : BOOL;
+	xStartGlobal : BOOL;
+	xAbortGlobal : BOOL;
+	xFinishProd : BOOL;
+	
+	xResetHMI : BOOL;
+	xStopHMI : BOOL;
+	xStartHMI : BOOL;
+	xAbortHMI : BOOL;
+	
+	xStopButton: BOOL;
+	
+END_VAR

@@ -1,0 +1,23 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "59b74568-f191-47a7-88be-1636bad339c3",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE ATV_STERING :
+STRUCT
+	enable		: BOOL;
+	dir			: BOOL;
+	can_check	: BOOL;
+	slow_mode	: BOOL;
+	clear_mode	: BOOL;
+	manual      : BOOL;
+END_STRUCT
+END_TYPE

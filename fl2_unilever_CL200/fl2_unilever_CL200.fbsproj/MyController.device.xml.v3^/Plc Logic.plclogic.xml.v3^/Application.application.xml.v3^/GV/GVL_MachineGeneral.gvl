@@ -1,0 +1,88 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "51726b53-222e-41eb-a3fd-33fd2672f756",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+(* ########################################################################################################## *)
+(* ########################################################################################################## *)
+VAR_GLOBAL
+	machine				: MACHINE_GENERAL;
+	fillerMachine		: MACHINE_FILLER;
+	package				: OPAK;
+	
+(* ########################################################################################################## *)
+	xPushAxisHomed		: BOOL:= FALSE;
+	//nozzleCount					: INT:= 8;
+	iAdjValvePressureControl			: INT;
+	iTankLevelAnalogComm			: INT;
+	
+	xGlobalSTOP			: BOOL;
+
+	wPosPaxCapper1		: INT;
+	
+	xPwrOnClearLine		: BOOL:= TRUE;
+	
+	xEndProdPushed		: BOOL;
+	wCycleEndProd		: INT;
+	
+	v_xHscSimpleOneShot1_CV : DWORD := 0; 
+	v_xHscSimpleOneShot2_CV : DWORD := 0; 
+	
+	diTotalDose			: UDINT;
+
+
+	rGlobalFillerPerformance: REAL;
+(* ########################################################################################################## *)
+	xCmdFirstRunSecros			: BOOL:= TRUE;
+	iiModule_3_AnalogInput00	: INT;
+	
+(* ########################################################################################################## *)
+	xFirstStartPwr				: BOOL:= TRUE;
+	
+(* ########################################################################################################## *)
+	fl_ProductOk 				: ARRAY [ 1 .. 32 ] OF BOOL;
+	
+	xCheckingEndTank				: BOOL;	
+END_VAR
+
+(* ########################################################################################################## *)
+(* ########################################################################################################## *)
+VAR_GLOBAL RETAIN
+	userCounter					: DINT;
+	userBadCounter				: DINT;
+	constCounter				: DINT;
+	totalCounter				: DINT;
+	
+	wFillerPerformance			: WORD;
+	wFillerPerformanceAvr		: WORD;
+	trawersingCycleCounter		: DINT;
+	filledCounter				: DINT;
+	
+	xRETAIN_FeederPosOK			: BOOL;
+	xRETAIN_PushPosIn			: BOOL;
+	xRETAIN_PushPosOut			: BOOL;
+	
+	xCleaningProcedureDone		: BOOL;
+	
+	actOrderParam				: ORDER_PARAM;
+	
+	totalPaxCounter				: DINT;
+	
+	diLeakDetectionError : ARRAY[1..MAX_NR_NOZZLES] OF DINT;
+	xLeakDetectionError : ARRAY[1..MAX_NR_NOZZLES] OF BOOL;
+
+END_VAR
+
+VAR_GLOBAL CONSTANT
+	nrOfPushAfterStart			: INT:= 3;
+END_VAR
+(* ########################################################################################################## *)
+(* ########################################################################################################## *)

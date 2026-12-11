@@ -1,0 +1,52 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "468e9627-cfd4-47c7-83a5-3775b75e60c1",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE CIP_PARAM :
+STRUCT
+	tankEmpting_timeDrainingByNozzle				: REAL;
+	tankEmpting_timeDrainingByDrain					: REAL;
+	tankEmpting_timeAfterEmptying					: REAL;
+	tankEmpting_tankEmptyLevel						: REAL;
+	
+	connectionCleaning_timeAfterEmptying			: REAL;
+	connectionCleaning_setTankLvlMax				: REAL;
+	connectionCleaning_inletDrainCleaningDuration	: REAL;
+
+	tankCleaning_timeAfterEmptying					: REAL;
+	tankCleaning_sprayballDuration					: REAL;
+	tankCleaning_sprayballBreakDuration				: REAL;
+	tankCleaning_nrSprayballCycles					: INT;
+	tankCleaning_setTankLvlMax						: REAL;
+
+	nozzlesCleaning_timeAfterEmptying				: REAL;
+	nozzlesCleaning_iCntNozzleCycleClean			: INT;
+	nozzlesCleaning_timeNozzlesOpen					: REAL;
+	nozzlesCleaning_timeNozzleDelayClose			: REAL;
+	nozzlesCleaning_timeManifoldCleaning			: REAL;
+	nozzlesCleaning_setTankLvlMax					: REAL;
+	nozzlesCleaning_setTankLvlMin					: REAL;
+
+	nozzlesBlowing_timeAfterEmptying				: REAL;
+	nozzlesBlowing_iCntNozzleCycleBlow				: INT;
+	nozzlesBlowing_timeNozzlesOpen					: REAL;
+	nozzlesBlowing_timeManifoldBlow					: REAL;
+	nozzlesBlowing_timeTankBlowClose				: REAL;
+	nozzlesBlowing_timeTankBlowOpen					: REAL;
+	nozzlesBlowing_iCntTankCycleBlow				: INT;
+
+
+
+
+
+END_STRUCT
+END_TYPE

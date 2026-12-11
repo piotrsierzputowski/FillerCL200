@@ -1,0 +1,28 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "a30b8422-21b5-43af-a8de-2637573a2e8a",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE FillerProcess_CIP_STAGE :
+(
+	NONE		:= 0, // no stage selected
+	AIR_BLOW 	:= 1,
+    HOT_RINSE 	:= 2,
+    WASH 		:= 3,
+    COLD_RINSE 	:= 4,
+    SANITIZE 	:= 5,
+    DRAIN 		:= 6,
+    END_PROCESS := 7
+	
+);
+END_TYPE

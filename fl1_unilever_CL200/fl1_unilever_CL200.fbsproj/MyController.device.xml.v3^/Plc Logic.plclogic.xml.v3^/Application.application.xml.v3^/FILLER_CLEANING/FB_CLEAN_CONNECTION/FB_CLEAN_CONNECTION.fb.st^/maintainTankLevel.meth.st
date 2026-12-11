@@ -1,0 +1,32 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "8e60f455-35cf-4d2f-8d94-8aa644df28ab",
+    "objectTypeGuid": "f8a58466-d7f6-439f-bbb8-d4600e41d099",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94",
+      "3b83b776-fb25-43b8-99f2-3c507c9143fc"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+METHOD maintainTankLevel
+VAR_INPUT
+END_VAR
+__IMPLEMENTATION__
+// wybierz jaka opcja chcesz zrzucac za wysoki poziom
+IF machine.lineConfig.maintainTankLevel_bypass_Cleaning THEN
+	IF volumeMeasureBuffertank > param.setTankLvlMax THEN
+		vD_tankInletDrain.fastStart();
+	ELSIF volumeMeasureBuffertank < param.setTankLvlMin+2 THEN
+		vD_tankInletDrain.fastStop();
+	END_IF
+ELSE	
+	IF volumeMeasureBuffertank > param.setTankLvlMax THEN
+		vA_MainInletValve.fastStop();
+	ELSIF volumeMeasureBuffertank < param.setTankLvlMin+2 THEN
+		vA_MainInletValve.fastStart();
+	END_IF
+END_IF

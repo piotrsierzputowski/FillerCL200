@@ -1,0 +1,22 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "829d2741-1525-43ac-b93b-fbf00ab54412",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PACKTAG_STRUCT :
+STRUCT
+	reset : BOOL;
+	start : BOOL;
+	stop : BOOL;
+	abort : BOOL;
+	finishProd : BOOL;
+END_STRUCT
+END_TYPE

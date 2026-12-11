@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "3ca37c29-9324-4d02-87e2-d706fca69fb9",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE ST_SDI_Out :
+STRUCT
+	Done 				: ARRAY [ 0.. 2] OF BOOL;
+	ProductOk : ARRAY [ 1 .. 32 ] OF EN_ProductOk;
+	xSafeToMoveCarriers : BOOL;
+END_STRUCT
+END_TYPE

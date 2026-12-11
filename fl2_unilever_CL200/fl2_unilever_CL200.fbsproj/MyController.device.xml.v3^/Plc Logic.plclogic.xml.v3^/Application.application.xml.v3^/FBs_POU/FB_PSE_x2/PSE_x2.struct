@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "f6cd905d-406e-4313-b20e-5a54e8ab907d",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PSE_x2 :
+STRUCT
+	state 		: PSE_x2_STATE;
+	param 		: PSE_x2_PARAM;
+	drive		: FB_PSE_x2;
+END_STRUCT
+END_TYPE

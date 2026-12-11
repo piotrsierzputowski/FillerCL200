@@ -1,0 +1,79 @@
+__V3_META__
+{
+  "objectGuid": "cb19b933-78ec-4bc2-b725-2127d88e3b77",
+  "objectTypeGuid": "722bc402-e00b-490a-8138-0a7d01b3426e",
+  "embeddedObjectTypeGuids": [
+    "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+  ],
+  "properties": {},
+  "subObjects": {}
+}
+__V3_CONTENT__
+<?xml version="1.0" encoding="utf-8"?>
+<Single xml:space="preserve" Type="{722bc402-e00b-490a-8138-0a7d01b3426e}" Method="IArchivable">
+  <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+    <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+      <Single Name="TextBlobForSerialisation" Type="string">//This gobal variable list is received via the network.
+//Sender: Imported from file 'C:\PLC_ETH\4105\ETH_OUT_TO_FL1.gvl'
+//Protocol: UDP
+
+VAR_GLOBAL
+	ETH_OutfeedToFL1_Outfeed_Admin : ISATR880002_PMLa;
+	ETH_OutfeedToFL1_Outfeed_Status : ISATR880002_PMLs;
+	ETH_OutfeedToFL1_iCnt:  INT;
+END_VAR</Single>
+      <Single Name="LineInfoPersistence" Type="string">cb19b933-78ec-4bc2-b725-2127d88e3b77_Decl_LineIds</Single>
+    </Single>
+  </Single>
+  <Single Name="ReferenceGuidGVL" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+  <Single Name="SenderGVLName" Type="string"></Single>
+  <Single Name="TaskName" Type="string">ETH_CHG</Single>
+  <Single Name="GuidTaskSlot" Type="System.Guid">bed176a2-2a6f-4947-b0ef-0efbd5d4f49a</Single>
+  <Single Name="ImportFileName" Type="string">C:\PLC_ETH\4105\ETH_OUT_TO_FL1.gvl</Single>
+  <Single Name="ImportFileTimestamp" Type="long">639130202590000000</Single>
+  <Single Name="ImportNetVarProperties" Type="{8f15ad89-8dd4-4cde-8ce8-e2f84059acb3}" Method="IArchivable">
+    <Single Name="ProtocolName" Type="string">UDP</Single>
+    <Single Name="TaskName" Type="string">ETH_CHG</Single>
+    <Single Name="ListIdentifier" Type="string">72</Single>
+    <Single Name="PackVariables" Type="bool">True</Single>
+    <Single Name="Checksum" Type="bool">False</Single>
+    <Single Name="Acknowledge" Type="bool">False</Single>
+    <Single Name="TransmitCyclic" Type="bool">True</Single>
+    <Single Name="TransmitOnChange" Type="bool">True</Single>
+    <Single Name="TransmitOnEvent" Type="bool">False</Single>
+    <Single Name="Interval" Type="string">T#50ms</Single>
+    <Single Name="MinimumGap" Type="string">T#20ms</Single>
+    <Single Name="EventVariable" Type="string"></Single>
+    <Single Name="ImportFileName" Type="string"></Single>
+    <Single Name="GuidTaskStartSlot" Type="System.Guid">541c02e1-d64a-4940-9820-f2da7172858a</Single>
+    <Single Name="GuidTaskEndSlot" Type="System.Guid">c1ad6c44-bb6b-4b90-91f6-c7b41b36f4fa</Single>
+    <Dictionary Type="System.Collections.Hashtable" Name="ProtocolParameterValues">
+      <Entry>
+        <Key>
+          <Single Type="string">UDP</Single>
+        </Key>
+        <Value>
+          <Dictionary Type="System.Collections.Hashtable">
+            <Entry>
+              <Key>
+                <Single Type="string">Broadcast Adr.</Single>
+              </Key>
+              <Value>
+                <Single Type="string">172.16.111.231</Single>
+              </Value>
+            </Entry>
+            <Entry>
+              <Key>
+                <Single Type="string">Port</Single>
+              </Key>
+              <Value>
+                <Single Type="string">1272</Single>
+              </Value>
+            </Entry>
+          </Dictionary>
+        </Value>
+      </Entry>
+    </Dictionary>
+  </Single>
+  <Single Name="ImportFromFile" Type="bool">True</Single>
+</Single>

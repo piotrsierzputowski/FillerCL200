@@ -1,0 +1,25 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "97687027-60bf-4916-a596-ab15c6f35cfc",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE CAM_TCP_PARAM :
+STRUCT
+	camType					: CAM_TYPE;
+	triggerPeriod			: REAL;
+	
+	cameraIP				: STRING;
+	cameraPort				: UINT;
+	timoutConnect			: REAL;
+	actualProgram			: INT;
+
+END_STRUCT
+END_TYPE

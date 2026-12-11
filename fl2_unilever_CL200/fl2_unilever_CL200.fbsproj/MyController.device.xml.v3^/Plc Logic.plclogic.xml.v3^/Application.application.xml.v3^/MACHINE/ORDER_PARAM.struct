@@ -1,0 +1,40 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "ab9737c8-58b7-4e79-9fc0-d50957d382f2",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE ORDER_PARAM :
+STRUCT
+	newOrderStarted				: BOOL;
+	diCnt_ToProduce				: DINT;
+	diCnt_Produced				: DINT;
+	diCnt_Filled				: DINT;
+	
+	emtingTankAfterEndOrder		: BOOL;
+	endBatchStarted				: BOOL;
+	
+	orderBottleCount			: DINT;						// bottle count to produce  from QR code
+	orderBottleContent			: DINT;						// bottle content from QR code in  ml
+	
+	rBottleContent_ml			: REAL;
+	rBottleContent_L			: REAL;
+	
+	rPipeContent				: REAL;
+	
+	xCheckEndBatch				: BOOL;
+	
+	trigEndBatch				: BOOL;
+	endBatchConfirmed			: BOOL;
+	
+	iCycleCountEndProduction	: INT;
+	enableCounterEndProduction	: BOOL;
+END_STRUCT
+END_TYPE

@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "fa0e5961-70e4-42cf-808c-e0bd76f99f6b",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE NOZZLE_POS_CLEAN :
+STRUCT
+	state 		: NOZZLE_POS_CLEAN_STATE;
+	param 		: NOZZLE_POS_CLEAN_PARAM;
+	drive		: FB_NOZZLE_POS_CLEAN;
+END_STRUCT
+END_TYPE

@@ -1,0 +1,51 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "ae04feef-fb3b-43bb-b07f-4ae1d65f07b4",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE FILLER_STATE :
+STRUCT
+	runing			: BOOL;
+	inCycle			: BOOL;
+	done			: BOOL;
+	doneCycle		: BOOL;
+	doneBack		: BOOL;
+	tankLevel		: BOOL;
+	noDosing		: BOOL;
+	noBottle		: BOOL;
+	dosingRun		: BOOL;
+	
+	
+	error			: BOOL;
+	err_AxisC		: BOOL;
+	err_AxisNozzle	: BOOL;
+	err_CentrClose	: BOOL;
+	err_Tray		: BOOL;
+	err_Barier		: BOOL;
+	err_DosingModule: BOOL;
+	err_DosingCycle	: BOOL;
+	err_DryState	: BOOL;
+	
+
+	actPosC			: REAL;
+	actVelC			: REAL;
+	actPosNozzle	: REAL;
+	actVelNozzle	: REAL;
+	
+	distep_FB_Filler: DINT;
+	
+	dosingTime		: REAL;
+	
+	nozzleOnDownPos	: BOOL;
+	readyForFilling	: BOOL;
+
+END_STRUCT
+END_TYPE

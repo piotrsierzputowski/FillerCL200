@@ -1,0 +1,50 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "9262b393-9e4a-4893-9d56-f870966e5ea3",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE OPCUA_MACHINE :
+STRUCT
+	PDP_PackMLState		: PackML_CurrState_Type;
+	MC_PackMLState		: PackML_CurrState_Type;
+	FL1_PackMLState		: PackML_CurrState_Type;
+	FL2_PackMLState		: PackML_CurrState_Type;
+	CAP1_packMLState	: PackML_CurrState_Type;
+	CAP2_packMLState	: PackML_CurrState_Type;
+	CDPpackMLState		: PackML_CurrState_Type;
+	OUTpackMLState		: PackML_CurrState_Type;
+	
+	pdpChangeOver		: BOOL;
+	mcChangeOver		: BOOL;
+	flChangeOver		: BOOL;
+	capChangeOver		: BOOL;
+	cdpChangeOver		: BOOL;
+	outChangeOver		: BOOL;
+	completingState		: BOOL;
+	completeState		: BOOL;
+		
+	changeOverRequest	: BOOL;
+	CIPRequest			: BOOL;
+	
+	changeOverBlock		: BOOL;
+	
+	
+	PDP_PackMLMode		: PackML_CurrMode_Type;
+	MC_PackMLMode		: PackML_CurrMode_Type;
+	FL1_PackMLMode		: PackML_CurrMode_Type;
+	FL2_PackMLMode		: PackML_CurrMode_Type;
+	CAP1_packMLMode		: PackML_CurrMode_Type;
+	CAP2_packMLMode		: PackML_CurrMode_Type;
+	CDPpackMLMode		: PackML_CurrMode_Type;
+	OUTpackMLMode		: PackML_CurrMode_Type;
+	
+END_STRUCT
+END_TYPE

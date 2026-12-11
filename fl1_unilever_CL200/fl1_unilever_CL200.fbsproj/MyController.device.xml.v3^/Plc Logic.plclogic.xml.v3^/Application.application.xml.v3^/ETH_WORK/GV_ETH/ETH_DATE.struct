@@ -1,0 +1,40 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "7e6fb067-ee4d-47a9-86b7-d367bfb151bc",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE ETH_DATE :
+STRUCT
+	work					: BOOL;
+	watchdog				: BOOL;
+	estopStatus				: BOOL;
+	guardStatus				: BOOL;
+	initializationStatus	: BOOL;
+	initializationRunning	: BOOL;
+	ready					: BOOL;
+	firstRun				: BOOL;	
+	active					: BOOL;
+	globalAlarm				: BOOL;
+	alarmStopNextMachine	: BOOL;
+	stoping					: BOOL;
+	manualMode				: BOOL;
+	clearing				: BOOL;	
+	finishProduction		: BOOL;
+	transparentMode			: BOOL;
+	
+	keyStart				: BOOL;
+	keyStop					: BOOL;
+	keyReset				: BOOL;
+	
+	recepNr					: WORD;
+	
+END_STRUCT
+END_TYPE

@@ -1,0 +1,31 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "97b10434-8e4d-4bce-889a-19499f5d7d76",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE POS_VALVE_statusWord :
+STRUCT
+	Normal					: BOOL;
+	Diagnostics_active		: BOOL;
+	Maintenance_required	: BOOL;
+	Out_Of_specification	: BOOL;
+	Warning					: BOOL;
+	Error 					: BOOL;
+	position_controlling	: BOOL;
+	Cutoff_position_up		: BOOL;
+	Cutoff_position_down	: BOOL;
+	Safepos_up				: BOOL;
+	Safepos_down			: BOOL;
+	Safepos_controlling		: BOOL;
+	Manual_mode				: BOOL;
+	XTune 					: BOOL;
+END_STRUCT
+END_TYPE

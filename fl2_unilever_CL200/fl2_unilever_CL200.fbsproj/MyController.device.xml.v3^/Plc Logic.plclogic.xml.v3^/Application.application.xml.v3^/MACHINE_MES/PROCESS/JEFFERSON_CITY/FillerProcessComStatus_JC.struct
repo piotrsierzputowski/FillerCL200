@@ -1,0 +1,56 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "cd2c0d9e-51cb-47c1-a92c-94af78bca1e0",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {
+      "_3S.CoDeSys.LanguageModelManager.BuildProperty": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{24568a24-c491-472c-a21f-ee5d33859fab}\" Method=\"IArchivable\"><Single Name=\"MemoryReserveForOnlineChange\" Type=\"int\">0</Single><Single Name=\"ExcludeFromBuild\" Type=\"bool\">True</Single><Single Name=\"External\" Type=\"bool\">False</Single><Single Name=\"EnableSystemCall\" Type=\"bool\">False</Single><Single Name=\"CompilerDefines\" Type=\"string\"></Single><Single Name=\"LinkAlways\" Type=\"bool\">False</Single><Array Name=\"Undefines\" Type=\"string\" /></Single>"
+    },
+    "subObjects": {}
+  },
+  "excludeFromBuild": true
+}
+__DECLARATION__
+TYPE FillerProcessComStatus_JC :
+STRUCT
+	Heartbeat : BOOL;
+	SideBowlLevelHiHi : BOOL;
+	SpeedBPM : DINT;
+	FillerReadyForCIP : BOOL;
+	FillerReadyForFlush : BOOL;
+	FillerReadyForPig : BOOL;
+	FillerReadyForProduct : BOOL;
+	EStopActive : BOOL;
+	SprayballValveOpen : BOOL;
+	SprayballValveClosed : BOOL;
+	MainInletValveOpen : BOOL;
+	MainInletValveClosed : BOOL;
+	InletDrainValveOpen : BOOL;
+	InletDrainValveClosed : BOOL;
+	CIPValveOpen : BOOL;
+	CIPValveClosed : BOOL;
+	SideSprayballValveOpen : BOOL;
+	SideSprayballValveClosed : BOOL;
+	SprayballValveFaulted : BOOL;
+	MainInletValveFaulted : BOOL;
+	InletDrainValveFaulted : BOOL;
+	CIPValveFaulted : BOOL;
+	SideSprayballValveFaulted : BOOL;
+	RequestToPurgeToTote : BOOL;
+	RequestToOpenDrainValve : BOOL;
+	ProductCodeConfirmation : DINT;
+	ConfirmationCodeRequestAcknowledged : BOOL;
+	RunPermissive : BOOL;
+	TankLevel : DINT;
+	VentingWay1 : BOOL;
+	VentingWay2 : BOOL;
+	VentingDrain : BOOL;
+	ProductionSetpoint	: DINT;
+	OilFlushInProgress	: BOOL;
+	OilFlushComplete	: BOOL;
+	OilFlush_Drain	: BOOL;
+END_STRUCT
+END_TYPE

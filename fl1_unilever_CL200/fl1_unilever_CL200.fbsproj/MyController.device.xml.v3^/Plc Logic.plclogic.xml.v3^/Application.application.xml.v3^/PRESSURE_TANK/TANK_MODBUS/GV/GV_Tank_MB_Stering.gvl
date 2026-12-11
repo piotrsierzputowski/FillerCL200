@@ -1,0 +1,220 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "28c859f6-c81e-405b-adb5-0743d1d9e4aa",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {
+      "_3S.CoDeSys.LanguageModelManager.BuildProperty": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{24568a24-c491-472c-a21f-ee5d33859fab}\" Method=\"IArchivable\"><Single Name=\"MemoryReserveForOnlineChange\" Type=\"int\">0</Single><Single Name=\"ExcludeFromBuild\" Type=\"bool\">False</Single><Single Name=\"External\" Type=\"bool\">True</Single><Single Name=\"EnableSystemCall\" Type=\"bool\">False</Single><Single Name=\"CompilerDefines\" Type=\"string\"></Single><Single Name=\"LinkAlways\" Type=\"bool\">False</Single><Array Name=\"Undefines\" Type=\"string\" /></Single>"
+    },
+    "subObjects": {}
+  },
+  "external": true
+}
+__DECLARATION__
+VAR_GLOBAL
+(* MODBUS *)
+
+(* ######################################################################################### *)
+R403050		AT		%MW3049:WORD;
+
+xTank_MBStr_Clr_Cnt				: BOOL;
+xTank_MBStr_Clr_Cnt_BAD			: BOOL;
+xTank_MBStr_START_Rcv			: BOOL;
+xTank_MBStr_PLC_EN				: BOOL;
+xTank_MBStr_PLC_DIS				: BOOL;
+xTank_MBStr_Clr_MaxTimePump		: BOOL;
+
+xTank_MBStr_Clr_VolumeALL		: BOOL;
+xTank_MBStr_IgnoreLowLevel		: BOOL;
+xTank_MBStr_CancelLowLevel		: BOOL;
+
+xTank_MBStr_START				: BOOL;
+xTank_MBStr_STOP				: BOOL;
+
+
+(* ######################################################################################### *)
+R403055		AT		%MW3054:WORD;
+(*xMBRun_MANUAL					AT  %MX54.0 : BOOL;		(* Uruchom tryb reczny *)*)
+xTank_MBRun_MANUAL					: BOOL;
+
+xMBRun_AirpressureFeedingWaterpump	: BOOL;
+
+xMBRun_AirpressureFeedingBuffertank	: BOOL;
+xMBRun_ReleaseHypoPump				: BOOL;
+xMBRun_ReleaseFillonlyPump_AL25MG09	: BOOL;
+xMBRun_PumpSlow						: BOOL;
+xMBRun_PumpFast						: BOOL;
+
+(* ######################################################################################### *)
+R403056		AT		%MW3055:WORD;
+xTank_MBStop_MANUAL: BOOL:= R403056.0;
+
+xMBStop_AirpressureFeedingWaterpump	: BOOL;
+
+
+xMBStop_AirpressureFeedingBuffertank: BOOL;
+xMBStop_ReleaseHypoPump				: BOOL;
+xMBStop_ReleaseFillonlyPump			: BOOL;
+xMBStop_PumpSlow					: BOOL;
+xMBStop_PumpFast					: BOOL;
+
+
+(* ######################################################################################### *)
+R403057		AT		%MW3056:WORD;
+xMBRun_TankVolumeMin_EndCycleMode		: BOOL;
+xMBRun_TankVolumeMin_LevelMin			: BOOL;
+xMBRun_TankPressure_OFF					: BOOL;
+xMBRun_FF_DrainValveBuffertank			: BOOL;
+xMBRun_FF_ProductFeedingBuffertank		: BOOL;
+xMBRun_FF_AirpressureFeedingBuffertank	: BOOL;	
+
+
+(* ######################################################################################### *)
+R403058		AT		%MW3057:WORD;
+xMBStop_TankVolumeMin_EndCycleMode		: BOOL;
+xMBStop_TankVolumeMin_LevelMin			: BOOL;
+xMBStop_TankPressure_OFF				: BOOL;
+xMBStop_FF_DrainValveBuffertank			: BOOL;
+xMBStop_FF_ProductFeedingBuffertank		: BOOL;
+xMBStop_FF_AirpressureFeedingBuffertank	: BOOL;
+
+xMBStop_ConfirmStepWindow				: BOOL;	
+	
+	
+(* ######################################################################################### *)
+R403059		AT		%MW3058:WORD;
+
+(* ######################################################################################### *)
+R403060		AT		%MW3059:WORD;
+
+(* ######################################################################################### *)
+(* ######################################################################################### *)
+
+(* ######################################################################################### *)
+R403067		AT		%MW3066:WORD;
+wMB_AdjValvePressureControlBuffertank  AT		%MW3066:		WORD;
+
+
+(* ######################################################################################### *)
+(* ######################################################################################### *)
+(* ######################################################################################### *)
+R403070		AT		%MW3069:WORD;
+xMBRun_ProductFeedingBuffertank				: BOOL;
+xMBRun_DrainValveBuffertank					: BOOL;
+xMBRun_SafteyValveCleaning					: BOOL;
+xMBRun_RinsewaterPressureControlBuffertank	: BOOL;
+xMBRun_PressureReliefValvePump				: BOOL;
+xMBRun_SanitationSproeibol					: BOOL;
+xMBRun_ProduktPumpMinor						: BOOL;
+xMBRun_ManDrainValveBuffertank				: BOOL;
+xMBRun_SimEndBatch							: BOOL;
+xMBRun_ColectorDrainValve					: BOOL;
+xMBRun_SprayballH11							: BOOL;
+xMBRun_SprayballH12							: BOOL;
+xMBRun_SprayballH13							: BOOL;
+xMBRun_XRinsing								: BOOL;
+xMBRun_YRinsing								: BOOL;
+xMBRun_ZRinsing								: BOOL;
+xMBRun_CIPValve_T							: BOOL;				// 15
+
+(* ######################################################################################### *)
+R403071		AT		%MW3070:WORD;
+xMBStop_ProductFeedingBuffertank			: BOOL;
+xMBStop_DrainValveBuffertank				: BOOL;
+xMBStop_SafteyValveCleaning					: BOOL;
+xMBStop_RinsewaterPressureControlBuffertank	: BOOL;
+xMBStop_PressureReliefValvePump				: BOOL;
+xMBStop_SanitationSproeibol					: BOOL;
+xMBStop_ProduktPumpMinor					: BOOL;
+xMBStop_ManDrainValveBuffertank				: BOOL;
+xMBStop_SimEndBatch							: BOOL;
+xMBStop_ColectorDrainValve					: BOOL;
+xMBStop_SprayballH11						: BOOL;
+xMBStop_SprayballH12						: BOOL;
+xMBStop_SprayballH13						: BOOL;
+xMBStop_XRinsing							: BOOL;
+xMBStop_YRinsing							: BOOL;
+xMBStop_ZRinsing							: BOOL;
+xMBStop_CIPValve_T							: BOOL;				// 15
+
+(* ######################################################################################### *)
+R403072		AT		%MW3071:WORD;
+
+xMBRun_InletValve1_A						: BOOL;				// 0
+xMBRun_ManifoldValve_N						: BOOL;				// 1
+xMBRun_SprayballValve_I					: BOOL;				// 2
+xMBRun_ManifoldValve_O						: BOOL;				// 3
+xMBRun_DrainInletValve_D					: BOOL;				// 4
+xMBRun_OverpressureValve_F					: BOOL;				// 5
+xMBRun_SprayballManifoldValve_H				: BOOL;				// 6
+xMBRun_SprayballValve_H11					: BOOL;				// 7
+xMBRun_SprayballValve_H12					: BOOL;				// 8
+xMBRun_SprayballValve_H13					: BOOL;				// 9
+xMBRun_MainDrainValve_I						: BOOL;				// 10
+xMBRun_CleaningManifoldValve_J1				: BOOL;				// 11
+xMBRun_AddValveForCleaning_J2				: BOOL;				// 12
+xMBRun_ManifoldValve_P						: BOOL;				// 13
+xMBRun_ManifoldValve_R						: BOOL;				// 14
+xMBRun_ManifoldValve_S						: BOOL;				// 15
+
+(* ######################################################################################### *)
+R403073		AT		%MW3072:WORD;
+
+xMBStop_InletValve1_A						: BOOL;
+xMBStop_ManifoldValve_N						: BOOL;
+xMBStop_SprayballValve_I					: BOOL;	
+xMBStop_ManifoldValve_O						: BOOL;
+xMBStop_DrainInletValve_D				: BOOL;
+xMBStop_OverpressureValve_F					: BOOL;
+xMBStop_SprayballManifoldValve_H			: BOOL;
+xMBStop_SprayballValve_H11					: BOOL;
+xMBStop_SprayballValve_H12					: BOOL;
+xMBStop_SprayballValve_H13					: BOOL;
+xMBStop_MainDrainValve_I					: BOOL;
+xMBStop_CleaningManifoldValve_J1			: BOOL;
+xMBStop_AddValveForCleaning_J2				: BOOL;
+xMBStop_ManifoldValve_P						: BOOL;
+xMBStop_ManifoldValve_R						: BOOL;
+xMBStop_ManifoldValve_S						: BOOL;
+
+
+(* ######################################################################################### *)
+R403074		AT		%MW3073:WORD;
+xMBRun_ContainerAdd					: BOOL;
+xMBRun_ContainerClr					: BOOL;
+xMBRun_EmptyContainerClr			: BOOL;
+
+(* ######################################################################################### *)
+R403075		AT		%MW3074:WORD;
+
+xMBStop_ContainerAdd				: BOOL;
+xMBStop_ContainerClr				: BOOL;
+xMBStop_EmptyContainerClr			: BOOL;
+
+(* ######################################################################################### *)
+R403076		AT		%MW3075:WORD;
+
+xMBRun_DosingSpeedValve			: BOOL;
+xMBRun_RefillPumpValve			: BOOL;
+xMBRun_WashingPearValve			: BOOL;
+xMBRun_PropCleaningValve		: BOOL;
+xMBRun_CleanPressureTankOnly	: BOOL;
+
+(* ######################################################################################### *)
+R403077		AT		%MW3076:WORD;
+
+xMBStop_DosingSpeedValve		: BOOL;
+xMBStop_RefillPumpValve			: BOOL;
+xMBStop_WashingPearValve		: BOOL;
+xMBStop_PropCleaningValve		: BOOL;
+xMBStop_CleanPressureTankOnly 	: BOOL;
+
+
+
+
+(* ######################################################################################### *)
+	
+END_VAR

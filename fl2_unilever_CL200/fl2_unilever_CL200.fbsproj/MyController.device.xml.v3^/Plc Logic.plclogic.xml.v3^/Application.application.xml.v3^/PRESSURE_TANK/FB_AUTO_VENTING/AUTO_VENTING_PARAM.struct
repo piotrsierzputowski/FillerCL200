@@ -1,0 +1,33 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "047b66bb-f60c-4eda-9447-068e9dbcea8f",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE AUTO_VENTING_PARAM :
+STRUCT
+	deltaModeStop		: BOOL;
+	testCyclesOnly		: BOOL;
+	setPointSTOP		: REAL;
+	deltaLevel			: REAL;
+	maxTimeWork			: REAL;
+	delayStartVenting	: REAL;	
+	nozlleOpen			: REAL;
+	nozzleDelay			: REAL;
+	rinseOn				: REAL;
+	rinseOff			: REAL;
+	finalrinse			: REAL;
+	ventingDose			: DWORD;
+	cycleRepeat			: INT;
+	nozzleGroup			: WORD;
+	testCycles			: WORD;
+	ventingByDose		: BOOL;
+END_STRUCT
+END_TYPE

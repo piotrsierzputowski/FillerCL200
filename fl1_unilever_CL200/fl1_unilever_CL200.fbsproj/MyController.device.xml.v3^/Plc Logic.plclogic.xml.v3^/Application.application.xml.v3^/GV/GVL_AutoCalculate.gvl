@@ -1,0 +1,26 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "6848c84f-3967-4511-8549-cb295f1782ad",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+
+rPaxBaseHigh			: REAL;
+rNozzleDistance			: REAL;
+rCenterDistance			: REAL;
+rTrayDistance 			: REAL;
+
+rOuterMushroomLenght	: REAL;
+rBottleHigh				: REAL;
+rBottleWidth			: REAL;
+rBottleCenterPosition	: REAL;
+
+END_VAR

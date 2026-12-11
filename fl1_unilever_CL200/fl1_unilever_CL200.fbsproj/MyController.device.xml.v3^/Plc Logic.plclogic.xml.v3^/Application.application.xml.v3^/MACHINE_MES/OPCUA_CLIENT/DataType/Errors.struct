@@ -1,0 +1,38 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "6d61e5bc-df34-4bfd-b772-7c390a519201",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE Errors :
+STRUCT
+	xConnectFBError : BOOL;
+	xDisconnectFBError : BOOL;
+	xNamespaceGetIndexListFBError : BOOL;
+	xConnectionGetStatusFBError : BOOL;
+	xNodeGetHandleListFBError : BOOL;
+	xNodeReleaseHandleListFBError : BOOL;
+	xReadListFBError : BOOL;
+	xWriteListFBError : BOOL;
+	xSubscribeFBError : BOOL;
+	xUnsubscribeFBError : BOOL;
+	xOperateProcessedFBError : BOOL;
+	xMonitoredItemAddListFBError : BOOL;
+	xMonitoredItemRemoveListFBError : BOOL;	
+	
+	xNamespaceGetIndexError : BOOL;
+	xNodeGetHandleError : BOOL;
+ 	xReadListError : BOOL;
+	xWriteListError : BOOL;
+	xMonitoredItemAddListError : BOOL;
+	xMonitoredItemRemoveListError : BOOL;
+	xOperateError : BOOL;
+END_STRUCT
+END_TYPE

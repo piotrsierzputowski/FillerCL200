@@ -1,0 +1,34 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "29f66698-c29b-428f-bec0-43923226f00e",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE MOVE_POS_STATE :
+STRUCT
+	runing			: BOOL;
+	done			: BOOL;
+	error			: BOOL;
+	errAxis			: BOOL;
+	errSafetyDown	: BOOL;
+	errSafetyUp		: BOOL;
+	errMaxTorque	: BOOL;
+	
+	
+	errStop			: BOOL;
+	actPos			: REAL;
+	
+	distep			: DINT;
+	
+	actImax			: DWORD;
+	actPdiff		: DWORD;
+	
+END_STRUCT
+END_TYPE

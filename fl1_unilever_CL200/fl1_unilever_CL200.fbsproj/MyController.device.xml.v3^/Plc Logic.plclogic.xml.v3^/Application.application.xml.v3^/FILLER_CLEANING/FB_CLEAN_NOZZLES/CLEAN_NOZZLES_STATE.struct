@@ -1,0 +1,23 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "d29ca575-c479-4710-a58e-ee61d2494008",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE CLEAN_NOZZLES_STATE :
+STRUCT
+	running				: BOOL;
+	done				: BOOL;
+	drain				: BOOL;
+	
+	distep				: DINT;
+	
+END_STRUCT
+END_TYPE

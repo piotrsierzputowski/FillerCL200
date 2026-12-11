@@ -1,0 +1,113 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "0e7e7dd9-0034-4e54-a234-0fbc90bf7b41",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+
+	wPackML_RotAbort			: WORD;
+	g_b_FirstRun				: BOOL := TRUE;
+
+	xStartTestSeq				: BOOL;
+	
+	g_xSercos3SimulatedMode		: BOOL;
+
+	// Controller state and commands
+	diLMC078DiagCode	: DINT; // Indicates the diagnose code of the LMC 078	
+	sLMC078DiagMsg		: STRING(39); // Indicates the diagnose message of the LMC078 
+	sLMC078DiagExtMsg	: STRING(14); // Indicates the extended diagnose message of the LMC078
+	xLMC078Stat			: BOOL; // Indicates if the state of the LMC078 is "OK"
+	xLMC078BootOk		: BOOL; // Indicates if controller boot is finished
+	
+	xCmdRstLMC078		: BOOL; // Command to reset the LMC078
+
+	// Communication state and commands
+	xSercosStat			: BOOL;	// If Sercos bus is running (= state 4) then xSercosStat = TRUE
+	diSercosStat		: DINT; // Indicates the Sercos state
+	xSercosRingOk		: BOOL; // Indicates if the sercos ring is closed
+	xSercosSlaveCom		: BOOL; // Indicates if slave communication to all sercos slaves is ok
+	
+	xCmdRstSercos	: BOOL; // Command to reset Sercos 
+	
+	
+	xCmdDemo 		: BOOL;
+	
+	
+	
+	
+	
+	
+	xMoveHomePosFillerCentrL	 : BOOL;
+	xMoveWorkPosFillerCentrL	 : BOOL;
+	xHomeSetupFillerCentrL	 	: BOOL;
+	xStopFillerCentrL		 	: BOOL;
+
+	xMoveHomePosFillerCentrM	 : BOOL;
+	xMoveWorkPosFillerCentrM	 : BOOL;
+	xHomeSetupFillerCentrM	 	: BOOL;
+	xStopFillerCentrM		 	: BOOL;
+	
+	xMoveHomePosFillerCentrR	 : BOOL;
+	xMoveWorkPosFillerCentrR	 : BOOL;
+	xHomeSetupFillerCentrR	 	: BOOL;
+	xStopFillerCentrR		 	: BOOL;
+
+	xMoveHomePosRotatorAdj		: BOOL;
+	xMoveWorkPosRotatorAdj		: BOOL;
+	xHomeSetupRotatorAdj	 	: BOOL;
+	xStopRotatorAdj		 		: BOOL;
+	
+	xJogCwCapperCenter			: BOOL;
+	xJogCcwCapperCenter			: BOOL;
+	xJogCwCapperCenterL			: BOOL;
+	xJogCcwCapperCenterL		: BOOL;
+	xJogCwCapperCenterR			: BOOL;
+	xJogCcwCapperCenterR		: BOOL;
+	
+	xMoveHomePosCapperCentrL	: BOOL;
+	xMoveWorkPosCapperCentrL	: BOOL;
+	xHomeSetupCapperCentrL	 	: BOOL;
+	xStopCapperCentrL		 	: BOOL;
+	
+	xMoveHomePosCapperCentrR	: BOOL;
+	xMoveWorkPosCapperCentrR	: BOOL;
+	xHomeSetupCapperCentrR	 	: BOOL;
+	xStopCapperCentrR		 	: BOOL;
+	
+	
+	xJogCwOutVerif				: BOOL;
+	xJogCcwOutVerif				: BOOL;
+
+	xMoveHomePosOutVerif		: BOOL;
+	xMoveWorkPosOutVerif		: BOOL;
+	xHomeSetupOutVerif		 	: BOOL;
+	xStopOutVerif			 	: BOOL;
+	
+	xJogCwRotatorAdj			: BOOL;
+	xJogCcwRotatorAdj			: BOOL;
+
+END_VAR
+
+VAR_GLOBAL CONSTANT
+	MAX_NR_NOZZLES			: UINT:=32;
+END_VAR
+
+VAR_GLOBAL RETAIN
+	stateAfterHome_FillerCentrL	: BOOL;
+	stateAfterHome_FillerCentrM	: BOOL;
+	stateAfterHome_FillerCentrR	: BOOL;
+	
+	stateAfterHome_CapperCentrL	: BOOL;
+	stateAfterHome_CapperCentrR	: BOOL;
+
+	stateAfterHome_OutVerif		: BOOL;	
+	stateAfterHome_RotatorCam	: BOOL;	
+END_VAR

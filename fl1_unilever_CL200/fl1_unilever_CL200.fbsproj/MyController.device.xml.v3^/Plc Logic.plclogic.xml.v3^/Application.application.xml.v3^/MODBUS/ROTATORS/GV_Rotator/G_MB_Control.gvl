@@ -1,0 +1,22 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "a5b73934-4ea1-45b2-9ec4-6279ec87f901",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	//G_arrDrives			: ARRAY[0..G_arrDrives_Size] OF POINTER TO FB_ATV320_DRIVE;
+	//G_xDisplayError		: BOOL;	
+	//G_arrCPX			: ARRAY[0..2] OF POINTER TO FB_CPX_DIAGNOSIS;
+	//G_xDisplayError_CPX	: BOOL;
+END_VAR
+VAR_GLOBAL CONSTANT
+	G_arrDrives_Size	: USINT := 1;
+END_VAR

@@ -1,0 +1,24 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "7b4bff0f-aab4-4bae-a036-b8424b17c4a4",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE PLC_DOSING_UNIT :
+STRUCT
+	active					: BOOL;
+	flow_Rdy				: BOOL;
+	flow_End				: BOOL;
+	flow_NC					: BOOL;
+	flow_WC					: BOOL;
+	flow_CycleON			: BOOL;
+	
+END_STRUCT
+END_TYPE

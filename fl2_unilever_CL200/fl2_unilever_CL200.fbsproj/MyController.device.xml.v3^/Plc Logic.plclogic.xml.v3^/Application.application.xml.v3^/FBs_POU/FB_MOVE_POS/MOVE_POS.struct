@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "771b1b73-4283-42ed-82b0-e847b806cf75",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE MOVE_POS :
+STRUCT
+	state 		: MOVE_POS_STATE;
+	param 		: MOVE_POS_PARAM;
+	drive		: FB_MOVE_POS;
+END_STRUCT
+END_TYPE

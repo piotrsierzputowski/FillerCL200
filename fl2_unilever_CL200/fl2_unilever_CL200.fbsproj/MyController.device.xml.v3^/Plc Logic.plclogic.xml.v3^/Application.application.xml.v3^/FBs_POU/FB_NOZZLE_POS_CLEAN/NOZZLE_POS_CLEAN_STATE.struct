@@ -1,0 +1,36 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "ae3c1d3b-1ef5-4742-a965-d0f93642d454",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE NOZZLE_POS_CLEAN_STATE :
+STRUCT
+	runing			: BOOL;
+	inCycle			: BOOL;
+	done			: BOOL;
+	doneBack		: BOOL;
+	
+	cleaningPosition: BOOL;
+	
+	error			: BOOL;
+	err_AxisC		: BOOL;
+	err_AxisNozzle	: BOOL;
+	err_Tray		: BOOL;
+	err_Barier		: BOOL;
+	
+	actPosC			: REAL;
+	actVelC			: REAL;
+	actPosNozzle	: REAL;
+	actVelNozzle	: REAL;
+	
+	distep			: DINT;
+END_STRUCT
+END_TYPE

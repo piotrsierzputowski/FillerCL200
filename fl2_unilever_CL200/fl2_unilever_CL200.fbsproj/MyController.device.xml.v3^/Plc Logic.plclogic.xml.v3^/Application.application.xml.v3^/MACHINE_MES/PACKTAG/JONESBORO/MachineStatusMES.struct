@@ -1,0 +1,55 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "b5f2cce3-66ee-4367-8f90-bfb5b5a9b0db",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE MachineStatusMES :
+STRUCT
+	ResetDataCountersDone : BOOL;
+	CurrentEquipmentMode : DINT;
+	CurrentEquipmentState : DINT;
+	CurrentMachineSpeedSelection : DINT;
+	DefectiveProducts : DINT;
+	MaterialsLow : BOOL;
+	MaterialsReady : BOOL;
+	ProductsProcessed : DINT;
+	ReasonIndex : DINT;
+	ReasonCodeSupplemental : DINT;
+	CurrentMachineSpeed : REAL;
+	ReasonText : STRING;
+	RunPermissiveReceived : BOOL;
+	EnableLineControlReceived : BOOL;
+	ResetDataCountersReceived : BOOL;
+	HeartbeatCommunications : BOOL;
+	RecipeNumber : DINT;
+	SetpointBPMOfLine : DINT;
+	ParameterNumber : DINT;
+	ParameterValue_DINT : DINT;
+	ParameterValue_REAL : REAL;
+	RemoteLineControlEnabled : BOOL;
+	
+	Running : BOOL;
+	Stopped : BOOL;
+	Waiting : BOOL;
+	Blocked : BOOL;
+	Fault : BOOL;
+	Total_Parts : DINT;
+	Good_Parts : DINT;
+	Rej_Count_1 : DINT;
+	Alarm_Desc : STRING[80];
+	Speed_SP : REAL;
+	Speed_ACT : REAL;
+	Alarm_Num : DINT;
+	
+	BadgeNumber : DINT;
+	BadgeLookUpRequest : BOOL;
+END_STRUCT
+END_TYPE

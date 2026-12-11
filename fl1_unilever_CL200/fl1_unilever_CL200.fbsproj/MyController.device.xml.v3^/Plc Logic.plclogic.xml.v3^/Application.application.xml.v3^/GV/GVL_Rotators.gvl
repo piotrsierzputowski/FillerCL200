@@ -1,0 +1,20 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "85f900fa-20fb-4967-a801-aa8c056f1915",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	xStartRotator1: BOOL;
+	xStartRotator2: BOOL;
+	xStartRotator3: BOOL;
+	xStartRotator4: BOOL;
+	
+END_VAR

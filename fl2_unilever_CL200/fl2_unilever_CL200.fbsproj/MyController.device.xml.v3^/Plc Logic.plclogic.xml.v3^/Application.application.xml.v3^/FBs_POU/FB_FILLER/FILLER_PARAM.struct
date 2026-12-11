@@ -1,0 +1,55 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "ca17e4d3-7c99-432c-9bd0-eaa88a565d5c",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE FILLER_PARAM :
+STRUCT
+	fillerON					: BOOL;
+	dosingON					: BOOL;
+	pumpStartStop				: BOOL;
+	spillwayCloseCycle			: BOOL;
+	spillwayPressureDownEN		: BOOL;
+	externalPump				: BOOL;
+	centrON						: BOOL;
+	centrCtrlCloseON			: BOOL;
+	centrDelayOFF				: BOOL;
+	
+	flowmetersON				: BOOL;
+	
+	nozzlesCount				: INT;
+	
+	delayCentrDown				: REAL;
+	delayNozzlesDown			: REAL;
+	delayNozzlesUpAfterFirstDose: REAL;
+	delayNozzlesUpAfterDosin	: REAL;
+	
+	
+	
+	CentrPos_Wait	 			: REAL;
+	CentrPos_Dosing		 		: REAL;
+	NozzlesPos_Wait				: REAL;
+	NozzlesPos_StartDosing		: REAL;
+	NozzlesPos_InCycle1			: REAL;
+	NozzlesPos_InCycle2			: REAL;
+	
+	CentrDownSpeed				: REAL;
+	CentrUpSpeed				: REAL;
+	
+	NozzlesDownSpeed			: REAL;
+	NozzlesUpSpeedInCycle1		: REAL;
+	NozzlesUpSpeedInCycle2		: REAL;
+	NozzlesUpSpeedAfterCycle	: REAL;
+	
+	centerCheckCycleCnt			: INT;
+	
+END_STRUCT
+END_TYPE

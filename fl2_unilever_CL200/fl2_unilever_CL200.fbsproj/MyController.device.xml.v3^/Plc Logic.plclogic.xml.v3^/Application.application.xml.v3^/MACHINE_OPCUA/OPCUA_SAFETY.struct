@@ -1,0 +1,18 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "2b340dfb-ac1e-4679-ae02-88c667969584",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE OPCUA_SAFETY :
+STRUCT
+	safetyStatus				: SAFETY_STRUCT_STATUS;
+END_STRUCT
+END_TYPE

@@ -1,0 +1,19 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "756f401e-b315-4336-8a93-bdc5f7662003",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE aReal_as_byte :
+UNION
+	abyte		: ARRAY  [0..3] OF BYTE;
+	rRealValue	: REAL;
+END_UNION
+END_TYPE
