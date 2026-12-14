@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_nozzles_cleaning
 VAR
-	distep_AutoClean		: DINT:= 0;
+	distep_AutoClean		: E_NozzlesWorkerStep:= E_NozzlesWorkerStep.IDLE;
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
@@ -43,128 +43,128 @@ CASE distep_AutoClean OF
 
 (* ####################################################################################### *)
 (* ################################################# *)
-0:
+E_NozzlesWorkerStep.IDLE:
 IF xMB_NozzlesAutoClean THEN
 	xStopTank:= TRUE;
 	xMB_TankPressure_OFF:= FALSE;
-	distep_AutoClean:= 10;	
+	distep_AutoClean:= E_NozzlesWorkerStep.NOZZLE_CLEAN_INIT;	
 END_IF
 
 (* ################################################# *)
-10:
+E_NozzlesWorkerStep.NOZZLE_CLEAN_INIT:
 machine.nozzlePosCleaning.drive.init ();
-distep_AutoClean:= 20;
+distep_AutoClean:= E_NozzlesWorkerStep.NOZZLE_CLEAN_START;
 
 (* ################################################# *)
-20:
+E_NozzlesWorkerStep.NOZZLE_CLEAN_START:
 machine.nozzlePosCleaning.drive.start ();
-distep_AutoClean:= 30;
+distep_AutoClean:= E_NozzlesWorkerStep.NOZZLE_CLEAN_WAIT;
 
 (* ################################################# *)
-30:
+E_NozzlesWorkerStep.NOZZLE_CLEAN_WAIT:
 IF machine.nozzlePosCleaning.state.done THEN
 	machine.sealingCleanValve.fastStart();
-	distep_AutoClean:= 100;
+	distep_AutoClean:= E_NozzlesWorkerStep.CLEAN_START;
 ELSIF machine.nozzlePosCleaning.state.error THEN
-	distep_AutoClean:= 1000;	
+	distep_AutoClean:= E_NozzlesWorkerStep.END;	
 ELSIF (NOT xMB_NozzlesAutoClean) THEN
-	distep_AutoClean:= 1000;	
+	distep_AutoClean:= E_NozzlesWorkerStep.END;	
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoClean:= 1000;	
+	distep_AutoClean:= E_NozzlesWorkerStep.END;	
 ELSIF machine.state.globalAlarm THEN
- 	distep_AutoClean:= 1000;	
+ 	distep_AutoClean:= E_NozzlesWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-100:
+E_NozzlesWorkerStep.CLEAN_START:
 machine.nozzlesCleaning.drive.startClean();
 IF machine.nozzlesCleaning.state.running THEN
-	distep_AutoClean:= 110;
+	distep_AutoClean:= E_NozzlesWorkerStep.CLEAN_WAIT;
 ELSIF (NOT xMB_NozzlesAutoClean) THEN
-	distep_AutoClean:= 1000;
+	distep_AutoClean:= E_NozzlesWorkerStep.END;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoClean:= 1000;
+	distep_AutoClean:= E_NozzlesWorkerStep.END;
 ELSIF machine.state.globalAlarm THEN
- 	distep_AutoClean:= 1000;	
+ 	distep_AutoClean:= E_NozzlesWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-110:
+E_NozzlesWorkerStep.CLEAN_WAIT:
 IF machine.nozzlesCleaning.state.done THEN
-	distep_AutoClean:= 120;
+	distep_AutoClean:= E_NozzlesWorkerStep.CLEAN_STOP;
 ELSIF (NOT xMB_NozzlesAutoClean) THEN
-	distep_AutoClean:= 1000;
+	distep_AutoClean:= E_NozzlesWorkerStep.END;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoClean:= 1000;
+	distep_AutoClean:= E_NozzlesWorkerStep.END;
 ELSIF machine.state.globalAlarm THEN
- 	distep_AutoClean:= 1000;	
+ 	distep_AutoClean:= E_NozzlesWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-120:
+E_NozzlesWorkerStep.CLEAN_STOP:
 machine.nozzlesCleaning.drive.stop();
-distep_AutoClean:= 300;
+distep_AutoClean:= E_NozzlesWorkerStep.CHECK_TIME_REMAINING;
 
 (* #################################################################### *)
-300:
+E_NozzlesWorkerStep.CHECK_TIME_REMAINING:
 
 IF FillerProcessCom.Command.TimeRemainingFlushing = 0 OR FillerProcessCom.Command.TimeRemainingInCIP = 0 THEN
-	distep_AutoClean:= 301;
+	distep_AutoClean:= E_NozzlesWorkerStep.CHECK_CIP_END;
 ELSIF (NOT xMB_ConnectionTankAutoClean) THEN
-	distep_AutoClean:= 1000;
+	distep_AutoClean:= E_NozzlesWorkerStep.END;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoClean:= 1000;
+	distep_AutoClean:= E_NozzlesWorkerStep.END;
 ELSIF machine.state.globalAlarm THEN
-	distep_AutoClean:= 1000;	
+	distep_AutoClean:= E_NozzlesWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-301:
+E_NozzlesWorkerStep.CHECK_CIP_END:
 IF CIP_Inputs.CIP_End THEN 
-	distep_AutoClean:= 305;
+	distep_AutoClean:= E_NozzlesWorkerStep.SEALING_VALVE_CLOSE;
 ELSIF (FillerProcessCom.Command.TimeRemainingFlushing > 0 OR FillerProcessCom.Command.TimeRemainingInCIP > 0) AND  CIP_Inputs.CIP_running THEN
-	distep_AutoClean:= 100;
+	distep_AutoClean:= E_NozzlesWorkerStep.CLEAN_START;
 ELSIF (NOT xMB_ConnectionTankAutoClean) THEN
-	distep_AutoClean:= 1000;
+	distep_AutoClean:= E_NozzlesWorkerStep.END;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoClean:= 1000;
+	distep_AutoClean:= E_NozzlesWorkerStep.END;
 ELSIF machine.state.globalAlarm THEN
-	distep_AutoClean:= 1000;	
+	distep_AutoClean:= E_NozzlesWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-305:
+E_NozzlesWorkerStep.SEALING_VALVE_CLOSE:
 machine.sealingCleanValve.fastStop ();
 IF machine.sealingCleanValve.state.inOK THEN
-	distep_AutoClean:= 310;
+	distep_AutoClean:= E_NozzlesWorkerStep.NOZZLE_CLEAN_BACK;
 END_IF
 
 (* ################################################# *)
-310:
+E_NozzlesWorkerStep.NOZZLE_CLEAN_BACK:
 machine.nozzlePosCleaning.drive.back ();
-distep_AutoClean:= 320;
+distep_AutoClean:= E_NozzlesWorkerStep.NOZZLE_CLEAN_BACK_WAIT;
 
 (* ################################################# *)
-320:
+E_NozzlesWorkerStep.NOZZLE_CLEAN_BACK_WAIT:
 IF machine.nozzlePosCleaning.state.doneBack THEN
-	distep_AutoClean:= 330;	
+	distep_AutoClean:= E_NozzlesWorkerStep.PASS_330;	
 ELSIF machine.state.globalAlarm THEN
 	machine.nozzlePosCleaning.drive.stop ();
-	distep_AutoClean:= 1000;
+	distep_AutoClean:= E_NozzlesWorkerStep.END;
 ELSIF machine.state.initializationRunning THEN
 	machine.nozzlePosCleaning.drive.stop ();
-	distep_AutoClean:= 1000;
+	distep_AutoClean:= E_NozzlesWorkerStep.END;
 ELSIF (NOT machine.state.initializationStatus) THEN
 	machine.nozzlePosCleaning.drive.stop ();
-	distep_AutoClean:= 1000;
+	distep_AutoClean:= E_NozzlesWorkerStep.END;
 END_IF
 
 (* ################################################# *)
-330:
-distep_AutoClean:= 1000;
+E_NozzlesWorkerStep.PASS_330:
+distep_AutoClean:= E_NozzlesWorkerStep.END;
 
 (* ################################################# *)
-1000:
+E_NozzlesWorkerStep.END:
 
 CIP_Outputs.CIP_ready:=FALSE;
 CIP_Outputs.CIP_open_drain:=FALSE;
@@ -179,7 +179,7 @@ xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
 rSetPointPLC_AdjValvePressureControlBuffertank:= INT_TO_REAL (iMin_AdjValvePressureControlBuffertank);
 
 machine.nozzlesCleaning.drive.stop();
-distep_AutoClean:= 0;
+distep_AutoClean:= E_NozzlesWorkerStep.IDLE;
 
 END_CASE;
 

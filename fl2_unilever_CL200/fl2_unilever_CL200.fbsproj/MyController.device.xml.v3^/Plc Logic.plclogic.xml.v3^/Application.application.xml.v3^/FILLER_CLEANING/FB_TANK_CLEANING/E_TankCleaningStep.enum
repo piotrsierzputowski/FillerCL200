@@ -1,0 +1,50 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "37b12d70-471a-51b4-9289-416633c3dc95",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+TYPE E_TankCleaningStep :
+(
+	IDLE                 := 0,     // wait for start
+	WAIT_CIP_READY       := 5,     // set drain / blow request, wait for CIP route and ready
+	PASS_10              := 10,    // pass-through
+	WAIT_PRESSURE_LOW    := 20,    // wait for tank pressure < 10
+	RESET_TIMERS         := 30,    // reset timers
+	CIP_SUPPLY_ON        := 110,   // CIP supply and return pump on
+	SPRAY_START          := 200,   // sprayball cycle: open F, K, T (no transition leads here)
+	SPRAY_I_STOP         := 205,   // close sprayball I (200 ms) (no transition leads here)
+	SPRAY_VENTING_VALVE  := 210,   // venting valve cleaning time (no transition leads here)
+	SPRAY_H_OPEN         := 220,   // open sprayball H (no transition leads here)
+	SPRAY_K_STOP         := 225,   // close cleaning valve K (100 ms) (no transition leads here)
+	SPRAY_H              := 230,   // sprayball H cleaning (no transition leads here)
+	SPRAY_I_OPEN         := 240,   // open sprayball I (no transition leads here)
+	SPRAY_H_STOP         := 245,   // close sprayball H (1 s) (no transition leads here)
+	SPRAY_I              := 250,   // sprayball I cleaning (no transition leads here)
+	SPRAY_NEXT_CYCLE     := 270,   // next sprayball cycle or end of stage (no transition leads here)
+	SPRAYBALLS_CLEAN     := 300,   // clean with sprayballs H and I, pulse valve K, keep level, until stage end
+	OPEN_INLET_DRAIN     := 470,   // open D (1 s)
+	CLOSE_SPRAY_VALVES   := 480,   // close H, I, K, T
+	PASS_500             := 500,   // pass-through
+	CLOSE_SPRAY_VALVES_2 := 501,   // close H, I, K, T
+	SET_PRESSURE         := 505,   // start pressure
+	WAIT_TANK_EMPTY      := 510,   // wait for empty tank (no transition leads here)
+	WAIT_AFTER_EMPTYING  := 520,   // wait after emptying
+	STOP_PRESSURE        := 530,   // stop pressure, close F, J1 and nozzles
+	OPEN_INLET_VALVE     := 540,   // open A (1 s) (no transition leads here)
+	CLOSE_INLET_DRAIN    := 550,   // close D (no transition leads here)
+	END                  := 1000,  // end or stop: done
+	END_CLOSE_VALVES     := 1010,  // close valves
+	END_CLOSE_NOZZLES    := 1020,  // close nozzles
+	END_DONE             := 1030,  // back to IDLE
+	ERROR                := 5000   // error, go to END_CLOSE_VALVES
+) DINT;
+END_TYPE

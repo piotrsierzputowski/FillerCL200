@@ -1,0 +1,61 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "7b40a80c-d756-5b8f-8e58-2555c747ca9b",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+TYPE E_AutoCleaningStep :
+(
+	IDLE                   := 0,     // wait for auto cleaning command
+	NOZZLE_CLEAN_INIT      := 10,    // nozzle cleaning device init
+	NOZZLE_CLEAN_START     := 20,    // start nozzle cleaning device
+	NOZZLE_CLEAN_WAIT      := 30,    // wait for nozzle cleaning device
+	CHECK_CLEANING_POS     := 50,    // nozzles at cleaning position?
+	SELECT_STAGE           := 60,    // select stage from CIP / flushing request
+	EMPTYING_PREPARE       := 100,   // tank emptying (no transition leads here)
+	EMPTYING_START         := 110,   // start tank emptying (no transition leads here)
+	EMPTYING_WAIT          := 120,   // wait for tank emptying (no transition leads here)
+	EMPTYING_STOP          := 130,   // stop tank emptying (no transition leads here)
+	CONNECTION_PREPARE     := 200,   // tank supply connection cleaning
+	CONNECTION_START       := 210,   // start connection cleaning
+	CONNECTION_WAIT        := 220,   // wait for connection cleaning
+	CONNECTION_STOP        := 230,   // stop connection cleaning
+	TANK_PREPARE           := 300,   // tank cleaning
+	TANK_START             := 310,   // start tank cleaning
+	TANK_WAIT              := 320,   // wait for tank cleaning
+	TANK_STOP              := 330,   // stop tank cleaning
+	NOZZLES_PREPARE        := 400,   // nozzle cleaning
+	NOZZLES_START          := 410,   // start nozzle cleaning
+	NOZZLES_WAIT           := 420,   // wait for nozzle cleaning
+	NOZZLES_STOP           := 430,   // stop nozzle cleaning
+	WAIT_TIME_END          := 500,   // wait for CIP / flushing time end (no transition leads here)
+	COMM_DELAY             := 503,   // delay for communication refresh (1.2 s) (no transition leads here)
+	CHECK_TIME_REMAINING   := 504,   // time remaining or end of process? (no transition leads here)
+	CHECK_PROCESS_STATE    := 505,   // CIP / flushing state: stop, blow, drain or next stage (no transition leads here)
+	BLOWING_START          := 510,   // start nozzle blowing
+	BLOWING_WAIT           := 520,   // wait for nozzle blowing
+	BLOWING_STOP           := 530,   // stop nozzle blowing, finish
+	DRAIN_OPEN_ALL         := 600,   // drain stage: open all valves and nozzles
+	DRAIN_CLOSE_ALL        := 605,   // close all valves and nozzles
+	FINISH_RESET           := 2000,  // clear cleaning flags, close valves (no transition leads here)
+	STOP                   := 3000,  // stop: release pressure, close valves, stop cleaning FBs
+	STOP_TIMER_RESET       := 3010,  // reset timer
+	STOP_WAIT_PRESSURE     := 3020,  // open drain valves, wait 5 s
+	STOP_SEALING_VALVE     := 3030,  // close sealing clean valve
+	STOP_CLOSE_NOZZLES     := 3040,  // close nozzles
+	STOP_WAIT_NOZZLES      := 3050,  // wait 2 s
+	NOZZLE_CLEAN_BACK_INIT := 3060,  // nozzle cleaning device init
+	NOZZLE_CLEAN_BACK      := 3070,  // nozzle cleaning device back
+	NOZZLE_CLEAN_BACK_WAIT := 3080,  // wait for nozzle cleaning device back
+	STOP_DONE              := 3090,  // back to IDLE
+	ERROR                  := 5000   // error: close valves, stop cleaning FBs, back to IDLE
+) DINT;
+END_TYPE

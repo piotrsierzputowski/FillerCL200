@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_blowing
 VAR
-	distep_NozzleBlowing		: DINT:= 0;
+	distep_NozzleBlowing		: E_BlowingWorkerStep:= E_BlowingWorkerStep.IDLE;
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
@@ -42,101 +42,101 @@ END_IF
 CASE distep_NozzleBlowing OF
 
 (* ################################################# *)
-0:
+E_BlowingWorkerStep.IDLE:
 IF xMB_BlowingAutoClean THEN
 	xStopTank:= TRUE;
 	xMB_TankPressure_OFF:= FALSE;
-	distep_NozzleBlowing:= 10;	
+	distep_NozzleBlowing:= E_BlowingWorkerStep.NOZZLE_CLEAN_INIT;	
 END_IF
 
 (* ################################################# *)
-10:
+E_BlowingWorkerStep.NOZZLE_CLEAN_INIT:
 machine.nozzlePosCleaning.drive.init ();
-distep_NozzleBlowing:= 20;
+distep_NozzleBlowing:= E_BlowingWorkerStep.NOZZLE_CLEAN_START;
 
 (* ################################################# *)
-20:
+E_BlowingWorkerStep.NOZZLE_CLEAN_START:
 machine.nozzlePosCleaning.drive.start ();
-distep_NozzleBlowing:= 30;
+distep_NozzleBlowing:= E_BlowingWorkerStep.NOZZLE_CLEAN_WAIT;
 
 (* ################################################# *)
-30:
+E_BlowingWorkerStep.NOZZLE_CLEAN_WAIT:
 IF machine.nozzlePosCleaning.state.done THEN
-	distep_NozzleBlowing:= 100;
+	distep_NozzleBlowing:= E_BlowingWorkerStep.CLEAN_START;
 ELSIF machine.nozzlePosCleaning.state.error THEN
-	distep_NozzleBlowing:= 1000;	
+	distep_NozzleBlowing:= E_BlowingWorkerStep.END;	
 ELSIF (NOT xMB_BlowingAutoClean) THEN
-	distep_NozzleBlowing:= 1000;	
+	distep_NozzleBlowing:= E_BlowingWorkerStep.END;	
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_NozzleBlowing:= 1000;	
+	distep_NozzleBlowing:= E_BlowingWorkerStep.END;	
 ELSIF machine.state.globalAlarm THEN
- 	distep_NozzleBlowing:= 1000;	
+ 	distep_NozzleBlowing:= E_BlowingWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-100:
+E_BlowingWorkerStep.CLEAN_START:
 machine.nozzlesBlowing.drive.startBlowing ();
 IF machine.nozzlesBlowing.state.running THEN
-	distep_NozzleBlowing:= 110;
+	distep_NozzleBlowing:= E_BlowingWorkerStep.CLEAN_WAIT;
 ELSIF (NOT xMB_BlowingAutoClean) THEN
-	distep_NozzleBlowing:= 1000;
+	distep_NozzleBlowing:= E_BlowingWorkerStep.END;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_NozzleBlowing:= 1000;
+	distep_NozzleBlowing:= E_BlowingWorkerStep.END;
 ELSIF machine.state.globalAlarm THEN
- 	distep_NozzleBlowing:= 1000;	
+ 	distep_NozzleBlowing:= E_BlowingWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-110:
+E_BlowingWorkerStep.CLEAN_WAIT:
 IF machine.nozzlesBlowing.state.done THEN
-	distep_NozzleBlowing:= 120;
+	distep_NozzleBlowing:= E_BlowingWorkerStep.CLEAN_STOP;
 ELSIF (NOT xMB_BlowingAutoClean) THEN
-	distep_NozzleBlowing:= 1000;
+	distep_NozzleBlowing:= E_BlowingWorkerStep.END;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_NozzleBlowing:= 1000;
+	distep_NozzleBlowing:= E_BlowingWorkerStep.END;
 ELSIF machine.state.globalAlarm THEN
- 	distep_NozzleBlowing:= 1000;	
+ 	distep_NozzleBlowing:= E_BlowingWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-120:
+E_BlowingWorkerStep.CLEAN_STOP:
 machine.nozzlesBlowing.drive.stop();
-distep_NozzleBlowing:= 300;
+distep_NozzleBlowing:= E_BlowingWorkerStep.SEALING_VALVE_CLOSE;
 
 (* ################################################# *)
 (* ################################################# *)
-300:
+E_BlowingWorkerStep.SEALING_VALVE_CLOSE:
 machine.sealingCleanValve.fastStop ();
 IF machine.sealingCleanValve.state.inOK THEN
-	distep_NozzleBlowing:= 310;
+	distep_NozzleBlowing:= E_BlowingWorkerStep.NOZZLE_CLEAN_BACK;
 END_IF
 
 (* ################################################# *)
-310:
+E_BlowingWorkerStep.NOZZLE_CLEAN_BACK:
 machine.nozzlePosCleaning.drive.back ();
-distep_NozzleBlowing:= 320;
+distep_NozzleBlowing:= E_BlowingWorkerStep.NOZZLE_CLEAN_BACK_WAIT;
 
 (* ################################################# *)
-320:
+E_BlowingWorkerStep.NOZZLE_CLEAN_BACK_WAIT:
 IF machine.nozzlePosCleaning.state.doneBack THEN
-	distep_NozzleBlowing:= 330;	
+	distep_NozzleBlowing:= E_BlowingWorkerStep.PASS_330;	
 ELSIF machine.state.globalAlarm THEN
 	machine.nozzlePosCleaning.drive.stop ();
-	distep_NozzleBlowing:= 1000;
+	distep_NozzleBlowing:= E_BlowingWorkerStep.END;
 ELSIF machine.state.initializationRunning THEN
 	machine.nozzlePosCleaning.drive.stop ();
-	distep_NozzleBlowing:= 1000;
+	distep_NozzleBlowing:= E_BlowingWorkerStep.END;
 ELSIF (NOT machine.state.initializationStatus) THEN
 	machine.nozzlePosCleaning.drive.stop ();
-	distep_NozzleBlowing:= 1000;
+	distep_NozzleBlowing:= E_BlowingWorkerStep.END;
 END_IF
 
 (* ################################################# *)
-330:
-distep_NozzleBlowing:= 1000;
+E_BlowingWorkerStep.PASS_330:
+distep_NozzleBlowing:= E_BlowingWorkerStep.END;
 
 (* ################################################# *)
-1000:
+E_BlowingWorkerStep.END:
 xMB_TankPressure_OFF:= FALSE;
 xMB_BlowingAutoClean:= FALSE;
 machine.sealingCleanValve.fastStop ();
@@ -148,7 +148,7 @@ rSetPointPLC_AdjValvePressureControlBuffertank:= INT_TO_REAL (iMin_AdjValvePress
 machine.nozzlePosCleaning.drive.stop();
 
 machine.nozzlesBlowing.drive.stop();
-distep_NozzleBlowing:= 0;
+distep_NozzleBlowing:= E_BlowingWorkerStep.IDLE;
 
 END_CASE
 

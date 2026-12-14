@@ -23,153 +23,153 @@ __IMPLEMENTATION__
 CASE distep_FB_TankEmptying OF
 
 (* ################################################# *)
-0:
+E_TankEmptyingStep.IDLE:
 IF xTankStartEmptying  THEN
 	state.done:= FALSE;
 	state.running:= TRUE;
 	tankPressure.drive.stop();
 	tankPressure.drive.releasePressure();
-	distep_FB_TankEmptying:= 5;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.WAIT_CIP_PURGE_READY;
 END_IF
 
 (* ################################################# *)
-5:
+E_TankEmptyingStep.WAIT_CIP_PURGE_READY:
 CIP_output.CIP_return_pump_cmd:=TRUE;
 CIP_output.CIP_purge_request:=TRUE;
 IF CIP_input.CIP_Route_ok  AND CIP_input.CIP_Purge_ready THEN
-	distep_FB_TankEmptying:= 10;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.WAIT_PRESSURE_LOW;
 ELSIF NOT(xTankStartEmptying) THEN
-	distep_FB_TankEmptying:= 1000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;	
 ELSIF xAlarm THEN
-	distep_FB_TankEmptying:= 5000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-10:
+E_TankEmptyingStep.WAIT_PRESSURE_LOW:
 IF tankPressure.state.rPressureValue < 10 THEN
-	distep_FB_TankEmptying:= 20;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.SET_PRESSURE;
 ELSIF NOT(xTankStartEmptying) THEN
-	distep_FB_TankEmptying:= 1000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;	
 ELSIF xAlarm THEN
-	distep_FB_TankEmptying:= 5000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-20:
+E_TankEmptyingStep.SET_PRESSURE:
 IF rSetPressure > 0 THEN
 	tankPressure.drive.start();
 ELSE
 	tankPressure.drive.releasePressure();
 END_IF
-distep_FB_TankEmptying:= 30;
+distep_FB_TankEmptying:= E_TankEmptyingStep.WAIT_PRESSURE_OK;
 
 (* ################################################# *)
-30:
+E_TankEmptyingStep.WAIT_PRESSURE_OK:
 IF tankPressure.state.xPressureValueOk THEN
-	distep_FB_TankEmptying:= 100;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.OPEN_DRAIN_VALVES;
 ELSIF (NOT xTankStartEmptying) THEN
-	distep_FB_TankEmptying:= 5000;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.ERROR;
 ELSIF xAlarm THEN
-	distep_FB_TankEmptying:= 5000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-60:
+E_TankEmptyingStep.SELECT_DRAIN_MODE:
 IF (param.timeDrainingByDrain > 0) THEN
-	distep_FB_TankEmptying:= 100;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.OPEN_DRAIN_VALVES;
 ELSE
 	IF param.timeTankEmptying > 0 THEN
-		distep_FB_TankEmptying:= 200;
+		distep_FB_TankEmptying:= E_TankEmptyingStep.CLOSE_INLET_VALVE;
 	ELSE
-		distep_FB_TankEmptying:= 300;
+		distep_FB_TankEmptying:= E_TankEmptyingStep.NOZZLE_TIMER_RESET;
 	END_IF
 END_IF 
 
 (* ################################################################### *)
 // draining by drain
 (* ################################################# *)
-100:
+E_TankEmptyingStep.OPEN_DRAIN_VALVES:
 vN_ManifoldValve.fastStop();
 vA_MainInletValve.fastStart ();
 vF_TankDrainValve.fastStart ();
 
 IF vF_TankDrainValve.state.outOk AND vA_MainInletValve.state.outOK THEN
-	distep_FB_TankEmptying:= 110;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_TIMER_RESET;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
-	distep_FB_TankEmptying:= 1000;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
 END_IF
 
 (* ################################################# *)
-110:
+E_TankEmptyingStep.DRAIN_TIMER_RESET:
 TON_DrainingByDrain(IN:= FALSE, PT:= );
 IF (NOT TON_DrainingByDrain.Q) THEN
-	distep_FB_TankEmptying:= 120;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_SET_PRESSURE;	
 END_IF
 
 (* ################################################# *)
-120:
+E_TankEmptyingStep.DRAIN_SET_PRESSURE:
 IF rSetPressure > 0 THEN
 	tankPressure.drive.start();
 END_IF
-distep_FB_TankEmptying:= 130;
+distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_BY_DRAIN;
 
 (* ################################################# *)
-130:
+E_TankEmptyingStep.DRAIN_BY_DRAIN:
 TON_DrainingByDrain(IN:= CIP_input.CIP_Purge_ready, PT:= timDrainingByDrain);
 
 IF (*xTankEmpty AND*) TON_DrainingByDrain.Q THEN
-	distep_FB_TankEmptying:= 200;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.CLOSE_INLET_VALVE;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
-	distep_FB_TankEmptying:= 1000;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
 END_IF
 
 (* ################################################################### *)
 // draining tank
 (* ################################################# *)
-200:
+E_TankEmptyingStep.CLOSE_INLET_VALVE:
 vA_MainInletValve.fastStop ();
 
 IF vA_MainInletValve.state.inOK THEN
-	distep_FB_TankEmptying:= 210;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.EMPTY_TIMER_RESET;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
-	distep_FB_TankEmptying:= 1000;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
 END_IF
 
 (* ################################################# *)
-210:
+E_TankEmptyingStep.EMPTY_TIMER_RESET:
 TON_EmptyingTank(IN:= FALSE, PT:= );
 IF (NOT TON_EmptyingTank.Q) THEN
-	distep_FB_TankEmptying:= 220;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.EMPTY_TIMER_RESET_2;	
 END_IF
 
 (* ################################################# *)
-220:
+E_TankEmptyingStep.EMPTY_TIMER_RESET_2:
 TON_EmptyingTank(IN:= FALSE, PT:= timTankEmpting);
 IF NOT(TON_EmptyingTank.Q) THEN
-	distep_FB_TankEmptying:= 230;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.EMPTY_TANK;	
 END_IF
 
 (* ################################################# *)
-230:
+E_TankEmptyingStep.EMPTY_TANK:
 TON_EmptyingTank(IN:= xTankEmpty AND CIP_input.CIP_Purge_ready, PT:= timTankEmpting);
 IF TON_EmptyingTank.Q THEN
 	TON_EmptyingTank(IN:= FALSE, PT:= timTankEmpting);
-	distep_FB_TankEmptying:= 300;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.NOZZLE_TIMER_RESET;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
-	distep_FB_TankEmptying:= 1000;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
 END_IF
 
 (* ################################################################### *)
 // draining by Nozzle 
 (* ################################################# *)
-300:
+E_TankEmptyingStep.NOZZLE_TIMER_RESET:
 TON_DrainingByNozzle(IN:= FALSE, PT:= );
 IF (NOT TON_DrainingByNozzle.Q) THEN
-	distep_FB_TankEmptying:= 310;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.OPEN_MANIFOLD_VALVES;	
 END_IF
 
 (* ################################################# *)
-310:
+E_TankEmptyingStep.OPEN_MANIFOLD_VALVES:
 vF_TankDrainValve.fastStop();
 vO_ManifoldValve.fastStart();
 vP_ManifoldValve.fastStart();
@@ -180,13 +180,13 @@ vJ1_colectorDrainValve.fastStart ();
 vJ2_colectorDrainValve.fastStart ();
 
 IF vF_TankDrainValve.state.inOK AND vJ1_colectorDrainValve.state.outOk AND vJ2_colectorDrainValve.state.outOk AND vN_ManifoldValve.state.outOK THEN
-	distep_FB_TankEmptying:= 320;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.OPEN_NOZZLES;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
-	distep_FB_TankEmptying:= 1000;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
 END_IF
 
 (* ################################################# *)
-320:
+E_TankEmptyingStep.OPEN_NOZZLES:
 FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= TRUE;
 	nozzles[idx].close:= FALSE;	
@@ -200,13 +200,13 @@ xAllNozzleOpen:= nozzles[1].opened AND nozzles[2].opened AND nozzles[3].opened A
 				nozzles[25].opened AND nozzles[26].opened AND nozzles[27].opened AND nozzles[28].opened AND
 					nozzles[29].opened AND nozzles[30].opened AND nozzles[31].opened AND nozzles[32].opened;
 IF xAllNozzleOpen THEN
-	distep_FB_TankEmptying:= 330;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_BY_NOZZLES;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
-	distep_FB_TankEmptying:= 1000;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
 END_IF
 				
 (* ################################################# *)
-330:
+E_TankEmptyingStep.DRAIN_BY_NOZZLES:
 IF CIP_input.CIP_Purge_ready THEN
 	FOR idx:= 1 TO iNrNozzlesInMachine DO
 		nozzles[idx].open:= TRUE;
@@ -221,97 +221,97 @@ END_IF
 
 TON_DrainingByNozzle(IN:= CIP_input.CIP_Purge_ready, PT:= timDrainingByNozzle);
 IF TON_DrainingByNozzle.Q THEN
-	distep_FB_TankEmptying:= 340;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.PASS_340;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
-	distep_FB_TankEmptying:= 1000;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
 END_IF
 
 (* ################################################# *)
-340:
-distep_FB_TankEmptying:= 500;
+E_TankEmptyingStep.PASS_340:
+distep_FB_TankEmptying:= E_TankEmptyingStep.STOP_PRESSURE;
 
 (* ################################################# *)
-500:
+E_TankEmptyingStep.STOP_PRESSURE:
 tankPressure.drive.stop();
 tankPressure.drive.releasePressure();
-distep_FB_TankEmptying:= 510;
+distep_FB_TankEmptying:= E_TankEmptyingStep.WAIT_PRESSURE_RELEASED;
 
 (* ################################################# *)
-510:
+E_TankEmptyingStep.WAIT_PRESSURE_RELEASED:
 IF tankPressure.state.rPressureValue < 10 THEN
-	distep_FB_TankEmptying:= 520;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.MANIFOLD_TIMER_RESET;
 ELSIF NOT(xTankStartEmptying) THEN
-	distep_FB_TankEmptying:= 1000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;	
 ELSIF xAlarm THEN
-	distep_FB_TankEmptying:= 5000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-520:
+E_TankEmptyingStep.MANIFOLD_TIMER_RESET:
 TON_WaitForPressurInManifoldOff (IN:= FALSE, PT:= T#1S, Q=> , ET=> );
 IF (NOT TON_WaitForPressurInManifoldOff.Q) THEN
-	distep_FB_TankEmptying:= 530;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.WAIT_DRAIN_VALVE_OPEN;	
 END_IF
 
 (* ################################################# *)
-530:
+E_TankEmptyingStep.WAIT_DRAIN_VALVE_OPEN:
 TON_WaitForPressurInManifoldOff (IN:= TRUE, PT:= T#30S, Q=> , ET=> );
 IF TON_WaitForPressurInManifoldOff.Q THEN
-	distep_FB_TankEmptying:= 1000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;	
 ELSIF draingValveOpen THEN
-	distep_FB_TankEmptying:= 540;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.CIP_OFF;	
 ELSIF NOT(xTankStartEmptying) THEN
-	distep_FB_TankEmptying:= 1000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;	
 ELSIF xAlarm THEN
-	distep_FB_TankEmptying:= 5000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-540:
+E_TankEmptyingStep.CIP_OFF:
 CIP_output.CIP_supply:=FALSE;
 CIP_output.CIP_return_pump_cmd:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
 TON_WaitForPressurInManifoldOff (IN:= FALSE, PT:= T#1S, Q=> , ET=> );
 IF (NOT TON_WaitForPressurInManifoldOff.Q) THEN
-	distep_FB_TankEmptying:= 550;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.WAIT_DRAIN_VALVE_OPEN_2;	
 END_IF
 
 (* ################################################# *)
-550:
+E_TankEmptyingStep.WAIT_DRAIN_VALVE_OPEN_2:
 TON_WaitForPressurInManifoldOff (IN:= TRUE, PT:= T#30S, Q=> , ET=> );
 IF TON_WaitForPressurInManifoldOff.Q THEN
-	distep_FB_TankEmptying:= 1000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;	
 ELSIF draingValveOpen THEN
-	distep_FB_TankEmptying:= 560;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.TIMER_RESET_2;	
 ELSIF NOT(xTankStartEmptying) THEN
-	distep_FB_TankEmptying:= 1000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;	
 ELSIF xAlarm THEN
-	distep_FB_TankEmptying:= 5000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-560:
+E_TankEmptyingStep.TIMER_RESET_2:
 TON_WaitForPressurInManifoldOff (IN:= FALSE, PT:= T#1S, Q=> , ET=> );
 IF (NOT TON_WaitForPressurInManifoldOff.Q) THEN
-	distep_FB_TankEmptying:= 570;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.WAIT_DRAIN_VALVE_CLOSED;	
 END_IF
 
 (* ################################################# *)
-570:
+E_TankEmptyingStep.WAIT_DRAIN_VALVE_CLOSED:
 TON_WaitForPressurInManifoldOff (IN:= TRUE, PT:= T#30S, Q=> , ET=> );
 IF TON_WaitForPressurInManifoldOff.Q THEN
-	distep_FB_TankEmptying:= 1000;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
 ELSIF (NOT draingValveOpen) THEN
-	distep_FB_TankEmptying:= 540;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.CIP_OFF;	
 ELSIF NOT(xTankStartEmptying) THEN
-	distep_FB_TankEmptying:= 1000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;	
 ELSIF xAlarm THEN
-	distep_FB_TankEmptying:= 5000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.ERROR;	
 END_IF
 
 (* ################################################################### *)
 (* ################################################# *)
-1000:
+E_TankEmptyingStep.END_STOP_VALVES:
 vA_MainInletValve.fastStop ();
 vD_tankDirectInput.fastStop ();
 vF_TankDrainValve.fastStop ();
@@ -333,50 +333,50 @@ CIP_output.CIP_supply:=FALSE;
 CIP_output.CIP_return_pump_cmd:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
 
-distep_FB_TankEmptying:= 1010;
+distep_FB_TankEmptying:= E_TankEmptyingStep.END_CLOSE_NOZZLES;
 
 (* ################################################# *)
-1010:
+E_TankEmptyingStep.END_CLOSE_NOZZLES:
 FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;
 	nozzles[idx].close:= TRUE;	
 END_FOR
-distep_FB_TankEmptying:= 1020;
+distep_FB_TankEmptying:= E_TankEmptyingStep.END_CIP_OFF;
 
 (* ################################################# *)
-1020:
+E_TankEmptyingStep.END_CIP_OFF:
 CIP_output.CIP_supply:=FALSE;
 CIP_output.CIP_return_pump_cmd:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
 TON_WaitForPressurInManifoldOff (IN:= FALSE, PT:= T#1S, Q=> , ET=> );
 IF (NOT TON_WaitForPressurInManifoldOff.Q) THEN
-	distep_FB_TankEmptying:= 1030;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_WAIT_DRAIN_VALVE;	
 END_IF
 
 (* ################################################# *)
-1030:
+E_TankEmptyingStep.END_WAIT_DRAIN_VALVE:
 TON_WaitForPressurInManifoldOff (IN:= TRUE, PT:= T#30S, Q=> , ET=> );
 IF TON_WaitForPressurInManifoldOff.Q THEN
-	distep_FB_TankEmptying:= 1040;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_DONE;	
 ELSIF draingValveOpen THEN
-	distep_FB_TankEmptying:= 1040;		
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_DONE;		
 ELSIF xAlarm THEN
-	distep_FB_TankEmptying:= 5000;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-1040:
+E_TankEmptyingStep.END_DONE:
 state.done:= TRUE;
 state.running:= FALSE;
 xTankStartEmptying:= FALSE;
-distep_FB_TankEmptying:= 0;
+distep_FB_TankEmptying:= E_TankEmptyingStep.IDLE;
 
 (* ################################################# *)
-5000:
+E_TankEmptyingStep.ERROR:
 state.done:= TRUE;
 state.running:= FALSE;
 xTankStartEmptying:= FALSE;
-distep_FB_TankEmptying:= 1000;
+distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
 
 END_CASE
 

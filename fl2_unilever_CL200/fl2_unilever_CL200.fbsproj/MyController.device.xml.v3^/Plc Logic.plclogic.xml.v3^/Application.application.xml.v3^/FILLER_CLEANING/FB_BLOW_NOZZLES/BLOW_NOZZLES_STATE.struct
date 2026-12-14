@@ -17,6 +17,6 @@ STRUCT
 	done				: BOOL;
 	drain				: BOOL;
 
-	distep				: DINT;
+	distep				: E_NozzlesBlowingStep;
 END_STRUCT
 END_TYPE

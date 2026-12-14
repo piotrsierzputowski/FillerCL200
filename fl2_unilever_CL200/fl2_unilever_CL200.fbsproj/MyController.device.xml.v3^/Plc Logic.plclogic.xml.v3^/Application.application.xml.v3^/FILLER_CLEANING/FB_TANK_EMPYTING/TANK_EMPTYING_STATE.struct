@@ -17,7 +17,7 @@ STRUCT
 	done				: BOOL;
 	drain				: BOOL;
 
-	distep				: DINT;
+	distep				: E_TankEmptyingStep;
 	
 END_STRUCT
 END_TYPE

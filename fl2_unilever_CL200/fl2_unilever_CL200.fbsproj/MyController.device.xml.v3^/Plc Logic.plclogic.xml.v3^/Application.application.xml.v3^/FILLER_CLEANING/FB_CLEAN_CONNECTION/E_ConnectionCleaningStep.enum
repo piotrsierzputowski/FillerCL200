@@ -1,0 +1,57 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "cc704642-8447-576b-a415-27fa210ec109",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+TYPE E_ConnectionCleaningStep :
+(
+	IDLE                       := 0,     // wait for start
+	WAIT_CIP_READY             := 5,     // set drain / blow request, wait for CIP route and ready
+	RESET_TIMERS               := 10,    // reset timers
+	SET_PRESSURE               := 20,    // start pressure or release it
+	WAIT_PRESSURE_OK           := 30,    // wait for pressure OK
+	OPEN_INLET_DRAIN           := 100,   // close N, open D
+	CLOSE_INLET_VALVE          := 105,   // close A and N (1 s)
+	WAIT_CIP_RUNNING           := 110,   // CIP ready and supply, wait for CIP running
+	INLET_DRAIN_TIMER_RESET    := 120,   // reset timer
+	CLEAN_INLET_DRAIN          := 130,   // clean inlet drain D
+	OPEN_DRAIN_INLET           := 200,   // open F and A
+	CLOSE_INLET_DRAIN          := 205,   // close D (1 s)
+	INLET_TIMER_RESET          := 210,   // reset timer
+	CLEAN_INLET                := 220,   // clean main inlet valve A, keep level
+	OPEN_MANIFOLD_O            := 230,   // open N and O
+	CLOSE_DRAIN                := 235,   // close F (1 s)
+	MANIFOLD_O_TIMER_RESET     := 240,   // reset timer
+	CLEAN_MANIFOLD_O           := 245,   // clean manifold O, keep level
+	OPEN_MANIFOLD_P            := 250,   // open P
+	CLOSE_MANIFOLD_O           := 255,   // close O (1 s)
+	MANIFOLD_P_TIMER_RESET     := 260,   // reset timer
+	CLEAN_MANIFOLD_P           := 265,   // clean manifold P, keep level
+	OPEN_MANIFOLD_R            := 270,   // open N and R
+	CLOSE_MANIFOLD_P           := 275,   // close P (1 s)
+	MANIFOLD_R_TIMER_RESET     := 280,   // reset timer
+	CLEAN_MANIFOLD_R           := 285,   // clean manifold R, keep level
+	OPEN_MANIFOLD_S            := 290,   // open N and S
+	CLOSE_MANIFOLD_R           := 295,   // close R (1 s)
+	MANIFOLD_S_TIMER_RESET     := 300,   // reset timer
+	CLEAN_MANIFOLD_S           := 305,   // clean manifold S, keep level
+	CHECK_STAGE_END            := 310,   // stage end or next round
+	STAGE_END_OPEN_INLET_DRAIN := 500,   // open D, CIP drain off
+	STAGE_END_DELAY            := 505,   // delay 1 s
+	STAGE_END_CLOSE_VALVES     := 510,   // close A, F, N
+	END                        := 1000,  // end or stop: done
+	END_CLOSE_VALVES           := 1010,  // close valves
+	END_CLOSE_NOZZLES          := 1020,  // close nozzles
+	END_DONE                   := 1030,  // back to IDLE
+	ERROR                      := 5000   // error, go to END_CLOSE_VALVES
+) DINT;
+END_TYPE

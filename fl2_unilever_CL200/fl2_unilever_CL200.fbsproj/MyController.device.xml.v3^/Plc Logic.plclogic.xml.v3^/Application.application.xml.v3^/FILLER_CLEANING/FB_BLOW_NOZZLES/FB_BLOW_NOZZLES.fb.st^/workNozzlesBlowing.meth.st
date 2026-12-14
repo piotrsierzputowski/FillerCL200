@@ -27,144 +27,144 @@ __IMPLEMENTATION__
 CASE distep_FB_NozzlesBlowing OF
 
 (* ################################################# *)
-0:
+E_NozzlesBlowingStep.IDLE:
 IF xStartNozzlesBlowing  THEN
 	state.done:= FALSE;
 	state.running:= TRUE;
 	tankPressure.drive.stop();
 	iActBlowCycle := 0;
 	iActOpenNozzle := 1;
-	distep_FB_NozzlesBlowing:= 5;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.WAIT_CIP_BLOW_READY;
 END_IF
 
 
 (* ################################################# *)
-5:
+E_NozzlesBlowingStep.WAIT_CIP_BLOW_READY:
 CIP_Output.CIP_open_drain:= FALSE;
 CIP_output.CIP_blow_request:=TRUE;
 IF CIP_input.CIP_Route_ok AND CIP_input.CIP_BlowReady THEN
-	distep_FB_NozzlesBlowing:= 10;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.RESET_TIMERS;
 ELSIF NOT(xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 1000;	
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_SET_BURKERT;	
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;	
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-10:
+E_NozzlesBlowingStep.RESET_TIMERS:
 TON_EmptyingTank(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 IF NOT(TON_EmptyingTank.Q) AND NOT(TON_NozzleOpen.Q) THEN
-	distep_FB_NozzlesBlowing:= 20;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.SET_PRESSURE;
 END_IF
 
 (* ################################################# *)
-20:
+E_NozzlesBlowingStep.SET_PRESSURE:
 IF rSetPressure > 0 THEN
 	tankPressure.drive.start();
 ELSE
 	tankPressure.drive.releasePressure();
 END_IF
-distep_FB_NozzlesBlowing:= 30;
+distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.WAIT_PRESSURE_OK;
 
 (* ################################################# *)
-30:
+E_NozzlesBlowingStep.WAIT_PRESSURE_OK:
 IF tankPressure.state.xPressureValueOk THEN
-	distep_FB_NozzlesBlowing:= 100;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.TANK_BLOW_OPEN_DRAIN;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;	
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-100:
+E_NozzlesBlowingStep.TANK_BLOW_OPEN_DRAIN:
 
 vF_TankDrainValve.fastStart ();
 
 IF vF_TankDrainValve.state.outOK THEN
-	distep_FB_NozzlesBlowing:= 110;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.TANK_BLOW_TIMER_RESET;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF (NOT xStartNozzlesBlowing) OR xAlarm THEN
-	distep_FB_NozzlesBlowing:= 1000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_SET_BURKERT;
 END_IF
 
 (* ################################################# *)
-110:
+E_NozzlesBlowingStep.TANK_BLOW_TIMER_RESET:
 TON_TankBlow(IN:= FALSE, PT:= );
 IF (NOT TON_TankBlow.Q) THEN
-	distep_FB_NozzlesBlowing:= 120;	
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.TANK_BLOW_OPEN;	
 END_IF
 
 (* ################################################# *)
-120:
+E_NozzlesBlowingStep.TANK_BLOW_OPEN:
 TON_TankBlow(IN:= TRUE, PT:= timTankBlowOpen);
 IF TON_TankBlow.Q THEN
 	TON_TankBlow(IN:= FALSE, PT:= timTankBlowOpen);
-	distep_FB_NozzlesBlowing:= 130;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.TANK_BLOW_CLOSE_DRAIN;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF (NOT xStartNozzlesBlowing) OR xAlarm THEN
-	distep_FB_NozzlesBlowing:= 1000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_SET_BURKERT;
 END_IF
 
 (* ################################################# *)
-130:
+E_NozzlesBlowingStep.TANK_BLOW_CLOSE_DRAIN:
 vF_TankDrainValve.fastStop ();
 
 IF vF_TankDrainValve.state.inOK THEN
-	distep_FB_NozzlesBlowing:= 140;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.TANK_BLOW_CLOSED;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF (NOT xStartNozzlesBlowing) OR xAlarm THEN
-	distep_FB_NozzlesBlowing:= 1000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_SET_BURKERT;
 END_IF
 
 (* ################################################# *)
-140:
+E_NozzlesBlowingStep.TANK_BLOW_CLOSED:
 TON_TankBlow(IN:= TRUE, PT:= timTankBlowClose);
 IF TON_TankBlow.Q THEN
 	TON_TankBlow(IN:= FALSE, PT:= timTankBlowClose);
-	distep_FB_NozzlesBlowing:= 150;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.TANK_BLOW_NEXT_CYCLE;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF (NOT xStartNozzlesBlowing) OR xAlarm THEN
-	distep_FB_NozzlesBlowing:= 1000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_SET_BURKERT;
 END_IF
 
 (* ################################################# *)
-150:
+E_NozzlesBlowingStep.TANK_BLOW_NEXT_CYCLE:
 iActBlowCycle := iActBlowCycle + 1;
 IF iActBlowCycle >= param.iCntTankCycleBlow THEN
 	iActBlowCycle := 1;
-	distep_FB_NozzlesBlowing:= 160;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.MANIFOLD_WAIT_PRESSURE;
 ELSE
-	distep_FB_NozzlesBlowing:= 100;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.TANK_BLOW_OPEN_DRAIN;
 END_IF
 
 (* ################################################# *)
-160:
+E_NozzlesBlowingStep.MANIFOLD_WAIT_PRESSURE:
 IF tankPressure.state.xPressureValueOk THEN
-	distep_FB_NozzlesBlowing:= 200;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.MANIFOLD_OPEN;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;	
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-200:
+E_NozzlesBlowingStep.MANIFOLD_OPEN:
 
 vN_ManifoldValve.fastStart();
 CASE iActBlowCycle OF
@@ -175,119 +175,119 @@ CASE iActBlowCycle OF
 END_CASE
 
 IF vN_ManifoldValve.state.outOK AND (vO_ManifoldValve.state.outOK OR vP_ManifoldValve.state.outOK OR vR_ManifoldValve.state.outOK OR vS_ManifoldValve.state.outOK) THEN
-	distep_FB_NozzlesBlowing:= 210;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.MANIFOLD_TIMER_RESET;
 END_IF
 
 IF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 END_IF	
 
 (* ################################################# *)
-210:
+E_NozzlesBlowingStep.MANIFOLD_TIMER_RESET:
 TON_ManifoldBlow(IN:=FALSE);
 IF NOT TON_ManifoldBlow.Q THEN
-	distep_FB_NozzlesBlowing:= 220;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.MANIFOLD_BLOW;
 END_IF
 
 (* ################################################# *)
-220:
+E_NozzlesBlowingStep.MANIFOLD_BLOW:
 TON_ManifoldBlow(IN:=TRUE, PT:=timManifoldBlow);
 IF TON_ManifoldBlow.Q THEN
 	TON_ManifoldBlow(IN:=FALSE);
-distep_FB_NozzlesBlowing:= 230;
+distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.MANIFOLD_CLOSE;
 END_IF
 
 IF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 END_IF	
 
 (* ################################################# *)
-230:
+E_NozzlesBlowingStep.MANIFOLD_CLOSE:
 vO_ManifoldValve.fastStop();
 vP_ManifoldValve.fastStop();
 vR_ManifoldValve.fastStop();
 vS_ManifoldValve.fastStop();
 
 IF vO_ManifoldValve.state.inOK AND vP_ManifoldValve.state.inOK AND vR_ManifoldValve.state.inOK AND vS_ManifoldValve.state.inOK THEN
-		distep_FB_NozzlesBlowing:= 240;
+		distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.MANIFOLD_NEXT;
 END_IF
 
 IF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 END_IF	
 
 (* ################################################# *)
-240:
+E_NozzlesBlowingStep.MANIFOLD_NEXT:
 iActBlowCycle:=iActBlowCycle+1;
 
 IF iActBlowCycle>4 THEN
 	iActBlowCycle:=1;
-	distep_FB_NozzlesBlowing:= 250;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.NOZZLES_WAIT_PRESSURE;
 ELSE
-	distep_FB_NozzlesBlowing:= 200;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.MANIFOLD_OPEN;
 END_IF
 
 IF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 END_IF	
 
 (* ################################################# *)
-250:
+E_NozzlesBlowingStep.NOZZLES_WAIT_PRESSURE:
 IF tankPressure.state.xPressureValueOk THEN
-	distep_FB_NozzlesBlowing:= 300;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.NOZZLES_OPEN_COLLECTOR;
 END_IF
 
 IF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 END_IF
 
 (* ################################################# *)
-300:
+E_NozzlesBlowingStep.NOZZLES_OPEN_COLLECTOR:
 vJ1_colectorDrainValve.fastStart ();
 vJ2_colectorDrainValve.fastStart ();
 
 
 TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 IF NOT(TON_NozzleOpen.Q) AND vJ1_colectorDrainValve.state.outOK AND vJ2_colectorDrainValve.state.outOK THEN
-	distep_FB_NozzlesBlowing:= 310;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.NOZZLE_OPEN;
 END_IF
 
 IF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 END_IF
 
 (* ################################################# *)
-310:
+E_NozzlesBlowingStep.NOZZLE_OPEN:
 IF iActOpenNozzle <= iNrNozzlesInMachine THEN
 	nozzles[iActOpenNozzle].open:= TRUE;
 	nozzles[iActOpenNozzle].close:= FALSE;
@@ -295,161 +295,161 @@ IF iActOpenNozzle <= iNrNozzlesInMachine THEN
 	IF TON_NozzleOpen.Q THEN
 		TON_NozzleOpen(IN:=FALSE, PT:=timNozzlesOpen);
 		iActOpenNozzle := iActOpenNozzle + 1;
-		distep_FB_NozzlesBlowing:= 320;
+		distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.NOZZLE_NEXT;
 	END_IF
 END_IF
 
 IF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 END_IF	
 
 (* ################################################# *)
-320:
+E_NozzlesBlowingStep.NOZZLE_NEXT:
 IF iActOpenNozzle > 1 THEN
 	nozzles[iActOpenNozzle-1].close:= TRUE;
 	IF iActOpenNozzle > iNrNozzlesInMachine THEN
 		iActOpenNozzle := 1;
-		distep_FB_NozzlesBlowing:= 330;
+		distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.NOZZLE_NEXT_CYCLE;
 	ELSE
-		distep_FB_NozzlesBlowing:= 300;
+		distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.NOZZLES_OPEN_COLLECTOR;
 	END_IF
 END_IF
 
 IF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 END_IF	
 
 (* ################################################# *)
-330:
+E_NozzlesBlowingStep.NOZZLE_NEXT_CYCLE:
 iActBlowCycle := iActBlowCycle + 1;
 IF iActBlowCycle >= param.iCntNozzleCycleBlow THEN
 	iActBlowCycle := 1;
-	distep_FB_NozzlesBlowing:= 340;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.CLOSE_INLET_VALVE;
 ELSE
-	distep_FB_NozzlesBlowing:= 300;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.NOZZLES_OPEN_COLLECTOR;
 END_IF
 
 (* ################################################# *)
-340:
+E_NozzlesBlowingStep.CLOSE_INLET_VALVE:
 vA_MainInletValve.fastStop();
-distep_FB_NozzlesBlowing:= 350;
+distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.EMPTY_OPEN_NOZZLES;
 
 (* ################################################# *)
-350:
+E_NozzlesBlowingStep.EMPTY_OPEN_NOZZLES:
 FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= TRUE;
 	nozzles[idx].close:= FALSE;	
 END_FOR
-distep_FB_NozzlesBlowing:= 360;
+distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.WAIT_TANK_EMPTY;
 
 (* ################################################# *)
-360:
+E_NozzlesBlowingStep.WAIT_TANK_EMPTY:
 IF xTankEmpty THEN
-	distep_FB_NozzlesBlowing:= 370;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.WAIT_AFTER_EMPTYING;
 END_IF
 
 IF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 END_IF	
 
 (* ################################################# *)
-370:
+E_NozzlesBlowingStep.WAIT_AFTER_EMPTYING:
 TON_EmptyingTank(IN:=TRUE,pt:=timWaitAfterEmpting);
 IF TON_EmptyingTank.Q THEN
 	TON_EmptyingTank(IN:=FALSE);
-	distep_FB_NozzlesBlowing:= 400;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.RELEASE_PRESSURE;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 END_IF
 
 (* ################################################# *)
-400:
+E_NozzlesBlowingStep.RELEASE_PRESSURE:
 tankPressure.drive.releasePressure();
 FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;
 	nozzles[idx].close:= TRUE;	
 END_FOR
-distep_FB_NozzlesBlowing:= 410;
+distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.RELEASE_WAIT;
 
 IF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 END_IF	
 
 (* ################################################# *)
-410:
+E_NozzlesBlowingStep.RELEASE_WAIT:
 tankPressure.drive.releasePressure();
 TON_EmptyingTank(IN:=TRUE,pt:=T#5S);
 IF TON_EmptyingTank.Q THEN
 	TON_EmptyingTank(IN:=FALSE);
-	distep_FB_NozzlesBlowing:=420;
+	distep_FB_NozzlesBlowing:=E_NozzlesBlowingStep.PASS_420;
 END_IF
 
 IF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 END_IF	
 
 (* ################################################# *)
-420:
-distep_FB_NozzlesBlowing:= 430;
+E_NozzlesBlowingStep.PASS_420:
+distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.FINAL_WAIT;
 
 (* ################################################# *)
-430:
+E_NozzlesBlowingStep.FINAL_WAIT:
 TON_EmptyingTank(IN:=TRUE,pt:=T#15S);
 IF TON_EmptyingTank.Q THEN
 	TON_EmptyingTank(IN:=FALSE);
-	distep_FB_NozzlesBlowing:=1000;
+	distep_FB_NozzlesBlowing:=E_NozzlesBlowingStep.END_SET_BURKERT;
 END_IF
 
 IF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 END_IF	
 
 (* ####################################################################################### *)
 (* ################################################# *)
-1000:
+E_NozzlesBlowingStep.END_SET_BURKERT:
 FOR inx:= 1 TO iNrNozzlesInMachine DO
 	wMB_BurkertAllActPos:=wMB_BurkertAllSetPoint;
 	machine.vBurkPos[inx].setPosition ();	
 END_FOR
-distep_FB_NozzlesBlowing:= 1100;
+distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PASS_1100;
 
 
 (* ####################################################################################### *)
 (* ################################################# *)
-1100:
-distep_FB_NozzlesBlowing:= 1200;	
+E_NozzlesBlowingStep.PASS_1100:
+distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_CLOSE_NOZZLES;	
 
 (* ####################################################################################### *)
 (* ################################################# *)
-1200:
+E_NozzlesBlowingStep.END_CLOSE_NOZZLES:
 FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;
 	nozzles[idx].close:= TRUE;	
@@ -467,69 +467,69 @@ vR_ManifoldValve.fastStop();
 vS_ManifoldValve.fastStop();
 tankPressure.drive.stop();
 tankPressure.drive.releasePressure();
-distep_FB_NozzlesBlowing:= 1210;		
+distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_TIMER_RESET;		
 
 (* ################################################# *)
-1210:
+E_NozzlesBlowingStep.END_TIMER_RESET:
 TON_EmptyingTank(IN:=FALSE,pt:=T#5S);
 IF (NOT TON_EmptyingTank.Q) THEN
-	distep_FB_NozzlesBlowing:= 1220;		
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_WAIT;		
 END_IF
 
 (* ################################################# *)
-1220:
+E_NozzlesBlowingStep.END_WAIT:
 TON_EmptyingTank(IN:= TRUE,pt:=T#5S);
 IF TON_EmptyingTank.Q THEN
-	distep_FB_NozzlesBlowing:= 1230;		
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_CLOSE_VALVES;		
 END_IF
 
 (* ################################################# *)
-1230:
+E_NozzlesBlowingStep.END_CLOSE_VALVES:
 vJ1_colectorDrainValve.fastStop ();
 vJ2_colectorDrainValve.fastStop ();
 FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;
 	nozzles[idx].close:= TRUE;	
 END_FOR
-distep_FB_NozzlesBlowing:= 1240;
+distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_DONE;
 
 (* ################################################# *)
-1240:
+E_NozzlesBlowingStep.END_DONE:
 state.done:= TRUE;
 state.running:= FALSE;
 xStartNozzlesBlowing := FALSE;
 CIP_output.CIP_supply:=FALSE;
 CIP_output.CIP_return_pump_cmd:=FALSE;
 CIP_output.CIP_blow_request := FALSE;
-distep_FB_NozzlesBlowing:= 0;
+distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.IDLE;
 
 (* ####################################################################################### *)
 (* ################################################# *) //AIR BLOWING HELD BECAUSE OF LINE CONTROL NOT READY TO BLOW
-2000:
+E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE:
 tankPressure.drive.releasePressure();
-distep_FB_NozzlesBlowing:=2010;
+distep_FB_NozzlesBlowing:=E_NozzlesBlowingStep.PAUSE_WAIT_BLOW_READY;
 
 (* ################################################# *)
-2010:
+E_NozzlesBlowingStep.PAUSE_WAIT_BLOW_READY:
 IF CIP_input.CIP_BlowReady THEN
-	distep_FB_NozzlesBlowing:= 2020;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_SET_PRESSURE;
 ELSIF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;	
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-2020:
+E_NozzlesBlowingStep.PAUSE_SET_PRESSURE:
 IF rSetPressure > 0 THEN
 	tankPressure.drive.start();
 ELSE
 	tankPressure.drive.releasePressure();
 END_IF
-distep_FB_NozzlesBlowing:= 2030;
+distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_WAIT_PRESSURE;
 
 (* ################################################# *)
-2030:
+E_NozzlesBlowingStep.PAUSE_WAIT_PRESSURE:
 IF (NOT tankPressure.state.xPressureValueOk) THEN
 	vN_ManifoldValve.fastStop ();
 END_IF
@@ -537,19 +537,19 @@ IF tankPressure.state.xPressureValueOk THEN
 	vN_ManifoldValve.fastStart ();
 	distep_FB_NozzlesBlowing:= distep_prev_step;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
-	distep_FB_NozzlesBlowing:= 2000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
 ELSIF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;	
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-5000:
+E_NozzlesBlowingStep.ERROR:
 state.done:= TRUE;
 state.running:= FALSE;
 xStartNozzlesBlowing:= FALSE;
-distep_FB_NozzlesBlowing:= 1000;
+distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_SET_BURKERT;
 
 END_CASE
 (* ################################################################################################################################ *)

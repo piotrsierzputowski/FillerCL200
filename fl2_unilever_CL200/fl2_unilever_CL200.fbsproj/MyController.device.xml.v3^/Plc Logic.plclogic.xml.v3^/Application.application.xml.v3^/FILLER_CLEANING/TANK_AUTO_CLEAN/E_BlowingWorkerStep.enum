@@ -1,0 +1,30 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "928a7031-6124-555b-abd4-5dabfbddf141",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+TYPE E_BlowingWorkerStep :
+(
+	IDLE                   := 0,     // wait for command
+	NOZZLE_CLEAN_INIT      := 10,    // nozzle cleaning device init
+	NOZZLE_CLEAN_START     := 20,    // start nozzle cleaning device
+	NOZZLE_CLEAN_WAIT      := 30,    // wait for nozzle cleaning device
+	CLEAN_START            := 100,   // start cleaning FB
+	CLEAN_WAIT             := 110,   // wait for cleaning FB
+	CLEAN_STOP             := 120,   // stop cleaning FB
+	SEALING_VALVE_CLOSE    := 300,   // close sealing clean valve
+	NOZZLE_CLEAN_BACK      := 310,   // nozzle cleaning device back
+	NOZZLE_CLEAN_BACK_WAIT := 320,   // wait for nozzle cleaning device back
+	PASS_330               := 330,   // pass-through
+	END                    := 1000   // end: clear command, back to IDLE
+) DINT;
+END_TYPE

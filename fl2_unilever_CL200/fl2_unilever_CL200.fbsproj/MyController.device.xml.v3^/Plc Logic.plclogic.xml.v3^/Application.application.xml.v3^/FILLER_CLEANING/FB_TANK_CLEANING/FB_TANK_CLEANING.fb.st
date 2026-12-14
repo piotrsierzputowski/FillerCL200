@@ -43,7 +43,7 @@ VAR_OUTPUT
 	state					: TANK_CLEANING_STATE;	
 END_VAR
 VAR
-	distep_FB_TankCleaning	: DINT:= 0;
+	distep_FB_TankCleaning	: E_TankCleaningStep:= E_TankCleaningStep.IDLE;
 	
 	xStartTankCleaning		: BOOL;
 	xCheckTankEmpty			: BOOL;

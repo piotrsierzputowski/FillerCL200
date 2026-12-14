@@ -167,7 +167,7 @@ machine.tankEmpting.drive(
 (* ###################################################################################################################### *)
 IF NOT CIP_Inputs.CIP_Purge_ready AND
 	((machine.fillerAutoVenting.state.step >= E_VentingStep.WAIT_CIP_PURGE_READY AND machine.fillerAutoVenting.state.step <= E_VentingStep.RINSE_START) OR
-	 (machine.tankEmpting.state.distep >= 5 AND machine.tankEmpting.state.distep <= 340)) THEN
+	 (machine.tankEmpting.state.distep >= E_TankEmptyingStep.WAIT_CIP_PURGE_READY AND machine.tankEmpting.state.distep <= E_TankEmptyingStep.PASS_340)) THEN
 	xMB_LineControlPurgeNotReady := TRUE;
 ELSE
 	xMB_LineControlPurgeNotReady := FALSE;
