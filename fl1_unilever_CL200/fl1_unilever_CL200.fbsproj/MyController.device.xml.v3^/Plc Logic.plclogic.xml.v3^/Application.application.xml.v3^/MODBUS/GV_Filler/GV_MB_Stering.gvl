@@ -257,43 +257,11 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 	R40065		AT		%MW64:WORD;
 	
-	xMBRun_Bukert1_Setpoint				(*AT  %MX64.0*) : BOOL;
-	xMBRun_Bukert2_Setpoint				(*AT  %MX64.1*) : BOOL;
-	xMBRun_Bukert3_Setpoint				(*AT  %MX64.2*) : BOOL;
-	xMBRun_Bukert4_Setpoint				(*AT  %MX64.3*) : BOOL;
-	xMBRun_Bukert5_Setpoint				(*AT  %MX64.4*) : BOOL;
-	xMBRun_Bukert6_Setpoint				(*AT  %MX64.5*) : BOOL;
-	xMBRun_Bukert7_Setpoint				(*AT  %MX64.6*) : BOOL;
-	xMBRun_Bukert8_Setpoint				(*AT  %MX64.7*) : BOOL;
-	xMBRun_Bukert9_Setpoint				(*AT  %MX64.8*) : BOOL;
-	xMBRun_Bukert10_Setpoint				(*AT  %MX64.9*) : BOOL;
-	xMBRun_Bukert11_Setpoint				(*AT  %MX64.10*) : BOOL;
-	xMBRun_Bukert12_Setpoint				(*AT  %MX64.11*) : BOOL;
-	xMBRun_Bukert13_Setpoint				(*AT  %MX64.12*) : BOOL;
-	xMBRun_Bukert14_Setpoint				(*AT  %MX64.13*) : BOOL;
-	xMBRun_Bukert15_Setpoint				(*AT  %MX64.14*) : BOOL;
-	xMBRun_Bukert16_Setpoint				(*AT  %MX64.15*) : BOOL;
 	
 	
 (* ######################################################################################### *)
 	R40066		AT		%MW65:WORD;
 	
-	xMBRun_Bukert17_Setpoint				(*AT  %MX65.0*) : BOOL;
-	xMBRun_Bukert18_Setpoint				(*AT  %MX65.1*) : BOOL;
-	xMBRun_Bukert19_Setpoint				(*AT  %MX65.2*) : BOOL;
-	xMBRun_Bukert20_Setpoint				(*AT  %MX65.3*) : BOOL;
-	xMBRun_Bukert21_Setpoint				(*AT  %MX65.4*) : BOOL;
-	xMBRun_Bukert22_Setpoint				(*AT  %MX65.5*) : BOOL;
-	xMBRun_Bukert23_Setpoint				(*AT  %MX65.6*) : BOOL;
-	xMBRun_Bukert24_Setpoint				(*AT  %MX65.7*) : BOOL;
-	xMBRun_Bukert25_Setpoint				(*AT  %MX65.8*) : BOOL;
-	xMBRun_Bukert26_Setpoint				(*AT  %MX65.9*) : BOOL;
-	xMBRun_Bukert27_Setpoint				(*AT  %MX65.10*) : BOOL;
-	xMBRun_Bukert28_Setpoint				(*AT  %MX65.11*) : BOOL;
-	xMBRun_Bukert29_Setpoint				(*AT  %MX65.12*) : BOOL;
-	xMBRun_Bukert30_Setpoint				(*AT  %MX65.13*) : BOOL;
-	xMBRun_Bukert31_Setpoint				(*AT  %MX65.14*) : BOOL;
-	xMBRun_Bukert32_Setpoint				(*AT  %MX65.15*) : BOOL;
 	
 
 (* ######################################################################################### *)
