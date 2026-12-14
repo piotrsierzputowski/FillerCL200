@@ -413,7 +413,7 @@ Kolumna FL: rejestr używany w kodzie FL1, FL2 lub obu. Rejestry, których kod n
 | 47039 | 7038 | `wMBDos_N32_OverFill_L` | nozzle 32: overfill x10, low word | oba |
 | 47040 | 7039 | `wMBDos_N32_OverFill_H` | nozzle 32: overfill x10, high word | oba |
 
-## Do wyjaśnienia
+## Uwagi
 
-- **%MW475**: pod tym samym adresem są `wMB_ManifoldCleaningTime` (czas mycia kolektora, `worker_cip_param`, `WORK_TANK_DRIVES`) i `wMB_InputConv1Speed` (prędkość przenośnika, `worker_machine`, `worker_rotator_machine`). Jedno ustawienie na HMI zmienia oba parametry – trzeba ustalić docelowy adres jednego z nich po stronie HMI.
+- **%MW475** = `wMB_ManifoldCleaningTime` (czas mycia kolektora). Pod tym adresem był też `wMB_InputConv1Speed` – pozostałość po starej maszynie, podobnie jak `wMB_InputConv1Acc/Dcc` i `wMB_InputConv2*` (%MW476…480); deklaracje usunięte, prędkość przenośnika w `worker_machine` / `worker_rotator_machine` stała 130 m/min (FIL-20).
 - **%MW6439** (`wMBDos_N14_OverFill_H`): w `worker_flowmeter.statistics` zapisują go dwie linie – dla dyszy 14 i dyszy 20 (zapewne miało być `wMBDos_N20_OverFill_H`, %MW6639, który nie jest zapisywany). Zachowanie pozostawione bez zmian.
