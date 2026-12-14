@@ -124,9 +124,6 @@ ETH_FillerToPDP.keyStop									:= xIn_KeyStop;
 
 ETH_FillerToPDP.recepNr									:= 1;
 
-ETH_FL1ToOutfeed_Outfeed_Command := Outfeed_Command;
-Outfeed_Admin := ETH_OutfeedToFL1_Outfeed_Admin;
-Outfeed_Status := ETH_OutfeedToFL1_Outfeed_Status;
 
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)

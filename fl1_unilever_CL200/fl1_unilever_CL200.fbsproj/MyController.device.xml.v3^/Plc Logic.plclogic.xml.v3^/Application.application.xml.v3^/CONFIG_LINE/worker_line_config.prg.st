@@ -16,5 +16,5 @@ PROGRAM worker_line_config
 VAR
 END_VAR
 __IMPLEMENTATION__
-worker_line_config.L12_4107_L_R_JHB();
+worker_line_config.simulation_config();
 

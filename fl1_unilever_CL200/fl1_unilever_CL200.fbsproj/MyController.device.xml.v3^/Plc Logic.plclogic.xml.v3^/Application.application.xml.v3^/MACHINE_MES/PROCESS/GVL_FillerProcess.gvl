@@ -14,10 +14,4 @@ __DECLARATION__
 VAR_GLOBAL
 	(*Jefferson City structure*)
 	FillerProcessCom : FillerProcessCom_typ;
-	
-	(*Monterrey structure*)
-	TKR_TO_FLL_1 : TKR_TO_FLL;
-	FLL_1_TO_TKR : FLL_TO_TKR;
-	CIP_FLL_1_TO_TKR : CIP_FLL_TO_TKR;
-	CIP_TKR_TO_FLL_1 : CIP_TKR_TO_FLL;
 END_VAR
