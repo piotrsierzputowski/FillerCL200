@@ -1033,33 +1033,6 @@ distep_Work_MAN_INIT:= E_ManInitStep.PASS_2000;
 E_ManInitStep.PASS_2000:
 distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;
 
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_MOVE_WORK_2:
-machine.pseCentrFiller.drive.moveWorkPostion();
-distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WAIT_WORK_2;
-
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_WAIT_WORK_2:
-IF (NOT machine.pseCentrFiller.state.runing) AND (NOT machine.pseCentrFiller.state.done) THEN
-	machine.pseCentrFiller.drive.moveWorkPostion();
-END_IF
-
-IF machine.pseCentrFiller.state.done THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;
-ELSIF ABS (wMB_ActPosFillerCentr_PSE - wMB_FillerCentrPosition) < 10 THEN 
-	distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;	
-ELSIF machine.pseCentrFiller.state.err THEN
-	machine.pseCentrFiller.drive.stopMove ();
-	xMBErr_PozCentr:= TRUE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;	
-ELSIF xMBStop_INIT THEN
-	machine.pseCentrFiller.drive.stopMove ();
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF machine.state.globalAlarm THEN
-	machine.pseCentrFiller.drive.stopMove ();
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-END_IF 
-
 (* ############################################################################################################## *)
 (* ###################################### *)
 E_ManInitStep.PASS_2100:
@@ -1118,13 +1091,10 @@ ELSIF TON_WaitForBrukert.Q THEN
 	xMBErr_BurkerInitFault:= TRUE;
  	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 ELSIF xMBStop_INIT THEN
-	machine.pseCentrFiller.drive.stopMove ();
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 ELSIF machine.state.globalAlarm THEN
-	machine.pseCentrFiller.drive.stopMove ();
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 ELSIF (NOT machine.safetyStatus.fillerRDY) OR ETH_PDPToFl2_SafetyOff THEN
-	machine.pseCentrFiller.drive.stopMove ();
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 END_IF 
 

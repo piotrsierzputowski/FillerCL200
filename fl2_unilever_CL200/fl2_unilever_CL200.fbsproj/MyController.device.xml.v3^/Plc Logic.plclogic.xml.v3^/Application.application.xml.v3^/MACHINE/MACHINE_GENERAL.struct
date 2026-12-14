@@ -70,12 +70,6 @@ STRUCT
 	P_errorCode					: FB_Axis_ErrorCode;
 	
 	// #############################################################
-	pseFillerCentr_L			: PSE_MOTOR;
-	pseFillerCentr_M			: PSE_MOTOR;
-	pseFillerCentr_R			: PSE_MOTOR;
-	pseCentrFiller				: PSE_x3;
-
-	// #############################################################
 	// #############################################################	
 	centerNozzleSafetyPos		: BOOL;
 	

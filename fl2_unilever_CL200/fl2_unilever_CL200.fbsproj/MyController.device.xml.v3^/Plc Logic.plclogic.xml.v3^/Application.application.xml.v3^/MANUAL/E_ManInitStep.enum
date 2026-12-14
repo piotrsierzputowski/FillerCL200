@@ -78,8 +78,6 @@ TYPE E_ManInitStep :
 	TRAY_OUT_CENTR_OPEN      := 1800,  // open centring device, tray out
 	PASS_1820                := 1820,  // pass-through
 	PASS_2000                := 2000,  // pass-through
-	CENTR_PSE_MOVE_WORK_2    := 2010,  // centring PSE to work position (no transition leads here)
-	CENTR_PSE_WAIT_WORK_2    := 2020,  // wait for centring PSE at work position
 	PASS_2100                := 2100,  // pass-through
 	MANIFOLD_VALVE_START     := 2200,  // start manifold valve N
 	CLOSE_NOZZLES            := 2500,  // close all nozzles
