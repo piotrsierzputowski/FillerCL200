@@ -16,7 +16,7 @@ STRUCT
 	runing				: BOOL;
 	done				: BOOL;
 	flushing			: BOOL;
-	step				: DINT;
+	step				: E_VentingStep;
 	errDosingTime		: BOOL;
 	errNoFlow			: BOOL;
 	testCyclesRunning	: BOOL;

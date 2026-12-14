@@ -1,0 +1,92 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "b6c1d0a2-3f4e-4a51-9d27-18e4f0c6a106",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+TYPE E_ManInitStep :
+(
+	IDLE                     := 0,     // wait for init command
+	CLEAR                    := 10,    // clear init flags, stop valves
+	TRAY_WAIT                := 15,    // wait 2 s
+	RESET_AXES_ERRORS        := 20,    // reset axes in ErrorStop
+	WAIT_AXES_RESET          := 30,    // wait for axes reset
+	CLEANING_OFF_INIT        := 40,    // stop cleaning and venting requests
+	WAIT_CLEANING_OFF        := 50,    // wait for cleaning and venting off (20 s)
+	CLEAR_HMI_REGISTERS      := 100,   // clear HMI command registers
+	CHECK_TRAY               := 110,   // check tray in position
+	N1_HOMING_SELECT         := 200,   // N1 homing required?
+	N1_HOME_INIT             := 210,   // N1 homing: init
+	N1_SET_POS               := 220,   // N1 set position
+	N1_HOME                  := 230,   // N1 homing
+	N1_HOME_DONE             := 240,   // N1 homing done
+	N1_MOVE_REL_INIT         := 250,   // N1 relative move: init
+	N1_MOVE_REL              := 260,   // N1 relative move
+	N1_MOVE_REL_DONE         := 270,   // N1 relative move done
+	N1_SET_POS_ZERO          := 280,   // N1 set position after homing
+	N1_HOMED                 := 290,   // N1 homed
+	N1_MOVE_HOME_POS_INIT    := 300,   // N1 to home position (no homing): init
+	N1_MOVE_HOME_POS         := 310,   // N1 to home position
+	N1_AT_HOME_POS           := 320,   // N1 at home position
+	N1_MOVE_P1_SAFE_INIT     := 400,   // N1 to P1 safe position: init
+	N1_MOVE_P1_SAFE          := 410,   // N1 to P1 safe position
+	P1_HOMING_SELECT         := 420,   // P1 homing required?
+	CENTR_PSE_CHECK          := 430,   // check centring PSE position before P1 homing
+	CENTR_PSE_WAIT_CONFIRM   := 440,   // wait for HMI confirmation to move centring PSE
+	CENTR_PSE_MOVE_HOME      := 450,   // centring PSE to home
+	CENTR_PSE_WAIT_HOME      := 460,   // wait for centring PSE at home
+	CENTR_PSE_HOME_DONE      := 470,   // centring PSE at home
+	P1_HOME_INIT             := 500,   // P1 homing: init
+	P1_SET_POS               := 510,   // P1 set position
+	P1_HOME                  := 520,   // P1 homing
+	P1_MOVE_REL_INIT         := 530,   // P1 relative move: init
+	P1_MOVE_REL              := 540,   // P1 relative move
+	P1_MOVE_REL_DONE         := 550,   // P1 relative move done
+	P1_SET_POS_ZERO          := 560,   // P1 set position after homing
+	P1_HOMED                 := 570,   // P1 homed
+	CHECK_PRODUCTION_MODE    := 600,   // filler in production mode?
+	P1_MOVE_WAIT_INIT        := 610,   // P1 to wait position: init
+	P1_MOVE_WAIT             := 620,   // P1 to wait position
+	P1_AT_WAIT               := 630,   // P1 at wait position
+	P1_MOVE_FILLING_INIT     := 1000,  // P1 to filling position: init
+	CHECK_NOZZLE_FILLING_POS := 1010,  // nozzles at filling height?
+	CENTR_PSE_2_WAIT_CONFIRM := 1020,  // wait for HMI confirmation to move centring PSE
+	CENTR_PSE_2_MOVE_HOME    := 1030,  // centring PSE to home
+	CENTR_PSE_2_WAIT_HOME    := 1040,  // wait for centring PSE at home
+	CENTR_PSE_2_HOME_DONE    := 1050,  // centring PSE at home
+	P1_MOVE_FILLING          := 1100,  // P1 to filling position
+	P1_AT_FILLING            := 1110,  // P1 at filling position
+	N1_MOVE_HOME_POS_2_INIT  := 1500,  // N1 to home position: init
+	N1_MOVE_HOME_POS_2       := 1510,  // N1 to home position
+	N1_AT_HOME_POS_2         := 1520,  // N1 at home position
+	C1_MOVE_WAIT_INIT        := 1600,  // C1 to wait position: init
+	C1_MOVE_WAIT             := 1610,  // C1 to wait position
+	C1_AT_WAIT               := 1620,  // C1 at wait position
+	PASS_1700                := 1700,  // pass-through
+	P1_MOVE_FILLING_2_INIT   := 1710,  // P1 to filling position: init (no transition leads here)
+	P1_MOVE_FILLING_2        := 1720,  // P1 to filling position
+	P1_AT_FILLING_2          := 1730,  // P1 at filling position
+	TRAY_OUT_CENTR_OPEN      := 1800,  // open centring device, tray out
+	CHECK_PRODUCTION_MODE_2  := 1820,  // filler in production mode?
+	CENTR_PSE_CHECK_WORK_POS := 2000,  // centring PSE at work position?
+	CENTR_PSE_MOVE_WORK      := 2010,  // centring PSE to work position
+	CENTR_PSE_WAIT_WORK      := 2020,  // wait for centring PSE at work position
+	PASS_2100                := 2100,  // pass-through
+	MANIFOLD_VALVE_START     := 2200,  // start manifold valve N
+	PASS_2500                := 2500,  // pass-through
+	BURKERT_TIMER_RESET      := 3200,  // Burkert positioning: reset timer (no transition leads here)
+	BURKERT_SET_POS          := 3210,  // set Burkert positions
+	BURKERT_WAIT_POS         := 3220,  // wait for Burkert positions (10 s)
+	INIT_DONE                := 4000,  // init done: tray out, nozzles and centring up
+	ABORT                    := 5000,  // abort init
+	ABORT_WAIT_RESET         := 5010   // wait for alarm reset, back to IDLE
+) DINT;
+END_TYPE

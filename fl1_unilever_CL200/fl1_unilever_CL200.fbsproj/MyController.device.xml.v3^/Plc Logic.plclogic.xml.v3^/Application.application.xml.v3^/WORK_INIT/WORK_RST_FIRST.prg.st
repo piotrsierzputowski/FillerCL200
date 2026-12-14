@@ -26,7 +26,7 @@ xOut_Work			:= FALSE;
 (* ############################################### *)
 (* ###############################################*)
 (* Tryb pracy manualnej *)
-distep_Work_MAN_INIT		:= 0;
+distep_Work_MAN_INIT		:= E_ManInitStep.IDLE;
 (* ###############################################*)
 (* Tryb pracy automatycznej *)
 distep_Work_ALL				:= 0;
