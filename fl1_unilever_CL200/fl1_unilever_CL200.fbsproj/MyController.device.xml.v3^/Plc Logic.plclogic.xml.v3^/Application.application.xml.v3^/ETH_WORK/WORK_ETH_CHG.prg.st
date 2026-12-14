@@ -113,7 +113,6 @@ ETH_FillerToPDP.globalAlarm								:= machine.state.globalAlarm;
 ETH_FillerToPDP.estopStatus								:= xIn_Estop_OK;
 ETH_FillerToPDP.guardStatus								:= xIn_Guard_OK;
 
-//ETH_FillerToPDP.conveyor								:= xOut_FlexStart;
 ETH_FillerToPDP.stoping									:= machine.state.stoping;
 ETH_FillerToPDP.clearing								:= machine.state.clearing;
 ETH_FillerToPDP.finishProduction						:= machine.state.finishProduction;
@@ -123,7 +122,6 @@ ETH_FillerToPDP.keyReset								:= xIn_KeyReset;
 ETH_FillerToPDP.keyStart								:= xIn_KeyStart;
 ETH_FillerToPDP.keyStop									:= xIn_KeyStop;
 
-//ETH_FillerToPDP.recepNr								:= g_W_ACT_RecepNR;.
 ETH_FillerToPDP.recepNr									:= 1;
 
 ETH_FL1ToOutfeed_Outfeed_Command := Outfeed_Command;

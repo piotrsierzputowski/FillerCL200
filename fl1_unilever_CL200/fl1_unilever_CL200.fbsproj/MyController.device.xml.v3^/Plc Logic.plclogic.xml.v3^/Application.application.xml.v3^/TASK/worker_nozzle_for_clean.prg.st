@@ -60,8 +60,8 @@ machine.nozzlePosCleaning.param.NozzlesDownSpeed	:= 500.0;
 machine.nozzlePosCleaning.param.NozzlesUpSpeed		:= 1000.0;
 machine.nozzlePosCleaning.param.NozzlesPos_Clean	:= machine.config.nozzlesPos_Clean;
 machine.nozzlePosCleaning.param.NozzlesPos_Norm		:= 0.0;
-machine.nozzlePosCleaning.param.NozzlesOutSpeed		:= 500.0;//wMB_ServoPush_SpeedWait;//500.0;
-machine.nozzlePosCleaning.param.NozzlesInSpeed		:= 500.0;//wMB_ServoPush_SpeedWait;//1000.0;
+machine.nozzlePosCleaning.param.NozzlesOutSpeed		:= 500.0;
+machine.nozzlePosCleaning.param.NozzlesInSpeed		:= 500.0;
 machine.nozzlePosCleaning.param.NozzlesP1Pos_Clean	:= wMB_ServoPush_PosWait;
 machine.nozzlePosCleaning.param.NozzlesP1Pos_Norm	:= wMB_ServoPush_PosWait;
 

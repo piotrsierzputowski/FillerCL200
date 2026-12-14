@@ -14,7 +14,6 @@ __METADATA__
 __DECLARATION__
 FUNCTION_BLOCK XYZ_Jog_FB
 VAR_IN_OUT
-	//Axis: AXIS_REF_SM3;
 END_VAR
 VAR_INPUT
 	b_Cw			: BOOL;
@@ -82,7 +81,6 @@ END_IF
  
 runing:= MC_MoveVelocity_1.Execute;
 
-//MC_MoveRelative_1(Execute:= ,Distance:= ,Velocity:= ,	Acceleration:= , 	Deceleration:= ,	Axis:= Axis, 	Done=> ,	Busy=> ,	CommandAborted=> ,	Error=> ,	ErrorID=> );
 (* ################################################################################################ *)
 IF (n_dir < 0) THEN
 	jogDir:=  MOIN.ET_Direction.PositiveDirection;	
@@ -181,21 +179,6 @@ END_IF
 
 (*###############################################*)	
 100:	
-(*MC_MoveRelative_1(
-	Axis:= Axis, 
-	Execute:= b_Cw OR b_Ccw, 
-	Distance:= -1 * n_dir, 
-	Velocity:= lr_Vel*10, 
-	Acceleration:= lr_Acc, 
-	Deceleration:= lr_Dcc, 
-	Jerk:= 0, 
-	BufferMode:= , 
-	Done=> , 
-	Busy=> , 
-	Active=> , 
-	CommandAborted=> , 
-	Error=> , 
-	ErrorId=> );	*)
 	
 
 	
@@ -234,21 +217,6 @@ END_IF
 
 (*###############################################*)	
 200:	
-(*MC_MoveRelative_1(
-	Axis:= Axis, 
-	Execute:= b_Cw OR b_Ccw, 
-	Distance:= -1 * n_dir, 
-	Velocity:= lr_Vel*30, 
-	Acceleration:= lr_Acc*10, 
-	Deceleration:= lr_Dcc*10, 
-	Jerk:= 0, 
-	BufferMode:= , 
-	Done=> , 
-	Busy=> , 
-	Active=> , 
-	CommandAborted=> , 
-	Error=> , 
-	ErrorId=> );*)	
 
 MC_MoveVelocity_1(
 	Axis:= Axis, 

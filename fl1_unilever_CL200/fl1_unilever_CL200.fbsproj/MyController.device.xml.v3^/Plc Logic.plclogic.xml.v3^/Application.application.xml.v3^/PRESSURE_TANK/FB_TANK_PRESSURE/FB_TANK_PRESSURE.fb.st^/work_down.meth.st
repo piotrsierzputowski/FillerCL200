@@ -84,7 +84,7 @@ IF xMaxPressureExceeded THEN
 	END_IF
 END_IF
 
-IF (NOT xStart) THEN// OR xMaxPressureExceeded THEN
+IF (NOT xStart) THEN
 	distep_down:=0;	
 	xDownManual:= TRUE;
 	rDownManual:= rDownYMax;

@@ -104,7 +104,6 @@ END_IF
 IF (xMBRun_INIT OR machine.cmd.init) AND (NOT machine.state.initializationStatus) AND (NOT xIn_PowerOn) THEN
 	xMBRun_INIT:= FALSE;
 	CLR_INIT ();
-	//machine.center.fastStop ();
 	machine.state.manualMode:= FALSE;
 	xOut_FlexStart:= FALSE;
 	xOut_FlexFastStart:= FALSE;
@@ -115,7 +114,6 @@ END_IF
 IF xMBStop_INIT THEN
 	xMBStop_INIT:= FALSE;
 	CLR_INIT ();
-	//machine.center.fastStop ();
 	xOut_FlexStart:= FALSE;
 	xOut_FlexFastStart:= FALSE;
 	machine.cmd.init:= FALSE;
@@ -127,7 +125,6 @@ END_IF
 10:
 CLR_INIT ();
 machine.sealingCleanValve.fastStop();
-//machine.center.fastStop ();
 machine.state.manualMode:= FALSE;
 xOut_FlexStart:= FALSE;
 xOut_FlexFastStart:= FALSE;
@@ -307,7 +304,6 @@ distep_Work_MAN_INIT:= 250;
 250:
 machine.MovePos_Nozzle.drive.init ();
 machine.MovePos_Nozzle.param.speed:= 500;
-//machine.MovePos_Y1.param.target:= 50;
 machine.MovePos_Nozzle.param.target:= 0;
 MC_MoveRel_N1.Execute:= FALSE;
 MC_MoveRel_N1.Distance:= 10.0;
@@ -349,7 +345,6 @@ distep_Work_MAN_INIT:= 280;
 MC_SetPos_N1.Execute:= TRUE;
 IF MC_SetPos_N1.Done THEN
 	MC_SetPos_N1.Execute:= FALSE;
-	//wErrInitCnt:= 0;
 	machine.state.axisYhomed:= TRUE;	
 	distep_Work_MAN_INIT:= 290;
 ELSIF MC_SetPos_N1.Error THEN
@@ -440,15 +435,6 @@ END_IF
 (* ###################################### *)
 430:
 distep_Work_MAN_INIT:= 500;	
-(*
-// check center device postion
-IF machine.state.centerPseSafetyPos THEN
-	distep_Work_MAN_INIT:= 500;	
-ELSE
-	xMB_CenterPseMoveConfirm:= TRUE;
-	distep_Work_MAN_INIT:= 440;
-END_IF
-*)
 (* ###################################################################### *)
 (* ###################################### *)
 440:
@@ -622,7 +608,6 @@ distep_Work_MAN_INIT:= 560;
 MC_SetPos_P1.Execute:= TRUE;
 IF MC_SetPos_P1.Done THEN
 	MC_SetPos_P1.Execute:= FALSE;
-	//wErrInitCnt:= 0;
 	distep_Work_MAN_INIT:= 570;
 ELSIF MC_SetPos_P1.Error THEN
 	xMBErr_HNozzleDriveAxis:= TRUE;
@@ -712,15 +697,6 @@ IF machine.state.nozzleH_FillingPos THEN
 	distep_Work_MAN_INIT:= 1100;
 ELSE
 	distep_Work_MAN_INIT:= 1100;
-	(*	
-	// check center device postion
-	IF machine.state.centerPseSafetyPos THEN
-		distep_Work_MAN_INIT:= 1100;	
-	ELSE
-		xMB_CenterPseMoveConfirm:= TRUE;
-		distep_Work_MAN_INIT:= 1020;
-	END_IF
-	*)
 END_IF
 
 
@@ -989,55 +965,6 @@ END_IF
 (* ###################################### *)
 2100:
 distep_Work_MAN_INIT:= 2200;
-(*
-IF ABS (wMB_ActPosRotatorCam_PSE - wMB_RotatorCamPosition) < 10 THEN
-	distep_Work_MAN_INIT:= 2200;	
-ELSE
-	distep_Work_MAN_INIT:= 2110;
-END_IF
-*)
-
-(*
-(* ###################################### *)
-2110:
-rotatorMachine.pseRotatorCamera.drive.moveWorkPostion();
-IF (NOT  rotatorMachine.pseRotatorCamera.state.inPosition) THEN
-	distep_Work_MAN_INIT:= 2120;
-ELSIF ABS (wMB_ActPosRotatorCam_PSE - wMB_RotatorCamPosition) < 10 THEN 
-	rotatorMachine.pseRotatorCamera.drive.stopMove ();
-	distep_Work_MAN_INIT:= 2200;	
-ELSIF rotatorMachine.pseRotatorCamera.state.error THEN
-	rotatorMachine.pseRotatorCamera.drive.stopMove ();
-	xMBErr_PSERotatorCamera:= TRUE;
-	distep_Work_MAN_INIT:= 5000;	
-ELSIF xMBStop_INIT THEN
-	rotatorMachine.pseRotatorCamera.drive.stopMove ();
-	distep_Work_MAN_INIT:= 5000;
-ELSIF machine.state.globalAlarm THEN
-	rotatorMachine.pseRotatorCamera.drive.stopMove ();
-	distep_Work_MAN_INIT:= 5000;
-END_IF
-
-(* ###################################### *)
-2120:
-IF rotatorMachine.pseRotatorCamera.state.inPosition THEN
-	rotatorMachine.pseRotatorCamera.drive.stopMove ();
-	distep_Work_MAN_INIT:= 2200;
-ELSIF ABS (wMB_ActPosRotatorCam_PSE - wMB_RotatorCamPosition) < 10 THEN 
-	rotatorMachine.pseRotatorCamera.drive.stopMove ();
-	distep_Work_MAN_INIT:= 2200;	
-ELSIF rotatorMachine.pseRotatorCamera.state.error THEN
-	rotatorMachine.pseRotatorCamera.drive.stopMove ();
-	xMBErr_PSERotatorCamera:= TRUE;
-	distep_Work_MAN_INIT:= 5000;	
-ELSIF xMBStop_INIT THEN
-	rotatorMachine.pseRotatorCamera.drive.stopMove ();
-	distep_Work_MAN_INIT:= 5000;
-ELSIF machine.state.globalAlarm THEN
-	rotatorMachine.pseRotatorCamera.drive.stopMove ();
-	distep_Work_MAN_INIT:= 5000;
-END_IF 
-*)
 
 (* ###################################### *)
 2200:
@@ -1049,7 +976,6 @@ distep_Work_MAN_INIT:= 2500;
 (* ###################################### *)
 2500:
 distep_Work_MAN_INIT:= 4000;
-//distep_Work_MAN_INIT:= 3200;
 
 
 

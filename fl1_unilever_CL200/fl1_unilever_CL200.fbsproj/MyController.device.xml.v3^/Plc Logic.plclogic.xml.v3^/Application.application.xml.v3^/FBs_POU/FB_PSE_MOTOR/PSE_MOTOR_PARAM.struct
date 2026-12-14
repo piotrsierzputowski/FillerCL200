@@ -16,7 +16,6 @@ STRUCT
 	direction			: BOOL;
 	speedManual			: REAL;
 	speedAuto			: REAL;
-	//targetPos			: REAL;
 	workPos				: REAL;
 	homePos				: REAL;
 	ratioRotations		: UINT;

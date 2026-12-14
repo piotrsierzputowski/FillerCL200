@@ -19,7 +19,6 @@ MC_PWR_C1				: PLCO.MC_Power;
 MC_STOP_C1				: PLCO.MC_Stop;
 MC_Reset_C1				: PLCO.MC_Reset;
 
-//MC_ReadStatus_C1		: MC_ReadStatus;
 MC_MoveABS_C1			: PLCO.MC_MoveAbsolute;
 
 (* ############################################################ *)

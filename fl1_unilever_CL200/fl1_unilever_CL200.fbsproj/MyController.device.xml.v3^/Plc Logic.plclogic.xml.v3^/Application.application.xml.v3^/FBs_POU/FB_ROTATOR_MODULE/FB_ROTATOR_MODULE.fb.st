@@ -25,7 +25,6 @@ VAR_INPUT
 	ifAxisDevice 		: DAL.IF_DeviceAccess;
 END_VAR
 VAR_IN_OUT
-	//AXIS			: AXIS_REF_SM3;
 END_VAR
 VAR_OUTPUT
 	state				: ROTATOR_MODULE_STATE;

@@ -17,8 +17,6 @@ VAR
 	g_REAL_TrnOpakSpeed: REAL;
 	g_REAL_TIME_CzasWON: REAL;
 
-	(*g_TIME_RUCH_ZAKR: TIME;*)
-
 	g_REAL_TRN_SPEED_m_s: REAL;
 	g_REAL_TIME_START_SEP_KONTR: REAL;
 	g_TIME_START_SEP_BEZ_CZ_WY: TIME;
@@ -139,8 +137,6 @@ rDCC_P							:= WORD_TO_REAL(wMB_ServoPush_Dcc) * 100;
 (* ###################################################################### *)
 (* ###################################################################### *)
 (* ###################################################################### *)
-//g_TIME_Czas_Spr_Opak_WE				:= WORD_TO_TIME (wMB_TimeCheckPackageIn*10);
-//g_TIME_Czas_Spr_Opak_FC_WE			:= WORD_TO_TIME (wMB_TimeCheckPackageFCIn*10);
 
 g_TIME_CzasOczekiwaniaNaStartDoz	:= WORD_TO_TIME (wMB_OpStartuCykluSTM*10) + T#2S;
 
@@ -161,8 +157,6 @@ g_TIME_Start_Sep_WE:= WORD_TO_TIME (wMB_SepWE_Start*10);
 (* ###################################################################### *)
 (* ###################################################################### *)
 g_REAL_TrnOpakSpeed:= WORD_TO_REAL (wMB_TRN_Speed_SLOW );
-//g_REAL_TIME_CzasWON:= TIME_TO_REAL(g_TIME_Czas_Spr_Opak_WE);
-//g_TIME_PrzepCzasWyjazduOpak_Nal:=  REAL_TO_TIME (g_REAL_TIME_CzasWON*1.5);
 
 
 (* ###################################################################### *)
@@ -185,25 +179,11 @@ END_IF
 
 g_TIME_StopSepKontr:= WORD_TO_TIME (wMB_StopSepKontr*10);
 
-(*
-IF (g_REAL_TRN_SPEED_m_s>0) THEN
-	g_REAL_TIME_START_SEP_WY_NAL:=  (WORD_TO_REAL(wMB_StartOutSeparator)) / g_REAL_TRN_SPEED_m_s;
-ELSE
-	g_REAL_TIME_START_SEP_WY_NAL:=  (WORD_TO_REAL(wMB_StartOutSeparator)) / 1;
-END_IF
-g_TIME_START_SEP_NAL_BEZ_CZ_WY:= REAL_TO_TIME (g_REAL_TIME_START_SEP_WY_NAL);
-
-g_TIME_Start_Sep_WY_Nal:= g_TIME_START_SEP_NAL_BEZ_CZ_WY;
-
-g_TIME_Stop_Sep_WY_Nal:= WORD_TO_TIME (wMB_Stop_Sep_WY_Nal*10);
-*)
 (* ###################################################################### *)
 (* ###################################################################### *)
 (* Wyliczenie czasu wyjazdu opakowan *)
-(*g_REAL_Dluosc_Wyjazdu:= 1500;*)
 g_REAL_Dluosc_Wyjazdu:= 1700;
 g_REAL_TrnOpakSpeed_WyjazdOpak:= WORD_TO_REAL (wMB_TRN_Speed_SLOW );
-(*g_REAL_TrnOpakSpeed_WyjazdOpak:= WORD_TO_REAL (wMB_Predk_Pod_Opak_Z12 );*)
 g_REAL_TrnOpakSpeed_WyjazdOpak_m_s:= g_REAL_TrnOpakSpeed_WyjazdOpak/600.0;
 IF (g_REAL_TrnOpakSpeed_WyjazdOpak_m_s>0) THEN
 	g_REAL_TIME_CzasWyjazduOpakCyklEND:=  (g_REAL_Dluosc_Wyjazdu)/ g_REAL_TrnOpakSpeed_WyjazdOpak_m_s;

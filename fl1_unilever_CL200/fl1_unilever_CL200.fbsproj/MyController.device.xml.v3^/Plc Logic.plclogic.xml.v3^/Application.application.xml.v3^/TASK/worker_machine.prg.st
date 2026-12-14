@@ -56,7 +56,6 @@ worker_line_config ();
 config ();
 
 (* ############################################################################################################## *)
-//worker_exModule ();
 machine.safetyStatus:= ETH_PDPToFl1_safetyStatus;
 machine.safetyStatus.estopStatus:= ETH_PDPToFl1_safetyStatus.estopStatus OR 2#1111_1111_1100_0000_0000_0000_0000_0000;
 
@@ -78,7 +77,6 @@ worker_stacklight ();
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-//diTotalDose:= (wMB_TotalDoseH * 16#FFFF) + wMB_TotalDoseL;
 
 (* ############################################################################################################## *)
 machine.state.emergencyDelayed		:= xMB_PWR OR machine.config.safetySim;
@@ -152,10 +150,7 @@ machine.utilSafety(
 	xReset:= xIn_KeyReset OR ETH_Cap1ToFl.keyReset, 
 	xEstopOK:= xIn_Estop_OK, 
 	xGuardOK:= xIn_Guard_OK, 
-	//xSafetyExOK:= xIn_SafetyEx_OK,
 	xSafetyExOK:= TRUE, 
-	//xExternalEstop1:= ETH_CapperToFiller.estopStatus AND (NOT xTank_MBErr_TempOvr), 
-	//xExternalEstop1:= TRUE,
 	xExternalEstop1:= ETH_Cap1ToFl.estopStatus,
 	xExternalEstop2:= TRUE, 
 	xExternalEstop3:= TRUE, 
@@ -163,7 +158,6 @@ machine.utilSafety(
 	xUnlock:= xIn_UnlockDoor, 
 	xActive:= machine.state.active,
 	xPressureOK:= machine.airPressure.xAirPressureOK,
-	//xPressureOK:= TRUE, 
 	xOutReset=> xOut_SafetyReset, 
 	xOutResetEx=> xOut_SafetyExReset, 
 	xOutLedRst=> xOut_SafetyLED, 
@@ -175,7 +169,7 @@ machine.utilSafety(
 	
 
 IF xIn_Estop_OK AND xIn_Guard_OK AND (NOT machine.airPressure.xAirPressureOK) THEN
-	R_TRIG_RstSafetyValve(CLK:= xIn_KeyReset (*OR machine.state.unPackReset*), Q=> );
+	R_TRIG_RstSafetyValve(CLK:= xIn_KeyReset , Q=> );
 	IF R_TRIG_RstSafetyValve.Q THEN
 		machine.utilSafety.resetValve ();	
 	END_IF
@@ -420,10 +414,8 @@ machine.lamp.green(
 blink:= xGlobalActive AND (NOT xGlobalAlarm) AND (xMB_FirstCycle OR xMB_FirstPush OR  
 			((NOT machine.tankVolume.state.tankLowLevel) AND xMBPar_DosingON)) AND 
 				(NOT machine.state.containerEmpty) AND machine.state.containerOK,
-//blink:= FALSE, 
 const:= xGlobalActive  AND (NOT xGlobalAlarm) AND (NOT xMB_FirstCycle) AND (NOT xMB_FirstPush) AND (NOT machine.state.containerEmpty) AND
 			(machine.tankVolume.state.tankLowLevel OR (NOT xMBPar_DosingON)) AND machine.state.containerOK,
-//const:= FALSE, 
 timOn:= 0.3, 
 timOff:= 0.6, 
 out=> xOut_LampGreen);
@@ -446,9 +438,7 @@ out=> xOut_LampRed);
 
 machine.lamp.white(
 blink:= FALSE,
-//blink:= machine.state.active  AND (NOT machine.state.globalAlarm) AND xMB_FirstCycle, 
 const:= (NOT xGlobalActive) AND (NOT xGlobalAlarm),
-//const:= (NOT machine.state.globalAlarm) AND (NOT xMB_FirstCycle),
 timOn:= 0.3, 
 timOff:= 0.6, 
 out=> xOut_LampWhite);
@@ -461,10 +451,6 @@ xCheckFillerTrigger:= machine.state.active  AND (NOT machine.packML_u2.state.wor
 TON_xCheckFillerTrigger (IN:= xCheckFillerTrigger, PT:= T#10S, Q=> , ET=> );
 
 machine.state.suspendCondition:= ((NOT ETH_PackMLToFl_MCpackMLState.execute) AND (NOT ETH_PackMLToFl_MCpackMLState.completing) AND (NOT ETH_PackMLToFl_MCpackMLState.stopping));
-(*
-machine.state.suspendCondition:= ((NOT ETH_PackMLToFl1_MCpackMLState.execute) AND (NOT ETH_PackMLToFl1_MCpackMLState.completing) AND (NOT ETH_PackMLToFl1_MCpackMLState.stopping)) OR 
-									((NOT ETH_PackMLToFl1_CAP1packMLState.execute) AND (NOT ETH_PackMLToFl1_CAP1packMLState.stopping));
-*)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 

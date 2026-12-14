@@ -101,16 +101,6 @@ ELSE
 	xMBHoldUp_TankPressureOutRange	:= FALSE;
 END_IF
 		
-(*TON_CheckOvrPaxFeeder(IN:= (NOT ETH_Cap1ToFl1_OutputEmpty) AND ETH_Cap1ToFl1.conveyor, PT:= T#4S, Q=> , ET=> );
-xCheckProdBeforeFiller:= machine.state.active AND ETH_PackMLToFl1_MCpackMLState.execute AND (NOT xMBHoldUp_Overflow) AND (NOT ETH_MCToFl1_SDI_In.Start[0]);
-TON_CheckProdBeforeFiller (IN:= xCheckProdBeforeFiller, PT:= T#90S, Q=> , ET=> );
-xCheckProdBeforeFiller:= machine.state.active AND ETH_PackMLToFl1_MCpackMLState.execute AND (NOT xMBHoldUp_Overflow) AND (NOT ETH_MCToFl1_SDI_In.Start[0]);
-TON_CheckProdBeforeFiller (IN:= xCheckProdBeforeFiller, PT:= T#90S, Q=> , ET=> );
-xCheckProdBeforeFiller:= machine.state.active AND ETH_PackMLToFl1_MCpackMLState.execute AND (NOT xMBHoldUp_Overflow) AND (NOT ETH_MCToFl1_SDI_In.Start[0]);
-TON_CheckProdBeforeFiller (IN:= xCheckProdBeforeFiller, PT:= T#90S, Q=> , ET=> );
-END_IF*)
-
-//wMBInfoZator_PushingSensor:= FALSE;
 
 xMBRun_ConfirmUNSBlock			:= R40061.0;
 
@@ -158,14 +148,8 @@ xMBStr_CancelOrder:= R40051.12;
 (* ###################################################################################################################### *)
 IF xMBStr_CancelOrder  THEN
 	xMBStr_CancelOrder:= FALSE;
-	//ETH_FillerToProcesOrder_Cancel:= TRUE;
 	R40051:= R40051 AND ( 2#1110_1111_1111_1111);
 END_IF;
-
-(*TON_PulseCancel(IN:= ETH_FillerToProcesOrder_Cancel, PT:= T#2S, Q=> , ET=> );
-IF TON_PulseCancel.Q THEN
-	ETH_FillerToProcesOrder_Cancel:= FALSE;	
-END_IF*)
 
 (* ###################################################################################################################### *)
 xMBStr_EmptingPipeAfterFinish		:= R40052.0;
@@ -323,7 +307,6 @@ ELSE
 	wCNT_GOOD_H:= DINT_TO_WORD (userCounter/16#FFFF);
 END_IF
 	
-//g_W_Wydajnosc_ALL:= wFillerPerformance * 60;
 IF machine.param.fl1_production THEN
 	g_W_Wydajnosc_ALL:= wFillerPerformance;
 ELSIF machine.param.fl2_production THEN

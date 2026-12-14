@@ -25,8 +25,6 @@ CASE stationPML.distep_Resetting OF
 			rotatorMachine.rotator12VacumPump.drive.init();
 			rotatorMachine.rotator34VacumPump.drive.init();
 			
-			//rotatorMachine.rotator12VacumPump.drive.writeITH();
-			//rotatorMachine.rotator34VacumPump.drive.writeITH();
 			stationPML.distep_Resetting := 10;
 		END_IF
 		
@@ -135,9 +133,6 @@ CASE stationPML.distep_Resetting OF
 		ELSIF xMBStop_INIT THEN
 			rotatorMachine.pseRotatorCamera.drive.stopMove ();
 			stationPML.distep_Resetting := 5000;
-		(*ELSIF machine.state.globalAlarm THEN
-			rotatorMachine.pseRotatorCamera.drive.stopMove ();
-			stationPML.distep_Resetting := 5000;*)
 		END_IF 
 		IF stateChangeAborted THEN
 			stationPML.distep_Resetting := 5000;

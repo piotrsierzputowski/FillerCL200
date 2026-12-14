@@ -20,12 +20,3 @@ clrErr ();
 xInitAccDcc:= TRUE;
 q_xAlarm := FALSE;
 q_sErrorString:= '';
-(*
-THIS^.iDriveNumber := THIS^.stat_iDrivesCounter;
-THIS^.stat_iDrivesCounter := THIS^.stat_iDrivesCounter + 1;
-*)
-(*
-IF ADR(THIS^) <> 0 THEN
-	G_arrDrives[iDriveNumber] := ADR(THIS^);
-END_IF
-*)

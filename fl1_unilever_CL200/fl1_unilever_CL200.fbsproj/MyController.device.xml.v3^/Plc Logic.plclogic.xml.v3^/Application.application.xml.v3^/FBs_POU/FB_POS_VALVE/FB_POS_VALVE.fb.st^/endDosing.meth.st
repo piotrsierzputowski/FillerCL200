@@ -16,17 +16,9 @@ METHOD endDosing : BOOL
 VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
-(*IF state.deviceAvailable THEN
-	IF sw.Error THEN
-		state.error:=TRUE;
-	ELSE*)
 		xStartDosing:=FALSE;
 		xSetPosition:=FALSE;
 		xCloseValve:=FALSE;
 		xClosingValve:= FALSE;
 		xOpenValve:=FALSE;
 		checking_On:=FALSE;	
-(*	END_IF
-ELSE
-	state.commErr:=TRUE;	
-END_IF*)

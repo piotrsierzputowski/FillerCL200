@@ -51,18 +51,13 @@ xIn_CentrCl4:= FL_Center1.6;
 xIn_CentrCl5:= FL_Center1.7;
 
 xIn_CentrOpenSensor		:= xOn_CentroOpenSensor1 AND xOn_CentroOpenSensor2 AND xOn_CentroOpenSensor3;	
-//xIn_CentrCloseSensor	:= (NOT xIn_CentrOpenSensor); ///xIn_CentrCloseSensor1 AND xIn_CentrCloseSensor2 AND xIn_CentrCloseSensor3;
 xIn_CentrCloseSensor	:=  xIn_CentrCloseOK_380A3_C1 AND xIn_CentrCloseOK_380A3_C2 AND xIn_CentrCloseOK_380A3_C3 AND xIn_CentrCloseOK_380A3_C4;
 
 
-//xIn_CentrCloseOK_380A3_B21:= FL_Center1.8 OR (NOT machine.config.festoEn);//2
 xIn_CentrCloseOK_380A3_C2:= FL_Center1.9 OR (NOT machine.config.festoEn);//2		380A3 - X1	  CENTTROWNIK 2 
 xIn_CentrCloseOK_380A3_C1:= FL_Center1.10 OR (NOT machine.config.festoEn);//2		380A3 - X2    CENTTROWNIK 1 
 xIn_CentrCloseOK_380A3_C3:= FL_Center1.11 OR (NOT machine.config.festoEn);//2		380A3 - X3    CENTTROWNIK 3
 xIn_CentrCloseOK_380A3_C4:= FL_Center1.12 OR (NOT machine.config.festoEn);//2      380A3 - X4		CENTTROWNIK 4
-//xIn_CentrCloseOK_380A3_B42:= FL_Center1.13 OR (NOT machine.config.festoEn);//2
-//xIn_CentrCloseOK_380A3_B51:= FL_Center1.14 OR (NOT machine.config.festoEn);//2
-//xIn_CentrCloseOK_380A3_B52:= FL_Center1.15 OR (NOT machine.config.festoEn);//2
 
 (* ################################################################################################################################ *)
 

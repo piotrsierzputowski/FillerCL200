@@ -43,7 +43,7 @@ END_IF
 10:
 TON_PumpOn (IN:=FALSE , PT:= , Q=> , ET=> );
 IF NOT TON_PumpOn.Q THEN
-	distep_TimeWork:= 0;//20;
+	distep_TimeWork:= 0;
 END_IF
 
 (* ###############################################*)

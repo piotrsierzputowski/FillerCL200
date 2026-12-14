@@ -19,7 +19,6 @@ VAR_GLOBAL
 	package				: OPAK;
 	
 	xPushAxisHomed		: BOOL:= FALSE;
-	//nozzleCount					: INT:= 8;
 	iAdjValvePressureControl			: INT;
 	iTankLevelAnalogComm			: INT;
 	

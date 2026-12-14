@@ -21,6 +21,5 @@ STRUCT
 	MaterialInterlock 	: ARRAY[0..MAX_INTERLOCK_NUM_1] OF BOOL;				
 	EquipmentInterlock 	: PML_EquipmentInterlockBasicType; (*UpStream or downstream status*)
 	RemoteInterface 	: ARRAY[0..4]OF PML_RemoteInterfaceType; (*(Advanced) Upstream or downstream machine*)
-	(* Parameter : ARRAY[0..PARAMETERS_NUM_1]OF PML_ParameterType; *)
 END_STRUCT
 END_TYPE

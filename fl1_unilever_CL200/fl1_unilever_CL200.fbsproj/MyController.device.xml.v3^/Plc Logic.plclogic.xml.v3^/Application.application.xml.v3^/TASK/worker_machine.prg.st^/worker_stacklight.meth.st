@@ -26,7 +26,7 @@ machine.stacklight(
 	state := fl_nState,
 	starved := MachinePackTag.Status.EquipmentInterlock.Starved,
 	blocked := MachinePackTag.Status.EquipmentInterlock.Blocked,
-	lowMaterial := (NOT tankLowLevel) OR xMB_FirstCycle (*Filler1_Command.MaterialInterlock*) (*AND bunkerSensor*));
+	lowMaterial := (NOT tankLowLevel) OR xMB_FirstCycle (*Filler1_Command.MaterialInterlock*) );
 	
 IF machine.param.fl1_production THEN
 	tankLowLevel:= machine.tankVolume.state.tankLowLevel;

@@ -108,7 +108,7 @@ END_IF
 (* ##################################################### *)
 120:
 TON_estopPopup(IN:= TRUE, PT:= T#10S, Q=> , ET=> );
-IF machine.safetyStatus.estopComplete (*AND machine.safetyStatus.doorsComplete*) THEN
+IF machine.safetyStatus.estopComplete  THEN
 	distep_hmiSafetyStat:= 500;	
 ELSIF (machine.state.hmiSafetyStatus.estopStatus = 0) AND (machine.state.hmiSafetyStatus.doorsStatus = 0) AND
 	machine.state.hmiSafetyStatus.traplockStatus.0 AND machine.state.hmiSafetyStatus.traplockStatus.1 AND

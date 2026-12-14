@@ -21,8 +21,6 @@ IF g_b_FirstRun THEN
 	rotatorMachine.rotator12VacumPump.drive.init();
 	rotatorMachine.rotator34VacumPump.drive.init();
 	
-	//rotatorMachine.rotator12VacumPump.drive.writeITH();
-	//rotatorMachine.rotator34VacumPump.drive.writeITH();
 	
 	g_b_FirstRun:= FALSE;
 END_IF

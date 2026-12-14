@@ -25,7 +25,7 @@ CASE stationPML.distep_Starting OF
 		END_IF
 		
 	100:
-		IF rotatorMachine.state.initializationStatus (*AND machine.rotator_packML_u2.state.workState.idle*) THEN
+		IF rotatorMachine.state.initializationStatus  THEN
 			stationPML.distep_Starting := 110;
 		ELSE
 			stationPML.distep_Starting := 5000;

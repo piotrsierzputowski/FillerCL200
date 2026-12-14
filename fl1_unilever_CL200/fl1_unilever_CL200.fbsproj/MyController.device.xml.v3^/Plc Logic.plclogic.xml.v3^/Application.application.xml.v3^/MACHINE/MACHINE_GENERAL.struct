@@ -57,7 +57,6 @@ STRUCT
 	TankBuffer					: TANK;
 	
 	// #############################################################
-	//rotatorVacumPump			: ATV;
 	MovePos_Nozzle				: MOVE_POS;
 	MovePos_C1					: MOVE_POS;
 	MovePos_P1					: MOVE_POS;

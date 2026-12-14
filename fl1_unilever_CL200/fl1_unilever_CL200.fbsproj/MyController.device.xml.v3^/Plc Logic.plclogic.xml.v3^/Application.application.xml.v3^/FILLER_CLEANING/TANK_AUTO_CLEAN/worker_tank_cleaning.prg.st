@@ -51,20 +51,15 @@ END_IF
 
 (* ################################################# *)
 10:
-//machine.nozzlePosCleaning.drive.init ();
 distep_TankAutoCleaning:= 20;
 
 (* ################################################# *)
 20:
-//machine.nozzlePosCleaning.drive.start ();
 distep_TankAutoCleaning:= 30;
 
 (* ################################################# *)
 30:
-//IF machine.nozzlePosCleaning.state.done THEN
 	distep_TankAutoCleaning:= 100;
-//ELSIF machine.nozzlePosCleaning.state.error THEN
-//	distep_TankAutoCleaning:= 1000;	
 IF (NOT xMB_PressureTankAutoClean) THEN
 	distep_TankAutoCleaning:= 1000;	
 ELSIF (NOT machine.state.emergencyDelayed) THEN
@@ -140,28 +135,22 @@ END_IF
 
 (* ################################################# *)
 310:
-//machine.nozzlePosCleaning.drive.back ();
 distep_TankAutoCleaning:= 320;
 
 (* ################################################# *)
 320:
-//IF machine.nozzlePosCleaning.state.doneBack THEN
 	distep_TankAutoCleaning:= 330;	
 IF machine.state.globalAlarm THEN
-//	machine.nozzlePosCleaning.drive.stop ();
 	distep_TankAutoCleaning:= 1000;
 ELSIF machine.state.initializationRunning THEN
-//	machine.nozzlePosCleaning.drive.stop ();
 	distep_TankAutoCleaning:= 1000;
 ELSIF (NOT machine.state.initializationStatus) THEN
-//	machine.nozzlePosCleaning.drive.stop ();
 	distep_TankAutoCleaning:= 1000;
 END_IF
 
 (* ################################################# *)
 330:
 
-//machine.tray.fastStart ();
 distep_TankAutoCleaning:= 1000;
 
 (* ################################################# *)
@@ -176,8 +165,6 @@ machine.sealingCleanValve.fastStop ();
 xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
 xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
 rSetPointPLC_AdjValvePressureControlBuffertank:= INT_TO_REAL (iMin_AdjValvePressureControlBuffertank);
-
-//machine.nozzlePosCleaning.drive.stop();
 
 machine.tankCleaning.drive.stop ();
 distep_TankAutoCleaning:= 0;

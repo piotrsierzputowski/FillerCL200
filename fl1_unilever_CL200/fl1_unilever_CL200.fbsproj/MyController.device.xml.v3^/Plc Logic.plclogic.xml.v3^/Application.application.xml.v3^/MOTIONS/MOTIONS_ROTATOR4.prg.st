@@ -30,10 +30,10 @@ rotatorMachine.rotator4Module.param.maxTorque			:= 5000;
 rotatorMachine.rotator4Module.param.wCTRL_I_max			:= 4500;
 rotatorMachine.rotator4Module.param.wp_diff				:= 1000;
 rotatorMachine.rotator4Module.param.maxMoveTime			:= 10.0;
-rotatorMachine.rotator4Module.param.acc					:= wMB_RotatorAcc*360;// 80000.0;
-rotatorMachine.rotator4Module.param.dcc					:= wMB_RotatorDcc*360;//80000.0;
+rotatorMachine.rotator4Module.param.acc					:= wMB_RotatorAcc*360;
+rotatorMachine.rotator4Module.param.dcc					:= wMB_RotatorDcc*360;
 rotatorMachine.rotator4Module.param.jerk				:= wMB_RotatorJerk*360;
-rotatorMachine.rotator4Module.param.speed				:= wMB_RotatorSpeed;//5000;//wMB_RotatorSpeed/10;// 1000.0;
+rotatorMachine.rotator4Module.param.speed				:= wMB_RotatorSpeed;
 rotatorMachine.rotator4Module.param.rHomePos			:= 0.0;
 rotatorMachine.rotator4Module.param.rTurnPos			:= 1800.0;
 rotatorMachine.rotator4Module.param.delayRotate			:= WORD_TO_REAL (wMB_RotatorDelay)/100;
@@ -65,23 +65,6 @@ rotatorMachine.rotator4Module.drive(
 	state=> rotatorMachine.rotator4Module.state);
 
 (* ############################################################################################################################### *)
-(*
-IF machine.rotator4Module.state.done THEN
-	ETH_Rotator1ToMC_SDI_Out.Done[0]:=TRUE;
-	ETH_Rotator1ToMC_SDI_Out.Done[1]:=TRUE;
-	ETH_Rotator1ToMC_SDI_Out.Done[2]:=TRUE;
-	
-	ETH_Rotator1ToMC_SDI_Out.ProductOk[1]:=machine.rotator4Module.state.productOk;
-END_IF
-
-IF NOT ETH_MCToRotator1_SDI_In.Start[0] THEN
-	ETH_Rotator1ToMC_SDI_Out.Done[0]:=FALSE;
-	ETH_Rotator1ToMC_SDI_Out.Done[1]:=FALSE;
-	ETH_Rotator1ToMC_SDI_Out.Done[2]:=FALSE;
-	
-	ETH_Rotator1ToMC_SDI_Out.ProductOk[1]:=machine.rotator4Module.state.productOk;
-END_IF
-*)
 (* ############################################################################################################################### *)
 (* ############################################################################################################################### *)
 IF rotatorMachine.rotator4Module.state.error THEN
@@ -89,7 +72,6 @@ IF rotatorMachine.rotator4Module.state.error THEN
 	IF 	rotatorMachine.rotator4Module.state.errTimeOut 		THEN xMBErr_Rotator4TimeoutError:= TRUE;	END_IF
 	IF 	rotatorMachine.rotator4Module.state.errMaxTorque	THEN xMBErr_Rotator4TorqueError:= TRUE;		END_IF
 	IF 	rotatorMachine.rotator4Module.state.errVacumSensor	THEN xMBErr_Rotator4VacumSensor:= TRUE;		END_IF
-	//xTempRotator:= FALSE;
 	rotatorMachine.rotator4Module.drive.clrError ();
 END_IF
 

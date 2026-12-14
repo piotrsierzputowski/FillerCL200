@@ -34,17 +34,10 @@ END_VAR
 __IMPLEMENTATION__
 levelValue:= INT_TO_REAL (levelAnalogSignal);
 IF (levelAnalogSignal > 50) THEN
-	//rVolumeMeasureBuffertank_L:= (0.0036 * rVolumeMeasureBuffertank_mA + 17.364)*10;
-	levelValue:= INT_TO_REAL(levelAnalogSignal)/32767*100;//(linearization_a * levelAnalogSignal + linearization_b);
+	levelValue:= INT_TO_REAL(levelAnalogSignal)/32767*100;
 ELSE
 	levelValue:= 0;
 END_IF
-
-//TON_HighLevel(IN:=levelValue > highLevelValue,pt:=T#500MS);
-//TOF_HighLevel(IN:=levelValue > highLevelValue,pt:=T#500MS);
-
-//TON_LowLevel(IN:=levelValue > lowLevelValue,pt:=T#500MS);
-//TOF_LowLevel(IN:=levelValue > lowLevelValue,pt:=T#500MS);
 
 xLevelLow:= levelValue > lowLevelValue;
 xLevelHigh:= levelValue > highLevelValue;

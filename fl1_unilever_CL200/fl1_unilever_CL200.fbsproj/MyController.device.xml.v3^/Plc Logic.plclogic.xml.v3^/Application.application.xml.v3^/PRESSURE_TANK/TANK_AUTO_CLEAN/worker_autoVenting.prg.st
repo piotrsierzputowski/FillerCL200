@@ -50,16 +50,15 @@ machine.fillerAutoVenting.param.deltaLevel			:= 13.0;
 machine.fillerAutoVenting.param.maxTimeWork			:= 60.0;
 
 machine.fillerAutoVenting.param.nozlleOpen			:= WORD_TO_REAL(wMB_AutoVentNozlleOpen) /100;
-machine.fillerAutoVenting.param.nozzleDelay			:=WORD_TO_REAL(wMB_AutoVentRinseOn)/10;//0.2;
+machine.fillerAutoVenting.param.nozzleDelay			:=WORD_TO_REAL(wMB_AutoVentRinseOn)/10;
 machine.fillerAutoVenting.param.rinseOn				:=WORD_TO_REAL(wMB_AutoVentRinseOn)/10;
 machine.fillerAutoVenting.param.rinseOff			:=WORD_TO_REAL(wMB_AutoVentRinseOff)/10;
 machine.fillerAutoVenting.param.finalrinse			:=WORD_TO_REAL(wMB_AutoVentFinalRinse)/10;
 machine.fillerAutoVenting.param.nozzleGroup			:=wMB_AutoVentNozzleGroup;
 machine.fillerAutoVenting.param.testCycles			:=wMB_TestCyclesVenting;
 machine.fillerAutoVenting.param.testCyclesOnly		:=xMBParam_TestCyclesOnlyVenting;
-//WORD_TO_REAL(wMB_AutoVentNozlleDelay) /100;
 machine.fillerAutoVenting.param.cycleRepeat			:= WORD_TO_INT (wMB_AutoVentCycleRepeat);
-machine.fillerAutoVenting.param.ventingDose			:= INT_TO_DWORD(20000);//(wMB_VentingDose);
+machine.fillerAutoVenting.param.ventingDose			:= INT_TO_DWORD(20000);
 machine.fillerAutoVenting.param.ventingByDose		:= TRUE;
 
 machine.fillerAutoVenting.drive(
@@ -110,7 +109,7 @@ CASE distep_AutoVenting OF
 (* ################################################# *)
 0:
 IF xMB_AutoVentingStart THEN
-	distep_AutoVenting:= 25;//10;
+	distep_AutoVenting:= 25;
 END_IF
 
 (* ################################################# *)
@@ -263,7 +262,6 @@ machine.vZ_RinsingCollectorValve.fastStop();
 machine.vJ1_colectorDrainValve.fastStop();
 machine.vJ2_colectorDrainValve.fastStop();
 
-//machine.sealingCleanValve.fastStop ();
 xMB_AutoVentingStart:= FALSE;
 machine.fillerAutoVenting.drive.stop ();
 distep_AutoVenting:= 0;

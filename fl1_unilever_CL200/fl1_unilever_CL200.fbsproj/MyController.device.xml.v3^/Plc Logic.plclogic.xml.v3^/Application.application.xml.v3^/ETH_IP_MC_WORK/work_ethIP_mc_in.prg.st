@@ -19,29 +19,6 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
-(*
-
-	ETH_MCToFl1						: ETH_DATE;	
-
-	ETH_MCToFl1_SDI_In				: ST_SDI_In;
-	ETH_MCToRotator1_SDI_In			: ST_SDI_In;
-	ETH_MCToRotator1_Path1			: BOOL;
-	ETH_MCToRotator1_Path2			: BOOL;
-	ETH_MCToRotator2_SDI_In			: ST_SDI_In;
-	ETH_MCToRotator2_Path1			: BOOL;
-	ETH_MCToRotator2_Path2			: BOOL;	
-	
-	ETH_PackMLToFl1_Cmd 			: ETH_PACKML_CMD;
-	ETH_PackMLToFl1_PDPpackMLState	: PackML_CurrState_Type;
-	ETH_PackMLToFl1_MCpackMLState	: PackML_CurrState_Type;
-	ETH_PackMLToFl1_FL1packMLState	: PackML_CurrState_Type;
-	ETH_PackMLToFl1_FL2packMLState	: PackML_CurrState_Type;
-	ETH_PackMLToFl1_CAP1packMLState	: PackML_CurrState_Type;
-	ETH_PackMLToFl1_CAP2packMLState	: PackML_CurrState_Type;
-	ETH_PackMLToFl1_CDPpackMLState	: PackML_CurrState_Type;
-	ETH_PackMLToFl1_OUTpackMLState	: PackML_CurrState_Type;
-	
-*)
 
 (* ###################################################################################################################### *)
 ETH_MCToFl.work					:= iwEthernetIP_IW0.0;
@@ -79,7 +56,7 @@ ETH_PackMLToFl1_RotCmd.startCmd		:= iwEthernetIP_IW3.6;
 ETH_PackMLToFl1_RotCmd.stopCmd		:= iwEthernetIP_IW3.7; 
 
 (* ######################################################################## *)
-bTempPackMLState:= WORD_TO_BYTE (SHR(iwEthernetIP_IW3,8)); //WORD_TO_BYTE (iwEthernetIP_IW3_1 / 16#FF);
+bTempPackMLState:= WORD_TO_BYTE (SHR(iwEthernetIP_IW3,8));
 ETH_PackMLToFl_PDPpackMLState	:= BYTE_TO_PackML_CurrState (bTempPackMLState);
 
 bTempPackMLState:= WORD_TO_BYTE (iwEthernetIP_IW4);

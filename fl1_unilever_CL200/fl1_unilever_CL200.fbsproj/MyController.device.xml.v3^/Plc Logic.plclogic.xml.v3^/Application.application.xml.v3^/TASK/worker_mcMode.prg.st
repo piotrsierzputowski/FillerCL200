@@ -88,7 +88,6 @@ END_IF
 
 (* ########################################### *)
 20:
-//machine.state.pickPlaceRuning:= TRUE;
 distep_Work_mcMode:= 40;
 
 (* ########################################### *)
@@ -121,10 +120,6 @@ IF machine.state.doneDosing THEN
 		xEnStarved:= FALSE;
 	END_IF
 	distep_Work_mcMode:= 70;
-(*ELSIF (NOT machine.state.startDosing) AND machine.state.active AND  THEN
-	distep_Work_mcMode:= 70;*)
-(*ELSIF (NOT machine.state.readyForFilling) THEN
-	distep_Work_mcMode:= 70;*)
 ELSIF (NOT machine.state.active) THEN
 	IF xEnStarved THEN
 		machine.state.starvedTime:= machine.state.starvedTime + TIME_TO_REAL (fbTimerStarved.ET);
@@ -138,13 +133,6 @@ ELSIF machine.state.globalAlarm OR xMBSt_FillerDemoMode THEN
 	END_IF
 	distep_Work_mcMode:= 5000; 	
 END_IF
-(*IF machine.state.doneDosing THEN
-	distep_Work_mcMode:= 70;
-ELSIF (NOT machine.state.startDosing) THEN
-	distep_Work_mcMode:= 70;	
-ELSIF machine.state.globalAlarm OR xMBSt_FillerDemoMode THEN
-	distep_Work_mcMode:= 5000; 	
-END_IF*)
 
 (* ########################################### *)
 70:

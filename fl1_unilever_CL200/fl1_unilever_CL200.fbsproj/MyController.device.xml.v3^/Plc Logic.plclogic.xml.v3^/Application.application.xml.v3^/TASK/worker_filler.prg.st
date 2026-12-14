@@ -102,12 +102,10 @@ machine.producesCheck(
 	
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-	//R_TRIG_FILLER(CLK:= fillerMachine.fillerModule.state.done, Q=> );
 IF xMBPar_DosingON THEN
 	IF machine.state.transparentMode THEN
 		R_TRIG_FILLER(CLK:= machine.state.startDosing, Q=> );
 	ELSE
-		//R_TRIG_FILLER(CLK:= xOut_FlowDosing, Q=> );
 		R_TRIG_FILLER(CLK:= machine.state.startDosing, Q=> );	
 	END_IF
 	
@@ -187,7 +185,7 @@ fillerMachine.dosingModule.param.externalPump				:= xMB_ExtPompa_ON;
 fillerMachine.dosingModule.param.pumpStartStop				:= xMB_PompaStartStop;
 fillerMachine.dosingModule.param.spillwayCloseCycle			:= xMB_PrzelewCloseCycle;
 fillerMachine.dosingModule.param.spillwayPressureDownEN		:= xSpillwayPressureDownEN;
-fillerMachine.dosingModule.param.maxTimeCylce				:= WORD_TO_REAL(wMB_Plc_DosMaxTimeCycle)/100; //WORD_TO_REAL (wMB_MaxTimeNozzleCycle) / 10;
+fillerMachine.dosingModule.param.maxTimeCylce				:= WORD_TO_REAL(wMB_Plc_DosMaxTimeCycle)/100;
 
 	
 fillerMachine.dosingModule.param.firstDose				:= 0.1;
@@ -208,7 +206,6 @@ fillerMachine.dosingModule.drive(
 	initStatus:= machine.state.initializationStatus, 
 	param:= fillerMachine.dosingModule.param, 
 	inputValve:= machine.inputValve, 
-	//spillway:= machine.spillway, 
 	tray:= machine.tray, 
 	TankBuffer:= machine.TankBuffer, 
 	xSpillwayPressureDownTrig:= xSpillwayPressureDownTrig, 
@@ -294,7 +291,6 @@ fillerMachine.fillerModule.drive (
 	movePos_C1:= machine.MovePos_C1, 
 	MovePos_Nozzle:= machine.MovePos_Nozzle, 
 	tray:= machine.tray, 
-	//spillway:= machine.spillway, 
 	center:= machine.center,
 	dosingModule:= fillerMachine.dosingModule, 
 	pumpDryControl:= machine.pumpDryControl,

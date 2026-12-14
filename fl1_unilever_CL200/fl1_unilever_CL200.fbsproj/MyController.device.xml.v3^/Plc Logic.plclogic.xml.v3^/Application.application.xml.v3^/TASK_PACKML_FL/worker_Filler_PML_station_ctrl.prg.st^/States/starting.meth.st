@@ -46,14 +46,6 @@ CASE stationPML.distep_Starting OF
 		
 	100:
 			stationPML.distep_Starting := 500;
-		(*
-		IF machine.param.fl1_production AND machine.param.fl2_production THEN
-			xMBErr_WorkModeSetFault:= TRUE;	
-			stationPML.distep_Starting := 5000;
-		ELSE
-			stationPML.distep_Starting := 500;
-		END_IF
-		*)
 		
 	500:	
 		IF machine.state.finishProduction THEN

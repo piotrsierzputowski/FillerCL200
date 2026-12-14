@@ -29,8 +29,6 @@ STRUCT
 	fl2_venting						: BOOL;
 	fl2_stop						: BOOL;
 	
-	//fl1_FillingMode					: BOOL;			//  1 - dosing ,  0- cleaning ,
-	//fl2_FillingMode					: BOOL;			//  1 - dosing ,  0- cleaning ,
 		
 	rotator1On						: BOOL;
 	rotator2On						: BOOL;

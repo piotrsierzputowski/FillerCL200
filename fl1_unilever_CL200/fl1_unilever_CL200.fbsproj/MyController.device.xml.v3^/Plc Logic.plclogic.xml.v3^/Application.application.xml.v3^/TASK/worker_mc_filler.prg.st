@@ -81,21 +81,8 @@ IF	machine.watchdog_MC.state.error THEN
 END_IF
 	
 (* ######################################################################################################################### *)
-(*
-machine.watchdog_CAP1.param.timeout:=5*1000;
-machine.watchdog_CAP1.param.watchdog_type:=1;
-machine.watchdog_CAP1.param.watchdog_bool:=ETH_MCToFL1.watchdog;
-machine.watchdog_CAP1(
-	param:=machine.watchdog_CAP1.param);
-
-IF	machine.watchdog_CAP1.state.error THEN
-	xMBErr_CommErrorCAP1:= TRUE;
-END_IF
-*)
 
 (* ######################################################################################################################### *)
-//xMBPar_fillerMCSimulation	:= R40490.0;
-//xMBPar_fillerMCInterface	:= R40490.1;
 xMBRun_fillerMCSimulation			:= R40053.8;
 xMBStop_fillerMCSimulation			:= R40054.8;
 
@@ -137,24 +124,6 @@ ETH_FLToMC_fillerMCSimulation	:= machine.state.pickPlaceMCSimulation;
 ETH_FLToMC_fillerMCInterface	:= machine.state.pickPlaceMCInterface;
 
 (* ######################################################################################################################### *)
-(*
-machine.filler_station.param.xStation			:= 1;
-machine.filler_station.param.udiStationNumber	:= 5;
-machine.filler_station.param.faster				:= TRUE;
-
-machine.filler_station.drive(
-	active:= machine.state.active OR (machine.state.pickPlaceMCInterface AND xMBSt_FillerDemoMode),
-	dosing:= machine.state.pickPlaceMCInterface, 
-	param:= machine.filler_station.param, 
-	state=> machine.filler_station.state, 
-	stationDataInterface:= machine.filler_data_station,
-	readyForPlace:= machine.state.readyForPickPlace, 
-	placeRuning:= machine.state.pickPlaceRuning, 
-	placeDone:= machine.state.pickPlaceDone, 
-	safePlaceZone:= machine.state.safePickPlaceZone,
-	center:= machine.center
-	);
-*)
 	
 (* ######################################################################################################################### *)
 machine.filler_station1.param.xStation			:= 1;
@@ -180,7 +149,6 @@ machine.filler_station1.drive(
 	
 	
 	
-//robi[1].state.gripperClosed:= machine.robi1_station.state.gripperClosed;	
 	
 (* ######################################################################################################################### *)
 machine.filler_mcSim.param.placeMCSimulation	:= machine.state.pickPlaceMCSimulation;

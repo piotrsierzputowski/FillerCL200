@@ -38,16 +38,9 @@ VAR_IN_OUT
 	input 				: PSE_InternalInputDrivePse_Type;
 	output				: PSE_InternalOutputDrivePse_Type;
 	
-	(*
-	paramIdent			: WORD;
-	index				: WORD;
-	valueL				: WORD;
-	valueH				: WORD;				
-	*)
 	
 END_VAR
 VAR
-	//distep_PseMotor				: PseInternalStepDrivePse_enum;	
 	distep_PseMotor				: DINT:= 0;
 		
 	cmd							: PseCmd_Type;	
@@ -156,7 +149,6 @@ state.errorType.GeneralError			:= statusWord.9;
 state.errorType.PositioningError		:= statusWord.10;
 state.errorType.ManualDisplacement		:= statusWord.11;
 state.errorType.IncorrectTargetValue	:= statusWord.12;
-//state.errorType.MotorPowerMissing		:= statusWord.13;
 xMotorPowerMissing						:= statusWord.13;
 state.powerMissing						:= statusWord.13;
 
@@ -186,7 +178,6 @@ state.cmd:= cmd;
 handle_controlWord ();
 handle_statusWord ();
 
-//handle_jog ();
 handle_pseMotor ();
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

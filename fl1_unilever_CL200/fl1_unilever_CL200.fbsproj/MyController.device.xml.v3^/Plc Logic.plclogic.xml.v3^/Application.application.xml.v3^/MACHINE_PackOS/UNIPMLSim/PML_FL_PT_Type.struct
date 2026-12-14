@@ -13,9 +13,6 @@ __METADATA__
 __DECLARATION__
 TYPE PML_FL_PT_Type :
 STRUCT
-		//Command : PMLcType;
-		//Status 	: PMLsType;
-		//Admin 	: PMLaType;
 		Status		: PMLsFiller;
 END_STRUCT
 END_TYPE

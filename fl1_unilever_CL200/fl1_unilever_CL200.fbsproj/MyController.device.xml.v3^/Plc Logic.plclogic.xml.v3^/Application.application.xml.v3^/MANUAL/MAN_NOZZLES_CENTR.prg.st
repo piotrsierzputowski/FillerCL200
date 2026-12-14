@@ -32,16 +32,11 @@ xMBStop_Go_Step_CentrUp			:= R40080.12;
 xMBStop_Go_Step_CentrDown		:= R40080.13;
 
 (* ###################################################################################################################### *)
-IF xMBRun_Go_Step_NozzlesUp (*AND xIn_TrayInSens*) THEN
+IF xMBRun_Go_Step_NozzlesUp  THEN
 	xMBRun_Go_Step_NozzlesUp:= FALSE;
 	xMB_NozzleColision:= FALSE;
 	xNozzle_Man_Cw:= TRUE;
 	R40079:= R40079 AND ( 2#1111_1011_1111_1111);
-(*ELSIF xMBRun_Go_Step_NozzlesUp AND (NOT xIn_TrayInSens) AND (NOT xMB_NozzleColision) THEN
-	xMBRun_Go_Step_NozzlesUp:= FALSE;	
-	xNozzle_Man_Cw:= FALSE;
-	xMB_NozzleColision:= TRUE;
-	R40079:= R40079 AND ( 2#1111_1011_1111_1111);*)
 END_IF
 IF xMBStop_Go_Step_NozzlesUp THEN
 	xMBStop_Go_Step_NozzlesUp:= FALSE;

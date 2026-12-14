@@ -19,7 +19,6 @@ END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################## *)
 
-//machine.vN_ManifoldValve.fastStart ();
 (* ################################################################################################################## *)
 (* ################################################ *)
 CASE distep_WorkAutoFillerTest OF
@@ -35,7 +34,6 @@ END_IF
 
 (* ################################################ *)
 100:
-//xOut_N_ManifoldValve:= TRUE;
 fillerMachine.fillerModule.drive.init ();
 distep_WorkAutoFillerTest:= 110;
 
@@ -47,7 +45,6 @@ distep_WorkAutoFillerTest:= 120;
 (* ################################################ *)
 120:
 IF fillerMachine.fillerModule.state.done THEN
-	//fillerMachine.fillerModule.drive.clrDone ();
 	distep_WorkAutoFillerTest:= 130;	
 ELSIF fillerMachine.fillerModule.state.error THEN
 	distep_WorkAutoFillerTest:= 500;

@@ -40,10 +40,9 @@ END_IF
 
 (* ################################################# *)
 5:
-//vD_tankDirectInput.faststart();
 CIP_Output.CIP_open_drain:= FALSE;
 CIP_output.CIP_blow_request:=TRUE;
-IF CIP_input.CIP_Route_ok AND CIP_input.CIP_BlowReady THEN //AND CIP_input.CIP_Ready THEN
+IF CIP_input.CIP_Route_ok AND CIP_input.CIP_BlowReady THEN
 	distep_FB_NozzlesBlowing:= 10;
 ELSIF NOT(xStartNozzlesBlowing) THEN
 	distep_FB_NozzlesBlowing:= 1000;	
@@ -370,7 +369,7 @@ END_IF
 TON_EmptyingTank(IN:=TRUE,pt:=timWaitAfterEmpting);
 IF TON_EmptyingTank.Q THEN
 	TON_EmptyingTank(IN:=FALSE);
-	distep_FB_NozzlesBlowing:= 400;//1000;
+	distep_FB_NozzlesBlowing:= 400;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
 	distep_FB_NozzlesBlowing:= 2000;
@@ -415,22 +414,6 @@ END_IF
 (* ################################################# *)
 420:
 distep_FB_NozzlesBlowing:= 430;
-(*
-vJ1_colectorDrainValve.fastStop();
-vJ2_colectorDrainValve.fastStop();
-IF vJ1_colectorDrainValve.state.inOK AND vJ2_colectorDrainValve.state.inOK THEN
-	distep_FB_NozzlesBlowing:= 430;
-END_IF
-
-IF (NOT xStartNozzlesBlowing) THEN
-	distep_FB_NozzlesBlowing:= 5000;
-ELSIF NOT CIP_input.CIP_BlowReady THEN
-	distep_prev_step := distep_FB_NozzlesBlowing;
-	distep_FB_NozzlesBlowing:= 2000;
-ELSIF xAlarm THEN
-	distep_FB_NozzlesBlowing:= 5000;
-END_IF	
-*)
 
 (* ################################################# *)
 430:
@@ -475,7 +458,6 @@ END_FOR
 vA_MainInletValve.fastStop ();
 vD_tankDirectInput.fastStop ();
 vF_TankDrainValve.fastStop ();
-//vF1_safetyPumpValve.fastStop ();
 vH_sprayBolls.fastStop ();
 vK_cleaningValve.fastStop();
 vN_ManifoldValve.fastStop();

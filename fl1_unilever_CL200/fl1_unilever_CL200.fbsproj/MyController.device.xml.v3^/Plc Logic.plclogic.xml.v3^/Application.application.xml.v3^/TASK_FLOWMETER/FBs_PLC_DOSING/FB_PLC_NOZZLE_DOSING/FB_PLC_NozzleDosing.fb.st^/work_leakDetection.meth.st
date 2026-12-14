@@ -27,7 +27,6 @@ IF (NOT nozzleValve) AND (NOT dosingCycle) AND param.leakDetectionON AND
 	(volumeMeasureBuffertank > 5) AND (NOT disableLeakDetection) THEN
 	TON_DelayLeakDetection(IN:= FALSE, PT:= , Q=> , ET=> );
 	IF (NOT TON_DelayLeakDetection.Q) THEN
-		//state.cntReset:= FALSE;
 		distep_LeakDetection:= 10;	
 	END_IF
 END_IF
@@ -36,7 +35,6 @@ END_IF
 10:
 TON_DelayLeakDetection(IN:= TRUE, PT:= T#2S, Q=> , ET=> );
 IF TON_DelayLeakDetection.Q THEN
-	//state.cntReset := TRUE;
 	distep_LeakDetection:= 30;
 ELSIF nozzleValve OR xStartDosing OR disableLeakDetection OR (volumeMeasureBuffertank < 4) THEN
 	distep_LeakDetection:= 0;
@@ -74,10 +72,9 @@ IF diDeltaLeak < 0 THEN
 END_IF
 dwDeltaLeak:= DINT_TO_DWORD (diDeltaLeak);
 
-//dwDeltaLeak:= HSCSimFlow.CurrentValue - dwInitLeakValue;
 IF (dwDeltaLeak >= dwLeakFlowLevel) THEN
 	distep_LeakDetection:= 70;
-ELSE//ELSIF nozzleValve OR xStartDosing OR disableLeakDetection THEN
+ELSE
 	distep_LeakDetection:= 30;
 END_IF
 

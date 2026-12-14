@@ -38,9 +38,6 @@ rotatorMachine.conveyorSpeed_m_s	:= machine.conveyorSpeed / 60.0;
 (* ############################################################################################################## *)
 
 (* ############################################################################################################## *)
-(*IF (NOT rotatorMachine.state.emergencyDelayed) THEN
-	rotatorMachine.state.initializationStatus:=	FALSE;
-END_IF*)
 IF rotatorMachine.rotator_packML_u2.state.workState.execute THEN
 	rotatorMachine.state.active:= TRUE;
 END_IF

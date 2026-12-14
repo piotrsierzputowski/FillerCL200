@@ -28,8 +28,6 @@ END_IF
 10:
 IF rDiff > param.rPressureHysteresisLowForUp THEN
 	distep_up := 20;
-(*ELSIF rDiff > 0.01 THEN
-	distep_up := 20;*) 
 ELSIF xMaxPressureExceeded THEN
 	state.xPressureIncreaseValve := FALSE;
 	distep_up:=0;
@@ -43,12 +41,10 @@ END_IF
 timPressureFeedOpen:=param.timAirFeedingValveOpen;
 timPressureFeedClose:=param.timAirFeedingValveClose;
 IF rDiff > 1 THEN
-	timPressureFeedOpen:= param.timAirFeedingValveOpen*30;//*10;
+	timPressureFeedOpen:= param.timAirFeedingValveOpen*30;
 ELSIF rDiff > 0.4 THEN
-	//timPressureFeedOpen:= param.timAirFeedingValveOpen*6;
-	timPressureFeedOpen:= param.timAirFeedingValveOpen*15;//*8;
+	timPressureFeedOpen:= param.timAirFeedingValveOpen*15;
 ELSIF rDiff > 0.1 THEN
-	//timPressureFeedOpen:= param.timAirFeedingValveOpen*3;
 	timPressureFeedOpen:= param.timAirFeedingValveOpen*4;
 ELSIF rDiff > 0.05 THEN
 	timPressureFeedOpen:= param.timAirFeedingValveOpen*3;

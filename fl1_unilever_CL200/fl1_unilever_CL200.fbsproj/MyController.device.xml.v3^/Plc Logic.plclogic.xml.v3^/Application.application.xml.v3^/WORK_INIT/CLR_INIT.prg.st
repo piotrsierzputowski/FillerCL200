@@ -32,7 +32,6 @@ xMB_Odp_Stop			:= FALSE;
 xMB_Odp_Start			:= FALSE;
 
 machine.state.initializationStatus:= FALSE;
-//machine.center.fastStop ();
 machine.state.manualMode:= FALSE;
 
 xMB_NozzleColision			:= FALSE;

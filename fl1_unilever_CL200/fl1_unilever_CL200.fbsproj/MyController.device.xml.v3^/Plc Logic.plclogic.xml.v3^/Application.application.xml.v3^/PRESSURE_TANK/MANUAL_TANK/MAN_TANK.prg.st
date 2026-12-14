@@ -89,14 +89,12 @@ xMBStop_ProductFeedingBuffertank:= R403071.0;
 (* Napelnianie zbiornika w trybie recznym *)
 IF xMBRun_ProductFeedingBuffertank AND (NOT xTank_Zn_PRACA) THEN
 	machine.tankVolume.drive.openInputValve ();
-	//xZn_ProductFeedingBuffertank:= TRUE;
 	R403070:= R403070 AND ( 2#1111_1111_1111_1110);
 ELSIF xMBRun_ProductFeedingBuffertank AND xTank_Zn_PRACA THEN
 	R403070:= R403070 AND ( 2#1111_1111_1111_1110);
 END_IF
 IF xMBStop_ProductFeedingBuffertank THEN
 	machine.tankVolume.drive.closeInputValve ();
-	//xZn_ProductFeedingBuffertank:= FALSE;
 	R403071:= R403071 AND ( 2#1111_1111_1111_1110);
 END_IF
 (* ###################################################################################################################### *)
@@ -179,8 +177,6 @@ END_IF
 (* ###################################################################################################################### *)
 xMBRun_ManDrainValveBuffertank:= R403070.7;
 xMBStop_ManDrainValveBuffertank:= R403071.7;
-
-//xMB_ManDrainValveBuffertank:=  machine.drainManualValve.state.out;
 
 (* ##################################################################################### *)
 

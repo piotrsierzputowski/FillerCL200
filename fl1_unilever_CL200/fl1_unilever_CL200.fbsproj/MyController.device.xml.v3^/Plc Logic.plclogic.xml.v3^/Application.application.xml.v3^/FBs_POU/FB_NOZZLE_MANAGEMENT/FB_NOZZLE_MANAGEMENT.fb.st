@@ -57,21 +57,17 @@ VAR
 	distep_FB_Wr_Ctr_Imax		: DINT:= 0;
 	dwActCTRL_I_max				: DWORD;
 	dwNewCTRL_I_max				: DWORD;
-	//SMC_WrCANParam_Ctrl_Imax	: SMC3_CAN_WriteParameter;
 	TON_Wait_Wr_Ctr_Imax		: TON;
 	
 	distep_FB_Wr_p_diff			: DINT:= 0;
 	dwAct_p_diff				: DWORD;
 	dwNew_p_diff				: DWORD;
-	//SMC_WrCANParam_p_diff		: SMC3_CAN_WriteParameter;
 	TON_Wait_Wr_p_diff			: TON;
 
-	//SMC_RdCANParam_Ctrl_Imax	: SMC3_CAN_ReadParameter;
 	distep_FB_Rd_Ctr_Imax		: DINT:= 0;
 	TON_Wait_Rd_Ctr_Imax		: TON;
 	dwImaxRd					: DWORD;
 	
-	//SMC_RdCANParam_p_diff		: SMC3_CAN_ReadParameter;
 	distep_FB_Rd_p_diff			: DINT:= 0;
 	TON_Wait_Rd_p_diff			: TON;
 	dwPdiffRd					: DWORD;

@@ -61,10 +61,10 @@ rotatorMachine.pseRotatorCamera.param.workPos					:= WORD_TO_REAL (wMB_RotatorCa
 rotatorMachine.pseRotatorCamera.param.speedManual				:= 500;
 rotatorMachine.pseRotatorCamera.param.speedAuto					:= 500;
 rotatorMachine.pseRotatorCamera.param.ratioRotations			:= 1000;
-rotatorMachine.pseRotatorCamera.param.ratioMillimeters			:= 4026; 	//1964;
+rotatorMachine.pseRotatorCamera.param.ratioMillimeters			:= 4026;
 rotatorMachine.pseRotatorCamera.param.direction					:= TRUE;
-rotatorMachine.pseRotatorCamera.param.negMoveLimit				:= -1000;//:= 0; //setup according TO mode (work, homing) AND machine LIMIT;
-rotatorMachine.pseRotatorCamera.param.posMoveLimit				:= 1000;//:= 325;//250; //180; //setup according TO mode (work, homing) AND machine LIMIT;
+rotatorMachine.pseRotatorCamera.param.negMoveLimit				:= -1000;
+rotatorMachine.pseRotatorCamera.param.posMoveLimit				:= 1000;
 
 rotatorMachine.pseRotatorCamera.InSingleMot.StatusWord			:= iwPSE_RotatorAdj_status_word;
 rotatorMachine.pseRotatorCamera.InSingleMot.ActualPosition		:= DWORD_TO_DINT(SHL(WORD_TO_DWORD(iwPSE_RotatorAdj_actual_PosH), 16) OR WORD_TO_DWORD(iwPSE_RotatorAdj_actual_PosL));
@@ -102,17 +102,6 @@ rotatorMachine.pseRotatorCamera.drive(
 	targetPosH:= rotatorMachine.pseRotatorCamera.ethIP.wTargetPosH, 
 	input:= rotatorMachine.pseRotatorCamera.InSingleMot, 
 	output:= rotatorMachine.pseRotatorCamera.OutSingleMot);
-
-(*
-IF machine.pseRotatorCamera.state.error THEN
-	IF 	machine.pseRotatorCamera.state.errorType.MotorPowerMissing  THEN
-		xMBErr_RotatorCamMotorAdjMissPwr:= TRUE;
-	ELSE
-		xMBErr_RotatorCameraMotorAdj:= TRUE;
-	END_IF
-	machine.pseRotatorCamera.drive.clr_Error ();
-END_IF
-*)
 
 
 

@@ -42,9 +42,9 @@ VAR
 	rUpCV :REAL;
 	rDiff	:REAL;
 	
-	rDownKp	:REAL:=2000;//20;
-	rDownTi 	:REAL:=0.1;//10;
-	rDownTd	:REAL:=1;//0.01;
+	rDownKp	:REAL:=2000;
+	rDownTi 	:REAL:=0.1;
+	rDownTd	:REAL:=1;
 	rDownManual :REAL;
 	xDownManual : BOOL;
 	rDownYMin : REAL := 15000;

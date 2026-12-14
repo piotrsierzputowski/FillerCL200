@@ -43,7 +43,6 @@ END_IF
 IF g_b_Zn_MAN_Exit    THEN
 	
 	xMBStop_CENTR:= FALSE;
-	//machine.center.init ();
 	xMBStop_Sep_WY:= FALSE;
 
 	xZnCleaning:= FALSE;
@@ -161,7 +160,6 @@ END_IF;
 
 (* ###################################################################################################################### *)
 (* ###################################### *)
-//g_b_Zn_EN_MAN_WORKS:= machine.state.manualMode AND (NOT machine.state.active);
 g_b_Zn_EN_MAN_WORKS:= (NOT machine.state.active);
 g_b_Zn_EN1_MAN_WORKS:=  (NOT machine.state.active);
 
@@ -196,9 +194,6 @@ xMBStop_CyklDozowStart:= R40058.14;
 (* ###################################### *)
 (* Tryb testowy dozownika  -  start cyklu  *)
 IF ( g_b_Zn_EN1_MAN_WORKS AND xMBRun_CyklDozowStart )THEN
-	(*IF xMB_CyklTestDozownika_EN AND (NOT xMB_FillerTestCycleRunning) THEN
-		xMB_FillerTestCycleRunning:= TRUE;
-	END_IF*)
 	IF (NOT xMB_FillerTestCycleRunning) THEN
 		xMB_FillerTestCycleRunning:= TRUE;
 	END_IF
@@ -313,7 +308,7 @@ xMBRun_CENTR_GD_EN:= R40055.9;
 xMBStop_CENTR_GD_EN:= R40056.9;
 (* ###################################### *)
 (* Centrownik -  obsluga ruchu gora-dol *)
-IF  g_b_Zn_EN_MAN_WORKS AND xMBRun_CENTR_GD_EN (*AND xIn_TrayInSens*) THEN
+IF  g_b_Zn_EN_MAN_WORKS AND xMBRun_CENTR_GD_EN  THEN
 	g_b_Zn_CENTR_EN:= TRUE;
 	xMB_Centr_GD_EN:= TRUE;
 	xMBRun_CENTR_GD_EN:= FALSE;
@@ -394,16 +389,13 @@ IF xMBRun_Disable_SuchoBieg THEN
 	xMBRun_Disable_SuchoBieg:= FALSE;
 	xMB_BlokadaSuchoBieguState:= TRUE;
 	R40059:= R40059 AND ( 2#1111_1101_1111_1111);
-	(*g_b_Zn_SuchoBiegDisable:= TRUE;*)
 END_IF
 
-(*IF ( g_b_Zn_EN1_MAN_WORKS AND xMBStop_Mieszadlo) THEN*)
 IF  xMBStop_Disable_SuchoBieg THEN
 	xMBStop_Disable_SuchoBieg:= FALSE;
 	xMBRun_Disable_SuchoBieg:= FALSE;
 	xMB_BlokadaSuchoBieguState:= FALSE;
 	R40060:= R40060 AND ( 2#1111_1101_1111_1111);
-	(*g_b_Zn_SuchoBiegDisable:= FALSE;*)
 END_IF
 
 IF (NOT g_b_Zn_SuchoBiegDisable) AND xMB_BlokadaSuchoBieguState THEN
@@ -441,12 +433,10 @@ xMBStop_Cleaning:= R40056.12;
 (* ###################################### *)
 (* Mycie *)
 IF xMBRun_Cleaning THEN
-(*IF xMBRun_Cleaning AND (NOT  g_b_IN_SCHO_BIEG_STATE)  THEN*)
 	xMBRun_Cleaning:= FALSE;
 	xMB_Cleaning:= TRUE;
 	xZnCleaning:= TRUE;
 	machine.inputValve.fastStart ();
-	//machine.spillway.fastStart ();
 	R40055:= R40055 AND ( 2#1110_1111_1111_1111);
 END_IF
 
@@ -465,13 +455,11 @@ xMBStop_Odp:= R40056.1;
 (* ###################################### *)
 (* Odpowietrzanie *)
 IF xMBRun_Odp THEN
-(*IF xMBRun_Odp AND (NOT  g_b_IN_SCHO_BIEG_STATE) THEN*)
 	xMBRun_Odp:= FALSE;
 	xMB_Odp_Start:= TRUE;
 	xMB_Odp_Stop:= FALSE;
 	xZnVenting:= TRUE;
 	machine.inputValve.fastStart ();
-	//machine.spillway.fastStart ();
 	R40055:= R40055 AND ( 2#1111_1111_1111_1101);
 END_IF
 
@@ -587,22 +575,6 @@ IF  (g_b_Zn_EN1_MAN_WORKS AND xMBStop_CENTR) THEN
 	machine.center.fastStop ();
 	R40056:= R40056 AND ( 2#1101_1111_1111_1111);
 END_IF;
-
-(*
-(*Wylewki*)
-xMBRun_OpenAllNozzles:=R40081.15;
-xMBRun_CloseAllNozzles:=R40082.15;
-IF (g_b_Zn_EN_MAN_WORKS AND  xMBRun_OpenAllNozzles ) THEN
-	xMBRun_OpenAllNozzles:=FALSE;
-	fillerMachine.modbusMaster.ControlsToCpus.openAllNozzles();
-	R40081:= R40081 AND ( 2#0111_1111_1111_1111);
-END_IF
-IF (g_b_Zn_EN_MAN_WORKS AND  xMBRun_CloseAllNozzles ) THEN
-	xMBRun_CloseAllNozzles:=FALSE;
-	fillerMachine.modbusMaster.ControlsToCpus.closeAllNozzles();
-	R40082:= R40082 AND ( 2#0111_1111_1111_1111);
-END_IF
-*)
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

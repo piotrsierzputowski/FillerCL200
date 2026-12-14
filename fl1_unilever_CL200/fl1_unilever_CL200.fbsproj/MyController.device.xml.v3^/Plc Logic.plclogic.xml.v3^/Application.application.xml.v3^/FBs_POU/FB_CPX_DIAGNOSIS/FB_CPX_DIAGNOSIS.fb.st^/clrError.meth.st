@@ -16,5 +16,4 @@ METHOD clrError : BOOL
 VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
-//i_xAlarmNumber^ := FALSE;
 q_stState.error := FALSE;

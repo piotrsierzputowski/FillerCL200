@@ -17,44 +17,4 @@ VAR_INPUT
 END_VAR
 
 __IMPLEMENTATION__
-(*
-(* ############################################################################################################### *)
-TON_PulseStop(IN:= xOutStoping, PT:= T#1S, Q=> , ET=> );
-IF TON_PulseStop.Q THEN
-	xOutStoping:= FALSE;	
-END_IF
 
-IF xReset THEN
-	xOutUnlock:= FALSE;
-END_IF
-
-(* ############################################################################################################### *)
-(* ############################################################################################################### *)
-CASE distepUnlockDoor OF
-	
-0:
-IF xUnlock AND xActive THEN
-	distepUnlockDoor:= 10;
-ELSIF xUnlock AND ((NOT xActive) OR ((NOT xEstopOK) OR (NOT xGuardOK))) THEN
-	distepUnlockDoor:= 500;
-END_IF
-
-
-10:
-xOutStoping:= TRUE;
-distepUnlockDoor:= 20;
-
-20:
-IF ((NOT xActive) OR ((NOT xEstopOK) OR (NOT xGuardOK))) THEN
-	distepUnlockDoor:= 500;
-ELSIF xReset THEN
-	distepUnlockDoor:= 0; 
-END_IF
-
-500:
-xOutUnlock:= TRUE;
-distepUnlockDoor:= 0;
-
-END_CASE
-(* ############################################################################################################### *)
-*)

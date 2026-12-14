@@ -23,7 +23,6 @@ UABit2_Fl1:=(NOT GVL_UAData_Fl1.UABit2_Fl1);
 
 
 UAVersion_Fl1:= WSTRING_TO_STRING (__POOL.GetTextProperty2("Project")^);
-//UAVersion_Cap2:= 'Test UA string';
 UAName_Fl1:= 'Filler 1 - L12';
 
 projectVer:= __POOL.GetVersion ();

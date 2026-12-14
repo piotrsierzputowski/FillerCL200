@@ -53,7 +53,6 @@ END_IF
 (* ###################################### *)
 30:
 camTCP.Close ();
-//camTCP.ResetResult();
 ui_previousCameraProgram:= -1;
 state.connected:= FALSE;
 

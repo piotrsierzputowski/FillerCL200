@@ -100,31 +100,7 @@ END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(*
-(*iOut_AdjValvePressureControlBuffertank:= WORD_TO_INT (wMB_AdjValvePressureControlBuffertank);*)
-IF xAdjValvePressureControlBuffertank_SteringEN THEN
-	IF xAdjValvePressureControlBuffertank_SteringViaHMI AND (NOT xAdjValvePressureControlBuffertank_SteringViaPLC) THEN
-		iOut_AdjValvePressureControl:= iSetPintHMI_AdjValvePressureControlBuffertank;
-	ELSIF (NOT xAdjValvePressureControlBuffertank_SteringViaHMI) AND xAdjValvePressureControlBuffertank_SteringViaPLC THEN
-		iOut_AdjValvePressureControl:= iSetPintPLC_AdjValvePressureControlBuffertank;
-	ELSE
-		iOut_AdjValvePressureControl:= 0;
-	END_IF
-ELSE
-	iOut_AdjValvePressureControl:= 0;
-END_IF
 
-IF (iOut_AdjValvePressureControl > 15000) THEN
-	xMB_AdjValvePressureControlBuffertank:= TRUE;
-ELSE
-	xMB_AdjValvePressureControlBuffertank:= FALSE;
-END_IF
-
-iOut_AdjValvePressureControlBuffertankNO:=  32767 - iOut_AdjValvePressureControl;
-// 32767
-*)
-
-(*iOut_AdjValvePressureControlBuffertank:= WORD_TO_INT (wMB_AdjValvePressureControlBuffertank);*)
 IF xAdjValvePressureControlBuffertank_SteringEN THEN
 	IF xAdjValvePressureControlBuffertank_SteringViaHMI AND (NOT xAdjValvePressureControlBuffertank_SteringViaPLC) THEN
 		iOut_AdjValvePressureControlBuffertank:= iSetPintHMI_AdjValvePressureControlBuffertank;
@@ -147,40 +123,9 @@ iOut_AdjValvePressureControlBuffertankNO:= iOut_AdjValvePressureControlBuffertan
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(*
-IF xMBStr_START_Rcv THEN
-	xMB_START:= FALSE;
-	xMBStr_START_Rcv:= FALSE;
-	(*R40050:= 0;*)
-	R40050:= R40050 AND ( 2#1111_1111_1111_0111);
-END_IF
-*)
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(*xMB_PWR:= g_b_InA_ESTOP_ACK;*)
-(*
-(* ###################################### *)
-(* Ustawianie znacznika PRACA Enable *)
-IF xMBStr_PLC_EN  THEN
-	xMBStr_PLC_EN:= FALSE;
-	xTank_Zn_PRACA_EN:= TRUE;
-	(*R40050:= 0;*)
-	R40050:= R40050 AND ( 2#1111_1111_1110_1111);
-END_IF;
-
-(* ###################################### *)
-(* Kasowanie znacznika PRACA Enable *)
-IF xMBStr_PLC_DIS  THEN
-	xMBStr_PLC_DIS:= FALSE;
-	xTank_Zn_PRACA_EN:= FALSE;
-	(*R40050:= 0;*)
-	R40050:= R40050 AND ( 2#1111_1111_1101_1111);
-END_IF;
-
-(* ###################################### *)
-
-*)
 (* ###################################################################################################################### *)
 (* Kasowanie okna potwierdzania next step  *)
 xMBStop_ConfirmStepWindow:= R403058.15;
@@ -196,12 +141,12 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 
-FL_Pressure	:= wMB_PressureMeasureBuffertank;//%MW3024;
-FL_Volume	:= wMB_VolumeMeasureBuffertank;//%MW3025;
-FL_Valves1	:= R403042;//%MW3041;
-FL_Nozzles1	:= R46009;//%MW6008;
-FL_Nozzles2	:= R46010;//%MW6009;
-FL_Valves2	:= R403033;//%MW3032;
+FL_Pressure	:= wMB_PressureMeasureBuffertank;
+FL_Volume	:= wMB_VolumeMeasureBuffertank;
+FL_Valves1	:= R403042;
+FL_Nozzles1	:= R46009;
+FL_Nozzles2	:= R46010;
+FL_Valves2	:= R403033;
 FL_cleaningstep		:= machine.state.autocleaning_step;
 FL_connectionCleaning_step	:= DINT_TO_WORD(machine.connectionCleaning.state.distep);
 FL_tank_cleaning_step	:= DINT_TO_WORD(machine.tankCleaning.state.distep);
@@ -247,7 +192,6 @@ wMB_Act_NrCycleStep:= wMB_Act_CycleStep;
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(*g_TIME_CzasCyklu_StepN_Act:= CALC_TIME_TO_END.g_TIME_CzasCyklu_Act;*)
 g_DINT_CzasCyklu_StepN_Act:= TIME_TO_DINT (g_TIME_CzasCyklu_StepN_Act);
 g_WORD_CzasCyklu_StepN_Act:= DINT_TO_WORD (g_DINT_CzasCyklu_StepN_Act/1000);
 wMB_TimeToEndActCycle:= g_WORD_CzasCyklu_StepN_Act;

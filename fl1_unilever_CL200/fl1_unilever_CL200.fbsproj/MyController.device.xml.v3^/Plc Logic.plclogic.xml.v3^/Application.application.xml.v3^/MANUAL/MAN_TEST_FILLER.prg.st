@@ -47,7 +47,7 @@ CASE distep_ManDemoTest OF
 
 (* ################### *)
 0:
-IF (NOT machine.state.active) (*AND machine.state.initializationStatus*) AND xDemoWork THEN
+IF (NOT machine.state.active)  AND xDemoWork THEN
 	distep_ManDemoTest:= 10;	
 END_IF
 

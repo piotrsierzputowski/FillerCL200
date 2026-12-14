@@ -41,8 +41,6 @@ rotatorMachine.rotator1Cam.drive(
 	param:= rotatorMachine.rotator1Cam.param, 
 	state=> rotatorMachine.rotator1Cam.state);	
 
-//xMBSt_CamVerifConnected:= machine.camVerif.state.connected;	
-
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 rotatorMachine.rotator2Cam.param.camType			:= CAM_TYPE._OMRON;

@@ -44,14 +44,9 @@ END_IF
 
 10:
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
-//	machine.vBurkPos[inx].param.workPosition:= 0;
-//	machine.vBurkPos[inx].setPosition ();
 	machine.vBurkPos[inx].closeValve ();	
 END_FOR
 distep_BurkertOffSafety:= 20;
-(*IF machine.safetyStatus.fillerRDY AND (NOT ETH_PDPToFl2_SafetyOff) THEN
-	distep_BurkertOffSafety:= 0;	
-END_IF*)
 
 20:
 IF machine.safetyStatus.fillerRDY AND NOT ETH_PDPToFl_SafetyOff THEN
@@ -114,7 +109,6 @@ IF xMBRun_Bukert1_Setpoint THEN
 	R40065:=R40065 AND (2#1111_1111_1111_1110);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[1].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[1].param.workPosition:=(wMB_Burkert1Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[1])/10.0;
@@ -152,7 +146,6 @@ IF xMBRun_Bukert2_Setpoint THEN
 	R40065:=R40065 AND (2#1111_1111_1111_1101);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[2].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[2].param.workPosition:=(wMB_Burkert2Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[2])/10.0;
@@ -190,7 +183,6 @@ IF xMBRun_Bukert3_Setpoint THEN
 	R40065:=R40065 AND (2#1111_1111_1111_1011);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[3].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[3].param.workPosition:=(wMB_Burkert3Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[3])/10.0;
@@ -228,7 +220,6 @@ IF xMBRun_Bukert4_Setpoint THEN
 	R40065:=R40065 AND (2#1111_1111_1111_0111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[4].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[4].param.workPosition:=(wMB_Burkert4Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[4])/10.0;
@@ -266,7 +257,6 @@ IF xMBRun_Bukert5_Setpoint THEN
 	R40065:=R40065 AND (2#1111_1111_1110_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[5].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[5].param.workPosition:=(wMB_Burkert5Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[5])/10.0;
@@ -304,7 +294,6 @@ IF xMBRun_Bukert6_Setpoint THEN
 	R40065:=R40065 AND (2#1111_1111_1101_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[6].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[6].param.workPosition:=(wMB_Burkert6Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[6])/10.0;
@@ -342,7 +331,6 @@ IF xMBRun_Bukert7_Setpoint THEN
 	R40065:=R40065 AND (2#1111_1111_1011_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[7].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[7].param.workPosition:=(wMB_Burkert7Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[7])/10.0;
@@ -380,7 +368,6 @@ IF xMBRun_Bukert8_Setpoint THEN
 	R40065:=R40065 AND (2#1111_1111_0111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[8].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[8].param.workPosition:=(wMB_Burkert8Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[8])/10.0;
@@ -418,7 +405,6 @@ IF xMBRun_Bukert9_Setpoint THEN
 	R40065:=R40065 AND (2#1111_1110_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[9].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[9].param.workPosition:=(wMB_Burkert9Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[9])/10.0;
@@ -456,7 +442,6 @@ IF xMBRun_Bukert10_Setpoint THEN
 	R40065:=R40065 AND (2#1111_1101_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[10].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[10].param.workPosition:=(wMB_Burkert10Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[10])/10.0;
@@ -494,7 +479,6 @@ IF xMBRun_Bukert11_Setpoint THEN
 	R40065:=R40065 AND (2#1111_1011_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[11].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[11].param.workPosition:=(wMB_Burkert11Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[11])/10.0;
@@ -532,7 +516,6 @@ IF xMBRun_Bukert12_Setpoint THEN
 	R40065:=R40065 AND (2#1111_0111_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[12].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[12].param.workPosition:=(wMB_Burkert12Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[12])/10.0;
@@ -570,7 +553,6 @@ IF xMBRun_Bukert13_Setpoint THEN
 	R40065:=R40065 AND (2#1110_1111_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[13].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[13].param.workPosition:=(wMB_Burkert13Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[13])/10.0;
@@ -608,7 +590,6 @@ IF xMBRun_Bukert14_Setpoint THEN
 	R40065:=R40065 AND (2#1101_1111_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[14].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[14].param.workPosition:=(wMB_Burkert14Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[14])/10.0;
@@ -646,7 +627,6 @@ IF xMBRun_Bukert15_Setpoint THEN
 	R40065:=R40065 AND (2#1011_1111_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[15].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[15].param.workPosition:=(wMB_Burkert15Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[15])/10.0;
@@ -684,7 +664,6 @@ IF xMBRun_Bukert16_Setpoint THEN
 	R40065:=R40065 AND (2#0111_1111_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[16].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[16].param.workPosition:=(wMB_Burkert16Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[16])/10.0;
@@ -723,7 +702,6 @@ IF xMBRun_Bukert17_Setpoint THEN
 	R40066:=R40066 AND (2#1111_1111_1111_1110);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[17].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[17].param.workPosition:=(wMB_Burkert17Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[17])/10.0;
@@ -761,7 +739,6 @@ IF xMBRun_Bukert18_Setpoint THEN
 	R40066:=R40066 AND (2#1111_1111_1111_1101);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[18].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[18].param.workPosition:=(wMB_Burkert18Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[18])/10.0;
@@ -799,7 +776,6 @@ IF xMBRun_Bukert19_Setpoint THEN
 	R40066:=R40066 AND (2#1111_1111_1111_1011);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[19].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[19].param.workPosition:=(wMB_Burkert19Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[19])/10.0;
@@ -837,7 +813,6 @@ IF xMBRun_Bukert20_Setpoint THEN
 	R40066:=R40066 AND (2#1111_1111_1111_0111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[20].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[20].param.workPosition:=(wMB_Burkert20Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[20])/10.0;
@@ -875,7 +850,6 @@ IF xMBRun_Bukert21_Setpoint THEN
 	R40066:=R40066 AND (2#1111_1111_1110_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[21].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[21].param.workPosition:=(wMB_Burkert21Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[21])/10.0;
@@ -913,7 +887,6 @@ IF xMBRun_Bukert22_Setpoint THEN
 	R40066:=R40066 AND (2#1111_1111_1101_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[22].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[22].param.workPosition:=(wMB_Burkert22Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[22])/10.0;
@@ -951,7 +924,6 @@ IF xMBRun_Bukert23_Setpoint THEN
 	R40066:=R40066 AND (2#1111_1111_1011_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[23].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[23].param.workPosition:=(wMB_Burkert23Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[23])/10.0;
@@ -989,7 +961,6 @@ IF xMBRun_Bukert24_Setpoint THEN
 	R40066:=R40066 AND (2#1111_1111_0111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[24].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[24].param.workPosition:=(wMB_Burkert24Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[24])/10.0;
@@ -1027,7 +998,6 @@ IF xMBRun_Bukert25_Setpoint THEN
 	R40066:=R40066 AND (2#1111_1110_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[25].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[25].param.workPosition:=(wMB_Burkert25Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[25])/10.0;
@@ -1065,7 +1035,6 @@ IF xMBRun_Bukert26_Setpoint THEN
 	R40066:=R40066 AND (2#1111_1101_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[26].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[26].param.workPosition:=(wMB_Burkert26Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[26])/10.0;
@@ -1103,7 +1072,6 @@ IF xMBRun_Bukert27_Setpoint THEN
 	R40066:=R40066 AND (2#1111_1011_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[27].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[27].param.workPosition:=(wMB_Burkert27Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[27])/10.0;
@@ -1141,7 +1109,6 @@ IF xMBRun_Bukert28_Setpoint THEN
 	R40066:=R40066 AND (2#1111_0111_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[28].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[28].param.workPosition:=(wMB_Burkert28Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[28])/10.0;
@@ -1179,7 +1146,6 @@ IF xMBRun_Bukert29_Setpoint THEN
 	R40066:=R40066 AND (2#1110_1111_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[29].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[29].param.workPosition:=(wMB_Burkert29Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[29])/10.0;
@@ -1217,7 +1183,6 @@ IF xMBRun_Bukert30_Setpoint THEN
 	R40066:=R40066 AND (2#1101_1111_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[30].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[30].param.workPosition:=(wMB_Burkert30Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[30])/10.0;
@@ -1255,7 +1220,6 @@ IF xMBRun_Bukert31_Setpoint THEN
 	R40066:=R40066 AND (2#1011_1111_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[31].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[31].param.workPosition:=(wMB_Burkert31Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[31])/10.0;
@@ -1293,7 +1257,6 @@ IF xMBRun_Bukert32_Setpoint THEN
 	R40066:=R40066 AND (2#0111_1111_1111_1111);
 END_IF
 
-//machine.vBurkPos1.param.setPosition:=wMB_BurkertSetpoint);
 machine.vBurkPos[32].param.maxTime:=10.0;
 IF machine.safetyStatus.fillerRDY THEN
 	machine.vBurkPos[32].param.workPosition:=(wMB_Burkert32Setpoint+wMB_BurkertAllSetPoint + machine.correctionValves[32])/10.0;
@@ -1358,13 +1321,12 @@ xAllBurkertPosOk:= 	machine.vBurkPos[1].state.posOk AND
 				
 (* ###################################################################################################################### *)
 FOR idx :=1 TO MAX_NR_NOZZLES DO
-	//avgFlow[idx]:=fillerMachine.nozzleDosing[idx].state.rAvgFlowSpeed;
 	avgFlow[idx]:=fillerMachine.nozzleDosing[idx].state.dosingStat[1].rCalcDose/(fillerMachine.arrCycleTime[idx]);
 END_FOR
 
 xMBPar_BurkertCorrection_Enable:=R40171.5;
 
-IF xMBPar_BurkertCorrection_Enable AND xMBPar_DosingON (*AND NOT xMB_AutoVentingStart*) THEN
+IF xMBPar_BurkertCorrection_Enable AND xMBPar_DosingON  THEN
 	R_TRIG_Dosing(CLK:=fillerMachine.dosingModule.state.done);
 	IF R_TRIG_Dosing.Q AND NOT machine.fillerAutoVenting.state.testCyclesRunning THEN
 		machine.CorrectPositions.StartCorrection();
@@ -1397,23 +1359,21 @@ END_IF
 
 rTotalDose := wMB_Plc_TotalDoseL + wMB_Plc_TotalDoseH*16#FFFF;
 
-machine.CorrectPositions.param.deadband:=wMB_PosValveCorrDeadband;//10.0;
-//machine.CorrectPositions.param.dose:=(wMB_Plc_TotalDoseL + wMB_Plc_TotalDoseH*16#FFFF)/10;
+machine.CorrectPositions.param.deadband:=wMB_PosValveCorrDeadband;
 
 IF xMB_AutoVentingStart AND machine.fillerAutoVenting.state.firstNozzleTestCycles THEN
-	machine.CorrectPositions.param.dosingTime:=1000.0/(rTotalDose)*WORD_TO_REAL(wMB_PosValveCorrDosingTime)/10.0;//dosingtime;
+	machine.CorrectPositions.param.dosingTime:=1000.0/(rTotalDose)*WORD_TO_REAL(wMB_PosValveCorrDosingTime)/10.0;
 	machine.CorrectPositions.param.dose:=100.0;
 ELSIF xMB_AutoVentingStart AND NOT machine.fillerAutoVenting.state.firstNozzleTestCycles THEN
-	machine.CorrectPositions.param.dosingTime:=1000.0/(rTotalDose)*WORD_TO_REAL(wMB_PosValveCorrDosingTime)/10.0;//dosingtime;
+	machine.CorrectPositions.param.dosingTime:=1000.0/(rTotalDose)*WORD_TO_REAL(wMB_PosValveCorrDosingTime)/10.0;
 	machine.CorrectPositions.param.dose:=100.0;
 ELSE
-	machine.CorrectPositions.param.dosingTime:=WORD_TO_REAL(wMB_PosValveCorrDosingTime)/10.0;//dosingtime;
+	machine.CorrectPositions.param.dosingTime:=WORD_TO_REAL(wMB_PosValveCorrDosingTime)/10.0;
 machine.CorrectPositions.param.dose:=(wMB_Plc_TotalDoseL + wMB_Plc_TotalDoseH*16#FFFF)/10;
 END_IF
 
-machine.CorrectPositions.param.positionChange:=wMB_PosValveCorrDeltaPos;//0.5;
-machine.CorrectPositions.param.positionChangeProduction:=wMB_PosValveDeltaPosProduction;//0.5;
-//IF (wMB_BurkertAllSetPoint > 500) THEN
+machine.CorrectPositions.param.positionChange:=wMB_PosValveCorrDeltaPos;
+machine.CorrectPositions.param.positionChangeProduction:=wMB_PosValveDeltaPosProduction;
 machine.CorrectPositions.param.minCorr:= 130.0-WORD_TO_REAL(wMB_BurkertAllSetPoint);
 machine.CorrectPositions.param.maxCorr:= 1000.0-WORD_TO_REAL(wMB_BurkertAllSetPoint);
 
@@ -1425,8 +1385,3 @@ machine.CorrectPositions(
 	ProductionMode:= fl_production,
 	SetPositionAll:=xPositionerValvesSetoPositionAll);
 	
-(*xMB_ClearPosCorrection := R40053.2;
-IF xClrCorDosing(*xMB_ClearPosCorrection*) THEN
-	//R40053:= R40053 AND ( 2#1111_1111_1111_1011);
-	machine.CorrectPositions.ClearCorrection();
-END_IF*)

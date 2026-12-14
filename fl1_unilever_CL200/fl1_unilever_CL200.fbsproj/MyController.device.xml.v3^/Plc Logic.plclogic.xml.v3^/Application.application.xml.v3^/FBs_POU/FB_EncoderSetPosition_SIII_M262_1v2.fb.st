@@ -102,7 +102,6 @@ END_IF
 // Function Block Calls 
 IFB_WriteIDN(
 	i_etSVCAccessMode		:= 1, 
-//	i_xExecute				:= , 
 	i_uiTopologicalAddress	:= 1, 
 	i_stSlave				:= ifSlaveAxis, 
 	i_dwParameterIdn		:= dwBuildIDN, 
@@ -337,7 +336,7 @@ CASE uiStep OF
 	END_IF
 
 		
-170:	// return
+170:
 	IF NOT i_xExecute THEN
 		uiStep	:= 10;
 	END_IF

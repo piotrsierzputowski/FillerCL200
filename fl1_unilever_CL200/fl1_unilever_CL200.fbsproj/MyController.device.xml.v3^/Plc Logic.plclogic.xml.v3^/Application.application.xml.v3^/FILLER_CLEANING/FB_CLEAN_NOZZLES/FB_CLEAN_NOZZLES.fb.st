@@ -70,13 +70,13 @@ END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-timWaitAfterEmpting			:= T#5s;//REAL_TO_TIME (param.timeAfterEmptying * 1000);
+timWaitAfterEmpting			:= T#5s;
 timNozzlesOpen				:= REAL_TO_TIME (param.timeNozzlesOpen * 1000);
 timNozzlesDelayClose		:= REAL_TO_TIME (param.timeNozzleDelayClose * 1000);
 timManifoldCleaning			:= REAL_TO_TIME (param.timeManifoldCleaning * 1000);
 
 (* ################################################################################################################################ *)
-state.drain:= vF_TankDrainValve.state.out;// OR machine.vF1_safetyPumpValve.state.out;
+state.drain:= vF_TankDrainValve.state.out;
 state.distep:= distep_FB_NozzlesCleaning;
 (* ################################################################################################################################ *)
 IF xStartNozzlesCleaning THEN

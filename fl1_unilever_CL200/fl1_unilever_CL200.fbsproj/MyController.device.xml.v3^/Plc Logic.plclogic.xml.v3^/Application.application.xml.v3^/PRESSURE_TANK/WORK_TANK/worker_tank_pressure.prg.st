@@ -27,17 +27,13 @@ IF (NOT xMB_AutoCleaning) AND (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_Press
 THEN
 	machine.tankPressure.param.rSetPressure:= WORD_TO_REAL (wMB_SetPointPressureMeasureBuffertank)/100;	
 ELSE
-	//machine.tankPressure.param.rSetPressure:= WORD_TO_REAL (wMB_CleanSetPointPressureMeasureBuffertank)/100;
 	IF xMB_BlowingAutoClean OR machine.nozzlesBlowing.state.running  THEN
 		machine.tankPressure.param.rSetPressure:= WORD_TO_REAL (wMB_BlowingPointPressureMeasureBuffertank)/100;	
 	END_IF
 	IF xMB_EmptyingTankAutoClean OR machine.tankEmpting.state.running THEN
 		machine.tankPressure.param.rSetPressure:= WORD_TO_REAL (wMB_EmptyingPointPressureMeasureBuffertank)/100;
 	END_IF
-(*	IF xMB_InLoopTankCleaning THEN
-		machine.tankPressure.param.rSetPressure:= 0.2;
-	END_IF *)
-	IF xMB_NozzlesAutoClean (*OR  xMB_AutoCleaning*) OR xMB_ConnectionTankAutoClean OR xMB_RefillingTank OR xMB_PressureTankAutoClean OR 
+	IF xMB_NozzlesAutoClean  OR xMB_ConnectionTankAutoClean OR xMB_RefillingTank OR xMB_PressureTankAutoClean OR 
 		machine.connectionCleaning.state.running OR machine.tankCleaning.state.running  OR machine.nozzlesCleaning.state.running	
 	THEN
 		machine.tankPressure.param.rSetPressure:= WORD_TO_REAL (wMB_CleanSetPointPressureMeasureBuffertank)/100;
@@ -51,7 +47,6 @@ ELSE
 	END_IF
 END_IF
 
-//machine.tankPressure.param.rSetPressureClean:= WORD_TO_REAL (wMB_CleanSetPointPressureMeasureBuffertank)/100;
 machine.tankPressure.param.rPressureToleranceForWork 	:= WORD_TO_REAL (wMB_PressureTolerance)/100;
 machine.tankPressure.param.rPressureHysteresisLowForUp 	:= WORD_TO_REAL (wMB_PressureMeasureBuffertank_Hist_Low)/100;
 machine.tankPressure.param.rPressureHysteresisHighForUp := WORD_TO_REAL (wMB_PressureMeasureBuffertank_Hist_High)/100;
@@ -60,7 +55,6 @@ machine.tankPressure.param.timAirFeedingValveClose 		:= WORD_TO_TIME (wMB_TimeOF
 machine.tankPressure.param.rSafetyValue					:= 0.1;			
 
 machine.tankPressure.drive(	
-	//rPressureValue:= (0.0123 * rPressureMeasureBuffertank_mA)/100,
 	rPressureValue:= rPressureMeasureBuffertank_Bar/100,
 	enable:= machine.state.emergencyDelayed,
 	param:= machine.tankPressure.param, 

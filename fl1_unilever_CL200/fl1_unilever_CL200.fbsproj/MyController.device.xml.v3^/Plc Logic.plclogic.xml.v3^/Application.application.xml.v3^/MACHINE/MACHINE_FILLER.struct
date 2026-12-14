@@ -15,7 +15,6 @@ TYPE MACHINE_FILLER :
 STRUCT
 (* ################################################################################## *)
 	// #############################################################
-	//modbusMaster				: ModbusMasterRTU;	
 	analogLevelSensor			: LIQ_LEVEL_SENS;
 	
 	nozzles						: ARRAY [1..MAX_NR_NOZZLES] OF ETH_NOZZLE;

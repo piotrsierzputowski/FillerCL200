@@ -94,14 +94,6 @@ IF state.posOK THEN
 END_IF
 
 (* ###################################################################################################################### *)
-(*IF active THEN
-	setPosTemp.rRealValue:=param.setPosition;
-	outputPosition1:=SHL(BYTE_TO_WORD(setPosTemp.abyte[2]),8) OR BYTE_TO_WORD(setPosTemp.abyte[3]);
-	outputPosition2:=SHL(BYTE_TO_WORD(setPosTemp.abyte[0]),8) OR BYTE_TO_WORD(setPosTemp.abyte[1]);
-ELSE
-	outputPosition1:=0;
-	outputPosition2:=0;
-END_IF*)
 (* ###################################################################################################################### *)
 
 actPosTemp.abyte[1]:=WORD_TO_BYTE(actPosition2);
@@ -165,8 +157,6 @@ CASE di_step_POS_VALVE OF
 
 	100:
 		setPosTemp.rRealValue:=param.workPosition+10;
-		//outputPosition1:=SHL(BYTE_TO_WORD(setPosTemp.abyte[2]),8) OR BYTE_TO_WORD(setPosTemp.abyte[3]);
-		//outputPosition2:=SHL(BYTE_TO_WORD(setPosTemp.abyte[0]),8) OR BYTE_TO_WORD(setPosTemp.abyte[1]);
 		Delay(IN:=FALSE);
 		di_step_POS_VALVE:=110;
 		
@@ -184,8 +174,6 @@ CASE di_step_POS_VALVE OF
 
 	120:
 		setPosTemp.rRealValue:=param.workPosition;
-		//setPosTemp.rRealValue:=param.workPosition;
-		//outputPosition1:=SHL(BYTE_TO_WORD(setPosTemp.abyte[2]),8) OR BYTE_TO_WORD(setPosTemp.abyte[3]);
 		IF state.posOk THEN
 			di_step_POS_VALVE:=0;
 		ELSIF state.posErr THEN
@@ -200,8 +188,6 @@ CASE di_step_POS_VALVE OF
 
 	200:
 		setPosTemp.rRealValue:=100.0;
-		//outputPosition1:=SHL(BYTE_TO_WORD(setPosTemp.abyte[2]),8) OR BYTE_TO_WORD(setPosTemp.abyte[3]);
-		//outputPosition2:=SHL(BYTE_TO_WORD(setPosTemp.abyte[0]),8) OR BYTE_TO_WORD(setPosTemp.abyte[1]);
 		
 		IF state.posOk THEN
 			di_step_POS_VALVE:=0;
@@ -209,12 +195,8 @@ CASE di_step_POS_VALVE OF
 			di_step_POS_VALVE:=0;
 		END_IF
 		
-		//setPosTemp.rRealValue:=100.0;
-		//outputPosition1:=SHL(BYTE_TO_WORD(setPosTemp.abyte[2]),8) OR BYTE_TO_WORD(setPosTemp.abyte[3]);
 	300:
 		setPosTemp.rRealValue:=0.0;
-		//outputPosition1:=SHL(BYTE_TO_WORD(setPosTemp.abyte[2]),8) OR BYTE_TO_WORD(setPosTemp.abyte[3]);
-		//outputPosition2:=SHL(BYTE_TO_WORD(setPosTemp.abyte[0]),8) OR BYTE_TO_WORD(setPosTemp.abyte[1]);
 		
 		IF state.posOk THEN
 			di_step_POS_VALVE:=0;
@@ -225,9 +207,7 @@ CASE di_step_POS_VALVE OF
 (* ###################################################################################################################### *)
 	
 	400:
-		setPosTemp.rRealValue:=param.Dosing_phase1_pos;//param.setPosition;
-		//outputPosition1:=SHL(BYTE_TO_WORD(setPosTemp.abyte[2]),8) OR BYTE_TO_WORD(setPosTemp.abyte[3]);
-		//outputPosition2:=SHL(BYTE_TO_WORD(setPosTemp.abyte[0]),8) OR BYTE_TO_WORD(setPosTemp.abyte[1]);
+		setPosTemp.rRealValue:=param.Dosing_phase1_pos;
 		IF actDose >= param.Dosing_phase1*param.setDose THEN
 			di_step_POS_VALVE:=410;
 		ELSIF NOT xStartDosing THEN
@@ -239,9 +219,7 @@ CASE di_step_POS_VALVE OF
 (* ###################################################################################################################### *)
 
 	410:
-		setPosTemp.rRealValue:=param.Dosing_phase2_pos;//param.setPosition;
-		//outputPosition1:=SHL(BYTE_TO_WORD(setPosTemp.abyte[2]),8) OR BYTE_TO_WORD(setPosTemp.abyte[3]);
-		//outputPosition2:=SHL(BYTE_TO_WORD(setPosTemp.abyte[0]),8) OR BYTE_TO_WORD(setPosTemp.abyte[1]);
+		setPosTemp.rRealValue:=param.Dosing_phase2_pos;
 		IF actDose >= param.Dosing_phase2*param.setDose THEN
 			di_step_POS_VALVE:=420;
 		ELSIF NOT xStartDosing THEN
@@ -250,11 +228,8 @@ CASE di_step_POS_VALVE OF
 			di_step_POS_VALVE:=0;
 		END_IF
 		
-		//setPosTemp.rRealValue:=0.0;
-		//outputPosition1:=SHL(BYTE_TO_WORD(setPosTemp.abyte[2]),8) OR BYTE_TO_WORD(setPosTemp.abyte[3]);
 	420:
-		setPosTemp.rRealValue:=param.Dosing_phase3_pos;//param.setPosition;
-		//outputPosition2:=SHL(BYTE_TO_WORD(setPosTemp.abyte[0]),8) OR BYTE_TO_WORD(setPosTemp.abyte[1]);
+		setPosTemp.rRealValue:=param.Dosing_phase3_pos;
 	
 		IF NOT xStartDosing THEN
 			di_step_POS_VALVE:=0;
@@ -266,8 +241,6 @@ CASE di_step_POS_VALVE OF
 	
 	5000:
 		setPosTemp.rRealValue:=0.0;
-		//outputPosition1:=SHL(BYTE_TO_WORD(setPosTemp.abyte[2]),8) OR BYTE_TO_WORD(setPosTemp.abyte[3]);
-		//outputPosition2:=SHL(BYTE_TO_WORD(setPosTemp.abyte[0]),8) OR BYTE_TO_WORD(setPosTemp.abyte[1]);
 		
 		di_step_POS_VALVE:=0;
 	

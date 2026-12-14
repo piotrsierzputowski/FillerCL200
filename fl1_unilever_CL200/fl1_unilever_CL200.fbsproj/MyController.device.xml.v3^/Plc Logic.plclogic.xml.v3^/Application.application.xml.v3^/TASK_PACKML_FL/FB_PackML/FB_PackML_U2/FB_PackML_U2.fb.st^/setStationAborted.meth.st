@@ -18,7 +18,7 @@ END_VAR
 __IMPLEMENTATION__
 IF NOT state.workState.execute AND NOT state.workState.completing 
 	AND NOT state.workState.holding AND NOT state.workState.stopping 
-	(*AND NOT state.workState.suspending*) AND NOT state.workState.held
+	 AND NOT state.workState.held
 	(*AND NOT state.workState.complete AND NOT state.workState.suspended
 	AND NOT state.workState.unsuspending*) AND NOT state.workState.unholding THEN
 	state.stationAborted := TRUE;

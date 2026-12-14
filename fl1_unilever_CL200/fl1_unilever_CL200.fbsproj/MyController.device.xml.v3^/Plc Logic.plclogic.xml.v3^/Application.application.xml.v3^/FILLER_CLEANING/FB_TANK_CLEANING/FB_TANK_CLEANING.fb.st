@@ -75,7 +75,7 @@ timSprayballBreakDuration	:= REAL_TO_TIME (param.sprayballBreakDuration * 1000);
 timAirReleaseValveDuration	:= REAL_TO_TIME (param.airReleaseValveDuration * 1000);
 
 (* ################################################################################################################################ *)
-state.drain:= vF_TankDrainValve.state.out;// OR vF1_safetyPumpValve.state.out;
+state.drain:= vF_TankDrainValve.state.out;
 state.distep:= distep_FB_TankCleaning;
 (* ################################################################################################################################ *)
 IF xStartTankCleaning THEN

@@ -19,7 +19,6 @@ __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 MAN_WORK_MFILL ();
 
-//MAN_CAGE_CONVEYOR ();
 MAN_NOZZLES_CENTR ();
 MAN_CENTR_POS ();
 MAN_AX_NOZZLES ();

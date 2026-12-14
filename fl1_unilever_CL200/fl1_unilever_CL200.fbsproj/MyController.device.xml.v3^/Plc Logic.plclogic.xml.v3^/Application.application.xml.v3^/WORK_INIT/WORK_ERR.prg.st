@@ -24,7 +24,6 @@ xOut_FlexFastStart		:= FALSE;
 
 xOut_Work				:= FALSE;
 machine.state.active	:= FALSE;
-//machine.center.fastStop ();
 
 (* ###############################################*)
 (* ############################################### *)

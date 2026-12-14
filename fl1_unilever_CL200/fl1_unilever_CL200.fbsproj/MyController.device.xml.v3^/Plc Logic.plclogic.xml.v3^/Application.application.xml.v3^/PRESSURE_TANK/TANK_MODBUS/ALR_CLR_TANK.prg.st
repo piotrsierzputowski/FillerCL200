@@ -14,15 +14,6 @@ __METADATA__
 __DECLARATION__
 PROGRAM ALR_CLR_TANK
 VAR
-(*	
-	a: BOOL;
-	g_b_Err2_CLR_0: BOOL;
-	g_b_Err2_CLR_1: BOOL;
-	g_b_Err2_CLR_2: BOOL;
-	g_b_Err2_CLR_3: BOOL;
-	g_b_Err2_CLR_4: BOOL;
-	g_b_Err2_CLR_5: BOOL;
-*)
 	RTEMP1: WORD;
 	RTEMP1a: WORD;
 END_VAR
@@ -30,7 +21,6 @@ __IMPLEMENTATION__
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
 IF (g_W_Tank_Err0_CLR <>0) THEN
-	(*IF (wErr0_CLR AND 16#FFFF)>0 THEN*)
 	IF (g_W_Tank_Err0_CLR.1) THEN		xTank_MBErr_PLC:= FALSE;								g_W_Tank_Err0_CLR:= g_W_Tank_Err0_CLR AND ( 2#1111_1111_1111_1101);		END_IF
 	IF (g_W_Tank_Err0_CLR.2) THEN		xTank_MBErr_TempOvr:= FALSE;							g_W_Tank_Err0_CLR:= g_W_Tank_Err0_CLR AND ( 2#1111_1111_1111_1011);		END_IF
 	IF (g_W_Tank_Err0_CLR.3) THEN		xTank_MBErr_CzasGrzania:= FALSE;						g_W_Tank_Err0_CLR:= g_W_Tank_Err0_CLR AND ( 2#1111_1111_1111_0111);		END_IF

@@ -20,18 +20,18 @@ VAR
 	R_Trig_TempErr: R_TRIG;
 	
 	
-	iMinAnalogInputValue			: INT;		//:= 20;
-	iChangeShapeAnalogInputValue	: INT;		//:= 15780
+	iMinAnalogInputValue			: INT;
+	iChangeShapeAnalogInputValue	: INT;
 	iMainTankLiquidLevel			: INT;
 	rMainTankLiquidLvlLiter			: REAL;
-	rACoefficientQuadraticFunLow	: REAL;		//:= 0.0000005795226;
-	rBCoefficientQuadraticFunLow	: REAL;		//:= 0.00275471;
-	rCCoefficientQuadraticFunLow	: REAL;		//:= 5.1;
-	rACoefficientQuadraticFunHigh	: REAL;		//:= -0.0000000160833;
-	rBCoefficientQuadraticFunHigh	: REAL;		//:= 0.004816532;
-	rCCoefficientQuadraticFunHigh	: REAL;		//:= -9;
+	rACoefficientQuadraticFunLow	: REAL;
+	rBCoefficientQuadraticFunLow	: REAL;
+	rCCoefficientQuadraticFunLow	: REAL;
+	rACoefficientQuadraticFunHigh	: REAL;
+	rBCoefficientQuadraticFunHigh	: REAL;
+	rCCoefficientQuadraticFunHigh	: REAL;
 	rMainTankLiquidLvl				: REAL;		// %
-	rMAIN_TANK_CAPACITY_LITER		: REAL;		//:= 
+	rMAIN_TANK_CAPACITY_LITER		: REAL;
 	
 END_VAR
 __IMPLEMENTATION__
@@ -44,7 +44,7 @@ ELSE
 	rPressureMeasureBuffertank_mA:= 0;	
 END_IF
 
-rPressureMeasureBuffertank_Bar:= rPressureMeasureBuffertank_mA/32767*1000;//0.02 * rPressureMeasureBuffertank_mA;
+rPressureMeasureBuffertank_Bar:= rPressureMeasureBuffertank_mA/32767*1000;
 wPressureMeasureBuffertank_Bar:= REAL_TO_WORD (rPressureMeasureBuffertank_Bar);
 wMB_PressureMeasureBuffertank:=  wPressureMeasureBuffertank_Bar;
 
@@ -76,11 +76,7 @@ fillerMachine.analogLevelSensor(
 	levelAnalogSignal:=iOut_VolumeMeasureBuffertank,
 	lowLevelValue:=WORD_TO_REAL(wMB_SetPointMIN_VolumeMeasureBuffertank)/10,
 	highLevelValue:=WORD_TO_REAL(wMB_SetPointMAX_VolumeMeasureBuffertank)/10,
-	//linearization_a:=0.01100928788250430000,
-	//linearization_a:= 0.004,
 	linearization_a:= 0.0187,
-	//linearization_b:=5.1988183444
-	//linearization_b:= 17.795
 	linearization_b:= - 13.664);
 
 
@@ -102,42 +98,6 @@ g_W_Act_TankLevelNoScaling:= INT_TO_WORD (iIn_VolumeMeasureBuffertank);
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-(*
-iMinAnalogInputValue			:= 20;
-iChangeShapeAnalogInputValue	:= 15780;
-rACoefficientQuadraticFunLow	:= 0.0000005795226;
-rBCoefficientQuadraticFunLow	:= 0.00275471;
-rCCoefficientQuadraticFunLow	:= 5.1;
-rACoefficientQuadraticFunHigh	:= -0.0000000160833;
-rBCoefficientQuadraticFunHigh	:= 0.004816532;
-rCCoefficientQuadraticFunHigh	:= -9;
-//rMainTankLiquidLvl				: REAL;		// %
-rMAIN_TANK_CAPACITY_LITER		:= 100; 
-
-
-iMainTankLiquidLevel:= iOut_VolumeMeasureBuffertank;
-
-IF iMainTankLiquidLevel < iMinAnalogInputValue THEN
-	rMainTankLiquidLvlLiter := 0;
-ELSIF iMainTankLiquidLevel < iChangeShapeAnalogInputValue THEN
-	//Quadratic function y=ax^2+bx+c
-	rMainTankLiquidLvlLiter := (rACoefficientQuadraticFunLow * iMainTankLiquidLevel * iMainTankLiquidLevel) + 
-	(rBCoefficientQuadraticFunLow * iMainTankLiquidLevel) +	rCCoefficientQuadraticFunLow;
-ELSE
-	//Quadratic function y=ax^2+bx+c
-	rMainTankLiquidLvlLiter:= (rACoefficientQuadraticFunHigh * iMainTankLiquidLevel * iMainTankLiquidLevel) + 
-	(rBCoefficientQuadraticFunHigh * iMainTankLiquidLevel) + rCCoefficientQuadraticFunHigh;
-END_IF;
-//Convert to percent
-rMainTankLiquidLvl := REAL_TO_USINT((rMainTankLiquidLvlLiter/rMAIN_TANK_CAPACITY_LITER)*100);
-
-
-rVolumeMeasureBuffertank_L:= rMainTankLiquidLvlLiter;
-wMB_analogValueVolumeMeasure:=  INT_TO_WORD (iOut_VolumeMeasureBuffertank);
-wVolumeMeasureBuffertank_L:= REAL_TO_WORD (rVolumeMeasureBuffertank_L*10);
-wMB_VolumeMeasureBuffertank:= wVolumeMeasureBuffertank_L;
-g_W_Act_TankLevelNoScaling:= INT_TO_WORD (iIn_VolumeMeasureBuffertank);
-*)
 
 
 (* ######################################################################################### *)
@@ -154,7 +114,6 @@ xMB_AirpressureFeedingBuffertank:= xOut_AirpressureFeedingBuffertank;
 
 (* ######################################################################################### *)
 (* ######################################################################################### *)
-(*xMB_SafetyValve:= g_b_InA_SafetyValve_AL25A001;*)
 
 
 (* ######################################################################################### *)

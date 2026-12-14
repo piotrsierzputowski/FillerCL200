@@ -63,20 +63,16 @@ CASE distep_FB_NozzleClean OF
 
 (* ################################################# *)
 0:
-IF enable AND (NOT extError) AND xStartCleanPos (*AND (NOT cycleEnd)*) THEN
+IF enable AND (NOT extError) AND xStartCleanPos  THEN
 	state.done:= FALSE;
 	state.doneBack:= FALSE;
 	state.runing:= TRUE;
-	//tray.activate ();
-	//center.activate ();
 	sealingCleanValve.activate ();
 	distep_FB_NozzleClean:= 50;
-ELSIF enable AND (NOT extError) AND xStartBack (*AND (NOT cycleEnd)*) THEN
+ELSIF enable AND (NOT extError) AND xStartBack  THEN
 	state.done:= FALSE;
 	state.doneBack:= FALSE;
 	state.runing:= TRUE;
-	//tray.activate ();
-	//center.activate ();
 	sealingCleanValve.activate ();
 	distep_FB_NozzleClean:= 200;
 END_IF
@@ -90,9 +86,7 @@ distep_FB_NozzleClean:= 60;
 
 (* ################################################# *)
 60:
-//IF tray.state.inOK AND trayInSensor THEN
 	MovePos_Nozzle.drive.startMove ();
-//END_IF
 IF MovePos_Nozzle.state.done THEN
 	machine.MovePos_Nozzle.drive.init ();
 	distep_FB_NozzleClean:= 100;
@@ -115,30 +109,17 @@ END_IF
 (* #################################################################################### *)
 (* ################################################# *)
 100:
-(*tray.fastStop ();
-IF (tray.state.inOK AND trayInSensor)  THEN*)
 	distep_FB_NozzleClean:= 110;
-(*ELSIF tray.state.inErr THEN
-	state.err_Tray:= TRUE;
-	distep_FB_NozzleClean:= 5000;
-END_IF*)
 
 (* ################################################# *)
 110:
-(*MovePos_C1.drive.init ();
-MovePos_C1.param.speed:= param.CentrDownSpeed;
-MovePos_C1.param.target:= param.CentrPos_Clean;
-distep_FB_NozzleClean:= 120;*)
 MovePos_P1.drive.init ();
 MovePos_P1.param.speed:= param.NozzlesOutSpeed;
 MovePos_P1.param.target:= param.NozzlesP1Pos_Clean;
 distep_FB_NozzleClean:= 120;
 (* ################################################# *)
 120:
-//IF tray.state.inOK AND trayInSensor THEN
-	//MovePos_C1.drive.startMove ();
 	MovePos_P1.drive.startMove ();
-//END_IF
 IF MovePos_P1.state.done THEN
 	MovePos_P1.drive.init ();
 	distep_FB_NozzleClean:= 130;
@@ -163,9 +144,7 @@ distep_FB_NozzleClean:= 140;
 
 (* ################################################# *)
 140:
-//IF tray.state.inOK AND trayInSensor THEN
 	MovePos_Nozzle.drive.startMove ();
-//END_IF
 IF MovePos_Nozzle.state.done THEN
 	machine.MovePos_Nozzle.drive.init ();
 	distep_FB_NozzleClean:= 150;
@@ -207,7 +186,6 @@ distep_FB_NozzleClean:= 6000;
 200:
 TON_WaitForValve(IN:= FALSE, PT:= , Q=> , ET=> );
 
-//tray.fastStop ();
 sealingCleanValve.fastStop ();
 IF (NOT sealingCleanValve.state.out) AND (NOT TON_WaitForValve.Q) THEN
 	distep_FB_NozzleClean:= 210;	
@@ -229,9 +207,7 @@ distep_FB_NozzleClean:= 310;
 
 (* ################################################# *)
 310:
-//IF tray.state.inOK AND trayInSensor THEN
 	MovePos_Nozzle.drive.startMove ();
-//END_IF
 IF MovePos_Nozzle.state.done THEN
 	machine.MovePos_Nozzle.drive.init ();
 	distep_FB_NozzleClean:= 320;
@@ -253,10 +229,6 @@ END_IF
 
 (* ################################################# *)
 320:
-(*MovePos_C1.drive.init ();
-MovePos_C1.param.speed:= param.CentrUpSpeed;
-MovePos_C1.param.target:= param.CentrPos_Norm;
-distep_FB_NozzleClean:= 330;*)
 MovePos_P1.drive.init ();
 MovePos_P1.param.speed:= param.NozzlesInSpeed;
 MovePos_P1.param.target:= param.NozzlesP1Pos_Norm;
@@ -264,10 +236,7 @@ distep_FB_NozzleClean:= 330;
 
 (* ################################################# *)
 330:
-//IF tray.state.inOK AND trayInSensor THEN
-	//MovePos_C1.drive.startMove ();
 	MovePos_P1.drive.startMove ();
-//END_IF
 IF MovePos_P1.state.done THEN
 	MovePos_P1.drive.init ();
 	distep_FB_NozzleClean:= 340;
@@ -298,8 +267,6 @@ distep_FB_NozzleClean:= 6000;
 state.done:= FALSE;
 state.doneBack:= FALSE;
 state.runing:= FALSE;
-//tray.deactive ();
-//center.deactive ();
 sealingCleanValve.deactive ();
 distep_FB_NozzleClean:= 5010;
 
@@ -315,8 +282,6 @@ distep_FB_NozzleClean:= 0;
 (* ################################################# *)
 6000:
 state.runing:= FALSE;
-//tray.deactive ();
-//center.deactive ();
 sealingCleanValve.deactive ();
 distep_FB_NozzleClean:= 6010;
 

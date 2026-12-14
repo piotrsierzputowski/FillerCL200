@@ -80,9 +80,7 @@ IF (NOT TON_DealyOffValve1.Q) THEN
 END_IF
 
 30:
-//TON_DealyOffValve1(IN:= TRUE, PT:= T#15S, Q=> , ET=> );
 TON_DealyOffValve1(IN:= TRUE, PT:= T#1S, Q=> , ET=> );
-//IF (NOT A10_FillerToPO_RequestLiquid) OR TON_DealyOffValve1.Q THEN
 IF TON_DealyOffValve1.Q THEN	
 	xOut_ProductFeedingBuffertank:= FALSE;
 	distep_FeedingTank2:= 0;
@@ -104,13 +102,10 @@ worker_positioner_valves();
 WORK_TANK_AUTO ();
 
 
-//WORK_VOLUME_BUFFERTANK(START:= , DONE=> , ERR=> );
 WORK_TANK_END_CYCLE ();
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-//WORK_AUTO_CLEAN_TANK_AND_NOZZLES ();
-//WORK_AUTO_CLEAN_ONLY_TANK ();
 MAN_TANK_CLEAN();
 
 (* ###################################################################################################################### *)

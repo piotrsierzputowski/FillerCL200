@@ -20,9 +20,6 @@ VAR_INPUT
 	ifAxisDevice 	: DAL.IF_DeviceAccess;
 END_VAR
 VAR_IN_OUT
-	//AXIS			: SM3_Basic.AXIS_REF_CAN_SM3;
-	//AXIS			: AXIS_REF_SM3;
-	//gripper			: FB_ACTUATOR;	
 END_VAR
 VAR_OUTPUT
 	state			: SERVO_PWR_STATE;
@@ -72,7 +69,6 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 state.distep	:= distep_PwrOn;
-//state.runing	:= state.runCapping OR state.runBack OR state.runOrientation;
 state.error:= FALSE;
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -145,12 +141,8 @@ TON_WaitForComm(IN:= TRUE, PT:= T#10S, Q=> , ET=> );
 MC_PowerOn(Enable := TRUE, Axis := Axis, Status =>, Error =>, ErrorId =>);
 IF MC_PowerOn.Status THEN
 	distep_PwrOn := 70;	
-(*ELSIF Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop THEN
-	distep_PwrOn := 100;*)
 ELSIF TON_WaitForComm.Q THEN
-	//state.errorAxis:= TRUE;
 	distep_PwrOn := 100;
-	//distep_PwrOn := 5000;
 END_IF
 
 (* ###################################################################### *)

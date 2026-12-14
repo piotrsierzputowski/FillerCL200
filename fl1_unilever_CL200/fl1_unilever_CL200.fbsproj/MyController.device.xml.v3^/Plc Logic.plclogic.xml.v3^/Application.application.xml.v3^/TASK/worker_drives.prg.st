@@ -37,7 +37,6 @@ END_IF
 
 
 (* ############################################################################################################## *)
-//worker_feeder ();
 worker_mcMode ();
 
 worker_pump ();
@@ -69,7 +68,6 @@ machine.tray(
 		param:= machine.tray.param, 
 		state=> );
 		
-//xOut_Tray:= machine.tray.state.out;
 
 (* ############################################################################################################## *)
 (* Center *)
@@ -79,7 +77,7 @@ machine.center.param.timStop		:= 0.0;
 machine.center.param.speed			:= 0.0;
 machine.center.param.maxTimeIn		:= 3.0;
 machine.center.param.maxTimeOut		:= 3.0;
-machine.center.param.ctrl			:= xMBPar_KontrCentrClose;//TRUE;
+machine.center.param.ctrl			:= xMBPar_KontrCentrClose;
 machine.center.sens.disable			:= FALSE;
 machine.center.sens.in				:= FALSE;
 
@@ -91,16 +89,12 @@ machine.center(
 		param:= machine.center.param, 
 		state=> );
 
-//xOut_CentringDevice:= machine.center.state.out;
-
 IF machine.center.state.inErr THEN
 	xMBErr_CenterDeviceOpenSensor:= TRUE;
-	//machine.center.init ();
 	
 END_IF
 IF machine.center.state.outErr THEN
 	xMBErr_CenterDeviceCloseSensor:= TRUE;
-	//machine.center.init ();
 	
 END_IF
 

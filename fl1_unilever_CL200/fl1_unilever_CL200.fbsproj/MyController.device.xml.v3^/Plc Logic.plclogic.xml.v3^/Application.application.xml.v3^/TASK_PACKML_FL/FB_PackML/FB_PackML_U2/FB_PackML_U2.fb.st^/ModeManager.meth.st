@@ -42,10 +42,7 @@ IF packMLStatus.UnitModeCurrent = packMLCommand.UnitMode THEN packMLCommand.Unit
 fbUnitModeManager.ExecuteCurrentState ();	
 
 // update the Status tags
-//GVL.Status.StateCurrent := fbUnitModeManager.etStateCurrent;
-//GVL.Status.UnitModeCurrent := fbUnitModeManager.ifUnitModeCurrent.diValue;
 
-//packMLStatus.StateCurrent:= fbUnitModeManager.etStateCurrent;
 packMLStatus.UnitModeCurrent:= fbUnitModeManager.ifUnitModeCurrent.diValue;
 diEnterMode:= fbUnitModeManager.ifUnitModeCurrent.diValue;
 

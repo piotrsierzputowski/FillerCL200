@@ -21,7 +21,6 @@ VAR_INPUT
 	i_sDriveName       		: STRING(INT#150);
 	i_iActualSpeed			: INT;
 	i_uiCurrentRawValue		: UINT;
-	//i_xAlarmNumber			: POINTER TO BOOL;
 	i_iDynamicTextNumber	: INT;
 END_VAR
 VAR_IN_OUT
@@ -142,7 +141,6 @@ IF (NOT i_stParam.config) THEN
 END_IF
 
 
-//ATV320_ITH();
 ATV320_ControlATV();
 ATV320_SetDriveRamp();
 ATV320_CAN_Diagnostic();
@@ -151,8 +149,6 @@ ATV320_TorqueRead();
 ATV320_MotorTorqueErrorCheck ();
 ATV320_ErrorDescription();
 ATV320_SpeedMeasurement();
-//ATV320_I2TM();
-//ATV320_THR();
 
 ATV320_ReadWriteSDO();
 

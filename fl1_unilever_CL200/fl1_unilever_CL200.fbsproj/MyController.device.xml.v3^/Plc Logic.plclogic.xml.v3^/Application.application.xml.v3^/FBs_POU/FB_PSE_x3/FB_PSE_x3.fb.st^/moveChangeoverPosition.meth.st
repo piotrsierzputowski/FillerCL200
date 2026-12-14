@@ -17,7 +17,6 @@ VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
 state.done:= FALSE;
-//clrError ();
 xIntJog_Cw:= FALSE;
 xIntJog_Cww:= FALSE;
 iCntMoveJog:= 0;

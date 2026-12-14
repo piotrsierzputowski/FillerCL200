@@ -80,7 +80,7 @@ timTankEmpting	:= REAL_TO_TIME(param.timeTankEmptying * 1000);
 timAfterEmptying	:= REAL_TO_TIME(param.timeAfterEmptying * 1000);
 
 (* ################################################################################################################################ *)
-state.drain:= vF_TankDrainValve.state.out;// OR machine.vF1_safetyPumpValve.state.out;
+state.drain:= vF_TankDrainValve.state.out;
 state.distep := distep_FB_TankEmptying;
 (* ################################################################################################################################ *)
 IF xTankStartEmptying THEN

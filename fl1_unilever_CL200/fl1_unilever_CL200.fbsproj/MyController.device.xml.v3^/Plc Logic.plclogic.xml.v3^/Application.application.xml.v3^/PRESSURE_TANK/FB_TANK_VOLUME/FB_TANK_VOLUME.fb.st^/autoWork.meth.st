@@ -42,7 +42,6 @@ IF (volumeMeasureBuffertank > param.setPointMAX) AND xTankRunAuto THEN
 END_IF
 
 IF (volumeMeasureBuffertank < param.setPointMIN) AND (NOT xEndCycleMode) AND (NOT xTankRunClean) THEN
-	//DONE:= FALSE;
 	state.done:= FALSE;
 	distep_FB_TankVolume:= 20;
 ELSIF (volumeMeasureBuffertank < param.zeroLevel) AND (NOT xEndCycleMode) AND (NOT xTankRunClean) THEN
@@ -144,10 +143,6 @@ ELSIF xEndCycleMode THEN
 	END_IF
 	state.done:= TRUE;
 	distep_FB_TankVolume:= 40;
-(*ELSIF xZn_MaxTime_Pump_STOP THEN
-	state.outProductFeeding:= FALSE;
-	state.done:= TRUE;
-	distep_FB_TankVolume:= 40;*)
 ELSIF (volumeMeasureBuffertank > param.setPointHIGHHIGH) THEN
 	state.errHighHigh:= TRUE;
 	distep_FB_TankVolume:= 1000;

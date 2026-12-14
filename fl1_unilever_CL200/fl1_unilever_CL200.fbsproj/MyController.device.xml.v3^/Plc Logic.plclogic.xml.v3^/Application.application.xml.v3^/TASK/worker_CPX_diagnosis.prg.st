@@ -19,11 +19,6 @@ VAR
 	xTestCPX		: BOOL := TRUE;
 END_VAR
 __IMPLEMENTATION__
-//IF FL_Out1 <> 0 OR FL_Out2 <> 0 OR FL_Out3 <> 0 OR FL_Out4 <> 0 OR FL_Out5 <> 0 OR FL_Out6 <> 0 OR FL_Out7 <> 0 OR FL_Out8 <> 0 THEN
-//	xTestCPX:=TRUE;
-//ELSE
-//	xTestCPX:=FALSE;
-//END_IF
 
 IP_Add:=CPX_AP_I_EP_RemoteAdapter.IpAddress;
 IP_Address.A:=IP_Add[0];
@@ -33,7 +28,7 @@ IP_Address.D:=IP_Add[3];
 IP_Address.port:=502;
 
 machine.CPX_1.drive(
-	i_xEnable := machine.safetyStatus.fillerRDY,// OR xTestCPX,
+	i_xEnable := machine.safetyStatus.fillerRDY,
 	i_IPAddress := IP_Address,
 	i_pDiagData := ADR(CPX_DiagnosticData),
 	q_stState => ,

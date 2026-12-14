@@ -160,13 +160,11 @@ MC_MoveAbsFB.Jerk			:= param.jerk;
 IF NOT xMoveHome THEN
 	IF xDirectionSwitch THEN
 		MC_MoveAbsFB.Direction		:= PLCO.MC_Direction.PositiveDirection;
-		MC_MoveAbsFB.Position		:= param.rHomePos+param.rTurnPos;//state.actPos+1800.0;//param.rTurnPos;
-		//MC_MoveRelFB.Distance		:= param.distance;
+		MC_MoveAbsFB.Position		:= param.rHomePos+param.rTurnPos;
 		xDirectionSwitch:=FALSE;
 	ELSE 
 		MC_MoveAbsFB.Direction		:= PLCO.MC_Direction.NegativeDirection;
-		MC_MoveAbsFB.Position		:= param.rHomePos;//state.actPos-1800.0;//rHomePos;
-		//MC_MoveAbsFB.Distance		:= -param.distance;
+		MC_MoveAbsFB.Position		:= param.rHomePos;
 		xDirectionSwitch:=TRUE;
 	END_IF
 ELSE
@@ -235,7 +233,6 @@ ELSIF TON_MoveTimeout.Q AND (wMaxCntErr < 3) AND (NOT Axis.etAxisState = DAL.MOI
 	wMaxCntErr:= wMaxCntErr + 1;
 	distep_FB_RotatorModule:= 150;
 ELSIF TON_MoveTimeout.Q AND ((wMaxCntErr >= 3) OR (Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop)) THEN
-	//state.errSensNotFound:= TRUE;
 	distep_FB_RotatorModule:= 2000;
 END_IF
 

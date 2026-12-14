@@ -14,7 +14,6 @@ __METADATA__
 __DECLARATION__
 FUNCTION_BLOCK FB_StationDataInterface
 VAR_INPUT
-	//processData : POINTER TO FB_ProcessData; //Pointer to the ProcessData structure for all carriers. On the Station side set 0;
 	active	: BOOL;
 	dosing	: BOOL;
 	param 	: StationDataInterface_PARAM;
@@ -97,7 +96,6 @@ ELSIF (NOT stationDataInterface.StationIn.Start[0]) AND (NOT stationDataInterfac
 	distep_StationDataInterface:= 500;
 ELSIF (NOT active) THEN
 	setAllProductsNotOk (16);
-	//distep_StationDataInterface:= 500;
 	readyForPlace:= FALSE;
 	stationDataInterface.StationOut.Done[1]:= TRUE;
 	distep_StationDataInterface:= 100;
@@ -110,14 +108,11 @@ IF placeDone THEN
 	stationDataInterface.StationOut.Done[1]:= TRUE;
 	setAllProductsOk (16);		
 	distep_StationDataInterface:= 100;
-(*ELSIF (NOT stationDataInterface.StationIn.Start[0]) AND (NOT stationDataInterface.StationIn.Start[1]) AND (NOT stationDataInterface.StationIn.Start[2]) THEN
-	distep_StationDataInterface:= 500;*)
 ELSIF (NOT placeRuning) AND (NOT placeDone) AND (NOT stationDataInterface.StationIn.Start[0]) AND stationDataInterface.StationIn.Start[1] AND
 		(NOT stationDataInterface.StationIn.Start[2]) THEN
 	distep_StationDataInterface:= 40;	
 ELSIF (NOT active) THEN
 	setAllProductsNotOk (16);
-	//distep_StationDataInterface:= 500;
 	readyForPlace:= FALSE;
 	stationDataInterface.StationOut.Done[1]:= TRUE;
 	distep_StationDataInterface:= 100;
@@ -131,8 +126,6 @@ IF stationDataInterface.StationIn.Start[2] THEN
 	distep_StationDataInterface:= 130;
 ELSIF stationDataInterface.StationIn.Start[0] AND (NOT stationDataInterface.StationIn.Start[1]) AND (NOT stationDataInterface.StationIn.Start[2]) THEN
 	distep_StationDataInterface:= 0;
-(*ELSIF stationDataInterface.StationIn.Start[0] AND stationDataInterface.StationIn.Start[1] AND (NOT stationDataInterface.StationIn.Start[2]) THEN
-	distep_StationDataInterface:= 30;*)
 ELSE	
 	TON_WaitForNextStep(IN:= FALSE, PT:= , Q=> , ET=> );
 END_IF

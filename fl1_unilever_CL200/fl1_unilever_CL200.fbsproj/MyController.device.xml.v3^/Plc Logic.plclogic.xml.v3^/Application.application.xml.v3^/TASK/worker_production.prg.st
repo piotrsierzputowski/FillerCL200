@@ -122,14 +122,6 @@ IF machine.state.pigStart AND (machine.packML_u2.state.workState.stopped OR mach
 	distep_EndPig:= 0;
 END_IF
 
-(*IF xCheckingEndTank THEN
-	IF (rVolumeMeasureBuffertank_L  < machine.state.pigLevel+1) THEN
-		machine.state.completingRequest:= TRUE;
-		xCheckingEndTank:= FALSE;
-		machine.state.pigStart:= FALSE;
-	END_IF	
-END_IF*)
-
 
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
@@ -154,49 +146,10 @@ END_IF*)
 TON_PulseStopExt(IN:= xExtStop, PT:= T#200MS, Q=> , ET=> );
 IF TON_PulseStopExt.Q THEN
 	xExtStop:= FALSE;
-	//ETH_FillerToPDP_StopPulse:= FALSE;
-	//ETH_FillerToCDP_StopPulse:= FALSE;
-	//ETH_FillerToCapper_StopPulse:= FALSE;
 END_IF
 
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-(*
-CASE distep_CheckFinishProduction OF
-
-0:
-IF machine.pushingServo.state.posIn AND machine.state.finishProduction THEN
-	distep_CheckFinishProduction:= 10;	
-END_IF
-
-10:
-IF machine.pushingServo.state.posOut THEN
-	distep_CheckFinishProduction:= 20;
-ELSIF (NOT machine.state.finishProduction) THEN
-	distep_CheckFinishProduction:= 0;
-END_IF
-
-20:
-IF (machine.state.cycleCountAfterFinish >= 3) THEN
-	machine.state.stoping:= TRUE;
-	distep_CheckFinishProduction:= 30;
-ELSE
-	distep_CheckFinishProduction:= 0;	
-END_IF
-
-30:
-IF (NOT machine.state.active) OR (NOT machine.state.stoping) THEN
-	ETH_FillerToPDP_StopPulse:= TRUE;
-	//ETH_FillerToCDP_StopPulse:= TRUE;
-	ETH_FillerToCapper_StopPulse:= TRUE;
-	xExtStop:= TRUE;
-	distep_CheckFinishProduction:= 0;	
-
-END_IF
-	
-
-END_CASE
-*)
 (* ################################################################################################################################ *)
 
 

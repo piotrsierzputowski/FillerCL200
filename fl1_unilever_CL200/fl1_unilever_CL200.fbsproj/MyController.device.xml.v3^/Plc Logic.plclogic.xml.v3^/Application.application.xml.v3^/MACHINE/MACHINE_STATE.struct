@@ -77,10 +77,6 @@ STRUCT
 	cleaningModeNozleDown			: BOOL;
 	
 	
-	//packOS_NozzleDosingCnt			: DINT;
-	//packOS_NozzleSetValue			: ARRAY[1..16] OF DWORD;
-	//packOS_NozzleActValue			: ARRAY[1..16] OF DWORD;
-	//packOS_NozzleOvrValue			: ARRAY[1..16] OF DWORD;
 	
 	
 	capper_CycleStart				: BOOL;
@@ -112,10 +108,7 @@ STRUCT
 	
 	containerEmpty					: BOOL;
 	
-	//dosingStat						: ARRAY [1..10, 1..16] OF NOZZLE_STAT;
 	
-	//nozzleTmpSetValue				: ARRAY[1..8] OF DWORD;
-	//nozzleSetValue					: ARRAY[1..8] OF REAL;
 	
 	
 	readyForPickPlace				: BOOL;

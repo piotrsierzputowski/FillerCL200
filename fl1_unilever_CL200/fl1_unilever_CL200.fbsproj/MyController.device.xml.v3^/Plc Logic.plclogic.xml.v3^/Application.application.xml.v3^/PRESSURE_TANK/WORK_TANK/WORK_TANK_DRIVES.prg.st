@@ -78,7 +78,6 @@ machine.productFeedingValve(
 	state=> );
 	
 	
-//xOut_ProductFeedingBuffertank:= productFeedingValve.state.out;
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 CASE distep_InletValveStering  OF
@@ -97,7 +96,6 @@ END_IF
 (* ############################################# *)
 1000:
 machine.state.tankRefillProductionMode:= TRUE;
-//machine.vO_cleaningInLoopValve1.fastStart ();
 distep_InletValveStering:= 1010;
 
 (* ############################################# *)
@@ -117,7 +115,6 @@ END_IF
 1020:
 machine.state.tankRefillProductionMode:= FALSE;
 machine.vA_MainInletValve.fastStop ();
-//machine.vO_cleaningInLoopValve1.fastStop ();	
 distep_InletValveStering:= 0;
 
 
@@ -125,7 +122,7 @@ distep_InletValveStering:= 0;
 (* ############################################# *)
 2000:
 machine.state.tankRefillProductionMode:= TRUE;
-IF xOut_ProductFeedingBuffertank (*OR machine.tankVolume.state.outSprayBall*) THEN
+IF xOut_ProductFeedingBuffertank  THEN
 	distep_InletValveStering:= 2010;	
 END_IF 	
 	
@@ -168,7 +165,6 @@ END_IF
 
 (* ############################################# *)
 2030:
-//machine.vO_cleaningInLoopValve1.fastStop ();
 machine.vA_MainInletValve.fastStop (); 	
 machine.state.tankRefillProductionMode:= FALSE;
 distep_InletValveStering:= 0;
@@ -296,7 +292,7 @@ END_IF
 (* ###################################################################################################################### *)
 IF (NOT xMBParam_CleaningParamLatch) THEN
 	machine.connectionCleaning.param.timeAfterEmptying				:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
-	machine.connectionCleaning.param.setTankLvlMax					:= wMB_SetPointMAX_CLEAN_VolumeMeasureBuffertank/10;//rSetPointMAX_VolumeMeasureBuffertank/10;
+	machine.connectionCleaning.param.setTankLvlMax					:= wMB_SetPointMAX_CLEAN_VolumeMeasureBuffertank/10;
 	machine.connectionCleaning.param.setTankLvlMin					:= wMB_SetPointMIN_CLEAN_VolumeMeasureBuffertank/10;
 	machine.connectionCleaning.param.inletDrainCleaningDuration		:= WORD_TO_REAL(wMB_TankClean_InletValveCleaningTime);
 	machine.connectionCleaning.param.mainInletValveCleaningDuration :=WORD_TO_REAL(wMB_TankDrainTime);
@@ -319,7 +315,6 @@ machine.connectionCleaning.drive(
 	vA_MainInletValve:= machine.vA_MainInletValve,
 	vD_tankInletDrain:= machine.vD_inletDrainValve,	
 	vF_TankDrainValve:= machine.vF_TankDrainValve,
-	//vE_inletDrainValve:= machine.vD_inletDrainValve,
 	vH_sprayBolls:= machine.vH_sprayBollsValve,
 	vJ1_colectorDrainValve:= machine.vJ1_colectorDrainValve,
 	vJ2_colectorDrainValve:= machine.vJ2_colectorDrainValve,
@@ -343,7 +338,7 @@ IF (NOT xMBParam_CleaningParamLatch) THEN
 	machine.tankCleaning.param.sprayballBreakDuration		:= WORD_TO_REAL(wMB_TankClean_SprayballCleanIdleTime);
 	machine.tankCleaning.param.nrSprayballCycles			:= WORD_TO_INT (wMB_TankClean_SprayballCleanRepeat);
 	machine.tankCleaning.param.setTankLvlMax				:= wMB_SetPointMAX_CLEAN_VolumeMeasureBuffertank/10;
-	machine.tankCleaning.param.setTankLvlMin				:= wMB_SetPointMIN_CLEAN_VolumeMeasureBuffertank/10;//rSetPointMIN_VolumeMeasureBuffertank;
+	machine.tankCleaning.param.setTankLvlMin				:= wMB_SetPointMIN_CLEAN_VolumeMeasureBuffertank/10;
 ELSE
 	machine.tankCleaning.param.timeAfterEmptying			:= machine.param.cleaning_param.tankCleaning_timeAfterEmptying;
 	machine.tankCleaning.param.sprayballDuration			:= machine.param.cleaning_param.tankCleaning_sprayballDuration;
@@ -388,8 +383,8 @@ IF (NOT xMBParam_CleaningParamLatch) THEN
 	machine.nozzlesCleaning.param.timeNozzlesOpen		:= WORD_TO_REAL(wMB_NozzleCleanTime);
 	machine.nozzlesCleaning.param.timeNozzleDelayClose	:= 0.5;
 	machine.nozzlesCleaning.param.timeManifoldCleaning	:= WORD_TO_REAL(wMB_ManifoldCleaningTime);
-	machine.nozzlesCleaning.param.setTankLvlMax			:= wMB_SetPointMAX_CLEAN_VolumeMeasureBuffertank/10;//rSetPointMAX_VolumeMeasureBuffertank;
-	machine.nozzlesCleaning.param.setTankLvlMin			:= wMB_SetPointMIN_CLEAN_VolumeMeasureBuffertank/10;//rSetPointMIN_VolumeMeasureBuffertank;
+	machine.nozzlesCleaning.param.setTankLvlMax			:= wMB_SetPointMAX_CLEAN_VolumeMeasureBuffertank/10;
+	machine.nozzlesCleaning.param.setTankLvlMin			:= wMB_SetPointMIN_CLEAN_VolumeMeasureBuffertank/10;
 	machine.nozzlesCleaning.param.CleaningNozzlesGroup	:= wMB_NozzleCleanGroup;
 ELSE
 	machine.nozzlesCleaning.param.timeAfterEmptying		:= machine.param.cleaning_param.nozzlesCleaning_timeAfterEmptying;

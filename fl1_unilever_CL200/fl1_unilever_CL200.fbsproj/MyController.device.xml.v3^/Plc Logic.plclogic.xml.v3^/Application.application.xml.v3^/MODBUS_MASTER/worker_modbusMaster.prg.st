@@ -57,7 +57,6 @@ xMBStr_Clr_CPUCommErr:=R40051.13;
 IF xMBStr_Clr_CPUCommErr THEN
 	xMBStr_Clr_CPUCommErr:=FALSE;
 	xMB_NoCommWithCPU:=FALSE;
-	//fillerMachine.modbusMaster.clearError();
 	R40051:= R40051 AND ( 2#1101_1111_1111_1111);
 END_IF
 

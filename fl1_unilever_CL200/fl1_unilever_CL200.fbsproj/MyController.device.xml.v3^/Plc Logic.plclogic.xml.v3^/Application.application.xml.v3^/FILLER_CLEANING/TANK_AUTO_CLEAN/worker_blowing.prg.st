@@ -101,33 +101,9 @@ END_IF
 (* ################################################# *)
 120:
 machine.nozzlesBlowing.drive.stop();
-distep_NozzleBlowing:= 300;//200;
+distep_NozzleBlowing:= 300;
 
 (* ################################################# *)
-(*200:
-machine.pumpBlowing.drive.startBlowing ();
-IF machine.pumpBlowing.state.running THEN
-	distep_NozzleBlowing:= 210;
-ELSIF (NOT xMB_BlowingAutoClean) THEN
-	distep_NozzleBlowing:= 1000;
-ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_NozzleBlowing:= 1000;
-ELSIF machine.state.globalAlarm THEN
- 	distep_NozzleBlowing:= 1000;	
-END_IF
-
-(* ################################################# *)
-210:
-IF machine.pumpBlowing.state.done THEN
-	distep_NozzleBlowing:= 300;
-ELSIF (NOT xMB_BlowingAutoClean) THEN
-	distep_NozzleBlowing:= 1000;
-ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_NozzleBlowing:= 1000;
-ELSIF machine.state.globalAlarm THEN
- 	distep_NozzleBlowing:= 1000;	
-END_IF
-*)
 (* ################################################# *)
 300:
 machine.sealingCleanValve.fastStop ();
@@ -157,7 +133,6 @@ END_IF
 
 (* ################################################# *)
 330:
-//machine.tray.fastStart ();
 distep_NozzleBlowing:= 1000;
 
 (* ################################################# *)

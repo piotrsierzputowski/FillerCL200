@@ -16,5 +16,4 @@ METHOD closeInputValve
 VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
-//state.outProductFeeding:= FALSE;
 prodFeeding.fastStop ();

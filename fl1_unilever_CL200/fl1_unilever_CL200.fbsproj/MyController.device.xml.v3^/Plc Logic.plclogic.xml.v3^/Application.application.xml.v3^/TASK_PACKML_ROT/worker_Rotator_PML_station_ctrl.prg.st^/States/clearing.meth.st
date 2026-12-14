@@ -26,8 +26,6 @@ CASE stationPML.distep_Clearing OF
 			rotatorMachine.rotator12VacumPump.drive.init();
 			rotatorMachine.rotator34VacumPump.drive.init();
 			
-			//rotatorMachine.rotator12VacumPump.drive.writeITH();
-			//rotatorMachine.rotator34VacumPump.drive.writeITH();
 			IF machine.safetyStatus.multicarrierRDY THEN
 				stationPML.distep_Clearing := 10;
 			ELSE

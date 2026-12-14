@@ -19,9 +19,7 @@ VAR_INPUT
 	param 		: MCSimulate_PARAM;
 END_VAR
 VAR_IN_OUT
-	//dataInterface			: ST_DataInterface;
 	dataInterface			: ST_StationDataInterface;
-	//stationDataInterface 	: ST_StationDataInterface;
 	readyForPlace			: BOOL;
 	placeRuning				: BOOL;
 	placeDone				: BOOL;

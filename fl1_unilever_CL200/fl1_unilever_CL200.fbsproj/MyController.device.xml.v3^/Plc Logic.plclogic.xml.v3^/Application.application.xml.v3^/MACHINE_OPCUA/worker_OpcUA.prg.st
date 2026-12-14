@@ -45,12 +45,6 @@ opcUA_machine.outChangeOver		:= ETH_PackMLToFl_outChangeOver;
 opcUA_machine.completingState	:= ETH_PackMLToFl_completingState;
 opcUA_machine.completeState		:= ETH_PackMLToFl_completeState;
 
-(*
-opcUA_machine.changeOverRequest	:= ETH_PackMLToFl1_pdpChangeOver OR ETH_PackMLToFl1_mcChangeOver OR ETH_PackMLToFl1_flChangeOver OR
-									ETH_PackMLToFl1_capChangeOver OR ETH_PackMLToFl1_cdpChangeOver OR ETH_PackMLToFl1_outChangeOver;
-opcUA_machine.CIPRequest		:= ETH_PackMLToFl1_flChangeOver;
-*)
-
 
 opcUA_machine.PDP_PackMLMode	:= machine.packML_u2.state.workMode;
 opcUA_machine.MC_PackMLMode		:= machine.packML_u2.state.workMode;

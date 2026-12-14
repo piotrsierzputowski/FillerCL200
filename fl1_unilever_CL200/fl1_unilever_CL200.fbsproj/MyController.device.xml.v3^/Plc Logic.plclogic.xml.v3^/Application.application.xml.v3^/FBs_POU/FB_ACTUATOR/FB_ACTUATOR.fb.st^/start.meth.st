@@ -21,8 +21,6 @@ xStart:= TRUE;
 
 xCheckingIn:= FALSE;
 xCheckingOUT:= TRUE;
-//TON_In(IN:= FALSE, PT:= , Q=> , ET=> );
-//TON_Out(IN:= FALSE, PT:= , Q=> , ET=> );
 timCheckIn:= timeIn + timOff;
 timCheckOut:= timeOut + timOn;
 

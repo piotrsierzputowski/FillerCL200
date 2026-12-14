@@ -14,8 +14,6 @@ __METADATA__
 __DECLARATION__
 PROGRAM MB_ParamTank
 VAR
-	(*wMB_SetPointMIN_VolumeMeasureBuffertank: WORD;
-	wMB_SetPointMAX_VolumeMeasureBuffertank: WORD;*)
 END_VAR
 __IMPLEMENTATION__
 ;
@@ -43,16 +41,13 @@ rVolumeMeasureBuffertank_Hist_Low:= WORD_TO_REAL (wMB_PressureMeasureBuffertank_
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-//iTankZeroLevel:= 23;
 iTankZeroLevel:= 10;
 (* 0 - 100 % *)
 (*wMB_AdjValvePressureControlBuffertank*)
-iMax_AdjValvePressureControlBuffertank:= 32767;//15000;// 32000;//11000;//30000;
-iMin_AdjValvePressureControlBuffertank:= 0;// 4000;
-//iOffset_AdjValvePressureControlBuffertank:= 5000;
-iOffset_AdjValvePressureControlBuffertank:= 7500;//22500;//7500;
-//i50_AdjValvePressureControlBuffertank:= 25000;
-i50_AdjValvePressureControlBuffertank:= 32767;//15000;
+iMax_AdjValvePressureControlBuffertank:= 32767;
+iMin_AdjValvePressureControlBuffertank:= 0;
+iOffset_AdjValvePressureControlBuffertank:= 7500;
+i50_AdjValvePressureControlBuffertank:= 32767;
 IF (wMB_AdjValvePressureControlBuffertank > 100) THEN
 	iSetPointProcent_AdjValvePressureControlBuffertank:= WORD_TO_INT (100);
 ELSE

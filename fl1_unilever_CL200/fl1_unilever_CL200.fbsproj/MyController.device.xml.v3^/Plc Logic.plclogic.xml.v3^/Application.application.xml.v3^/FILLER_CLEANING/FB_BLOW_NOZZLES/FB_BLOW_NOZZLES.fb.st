@@ -25,7 +25,6 @@ VAR_IN_OUT
 	vA_MainInletValve			: FB_ACTUATOR;
 	vD_tankDirectInput		: FB_ACTUATOR;	
 	vF_TankDrainValve		: FB_ACTUATOR;
-	//vF1_safetyPumpValve		: FB_ACTUATOR;
 	vH_sprayBolls			: FB_ACTUATOR;
 	vJ1_colectorDrainValve	: FB_ACTUATOR;
 	vJ2_colectorDrainValve	: FB_ACTUATOR;
@@ -80,7 +79,7 @@ timTankBlowClose			:= REAL_TO_TIME (param.timeTankBlowClose * 1000);
 timManifoldBlow				:= REAL_TO_TIME (param.timeManifoldBlow * 1000);
 
 (* ################################################################################################################################ *)
-state.drain:= vF_TankDrainValve.state.out;// OR vF1_safetyPumpValve.state.out;
+state.drain:= vF_TankDrainValve.state.out;
 state.distep:= distep_FB_NozzlesBlowing;
 (* ################################################################################################################################ *)
 IF xStartNozzlesBlowing THEN

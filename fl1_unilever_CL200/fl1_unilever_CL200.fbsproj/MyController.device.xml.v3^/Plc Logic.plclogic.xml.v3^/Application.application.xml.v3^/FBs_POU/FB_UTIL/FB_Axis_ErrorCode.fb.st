@@ -49,7 +49,6 @@ errorString := concat(errorString,' ');
 errorString := concat(errorString,';');
 
 IF xAlarm THEN
-//IF (lastErrorCode <> wErrorCode AND wErrorCode <> 0) OR (lastPowerStatus <> wDriveStatus.15 AND NOT (wDriveStatus.15)) THEN
 	error:=TRUE;
 ELSE
 	error:=FALSE;

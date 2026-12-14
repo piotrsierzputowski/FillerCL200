@@ -17,8 +17,6 @@ STRUCT
 	done				: BOOL;
 	drain				: BOOL;
 
-	//tankEmpty			: BOOL;
-	
 	distep				: DINT;
 	
 END_STRUCT
