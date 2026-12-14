@@ -15,7 +15,6 @@ __DECLARATION__
 PROGRAM MB_PARAM_MFill
 VAR
 	g_REAL_TrnOpakSpeed: REAL;
-	g_REAL_TIME_CzasWON: REAL;
 
 	g_REAL_TRN_SPEED_m_s: REAL;
 	g_REAL_TIME_START_SEP_KONTR: REAL;
@@ -28,7 +27,6 @@ VAR
 	g_REAL_TIME_START_SEP_WY_NAL: REAL;
 	g_TIME_START_SEP_NAL_BEZ_CZ_WY: TIME;
 
-	rMax_Czas_Pracy_Pompy_Zewn: REAL;
 	rMax_Czas_Poz_Wyl: REAL;
 	rMax_Czas_Cyklu_Wyl: REAL;
 	g_R_CzasKontrSuchobieguON: REAL;

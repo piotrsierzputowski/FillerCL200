@@ -14,8 +14,6 @@ __METADATA__
 __DECLARATION__
 PROGRAM MAN_INIT
 VAR
-	TON_CzasWsuwaniaRyn: TON;
-	TON_WaitForInitSilSzuf: TON;
 	TON_WaitForRynWys: TON;
 	
 	g_b_HomeDone: BOOL;

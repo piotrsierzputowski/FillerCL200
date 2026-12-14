@@ -14,7 +14,6 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_filler
 VAR
-	g_b_Zn_OtwarciePrzelewuPAUZA	: BOOL;
 	TON_SpillwayDown				: TON;
 	
 	

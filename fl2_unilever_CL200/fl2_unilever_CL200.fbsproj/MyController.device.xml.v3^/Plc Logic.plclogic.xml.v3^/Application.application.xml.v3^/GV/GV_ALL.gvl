@@ -61,13 +61,11 @@ distep_DRV_Stop				: DINT:= 0;
 
 distep_WorkTrybTestowyDozow	: DINT:= 0;
 
-distep_ManMyciePompy		: DINT:= 0;
 
 (* ########################################################################################################## *)
 (* ########################################################################################################## *)
 (* ###############################################*)
 (* Transporter liniowy *)
-g_TIME_CzasKoniecCyklu		: TIME;
 TON_FinishCycle	: TON;
 	
 (* ###############################################*)
@@ -83,8 +81,6 @@ g_b_Zn_CENTR_EN				: BOOL;
 g_b_Zn_WYL_GD_EN			: BOOL:= FALSE;
 
 g_b_Zn_PRACA_EN				: BOOL;
-g_b_Zn_CYKL_END_STOP		: BOOL;
-g_b_Zn_FirstCykl			: BOOL;
 xZn_FLEX_WORK				: BOOL;
 
 g_b_Zn_OVR_MFILL			: BOOL;
@@ -95,7 +91,6 @@ g_b_Zn_SuchoBiegDisable		: BOOL;
 
 g_W_Wydajnosc				: WORD;
 
-g_b_Zn_FLEX_WORK			: BOOL;
 (* ###############################################*)
 (* ###############################################*)
 (* ###############################################*)

@@ -16,11 +16,8 @@ PROGRAM WORK_TST_DOZ
 VAR
 	TON_WaitForEZ_IN_ON: TON;
 	TON_WaitForFlowMeterSTART: TON;
-	TON_WaitForRynienka_OFF: TON;
 	g_b_DOZ_Trwa: BOOL;
 	g_b_CycleDozON: BOOL;
-	TON_CzasCykluDoz: TON;
-	g_b_CycleDozKoniec: BOOL;
 	
 	aww: INT;
 END_VAR

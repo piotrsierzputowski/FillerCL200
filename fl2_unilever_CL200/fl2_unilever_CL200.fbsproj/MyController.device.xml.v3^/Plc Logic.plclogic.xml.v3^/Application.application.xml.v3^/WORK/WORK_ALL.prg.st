@@ -14,9 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM WORK_ALL
 VAR
-	g_INT_Temp_Pos_Wyl: INT;
 
-	g_INT_Temp_Pos_Wyl_Min: INT;
 
 	TON_WaitForFlowMeterSTART: TON;
 
@@ -27,8 +25,6 @@ VAR
 	g_b_Zn_AWARIA_Occured: BOOL;
 
 	timFinishCycle: TIME;
-	TON_WaitForZakrZ5_OFF: TON;
-	g_TIME_WyjazdPAX: TIME;
 
 	TON_PulseDV: TON;
 	
