@@ -15,7 +15,8 @@ __DECLARATION__
 PROGRAM WORK_TANK_DRIVES
 VAR
 
-	distep_InletValveStering: DINT := 0;
+	xTankProdRefill			: BOOL;
+	F_TRIG_ProdRefill		: F_TRIG;
 	distep_SafetyHandle		: DINT := 0;
 	
 	iCycleDuringCompleting	: INT;
@@ -80,96 +81,21 @@ machine.productFeedingValve(
 	
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-CASE distep_InletValveStering  OF
-	
-(* ############################################# *)
-0:
-IF (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_PressureTankAutoClean) AND (NOT xMB_NozzlesAutoClean) AND NOT(xMB_BlowingAutoClean) AND 
-	NOT(xMB_AutoCleaning) AND NOT(xMB_ConnectionTankAutoClean) AND NOT(xMB_OilFlush) AND (machine.tankVolume.state.tankRunWork)(*machine.packML_u2.state.workState.execute*) AND machine.state.emergencyDelayed THEN
-	IF xMBParam_Container THEN
-		distep_InletValveStering:= 1000;	
+(* Zawor A w produkcji: otwarty, gdy FB_TANK_VOLUME dopuszcza produkt (1 s opoznienia zamkniecia w POU_Tank_Main) *)
+xTankProdRefill:= machine.tankVolume.state.tankRunWork AND machine.state.emergencyDelayed AND (NOT machine.state.globalAlarm) AND
+	NOT (xMB_EmptyingTankAutoClean OR xMB_PressureTankAutoClean OR xMB_NozzlesAutoClean OR xMB_BlowingAutoClean OR
+		 xMB_AutoCleaning OR xMB_ConnectionTankAutoClean OR xMB_OilFlush);
+F_TRIG_ProdRefill(CLK:= xTankProdRefill);
+
+IF xTankProdRefill THEN
+	IF xOut_ProductFeedingBuffertank THEN
+		machine.vA_MainInletValve.fastStart();
 	ELSE
-		distep_InletValveStering:= 2000;		
+		machine.vA_MainInletValve.fastStop();
 	END_IF
+ELSIF F_TRIG_ProdRefill.Q THEN
+	machine.vA_MainInletValve.fastStop();
 END_IF
-	
-(* ############################################# *)
-1000:
-machine.state.tankRefillProductionMode:= TRUE;
-distep_InletValveStering:= 1010;
-
-(* ############################################# *)
-1010:
-IF xOut_ProductFeedingBuffertank OR machine.tankVolume.state.outSprayBall THEN 
-	machine.vA_MainInletValve.fastStop ();	
-ELSE 
-	machine.vA_MainInletValve.fastStop (); 
-END_IF
-
-IF xMB_EmptyingTankAutoClean OR xMB_PressureTankAutoClean OR xMB_NozzlesAutoClean OR xMB_BlowingAutoClean OR 
-	xMB_AutoCleaning OR xMB_ConnectionTankAutoClean OR xMB_OilFlush OR machine.state.globalAlarm THEN
-	distep_InletValveStering:= 1020;	
-END_IF
-
-(* ############################################# *)
-1020:
-machine.state.tankRefillProductionMode:= FALSE;
-machine.vA_MainInletValve.fastStop ();
-distep_InletValveStering:= 0;
-
-
-(* ############################################# *)
-(* ############################################# *)
-2000:
-machine.state.tankRefillProductionMode:= TRUE;
-IF xOut_ProductFeedingBuffertank  THEN
-	distep_InletValveStering:= 2010;	
-END_IF 	
-	
-IF xMB_EmptyingTankAutoClean OR xMB_PressureTankAutoClean OR xMB_NozzlesAutoClean OR xMB_BlowingAutoClean OR 
-	xMB_AutoCleaning OR xMB_ConnectionTankAutoClean OR xMB_OilFlush OR machine.state.globalAlarm  THEN
-	distep_InletValveStering:= 2030;
-ELSIF NOT machine.tankVolume.state.tankRunWork THEN //machine.packML_u2.state.workState.execute THEN
-	distep_InletValveStering:= 2030;
-ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_InletValveStering:= 2030;	
-END_IF
-
-(* ############################################# *)
-2010:
-machine.vA_MainInletValve.fastStart (); 
-machine.vN_ManifoldValve.fastStart();
-distep_InletValveStering:= 2020;	
-
-(* ############################################# *)
-2020:
-IF xOut_ProductFeedingBuffertank THEN
-	machine.vA_MainInletValve.fastStart ();
-	machine.vN_ManifoldValve.fastStart();
-ELSE
-	machine.vA_MainInletValve.fastStop ();
-END_IF 	
-	
-machine.state.tankRefillProductionMode:= TRUE;
-	
-IF xMB_EmptyingTankAutoClean OR xMB_PressureTankAutoClean OR xMB_NozzlesAutoClean OR xMB_BlowingAutoClean OR 
-	xMB_AutoCleaning OR xMB_ConnectionTankAutoClean OR xMB_OilFlush OR machine.state.globalAlarm  THEN
-	distep_InletValveStering:= 2030;
-ELSIF NOT machine.tankVolume.state.tankRunWork THEN//machine.packML_u2.state.workState.execute THEN
-	distep_InletValveStering:= 2030;
-ELSIF machine.state.globalAlarm THEN
-	distep_InletValveStering:= 2030;
-ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_InletValveStering:= 2030;	
-END_IF
-
-(* ############################################# *)
-2030:
-machine.vA_MainInletValve.fastStop (); 	
-machine.state.tankRefillProductionMode:= FALSE;
-distep_InletValveStering:= 0;
-
-END_CASE
 
 
 (* ###################################################################################################################### *)

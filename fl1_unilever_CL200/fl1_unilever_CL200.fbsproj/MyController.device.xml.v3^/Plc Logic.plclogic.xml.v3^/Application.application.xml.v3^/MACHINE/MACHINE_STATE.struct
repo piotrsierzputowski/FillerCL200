@@ -104,7 +104,6 @@ STRUCT
 	paxAdjustingCounter				: INT;
 	paxAdjustingenableMovePax		: BOOL;
 	
-	tankRefillProductionMode		: BOOL;
 	
 	containerEmpty					: BOOL;
 	
