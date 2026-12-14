@@ -66,7 +66,6 @@ Stan kodu: FL1 po FIL-48 (commit `48f953d`, nowy bloczek `FB_PSE325_MOTOR`). Num
 | `param.targetMPos` | Używane tylko w błędnej linii 130 (E). |
 | `state.actPos`, `state.distep` | Nigdy nie są zapisywane. |
 | `state.errCentrL/M/R` | Nigdy nie są ustawiane (patrz H). |
-| `xMoveHomePosFillerCentrL/M/R`, `xMoveWorkPosFillerCentrL/M/R` (`pseFillerCentrX.act`) | Kasują flagę albo tylko ustawiają `workPos`, ale nie wywołują ruchu. |
 | W FL2: `pseFillerCentr_L/M/R`, `pseCentrFiller`, cały `FB_PSE_x3` i `FB_PSE325_MOTOR` | FL2 nie ma napędów PSE centrownika, potrzebne są tylko do kompilacji deklaracji w `MACHINE_GENERAL`. |
 
 ## 4. Czas pozycjonowania (wpływ na FIL-05)
@@ -113,3 +112,22 @@ Test po zmianach:
 - odłączenie zasilania silnika jednego PSE;
 - utrata komunikacji z jednym PSE;
 - pomiar czasu z rozdz. 4 przed zmianami i po nich.
+
+## 6. Wykonane zmiany
+
+Commity: `6e2c9f4` (FL1), `c44374b` (FL2). Zrobione punkty 1–8 z rozdz. 5. Decyzja do punktu 5: L/M/R mogą jeździć pojedynczo, ale przy ruchu razem (`PSE_x3`) sprawdzana jest różnica ich aktualnych pozycji.
+
+| Punkt | Zmiana |
+|---|---|
+| 1 (A) | Krok 20 i `clrError()` kasują błąd tylko u napędu z `state.error`. |
+| 2 (B) | Krok 30 powtarza polecenie tylko dla napędów, które jeszcze nie mają `moveActive`. Napęd może być w trakcie resetu albo konfiguracji, więc pojedyncze polecenie mogłoby się zgubić. |
+| 3 (C) | Usunięte kroki 500–550, `iCntMoveJog`, `xIntJog_*` i `TON_JogMove`. `powerMissing` od razu daje `errPowerMissing`. |
+| 4 (D) | Krok 2000 wywołuje `stopMove` na L/M/R. `tMoveTimeout:= T#120S` w wywołaniach napędów. `stopMove()` x3 wraca do kroku 0 bez błędu (wcześniej stop w trakcie ruchu kończył się błędem pozycji). |
+| 5 (G, E, F) | `maxDiff` jest sprawdzane w kroku 10 (przed startem) oraz w krokach 30 i 50 (w ruchu). Pojedyncze ruchy L/M/R z HMI zostają. W spoczynku M dostaje `targetMPos`. Usunięte zduplikowane przypisania `workPos`. |
+| 6 (H) | `errCentrL/M/R` ustawiane dla konkretnego napędu: brak startu (krok 30), timeout ruchu (krok 50), poza pozycją (krok 60). Trafiają do istniejących alarmów PSE L/M/R. `errStartCentrL/M/R` usunięte. |
+| 7 (J, K, 3.3) | Maksimum różnic przez `MAX`. Wejścia jogu nazwane `Jog_Up/Down`, `JogX_Up/Down` (Up = `jogCcw` napędu, mapowanie bez zmian). Usunięte: `Move_Execute`, `Man_Move_Run/Stop`, `param.enable`, `changeOverPos`, `moveChangeoverPosition`, `xStartMoveChangeOver`, `state.actPos`. `state.distep` jest wypełniane. |
+| 8 | FL2: usunięte `FB_PSE_x3`, `FB_PSE325_MOTOR`, `pseFillerCentr_L/M/R` i `pseCentrFiller`, a z MAN_INIT nieosiągalne kroki 2010/2020. |
+
+Poprawka do rozdz. 3.3: flagi `xMoveHomePos/xMoveWorkPosFillerCentrL/M/R` wywołują ruch pojedynczego napędu. Zostały bez zmian (pierwotnie błędnie wpisane jako nieużywane).
+
+Nie zmieniono: wartości na sztywno z punktu L (FIL-19) i `Visu_PSE_Motors` w FL2. Ta wizualizacja odwołuje się do nieistniejących zmiennych, nie jest kompilowana i jest kandydatem do usunięcia w ME.
