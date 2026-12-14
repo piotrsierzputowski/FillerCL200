@@ -920,7 +920,6 @@ __V3_CONTENT__
                 <Single Type="System.Guid">e2d821ff-9b28-408d-a8ac-7e0c1ead21bf</Single>
                 <Single Type="System.Guid">0890bb51-45d5-4997-b57f-4a70ca79ea89</Single>
                 <Single Type="System.Guid">48f53f0a-6db6-40ec-bc73-704adacaedc4</Single>
-                <Single Type="System.Guid">c8126a9f-6cbf-4e69-a32a-bbeeae28eec5</Single>
               </List>
               <Single Name="MaxDevices" Type="int">245</Single>
               <Single Name="SupportPlaceholderObjects" Type="bool">False</Single>
