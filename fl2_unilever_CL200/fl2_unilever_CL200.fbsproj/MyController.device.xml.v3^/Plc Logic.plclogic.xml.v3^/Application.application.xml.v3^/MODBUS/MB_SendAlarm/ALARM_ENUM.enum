@@ -1,0 +1,22 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "c2e9e1c5-dc8d-4eb7-a8a0-65d044ebc04b",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE ALARM_ENUM :
+(
+	Y_Drive	:= 0,
+	P_Drive	:= 1,
+	CPX_1	:= 2,
+	CPX_2	:= 3,
+	CPX_3	:= 4
+	);
+END_TYPE
