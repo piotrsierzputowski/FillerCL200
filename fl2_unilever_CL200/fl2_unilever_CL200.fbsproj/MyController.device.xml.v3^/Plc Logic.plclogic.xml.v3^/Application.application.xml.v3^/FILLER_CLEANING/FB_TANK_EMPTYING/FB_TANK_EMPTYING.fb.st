@@ -27,8 +27,8 @@ VAR_IN_OUT
 	vD_tankDirectInput		: FB_ACTUATOR;	
 	vF_TankDrainValve		: FB_ACTUATOR;
 	vH_sprayBolls			: FB_ACTUATOR;
-	vJ1_colectorDrainValve	: FB_ACTUATOR;
-	vJ2_colectorDrainValve	: FB_ACTUATOR;
+	vJ1_collectorDrainValve	: FB_ACTUATOR;
+	vJ2_collectorDrainValve	: FB_ACTUATOR;
 	vK_cleaningValve		: FB_ACTUATOR;
 	vE_inletDrainValve		: FB_ACTUATOR;
 	vN_ManifoldValve		: FB_ACTUATOR;
@@ -62,7 +62,7 @@ VAR
 	timDrainingByNozzle		: TIME;
 	timDrainingByDrain		: TIME;
 	
-	timTankEmpting		: TIME;
+	timTankEmptying		: TIME;
 	timAfterEmptying	: TIME;
 
 	idx						: INT;
@@ -76,7 +76,7 @@ __IMPLEMENTATION__
 (* ################################################################################################################################ *)
 timDrainingByNozzle	:= REAL_TO_TIME(param.timeDrainingByNozzle * 1000);
 timDrainingByDrain	:= REAL_TO_TIME(param.timeDrainingByDrain * 1000);
-timTankEmpting	:= REAL_TO_TIME(param.timeTankEmptying * 1000);
+timTankEmptying	:= REAL_TO_TIME(param.timeTankEmptying * 1000);
 timAfterEmptying	:= REAL_TO_TIME(param.timeAfterEmptying * 1000);
 
 (* ################################################################################################################################ *)

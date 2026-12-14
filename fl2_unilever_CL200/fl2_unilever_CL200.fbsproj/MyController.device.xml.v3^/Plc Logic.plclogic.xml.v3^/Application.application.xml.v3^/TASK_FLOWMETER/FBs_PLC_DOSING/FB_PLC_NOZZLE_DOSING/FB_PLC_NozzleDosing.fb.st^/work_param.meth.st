@@ -17,10 +17,10 @@ VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################# *)
-rPresetDose			:= param.totalDose + param.nozzleCorection;
+rPresetDose			:= param.totalDose + param.nozzleCorrection;
 rInitialDose		:= rPresetDose * param.initialDose;
 rMainDose			:= rPresetDose * param.mainDose;
-rCorrectionDose		:= param.nozzleCorection;
+rCorrectionDose		:= param.nozzleCorrection;
 rDoseDeficiency     := param.deficiencyDose;
 
 dwPresetDose		:= REAL_TO_DWORD(rPresetDose);

@@ -22,8 +22,8 @@ END_VAR
 VAR_IN_OUT
 	tankVolume					: TANK_VOLUME;
 	tankPressure				: TANK_PRESSURE;
-	colectorDrainValve1			: FB_ACTUATOR;
-	colectorDrainValve2			: FB_ACTUATOR;
+	collectorDrainValve1			: FB_ACTUATOR;
+	collectorDrainValve2			: FB_ACTUATOR;
 	sealingCleanValve			: FB_ACTUATOR;
 	vN_ManifoldValve			: FB_ACTUATOR;
 	nozzles							: ARRAY [1..MAX_NR_NOZZLES] OF ETH_NOZZLE;
@@ -112,11 +112,11 @@ vT_CIPValve.fastStart();
 vH_Sprayball.fastStart();
 vI_sprayball.fastStart();
 vN_ManifoldValve.fastStart();
-colectorDrainValve1.fastStart ();
-colectorDrainValve2.fastStart ();
+collectorDrainValve1.fastStart ();
+collectorDrainValve2.fastStart ();
 
 IF vT_CIPValve.state.outOK AND vH_Sprayball.state.outOK AND vI_sprayball.state.outOK AND vN_ManifoldValve.state.outOK 
-	AND colectorDrainValve1.state.outOK AND colectorDrainValve2.state.outOK THEN
+	AND collectorDrainValve1.state.outOK AND collectorDrainValve2.state.outOK THEN
 	distep_FB_OilFlush:= 100;	
 ELSIF (NOT xStartOilFlush) THEN
 	distep_FB_OilFlush:= 1000;	
@@ -361,8 +361,8 @@ END_IF
 
 (* ################################################# *)
 850:
-colectorDrainValve1.fastStop ();
-colectorDrainValve2.fastStop ();
+collectorDrainValve1.fastStop ();
+collectorDrainValve2.fastStop ();
 vT_CIPValve.fastStop();
 vI_sprayball.fastStop();
 vH_Sprayball.fastStop();
@@ -403,8 +403,8 @@ END_IF
 (* ################################################# *)
 1020:
 tankPressure.drive.stop ();
-colectorDrainValve1.fastStop ();
-colectorDrainValve2.fastStop ();
+collectorDrainValve1.fastStop ();
+collectorDrainValve2.fastStop ();
 vT_CIPValve.fastStop();
 vI_sprayball.fastStop();
 vH_Sprayball.fastStop();
@@ -431,8 +431,8 @@ END_IF
 1040:
 sealingCleanValve.fastStop ();
 tankPressure.drive.stop ();
-colectorDrainValve1.fastStop ();
-colectorDrainValve2.fastStop ();
+collectorDrainValve1.fastStop ();
+collectorDrainValve2.fastStop ();
 vT_CIPValve.fastStop();
 vI_sprayball.fastStop();
 vH_Sprayball.fastStop();
@@ -473,8 +473,8 @@ END_IF
 (* ################################################# *)
 5020:
 tankPressure.drive.stop ();
-colectorDrainValve1.fastStop ();
-colectorDrainValve2.fastStop ();
+collectorDrainValve1.fastStop ();
+collectorDrainValve2.fastStop ();
 vT_CIPValve.fastStop();
 vI_sprayball.fastStop();
 vH_Sprayball.fastStop();
@@ -501,8 +501,8 @@ END_IF
 5040:
 sealingCleanValve.fastStop ();
 tankPressure.drive.stop ();
-colectorDrainValve1.fastStop ();
-colectorDrainValve2.fastStop ();
+collectorDrainValve1.fastStop ();
+collectorDrainValve2.fastStop ();
 vT_CIPValve.fastStop();
 vI_sprayball.fastStop();
 vH_Sprayball.fastStop();

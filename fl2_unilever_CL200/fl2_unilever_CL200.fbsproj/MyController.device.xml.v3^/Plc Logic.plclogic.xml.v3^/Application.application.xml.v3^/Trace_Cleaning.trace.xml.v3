@@ -997,7 +997,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.vJ1_colectorDrainValve.state.out</Single>
+          <Single Name="VariableName" Type="string">machine.vJ1_collectorDrainValve.state.out</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-4343957</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -1033,7 +1033,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.vJ2_colectorDrainValve.state.out</Single>
+          <Single Name="VariableName" Type="string">machine.vJ2_collectorDrainValve.state.out</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-38476</Single>
           <Single Name="GraphName" Type="string"></Single>

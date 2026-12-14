@@ -37,8 +37,8 @@ VAR_GLOBAL
 	opcUA_vP_ManifoldValve					: BOOL;
 	opcUA_vR_ManifoldValve					: BOOL;
 	opcUA_vS_ManifoldValve					: BOOL;
-	opcUA_vJ1_colectorDrainValve			: BOOL;
-	opcUA_vJ2_colectorDrainValve			: BOOL;
+	opcUA_vJ1_collectorDrainValve			: BOOL;
+	opcUA_vJ2_collectorDrainValve			: BOOL;
 	opcUA_vJ_CleaningManifoldValve			: BOOL;
 	opcUA_vK_cleaningValve					: BOOL;
 	opcUA_vX_RinsingCollectorValve			: BOOL;

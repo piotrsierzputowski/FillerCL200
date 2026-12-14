@@ -92,8 +92,8 @@ IF g_b_Zn_MAN_Exit    THEN
 	machine.vP_ManifoldValve.fastStop ();	
 	machine.vR_ManifoldValve.fastStop ();	
 	machine.vS_ManifoldValve.fastStop ();	
-	machine.vJ1_colectorDrainValve.fastStop ();	
-	machine.vJ2_colectorDrainValve.fastStop ();	
+	machine.vJ1_collectorDrainValve.fastStop ();	
+	machine.vJ2_collectorDrainValve.fastStop ();	
 	machine.vJ_CleaningManifoldValve.fastStop ();	
 	machine.vK_cleaningValve.fastStop ();	
 	
@@ -149,8 +149,8 @@ IF xMBStop_MANUAL THEN
 	machine.vP_ManifoldValve.fastStop ();	
 	machine.vR_ManifoldValve.fastStop ();	
 	machine.vS_ManifoldValve.fastStop ();	
-	machine.vJ1_colectorDrainValve.fastStop ();	
-	machine.vJ2_colectorDrainValve.fastStop ();	
+	machine.vJ1_collectorDrainValve.fastStop ();	
+	machine.vJ2_collectorDrainValve.fastStop ();	
 	machine.vJ_CleaningManifoldValve.fastStop ();	
 	machine.vK_cleaningValve.fastStop ();	
 	

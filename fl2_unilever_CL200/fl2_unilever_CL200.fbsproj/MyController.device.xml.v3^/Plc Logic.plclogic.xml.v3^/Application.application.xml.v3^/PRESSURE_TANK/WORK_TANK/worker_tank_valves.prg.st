@@ -280,58 +280,58 @@ END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-machine.vJ1_colectorDrainValve.param.initActive			:= FALSE;
-machine.vJ1_colectorDrainValve.param.ctrl				:= MainValveAirPressureSensor;
-machine.vJ1_colectorDrainValve.param.maxTimeIn			:= 4.0;
-machine.vJ1_colectorDrainValve.param.maxTimeOut			:= 4.0;
-machine.vJ1_colectorDrainValve.param.timStart			:= 0.0;
-machine.vJ1_colectorDrainValve.param.timStop			:= 0.0;
+machine.vJ1_collectorDrainValve.param.initActive			:= FALSE;
+machine.vJ1_collectorDrainValve.param.ctrl				:= MainValveAirPressureSensor;
+machine.vJ1_collectorDrainValve.param.maxTimeIn			:= 4.0;
+machine.vJ1_collectorDrainValve.param.maxTimeOut			:= 4.0;
+machine.vJ1_collectorDrainValve.param.timStart			:= 0.0;
+machine.vJ1_collectorDrainValve.param.timStop			:= 0.0;
 
-machine.vJ1_colectorDrainValve.param.speed				:= 0.0;
-machine.vJ1_colectorDrainValve.sens.disable				:= FALSE;
-machine.vJ1_colectorDrainValve.sens.in					:= FALSE;
+machine.vJ1_collectorDrainValve.param.speed				:= 0.0;
+machine.vJ1_collectorDrainValve.sens.disable				:= FALSE;
+machine.vJ1_collectorDrainValve.sens.in					:= FALSE;
 
-machine.vJ1_colectorDrainValve(
-	sens:= machine.vJ1_colectorDrainValve.sens, 
+machine.vJ1_collectorDrainValve(
+	sens:= machine.vJ1_collectorDrainValve.sens, 
 	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
 	inEndSensor:= xIn_J1_CollectorDrainValveClose OR xSafetyOff, 
 	outEndSensor:= xIn_J1_CollectorDrainValveOpen OR xSafetyOff, 
-	param:= machine.vJ1_colectorDrainValve.param, 
+	param:= machine.vJ1_collectorDrainValve.param, 
 	state=> );
 	
-xOut_J1_CollectorDrainValve:= machine.vJ1_colectorDrainValve.state.out;
+xOut_J1_CollectorDrainValve:= machine.vJ1_collectorDrainValve.state.out;
 
 IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_J1CollectorDrainValveO(CLK:= machine.vJ1_colectorDrainValve.state.outErr, Q=> );	IF R_TRIG_J1CollectorDrainValveO.Q THEN	xTank_MBErr_CollectorDrainValve_J1_O:= TRUE;	END_IF
-	R_TRIG_J1CollectorDrainValveC(CLK:= machine.vJ1_colectorDrainValve.state.inErr, Q=> );	IF R_TRIG_J1CollectorDrainValveC.Q THEN	xTank_MBErr_CollectorDrainValve_J1_C:= TRUE;	END_IF
+	R_TRIG_J1CollectorDrainValveO(CLK:= machine.vJ1_collectorDrainValve.state.outErr, Q=> );	IF R_TRIG_J1CollectorDrainValveO.Q THEN	xTank_MBErr_CollectorDrainValve_J1_O:= TRUE;	END_IF
+	R_TRIG_J1CollectorDrainValveC(CLK:= machine.vJ1_collectorDrainValve.state.inErr, Q=> );	IF R_TRIG_J1CollectorDrainValveC.Q THEN	xTank_MBErr_CollectorDrainValve_J1_C:= TRUE;	END_IF
 END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-machine.vJ2_colectorDrainValve.param.initActive			:= FALSE;
-machine.vJ2_colectorDrainValve.param.ctrl				:= MainValveAirPressureSensor;
-machine.vJ2_colectorDrainValve.param.maxTimeIn			:= 4.0;
-machine.vJ2_colectorDrainValve.param.maxTimeOut			:= 4.0;
-machine.vJ2_colectorDrainValve.param.timStart			:= 0.0;
-machine.vJ2_colectorDrainValve.param.timStop			:= 0.0;
+machine.vJ2_collectorDrainValve.param.initActive			:= FALSE;
+machine.vJ2_collectorDrainValve.param.ctrl				:= MainValveAirPressureSensor;
+machine.vJ2_collectorDrainValve.param.maxTimeIn			:= 4.0;
+machine.vJ2_collectorDrainValve.param.maxTimeOut			:= 4.0;
+machine.vJ2_collectorDrainValve.param.timStart			:= 0.0;
+machine.vJ2_collectorDrainValve.param.timStop			:= 0.0;
 
-machine.vJ2_colectorDrainValve.param.speed				:= 0.0;
-machine.vJ2_colectorDrainValve.sens.disable				:= FALSE;
-machine.vJ2_colectorDrainValve.sens.in					:= FALSE;
+machine.vJ2_collectorDrainValve.param.speed				:= 0.0;
+machine.vJ2_collectorDrainValve.sens.disable				:= FALSE;
+machine.vJ2_collectorDrainValve.sens.in					:= FALSE;
 
-machine.vJ2_colectorDrainValve(
-	sens:= machine.vJ2_colectorDrainValve.sens, 
+machine.vJ2_collectorDrainValve(
+	sens:= machine.vJ2_collectorDrainValve.sens, 
 	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
 	inEndSensor:= xIn_J2_CollectorDrainValveClose OR xSafetyOff, 
 	outEndSensor:= xIn_J2_CollectorDrainValveOpen OR xSafetyOff, 
-	param:= machine.vJ2_colectorDrainValve.param, 
+	param:= machine.vJ2_collectorDrainValve.param, 
 	state=> );
 	
-xOut_J2_CollectorDrainValve:= machine.vJ2_colectorDrainValve.state.out;
+xOut_J2_CollectorDrainValve:= machine.vJ2_collectorDrainValve.state.out;
 
 IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_J2CollectorDrainValveO(CLK:= machine.vJ2_colectorDrainValve.state.outErr, Q=> );	IF R_TRIG_J2CollectorDrainValveO.Q THEN	xTank_MBErr_CollectorDrainValve_J2_O:= TRUE;	END_IF
-	R_TRIG_J2CollectorDrainValveC(CLK:= machine.vJ2_colectorDrainValve.state.inErr, Q=> );	IF R_TRIG_J2CollectorDrainValveC.Q THEN	xTank_MBErr_CollectorDrainValve_J2_C:= TRUE;	END_IF
+	R_TRIG_J2CollectorDrainValveO(CLK:= machine.vJ2_collectorDrainValve.state.outErr, Q=> );	IF R_TRIG_J2CollectorDrainValveO.Q THEN	xTank_MBErr_CollectorDrainValve_J2_O:= TRUE;	END_IF
+	R_TRIG_J2CollectorDrainValveC(CLK:= machine.vJ2_collectorDrainValve.state.inErr, Q=> );	IF R_TRIG_J2CollectorDrainValveC.Q THEN	xTank_MBErr_CollectorDrainValve_J2_C:= TRUE;	END_IF
 END_IF
 
 (* ###################################################################################################################### *)

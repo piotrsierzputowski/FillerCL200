@@ -77,8 +77,8 @@ END_IF
 
 (* ################################################# *)
 E_TankEmptyingWorkerStep.CLEAN_START:
-machine.tankEmpting.drive.startEmptying ();
-IF machine.tankEmpting.state.running THEN
+machine.tankEmptying.drive.startEmptying ();
+IF machine.tankEmptying.state.running THEN
 	distep_EmptyingTankAutoClean:= E_TankEmptyingWorkerStep.CLEAN_WAIT;
 ELSIF (NOT xMB_EmptyingTankAutoClean) THEN
 	distep_EmptyingTankAutoClean:= E_TankEmptyingWorkerStep.END;
@@ -90,7 +90,7 @@ END_IF
 
 (* ################################################# *)
 E_TankEmptyingWorkerStep.CLEAN_WAIT:
-IF machine.tankEmpting.state.done THEN
+IF machine.tankEmptying.state.done THEN
 	distep_EmptyingTankAutoClean:= E_TankEmptyingWorkerStep.CLEAN_STOP;
 ELSIF (NOT xMB_EmptyingTankAutoClean) THEN
 	distep_EmptyingTankAutoClean:= E_TankEmptyingWorkerStep.END;
@@ -102,7 +102,7 @@ END_IF
 
 (* ################################################# *)
 E_TankEmptyingWorkerStep.CLEAN_STOP:
-machine.tankEmpting.drive.stop();
+machine.tankEmptying.drive.stop();
 distep_EmptyingTankAutoClean:= E_TankEmptyingWorkerStep.SEALING_VALVE_CLOSE;
 
 (* ################################################# *)
@@ -166,7 +166,7 @@ rSetPointPLC_AdjValvePressureControlBuffertank:= INT_TO_REAL (iMin_AdjValvePress
 
 machine.nozzlePosCleaning.drive.stop();
 machine.sealingCleanValve.fastStop();
-machine.tankEmpting.drive.stop ();
+machine.tankEmptying.drive.stop ();
 distep_EmptyingTankAutoClean:= E_TankEmptyingWorkerStep.IDLE;
 
 END_CASE

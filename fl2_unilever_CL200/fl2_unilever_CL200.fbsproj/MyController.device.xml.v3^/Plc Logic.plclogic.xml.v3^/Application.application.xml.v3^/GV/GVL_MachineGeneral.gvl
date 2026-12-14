@@ -40,7 +40,7 @@ VAR_GLOBAL
 
 	rGlobalFillerPerformance: REAL;
 (* ########################################################################################################## *)
-	xCmdFirstRunSecros			: BOOL:= TRUE;
+	xCmdFirstRunSercos			: BOOL:= TRUE;
 	iiModule_3_AnalogInput00	: INT;
 	
 (* ########################################################################################################## *)
@@ -62,7 +62,7 @@ VAR_GLOBAL RETAIN
 	
 	wFillerPerformance			: WORD;
 	wFillerPerformanceAvr		: WORD;
-	trawersingCycleCounter		: DINT;
+	traversingCycleCounter		: DINT;
 	filledCounter				: DINT;
 	
 	xRETAIN_FeederPosOK			: BOOL;

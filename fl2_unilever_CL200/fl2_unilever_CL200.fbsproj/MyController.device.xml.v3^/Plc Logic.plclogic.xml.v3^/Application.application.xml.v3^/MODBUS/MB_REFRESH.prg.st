@@ -64,20 +64,20 @@ xMBStr_Clr_Cnt_Z12				:= wMBStr_ClearAckZx.6;
 
 
 (* ###################################################################################################################### *)
-xMBStr_SkipTrawersingCycleMax	:= wMBStr_Production.14;
-xMBStr_ClrTrawersingCycleMax	:= wMBStr_Production.15;
+xMBStr_SkipTraversingCycleMax	:= wMBStr_Production.14;
+xMBStr_ClrTraversingCycleMax	:= wMBStr_Production.15;
 
-IF xMBStr_SkipTrawersingCycleMax THEN
-	xMBStr_SkipTrawersingCycleMax:= FALSE;
-	xMB_TrawersingCycleMax:= FALSE;
+IF xMBStr_SkipTraversingCycleMax THEN
+	xMBStr_SkipTraversingCycleMax:= FALSE;
+	xMB_TraversingCycleMax:= FALSE;
 	wMBStr_Production.14 := FALSE;
 END_IF
 
 
-IF xMBStr_ClrTrawersingCycleMax THEN
-	xMBStr_ClrTrawersingCycleMax:= FALSE;
-	xMB_TrawersingCycleMax:= FALSE;
-	trawersingCycleCounter:= 0;
+IF xMBStr_ClrTraversingCycleMax THEN
+	xMBStr_ClrTraversingCycleMax:= FALSE;
+	xMB_TraversingCycleMax:= FALSE;
+	traversingCycleCounter:= 0;
 	wMBStr_Production.15 := FALSE;
 END_IF
 
@@ -154,19 +154,19 @@ IF xMBStr_CancelOrder  THEN
 END_IF;
 
 (* ###################################################################################################################### *)
-xMBStr_EmptingPipeAfterFinish		:= wMBStr_Misc.0;
-xMBStr_NoEmptingPipeAfterFinish		:= wMBStr_Misc.1;
+xMBStr_EmptyingPipeAfterFinish		:= wMBStr_Misc.0;
+xMBStr_NoEmptyingPipeAfterFinish		:= wMBStr_Misc.1;
 
-xMB_EmptingPipeAfterFinish:= machine.actOrderParam.emtingTankAfterEndOrder;
+xMB_EmptyingPipeAfterFinish:= machine.actOrderParam.emtingTankAfterEndOrder;
 (* ###################################################################################################################### *)
-IF xMBStr_EmptingPipeAfterFinish  THEN
-	xMBStr_EmptingPipeAfterFinish:= FALSE;
+IF xMBStr_EmptyingPipeAfterFinish  THEN
+	xMBStr_EmptyingPipeAfterFinish:= FALSE;
 	machine.actOrderParam.emtingTankAfterEndOrder:= TRUE; 
 	wMBStr_Misc.0 := FALSE;
 END_IF;
 
-IF xMBStr_NoEmptingPipeAfterFinish  THEN
-	xMBStr_NoEmptingPipeAfterFinish:= FALSE;
+IF xMBStr_NoEmptyingPipeAfterFinish  THEN
+	xMBStr_NoEmptyingPipeAfterFinish:= FALSE;
 	machine.actOrderParam.emtingTankAfterEndOrder:= FALSE;  
 	wMBStr_Misc.1 := FALSE;
 END_IF;

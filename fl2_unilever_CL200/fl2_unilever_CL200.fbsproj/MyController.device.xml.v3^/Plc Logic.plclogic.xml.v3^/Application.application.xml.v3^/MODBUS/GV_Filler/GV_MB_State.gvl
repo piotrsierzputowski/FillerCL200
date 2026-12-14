@@ -37,7 +37,7 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 	wMB_StateSafety 		AT 		%MW1:WORD;	// 40002: pressure, CPU comm, e-stop, guards, format change
 	xMBErr_FromZ2						(*AT  %MX1.3*) : BOOL;
-	xMB_ESTOP_NotRealesed					: BOOL;
+	xMB_ESTOP_NotReleased					: BOOL;
 	xMB_GUARD_Opened						: BOOL;
 	xMB_FormatChange						: BOOL;
 	xMB_TransparentMode						: BOOL;
@@ -241,7 +241,7 @@ VAR_GLOBAL
 	xMB_EZ_WylewkiDoMycia			(*AT  %MX23.6*) : BOOL;
 	xMB_EZ_PrzelewR					(*AT  %MX23.7*) : BOOL;
 
-	xMB_EmptingPipeAfterFinish			: BOOL;
+	xMB_EmptyingPipeAfterFinish			: BOOL;
 	xMB_CancelOrder						: BOOL;
 	
 (* ######################################################################################### *)
@@ -259,7 +259,7 @@ VAR_GLOBAL
 	xMB_EstopSwitch4						: BOOL;
 	
 	xMB_OutPaxFeederNotEmpty				: BOOL;
-	xMB_TrawersingCycleMax								: BOOL;
+	xMB_TraversingCycleMax								: BOOL;
 	
 (* ######################################################################################### *)
 	xMB_ActCntProd_ToStop			AT	%MW25:WORD;

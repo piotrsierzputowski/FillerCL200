@@ -43,40 +43,40 @@ END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 	
-xMBRun_BukertAll_ConfigFl2:=wMBStr_PositionerAll.14;
+xMBRun_BurkertAll_ConfigFl2:=wMBStr_PositionerAll.14;
 
-IF xMBRun_BukertAll_ConfigFl2 THEN
-	xMBRun_BukertAll_ConfigFl2:=FALSE;
+IF xMBRun_BurkertAll_ConfigFl2 THEN
+	xMBRun_BurkertAll_ConfigFl2:=FALSE;
 	wMBStr_PositionerAll.14 := FALSE;
 	xStartParamsFl2:=TRUE;
 END_IF
 
 (* ###################################################################################################################### *)
 	
-xMBRun_BukertAll_TuneFl2:=wMBStr_PositionerAll.13;
+xMBRun_BurkertAll_TuneFl2:=wMBStr_PositionerAll.13;
 
-IF xMBRun_BukertAll_TuneFl2 THEN
-	xMBRun_BukertAll_TuneFl2:=FALSE;
+IF xMBRun_BurkertAll_TuneFl2 THEN
+	xMBRun_BurkertAll_TuneFl2:=FALSE;
 	wMBStr_PositionerAll.13 := FALSE;
 	xStartTuningFl2:=TRUE;
 END_IF
 
 (* ###################################################################################################################### *)
 	
-xMBRun_BukertAll_ConfigFl1:=wMBStr_PositionerAll.12;
+xMBRun_BurkertAll_ConfigFl1:=wMBStr_PositionerAll.12;
 
-IF xMBRun_BukertAll_ConfigFl1 THEN
-	xMBRun_BukertAll_ConfigFl1:=FALSE;
+IF xMBRun_BurkertAll_ConfigFl1 THEN
+	xMBRun_BurkertAll_ConfigFl1:=FALSE;
 	wMBStr_PositionerAll.12 := FALSE;
 	xStartParamsFl1:=TRUE;
 END_IF
 
 (* ###################################################################################################################### *)
 	
-xMBRun_BukertAll_TuneFl1:=wMBStr_PositionerAll.11;
+xMBRun_BurkertAll_TuneFl1:=wMBStr_PositionerAll.11;
 
-IF xMBRun_BukertAll_TuneFl1 THEN
-	xMBRun_BukertAll_TuneFl1:=FALSE;
+IF xMBRun_BurkertAll_TuneFl1 THEN
+	xMBRun_BurkertAll_TuneFl1:=FALSE;
 	wMBStr_PositionerAll.11 := FALSE;
 	xStartTuningFl1:=TRUE;
 END_IF

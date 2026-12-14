@@ -53,8 +53,8 @@ IF (g_W_Tank_Err1_CLR <>0) THEN
 	IF (g_W_Tank_Err1_CLR.9) THEN		xTank_MBErr_ProductFeedingBuffertank_C:= FALSE;			g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1111_1101_1111_1111);		END_IF
 	IF (g_W_Tank_Err1_CLR.10) THEN		xTank_MBErr_DrainValveBuffertank_O:= FALSE;				g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1111_1011_1111_1111);		END_IF
 	IF (g_W_Tank_Err1_CLR.11) THEN		xTank_MBErr_DrainValveBuffertank_C:= FALSE;				g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1111_0111_1111_1111);		END_IF
-	IF (g_W_Tank_Err1_CLR.12) THEN		xTank_MBErr_SafteyValveCleaning_O:= FALSE;				g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1110_1111_1111_1111);		END_IF
-	IF (g_W_Tank_Err1_CLR.13) THEN		xTank_MBErr_SafteyValveCleaning_C:= FALSE;				g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1101_1111_1111_1111);		END_IF
+	IF (g_W_Tank_Err1_CLR.12) THEN		xTank_MBErr_SafetyValveCleaning_O:= FALSE;				g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1110_1111_1111_1111);		END_IF
+	IF (g_W_Tank_Err1_CLR.13) THEN		xTank_MBErr_SafetyValveCleaning_C:= FALSE;				g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1101_1111_1111_1111);		END_IF
 	IF (g_W_Tank_Err1_CLR.14) THEN		xTank_MBErr_RinsewaterPressureControlBuffertank_O:= FALSE;		g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1011_1111_1111_1111);		END_IF
 	IF (g_W_Tank_Err1_CLR.15) THEN		xTank_MBErr_RinsewaterPressureControlBuffertank_C:= FALSE;		g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#0111_1111_1111_1111);		END_IF
 END_IF

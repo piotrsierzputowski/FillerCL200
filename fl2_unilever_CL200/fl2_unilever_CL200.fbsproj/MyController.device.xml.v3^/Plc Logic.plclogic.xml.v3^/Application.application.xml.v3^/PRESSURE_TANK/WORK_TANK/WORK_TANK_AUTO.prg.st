@@ -161,8 +161,8 @@ distep_WorkTankAuto:= 220;
 (* ################################################# *)
 220:
 IF machine.config.factorySim AND machine.packML_u2.state.workMode.auto THEN
-	machine.vJ1_colectorDrainValve.fastStart();
-	machine.vJ2_colectorDrainValve.fastStart();
+	machine.vJ1_collectorDrainValve.fastStart();
+	machine.vJ2_collectorDrainValve.fastStart();
 END_IF
 machine.vN_ManifoldValve.fastStart ();
 machine.tankVolume.drive.runWork ();

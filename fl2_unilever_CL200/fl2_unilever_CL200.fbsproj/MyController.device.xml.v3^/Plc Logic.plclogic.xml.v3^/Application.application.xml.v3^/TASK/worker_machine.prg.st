@@ -166,7 +166,7 @@ IF xIn_KeyReset AND (NOT xIn_Estop_OK) THEN
 	IF xIn_EstopSwitch4 THEN		xMB_EstopSwitch4:= TRUE;	ELSE	xMB_EstopSwitch4:= FALSE;	END_IF
 END_IF
 IF xIn_Estop_OK THEN
-	xMB_ESTOP_NotRealesed:= FALSE;
+	xMB_ESTOP_NotReleased:= FALSE;
 	xMB_EstopSwitch1:= FALSE;
 	xMB_EstopSwitch2:= FALSE;
 	xMB_EstopSwitch3:= FALSE;

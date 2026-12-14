@@ -63,41 +63,41 @@ END_CASE
 (* ###################################################################################################################### *)
 
 
-xMBRun_BukertAll_Setpoint:=wMBStr_PositionerAll.15;
+xMBRun_BurkertAll_Setpoint:=wMBStr_PositionerAll.15;
 
-IF xMBRun_BukertAll_Setpoint THEN
+IF xMBRun_BurkertAll_Setpoint THEN
 	machine.CorrectPositions.ClearCorrection();
 	wMB_BurkertAllActPos:=wMB_BurkertAllSetPoint;
 	FOR inx:= 1 TO MAX_NR_NOZZLES DO
 		machine.vBurkPos[inx].setPosition ();	
 	END_FOR
-	xMBRun_BukertAll_Setpoint:=FALSE;
+	xMBRun_BurkertAll_Setpoint:=FALSE;
 	wMBStr_PositionerAll.15 := FALSE;
 END_IF
 
 
 (* ###################################################################################################################### *)
 
-xMBClose_BukertAll:=wMBStr_PositionerAll.8;
+xMBClose_BurkertAll:=wMBStr_PositionerAll.8;
 
-IF xMBClose_BukertAll THEN
+IF xMBClose_BurkertAll THEN
 	FOR inx:= 1 TO MAX_NR_NOZZLES DO
 		machine.vBurkPos[inx].closeValve ();	
 	END_FOR
-	xMBClose_BukertAll:=FALSE;
+	xMBClose_BurkertAll:=FALSE;
 	wMBStr_PositionerAll.8 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
 
-xMBOpen_BukertAll:=wMBStr_PositionerAll.9;
+xMBOpen_BurkertAll:=wMBStr_PositionerAll.9;
 
-IF xMBOpen_BukertAll OR xPositionerValvesOpenAll THEN
+IF xMBOpen_BurkertAll OR xPositionerValvesOpenAll THEN
 	xPositionerValvesOpenAll:=FALSE;
 	FOR inx:= 1 TO MAX_NR_NOZZLES DO
 		machine.vBurkPos[inx].openValve ();	
 	END_FOR
-	xMBOpen_BukertAll:=FALSE;
+	xMBOpen_BurkertAll:=FALSE;
 	wMBStr_PositionerAll.9 := FALSE;
 END_IF
 

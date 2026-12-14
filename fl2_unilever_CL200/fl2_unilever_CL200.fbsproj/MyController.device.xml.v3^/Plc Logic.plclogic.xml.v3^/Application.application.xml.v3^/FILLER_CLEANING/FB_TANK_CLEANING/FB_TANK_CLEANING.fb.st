@@ -29,8 +29,8 @@ VAR_IN_OUT
 	vF_TankDrainValve			: FB_ACTUATOR;
 	vH_sprayBolls				: FB_ACTUATOR;
 	vI_sprayBolls				: FB_ACTUATOR;
-	vJ1_colectorDrainValve		: FB_ACTUATOR;
-	vJ2_colectorDrainValve		: FB_ACTUATOR;
+	vJ1_collectorDrainValve		: FB_ACTUATOR;
+	vJ2_collectorDrainValve		: FB_ACTUATOR;
 	vK_cleaningValve			: FB_ACTUATOR;
 	vT_CIPValve					: FB_ACTUATOR;
 	vN_ManifoldValve			: FB_ACTUATOR;
@@ -59,7 +59,7 @@ VAR
 	timSprayballDuration	: TIME;
 	timSprayballBreakDuration	: TIME;
 	timAirReleaseValveDuration	: TIME;
-	timWaitAfterEmpting		: TIME;
+	timWaitAfterEmptying		: TIME;
 	timVentingValveCleaning	: TIME;
 	
 	idx						: INT;
@@ -69,7 +69,7 @@ __IMPLEMENTATION__
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
 timVentingValveCleaning		:= T#100MS;
-timWaitAfterEmpting			:= REAL_TO_TIME (param.timeAfterEmptying * 1000);
+timWaitAfterEmptying			:= REAL_TO_TIME (param.timeAfterEmptying * 1000);
 timSprayballDuration		:= REAL_TO_TIME (param.sprayballDuration * 1000);
 timSprayballBreakDuration	:= REAL_TO_TIME (param.sprayballBreakDuration * 1000);
 timAirReleaseValveDuration	:= REAL_TO_TIME (param.airReleaseValveDuration * 1000);

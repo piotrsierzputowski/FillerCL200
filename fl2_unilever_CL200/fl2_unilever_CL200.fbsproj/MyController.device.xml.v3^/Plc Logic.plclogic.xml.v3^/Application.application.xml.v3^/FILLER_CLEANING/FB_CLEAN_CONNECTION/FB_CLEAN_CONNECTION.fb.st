@@ -27,8 +27,8 @@ VAR_IN_OUT
 	vD_tankInletDrain		: FB_ACTUATOR;	
 	vF_TankDrainValve		: FB_ACTUATOR;
 	vH_sprayBolls			: FB_ACTUATOR;
-	vJ1_colectorDrainValve	: FB_ACTUATOR;
-	vJ2_colectorDrainValve	: FB_ACTUATOR;
+	vJ1_collectorDrainValve	: FB_ACTUATOR;
+	vJ2_collectorDrainValve	: FB_ACTUATOR;
 	vK_cleaningValve		: FB_ACTUATOR;
 	vN_ManifoldValve		: FB_ACTUATOR;
 	vO_ManifoldValve		: FB_ACTUATOR;
@@ -55,7 +55,7 @@ VAR
 	TON_EmptyingTank		: TON;
 	TON_CheckTankEmpty		: TON;
 	
-	timWaitAfterEmpting		: TIME;
+	timWaitAfterEmptying		: TIME;
 	timInletDrainCleaningDuration	: TIME;
 	timMainInletValveCleaningDuration	: TIME;
 	
@@ -64,7 +64,7 @@ END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-timWaitAfterEmpting:= REAL_TO_TIME (param.timeAfterEmptying * 1000);
+timWaitAfterEmptying:= REAL_TO_TIME (param.timeAfterEmptying * 1000);
 timInletDrainCleaningDuration := REAL_TO_TIME (param.inletDrainCleaningDuration * 1000);
 timMainInletValveCleaningDuration := REAL_TO_TIME (param.mainInletValveCleaningDuration * 1000);
 

@@ -66,7 +66,7 @@ VAR
 	
 	timDelayCalcCorrection		: TIME;
 	timDelayCycle				: TIME;
-	timMaxTimeCylce				: TIME;
+	timMaxTimeCycle				: TIME;
 	timDosingTime				: TIME;
 
 	timSimDosingTime			: TIME;
@@ -141,7 +141,7 @@ state.distep_FB_Dosing:= distep_FB_NozzleDosing;
 (* ################################################################################################################# *)
 timDelayCalcCorrection	:= REAL_TO_TIME (param.delayCalcCorrection * 1000);
 
-timMaxTimeCylce			:= REAL_TO_TIME (param.maxTimeCylce * 1000);
+timMaxTimeCycle			:= REAL_TO_TIME (param.maxTimeCycle * 1000);
 timDelayCycle 			:= REAL_TO_TIME (param.delayCycle * 1000); //ToDo Check UNIT!!
 
 timSimDosingTime		:= REAL_TO_TIME (param.simulateTimeCycle * 1000);

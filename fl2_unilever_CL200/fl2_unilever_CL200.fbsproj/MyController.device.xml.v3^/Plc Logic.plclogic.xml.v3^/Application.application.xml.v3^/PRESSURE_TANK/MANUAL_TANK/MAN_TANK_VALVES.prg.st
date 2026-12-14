@@ -155,16 +155,16 @@ END_IF
 xMBRun_CleaningManifoldValve_J1		:= wMBRun_TankValves.11;
 xMBStop_CleaningManifoldValve_J1		:= wMBStop_TankValves.11;
 
-xMB_CleaningManifoldValve_J1:= machine.vJ1_colectorDrainValve.state.out;
+xMB_CleaningManifoldValve_J1:= machine.vJ1_collectorDrainValve.state.out;
 (* ##################################################################################### *)
 IF xMBRun_CleaningManifoldValve_J1 THEN
 	xMBRun_CleaningManifoldValve_J1:= FALSE;
-	machine.vJ1_colectorDrainValve.fastStart ();
+	machine.vJ1_collectorDrainValve.fastStart ();
 	wMBRun_TankValves.11 := FALSE;
 END_IF
 IF xMBStop_CleaningManifoldValve_J1 THEN
 	xMBStop_CleaningManifoldValve_J1:= FALSE;
-	machine.vJ1_colectorDrainValve.fastStop ();
+	machine.vJ1_collectorDrainValve.fastStop ();
 	wMBStop_TankValves.11 := FALSE;
 END_IF
 
@@ -174,16 +174,16 @@ END_IF
 xMBRun_AddValveForCleaning_J2		:= wMBRun_TankValves.12;
 xMBStop_AddValveForCleaning_J2		:= wMBStop_TankValves.12;
 
-xMB_AddValveForCleaning_J2:= machine.vJ2_colectorDrainValve.state.out;
+xMB_AddValveForCleaning_J2:= machine.vJ2_collectorDrainValve.state.out;
 (* ##################################################################################### *)
 IF xMBRun_AddValveForCleaning_J2 THEN
 	xMBRun_AddValveForCleaning_J2:= FALSE;
-	machine.vJ2_colectorDrainValve.fastStart ();
+	machine.vJ2_collectorDrainValve.fastStart ();
 	wMBRun_TankValves.12 := FALSE;
 END_IF
 IF xMBStop_AddValveForCleaning_J2 THEN
 	xMBStop_AddValveForCleaning_J2:= FALSE;
-	machine.vJ2_colectorDrainValve.fastStop ();
+	machine.vJ2_collectorDrainValve.fastStop ();
 	wMBStop_TankValves.12 := FALSE;
 END_IF
 

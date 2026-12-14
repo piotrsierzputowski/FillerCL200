@@ -144,16 +144,16 @@ END_IF
 
 (* ################################################# *)
 E_TankEmptyingStep.EMPTY_TIMER_RESET_2:
-TON_EmptyingTank(IN:= FALSE, PT:= timTankEmpting);
+TON_EmptyingTank(IN:= FALSE, PT:= timTankEmptying);
 IF NOT(TON_EmptyingTank.Q) THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.EMPTY_TANK;	
 END_IF
 
 (* ################################################# *)
 E_TankEmptyingStep.EMPTY_TANK:
-TON_EmptyingTank(IN:= xTankEmpty AND CIP_input.CIP_Purge_ready, PT:= timTankEmpting);
+TON_EmptyingTank(IN:= xTankEmpty AND CIP_input.CIP_Purge_ready, PT:= timTankEmptying);
 IF TON_EmptyingTank.Q THEN
-	TON_EmptyingTank(IN:= FALSE, PT:= timTankEmpting);
+	TON_EmptyingTank(IN:= FALSE, PT:= timTankEmptying);
 	distep_FB_TankEmptying:= E_TankEmptyingStep.NOZZLE_TIMER_RESET;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
@@ -176,10 +176,10 @@ vP_ManifoldValve.fastStart();
 vR_ManifoldValve.fastStart();
 vS_ManifoldValve.fastStart();
 vN_ManifoldValve.fastStart();
-vJ1_colectorDrainValve.fastStart ();
-vJ2_colectorDrainValve.fastStart ();
+vJ1_collectorDrainValve.fastStart ();
+vJ2_collectorDrainValve.fastStart ();
 
-IF vF_TankDrainValve.state.inOK AND vJ1_colectorDrainValve.state.outOk AND vJ2_colectorDrainValve.state.outOk AND vN_ManifoldValve.state.outOK THEN
+IF vF_TankDrainValve.state.inOK AND vJ1_collectorDrainValve.state.outOk AND vJ2_collectorDrainValve.state.outOk AND vN_ManifoldValve.state.outOK THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.OPEN_NOZZLES;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
@@ -317,8 +317,8 @@ vD_tankDirectInput.fastStop ();
 vF_TankDrainValve.fastStop ();
 vE_inletDrainValve.fastStop ();
 vH_sprayBolls.fastStop ();
-vJ1_colectorDrainValve.fastStop ();
-vJ2_colectorDrainValve.fastStop ();
+vJ1_collectorDrainValve.fastStop ();
+vJ2_collectorDrainValve.fastStop ();
 vK_cleaningValve.fastStop();
 vN_ManifoldValve.fastStop();
 vO_ManifoldValve.fastStop();

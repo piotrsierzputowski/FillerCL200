@@ -83,7 +83,7 @@ xMBPar_Suchobieg_ON				:= wMBPar_Options3.15;
 (* ###################################################################### *)
 xMBPar_DosingDuringNozzleMove	:= wMBPar_Dosing.3;
 
-xMBPar_DosingCorectionTankLevel	:= wMBPar_Dosing.9;
+xMBPar_DosingCorrectionTankLevel	:= wMBPar_Dosing.9;
 xMBPar_DosingStopDuringRefill	:= wMBPar_Dosing.10;
 
 

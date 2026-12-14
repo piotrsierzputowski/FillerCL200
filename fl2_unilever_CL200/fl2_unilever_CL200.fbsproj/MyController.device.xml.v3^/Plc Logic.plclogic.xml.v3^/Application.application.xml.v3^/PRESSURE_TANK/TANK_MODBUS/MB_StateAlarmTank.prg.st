@@ -62,8 +62,8 @@ Refr_04(
 	B09:= xTank_MBErr_ProductFeedingBuffertank_C, 
 	B10:= xTank_MBErr_DrainValveBuffertank_O, 
 	B11:= xTank_MBErr_DrainValveBuffertank_C, 
-	B12:= xTank_MBErr_SafteyValveCleaning_O, 
-	B13:= xTank_MBErr_SafteyValveCleaning_C, 
+	B12:= xTank_MBErr_SafetyValveCleaning_O, 
+	B13:= xTank_MBErr_SafetyValveCleaning_C, 
 	B14:= xTank_MBErr_RinsewaterPressureControlBuffertank_O, 
 	B15:= xTank_MBErr_RinsewaterPressureControlBuffertank_C, 
 	W=> g_W_Tank_MBErr1);

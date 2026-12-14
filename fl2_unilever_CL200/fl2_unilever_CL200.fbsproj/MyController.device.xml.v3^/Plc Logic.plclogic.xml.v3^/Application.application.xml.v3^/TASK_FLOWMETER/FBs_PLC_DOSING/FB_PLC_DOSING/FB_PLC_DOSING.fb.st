@@ -41,7 +41,7 @@ VAR
 	xStopDosing					: BOOL;
 		
 	distep_FB_Dosing			: DINT:= 0;
-	timMaxTimeCylce				: TIME;
+	timMaxTimeCycle				: TIME;
 	TON_CycleTimeout			: TON;
 	TON_CycleTimeMesurment		: TON;
 	timDosingTime				: TIME;	
@@ -141,7 +141,7 @@ ELSE
 END_IF
 
 (* ################################################################################################################# *)
-timMaxTimeCylce:= REAL_TO_TIME (param.maxTimeCylce * 1000);
+timMaxTimeCycle:= REAL_TO_TIME (param.maxTimeCycle * 1000);
 
 timSimDosingTime:= REAL_TO_TIME (param.simulateTimeCycle * 1000);
 timSimFirstDose:= REAL_TO_TIME (param.simulateTimeCycle * 1000 * param.firstDose);
@@ -280,7 +280,7 @@ distep_FB_Dosing:= 230;
 
 (* ################################################# *)
 230:
-TON_CycleTimeout(IN:= TRUE, PT:= timMaxTimeCylce, Q=> , ET=> );
+TON_CycleTimeout(IN:= TRUE, PT:= timMaxTimeCycle, Q=> , ET=> );
 
 IF flow_All_WC OR state.flowLatchWC OR flow_End THEN	
 	distep_FB_Dosing:= 240;
@@ -305,7 +305,7 @@ END_IF
 
 (* ################################################# *)
 250:
-TON_CycleTimeout(IN:= TRUE, PT:= timMaxTimeCylce, Q=> , ET=> );
+TON_CycleTimeout(IN:= TRUE, PT:= timMaxTimeCycle, Q=> , ET=> );
 
 IF flow_End THEN
 	xPaxDosing:= TRUE;	

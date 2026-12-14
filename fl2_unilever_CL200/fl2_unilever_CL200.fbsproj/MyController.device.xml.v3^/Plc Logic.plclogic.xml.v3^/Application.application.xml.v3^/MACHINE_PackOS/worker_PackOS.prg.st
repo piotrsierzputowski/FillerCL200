@@ -17,8 +17,8 @@ VAR
 
 	xInitPackOS	: BOOL;
 	indx		: INT;
-	distepExeption: DINT:= 0;
-	exeptionStr	 : STRING;
+	distepException: DINT:= 0;
+	exceptionStr	 : STRING;
 	exceptionData: alrData;
 	iny : INT;
 	
@@ -100,25 +100,25 @@ MachinePackTag.Status.MaterialInterlock[2]	:= TRUE;
 MachinePackTag.Status.MaterialInterlocked	:= CheckTable(MachinePackTag.Status.MaterialInterlock);
 
 (* ###################################################################################################################### *)
-CASE distepExeption OF
+CASE distepException OF
 	
 0:
 IF machine.state.globalAlarm  THEN
-	exeptionStr:= '';
+	exceptionStr:= '';
 	exceptionData.strException:= '';
-	distepExeption:= 10;	
+	distepException:= 10;	
 ELSIF machine.packML_u2.state.workState.stopping THEN
-	exeptionStr:= '';
+	exceptionStr:= '';
 	exceptionData.strException:= '';
-	distepExeption:= 600;
+	distepException:= 600;
 ELSIF machine.packML_u2.state.workState.aborted AND (NOT machine.state.globalAlarm) THEN
-	exeptionStr:= '';
+	exceptionStr:= '';
 	exceptionData.strException:= '';
-	distepExeption:= 600;
+	distepException:= 600;
 ELSIF ETH_MCToFl.transparentMode THEN
-	exeptionStr:= '';
+	exceptionStr:= '';
 	exceptionData.strException:= '';
-	distepExeption:= 700;
+	distepException:= 700;
 END_IF
 
 10:
@@ -131,122 +131,122 @@ END_IF
 
 IF xErrCheck THEN
 	exceptionData:= AlarmsFiller_400003 (wMBErr0);
-	distepExeption:= 500;
+	distepException:= 500;
 ELSE
-	distepExeption:= 20;	
+	distepException:= 20;	
 END_IF
 
 20:
 IF (wMBErr1 <> 0) 				THEN	
 	exceptionData:= AlarmsFiller_400004 (wMBErr1);
-	distepExeption:= 500;		
+	distepException:= 500;		
 ELSE
-	distepExeption:= 30;
+	distepException:= 30;
 END_IF
 
 30:
 IF (wMBErr2 <> 0) 				THEN	
 	exceptionData:= AlarmsFiller_400005 (wMBErr2);
-	distepExeption:= 500;	
+	distepException:= 500;	
 ELSE
-	distepExeption:= 40;
+	distepException:= 40;
 END_IF
 
 40:
 IF (wMBErr3 <> 0) 				THEN
 	exceptionData:= AlarmsFiller_400006 (wMBErr3);
-	distepExeption:= 500;
+	distepException:= 500;
 ELSE	
-	distepExeption:= 50;	
+	distepException:= 50;	
 END_IF
 
 50:
 IF (wMBErr4 <> 0) 				THEN
 	exceptionData:= AlarmsFiller_400007 (wMBErr4);
-	distepExeption:= 500;
+	distepException:= 500;
 ELSE	
-	distepExeption:= 60;	
+	distepException:= 60;	
 END_IF
 
 60:
 IF (wMBErr5 <> 0) 				THEN
 	exceptionData:= AlarmsFiller_400008 (wMBErr5);
-	distepExeption:= 500;
+	distepException:= 500;
 ELSE	
-	distepExeption:= 70;	
+	distepException:= 70;	
 END_IF
 
 70:
 IF (wMBErr6 <> 0) 				THEN
 	exceptionData:= AlarmsFiller_400009 (wMBErr6);
-	distepExeption:= 500;
+	distepException:= 500;
 ELSE	
-	distepExeption:= 80;	
+	distepException:= 80;	
 END_IF
 
 80:
 IF (wMBErr7 <> 0) 				THEN
 	exceptionData:= AlarmsFiller_400010 (wMBErr7);
-	distepExeption:= 500;
+	distepException:= 500;
 ELSE	
-	distepExeption:= 90;	
+	distepException:= 90;	
 END_IF
 
 90:
 IF (wMBErr8 <> 0) 				THEN
 	exceptionData:= AlarmsFiller_400011 (wMBErr8);
-	distepExeption:= 500;
+	distepException:= 500;
 ELSE	
-	distepExeption:= 100;	
+	distepException:= 100;	
 END_IF
 
 100:
 IF (wMBErr9 <> 0) 				THEN
 	exceptionData:= AlarmsFiller_400012 (wMBErr9);
-	distepExeption:= 500;
+	distepException:= 500;
 ELSE	
-	distepExeption:= 110;	
+	distepException:= 110;	
 END_IF
 
 110:
 IF (g_W_Tank_MBErr0 <> 0) 				THEN
 	exceptionData:= AlarmsTank_403003 (g_W_Tank_MBErr0);
-	distepExeption:= 500;
+	distepException:= 500;
 ELSE	
-	distepExeption:= 120;	
+	distepException:= 120;	
 END_IF
 
 120:
 IF (g_W_Tank_MBErr1 <> 0) 				THEN
 	exceptionData:= AlarmsTank_403004 (g_W_Tank_MBErr1);
-	distepExeption:= 500;
+	distepException:= 500;
 ELSE	
-	distepExeption:= 130;	
+	distepException:= 130;	
 END_IF
 
 130:
 IF (g_W_Tank_MBErr2 <> 0) 				THEN
 	exceptionData:= AlarmsTank_403005 (g_W_Tank_MBErr2);
-	distepExeption:= 500;
+	distepException:= 500;
 ELSE	
-	distepExeption:= 140;	
+	distepException:= 140;	
 END_IF
 
 140:
 IF (g_W_Tank_MBErr3 <> 0) 				THEN
 	exceptionData:= AlarmsTank_403006 (g_W_Tank_MBErr3);
-	distepExeption:= 500;
+	distepException:= 500;
 ELSE	
-	distepExeption:= 150;	
+	distepException:= 150;	
 END_IF
 
 
 
 IF (exceptionData.strException = '') THEN
-	exeptionStr:= 'Filler A00  Dosing module error';
+	exceptionStr:= 'Filler A00  Dosing module error';
 	exceptionData.dExceptionID:= 0;
 END_IF
-distepExeption:= 500;
+distepException:= 500;
 
 
 
@@ -256,7 +256,7 @@ MachinePackTag.Admin.StopReason.Category:= ALARM;
 MachinePackTag.Admin.StopReason.Message:= exceptionData.strException;
 MachinePackTag.Admin.StopReason.Trigger:= TRUE;
 MachinePackTag.Admin.StopReason.DateTime := PackML.FC_GetDateTimeAsArray();	
-distepExeption:= 510;
+distepException:= 510;
 
 510:
 IF (NOT machine.state.globalAlarm) AND (machine.packML_u2.state.workState.execute OR 
@@ -265,7 +265,7 @@ IF (NOT machine.state.globalAlarm) AND (machine.packML_u2.state.workState.execut
 	MachinePackTag.Admin.StopReason.AckDateTime := PackML.FC_GetDateTimeAsArray();
 	MachinePackTag.Admin.StopReason.Message:= '';
 	MachinePackTag.Admin.StopReason.ID:= 0;
-	distepExeption:= 0;	
+	distepException:= 0;	
 END_IF
 
 
@@ -277,25 +277,25 @@ MachinePackTag.Admin.StopReason.Trigger:= TRUE;
 MachinePackTag.Admin.StopReason.DateTime := PackML.FC_GetDateTimeAsArray();
 TON_Trig(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_Trig.Q) THEN
-	distepExeption:= 610;
+	distepException:= 610;
 END_IF
 
 
 610:
 TON_Trig(IN:= TRUE, PT:= T#2S, Q=> , ET=> );
 IF machine.state.globalAlarm THEN
-	exeptionStr:= '';
+	exceptionStr:= '';
 	exceptionData.strException:= '';
-	distepExeption:= 10;
+	distepException:= 10;
 ELSIF (machine.packML_u2.state.workState.execute OR machine.packML_u2.state.workState.suspended OR
 		machine.packML_u2.state.workState.held) AND TON_Trig.Q AND machine.param.fl1_production THEN
-	exeptionStr:= '';
+	exceptionStr:= '';
 	exceptionData.strException:= '';
-	distepExeption:= 620;
+	distepException:= 620;
 ELSIF  TON_Trig.Q AND (NOT machine.param.fl1_production) THEN
-	exeptionStr:= '';
+	exceptionStr:= '';
 	exceptionData.strException:= '';
-	distepExeption:= 620;
+	distepException:= 620;
 END_IF
 
 620:
@@ -303,7 +303,7 @@ MachinePackTag.Admin.StopReason.Trigger:= FALSE;
 MachinePackTag.Admin.StopReason.ID:= 0;
 MachinePackTag.Admin.StopReason.AckDateTime := PackML.FC_GetDateTimeAsArray();	
 MachinePackTag.Admin.StopReason.Message:= '';
-distepExeption:= 0;	
+distepException:= 0;	
 
 
 700:
@@ -314,21 +314,21 @@ MachinePackTag.Admin.StopReason.Trigger:= TRUE;
 MachinePackTag.Admin.StopReason.DateTime := PackML.FC_GetDateTimeAsArray();
 TON_Trig(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_Trig.Q) THEN
-	distepExeption:= 710;
+	distepException:= 710;
 END_IF
 
 
 710:
 TON_Trig(IN:= TRUE, PT:= T#2S, Q=> , ET=> );
 IF machine.state.globalAlarm THEN
-	exeptionStr:= '';
+	exceptionStr:= '';
 	exceptionData.strException:= '';
-	distepExeption:= 10;
+	distepException:= 10;
 ELSIF (machine.packML_u2.state.workState.execute OR machine.packML_u2.state.workState.suspended OR
 		machine.packML_u2.state.workState.held) AND (NOT ETH_MCToFl.transparentMode) AND TON_Trig.Q THEN
-	exeptionStr:= '';
+	exceptionStr:= '';
 	exceptionData.strException:= '';
-	distepExeption:= 720;
+	distepException:= 720;
 END_IF
 
 720:
@@ -336,7 +336,7 @@ MachinePackTag.Admin.StopReason.Trigger:= FALSE;
 MachinePackTag.Admin.StopReason.ID:= 0;
 MachinePackTag.Admin.StopReason.AckDateTime := PackML.FC_GetDateTimeAsArray();	
 MachinePackTag.Admin.StopReason.Message:= '';
-distepExeption:= 0;	
+distepException:= 0;	
 
 
 END_CASE
@@ -421,8 +421,8 @@ END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)	
-FillerPackTag.Status.MachSpeed						:= machine.preformanceFiller.main.state.avr_OneCycle;
-FillerPackTag.Status.CurMachSpeed					:= machine.preformanceFiller.main.state.oneCycle;
+FillerPackTag.Status.MachSpeed						:= machine.performanceFiller.main.state.avr_OneCycle;
+FillerPackTag.Status.CurMachSpeed					:= machine.performanceFiller.main.state.oneCycle;
 FillerPackTag.Status.EquipmentInterlock_BlockedTime	:= machine.state.blockedTime/1000;
 FillerPackTag.Status.EquipmentInterlock_StarvedTime	:= machine.state.starvedTime/1000;
 

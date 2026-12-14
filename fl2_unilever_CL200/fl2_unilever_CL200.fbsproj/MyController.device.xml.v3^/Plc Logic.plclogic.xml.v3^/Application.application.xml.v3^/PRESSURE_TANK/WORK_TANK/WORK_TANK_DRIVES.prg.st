@@ -125,34 +125,34 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 IF (NOT xMBParam_CleaningParamLatch) THEN
-	machine.tankEmpting.param.timeDrainingByNozzle	:= WORD_TO_REAL(wMB_TankClean_EmptyingNozzleTime);
-	machine.tankEmpting.param.timeDrainingByDrain	:= 30.0;
-	machine.tankEmpting.param.timeTankEmptying		:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
-	machine.tankEmpting.param.tankEmptyLevel		:= INT_TO_REAL(iTankZeroLevel);   
-	machine.tankEmpting.param.timeAfterEmptying		:= WORD_TO_REAL(wMB_TankClean_AFterEmptyingTankTime); 
+	machine.tankEmptying.param.timeDrainingByNozzle	:= WORD_TO_REAL(wMB_TankClean_EmptyingNozzleTime);
+	machine.tankEmptying.param.timeDrainingByDrain	:= 30.0;
+	machine.tankEmptying.param.timeTankEmptying		:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
+	machine.tankEmptying.param.tankEmptyLevel		:= INT_TO_REAL(iTankZeroLevel);   
+	machine.tankEmptying.param.timeAfterEmptying		:= WORD_TO_REAL(wMB_TankClean_AFterEmptyingTankTime); 
 ELSE
-	machine.tankEmpting.param.timeDrainingByNozzle	:= machine.param.cleaning_param.tankEmpting_timeDrainingByNozzle;
-	machine.tankEmpting.param.timeDrainingByDrain	:= machine.param.cleaning_param.tankEmpting_timeDrainingByDrain;
-	machine.tankEmpting.param.timeAfterEmptying		:= machine.param.cleaning_param.tankEmpting_timeAfterEmptying;
-	machine.tankEmpting.param.timeTankEmptying		:= machine.param.cleaning_param.tankEmpting_timeAfterEmptying;
-	machine.tankEmpting.param.tankEmptyLevel		:= machine.param.cleaning_param.tankEmpting_tankEmptyLevel;  
+	machine.tankEmptying.param.timeDrainingByNozzle	:= machine.param.cleaning_param.tankEmptying_timeDrainingByNozzle;
+	machine.tankEmptying.param.timeDrainingByDrain	:= machine.param.cleaning_param.tankEmptying_timeDrainingByDrain;
+	machine.tankEmptying.param.timeAfterEmptying		:= machine.param.cleaning_param.tankEmptying_timeAfterEmptying;
+	machine.tankEmptying.param.timeTankEmptying		:= machine.param.cleaning_param.tankEmptying_timeAfterEmptying;
+	machine.tankEmptying.param.tankEmptyLevel		:= machine.param.cleaning_param.tankEmptying_tankEmptyLevel;  
 END_IF
 
-machine.tankEmpting.drive(
+machine.tankEmptying.drive(
 	volumeMeasureBuffertank:= rVolumeMeasureBuffertank_L,
 	rSetPressure:= WORD_TO_REAL (wMB_EmptyingPointPressureMeasureBuffertank)/100,
 	xAlarm:= xMBErr_AWARIA OR xTank_MBErr_AWARIA,
 	iNrNozzlesInMachine:=machine.config.iNozzleNumbers, 
 	draingValveOpen:= CIP_DrainValveOpen,
-	param:= machine.tankEmpting.param, 
+	param:= machine.tankEmptying.param, 
 	vA_MainInletValve:= machine.vA_MainInletValve,
 	vD_tankDirectInput:= machine.vD_inletDrainValve,	
 	vF_TankDrainValve:= machine.vF_TankDrainValve,
 	vE_inletDrainValve:= machine.vD_inletDrainValve,
 	vH_sprayBolls:= machine.vH_sprayBollsValve,
 	vN_ManifoldValve:=machine.vN_ManifoldValve,
-	vJ1_colectorDrainValve:= machine.vJ1_colectorDrainValve,
-	vJ2_colectorDrainValve:= machine.vJ2_colectorDrainValve,
+	vJ1_collectorDrainValve:= machine.vJ1_collectorDrainValve,
+	vJ2_collectorDrainValve:= machine.vJ2_collectorDrainValve,
 	vK_cleaningValve:= machine.vK_cleaningValve,
 	vO_ManifoldValve:= machine.vO_ManifoldValve,
 	vP_ManifoldValve:= machine.vP_ManifoldValve,
@@ -162,12 +162,12 @@ machine.tankEmpting.drive(
 	nozzles:= fillerMachine.nozzles, 
 	CIP_input:=CIP_Inputs,
 	CIP_output:=CIP_Outputs,
-	state=> machine.tankEmpting.state);
+	state=> machine.tankEmptying.state);
 	
 (* ###################################################################################################################### *)
 IF NOT CIP_Inputs.CIP_Purge_ready AND
 	((machine.fillerAutoVenting.state.step >= E_VentingStep.WAIT_CIP_PURGE_READY AND machine.fillerAutoVenting.state.step <= E_VentingStep.RINSE_START) OR
-	 (machine.tankEmpting.state.distep >= E_TankEmptyingStep.WAIT_CIP_PURGE_READY AND machine.tankEmpting.state.distep <= E_TankEmptyingStep.PASS_340)) THEN
+	 (machine.tankEmptying.state.distep >= E_TankEmptyingStep.WAIT_CIP_PURGE_READY AND machine.tankEmptying.state.distep <= E_TankEmptyingStep.PASS_340)) THEN
 	xMB_LineControlPurgeNotReady := TRUE;
 ELSE
 	xMB_LineControlPurgeNotReady := FALSE;
@@ -201,8 +201,8 @@ machine.connectionCleaning.drive(
 	vD_tankInletDrain:= machine.vD_inletDrainValve,	
 	vF_TankDrainValve:= machine.vF_TankDrainValve,
 	vH_sprayBolls:= machine.vH_sprayBollsValve,
-	vJ1_colectorDrainValve:= machine.vJ1_colectorDrainValve,
-	vJ2_colectorDrainValve:= machine.vJ2_colectorDrainValve,
+	vJ1_collectorDrainValve:= machine.vJ1_collectorDrainValve,
+	vJ2_collectorDrainValve:= machine.vJ2_collectorDrainValve,
 	vN_ManifoldValve:=machine.vN_ManifoldValve,
 	vO_ManifoldValve:= machine.vO_ManifoldValve,
 	vP_ManifoldValve:= machine.vP_ManifoldValve,
@@ -247,8 +247,8 @@ machine.tankCleaning.drive(
 	vE_inletDrainValve:= machine.vD_inletDrainValve,
 	vH_sprayBolls:= machine.vH_sprayBollsValve,
 	vI_sprayBolls:= machine.vI_sprayBollsValve,
-	vJ1_colectorDrainValve:= machine.vJ1_colectorDrainValve,
-	vJ2_colectorDrainValve:= machine.vJ2_colectorDrainValve,
+	vJ1_collectorDrainValve:= machine.vJ1_collectorDrainValve,
+	vJ2_collectorDrainValve:= machine.vJ2_collectorDrainValve,
 	vK_cleaningValve:= machine.vK_cleaningValve,
 	vN_ManifoldValve:=machine.vN_ManifoldValve,
 	vT_CIPValve := machine.vT_CIPValve,
@@ -295,8 +295,8 @@ machine.nozzlesCleaning.drive(
 	vF_TankDrainValve:= machine.vF_TankDrainValve,
 	vE_inletDrainValve:= machine.vD_inletDrainValve,
 	vH_sprayBolls:= machine.vH_sprayBollsValve,
-	vJ1_colectorDrainValve:= machine.vJ1_colectorDrainValve,
-	vJ2_colectorDrainValve:= machine.vJ2_colectorDrainValve,
+	vJ1_collectorDrainValve:= machine.vJ1_collectorDrainValve,
+	vJ2_collectorDrainValve:= machine.vJ2_collectorDrainValve,
 	vN_ManifoldValve:= machine.vN_ManifoldValve,
 	vO_ManifoldValve:= machine.vO_ManifoldValve,
 	vP_ManifoldValve:= machine.vP_ManifoldValve,
@@ -350,8 +350,8 @@ machine.nozzlesBlowing.drive(
 	vD_tankDirectInput:= machine.vD_inletDrainValve,	
 	vF_TankDrainValve:= machine.vF_TankDrainValve,
 	vH_sprayBolls:= machine.vH_sprayBollsValve,
-	vJ1_colectorDrainValve:= machine.vJ1_colectorDrainValve,
-	vJ2_colectorDrainValve:= machine.vJ2_colectorDrainValve,
+	vJ1_collectorDrainValve:= machine.vJ1_collectorDrainValve,
+	vJ2_collectorDrainValve:= machine.vJ2_collectorDrainValve,
 	vN_ManifoldValve:= machine.vN_ManifoldValve,
 	vO_ManifoldValve:= machine.vO_ManifoldValve,
 	vP_ManifoldValve:= machine.vP_ManifoldValve,

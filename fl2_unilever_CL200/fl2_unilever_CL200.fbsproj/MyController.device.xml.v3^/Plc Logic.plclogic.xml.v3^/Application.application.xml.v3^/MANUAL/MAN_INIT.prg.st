@@ -1013,8 +1013,8 @@ distep_Work_MAN_INIT:= E_ManInitStep.TRAY_OUT_CENTR_OPEN;
 E_ManInitStep.TRAY_OUT_CENTR_OPEN:
 machine.center.fastStop ();
 machine.tray.fastStart ();
-IF (trawersingCycleCounter > 1000000) THEN
-	xMB_TrawersingCycleMax:= TRUE;	
+IF (traversingCycleCounter > 1000000) THEN
+	xMB_TraversingCycleMax:= TRUE;	
 END_IF 
 distep_Work_MAN_INIT:= E_ManInitStep.PASS_1820;
 

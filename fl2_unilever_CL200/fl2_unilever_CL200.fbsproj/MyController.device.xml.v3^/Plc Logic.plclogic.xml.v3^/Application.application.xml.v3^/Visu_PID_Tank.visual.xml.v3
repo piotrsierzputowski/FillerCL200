@@ -36765,7 +36765,7 @@ __V3_CONTENT__
             </Single>
             <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
               <Single Name="Id" Type="long">1999528970</Single>
-              <Single Name="Value" Type="string">machine.tankEmpting.state.running</Single>
+              <Single Name="Value" Type="string">machine.tankEmptying.state.running</Single>
             </Single>
             <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
               <Single Name="Id" Type="long">401380312</Single>

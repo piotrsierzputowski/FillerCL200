@@ -59,7 +59,7 @@ xMB_TankAirpressureFeedingWaterpump_MaxTime		: BOOL;
 xMB_TankAirpressureFeedingWaterpump_MaxTimeS	: BOOL;
 xMB_ManDrainValveBuffertank						: BOOL;
 xMB_SimEndBatch									: BOOL;
-xMB_ColectorDrainValve							: BOOL;
+xMB_CollectorDrainValve							: BOOL;
 
 xMB_SafetyValve									: BOOL;
 xMB_ConfirmStepWindow							: BOOL;
@@ -112,7 +112,7 @@ wMB_TankStatePumps 		AT 		%MW3028:WORD;	// 403029: high max level, pump leak / f
 xMB_HIGH_MAX_LEVEL								: BOOL;
 xMB_LeakDetectionPump							: BOOL;
 xMB_FeedbackHypoPump							: BOOL;
-xMB_FeedbackFillonlyump							: BOOL;
+xMB_FeedbackFillonlyPump							: BOOL;
 xMB_LeakDetectioMinorPump						: BOOL;
 
 
@@ -120,7 +120,7 @@ xMB_LeakDetectioMinorPump						: BOOL;
 wMB_TankStateBufferValvesOpen 		AT 		%MW3029:WORD;	// 403030: buffer tank valves open
 xMB_ProductFeedingBuffertank_O					: BOOL;
 xMB_DrainValveBuffertank_O						: BOOL;
-xMB_SafteyValveCleaning_O						: BOOL;
+xMB_SafetyValveCleaning_O						: BOOL;
 xMB_RinsewaterPressureControlBuffertank_O		: BOOL;
 xMB_PressureReliefValvePump_O					: BOOL;
 xMB_SanitationSproeibol_O						: BOOL;
@@ -131,7 +131,7 @@ xMB_ProduktPumpMinor_O							: BOOL;
 wMB_TankStateBufferValvesClosed 		AT 		%MW3030:WORD;	// 403031: buffer tank valves closed
 xMB_ProductFeedingBuffertank_C					: BOOL;
 xMB_DrainValveBuffertank_C						: BOOL;
-xMB_SafteyValveCleaning_C						: BOOL;
+xMB_SafetyValveCleaning_C						: BOOL;
 xMB_RinsewaterPressureControlBuffertank_C		: BOOL;
 xMB_PressureReliefValvePump_C					: BOOL;
 xMB_SanitationSproeibol_C						: BOOL;

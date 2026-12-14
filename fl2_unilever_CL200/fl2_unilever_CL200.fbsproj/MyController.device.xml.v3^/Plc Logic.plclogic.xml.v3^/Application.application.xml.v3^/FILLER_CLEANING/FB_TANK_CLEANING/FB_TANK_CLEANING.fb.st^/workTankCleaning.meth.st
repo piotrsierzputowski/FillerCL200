@@ -424,7 +424,7 @@ END_IF
 
 (* ################################################# *)
 E_TankCleaningStep.WAIT_AFTER_EMPTYING:
-TON_EmptyingTank(IN:= TRUE, PT:= timWaitAfterEmpting);
+TON_EmptyingTank(IN:= TRUE, PT:= timWaitAfterEmptying);
 IF TON_EmptyingTank.Q THEN
 	TON_EmptyingTank(IN:=FALSE);
 	distep_FB_TankCleaning:= E_TankCleaningStep.STOP_PRESSURE;
@@ -440,7 +440,7 @@ E_TankCleaningStep.STOP_PRESSURE:
 tankPressure.drive.stop();
 tankPressure.drive.releasePressure();
 vF_TankDrainValve.fastStop();
-vJ1_colectorDrainValve.fastStop();
+vJ1_collectorDrainValve.fastStop();
 FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;
 	nozzles[idx].close:= TRUE;	
@@ -482,8 +482,8 @@ vF_TankDrainValve.fastStop ();
 vH_sprayBolls.fastStop ();
 vI_sprayBolls.fastStop ();
 vT_CIPValve.fastStop();
-vJ1_colectorDrainValve.fastStop ();
-vJ2_colectorDrainValve.fastStop ();
+vJ1_collectorDrainValve.fastStop ();
+vJ2_collectorDrainValve.fastStop ();
 vK_cleaningValve.fastStop();
 vN_ManifoldValve.fastStop();
 tankPressure.drive.stop();
