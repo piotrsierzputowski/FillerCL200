@@ -760,18 +760,6 @@ wMB_AirPressureMax					AT %MW472 : WORD;
 
 (* ########################################################## *)
 
-wMB_InputConv1Speed						AT %MW475 : WORD;
-wMB_InputConv1Acc						AT %MW476 : WORD;
-wMB_InputConv1Dcc						AT %MW477 : WORD;
-
-(* ########################################################## *)
-
-wMB_InputConv2Speed						AT %MW478 : WORD;
-wMB_InputConv2Acc						AT %MW479 : WORD;
-wMB_InputConv2Dcc						AT %MW480 : WORD;
-
-(* ########################################################## *)
-
 wMB_AutoVentRinseOn						AT %MW481 : WORD;
 wMB_AutoVentRinseOff					AT %MW482 : WORD;
 wMB_AutoVentFinalRinse					AT %MW483 : WORD;

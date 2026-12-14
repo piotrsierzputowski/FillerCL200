@@ -73,11 +73,7 @@ machine.state.ready					:= machine.state.initializationStatus;
 machine.param.paxCountInCycle		:= xMB_CageConveyorPaxCount;
 
 (* ############################################################################################################## *)
-IF (wMB_InputConv1Speed > 0) THEN
-	machine.conveyorSpeed		:= WORD_TO_REAL(wMB_InputConv1Speed) /10;	
-ELSE
-	machine.conveyorSpeed		:= WORD_TO_REAL(130);
-END_IF
+machine.conveyorSpeed		:= 130.0;	// input conveyor speed [m/min], fixed (no HMI register)
 machine.conveyorSpeed_m_s	:= machine.conveyorSpeed / 60.0;
 
 
