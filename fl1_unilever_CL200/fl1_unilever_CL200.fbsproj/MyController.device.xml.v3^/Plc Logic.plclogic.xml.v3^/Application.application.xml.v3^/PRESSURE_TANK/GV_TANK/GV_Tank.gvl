@@ -24,10 +24,6 @@ VAR_GLOBAL
 	xTank_Zn_MANUAL				: BOOL;
 		
 	xTank_Zn_PRACA				: BOOL;
-	xTank_Zn_PRACA_EN			: BOOL;
-	xTank_Zn_CYKL_END			: BOOL;
-	xTank_Zn_CYKL_END_STOP		: BOOL;
-	xTank_Zn_FirstCykl			: BOOL;
 	
 	xZn_ProductFeedingBuffertank: BOOL;
 	
@@ -42,11 +38,8 @@ VAR_GLOBAL
 (* ###################################################################### *)
 	TON_MaxTimeFeedingPump		: TON;
 	
-	xZn_LowTankLevel 			: BOOL;
 	xZnPressureOutOfTolerance 	: BOOL;
 	
-	QUE_Zn_LowTankLevel 		: FB_QUE;
-	QUE_Zn_LowTankLevel_IN 		: BOOL;
 (* ###################################################################### *)
 (* ###################################################################### *)
 	xPositionerValvesOpenAll							: BOOL;
@@ -88,8 +81,6 @@ VAR_GLOBAL
 (* ###################################################################### *)	
 (* ###################################################################### *)
 (* ###################################################################### *)
-	g_TIME_CzasCyklu_StepAll 		: TIME;
-	g_REAL_CzasCyklu_StepAll 		: REAL;
 
 	g_TIME_CzasCyklu_StepAll_Act	: TIME;
 	g_TIME_CzasCyklu_StepN_Act		: TIME;

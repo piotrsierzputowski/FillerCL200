@@ -15,8 +15,6 @@ __DECLARATION__
 PROGRAM MAN_WORK_MFILL
 VAR
 	g_b_Zn_EN_MAN_WORKS: BOOL;
-	g_b_Zn_Internal_CENTR_EN: BOOL;
-	TON_Ruch_Centr_Man: TON;
 	g_b_Ruch_Ryn_EN: BOOL;
 	g_b_Zn_EN1_MAN_WORKS: BOOL;
 	F_TRIG_Manual_OFF: F_TRIG;

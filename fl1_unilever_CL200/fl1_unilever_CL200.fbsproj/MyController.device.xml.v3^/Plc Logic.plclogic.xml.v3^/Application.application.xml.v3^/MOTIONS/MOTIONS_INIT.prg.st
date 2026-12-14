@@ -26,7 +26,6 @@ VAR
 	distep_DRV_RotInit 			: DINT:= 0;
 	TON_WaitForRotComm			: TON;
 	TON_TestForAWR_RotOFF		: TON;
-	TON_WaitForStopAWRRotPauza	: TON;
 	TON_WaitForDrvRotRestart	: TON;
 	
 END_VAR

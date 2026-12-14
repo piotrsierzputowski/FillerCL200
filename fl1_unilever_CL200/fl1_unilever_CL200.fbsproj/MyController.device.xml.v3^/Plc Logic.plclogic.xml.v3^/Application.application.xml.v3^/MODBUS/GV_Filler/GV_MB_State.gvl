@@ -65,7 +65,6 @@ VAR_GLOBAL
 	xMB_TRN								(*AT  %MX7.9*) : BOOL;
 	xMB_Wyl_GD_EN						(*AT  %MX7.10*) : BOOL;
 	xMB_Centr_GD_EN					 	(*AT  %MX7.11*) : BOOL;
-	xMB_Wyl_Otw					 	 	(*AT  %MX7.12*) : BOOL;
 	xMB_SepWyNal_2			 	 	 	(*AT  %MX7.8 *): BOOL; (*Separator przy nalewarce*)
 	xMB_Ryn					 	 		(*AT  %MX7.13*) : BOOL;
 	xMB_INIT_Start					 	(*AT  %MX7.14*) : BOOL;
@@ -158,9 +157,7 @@ VAR_GLOBAL
 	xMB_EZ_Wylewka6						(*AT  %MX15.5*) : BOOL;
 	xMB_DV1_CyklTestowy					(*AT  %MX15.6*) : BOOL;
 	xMB_DV2_CyklTestowy					(*AT  %MX15.7*) : BOOL;
-	xMB_DV3_CyklTestowy					(*AT  %MX15.8*) : BOOL;
 	xMB_DV1_OdpowCykl					(*AT  %MX15.8*) : BOOL;
-	xMB_DV4_CyklTestowy					(*AT  %MX15.9*) : BOOL;	
 	xMB_DV2_OdpowCykl					(*AT  %MX15.9*) : BOOL;
 	xMB_DV5_CyklTestowy					(*AT  %MX15.10*) : BOOL;
 	xMB_DV6_CyklTestowy					(*AT  %MX15.11*) : BOOL;
@@ -288,8 +285,6 @@ VAR_GLOBAL
 (* ######################################################################################### *)	
 	
 (* ######################################################################################### *)
-	g_W_LiczPAX_OUT			AT	%MW38:WORD;
-	g_W_LiczPAX_IN			AT	%MW39:WORD;
 	
 (* ######################################################################################### *)
 	g_W_CNT_BAD		 	AT 	%MW40:UINT;

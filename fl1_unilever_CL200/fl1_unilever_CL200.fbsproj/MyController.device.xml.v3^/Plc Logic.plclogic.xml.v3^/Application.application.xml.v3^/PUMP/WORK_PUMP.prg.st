@@ -14,9 +14,6 @@ __METADATA__
 __DECLARATION__
 PROGRAM WORK_PUMP
 VAR
-	g_b_Zn_Pompa_START_Temp: BOOL;
-	R_TRIG_SetZnPompaPraca: R_TRIG;
-	R_TRIG_SetFirstStartPompa: R_TRIG;
 	g_b_Zn_MediumLevelOK: BOOL;
 
 	iTankStopRefill1		: INT;

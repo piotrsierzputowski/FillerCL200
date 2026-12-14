@@ -16,13 +16,10 @@ PROGRAM MAN_WORK_TANK
 VAR
 	g_b_Zn_EN_MAN_WORKS: BOOL;
 	Obr_aa: INT;
-	TON_CzasRuchuObr: TON;
-	TON_CzasTrigCheckerMan: TON;
 	TON_WaitForReadChecker: TON;
 	TON_StartTrigCheckerMan: TON;
 
 	TON_StartSzukZnacznik: TON;
-	g_b_StartSzukZn_EN: BOOL;
 	TON_WaitForNextMove: TON;
 	TON_EzBezpOFFManual: TON;
 	

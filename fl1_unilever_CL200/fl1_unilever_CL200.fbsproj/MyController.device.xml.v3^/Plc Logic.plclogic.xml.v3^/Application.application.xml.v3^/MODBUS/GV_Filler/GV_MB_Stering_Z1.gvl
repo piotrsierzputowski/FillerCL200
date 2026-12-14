@@ -23,14 +23,6 @@ VAR_GLOBAL
 	xMBStr_PLC_DIS_Zx				 (*AT  %MX549.5*) : BOOL;		(* Skasuj sterownik PLC Enable *)
 	xMBStr_Clr_Cnt_Z12				 (*AT  %MX549.6*) : BOOL;		(* Kasowanie licznika Z12 *)
 	xMBStr_Clr_Cnt_Z34				 (*AT  %MX549.7*) : BOOL;		(* Kasowanie licznika Z34 *)
-	xMBStr_Set_PRACA_Z1			 	 (*AT  %MX549.8*) : BOOL;		(* Ustaw PRACA Z1*)
-	xMBStr_Clr_PRACA_Z1			 	 (*AT  %MX549.9*) : BOOL;		(* Skasuj PRACA Z1*)
-	xMBStr_Set_PRACA_Z2			 	 (*AT  %MX549.10*) : BOOL;	(* Ustaw PRACA Z2*)
-	xMBStr_Clr_PRACA_Z2			 	 (*AT  %MX549.11*) : BOOL;	(* Skasuj PRACA Z2*)
-	xMBStr_Set_PRACA_Z3			 	 (*AT  %MX549.12*) : BOOL;	(* Ustaw PRACA Z3*)
-	xMBStr_Clr_PRACA_Z3			 	 (*AT  %MX549.13*) : BOOL;	(* Skasuj PRACA Z3*)
-	xMBStr_Set_PRACA_Z4			 	 (*AT  %MX549.14*) : BOOL;	(* Ustaw PRACA Z4*)
-	xMBStr_Clr_PRACA_Z4			 	 (*AT  %MX549.15*) : BOOL;	(* Skasuj PRACA Z4*)
 	xMBStr_Clr_Line					(*AT  %MX549.15*) : BOOL;	
 
 	

@@ -30,7 +30,6 @@ VAR
 	ix: INT;
 
 	
-	RTRIG_Awaria	:R_TRIG;
 	
 	WDW_NS1 	:WORD_AS_DWORD;
 	WDW_NS2 	:WORD_AS_DWORD;
