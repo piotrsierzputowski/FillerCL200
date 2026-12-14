@@ -49,8 +49,8 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 // START/STOP  from HMI
-xMBRun_Global_START_HMI				:= R40053.5;
-xMBStop_Global_START_HMI			:= R40054.5;
+xMBRun_Global_START_HMI				:= wMBRun_StartReset.5;
+xMBStop_Global_START_HMI			:= wMBStop_StartReset.5;
 
 (* ###################################################################################################################### *)
 IF xMBRun_Global_START_HMI THEN
@@ -60,7 +60,7 @@ IF xMBRun_Global_START_HMI THEN
 	ELSE
 		xStartHMI:= TRUE;
 	END_IF
-	R40053:= R40053 AND ( 2#1111_1111_1101_1111);
+	wMBRun_StartReset.5 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
@@ -71,12 +71,12 @@ IF xMBStop_Global_START_HMI THEN
 	ELSE
 		xStopHMI:= TRUE;
 	END_IF
-	R40054:= R40054 AND ( 2#1111_1111_1101_1111);
+	wMBStop_StartReset.5 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_Global_RESET_HMI					:= R40053.6;
+xMBRun_Global_RESET_HMI					:= wMBRun_StartReset.6;
 
 IF xMBRun_Global_RESET_HMI THEN
 	iResetGlobalCnt:= iResetGlobalCnt + 1;
@@ -86,11 +86,11 @@ IF xMBRun_Global_RESET_HMI THEN
 		xResetHMI:= TRUE;
 	END_IF
 	xMBRun_Global_RESET_HMI:= FALSE;
-	R40053:= R40053 AND ( 2#1111_1111_1011_1111);
+	wMBRun_StartReset.6 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
-xMBStop_Global_START_LongStop_HMI		:= R40054.6;
+xMBStop_Global_START_LongStop_HMI		:= wMBStop_StartReset.6;
 
 IF xMBStop_Global_START_LongStop_HMI THEN
 	iLongStopGlobalCnt:= iLongStopGlobalCnt + 1;
@@ -100,7 +100,7 @@ IF xMBStop_Global_START_LongStop_HMI THEN
 		xAbortHMI:= TRUE;
 	END_IF
 	xMBStop_Global_START_LongStop_HMI:= FALSE;
-	R40054:= R40054 AND ( 2#1111_1111_1011_1111);
+	wMBStop_StartReset.6 := FALSE;
 END_IF
 
 
@@ -114,8 +114,8 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 // START/STOP  from HMI
-xMBRun_START_HMI					:= R40053.0;
-xMBStop_START_HMI					:= R40054.0;
+xMBRun_START_HMI					:= wMBRun_StartReset.0;
+xMBStop_START_HMI					:= wMBStop_StartReset.0;
 
 xMB_START_HMI:= machine.state.active;
 
@@ -124,7 +124,7 @@ xMB_START_HMI:= machine.state.active;
 IF xMBRun_START_HMI THEN
  	xMBRun_START_HMI:= FALSE;
 	xStartHMI:= TRUE;
-	R40053:= R40053 AND ( 2#1111_1111_1111_1110);
+	wMBRun_StartReset.0 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
@@ -132,34 +132,34 @@ END_IF
 IF xMBStop_START_HMI THEN
 	xMBStop_START_HMI:= FALSE;
 	xStopHMI:= TRUE;
-	R40054:= R40054 AND ( 2#1111_1111_1111_1110);
+	wMBStop_StartReset.0 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_RESET_HMI					:= R40053.1;
+xMBRun_RESET_HMI					:= wMBRun_StartReset.1;
 
 IF xMBRun_RESET_HMI THEN
 	iResetCnt:= iResetCnt + 1;
 	xResetHMI:= TRUE;
 	xMBRun_RESET_HMI:= FALSE;
-	R40053:= R40053 AND ( 2#1111_1111_1111_1101);
+	wMBRun_StartReset.1 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBStop_START_LongStop_HMI			:= R40054.1;
+xMBStop_START_LongStop_HMI			:= wMBStop_StartReset.1;
 
 IF xMBStop_START_LongStop_HMI THEN
 	iLongStopCnt:= iLongStopCnt + 1;
 	xAbortHMI:= TRUE;
 	xMBStop_START_LongStop_HMI:= FALSE;
-	R40054:= R40054 AND ( 2#1111_1111_1111_1101);
+	wMBStop_StartReset.1 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBStr_TransparentMode		:= R40051.11;
+xMBStr_TransparentMode		:= wMBStr_Production.11;
 
 xMB_TransparentMode:= machine.state.transparentMode;
 (* ###################################################################################################################### *)
@@ -171,7 +171,7 @@ IF xMBStr_TransparentMode THEN
 	ELSE
 		machine.state.transparentMode:= FALSE;
 	END_IF
-	R40051:= R40051 AND ( 2#1111_0111_1111_1111);
+	wMBStr_Production.11 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
@@ -179,23 +179,23 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 // START/STOP  from HMI
-xMBRun_Rotator_START_HMI					:= R40053.3;
-xMBStop_Rotator_START_HMI					:= R40054.3;
-xMBRun_Rotator_RESET_HMI					:= R40053.4;
-xMBStop_Rotator_START_LongStop_HMI			:= R40054.4;
+xMBRun_Rotator_START_HMI					:= wMBRun_StartReset.3;
+xMBStop_Rotator_START_HMI					:= wMBStop_StartReset.3;
+xMBRun_Rotator_RESET_HMI					:= wMBRun_StartReset.4;
+xMBStop_Rotator_START_LongStop_HMI			:= wMBStop_StartReset.4;
 
 (* ###################################################################################################################### *)
 IF xMBRun_Rotator_START_HMI THEN
  	xMBRun_Rotator_START_HMI:= FALSE;
 	xRotatorStartHMI:= TRUE;
-	R40053:= R40053 AND ( 2#1111_1111_1111_0111);
+	wMBRun_StartReset.3 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
 IF xMBStop_Rotator_START_HMI THEN
 	xMBStop_Rotator_START_HMI:= FALSE;
 	xRotatorStopHMI:= TRUE;
-	R40054:= R40054 AND ( 2#1111_1111_1111_0111);
+	wMBStop_StartReset.3 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
@@ -203,7 +203,7 @@ END_IF
 IF xMBRun_Rotator_RESET_HMI THEN
 	xRotatorResetHMI:= TRUE;
 	xMBRun_Rotator_RESET_HMI:= FALSE;
-	R40053:= R40053 AND ( 2#1111_1111_1110_1111);
+	wMBRun_StartReset.4 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
@@ -211,7 +211,7 @@ END_IF
 IF xMBStop_Rotator_START_LongStop_HMI THEN
 	xRotatorAbortHMI:= TRUE;
 	xMBStop_Rotator_START_LongStop_HMI:= FALSE;
-	R40054:= R40054 AND ( 2#1111_1111_1110_1111);
+	wMBStop_StartReset.4 := FALSE;
 END_IF
 
 

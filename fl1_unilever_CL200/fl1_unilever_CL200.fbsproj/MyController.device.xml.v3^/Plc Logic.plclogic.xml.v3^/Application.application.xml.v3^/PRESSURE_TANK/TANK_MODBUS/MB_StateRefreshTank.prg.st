@@ -51,7 +51,7 @@ Refr_001(
 	B13:= FALSE, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R403001);
+	W=> wMB_TankState);
 
 (* ############################################################ *)
 (* 403002 *)
@@ -74,7 +74,7 @@ Refr_008(
 	B13:= FALSE, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R403008);
+	W=> wMB_TankStateManual);
 	
 (* ############################################################ *)
 (* 403009 *)
@@ -95,7 +95,7 @@ Refr_009(
 	B13:= xMB_SafetyValve, 
 	B14:= FALSE, 
 	B15:= xMB_ConfirmStepWindow, 
-	W=> R403009);
+	W=> wMB_TankStateOptions);
 
 (* ############################################################ *)
 (* 403010 *)
@@ -116,7 +116,7 @@ Refr_010(
 	B13:= FALSE, 
 	B14:= xMB_AdjValvePressureControlBuffertank, 
 	B15:= FALSE, 
-	W=> R403010);
+	W=> wMB_TankStateContainer);
 
 (* ############################################################ *)
 (* 403014 *)
@@ -137,7 +137,7 @@ Refr_014(
 	B13:= xMB_SprayballH13, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R403014);
+	W=> wMB_TankStateAuxValves);
 
 
 
@@ -160,7 +160,7 @@ Refr_029(
 	B13:= FALSE, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R403029);
+	W=> wMB_TankStatePumps);
 
 (* ############################################################ *)
 (* 403030 *)
@@ -181,7 +181,7 @@ Refr_030(
 	B13:= FALSE, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R403030);
+	W=> wMB_TankStateBufferValvesOpen);
 
 (* ############################################################ *)
 (* 403031 *)
@@ -202,7 +202,7 @@ Refr_031(
 	B13:= FALSE, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R403031);
+	W=> wMB_TankStateBufferValvesClosed);
 
 	
 (* ############################################################ *)
@@ -224,7 +224,7 @@ Refr_032(
 	B13:= FALSE, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R403032);
+	W=> wMB_TankStateReserved);
 
 (* ############################################################ *)
 (* 403033 *)
@@ -245,7 +245,7 @@ Refr_033(
 	B13:= xMB_RinseValve_Y, 
 	B14:= xMB_RinseValve_Z, 
 	B15:= xMB_CIPValve_T, 
-	W=> R403033);
+	W=> wMB_TankStateRinseValves);
 
 
 (* ############################################################ *)
@@ -267,7 +267,7 @@ Refr_0342(
 	B13:= xMB_ManifoldValve_P, 
 	B14:= xMB_ManifoldValve_R, 
 	B15:= xMB_ManifoldValve_S, 
-	W=> R403042);	
+	W=> wMB_TankStateValves);	
 	
 (* ############################################################ *)	
 

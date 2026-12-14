@@ -23,16 +23,16 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
-xTank_MBStr_Clr_Cnt			:= R403050.0;
-xTank_MBStr_Clr_Cnt_BAD		:= R403050.1;
-xTank_MBStr_START_Rcv		:= R403050.3;
-xTank_MBStr_PLC_EN			:= R403050.4;
-xTank_MBStr_PLC_DIS			:= R403050.5;
-xTank_MBStr_Clr_MaxTimePump	:= R403050.7;
+xTank_MBStr_Clr_Cnt			:= wMBStr_TankClearAck.0;
+xTank_MBStr_Clr_Cnt_BAD		:= wMBStr_TankClearAck.1;
+xTank_MBStr_START_Rcv		:= wMBStr_TankClearAck.3;
+xTank_MBStr_PLC_EN			:= wMBStr_TankClearAck.4;
+xTank_MBStr_PLC_DIS			:= wMBStr_TankClearAck.5;
+xTank_MBStr_Clr_MaxTimePump	:= wMBStr_TankClearAck.7;
 
-xTank_MBStr_Clr_VolumeALL	:= R403050.13;
-xTank_MBStr_START			:= R403050.14;
-xTank_MBStr_STOP			:= R403050.15;
+xTank_MBStr_Clr_VolumeALL	:= wMBStr_TankClearAck.13;
+xTank_MBStr_START			:= wMBStr_TankClearAck.14;
+xTank_MBStr_STOP			:= wMBStr_TankClearAck.15;
 
 (* ###################################################################################################################### *)
 xMB_AirpressureFeedingBuffertank:= xOut_AirpressureFeedingBuffertank;
@@ -61,7 +61,7 @@ IF xTank_MBStr_START OR g_b_StartTankWithMFill THEN
 	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
 	
-	R403050:= R403050 AND ( 2#1011_1111_1111_1111);
+	wMBStr_TankClearAck.14 := FALSE;
 END_IF
 
 
@@ -81,7 +81,7 @@ IF xTank_MBStr_STOP OR xStopTank THEN
 	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
 	
-	R403050:= R403050 AND ( 2#0111_1111_1111_1111);
+	wMBStr_TankClearAck.15 := FALSE;
 END_IF
 
 
@@ -94,7 +94,7 @@ xMB_TankAirpressureFeedingWaterpump_MaxTimeS:= xZn_MaxTime_Pump_STOP;
 IF xTank_MBStr_Clr_MaxTimePump THEN
 	xTank_MBStr_Clr_MaxTimePump:= FALSE;
 	xMB_TankAirpressureFeedingWaterpump_MaxTime:= FALSE;
-	R403050:= R403050 AND ( 2#1111_1111_0111_1111);
+	wMBStr_TankClearAck.7 := FALSE;
 END_IF
 
 
@@ -128,12 +128,12 @@ iOut_AdjValvePressureControlBuffertankNO:= iOut_AdjValvePressureControlBuffertan
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* Kasowanie okna potwierdzania next step  *)
-xMBStop_ConfirmStepWindow:= R403058.15;
+xMBStop_ConfirmStepWindow:= wMBStop_TankOptions.15;
 
 IF xMBStop_ConfirmStepWindow THEN
 	xMB_ConfirmStepWindow:= FALSE;
 	xMBStop_ConfirmStepWindow:= FALSE;
-	R403058:= R403058 AND ( 2#0111_1111_1111_1111);
+	wMBStop_TankOptions.15 := FALSE;
 END_IF
 
 
@@ -143,10 +143,10 @@ END_IF
 
 FL_Pressure	:= wMB_PressureMeasureBuffertank;
 FL_Volume	:= wMB_VolumeMeasureBuffertank;
-FL_Valves1	:= R403042;
-FL_Nozzles1	:= R46009;
-FL_Nozzles2	:= R46010;
-FL_Valves2	:= R403033;
+FL_Valves1	:= wMB_TankStateValves;
+FL_Nozzles1	:= wMBDos_NozzleOut01_16;
+FL_Nozzles2	:= wMBDos_NozzleOut17_32;
+FL_Valves2	:= wMB_TankStateRinseValves;
 FL_cleaningstep		:= machine.state.autocleaning_step;
 FL_connectionCleaning_step	:= DINT_TO_WORD(machine.connectionCleaning.state.distep);
 FL_tank_cleaning_step	:= DINT_TO_WORD(machine.tankCleaning.state.distep);

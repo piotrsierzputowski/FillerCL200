@@ -58,7 +58,7 @@ Refr_001(
 	B13:= xMB_ExtStart_EN, 
 	B14:= xMB_NozzleColision, 
 	B15:= xMB_InitDrives, 
-	W=> R40001);
+	W=> wMB_StateMachine);
 
 (* ############################################################ *)
 (* 40002 *)
@@ -79,7 +79,7 @@ Refr_002(
 	B13:= xMB_FormatChange, 
 	B14:= xMB_TransparentMode, 
 	B15:= xMB_START_HMI, 
-	W=> R40002);
+	W=> wMB_StateSafety);
 	
 (* ############################################################ *)
 (* 40008 *)
@@ -100,7 +100,7 @@ Refr_008(
 	B13:= xMB_Ryn, 
 	B14:= xMB_INIT_Start, 
 	B15:= xMB_INIT_Stop, 
-	W=> R40008);
+	W=> wMB_StateManual1);
 
 
 	
@@ -123,7 +123,7 @@ Refr_009(
 	B13:= xMB_MainZawor1, 
 	B14:= xMB_Wyl_Poz_Posr1, 
 	B15:= xMB_MainZawor2, 
-	W=> R40009);
+	W=> wMB_StateManual2);
 	
 (* ############################################################ *)
 (* 40010 *)
@@ -144,7 +144,7 @@ Refr_010(
 	B13:= xMB_DOOR_DIS, 
 	B14:= xMB_Pompa_1_PAUZA, 
 	B15:= xMB_Pompa_1_PRACA, 
-	W=> R40010);
+	W=> wMB_StateManual3);
 
 	
 	
@@ -167,7 +167,7 @@ Refr_014(
 	B13:= xMB_AutoFillerTest, 
 	B14:= xMB_FillerTestCycleRunning, 
 	B15:= FALSE, 
-	W=> R40014);
+	W=> wMB_StateOptions);
 	
 (* ############################################################ *)
 (* 40015 *)
@@ -188,7 +188,7 @@ Refr_015(
 	B13:= FALSE, 
 	B14:= xMB_FirstCycle, 
 	B15:= xMB_EndOfLiquid, 
-	W=> R40015);
+	W=> wMB_StatePopups);
 	
 (* ############################################################ *)
 (* 40016 *)
@@ -209,7 +209,7 @@ Refr_016(
 	B13:= xMB_Sanityzacja, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R40016);
+	W=> wMB_StateNozzleValves);
 
 (* ############################################################ *)
 (* 40017 *)
@@ -230,7 +230,7 @@ Refr_017(
 	B13:= FALSE, 
 	B14:= FALSE, 
 	B15:= xMB_DV2_Odp_Start, 
-	W=> R40017);
+	W=> wMB_StateDV1);
 	
 (* ############################################################ *)
 (* 40018 *)
@@ -251,7 +251,7 @@ Refr_018(
 	B13:= FALSE, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R40018);
+	W=> wMB_StateDV2);
 
 	
 (* ############################################################ *)
@@ -273,7 +273,7 @@ Refr_019(
 	B13:= xMB_EndTank, 
 	B14:= FALSE, 
 	B15:= xMB_Err_Max_CzasZark_Z5, 
-	W=> R40019);
+	W=> wMB_StateSealing);
 	
 	
 (* ############################################################ *)
@@ -294,7 +294,7 @@ Refr_022(
 	B13:= FALSE, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R40022);
+	W=> wMB_StateHoldUp);
 
 (* ############################################################ *)
 (* 40023 *)
@@ -315,7 +315,7 @@ Refr_023(
 	B13:= FALSE, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R40023);
+	W=> wMB_StateProduction);
 	
 
 (* ############################################################ *)
@@ -337,7 +337,7 @@ Refr_024(
 	B13:= FALSE, 
 	B14:= xMB_EmptingPipeAfterFinish, 
 	B15:= xMB_CancelOrder, 
-	W=> R40024);
+	W=> wMB_StateValves);
 
 (* ############################################################ *)
 (* 40025 *)
@@ -358,7 +358,7 @@ Refr_025(
 	B13:= FALSE, 
 	B14:= xMB_OutPaxFeederNotEmpty, 
 	B15:= xMB_TrawersingCycleMax, 
-	W=> R40025);
+	W=> wMB_StateDoorsEstop);
 
 	
 (* ############################################################ *)
@@ -380,7 +380,7 @@ Refr_045(
 	B13:= xMB_DrainAutoClean, 
 	B14:= xMB_OilFlush, 
 	B15:= FALSE, 
-	W=> R40045);
+	W=> wMB_StateCleaning);
 	
 (* ############################################################ *)
 Refr_046(
@@ -400,7 +400,7 @@ Refr_046(
 	B13:= FALSE, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R40046);
+	W=> wMB_StateCleaningInLoop);
 	
 	
 (* ######################################################################################### *)
@@ -423,7 +423,7 @@ Refr_1233(
 	B13:= FALSE, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R41233);
+	W=> wMB_StateSealingCleanValve);
 	
 	
 (* ############################################################ *)
@@ -446,7 +446,7 @@ Refr_1235(
 	B13:= FALSE, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R41235);
+	W=> wMB_StateAtex);
 	
 	
 (* ############################################################ *)

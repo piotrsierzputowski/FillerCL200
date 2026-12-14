@@ -25,767 +25,273 @@ VAR_GLOBAL
 	nozzStatMax		:DWORD;
 	nozzStatDiff		:DWORD;
 	nozzlesStatistics : ARRAY [0..16] OF DWORD;
-	R46001	  AT   	%MW6000	:WORD;
-	R46002	  AT   	%MW6001	:WORD;
-	R46003	  AT   	%MW6002	:WORD;
-	R46004	  AT   	%MW6003	:WORD;
-	R46005	  AT   	%MW6004	:WORD;
-	R46006	  AT   	%MW6005	:WORD;
-	R46007	  AT   	%MW6006	:WORD;
-	R46008	  AT   	%MW6007	:WORD;
-	R46009	  AT   	%MW6008	:WORD;
-	R46010	  AT   	%MW6009	:WORD;
-	R46011	  AT   	%MW6010	:WORD;
-	R46012	  AT   	%MW6011	:WORD;
-	R46013	  AT   	%MW6012	:WORD;
-	R46014	  AT   	%MW6013	:WORD;
-	R46015	  AT   	%MW6014	:WORD;
-	R46016	  AT   	%MW6015	:WORD;
-	R46017	  AT   	%MW6016	:WORD;
-	R46018	  AT   	%MW6017	:WORD;
-	R46019	  AT   	%MW6018	:WORD;
-	R46020	  AT   	%MW6019	:WORD;
-	R46021	  AT   	%MW6020	:WORD;
-	R46022	  AT   	%MW6021	:WORD;
-	R46023	  AT   	%MW6022	:WORD;
-	R46024	  AT   	%MW6023	:WORD;
-	R46025	  AT   	%MW6024	:WORD;
-	R46026	  AT   	%MW6025	:WORD;
-	R46027	  AT   	%MW6026	:WORD;
-	R46028	  AT   	%MW6027	:WORD;
-	R46029	  AT   	%MW6028	:WORD;
-	R46030	  AT   	%MW6029	:WORD;
-	R46031	  AT   	%MW6030	:WORD;
-	R46032	  AT   	%MW6031	:WORD;
-	R46033	  AT   	%MW6032	:WORD;
-	R46034	  AT   	%MW6033	:WORD;
-	R46035	  AT   	%MW6034	:WORD;
-	R46036	  AT   	%MW6035	:WORD;
-	R46037	  AT   	%MW6036	:WORD;
-	R46038	  AT   	%MW6037	:WORD;
-	R46039	  AT   	%MW6038	:WORD;
-	R46040	  AT   	%MW6039	:WORD;
-	R46041	  AT   	%MW6040	:WORD;
-	R46042	  AT   	%MW6041	:WORD;
-	R46043	  AT   	%MW6042	:WORD;
-	R46044	  AT   	%MW6043	:WORD;
-	R46045	  AT   	%MW6044	:WORD;
-	R46046	  AT   	%MW6045	:WORD;
-	R46047	  AT   	%MW6046	:WORD;
-	R46048	  AT   	%MW6047	:WORD;
-	R46049	  AT   	%MW6048	:WORD;
-	R46050	  AT   	%MW6049	:WORD;
-	R46051	  AT   	%MW6050	:WORD;
-	R46052	  AT   	%MW6051	:WORD;
-	R46053	  AT   	%MW6052	:WORD;
-	R46054	  AT   	%MW6053	:WORD;
-	R46055	  AT   	%MW6054	:WORD;
-	R46056	  AT   	%MW6055	:WORD;
-	R46057	  AT   	%MW6056	:WORD;
-	R46058	  AT   	%MW6057	:WORD;
-	R46059	  AT   	%MW6058	:WORD;
-	R46060	  AT   	%MW6059	:WORD;
-	R46061	  AT   	%MW6060	:WORD;
-	R46062	  AT   	%MW6061	:WORD;
-	R46063	  AT   	%MW6062	:WORD;
-	R46064	  AT   	%MW6063	:WORD;
-	R46065	  AT   	%MW6064	:WORD;
-	R46066	  AT   	%MW6065	:WORD;
-	R46067	  AT   	%MW6066	:WORD;
-	R46068	  AT   	%MW6067	:WORD;
-	R46069	  AT   	%MW6068	:WORD;
-	R46070	  AT   	%MW6069	:WORD;
-	R46071	  AT   	%MW6070	:WORD;
-	R46072	  AT   	%MW6071	:WORD;
-	R46073	  AT   	%MW6072	:WORD;
-	R46074	  AT   	%MW6073	:WORD;
-	R46075	  AT   	%MW6074	:WORD;
-	R46076	  AT   	%MW6075	:WORD;
-	R46077	  AT   	%MW6076	:WORD;
-	R46078	  AT   	%MW6077	:WORD;
-	R46079	  AT   	%MW6078	:WORD;
-	R46080	  AT   	%MW6079	:WORD;
-	R46081	  AT   	%MW6080	:WORD;
-	R46082	  AT   	%MW6081	:WORD;
-	R46083	  AT   	%MW6082	:WORD;
-	R46084	  AT   	%MW6083	:WORD;
-	R46085	  AT   	%MW6084	:WORD;
-	R46086	  AT   	%MW6085	:WORD;
-	R46087	  AT   	%MW6086	:WORD;
-	R46088	  AT   	%MW6087	:WORD;
-	R46089	  AT   	%MW6088	:WORD;
-	R46090	  AT   	%MW6089	:WORD;
-	R46091	  AT   	%MW6090	:WORD;
-	R46092	  AT   	%MW6091	:WORD;
-	R46093	  AT   	%MW6092	:WORD;
-	R46094	  AT   	%MW6093	:WORD;
-	R46095	  AT   	%MW6094	:WORD;
-	R46096	  AT   	%MW6095	:WORD;
-	R46097	  AT   	%MW6096	:WORD;
-	R46098	  AT   	%MW6097	:WORD;
-	R46099	  AT   	%MW6098	:WORD;
-	R46100	  AT   	%MW6099	:WORD;
-	R46101	  AT   	%MW6100	:WORD;
-	R46102	  AT   	%MW6101	:WORD;
-	R46103	  AT   	%MW6102	:WORD;
-	R46104	  AT   	%MW6103	:WORD;
-	R46105	  AT   	%MW6104	:WORD;
-	R46106	  AT   	%MW6105	:WORD;
-	R46107	  AT   	%MW6106	:WORD;
-	R46108	  AT   	%MW6107	:WORD;
-	R46109	  AT   	%MW6108	:WORD;
-	R46110	  AT   	%MW6109	:WORD;
-	R46111	  AT   	%MW6110	:WORD;
-	R46112	  AT   	%MW6111	:WORD;
-	R46113	  AT   	%MW6112	:WORD;
-	R46114	  AT   	%MW6113	:WORD;
-	R46115	  AT   	%MW6114	:WORD;
-	R46116	  AT   	%MW6115	:WORD;
-	R46117	  AT   	%MW6116	:WORD;
-	R46118	  AT   	%MW6117	:WORD;
-	R46119	  AT   	%MW6118	:WORD;
-	R46120	  AT   	%MW6119	:WORD;
-	R46121	  AT   	%MW6120	:WORD;
-	R46122	  AT   	%MW6121	:WORD;
-	R46123	  AT   	%MW6122	:WORD;
-	R46124	  AT   	%MW6123	:WORD;
-	R46125	  AT   	%MW6124	:WORD;
-	R46126	  AT   	%MW6125	:WORD;
-	R46127	  AT   	%MW6126	:WORD;
-	R46128	  AT   	%MW6127	:WORD;
-	R46129	  AT   	%MW6128	:WORD;
-	R46130	  AT   	%MW6129	:WORD;
-	R46131	  AT   	%MW6130	:WORD;
-	R46132	  AT   	%MW6131	:WORD;
-	R46133	  AT   	%MW6132	:WORD;
-	R46134	  AT   	%MW6133	:WORD;
-	R46135	  AT   	%MW6134	:WORD;
-	R46136	  AT   	%MW6135	:WORD;
-	R46137	  AT   	%MW6136	:WORD;
-	R46138	  AT   	%MW6137	:WORD;
-	R46139	  AT   	%MW6138	:WORD;
-	R46140	  AT   	%MW6139	:WORD;
-	R46141	  AT   	%MW6140	:WORD;
-	R46142	  AT   	%MW6141	:WORD;
-	R46143	  AT   	%MW6142	:WORD;
-	R46144	  AT   	%MW6143	:WORD;
-	R46145	  AT   	%MW6144	:WORD;
-	R46146	  AT   	%MW6145	:WORD;
-	R46147	  AT   	%MW6146	:WORD;
-	R46148	  AT   	%MW6147	:WORD;
-	R46149	  AT   	%MW6148	:WORD;
-	R46150	  AT   	%MW6149	:WORD;
-	R46151	  AT   	%MW6150	:WORD;
-	R46152	  AT   	%MW6151	:WORD;
-	R46153	  AT   	%MW6152	:WORD;
-	R46154	  AT   	%MW6153	:WORD;
-	R46155	  AT   	%MW6154	:WORD;
-	R46156	  AT   	%MW6155	:WORD;
-	R46157	  AT   	%MW6156	:WORD;
-	R46158	  AT   	%MW6157	:WORD;
-	R46159	  AT   	%MW6158	:WORD;
-	R46160	  AT   	%MW6159	:WORD;
-	R46161	  AT   	%MW6160	:WORD;
-	R46162	  AT   	%MW6161	:WORD;
-	R46163	  AT   	%MW6162	:WORD;
-	R46164	  AT   	%MW6163	:WORD;
-	R46165	  AT   	%MW6164	:WORD;
-	R46166	  AT   	%MW6165	:WORD;
-	R46167	  AT   	%MW6166	:WORD;
-	R46168	  AT   	%MW6167	:WORD;
-	R46169	  AT   	%MW6168	:WORD;
-	R46170	  AT   	%MW6169	:WORD;
-	R46171	  AT   	%MW6170	:WORD;
-	R46172	  AT   	%MW6171	:WORD;
-	R46173	  AT   	%MW6172	:WORD;
-	R46174	  AT   	%MW6173	:WORD;
-	R46175	  AT   	%MW6174	:WORD;
-	R46176	  AT   	%MW6175	:WORD;
-	R46177	  AT   	%MW6176	:WORD;
-	R46178	  AT   	%MW6177	:WORD;
-	R46179	  AT   	%MW6178	:WORD;
-	R46180	  AT   	%MW6179	:WORD;
-	R46181	  AT   	%MW6180	:WORD;
-	R46182	  AT   	%MW6181	:WORD;
-	R46183	  AT   	%MW6182	:WORD;
-	R46184	  AT   	%MW6183	:WORD;
-	R46185	  AT   	%MW6184	:WORD;
-	R46186	  AT   	%MW6185	:WORD;
-	R46187	  AT   	%MW6186	:WORD;
-	R46188	  AT   	%MW6187	:WORD;
-	R46189	  AT   	%MW6188	:WORD;
-	R46190	  AT   	%MW6189	:WORD;
-	R46191	  AT   	%MW6190	:WORD;
-	R46192	  AT   	%MW6191	:WORD;
-	R46193	  AT   	%MW6192	:WORD;
-	R46194	  AT   	%MW6193	:WORD;
-	R46195	  AT   	%MW6194	:WORD;
-	R46196	  AT   	%MW6195	:WORD;
-	R46197	  AT   	%MW6196	:WORD;
-	R46198	  AT   	%MW6197	:WORD;
-	R46199	  AT   	%MW6198	:WORD;
-	R46200	  AT   	%MW6199	:WORD;
-	R46201	  AT   	%MW6200	:WORD;
-	R46202	  AT   	%MW6201	:WORD;
-	R46203	  AT   	%MW6202	:WORD;
-	R46204	  AT   	%MW6203	:WORD;
-	R46205	  AT   	%MW6204	:WORD;
-	R46206	  AT   	%MW6205	:WORD;
-	R46207	  AT   	%MW6206	:WORD;
-	R46208	  AT   	%MW6207	:WORD;
-	R46209	  AT   	%MW6208	:WORD;
-	R46210	  AT   	%MW6209	:WORD;
-	R46211	  AT   	%MW6210	:WORD;
-	R46212	  AT   	%MW6211	:WORD;
-	R46213	  AT   	%MW6212	:WORD;
-	R46214	  AT   	%MW6213	:WORD;
-	R46215	  AT   	%MW6214	:WORD;
-	R46216	  AT   	%MW6215	:WORD;
-	R46217	  AT   	%MW6216	:WORD;
-	R46218	  AT   	%MW6217	:WORD;
-	R46219	  AT   	%MW6218	:WORD;
-	R46220	  AT   	%MW6219	:WORD;
-	R46221	  AT   	%MW6220	:WORD;
-	R46222	  AT   	%MW6221	:WORD;
-	R46223	  AT   	%MW6222	:WORD;
-	R46224	  AT   	%MW6223	:WORD;
-	R46225	  AT   	%MW6224	:WORD;
-	R46226	  AT   	%MW6225	:WORD;
-	R46227	  AT   	%MW6226	:WORD;
-	R46228	  AT   	%MW6227	:WORD;
-	R46229	  AT   	%MW6228	:WORD;
-	R46230	  AT   	%MW6229	:WORD;
-	R46231	  AT   	%MW6230	:WORD;
-	R46232	  AT   	%MW6231	:WORD;
-	R46233	  AT   	%MW6232	:WORD;
-	R46234	  AT   	%MW6233	:WORD;
-	R46235	  AT   	%MW6234	:WORD;
-	R46236	  AT   	%MW6235	:WORD;
-	R46237	  AT   	%MW6236	:WORD;
-	R46238	  AT   	%MW6237	:WORD;
-	R46239	  AT   	%MW6238	:WORD;
-	R46240	  AT   	%MW6239	:WORD;
-	R46241	  AT   	%MW6240	:WORD;
-	R46242	  AT   	%MW6241	:WORD;
-	R46243	  AT   	%MW6242	:WORD;
-	R46244	  AT   	%MW6243	:WORD;
-	R46245	  AT   	%MW6244	:WORD;
-	R46246	  AT   	%MW6245	:WORD;
-	R46247	  AT   	%MW6246	:WORD;
-	R46248	  AT   	%MW6247	:WORD;
-	R46249	  AT   	%MW6248	:WORD;
-	R46250	  AT   	%MW6249	:WORD;
-	R46251	  AT   	%MW6250	:WORD;
-	R46252	  AT   	%MW6251	:WORD;
-	R46253	  AT   	%MW6252	:WORD;
-	R46254	  AT   	%MW6253	:WORD;
-	R46255	  AT   	%MW6254	:WORD;
-	R46256	  AT   	%MW6255	:WORD;
-	R46257	  AT   	%MW6256	:WORD;
-	R46258	  AT   	%MW6257	:WORD;
-	R46259	  AT   	%MW6258	:WORD;
-	R46260	  AT   	%MW6259	:WORD;
-	R46261	  AT   	%MW6260	:WORD;
-	R46262	  AT   	%MW6261	:WORD;
-	R46263	  AT   	%MW6262	:WORD;
-	R46264	  AT   	%MW6263	:WORD;
-	R46265	  AT   	%MW6264	:WORD;
-	R46266	  AT   	%MW6265	:WORD;
-	R46267	  AT   	%MW6266	:WORD;
-	R46268	  AT   	%MW6267	:WORD;
-	R46269	  AT   	%MW6268	:WORD;
-	R46270	  AT   	%MW6269	:WORD;
-	R46271	  AT   	%MW6270	:WORD;
-	R46272	  AT   	%MW6271	:WORD;
-	R46273	  AT   	%MW6272	:WORD;
-	R46274	  AT   	%MW6273	:WORD;
-	R46275	  AT   	%MW6274	:WORD;
-	R46276	  AT   	%MW6275	:WORD;
-	R46277	  AT   	%MW6276	:WORD;
-	R46278	  AT   	%MW6277	:WORD;
-	R46279	  AT   	%MW6278	:WORD;
-	R46280	  AT   	%MW6279	:WORD;
-	R46281	  AT   	%MW6280	:WORD;
-	R46282	  AT   	%MW6281	:WORD;
-	R46283	  AT   	%MW6282	:WORD;
-	R46284	  AT   	%MW6283	:WORD;
-	R46285	  AT   	%MW6284	:WORD;
-	R46286	  AT   	%MW6285	:WORD;
-	R46287	  AT   	%MW6286	:WORD;
-	R46288	  AT   	%MW6287	:WORD;
-	R46289	  AT   	%MW6288	:WORD;
-	R46290	  AT   	%MW6289	:WORD;
-	R46291	  AT   	%MW6290	:WORD;
-	R46292	  AT   	%MW6291	:WORD;
-	R46293	  AT   	%MW6292	:WORD;
-	R46294	  AT   	%MW6293	:WORD;
-	R46295	  AT   	%MW6294	:WORD;
-	R46296	  AT   	%MW6295	:WORD;
-	R46297	  AT   	%MW6296	:WORD;
-	R46298	  AT   	%MW6297	:WORD;
-	R46299	  AT   	%MW6298	:WORD;
-	R46300	  AT   	%MW6299	:WORD;
-	R46301	  AT   	%MW6300	:WORD;
-	R46302	  AT   	%MW6301	:WORD;
-	R46303	  AT   	%MW6302	:WORD;
-	R46304	  AT   	%MW6303	:WORD;
-	R46305	  AT   	%MW6304	:WORD;
-	R46306	  AT   	%MW6305	:WORD;
-	R46307	  AT   	%MW6306	:WORD;
-	R46308	  AT   	%MW6307	:WORD;
-	R46309	  AT   	%MW6308	:WORD;
-	R46310	  AT   	%MW6309	:WORD;
-	R46311	  AT   	%MW6310	:WORD;
-	R46312	  AT   	%MW6311	:WORD;
-	R46313	  AT   	%MW6312	:WORD;
-	R46314	  AT   	%MW6313	:WORD;
-	R46315	  AT   	%MW6314	:WORD;
-	R46316	  AT   	%MW6315	:WORD;
-	R46317	  AT   	%MW6316	:WORD;
-	R46318	  AT   	%MW6317	:WORD;
-	R46319	  AT   	%MW6318	:WORD;
-	R46320	  AT   	%MW6319	:WORD;
-	R46321	  AT   	%MW6320	:WORD;
-	R46322	  AT   	%MW6321	:WORD;
-	R46323	  AT   	%MW6322	:WORD;
-	R46324	  AT   	%MW6323	:WORD;
-	R46325	  AT   	%MW6324	:WORD;
-	R46326	  AT   	%MW6325	:WORD;
-	R46327	  AT   	%MW6326	:WORD;
-	R46328	  AT   	%MW6327	:WORD;
-	R46329	  AT   	%MW6328	:WORD;
-	R46330	  AT   	%MW6329	:WORD;
-	R46331	  AT   	%MW6330	:WORD;
-	R46332	  AT   	%MW6331	:WORD;
-	R46333	  AT   	%MW6332	:WORD;
-	R46334	  AT   	%MW6333	:WORD;
-	R46335	  AT   	%MW6334	:WORD;
-	R46336	  AT   	%MW6335	:WORD;
-	R46337	  AT   	%MW6336	:WORD;
-	R46338	  AT   	%MW6337	:WORD;
-	R46339	  AT   	%MW6338	:WORD;
-	R46340	  AT   	%MW6339	:WORD;
-	R46341	  AT   	%MW6340	:WORD;
-	R46342	  AT   	%MW6341	:WORD;
-	R46343	  AT   	%MW6342	:WORD;
-	R46344	  AT   	%MW6343	:WORD;
-	R46345	  AT   	%MW6344	:WORD;
-	R46346	  AT   	%MW6345	:WORD;
-	R46347	  AT   	%MW6346	:WORD;
-	R46348	  AT   	%MW6347	:WORD;
-	R46349	  AT   	%MW6348	:WORD;
-	R46350	  AT   	%MW6349	:WORD;
-	R46351	  AT   	%MW6350	:WORD;
-	R46352	  AT   	%MW6351	:WORD;
-	R46353	  AT   	%MW6352	:WORD;
-	R46354	  AT   	%MW6353	:WORD;
-	R46355	  AT   	%MW6354	:WORD;
-	R46356	  AT   	%MW6355	:WORD;
-	R46357	  AT   	%MW6356	:WORD;
-	R46358	  AT   	%MW6357	:WORD;
-	R46359	  AT   	%MW6358	:WORD;
-	R46360	  AT   	%MW6359	:WORD;
-	R46361	  AT   	%MW6360	:WORD;
-	R46362	  AT   	%MW6361	:WORD;
-	R46363	  AT   	%MW6362	:WORD;
-	R46364	  AT   	%MW6363	:WORD;
-	R46365	  AT   	%MW6364	:WORD;
-	R46366	  AT   	%MW6365	:WORD;
-	R46367	  AT   	%MW6366	:WORD;
-	R46368	  AT   	%MW6367	:WORD;
-	R46369	  AT   	%MW6368	:WORD;
-	R46370	  AT   	%MW6369	:WORD;
-	R46371	  AT   	%MW6370	:WORD;
-	R46372	  AT   	%MW6371	:WORD;
-	R46373	  AT   	%MW6372	:WORD;
-	R46374	  AT   	%MW6373	:WORD;
-	R46375	  AT   	%MW6374	:WORD;
-	R46376	  AT   	%MW6375	:WORD;
-	R46377	  AT   	%MW6376	:WORD;
-	R46378	  AT   	%MW6377	:WORD;
-	R46379	  AT   	%MW6378	:WORD;
-	R46380	  AT   	%MW6379	:WORD;
-	R46381	  AT   	%MW6380	:WORD;
-	R46382	  AT   	%MW6381	:WORD;
-	R46383	  AT   	%MW6382	:WORD;
-	R46384	  AT   	%MW6383	:WORD;
-	R46385	  AT   	%MW6384	:WORD;
-	R46386	  AT   	%MW6385	:WORD;
-	R46387	  AT   	%MW6386	:WORD;
-	R46388	  AT   	%MW6387	:WORD;
-	R46389	  AT   	%MW6388	:WORD;
-	R46390	  AT   	%MW6389	:WORD;
-	R46391	  AT   	%MW6390	:WORD;
-	R46392	  AT   	%MW6391	:WORD;
-	R46393	  AT   	%MW6392	:WORD;
-	R46394	  AT   	%MW6393	:WORD;
-	R46395	  AT   	%MW6394	:WORD;
-	R46396	  AT   	%MW6395	:WORD;
-	R46397	  AT   	%MW6396	:WORD;
-	R46398	  AT   	%MW6397	:WORD;
-	R46399	  AT   	%MW6398	:WORD;
-	R46400	  AT   	%MW6399	:WORD;
-	R46401	  AT   	%MW6400	:WORD;
-	R46402	  AT   	%MW6401	:WORD;
-	R46403	  AT   	%MW6402	:WORD;
-	R46404	  AT   	%MW6403	:WORD;
-	R46405	  AT   	%MW6404	:WORD;
-	R46406	  AT   	%MW6405	:WORD;
-	R46407	  AT   	%MW6406	:WORD;
-	R46408	  AT   	%MW6407	:WORD;
-	R46409	  AT   	%MW6408	:WORD;
-	R46410	  AT   	%MW6409	:WORD;
-	R46411	  AT   	%MW6410	:WORD;
-	R46412	  AT   	%MW6411	:WORD;
-	R46413	  AT   	%MW6412	:WORD;
-	R46414	  AT   	%MW6413	:WORD;
-	R46415	  AT   	%MW6414	:WORD;
-	R46416	  AT   	%MW6415	:WORD;
-	R46417	  AT   	%MW6416	:WORD;
-	R46418	  AT   	%MW6417	:WORD;
-	R46419	  AT   	%MW6418	:WORD;
-	R46420	  AT   	%MW6419	:WORD;
-	R46421	  AT   	%MW6420	:WORD;
-	R46422	  AT   	%MW6421	:WORD;
-	R46423	  AT   	%MW6422	:WORD;
-	R46424	  AT   	%MW6423	:WORD;
-	R46425	  AT   	%MW6424	:WORD;
-	R46426	  AT   	%MW6425	:WORD;
-	R46427	  AT   	%MW6426	:WORD;
-	R46428	  AT   	%MW6427	:WORD;
-	R46429	  AT   	%MW6428	:WORD;
-	R46430	  AT   	%MW6429	:WORD;
-	R46431	  AT   	%MW6430	:WORD;
-	R46432	  AT   	%MW6431	:WORD;
-	R46433	  AT   	%MW6432	:WORD;
-	R46434	  AT   	%MW6433	:WORD;
-	R46435	  AT   	%MW6434	:WORD;
-	R46436	  AT   	%MW6435	:WORD;
-	R46437	  AT   	%MW6436	:WORD;
-	R46438	  AT   	%MW6437	:WORD;
-	R46439	  AT   	%MW6438	:WORD;
-	R46440	  AT   	%MW6439	:WORD;
-	R46441	  AT   	%MW6440	:WORD;
-	R46442	  AT   	%MW6441	:WORD;
-	R46443	  AT   	%MW6442	:WORD;
-	R46444	  AT   	%MW6443	:WORD;
-	R46445	  AT   	%MW6444	:WORD;
-	R46446	  AT   	%MW6445	:WORD;
-	R46447	  AT   	%MW6446	:WORD;
-	R46448	  AT   	%MW6447	:WORD;
-	R46449	  AT   	%MW6448	:WORD;
-	R46450	  AT   	%MW6449	:WORD;
-	R46451	  AT   	%MW6450	:WORD;
-	R46452	  AT   	%MW6451	:WORD;
-	R46453	  AT   	%MW6452	:WORD;
-	R46454	  AT   	%MW6453	:WORD;
-	R46455	  AT   	%MW6454	:WORD;
-	R46456	  AT   	%MW6455	:WORD;
-	R46457	  AT   	%MW6456	:WORD;
-	R46458	  AT   	%MW6457	:WORD;
-	R46459	  AT   	%MW6458	:WORD;
-	R46460	  AT   	%MW6459	:WORD;
-	R46461	  AT   	%MW6460	:WORD;
-	R46462	  AT   	%MW6461	:WORD;
-	R46463	  AT   	%MW6462	:WORD;
-	R46464	  AT   	%MW6463	:WORD;
-	R46465	  AT   	%MW6464	:WORD;
-	R46466	  AT   	%MW6465	:WORD;
-	R46467	  AT   	%MW6466	:WORD;
-	R46468	  AT   	%MW6467	:WORD;
-	R46469	  AT   	%MW6468	:WORD;
-	R46470	  AT   	%MW6469	:WORD;
-	R46471	  AT   	%MW6470	:WORD;
-	R46472	  AT   	%MW6471	:WORD;
-	R46473	  AT   	%MW6472	:WORD;
-	R46474	  AT   	%MW6473	:WORD;
-	R46475	  AT   	%MW6474	:WORD;
-	R46476	  AT   	%MW6475	:WORD;
-	R46477	  AT   	%MW6476	:WORD;
-	R46478	  AT   	%MW6477	:WORD;
-	R46479	  AT   	%MW6478	:WORD;
-	R46480	  AT   	%MW6479	:WORD;
-	R46481	  AT   	%MW6480	:WORD;
-	R46482	  AT   	%MW6481	:WORD;
-	R46483	  AT   	%MW6482	:WORD;
-	R46484	  AT   	%MW6483	:WORD;
-	R46485	  AT   	%MW6484	:WORD;
-	R46486	  AT   	%MW6485	:WORD;
-	R46487	  AT   	%MW6486	:WORD;
-	R46488	  AT   	%MW6487	:WORD;
-	R46489	  AT   	%MW6488	:WORD;
-	R46490	  AT   	%MW6489	:WORD;
-	R46491	  AT   	%MW6490	:WORD;
-	R46492	  AT   	%MW6491	:WORD;
-	R46493	  AT   	%MW6492	:WORD;
-	R46494	  AT   	%MW6493	:WORD;
-	R46495	  AT   	%MW6494	:WORD;
-	R46496	  AT   	%MW6495	:WORD;
-	R46497	  AT   	%MW6496	:WORD;
-	R46498	  AT   	%MW6497	:WORD;
-	R46499	  AT   	%MW6498	:WORD;
-	R46500	  AT   	%MW6499	:WORD;
-	R46501	  AT   	%MW6500	:WORD;
-	R46502	  AT   	%MW6501	:WORD;
-	R46503	  AT   	%MW6502	:WORD;
-	R46504	  AT   	%MW6503	:WORD;
-	R46505	  AT   	%MW6504	:WORD;
-	R46506	  AT   	%MW6505	:WORD;
-	R46507	  AT   	%MW6506	:WORD;
-	R46508	  AT   	%MW6507	:WORD;
-	R46509	  AT   	%MW6508	:WORD;
-	R46510	  AT   	%MW6509	:WORD;
-	R46511	  AT   	%MW6510	:WORD;
-	R46512	  AT   	%MW6511	:WORD;
-	R46513	  AT   	%MW6512	:WORD;
-	R46514	  AT   	%MW6513	:WORD;
-	R46515	  AT   	%MW6514	:WORD;
-	R46516	  AT   	%MW6515	:WORD;
-	R46517	  AT   	%MW6516	:WORD;
-	R46518	  AT   	%MW6517	:WORD;
-	R46519	  AT   	%MW6518	:WORD;
-	R46520	  AT   	%MW6519	:WORD;
-	R46521	  AT   	%MW6520	:WORD;
-	R46522	  AT   	%MW6521	:WORD;
-	R46523	  AT   	%MW6522	:WORD;
-	R46524	  AT   	%MW6523	:WORD;
-	R46525	  AT   	%MW6524	:WORD;
-	R46526	  AT   	%MW6525	:WORD;
-	R46527	  AT   	%MW6526	:WORD;
-	R46528	  AT   	%MW6527	:WORD;
-	R46529	  AT   	%MW6528	:WORD;
-	R46530	  AT   	%MW6529	:WORD;
-	R46531	  AT   	%MW6530	:WORD;
-	R46532	  AT   	%MW6531	:WORD;
-	R46533	  AT   	%MW6532	:WORD;
-	R46534	  AT   	%MW6533	:WORD;
-	R46535	  AT   	%MW6534	:WORD;
-	R46536	  AT   	%MW6535	:WORD;
-	R46537	  AT   	%MW6536	:WORD;
-	R46538	  AT   	%MW6537	:WORD;
-	R46539	  AT   	%MW6538	:WORD;
-	R46540	  AT   	%MW6539	:WORD;
-	R46541	  AT   	%MW6540	:WORD;
-	R46542	  AT   	%MW6541	:WORD;
-	R46543	  AT   	%MW6542	:WORD;
-	R46544	  AT   	%MW6543	:WORD;
-	R46545	  AT   	%MW6544	:WORD;
-	R46546	  AT   	%MW6545	:WORD;
-	R46547	  AT   	%MW6546	:WORD;
-	R46548	  AT   	%MW6547	:WORD;
-	R46549	  AT   	%MW6548	:WORD;
-	R46550	  AT   	%MW6549	:WORD;
-	R46551	  AT   	%MW6550	:WORD;
-	R46552	  AT   	%MW6551	:WORD;
-	R46553	  AT   	%MW6552	:WORD;
-	R46554	  AT   	%MW6553	:WORD;
-	R46555	  AT   	%MW6554	:WORD;
-	R46556	  AT   	%MW6555	:WORD;
-	R46557	  AT   	%MW6556	:WORD;
-	R46558	  AT   	%MW6557	:WORD;
-	R46559	  AT   	%MW6558	:WORD;
-	R46560	  AT   	%MW6559	:WORD;
-	R46561	  AT   	%MW6560	:WORD;
-	R46562	  AT   	%MW6561	:WORD;
-	R46563	  AT   	%MW6562	:WORD;
-	R46564	  AT   	%MW6563	:WORD;
-	R46565	  AT   	%MW6564	:WORD;
-	R46566	  AT   	%MW6565	:WORD;
-	R46567	  AT   	%MW6566	:WORD;
-	R46568	  AT   	%MW6567	:WORD;
-	R46569	  AT   	%MW6568	:WORD;
-	R46570	  AT   	%MW6569	:WORD;
-	R46571	  AT   	%MW6570	:WORD;
-	R46572	  AT   	%MW6571	:WORD;
-	R46573	  AT   	%MW6572	:WORD;
-	R46574	  AT   	%MW6573	:WORD;
-	R46575	  AT   	%MW6574	:WORD;
-	R46576	  AT   	%MW6575	:WORD;
-	R46577	  AT   	%MW6576	:WORD;
-	R46578	  AT   	%MW6577	:WORD;
-	R46579	  AT   	%MW6578	:WORD;
-	R46580	  AT   	%MW6579	:WORD;
-	R46581	  AT   	%MW6580	:WORD;
-	R46582	  AT   	%MW6581	:WORD;
-	R46583	  AT   	%MW6582	:WORD;
-	R46584	  AT   	%MW6583	:WORD;
-	R46585	  AT   	%MW6584	:WORD;
-	R46586	  AT   	%MW6585	:WORD;
-	R46587	  AT   	%MW6586	:WORD;
-	R46588	  AT   	%MW6587	:WORD;
-	R46589	  AT   	%MW6588	:WORD;
-	R46590	  AT   	%MW6589	:WORD;
-	R46591	  AT   	%MW6590	:WORD;
-	R46592	  AT   	%MW6591	:WORD;
-	R46593	  AT   	%MW6592	:WORD;
-	R46594	  AT   	%MW6593	:WORD;
-	R46595	  AT   	%MW6594	:WORD;
-	R46596	  AT   	%MW6595	:WORD;
-	R46597	  AT   	%MW6596	:WORD;
-	R46598	  AT   	%MW6597	:WORD;
-	R46599	  AT   	%MW6598	:WORD;
-	R46600	  AT   	%MW6599	:WORD;
+	wMBDos_Err1_N01_06	  AT   	%MW6002	:WORD;	// 46003: dosing errors nozzles 1-6: flowmeter count, dosing cycle
+	wMBDos_Err2_N01_06	  AT   	%MW6003	:WORD;	// 46004: dosing errors nozzles 1-6: correction calculation
+	wMBDos_NozzleOut01_16	  AT   	%MW6008	:WORD;	// 46009: nozzle outputs 1-16
+	wMBDos_NozzleOut17_32	  AT   	%MW6009	:WORD;	// 46010: nozzle outputs 17-32
+	wMBDos_N01_ActDose_L	  AT   	%MW6012	:WORD;	// 46013: nozzle 1: actual dose x10, low word
+	wMBDos_N01_ActDose_H	  AT   	%MW6013	:WORD;	// 46014: nozzle 1: actual dose x10, high word
+	wMBDos_N02_ActDose_L	  AT   	%MW6014	:WORD;	// 46015: nozzle 2: actual dose x10, low word
+	wMBDos_N02_ActDose_H	  AT   	%MW6015	:WORD;	// 46016: nozzle 2: actual dose x10, high word
+	wMBDos_N03_ActDose_L	  AT   	%MW6016	:WORD;	// 46017: nozzle 3: actual dose x10, low word
+	wMBDos_N03_ActDose_H	  AT   	%MW6017	:WORD;	// 46018: nozzle 3: actual dose x10, high word
+	wMBDos_N04_ActDose_L	  AT   	%MW6018	:WORD;	// 46019: nozzle 4: actual dose x10, low word
+	wMBDos_N04_ActDose_H	  AT   	%MW6019	:WORD;	// 46020: nozzle 4: actual dose x10, high word
+	wMBDos_N05_ActDose_L	  AT   	%MW6020	:WORD;	// 46021: nozzle 5: actual dose x10, low word
+	wMBDos_N05_ActDose_H	  AT   	%MW6021	:WORD;	// 46022: nozzle 5: actual dose x10, high word
+	wMBDos_N06_ActDose_L	  AT   	%MW6022	:WORD;	// 46023: nozzle 6: actual dose x10, low word
+	wMBDos_N06_ActDose_H	  AT   	%MW6023	:WORD;	// 46024: nozzle 6: actual dose x10, high word
+	wMBDos_N01_CalcDose_L	  AT   	%MW6024	:WORD;	// 46025: nozzle 1: calculated dose x10, low word
+	wMBDos_N01_CalcDose_H	  AT   	%MW6025	:WORD;	// 46026: nozzle 1: calculated dose x10, high word
+	wMBDos_N02_CalcDose_L	  AT   	%MW6026	:WORD;	// 46027: nozzle 2: calculated dose x10, low word
+	wMBDos_N02_CalcDose_H	  AT   	%MW6027	:WORD;	// 46028: nozzle 2: calculated dose x10, high word
+	wMBDos_N03_CalcDose_L	  AT   	%MW6028	:WORD;	// 46029: nozzle 3: calculated dose x10, low word
+	wMBDos_N03_CalcDose_H	  AT   	%MW6029	:WORD;	// 46030: nozzle 3: calculated dose x10, high word
+	wMBDos_N04_CalcDose_L	  AT   	%MW6030	:WORD;	// 46031: nozzle 4: calculated dose x10, low word
+	wMBDos_N04_CalcDose_H	  AT   	%MW6031	:WORD;	// 46032: nozzle 4: calculated dose x10, high word
+	wMBDos_N05_CalcDose_L	  AT   	%MW6032	:WORD;	// 46033: nozzle 5: calculated dose x10, low word
+	wMBDos_N05_CalcDose_H	  AT   	%MW6033	:WORD;	// 46034: nozzle 5: calculated dose x10, high word
+	wMBDos_N06_CalcDose_L	  AT   	%MW6034	:WORD;	// 46035: nozzle 6: calculated dose x10, low word
+	wMBDos_N06_CalcDose_H	  AT   	%MW6035	:WORD;	// 46036: nozzle 6: calculated dose x10, high word
+	wMBDos_N01_OverFill_L	  AT   	%MW6036	:WORD;	// 46037: nozzle 1: overfill x10, low word
+	wMBDos_N01_OverFill_H	  AT   	%MW6037	:WORD;	// 46038: nozzle 1: overfill x10, high word
+	wMBDos_N02_OverFill_L	  AT   	%MW6038	:WORD;	// 46039: nozzle 2: overfill x10, low word
+	wMBDos_N02_OverFill_H	  AT   	%MW6039	:WORD;	// 46040: nozzle 2: overfill x10, high word
+	wMBDos_N03_OverFill_L	  AT   	%MW6040	:WORD;	// 46041: nozzle 3: overfill x10, low word
+	wMBDos_N03_OverFill_H	  AT   	%MW6041	:WORD;	// 46042: nozzle 3: overfill x10, high word
+	wMBDos_N04_OverFill_L	  AT   	%MW6042	:WORD;	// 46043: nozzle 4: overfill x10, low word
+	wMBDos_N04_OverFill_H	  AT   	%MW6043	:WORD;	// 46044: nozzle 4: overfill x10, high word
+	wMBDos_N05_OverFill_L	  AT   	%MW6044	:WORD;	// 46045: nozzle 5: overfill x10, low word
+	wMBDos_N05_OverFill_H	  AT   	%MW6045	:WORD;	// 46046: nozzle 5: overfill x10, high word
+	wMBDos_N06_OverFill_L	  AT   	%MW6046	:WORD;	// 46047: nozzle 6: overfill x10, low word
+	wMBDos_N06_OverFill_H	  AT   	%MW6047	:WORD;	// 46048: nozzle 6: overfill x10, high word
+	wMBDos_Err1Reset_N01_06	  AT   	%MW6050	:WORD;	// 46051: reset of wMBDos_Err1_N01_06
+	wMBDos_Err2Reset_N01_06	  AT   	%MW6052	:WORD;	// 46053: reset of wMBDos_Err2_N01_06
+	wMBDos_Cmd	  AT   	%MW6054	:WORD;	// 46055: dosing commands (bit 10: clear dosing correction)
+	wMBDos_NozzleOpen01_16	  AT   	%MW6056	:WORD;	// 46057: manual open nozzle 1-16
+	wMBDos_NozzleClose01_16	  AT   	%MW6057	:WORD;	// 46058: manual close nozzle 1-16
+	wMBDos_NozzleOpen17_32	  AT   	%MW6058	:WORD;	// 46059: manual open nozzle 17-32
+	wMBDos_NozzleClose17_32	  AT   	%MW6059	:WORD;	// 46060: manual close nozzle 17-32
+	wMBDos_DosDelayCycle	  AT   	%MW6101	:WORD;	// 46102: dosing delay cycle
+	wMBDos_InitialDose	  AT   	%MW6102	:WORD;	// 46103: initial dose
+	wMBDos_MainDose	  AT   	%MW6104	:WORD;	// 46105: main dose
+	wMBDos_TotalDoseL	  AT   	%MW6106	:WORD;	// 46107: total dose, low word
+	wMBDos_TotalDoseH	  AT   	%MW6107	:WORD;	// 46108: total dose, high word
+	wMBDos_NozzleCorr01	  AT   	%MW6109	:WORD;	// 46110: correction of nozzle 1
+	wMBDos_NozzleCorr02	  AT   	%MW6110	:WORD;	// 46111: correction of nozzle 2
+	wMBDos_NozzleCorr03	  AT   	%MW6111	:WORD;	// 46112: correction of nozzle 3
+	wMBDos_NozzleCorr04	  AT   	%MW6112	:WORD;	// 46113: correction of nozzle 4
+	wMBDos_NozzleCorr05	  AT   	%MW6113	:WORD;	// 46114: correction of nozzle 5
+	wMBDos_NozzleCorr06	  AT   	%MW6114	:WORD;	// 46115: correction of nozzle 6
+	wMBDos_NozzleCorr07	  AT   	%MW6115	:WORD;	// 46116: correction of nozzle 7
+	wMBDos_NozzleCorr08	  AT   	%MW6116	:WORD;	// 46117: correction of nozzle 8
+	wMBDos_NozzleCorr09	  AT   	%MW6117	:WORD;	// 46118: correction of nozzle 9
+	wMBDos_NozzleCorr10	  AT   	%MW6118	:WORD;	// 46119: correction of nozzle 10
+	wMBDos_NozzleCorr11	  AT   	%MW6119	:WORD;	// 46120: correction of nozzle 11
+	wMBDos_NozzleCorr12	  AT   	%MW6120	:WORD;	// 46121: correction of nozzle 12
+	wMBDos_NozzleCorr13	  AT   	%MW6121	:WORD;	// 46122: correction of nozzle 13
+	wMBDos_NozzleCorr14	  AT   	%MW6122	:WORD;	// 46123: correction of nozzle 14
+	wMBDos_NozzleCorr15	  AT   	%MW6123	:WORD;	// 46124: correction of nozzle 15
+	wMBDos_NozzleCorr16	  AT   	%MW6124	:WORD;	// 46125: correction of nozzle 16
+	wMBDos_NozzleCorr17	  AT   	%MW6125	:WORD;	// 46126: correction of nozzle 17
+	wMBDos_NozzleCorr18	  AT   	%MW6126	:WORD;	// 46127: correction of nozzle 18
+	wMBDos_NozzleCorr19	  AT   	%MW6127	:WORD;	// 46128: correction of nozzle 19
+	wMBDos_NozzleCorr20	  AT   	%MW6128	:WORD;	// 46129: correction of nozzle 20
+	wMBDos_NozzleCorr21	  AT   	%MW6129	:WORD;	// 46130: correction of nozzle 21
+	wMBDos_NozzleCorr22	  AT   	%MW6130	:WORD;	// 46131: correction of nozzle 22
+	wMBDos_NozzleCorr23	  AT   	%MW6131	:WORD;	// 46132: correction of nozzle 23
+	wMBDos_NozzleCorr24	  AT   	%MW6132	:WORD;	// 46133: correction of nozzle 24
+	wMBDos_NozzleCorr25	  AT   	%MW6133	:WORD;	// 46134: correction of nozzle 25
+	wMBDos_NozzleCorr26	  AT   	%MW6134	:WORD;	// 46135: correction of nozzle 26
+	wMBDos_NozzleCorr27	  AT   	%MW6135	:WORD;	// 46136: correction of nozzle 27
+	wMBDos_NozzleCorr28	  AT   	%MW6136	:WORD;	// 46137: correction of nozzle 28
+	wMBDos_NozzleCorr29	  AT   	%MW6137	:WORD;	// 46138: correction of nozzle 29
+	wMBDos_NozzleCorr30	  AT   	%MW6138	:WORD;	// 46139: correction of nozzle 30
+	wMBDos_NozzleCorr31	  AT   	%MW6139	:WORD;	// 46140: correction of nozzle 31
+	wMBDos_NozzleCorr32	  AT   	%MW6140	:WORD;	// 46141: correction of nozzle 32
+	wMBDos_DosDelayCalcCorr	  AT   	%MW6150	:WORD;	// 46151: delay of correction calculation
+	wMBDos_DosMaxTimeCycle	  AT   	%MW6152	:WORD;	// 46153: max dosing cycle time
+	wMBDos_DosingCorrFactor	  AT   	%MW6153	:WORD;	// 46154: dosing correction factor
+	wMBDos_DeficiencyDose	  AT   	%MW6154	:WORD;	// 46155: deficiency dose
+	wMBDos_NozzleNumberBefore	  AT   	%MW6155	:WORD;	// 46156: nozzle number before
+	wMBDos_TotalDoseMin_L	  AT   	%MW6156	:WORD;	// 46157: total dose min, low word
+	wMBDos_TotalDoseMin_H	  AT   	%MW6157	:WORD;	// 46158: total dose min, high word
+	wMBDos_TotalDoseMax_L	  AT   	%MW6158	:WORD;	// 46159: total dose max, low word
+	wMBDos_TotalDoseMax_H	  AT   	%MW6159	:WORD;	// 46160: total dose max, high word
+	wMBDos_Err1_N07_12	  AT   	%MW6202	:WORD;	// 46203: dosing errors nozzles 7-12: flowmeter count, dosing cycle
+	wMBDos_Err2_N07_12	  AT   	%MW6203	:WORD;	// 46204: dosing errors nozzles 7-12: correction calculation
+	wMBDos_N07_ActDose_L	  AT   	%MW6212	:WORD;	// 46213: nozzle 7: actual dose x10, low word
+	wMBDos_N07_ActDose_H	  AT   	%MW6213	:WORD;	// 46214: nozzle 7: actual dose x10, high word
+	wMBDos_N08_ActDose_L	  AT   	%MW6214	:WORD;	// 46215: nozzle 8: actual dose x10, low word
+	wMBDos_N08_ActDose_H	  AT   	%MW6215	:WORD;	// 46216: nozzle 8: actual dose x10, high word
+	wMBDos_N09_ActDose_L	  AT   	%MW6216	:WORD;	// 46217: nozzle 9: actual dose x10, low word
+	wMBDos_N09_ActDose_H	  AT   	%MW6217	:WORD;	// 46218: nozzle 9: actual dose x10, high word
+	wMBDos_N10_ActDose_L	  AT   	%MW6218	:WORD;	// 46219: nozzle 10: actual dose x10, low word
+	wMBDos_N10_ActDose_H	  AT   	%MW6219	:WORD;	// 46220: nozzle 10: actual dose x10, high word
+	wMBDos_N11_ActDose_L	  AT   	%MW6220	:WORD;	// 46221: nozzle 11: actual dose x10, low word
+	wMBDos_N11_ActDose_H	  AT   	%MW6221	:WORD;	// 46222: nozzle 11: actual dose x10, high word
+	wMBDos_N12_ActDose_L	  AT   	%MW6222	:WORD;	// 46223: nozzle 12: actual dose x10, low word
+	wMBDos_N12_ActDose_H	  AT   	%MW6223	:WORD;	// 46224: nozzle 12: actual dose x10, high word
+	wMBDos_N07_CalcDose_L	  AT   	%MW6224	:WORD;	// 46225: nozzle 7: calculated dose x10, low word
+	wMBDos_N07_CalcDose_H	  AT   	%MW6225	:WORD;	// 46226: nozzle 7: calculated dose x10, high word
+	wMBDos_N08_CalcDose_L	  AT   	%MW6226	:WORD;	// 46227: nozzle 8: calculated dose x10, low word
+	wMBDos_N08_CalcDose_H	  AT   	%MW6227	:WORD;	// 46228: nozzle 8: calculated dose x10, high word
+	wMBDos_N09_CalcDose_L	  AT   	%MW6228	:WORD;	// 46229: nozzle 9: calculated dose x10, low word
+	wMBDos_N09_CalcDose_H	  AT   	%MW6229	:WORD;	// 46230: nozzle 9: calculated dose x10, high word
+	wMBDos_N10_CalcDose_L	  AT   	%MW6230	:WORD;	// 46231: nozzle 10: calculated dose x10, low word
+	wMBDos_N10_CalcDose_H	  AT   	%MW6231	:WORD;	// 46232: nozzle 10: calculated dose x10, high word
+	wMBDos_N11_CalcDose_L	  AT   	%MW6232	:WORD;	// 46233: nozzle 11: calculated dose x10, low word
+	wMBDos_N11_CalcDose_H	  AT   	%MW6233	:WORD;	// 46234: nozzle 11: calculated dose x10, high word
+	wMBDos_N12_CalcDose_L	  AT   	%MW6234	:WORD;	// 46235: nozzle 12: calculated dose x10, low word
+	wMBDos_N12_CalcDose_H	  AT   	%MW6235	:WORD;	// 46236: nozzle 12: calculated dose x10, high word
+	wMBDos_N07_OverFill_L	  AT   	%MW6236	:WORD;	// 46237: nozzle 7: overfill x10, low word
+	wMBDos_N07_OverFill_H	  AT   	%MW6237	:WORD;	// 46238: nozzle 7: overfill x10, high word
+	wMBDos_N08_OverFill_L	  AT   	%MW6238	:WORD;	// 46239: nozzle 8: overfill x10, low word
+	wMBDos_N08_OverFill_H	  AT   	%MW6239	:WORD;	// 46240: nozzle 8: overfill x10, high word
+	wMBDos_N09_OverFill_L	  AT   	%MW6240	:WORD;	// 46241: nozzle 9: overfill x10, low word
+	wMBDos_N09_OverFill_H	  AT   	%MW6241	:WORD;	// 46242: nozzle 9: overfill x10, high word
+	wMBDos_N10_OverFill_L	  AT   	%MW6242	:WORD;	// 46243: nozzle 10: overfill x10, low word
+	wMBDos_N10_OverFill_H	  AT   	%MW6243	:WORD;	// 46244: nozzle 10: overfill x10, high word
+	wMBDos_N11_OverFill_L	  AT   	%MW6244	:WORD;	// 46245: nozzle 11: overfill x10, low word
+	wMBDos_N11_OverFill_H	  AT   	%MW6245	:WORD;	// 46246: nozzle 11: overfill x10, high word
+	wMBDos_N12_OverFill_L	  AT   	%MW6246	:WORD;	// 46247: nozzle 12: overfill x10, low word
+	wMBDos_N12_OverFill_H	  AT   	%MW6247	:WORD;	// 46248: nozzle 12: overfill x10, high word
+	wMBDos_Err1Reset_N07_12	  AT   	%MW6250	:WORD;	// 46251: reset of wMBDos_Err1_N07_12
+	wMBDos_Err2Reset_N07_12	  AT   	%MW6252	:WORD;	// 46253: reset of wMBDos_Err2_N07_12
+	wMBDos_Err1_N13_18	  AT   	%MW6402	:WORD;	// 46403: dosing errors nozzles 13-18: flowmeter count, dosing cycle
+	wMBDos_Err2_N13_18	  AT   	%MW6403	:WORD;	// 46404: dosing errors nozzles 13-18: correction calculation
+	wMBDos_N13_ActDose_L	  AT   	%MW6412	:WORD;	// 46413: nozzle 13: actual dose x10, low word
+	wMBDos_N13_ActDose_H	  AT   	%MW6413	:WORD;	// 46414: nozzle 13: actual dose x10, high word
+	wMBDos_N14_ActDose_L	  AT   	%MW6414	:WORD;	// 46415: nozzle 14: actual dose x10, low word
+	wMBDos_N14_ActDose_H	  AT   	%MW6415	:WORD;	// 46416: nozzle 14: actual dose x10, high word
+	wMBDos_N15_ActDose_L	  AT   	%MW6416	:WORD;	// 46417: nozzle 15: actual dose x10, low word
+	wMBDos_N15_ActDose_H	  AT   	%MW6417	:WORD;	// 46418: nozzle 15: actual dose x10, high word
+	wMBDos_N16_ActDose_L	  AT   	%MW6418	:WORD;	// 46419: nozzle 16: actual dose x10, low word
+	wMBDos_N16_ActDose_H	  AT   	%MW6419	:WORD;	// 46420: nozzle 16: actual dose x10, high word
+	wMBDos_N17_ActDose_L	  AT   	%MW6420	:WORD;	// 46421: nozzle 17: actual dose x10, low word
+	wMBDos_N17_ActDose_H	  AT   	%MW6421	:WORD;	// 46422: nozzle 17: actual dose x10, high word
+	wMBDos_N18_ActDose_L	  AT   	%MW6422	:WORD;	// 46423: nozzle 18: actual dose x10, low word
+	wMBDos_N18_ActDose_H	  AT   	%MW6423	:WORD;	// 46424: nozzle 18: actual dose x10, high word
+	wMBDos_N13_CalcDose_L	  AT   	%MW6424	:WORD;	// 46425: nozzle 13: calculated dose x10, low word
+	wMBDos_N13_CalcDose_H	  AT   	%MW6425	:WORD;	// 46426: nozzle 13: calculated dose x10, high word
+	wMBDos_N14_CalcDose_L	  AT   	%MW6426	:WORD;	// 46427: nozzle 14: calculated dose x10, low word
+	wMBDos_N14_CalcDose_H	  AT   	%MW6427	:WORD;	// 46428: nozzle 14: calculated dose x10, high word
+	wMBDos_N15_CalcDose_L	  AT   	%MW6428	:WORD;	// 46429: nozzle 15: calculated dose x10, low word
+	wMBDos_N15_CalcDose_H	  AT   	%MW6429	:WORD;	// 46430: nozzle 15: calculated dose x10, high word
+	wMBDos_N16_CalcDose_L	  AT   	%MW6430	:WORD;	// 46431: nozzle 16: calculated dose x10, low word
+	wMBDos_N16_CalcDose_H	  AT   	%MW6431	:WORD;	// 46432: nozzle 16: calculated dose x10, high word
+	wMBDos_N17_CalcDose_L	  AT   	%MW6432	:WORD;	// 46433: nozzle 17: calculated dose x10, low word
+	wMBDos_N17_CalcDose_H	  AT   	%MW6433	:WORD;	// 46434: nozzle 17: calculated dose x10, high word
+	wMBDos_N18_CalcDose_L	  AT   	%MW6434	:WORD;	// 46435: nozzle 18: calculated dose x10, low word
+	wMBDos_N18_CalcDose_H	  AT   	%MW6435	:WORD;	// 46436: nozzle 18: calculated dose x10, high word
+	wMBDos_N13_OverFill_L	  AT   	%MW6436	:WORD;	// 46437: nozzle 13: overfill x10, low word
+	wMBDos_N13_OverFill_H	  AT   	%MW6437	:WORD;	// 46438: nozzle 13: overfill x10, high word
+	wMBDos_N14_OverFill_L	  AT   	%MW6438	:WORD;	// 46439: nozzle 14: overfill x10, low word
+	wMBDos_N14_OverFill_H	  AT   	%MW6439	:WORD;	// 46440: nozzle 14: overfill x10, high word
+	wMBDos_N15_OverFill_L	  AT   	%MW6440	:WORD;	// 46441: nozzle 15: overfill x10, low word
+	wMBDos_N15_OverFill_H	  AT   	%MW6441	:WORD;	// 46442: nozzle 15: overfill x10, high word
+	wMBDos_N16_OverFill_L	  AT   	%MW6442	:WORD;	// 46443: nozzle 16: overfill x10, low word
+	wMBDos_N16_OverFill_H	  AT   	%MW6443	:WORD;	// 46444: nozzle 16: overfill x10, high word
+	wMBDos_N17_OverFill_L	  AT   	%MW6444	:WORD;	// 46445: nozzle 17: overfill x10, low word
+	wMBDos_N17_OverFill_H	  AT   	%MW6445	:WORD;	// 46446: nozzle 17: overfill x10, high word
+	wMBDos_N18_OverFill_L	  AT   	%MW6446	:WORD;	// 46447: nozzle 18: overfill x10, low word
+	wMBDos_N18_OverFill_H	  AT   	%MW6447	:WORD;	// 46448: nozzle 18: overfill x10, high word
+	wMBDos_Err1Reset_N13_18	  AT   	%MW6450	:WORD;	// 46451: reset of wMBDos_Err1_N13_18
+	wMBDos_Err2Reset_N13_18	  AT   	%MW6452	:WORD;	// 46453: reset of wMBDos_Err2_N13_18
 	
-	R46603	  AT   	%MW6602	:WORD;
-	R46604	  AT   	%MW6603	:WORD;
-	R46605	  AT   	%MW6604	:WORD;
-	R46606	  AT   	%MW6605	:WORD;
-	R46607 	  AT   	%MW6606	:WORD;
-	R46608	  AT   	%MW6607	:WORD;
-	R46609	  AT   	%MW6608	:WORD;
-	R46610	  AT   	%MW6609	:WORD;
-	R46611	  AT   	%MW6610	:WORD;
-	R46612	  AT   	%MW6611	:WORD;
 	
-	R46613	  AT   	%MW6612	:WORD;
-	R46614	  AT   	%MW6613	:WORD;
-	R46615	  AT   	%MW6614	:WORD;
-	R46616	  AT   	%MW6615	:WORD;
-	R46617	  AT   	%MW6616	:WORD;
-	R46618	  AT   	%MW6617	:WORD;
-	R46619	  AT   	%MW6618	:WORD;
-	R46620	  AT   	%MW6619	:WORD;
-	R46621	  AT   	%MW6620	:WORD;	
-	R46622	  AT   	%MW6621	:WORD;	
-	R46623	  AT   	%MW6622	:WORD;	
-	R46624	  AT   	%MW6623	:WORD;	
-	R46625	  AT   	%MW6624	:WORD;	
-	R46626	  AT   	%MW6625	:WORD;	
-	R46627	  AT   	%MW6626	:WORD;	
-	R46628	  AT   	%MW6627	:WORD;	
-	R46629	  AT   	%MW6628	:WORD;	
-	R46630	  AT   	%MW6629	:WORD;	
-	R46631	  AT   	%MW6630	:WORD;	
-	R46632	  AT   	%MW6631	:WORD;	
-	R46633	  AT   	%MW6632	:WORD;	
-	R46634	  AT   	%MW6633	:WORD;	
-	R46635	  AT   	%MW6634	:WORD;	
-	R46636	  AT   	%MW6635	:WORD;	
-	R46637	  AT   	%MW6636	:WORD;	
-	R46638	  AT   	%MW6637	:WORD;	
-	R46639	  AT   	%MW6638	:WORD;	
-	R46640	  AT   	%MW6639	:WORD;	
-	R46641	  AT   	%MW6640	:WORD;	
-	R46642	  AT   	%MW6641	:WORD;	
-	R46643	  AT   	%MW6642	:WORD;	
-	R46644	  AT   	%MW6643	:WORD;	
-	R46645	  AT   	%MW6644	:WORD;	
-	R46646	  AT   	%MW6645	:WORD;	
-	R46647	  AT   	%MW6646	:WORD;	
-	R46648	  AT   	%MW6647	:WORD;		
+	wMBDos_N19_ActDose_L	  AT   	%MW6612	:WORD;	// 46613: nozzle 19: actual dose x10, low word
+	wMBDos_N19_ActDose_H	  AT   	%MW6613	:WORD;	// 46614: nozzle 19: actual dose x10, high word
+	wMBDos_N20_ActDose_L	  AT   	%MW6614	:WORD;	// 46615: nozzle 20: actual dose x10, low word
+	wMBDos_N20_ActDose_H	  AT   	%MW6615	:WORD;	// 46616: nozzle 20: actual dose x10, high word
+	wMBDos_N21_ActDose_L	  AT   	%MW6616	:WORD;	// 46617: nozzle 21: actual dose x10, low word
+	wMBDos_N21_ActDose_H	  AT   	%MW6617	:WORD;	// 46618: nozzle 21: actual dose x10, high word
+	wMBDos_N22_ActDose_L	  AT   	%MW6618	:WORD;	// 46619: nozzle 22: actual dose x10, low word
+	wMBDos_N22_ActDose_H	  AT   	%MW6619	:WORD;	// 46620: nozzle 22: actual dose x10, high word
+	wMBDos_N23_ActDose_L	  AT   	%MW6620	:WORD;	// 46621: nozzle 23: actual dose x10, low word
+	wMBDos_N23_ActDose_H	  AT   	%MW6621	:WORD;	// 46622: nozzle 23: actual dose x10, high word
+	wMBDos_N24_ActDose_L	  AT   	%MW6622	:WORD;	// 46623: nozzle 24: actual dose x10, low word
+	wMBDos_N24_ActDose_H	  AT   	%MW6623	:WORD;	// 46624: nozzle 24: actual dose x10, high word
+	wMBDos_N19_CalcDose_L	  AT   	%MW6624	:WORD;	// 46625: nozzle 19: calculated dose x10, low word
+	wMBDos_N19_CalcDose_H	  AT   	%MW6625	:WORD;	// 46626: nozzle 19: calculated dose x10, high word
+	wMBDos_N20_CalcDose_L	  AT   	%MW6626	:WORD;	// 46627: nozzle 20: calculated dose x10, low word
+	wMBDos_N20_CalcDose_H	  AT   	%MW6627	:WORD;	// 46628: nozzle 20: calculated dose x10, high word
+	wMBDos_N21_CalcDose_L	  AT   	%MW6628	:WORD;	// 46629: nozzle 21: calculated dose x10, low word
+	wMBDos_N21_CalcDose_H	  AT   	%MW6629	:WORD;	// 46630: nozzle 21: calculated dose x10, high word
+	wMBDos_N22_CalcDose_L	  AT   	%MW6630	:WORD;	// 46631: nozzle 22: calculated dose x10, low word
+	wMBDos_N22_CalcDose_H	  AT   	%MW6631	:WORD;	// 46632: nozzle 22: calculated dose x10, high word
+	wMBDos_N23_CalcDose_L	  AT   	%MW6632	:WORD;	// 46633: nozzle 23: calculated dose x10, low word
+	wMBDos_N23_CalcDose_H	  AT   	%MW6633	:WORD;	// 46634: nozzle 23: calculated dose x10, high word
+	wMBDos_N24_CalcDose_L	  AT   	%MW6634	:WORD;	// 46635: nozzle 24: calculated dose x10, low word
+	wMBDos_N24_CalcDose_H	  AT   	%MW6635	:WORD;	// 46636: nozzle 24: calculated dose x10, high word
+	wMBDos_N19_OverFill_L	  AT   	%MW6636	:WORD;	// 46637: nozzle 19: overfill x10, low word
+	wMBDos_N19_OverFill_H	  AT   	%MW6637	:WORD;	// 46638: nozzle 19: overfill x10, high word
+	wMBDos_N20_OverFill_L	  AT   	%MW6638	:WORD;	// 46639: nozzle 20: overfill x10, low word
+	wMBDos_N21_OverFill_L	  AT   	%MW6640	:WORD;	// 46641: nozzle 21: overfill x10, low word
+	wMBDos_N21_OverFill_H	  AT   	%MW6641	:WORD;	// 46642: nozzle 21: overfill x10, high word
+	wMBDos_N22_OverFill_L	  AT   	%MW6642	:WORD;	// 46643: nozzle 22: overfill x10, low word
+	wMBDos_N22_OverFill_H	  AT   	%MW6643	:WORD;	// 46644: nozzle 22: overfill x10, high word
+	wMBDos_N23_OverFill_L	  AT   	%MW6644	:WORD;	// 46645: nozzle 23: overfill x10, low word
+	wMBDos_N23_OverFill_H	  AT   	%MW6645	:WORD;	// 46646: nozzle 23: overfill x10, high word
+	wMBDos_N24_OverFill_L	  AT   	%MW6646	:WORD;	// 46647: nozzle 24: overfill x10, low word
+	wMBDos_N24_OverFill_H	  AT   	%MW6647	:WORD;	// 46648: nozzle 24: overfill x10, high word
 
-	R46649	  AT   	%MW6648	:WORD;		
-	R46650	  AT   	%MW6649	:WORD;		
-	R46651	  AT   	%MW6650	:WORD;		
-	R46652	  AT   	%MW6651	:WORD;		
-	R46653	  AT   	%MW6652	:WORD;		
-	R46654	  AT   	%MW6653	:WORD;		
-	R46655	  AT   	%MW6654	:WORD;		
-	R46656	  AT   	%MW6655	:WORD;		
-	R46657	  AT   	%MW6656	:WORD;		
-	R46658	  AT   	%MW6657	:WORD;		
-	R46659	  AT   	%MW6658	:WORD;		
-	R46660	  AT   	%MW6659	:WORD;		
 
-	R46803	  AT   	%MW6802	:WORD;
-	R46804	  AT   	%MW6803	:WORD;
-	R46805	  AT   	%MW6804	:WORD;
-	R46806	  AT   	%MW6805	:WORD;
-	R46807 	  AT   	%MW6806	:WORD;
-	R46808	  AT   	%MW6807	:WORD;
-	R46809	  AT   	%MW6808	:WORD;
-	R46810	  AT   	%MW6809	:WORD;
-	R46811	  AT   	%MW6810	:WORD;
-	R46812	  AT   	%MW6811	:WORD;
 
-	R46813	  AT   	%MW6812	:WORD;
-	R46814	  AT   	%MW6813	:WORD;
-	R46815	  AT   	%MW6814	:WORD;
-	R46816	  AT   	%MW6815	:WORD;
-	R46817	  AT   	%MW6816	:WORD;
-	R46818	  AT   	%MW6817	:WORD;
-	R46819	  AT   	%MW6818	:WORD;
-	R46820	  AT   	%MW6819	:WORD;
-	R46821	  AT   	%MW6820	:WORD;	
-	R46822	  AT   	%MW6821	:WORD;	
-	R46823	  AT   	%MW6822	:WORD;	
-	R46824	  AT   	%MW6823	:WORD;	
-	R46825	  AT   	%MW6824	:WORD;	
-	R46826	  AT   	%MW6825	:WORD;	
-	R46827	  AT   	%MW6826	:WORD;	
-	R46828	  AT   	%MW6827	:WORD;	
-	R46829	  AT   	%MW6828	:WORD;	
-	R46830	  AT   	%MW6829	:WORD;	
-	R46831	  AT   	%MW6830	:WORD;	
-	R46832	  AT   	%MW6831	:WORD;	
-	R46833	  AT   	%MW6832	:WORD;	
-	R46834	  AT   	%MW6833	:WORD;	
-	R46835	  AT   	%MW6834	:WORD;	
-	R46836	  AT   	%MW6835	:WORD;	
-	R46837	  AT   	%MW6836	:WORD;	
-	R46838	  AT   	%MW6837	:WORD;	
-	R46839	  AT   	%MW6838	:WORD;	
-	R46840	  AT   	%MW6839	:WORD;	
-	R46841	  AT   	%MW6840	:WORD;	
-	R46842	  AT   	%MW6841	:WORD;	
-	R46843	  AT   	%MW6842	:WORD;	
-	R46844	  AT   	%MW6843	:WORD;	
-	R46845	  AT   	%MW6844	:WORD;	
-	R46846	  AT   	%MW6845	:WORD;	
-	R46847	  AT   	%MW6846	:WORD;	
-	R46848	  AT   	%MW6847	:WORD;		
+	wMBDos_N25_ActDose_L	  AT   	%MW6812	:WORD;	// 46813: nozzle 25: actual dose x10, low word
+	wMBDos_N25_ActDose_H	  AT   	%MW6813	:WORD;	// 46814: nozzle 25: actual dose x10, high word
+	wMBDos_N26_ActDose_L	  AT   	%MW6814	:WORD;	// 46815: nozzle 26: actual dose x10, low word
+	wMBDos_N26_ActDose_H	  AT   	%MW6815	:WORD;	// 46816: nozzle 26: actual dose x10, high word
+	wMBDos_N27_ActDose_L	  AT   	%MW6816	:WORD;	// 46817: nozzle 27: actual dose x10, low word
+	wMBDos_N27_ActDose_H	  AT   	%MW6817	:WORD;	// 46818: nozzle 27: actual dose x10, high word
+	wMBDos_N28_ActDose_L	  AT   	%MW6818	:WORD;	// 46819: nozzle 28: actual dose x10, low word
+	wMBDos_N28_ActDose_H	  AT   	%MW6819	:WORD;	// 46820: nozzle 28: actual dose x10, high word
+	wMBDos_N29_ActDose_L	  AT   	%MW6820	:WORD;	// 46821: nozzle 29: actual dose x10, low word
+	wMBDos_N29_ActDose_H	  AT   	%MW6821	:WORD;	// 46822: nozzle 29: actual dose x10, high word
+	wMBDos_N30_ActDose_L	  AT   	%MW6822	:WORD;	// 46823: nozzle 30: actual dose x10, low word
+	wMBDos_N30_ActDose_H	  AT   	%MW6823	:WORD;	// 46824: nozzle 30: actual dose x10, high word
+	wMBDos_N25_CalcDose_L	  AT   	%MW6824	:WORD;	// 46825: nozzle 25: calculated dose x10, low word
+	wMBDos_N25_CalcDose_H	  AT   	%MW6825	:WORD;	// 46826: nozzle 25: calculated dose x10, high word
+	wMBDos_N26_CalcDose_L	  AT   	%MW6826	:WORD;	// 46827: nozzle 26: calculated dose x10, low word
+	wMBDos_N26_CalcDose_H	  AT   	%MW6827	:WORD;	// 46828: nozzle 26: calculated dose x10, high word
+	wMBDos_N27_CalcDose_L	  AT   	%MW6828	:WORD;	// 46829: nozzle 27: calculated dose x10, low word
+	wMBDos_N27_CalcDose_H	  AT   	%MW6829	:WORD;	// 46830: nozzle 27: calculated dose x10, high word
+	wMBDos_N28_CalcDose_L	  AT   	%MW6830	:WORD;	// 46831: nozzle 28: calculated dose x10, low word
+	wMBDos_N28_CalcDose_H	  AT   	%MW6831	:WORD;	// 46832: nozzle 28: calculated dose x10, high word
+	wMBDos_N29_CalcDose_L	  AT   	%MW6832	:WORD;	// 46833: nozzle 29: calculated dose x10, low word
+	wMBDos_N29_CalcDose_H	  AT   	%MW6833	:WORD;	// 46834: nozzle 29: calculated dose x10, high word
+	wMBDos_N30_CalcDose_L	  AT   	%MW6834	:WORD;	// 46835: nozzle 30: calculated dose x10, low word
+	wMBDos_N30_CalcDose_H	  AT   	%MW6835	:WORD;	// 46836: nozzle 30: calculated dose x10, high word
+	wMBDos_N25_OverFill_L	  AT   	%MW6836	:WORD;	// 46837: nozzle 25: overfill x10, low word
+	wMBDos_N25_OverFill_H	  AT   	%MW6837	:WORD;	// 46838: nozzle 25: overfill x10, high word
+	wMBDos_N26_OverFill_L	  AT   	%MW6838	:WORD;	// 46839: nozzle 26: overfill x10, low word
+	wMBDos_N26_OverFill_H	  AT   	%MW6839	:WORD;	// 46840: nozzle 26: overfill x10, high word
+	wMBDos_N27_OverFill_L	  AT   	%MW6840	:WORD;	// 46841: nozzle 27: overfill x10, low word
+	wMBDos_N27_OverFill_H	  AT   	%MW6841	:WORD;	// 46842: nozzle 27: overfill x10, high word
+	wMBDos_N28_OverFill_L	  AT   	%MW6842	:WORD;	// 46843: nozzle 28: overfill x10, low word
+	wMBDos_N28_OverFill_H	  AT   	%MW6843	:WORD;	// 46844: nozzle 28: overfill x10, high word
+	wMBDos_N29_OverFill_L	  AT   	%MW6844	:WORD;	// 46845: nozzle 29: overfill x10, low word
+	wMBDos_N29_OverFill_H	  AT   	%MW6845	:WORD;	// 46846: nozzle 29: overfill x10, high word
+	wMBDos_N30_OverFill_L	  AT   	%MW6846	:WORD;	// 46847: nozzle 30: overfill x10, low word
+	wMBDos_N30_OverFill_H	  AT   	%MW6847	:WORD;	// 46848: nozzle 30: overfill x10, high word
 
-	R46849	  AT   	%MW6848	:WORD;		
-	R46850	  AT   	%MW6849	:WORD;		
-	R46851	  AT   	%MW6850	:WORD;		
-	R46852	  AT   	%MW6851	:WORD;		
-	R46853	  AT   	%MW6852	:WORD;		
-	R46854	  AT   	%MW6853	:WORD;		
-	R46855	  AT   	%MW6854	:WORD;		
-	R46856	  AT   	%MW6855	:WORD;		
-	R46857	  AT   	%MW6856	:WORD;		
-	R46858	  AT   	%MW6857	:WORD;		
-	R46859	  AT   	%MW6858	:WORD;		
-	R46860	  AT   	%MW6859	:WORD;		
 
-	R47003	  AT   	%MW7002	:WORD;
-	R47004	  AT   	%MW7003	:WORD;
-	R47005	  AT   	%MW7004	:WORD;
-	R47006	  AT   	%MW7005	:WORD;
-	R47007 	  AT   	%MW7006	:WORD;
-	R47008	  AT   	%MW7007	:WORD;
-	R47009	  AT   	%MW7008	:WORD;
-	R47010	  AT   	%MW7009	:WORD;
-	R47011	  AT   	%MW7010	:WORD;
-	R47012	  AT   	%MW7011	:WORD;
 
-	R47013	  AT   	%MW7012	:WORD;
-	R47014	  AT   	%MW7013	:WORD;
-	R47015	  AT   	%MW7014	:WORD;
-	R47016	  AT   	%MW7015	:WORD;
+	wMBDos_N31_ActDose_L	  AT   	%MW7012	:WORD;	// 47013: nozzle 31: actual dose x10, low word
+	wMBDos_N31_ActDose_H	  AT   	%MW7013	:WORD;	// 47014: nozzle 31: actual dose x10, high word
+	wMBDos_N32_ActDose_L	  AT   	%MW7014	:WORD;	// 47015: nozzle 32: actual dose x10, low word
+	wMBDos_N32_ActDose_H	  AT   	%MW7015	:WORD;	// 47016: nozzle 32: actual dose x10, high word
 
-	R47025	  AT   	%MW7024	:WORD;	
-	R47026	  AT   	%MW7025	:WORD;	
-	R47027	  AT   	%MW7026	:WORD;	
-	R47028	  AT   	%MW7027	:WORD;	
+	wMBDos_N31_CalcDose_L	  AT   	%MW7024	:WORD;	// 47025: nozzle 31: calculated dose x10, low word
+	wMBDos_N31_CalcDose_H	  AT   	%MW7025	:WORD;	// 47026: nozzle 31: calculated dose x10, high word
+	wMBDos_N32_CalcDose_L	  AT   	%MW7026	:WORD;	// 47027: nozzle 32: calculated dose x10, low word
+	wMBDos_N32_CalcDose_H	  AT   	%MW7027	:WORD;	// 47028: nozzle 32: calculated dose x10, high word
 
-	R47037	  AT   	%MW7036	:WORD;	
-	R47038	  AT   	%MW7037	:WORD;	
-	R47039	  AT   	%MW7038	:WORD;	
-	R47040	  AT   	%MW7039	:WORD;	
+	wMBDos_N31_OverFill_L	  AT   	%MW7036	:WORD;	// 47037: nozzle 31: overfill x10, low word
+	wMBDos_N31_OverFill_H	  AT   	%MW7037	:WORD;	// 47038: nozzle 31: overfill x10, high word
+	wMBDos_N32_OverFill_L	  AT   	%MW7038	:WORD;	// 47039: nozzle 32: overfill x10, low word
+	wMBDos_N32_OverFill_H	  AT   	%MW7039	:WORD;	// 47040: nozzle 32: overfill x10, high word
 
-	R47049	  AT   	%MW7048	:WORD;		
-	R47050	  AT   	%MW7049	:WORD;		
-	R47051	  AT   	%MW7050	:WORD;		
-	R47052	  AT   	%MW7051	:WORD;		
-	R47053	  AT   	%MW7052	:WORD;		
-	R47054	  AT   	%MW7053	:WORD;		
-	R47055	  AT   	%MW7054	:WORD;		
-	R47056	  AT   	%MW7055	:WORD;		
-	R47057	  AT   	%MW7056	:WORD;		
-	R47058	  AT   	%MW7057	:WORD;		
-	R47059	  AT   	%MW7058	:WORD;		
-	R47060	  AT   	%MW7059	:WORD;		
 
 
 	controlsFromHubToCPU1	: ARRAY [0..49] OF WORD;

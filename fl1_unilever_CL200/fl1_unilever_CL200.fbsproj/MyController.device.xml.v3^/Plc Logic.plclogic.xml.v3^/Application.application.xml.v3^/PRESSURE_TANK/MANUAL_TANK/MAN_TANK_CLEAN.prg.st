@@ -30,13 +30,13 @@ __IMPLEMENTATION__
 IF xMBRun_ProductFeedingBuffertank AND (NOT xTank_Zn_PRACA) THEN
 	xZn_ProductFeedingBuffertank:= TRUE;
 	g_W_ValveMode:= 30;
-	R403070:= R403070 AND ( 2#1111_1111_1111_1110);
+	wMBRun_BufferValves.0 := FALSE;
 ELSIF xMBRun_ProductFeedingBuffertank AND xTank_Zn_PRACA THEN
-	R403070:= R403070 AND ( 2#1111_1111_1111_1110);
+	wMBRun_BufferValves.0 := FALSE;
 END_IF
 IF xMBStop_ProductFeedingBuffertank THEN
 	xZn_ProductFeedingBuffertank:= FALSE;
-	R403071:= R403071 AND ( 2#1111_1111_1111_1110);
+	wMBStop_BufferValves.0 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)

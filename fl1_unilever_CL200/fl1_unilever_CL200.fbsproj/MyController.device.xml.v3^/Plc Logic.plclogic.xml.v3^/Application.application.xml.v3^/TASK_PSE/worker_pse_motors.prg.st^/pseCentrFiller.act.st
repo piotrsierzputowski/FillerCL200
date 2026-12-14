@@ -45,162 +45,162 @@ END_IF
 
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-xMBRun_MoveTargetPos_FillerCentr		:= R40492.0;
-xMBStop_MoveTargetPos_FillerCentr		:= R40493.0;
+xMBRun_MoveTargetPos_FillerCentr		:= wMBRun_CentrMove.0;
+xMBStop_MoveTargetPos_FillerCentr		:= wMBStop_CentrMove.0;
 
-xMBRun_MoveTargetPos_FillerCentrL		:= R40492.1;
-xMBStop_MoveTargetPos_FillerCentrL		:= R40493.1;
+xMBRun_MoveTargetPos_FillerCentrL		:= wMBRun_CentrMove.1;
+xMBStop_MoveTargetPos_FillerCentrL		:= wMBStop_CentrMove.1;
 
-xMBRun_MoveTargetPos_FillerCentrM		:= R40492.2;
-xMBStop_MoveTargetPos_FillerCentrM		:= R40493.2;
+xMBRun_MoveTargetPos_FillerCentrM		:= wMBRun_CentrMove.2;
+xMBStop_MoveTargetPos_FillerCentrM		:= wMBStop_CentrMove.2;
 
-xMBRun_MoveTargetPos_FillerCentrR		:= R40492.3;
-xMBStop_MoveTargetPos_FillerCentrR		:= R40493.3;
+xMBRun_MoveTargetPos_FillerCentrR		:= wMBRun_CentrMove.3;
+xMBStop_MoveTargetPos_FillerCentrR		:= wMBStop_CentrMove.3;
 
-xMBRun_MoveCleaningPos_FillerCentr		:= R40492.8;
-xMBStop_MoveCleaningPos_FillerCentr		:= R40493.8;
-
-(* ################################################################################################################################ *)
-xMBRun_Go_Step_FillerCentr_Up			:= R40490.0;
-xMBRun_Go_Step_FillerCentr_Down			:= R40490.1;
-xMBRun_Go_Step_FillerCentrL_Up			:= R40490.2;
-xMBRun_Go_Step_FillerCentrL_Down		:= R40490.3;
-xMBRun_Go_Step_FillerCentrM_Up			:= R40490.4;
-xMBRun_Go_Step_FillerCentrM_Down		:= R40490.5;
-xMBRun_Go_Step_FillerCentrR_Up			:= R40490.6;
-xMBRun_Go_Step_FillerCentrR_Down		:= R40490.7;
-
-
-xMBStop_Go_Step_FillerCentr_Up			:= R40491.0;
-xMBStop_Go_Step_FillerCentr_Down		:= R40491.1;
-xMBStop_Go_Step_FillerCentrL_Up			:= R40491.2;
-xMBStop_Go_Step_FillerCentrL_Down		:= R40491.3;
-xMBStop_Go_Step_FillerCentrM_Up			:= R40491.4;
-xMBStop_Go_Step_FillerCentrM_Down		:= R40491.5;
-xMBStop_Go_Step_FillerCentrR_Up			:= R40491.6;
-xMBStop_Go_Step_FillerCentrR_Down		:= R40491.7;
+xMBRun_MoveCleaningPos_FillerCentr		:= wMBRun_CentrMove.8;
+xMBStop_MoveCleaningPos_FillerCentr		:= wMBStop_CentrMove.8;
 
 (* ################################################################################################################################ *)
-IF xMBRun_Go_Step_FillerCentr_Up		THEN	xFillerCentr_Up:= TRUE;		xMBRun_Go_Step_FillerCentr_Up:= FALSE;		R40490:= R40490 AND ( 2#1111_1111_1111_1110);	END_IF
-IF xMBStop_Go_Step_FillerCentr_Up		THEN	xFillerCentr_Up:= FALSE;	xMBStop_Go_Step_FillerCentr_Up:= FALSE;		R40491:= R40491 AND ( 2#1111_1111_1111_1110);	END_IF
-IF xMBRun_Go_Step_FillerCentr_Down		THEN	xFillerCentr_Down:= TRUE;	xMBRun_Go_Step_FillerCentr_Down:= FALSE;	R40490:= R40490 AND ( 2#1111_1111_1111_1101);	END_IF
-IF xMBStop_Go_Step_FillerCentr_Down		THEN	xFillerCentr_Down:= FALSE;	xMBStop_Go_Step_FillerCentr_Down:= FALSE;	R40491:= R40491 AND ( 2#1111_1111_1111_1101);	END_IF
+xMBRun_Go_Step_FillerCentr_Up			:= wMBRun_CentrStep.0;
+xMBRun_Go_Step_FillerCentr_Down			:= wMBRun_CentrStep.1;
+xMBRun_Go_Step_FillerCentrL_Up			:= wMBRun_CentrStep.2;
+xMBRun_Go_Step_FillerCentrL_Down		:= wMBRun_CentrStep.3;
+xMBRun_Go_Step_FillerCentrM_Up			:= wMBRun_CentrStep.4;
+xMBRun_Go_Step_FillerCentrM_Down		:= wMBRun_CentrStep.5;
+xMBRun_Go_Step_FillerCentrR_Up			:= wMBRun_CentrStep.6;
+xMBRun_Go_Step_FillerCentrR_Down		:= wMBRun_CentrStep.7;
 
 
-IF xMBRun_Go_Step_FillerCentrL_Up		THEN	xFillerCentrL_Up:= TRUE;	xMBRun_Go_Step_FillerCentrL_Up:= FALSE;		R40490:= R40490 AND ( 2#1111_1111_1111_1011);	END_IF
-IF xMBStop_Go_Step_FillerCentrL_Up		THEN	xFillerCentrL_Up:= FALSE;	xMBStop_Go_Step_FillerCentrL_Up:= FALSE;	R40491:= R40491 AND ( 2#1111_1111_1111_1011);	END_IF
-IF xMBRun_Go_Step_FillerCentrL_Down		THEN	xFillerCentrL_Down:= TRUE;	xMBRun_Go_Step_FillerCentrL_Down:= FALSE;	R40490:= R40490 AND ( 2#1111_1111_1111_0111);	END_IF
-IF xMBStop_Go_Step_FillerCentrL_Down	THEN	xFillerCentrL_Down:= FALSE;	xMBStop_Go_Step_FillerCentrL_Down:= FALSE;	R40491:= R40491 AND ( 2#1111_1111_1111_0111);	END_IF
+xMBStop_Go_Step_FillerCentr_Up			:= wMBStop_CentrStep.0;
+xMBStop_Go_Step_FillerCentr_Down		:= wMBStop_CentrStep.1;
+xMBStop_Go_Step_FillerCentrL_Up			:= wMBStop_CentrStep.2;
+xMBStop_Go_Step_FillerCentrL_Down		:= wMBStop_CentrStep.3;
+xMBStop_Go_Step_FillerCentrM_Up			:= wMBStop_CentrStep.4;
+xMBStop_Go_Step_FillerCentrM_Down		:= wMBStop_CentrStep.5;
+xMBStop_Go_Step_FillerCentrR_Up			:= wMBStop_CentrStep.6;
+xMBStop_Go_Step_FillerCentrR_Down		:= wMBStop_CentrStep.7;
 
-IF xMBRun_Go_Step_FillerCentrM_Up		THEN	xFillerCentrM_Up:= TRUE;	xMBRun_Go_Step_FillerCentrM_Up:= FALSE;		R40490:= R40490 AND ( 2#1111_1111_1110_1111);	END_IF
-IF xMBStop_Go_Step_FillerCentrM_Up		THEN	xFillerCentrM_Up:= FALSE;	xMBStop_Go_Step_FillerCentrM_Up:= FALSE;	R40491:= R40491 AND ( 2#1111_1111_1110_1111);	END_IF
-IF xMBRun_Go_Step_FillerCentrM_Down		THEN	xFillerCentrM_Down:= TRUE;	xMBRun_Go_Step_FillerCentrM_Down:= FALSE;	R40490:= R40490 AND ( 2#1111_1111_1101_1111);	END_IF
-IF xMBStop_Go_Step_FillerCentrM_Down	THEN	xFillerCentrM_Down:= FALSE;	xMBStop_Go_Step_FillerCentrM_Down:= FALSE;	R40491:= R40491 AND ( 2#1111_1111_1101_1111);	END_IF
+(* ################################################################################################################################ *)
+IF xMBRun_Go_Step_FillerCentr_Up		THEN	xFillerCentr_Up:= TRUE;		xMBRun_Go_Step_FillerCentr_Up:= FALSE;		wMBRun_CentrStep.0 := FALSE;	END_IF
+IF xMBStop_Go_Step_FillerCentr_Up		THEN	xFillerCentr_Up:= FALSE;	xMBStop_Go_Step_FillerCentr_Up:= FALSE;		wMBStop_CentrStep.0 := FALSE;	END_IF
+IF xMBRun_Go_Step_FillerCentr_Down		THEN	xFillerCentr_Down:= TRUE;	xMBRun_Go_Step_FillerCentr_Down:= FALSE;	wMBRun_CentrStep.1 := FALSE;	END_IF
+IF xMBStop_Go_Step_FillerCentr_Down		THEN	xFillerCentr_Down:= FALSE;	xMBStop_Go_Step_FillerCentr_Down:= FALSE;	wMBStop_CentrStep.1 := FALSE;	END_IF
 
-IF xMBRun_Go_Step_FillerCentrR_Up		THEN	xFillerCentrR_Up:= TRUE;	xMBRun_Go_Step_FillerCentrR_Up:= FALSE;		R40490:= R40490 AND ( 2#1111_1111_1011_1111);	END_IF
-IF xMBStop_Go_Step_FillerCentrR_Up		THEN	xFillerCentrR_Up:= FALSE;	xMBStop_Go_Step_FillerCentrR_Up:= FALSE;	R40491:= R40491 AND ( 2#1111_1111_1011_1111);	END_IF
-IF xMBRun_Go_Step_FillerCentrR_Down		THEN	xFillerCentrR_Down:= TRUE;	xMBRun_Go_Step_FillerCentrR_Down:= FALSE;	R40490:= R40490 AND ( 2#1111_1111_0111_1111);	END_IF
-IF xMBStop_Go_Step_FillerCentrR_Down	THEN	xFillerCentrR_Down:= FALSE;	xMBStop_Go_Step_FillerCentrR_Down:= FALSE;	R40491:= R40491 AND ( 2#1111_1111_0111_1111);	END_IF
+
+IF xMBRun_Go_Step_FillerCentrL_Up		THEN	xFillerCentrL_Up:= TRUE;	xMBRun_Go_Step_FillerCentrL_Up:= FALSE;		wMBRun_CentrStep.2 := FALSE;	END_IF
+IF xMBStop_Go_Step_FillerCentrL_Up		THEN	xFillerCentrL_Up:= FALSE;	xMBStop_Go_Step_FillerCentrL_Up:= FALSE;	wMBStop_CentrStep.2 := FALSE;	END_IF
+IF xMBRun_Go_Step_FillerCentrL_Down		THEN	xFillerCentrL_Down:= TRUE;	xMBRun_Go_Step_FillerCentrL_Down:= FALSE;	wMBRun_CentrStep.3 := FALSE;	END_IF
+IF xMBStop_Go_Step_FillerCentrL_Down	THEN	xFillerCentrL_Down:= FALSE;	xMBStop_Go_Step_FillerCentrL_Down:= FALSE;	wMBStop_CentrStep.3 := FALSE;	END_IF
+
+IF xMBRun_Go_Step_FillerCentrM_Up		THEN	xFillerCentrM_Up:= TRUE;	xMBRun_Go_Step_FillerCentrM_Up:= FALSE;		wMBRun_CentrStep.4 := FALSE;	END_IF
+IF xMBStop_Go_Step_FillerCentrM_Up		THEN	xFillerCentrM_Up:= FALSE;	xMBStop_Go_Step_FillerCentrM_Up:= FALSE;	wMBStop_CentrStep.4 := FALSE;	END_IF
+IF xMBRun_Go_Step_FillerCentrM_Down		THEN	xFillerCentrM_Down:= TRUE;	xMBRun_Go_Step_FillerCentrM_Down:= FALSE;	wMBRun_CentrStep.5 := FALSE;	END_IF
+IF xMBStop_Go_Step_FillerCentrM_Down	THEN	xFillerCentrM_Down:= FALSE;	xMBStop_Go_Step_FillerCentrM_Down:= FALSE;	wMBStop_CentrStep.5 := FALSE;	END_IF
+
+IF xMBRun_Go_Step_FillerCentrR_Up		THEN	xFillerCentrR_Up:= TRUE;	xMBRun_Go_Step_FillerCentrR_Up:= FALSE;		wMBRun_CentrStep.6 := FALSE;	END_IF
+IF xMBStop_Go_Step_FillerCentrR_Up		THEN	xFillerCentrR_Up:= FALSE;	xMBStop_Go_Step_FillerCentrR_Up:= FALSE;	wMBStop_CentrStep.6 := FALSE;	END_IF
+IF xMBRun_Go_Step_FillerCentrR_Down		THEN	xFillerCentrR_Down:= TRUE;	xMBRun_Go_Step_FillerCentrR_Down:= FALSE;	wMBRun_CentrStep.7 := FALSE;	END_IF
+IF xMBStop_Go_Step_FillerCentrR_Down	THEN	xFillerCentrR_Down:= FALSE;	xMBStop_Go_Step_FillerCentrR_Down:= FALSE;	wMBStop_CentrStep.7 := FALSE;	END_IF
 
 
 (* ################################################################################################################################ *)
-xMBRun_MoveTargetPos_FillerCentrL		:= R40492.1;
-xMBStop_MoveTargetPos_FillerCentrL		:= R40493.1;
+xMBRun_MoveTargetPos_FillerCentrL		:= wMBRun_CentrMove.1;
+xMBStop_MoveTargetPos_FillerCentrL		:= wMBStop_CentrMove.1;
 
 IF  xMBRun_MoveTargetPos_FillerCentrL AND (NOT xMBRun_Go_Step_FillerCentrL_Up) AND (NOT xMBRun_Go_Step_FillerCentrL_Down) THEN
 	xMBRun_MoveTargetPos_FillerCentrL:= FALSE;
 	machine.pseFillerCentr_L.param.workPos				:= WORD_TO_REAL (wMB_FillerCentrLPosition) /10;
 	machine.pseFillerCentr_L.drive.moveWorkPostion ();
-	R40492:= R40492 AND ( 2#1111_1111_1111_1101);
+	wMBRun_CentrMove.1 := FALSE;
 ELSIF xMBRun_MoveTargetPos_FillerCentrL AND (xMBRun_Go_Step_FillerCentrL_Up OR xMBRun_Go_Step_FillerCentrL_Down) THEN
 	xMBRun_MoveTargetPos_FillerCentrL:= FALSE;
-	R40492:= R40492 AND ( 2#1111_1111_1111_1101);
+	wMBRun_CentrMove.1 := FALSE;
 END_IF
 
 IF  xMBStop_MoveTargetPos_FillerCentrL THEN
 	xMBStop_MoveTargetPos_FillerCentrL:= FALSE;
 	machine.pseFillerCentr_L.drive.stopMove ();
-	R40493:= R40493 AND ( 2#1111_1111_1111_1101);
+	wMBStop_CentrMove.1 := FALSE;
 END_IF
 
 (* ################################################################################################################################ *)
-xMBRun_MoveTargetPos_FillerCentrM		:= R40492.2;
-xMBStop_MoveTargetPos_FillerCentrM		:= R40493.2;
+xMBRun_MoveTargetPos_FillerCentrM		:= wMBRun_CentrMove.2;
+xMBStop_MoveTargetPos_FillerCentrM		:= wMBStop_CentrMove.2;
 
 IF  xMBRun_MoveTargetPos_FillerCentrM AND (NOT xMBRun_Go_Step_FillerCentrM_Up) AND (NOT xMBRun_Go_Step_FillerCentrM_Down) THEN
 	xMBRun_MoveTargetPos_FillerCentrM:= FALSE;
 	machine.pseFillerCentr_M.param.workPos				:= WORD_TO_REAL (wMB_FillerCentrMPosition) /10;
 	machine.pseFillerCentr_M.drive.moveWorkPostion ();
-	R40492:= R40492 AND ( 2#1111_1111_1111_1011);
+	wMBRun_CentrMove.2 := FALSE;
 ELSIF xMBRun_MoveTargetPos_FillerCentrM AND (xMBRun_Go_Step_FillerCentrM_Up OR xMBRun_Go_Step_FillerCentrM_Down) THEN
 	xMBRun_MoveTargetPos_FillerCentrM:= FALSE;
-	R40492:= R40492 AND ( 2#1111_1111_1111_1011);
+	wMBRun_CentrMove.2 := FALSE;
 END_IF
 
 IF  xMBStop_MoveTargetPos_FillerCentrM THEN
 	xMBStop_MoveTargetPos_FillerCentrM:= FALSE;
 	machine.pseFillerCentr_M.drive.stopMove ();
-	R40493:= R40493 AND ( 2#1111_1111_1111_1011);
+	wMBStop_CentrMove.2 := FALSE;
 END_IF
 
 
 (* ################################################################################################################################ *)
-xMBRun_MoveTargetPos_FillerCentrR		:= R40492.3;
-xMBStop_MoveTargetPos_FillerCentrR		:= R40493.3;
+xMBRun_MoveTargetPos_FillerCentrR		:= wMBRun_CentrMove.3;
+xMBStop_MoveTargetPos_FillerCentrR		:= wMBStop_CentrMove.3;
 
 IF  xMBRun_MoveTargetPos_FillerCentrR AND (NOT xMBRun_Go_Step_FillerCentrR_Up) AND (NOT xMBRun_Go_Step_FillerCentrR_Down) THEN
 	xMBRun_MoveTargetPos_FillerCentrR:= FALSE;
 	machine.pseFillerCentr_R.param.workPos				:= WORD_TO_REAL (wMB_FillerCentrRPosition) /10;
 	machine.pseFillerCentr_R.drive.moveWorkPostion ();
-	R40492:= R40492 AND ( 2#1111_1111_1111_0111);
+	wMBRun_CentrMove.3 := FALSE;
 ELSIF xMBRun_MoveTargetPos_FillerCentrR AND (xMBRun_Go_Step_FillerCentrR_Up OR xMBRun_Go_Step_FillerCentrR_Down) THEN
 	xMBRun_MoveTargetPos_FillerCentrR:= FALSE;
-	R40492:= R40492 AND ( 2#1111_1111_1111_0111);
+	wMBRun_CentrMove.3 := FALSE;
 END_IF
 
 IF  xMBStop_MoveTargetPos_FillerCentrR THEN
 	xMBStop_MoveTargetPos_FillerCentrR:= FALSE;
 	machine.pseFillerCentr_R.drive.stopMove ();
-	R40493:= R40493 AND ( 2#1111_1111_1111_0111);
+	wMBStop_CentrMove.3 := FALSE;
 END_IF
 
 
 (* ################################################################################################################################ *)
-xMBRun_MoveTargetPos_FillerCentr		:= R40492.0;
-xMBStop_MoveTargetPos_FillerCentr		:= R40493.0;
+xMBRun_MoveTargetPos_FillerCentr		:= wMBRun_CentrMove.0;
+xMBStop_MoveTargetPos_FillerCentr		:= wMBStop_CentrMove.0;
 
 IF  xMBRun_MoveTargetPos_FillerCentr AND (NOT xMBRun_Go_Step_FillerCentr_Up) AND (NOT xMBRun_Go_Step_FillerCentr_Down) THEN
 	xMBRun_MoveTargetPos_FillerCentr:= FALSE;
 	machine.pseCentrFiller.drive.moveWorkPostion ();
-	R40492:= R40492 AND ( 2#1111_1111_1111_1110);
+	wMBRun_CentrMove.0 := FALSE;
 ELSIF xMBRun_MoveTargetPos_FillerCentr AND (xMBRun_Go_Step_FillerCentr_Up OR xMBRun_Go_Step_FillerCentr_Down) THEN
 	xMBRun_MoveTargetPos_FillerCentr:= FALSE;
-	R40492:= R40492 AND ( 2#1111_1111_1111_1110);
+	wMBRun_CentrMove.0 := FALSE;
 END_IF
 
 IF  xMBStop_MoveTargetPos_FillerCentr THEN
 	xMBStop_MoveTargetPos_FillerCentr:= FALSE;
 	machine.pseCentrFiller.drive.stopMove ();
-	R40493:= R40493 AND ( 2#1111_1111_1111_1110);
+	wMBStop_CentrMove.0 := FALSE;
 END_IF
 
 
 (* ################################################################################################################################ *)
-xMBRun_MoveCleaningPos_FillerCentr		:= R40492.8;
-xMBStop_MoveCleaningPos_FillerCentr		:= R40493.8;
+xMBRun_MoveCleaningPos_FillerCentr		:= wMBRun_CentrMove.8;
+xMBStop_MoveCleaningPos_FillerCentr		:= wMBStop_CentrMove.8;
 
 IF  xMBRun_MoveCleaningPos_FillerCentr AND (NOT xMBRun_Go_Step_FillerCentr_Up) AND (NOT xMBRun_Go_Step_FillerCentr_Down) THEN
 	xMBRun_MoveCleaningPos_FillerCentr:= FALSE;
-	R40492:= R40492 AND ( 2#1111_1110_1111_1111);
+	wMBRun_CentrMove.8 := FALSE;
 ELSIF xMBRun_MoveCleaningPos_FillerCentr AND (xMBRun_Go_Step_FillerCentr_Up OR xMBRun_Go_Step_FillerCentr_Down) THEN
 	xMBRun_MoveCleaningPos_FillerCentr:= FALSE;
-	R40492:= R40492 AND ( 2#1111_1110_1111_1111);
+	wMBRun_CentrMove.8 := FALSE;
 END_IF
 
 IF  xMBStop_MoveCleaningPos_FillerCentr THEN
 	xMBStop_MoveCleaningPos_FillerCentr:= FALSE;
 	machine.pseCentrFiller.drive.stopMove ();
-	R40493:= R40493 AND ( 2#1111_1110_1111_1111);
+	wMBStop_CentrMove.8 := FALSE;
 END_IF
 
 

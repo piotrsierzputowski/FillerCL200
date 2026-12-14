@@ -20,21 +20,21 @@ END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_PressureTankAutoClean	:= R40081.2;
-xMBStop_PressureTankAutoClean	:= R40082.2;
+xMBRun_PressureTankAutoClean	:= wMBRun_Cleaning.2;
+xMBStop_PressureTankAutoClean	:= wMBStop_Cleaning.2;
 
 IF xMBRun_PressureTankAutoClean THEN
 	IF (NOT xTank_Zn_PRACA) AND NOT(xMB_AutoCleaning) THEN
 		xMB_PressureTankAutoClean:= TRUE;
 	END_IF
 	xMBRun_PressureTankAutoClean:= FALSE;
-	R40081:= R40081 AND ( 2#1111_1111_1111_1011);
+	wMBRun_Cleaning.2 := FALSE;
 END_IF
 
 IF xMBStop_PressureTankAutoClean THEN
 	xMB_PressureTankAutoClean:= FALSE;
 	xMBStop_PressureTankAutoClean:= FALSE;
-	R40082:= R40082 AND ( 2#1111_1111_1111_1011);
+	wMBStop_Cleaning.2 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)

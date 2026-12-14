@@ -19,36 +19,36 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
-xMBRun_TankVolumeMin_EndCycleMode:= R403057.0;
-xMBStop_TankVolumeMin_EndCycleMode:= R403058.0;
+xMBRun_TankVolumeMin_EndCycleMode:= wMBRun_TankOptions.0;
+xMBStop_TankVolumeMin_EndCycleMode:= wMBStop_TankOptions.0;
 
 (* ##################################################################################### *)
 IF xMBRun_TankVolumeMin_EndCycleMode AND xTank_Zn_PRACA THEN
 	xMBRun_TankVolumeMin_EndCycleMode:= FALSE;
 	xMB_TankVolumeMin_EndCycleMode:= TRUE;
 	iCnt_MaxToStopProd:= WORD_TO_INT (g_W_MaxCycleToStop);
-	R403057:= R403057 AND ( 2#1111_1111_1111_1110);
+	wMBRun_TankOptions.0 := FALSE;
 ELSIF xMBRun_TankVolumeMin_EndCycleMode  AND (NOT xTank_Zn_PRACA) THEN
 	xMBRun_TankVolumeMin_EndCycleMode:= FALSE;
-	R403057:= R403057 AND ( 2#1111_1111_1111_1110);	
+	wMBRun_TankOptions.0 := FALSE;	
 END_IF
 
 IF xMBStop_TankVolumeMin_EndCycleMode THEN
 	xMBStop_TankVolumeMin_EndCycleMode:= FALSE;
 	xMB_TankVolumeMin_EndCycleMode:= FALSE;
-	R403058:= R403058 AND ( 2#1111_1111_1111_1110);
+	wMBStop_TankOptions.0 := FALSE;
 END_IF
 
 
 
 (* ###################################################################################################################### *)
-xMBStop_TankVolumeMin_LevelMin:= R403058.1;
+xMBStop_TankVolumeMin_LevelMin:= wMBStop_TankOptions.1;
 
 (* ##################################################################################### *)
 IF xMBStop_TankVolumeMin_LevelMin THEN
 	xMBStop_TankVolumeMin_LevelMin:= FALSE;
 	xMB_TankVolumeMin_LevelMin:= FALSE;
-	R403058:= R403058 AND ( 2#1111_1111_1111_1101);
+	wMBStop_TankOptions.1 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)

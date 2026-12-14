@@ -14,8 +14,7 @@ __DECLARATION__
 VAR_GLOBAL
 (* MODBUS *)
 (* ######################################################################################### *)
-	R45003 		AT 		%MW5002:WORD;
-	wMBErrRot0 								AT  %MW5002 : WORD;
+	wMBErrRot0 								AT  %MW5002 : WORD;	// 45003
 	xMBErr_RotatorGlobal							: BOOL;
 	xMBErr_Rotator1AxisError						: BOOL;
 	xMBErr_Rotator1TimeoutError						: BOOL;	
@@ -34,8 +33,7 @@ VAR_GLOBAL
 	
 
 (* ######################################################################################### *)
-	R45004 		AT 		%MW5003:WORD;
-	wMBErrRot1 								AT  %MW5003 : WORD;
+	wMBErrRot1 								AT  %MW5003 : WORD;	// 45004
 	
 	xMBErr_RotatorCameraMotorAdj					: BOOL;
 	xMBErr_RotatorCamMotorAdjMissPwr				: BOOL;
@@ -48,15 +46,11 @@ VAR_GLOBAL
 	
 
 (* ######################################################################################### *)
-	R45085		AT		%MW5084:WORD;
-	R45095		AT		%MW5094:WORD;
 	wErrRot1_CLR 		AT %MW5084 : WORD;
 	wErrRot1_SET 		AT %MW5094 : WORD;
 
 
 (* ######################################################################################### *)
-	R45084		AT		%MW5083:WORD;
-	R45094		AT		%MW5093:WORD;
 	wErrRot0_CLR 		AT %MW5083 : WORD;
 	wErrRot0_SET 		AT %MW5093 : WORD;
 

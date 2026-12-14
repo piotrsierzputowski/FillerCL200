@@ -260,7 +260,7 @@ machine.tankCleaning.drive(
 	
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBPar_NozzleCleaningBy8:=R40171.6;
+xMBPar_NozzleCleaningBy8:=wMBPar_Options3.6;
 
 IF (NOT xMBParam_CleaningParamLatch) THEN
 	machine.nozzlesCleaning.param.timeAfterEmptying		:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);

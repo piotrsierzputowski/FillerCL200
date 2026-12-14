@@ -36,70 +36,70 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################### *)
-xMBPar_FillerON				:= R40100.0;
-xMBPar_NozzleMode					:= R40100.1;
-xMBPar_TrayMode					:= R40100.2;
-xMBPar_ExtStart_EN				:= R40100.3;
-xMBPar_CycleMode					:= R40100.4;
-xMBPar_Pump						:= R40100.6;
-xMBPar_ZamWyl					:= R40100.7;
-xMBPar_PumpInit					:= R40100.8;
+xMBPar_FillerON				:= wMBPar_Filler.0;
+xMBPar_NozzleMode					:= wMBPar_Filler.1;
+xMBPar_TrayMode					:= wMBPar_Filler.2;
+xMBPar_ExtStart_EN				:= wMBPar_Filler.3;
+xMBPar_CycleMode					:= wMBPar_Filler.4;
+xMBPar_Pump						:= wMBPar_Filler.6;
+xMBPar_ZamWyl					:= wMBPar_Filler.7;
+xMBPar_PumpInit					:= wMBPar_Filler.8;
 
-xMBParam_NozzleSynchro			:= R40100.10;
-xMBPar_DosingON					:= R40100.11;
-xMBPar_LeakErrON				:= R40100.14;	
-xMBPar_LeakDetection			:= R40100.15;
-
-(* ###################################################################### *)
-xMB_Zakr_ON						:= R40150.0;
-xMB_ExtPompa_ON					:= R40150.2;
-xMB_Centrownik					:= R40150.7;
-xMB_PompaStartStop				:= R40150.9;
-xMB_TypPompy						:= R40150.11;
-xMB_PrzelewCloseCycle			:= R40150.12;
+xMBParam_NozzleSynchro			:= wMBPar_Filler.10;
+xMBPar_DosingON					:= wMBPar_Filler.11;
+xMBPar_LeakErrON				:= wMBPar_Filler.14;	
+xMBPar_LeakDetection			:= wMBPar_Filler.15;
 
 (* ###################################################################### *)
-xMBPar_MainZawClose_StartStop_ON	:= R40170.3;
-xMBPar_KolektorPrawy				:= R40170.4;
-xMBPar_DV1_ExtPump_ON			:= R40170.6;
-xMBPar_DV2_ExtPump_ON			:= R40170.7;
+xMB_Zakr_ON						:= wMBPar_Options1.0;
+xMB_ExtPompa_ON					:= wMBPar_Options1.2;
+xMB_Centrownik					:= wMBPar_Options1.7;
+xMB_PompaStartStop				:= wMBPar_Options1.9;
+xMB_TypPompy						:= wMBPar_Options1.11;
+xMB_PrzelewCloseCycle			:= wMBPar_Options1.12;
+
+(* ###################################################################### *)
+xMBPar_MainZawClose_StartStop_ON	:= wMBPar_Options2.3;
+xMBPar_KolektorPrawy				:= wMBPar_Options2.4;
+xMBPar_DV1_ExtPump_ON			:= wMBPar_Options2.6;
+xMBPar_DV2_ExtPump_ON			:= wMBPar_Options2.7;
 		
-xMBPar_VacumCleaner_ON			:= R40170.8;
-xMBPar_PackageBlow_ON			:= R40170.9;
+xMBPar_VacumCleaner_ON			:= wMBPar_Options2.8;
+xMBPar_PackageBlow_ON			:= wMBPar_Options2.9;
 
 (* ###################################################################### *)
-xMBPar_Odsysanie_ON				:= R40171.1;
-xMBPar_KontrOpakPAX				:= R40171.2;
-xMBPar_PumpCzPozMinMaxON		:= R40171.3;
-xMBPar_ExtDevice_Enable			:= R40171.4;
-xMBPar_PRZYGRZEWANIE_1_ON		:= R40171.8;
-xMBPar_ZGRZEWANIE_1_ON			:= R40171.9;
-xMBPar_Suchobieg_Err				:= R40171.10;
-xMBPar_Suchobieg_Oddzielny		:= R40171.11;
-xMBPar_OvrStopZakr				:= R40171.13;
-xMBPar_KontrCentrClose			:= R40171.14;
-xMBPar_Suchobieg_ON				:= R40171.15;
+xMBPar_Odsysanie_ON				:= wMBPar_Options3.1;
+xMBPar_KontrOpakPAX				:= wMBPar_Options3.2;
+xMBPar_PumpCzPozMinMaxON		:= wMBPar_Options3.3;
+xMBPar_ExtDevice_Enable			:= wMBPar_Options3.4;
+xMBPar_PRZYGRZEWANIE_1_ON		:= wMBPar_Options3.8;
+xMBPar_ZGRZEWANIE_1_ON			:= wMBPar_Options3.9;
+xMBPar_Suchobieg_Err				:= wMBPar_Options3.10;
+xMBPar_Suchobieg_Oddzielny		:= wMBPar_Options3.11;
+xMBPar_OvrStopZakr				:= wMBPar_Options3.13;
+xMBPar_KontrCentrClose			:= wMBPar_Options3.14;
+xMBPar_Suchobieg_ON				:= wMBPar_Options3.15;
 
 (* ###################################################################### *)
-xMBPar_DosingDuringNozzleMove	:= R40264.3;
+xMBPar_DosingDuringNozzleMove	:= wMBPar_Dosing.3;
 
-xMBPar_DosingCorectionTankLevel	:= R40264.9;
-xMBPar_DosingStopDuringRefill	:= R40264.10;
+xMBPar_DosingCorectionTankLevel	:= wMBPar_Dosing.9;
+xMBPar_DosingStopDuringRefill	:= wMBPar_Dosing.10;
 
-
-(* ###################################################################### *)
-xMB_CleanOnWork_ON				:= R40350.0;
-xMB_OutCapVerification_ON		:= R40350.2;
-xMB_PlatineVerification_ON		:= R40350.4;
 
 (* ###################################################################### *)
+xMB_CleanOnWork_ON				:= wMBPar_Verification.0;
+xMB_OutCapVerification_ON		:= wMBPar_Verification.2;
+xMB_PlatineVerification_ON		:= wMBPar_Verification.4;
 
-xMBPar_PRZYGRZEWANIE_2_ON		:= R40441.0;
-xMBPar_ZGRZEWANIE_2_ON			:= R40441.1;
+(* ###################################################################### *)
+
+xMBPar_PRZYGRZEWANIE_2_ON		:= wMBPar_Sealing2.0;
+xMBPar_ZGRZEWANIE_2_ON			:= wMBPar_Sealing2.1;
 	
 (* ###################################################################### *)
-xMBPar_NAK_WIECZK_1_ON			:= R40460.0;
-xMBPar_WB_WIECZK_1_ON			:= R40460.1;
+xMBPar_NAK_WIECZK_1_ON			:= wMBPar_Caps.0;
+xMBPar_WB_WIECZK_1_ON			:= wMBPar_Caps.1;
 
 (* ###################################################################### *)
 

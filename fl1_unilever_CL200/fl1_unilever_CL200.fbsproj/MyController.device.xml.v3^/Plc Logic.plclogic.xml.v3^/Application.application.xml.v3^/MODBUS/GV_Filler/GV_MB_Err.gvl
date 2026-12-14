@@ -14,8 +14,7 @@ __DECLARATION__
 VAR_GLOBAL
 (* MODBUS *)
 (* ######################################################################################### *)
-	R41003 		AT 		%MW1002:WORD;
-	wMBErr0 								AT  %MW1002 : WORD;
+	wMBErr0 								AT  %MW1002 : WORD;	// 41003
 
 	xMBErr_AWARIA						(*AT %MX2.0*) : BOOL;		(* Awaria globalna *)
 	xMBErr_PLC   						(*AT %MX2.1*) : BOOL;		(* Brak komunikacji z PLC *)
@@ -36,8 +35,7 @@ VAR_GLOBAL
 
 
 (* ######################################################################################### *)
-	R41004 		AT 		%MW1003:WORD;
-	wMBErr1 								AT  %MW1003 : WORD;
+	wMBErr1 								AT  %MW1003 : WORD;	// 41004
 
 	xMBErr_Fal_Trn						(*AT  %MX3.0*) : BOOL;		(* Blad komunikacji z falownikiem transportera *)
 	xMBErr_Rynienka						(*AT  %MX3.1*) : BOOL;		(* Blad rynienki *)
@@ -58,8 +56,7 @@ VAR_GLOBAL
 	xMBErr_TankFL2AirValveFault				: BOOL;
 
 (* ######################################################################################### *)
-	R41005 		AT 		%MW1004:WORD;
-	wMBErr2 								AT  %MW1004 : WORD;
+	wMBErr2 								AT  %MW1004 : WORD;	// 41005
 
 	xMBErr_SlideVacuumPumpFault						: BOOL;
 	xMBErr_RotatorVacuumPumpFault					: BOOL;
@@ -84,8 +81,7 @@ VAR_GLOBAL
 	
 
 (* ######################################################################################### *)
-	R41006 		AT 		%MW1005:WORD;
-	wMBErr3 								AT  %MW1005 : WORD;
+	wMBErr3 								AT  %MW1005 : WORD;	// 41006
 	
 	xMBErr_PushMotorTimeout									: BOOL;
 	xMBErr_PushMotorSafety									: BOOL;
@@ -109,8 +105,7 @@ VAR_GLOBAL
 	
 
 (* ######################################################################################### *)
-	R41007 		AT 		%MW1006:WORD;
-	wMBErr4								AT  %MW1006 : WORD;
+	wMBErr4								AT  %MW1006 : WORD;	// 41007
 	xMBErr_Nozzle01_Burkert		: BOOL;
 	xMBErr_Nozzle02_Burkert		: BOOL;
 	xMBErr_Nozzle03_Burkert		: BOOL;
@@ -129,8 +124,7 @@ VAR_GLOBAL
 	xMBErr_Nozzle16_Burkert		: BOOL;
 	
 (* ######################################################################################### *)
-	R41008 		AT 		%MW1007:WORD;
-	wMBErr5								AT  %MW1007 : WORD;
+	wMBErr5								AT  %MW1007 : WORD;	// 41008
 	xMBErr_Nozzle17_Burkert		: BOOL;
 	xMBErr_Nozzle18_Burkert		: BOOL;
 	xMBErr_Nozzle19_Burkert		: BOOL;
@@ -149,8 +143,7 @@ VAR_GLOBAL
 	xMBErr_Nozzle32_Burkert		: BOOL;
 	
 (* ######################################################################################### *)
-	R41009 		AT 		%MW1008:WORD;
-	wMBErr6								AT  %MW1008 : WORD;
+	wMBErr6								AT  %MW1008 : WORD;	// 41009
 	
 	xMBErr_Nozzle01_Extended		: BOOL;
 	xMBErr_Nozzle02_Extended		: BOOL;
@@ -171,8 +164,7 @@ VAR_GLOBAL
 	
 
 (* ######################################################################################### *)
-	R41010 		AT 		%MW1009:WORD;
-	wMBErr7								AT  %MW1009 : WORD;
+	wMBErr7								AT  %MW1009 : WORD;	// 41010
 
 	xMBErr_Nozzle17_Extended		: BOOL;
 	xMBErr_Nozzle18_Extended		: BOOL;
@@ -193,8 +185,7 @@ VAR_GLOBAL
 
 
 (* ######################################################################################### *)
-	R41011 		AT 		%MW1010:WORD;
-	wMBErr8								AT  %MW1010 : WORD;
+	wMBErr8								AT  %MW1010 : WORD;	// 41011
 
 	xMBErr_HNozzleDriveAxis			: BOOL;
 	xMBErr_HNozzleDriveTimeOut		: BOOL;
@@ -216,8 +207,7 @@ VAR_GLOBAL
 
 
 (* ######################################################################################### *)
-	R41012 		AT 		%MW1011:WORD;
-	wMBErr9								AT  %MW1011 : WORD;
+	wMBErr9								AT  %MW1011 : WORD;	// 41012
 
 	xMBErr_CenterDeviceOpenSensor	: BOOL;
 	xMBErr_CenterDeviceCloseSensor	: BOOL;
@@ -231,64 +221,44 @@ VAR_GLOBAL
 	xMBErr_Tank_HHLevelSesnor		: BOOL;
 
 (* ######################################################################################### *)
-	R49012		AT		%MW9011:WORD;
-	R49022		AT		%MW9021:WORD;
 	wErr9_CLR 		AT %MW9011 : WORD;
 	wErr9_SET 		AT %MW9021 : WORD;
 
 (* ######################################################################################### *)
-	R49011		AT		%MW9010:WORD;
-	R49021		AT		%MW9020:WORD;
 	wErr8_CLR 		AT %MW9010 : WORD;
 	wErr8_SET 		AT %MW9020 : WORD;
 
 (* ######################################################################################### *)
-	R49010		AT		%MW9009:WORD;
-	R49020		AT		%MW9019:WORD;
 	wErr7_CLR 		AT %MW9009 : WORD;
 	wErr7_SET 		AT %MW9019 : WORD;
 
 (* ######################################################################################### *)
-	R49009		AT		%MW9008:WORD;
-	R49019		AT		%MW9018:WORD;
 	wErr6_CLR 		AT %MW9008 : WORD;
 	wErr6_SET 		AT %MW9018 : WORD;
 
 (* ######################################################################################### *)
-	R49008		AT		%MW9007:WORD;
-	R49018		AT		%MW9017:WORD;
 	wErr5_CLR 		AT %MW9007 : WORD;
 	wErr5_SET 		AT %MW9017 : WORD;
 
 
 (* ######################################################################################### *)
-	R49007		AT		%MW9006:WORD;
-	R49017		AT		%MW9016:WORD;
 	wErr4_CLR 		AT %MW9006 : WORD;
 	wErr4_SET 		AT %MW9016 : WORD;
 
 	
 (* ######################################################################################### *)
-	R49006		AT		%MW9005:WORD;
-	R49016		AT		%MW9015:WORD;
 	wErr3_CLR 		AT %MW9005 : WORD;
 	wErr3_SET 		AT %MW9015 : WORD;
 
 (* ######################################################################################### *)
-	R49005		AT		%MW9004:WORD;
-	R49015		AT		%MW9014:WORD;
 	wErr2_CLR 		AT %MW9004 : WORD;
 	wErr2_SET 		AT %MW9014 : WORD;
 
 (* ######################################################################################### *)
-	R49004		AT		%MW9003:WORD;
-	R49014		AT		%MW9013:WORD;
 	wErr1_CLR 		AT %MW9003 : WORD;
 	wErr1_SET 		AT %MW9013 : WORD;
 
 (* ######################################################################################### *)
-	R49003		AT		%MW9002:WORD;
-	R49002		AT		%MW9001:WORD;
 	wErr0_CLR 		AT %MW9002 : WORD;
 	wErr0_SET 		AT %MW9001 : WORD;
 

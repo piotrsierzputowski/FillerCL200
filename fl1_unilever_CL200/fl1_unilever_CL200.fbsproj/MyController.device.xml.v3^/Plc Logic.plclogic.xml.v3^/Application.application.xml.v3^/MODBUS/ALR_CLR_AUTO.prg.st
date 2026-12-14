@@ -21,8 +21,8 @@ END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBStr_ClrErrZ2:= R40051.8;
-xMBStr_ClrErrMFill:= R40551.11;
+xMBStr_ClrErrZ2:= wMBStr_Production.8;
+xMBStr_ClrErrMFill:= wMBStr_ClearErrZx.11;
 
 (* ###################################################################################################################### *)
 R_TRIG_ErrRst(CLK:= xIn_KeyReset, Q=> );
@@ -38,8 +38,8 @@ IF xMBStr_ClrErrZ2 OR xMBStr_ClrErrMFill OR R_TRIG_ErrRst.Q THEN
 	wMBErr1:= wMBErr1 AND ( 2#0000_0000_0000_0000);
 	wMBErr2:= wMBErr2 AND ( 2#0000_0000_0000_0000);
 	wMBErr3:= wMBErr3 AND ( 2#0000_0000_0000_0000);
-	R40051:= R40051 AND ( 2#1111_1110_1111_1111);
-	R40551:= R40551 AND ( 2#1111_0111_1111_1111);
+	wMBStr_Production.8 := FALSE;
+	wMBStr_ClearErrZx.11 := FALSE;
 END_IF;
 
 

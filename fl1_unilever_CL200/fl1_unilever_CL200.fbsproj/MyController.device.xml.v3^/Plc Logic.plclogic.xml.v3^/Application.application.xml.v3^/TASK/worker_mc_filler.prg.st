@@ -83,39 +83,39 @@ END_IF
 (* ######################################################################################################################### *)
 
 (* ######################################################################################################################### *)
-xMBRun_fillerMCSimulation			:= R40053.8;
-xMBStop_fillerMCSimulation			:= R40054.8;
+xMBRun_fillerMCSimulation			:= wMBRun_StartReset.8;
+xMBStop_fillerMCSimulation			:= wMBStop_StartReset.8;
 
 IF xMBRun_fillerMCSimulation THEN
 	xMBRun_fillerMCSimulation:= FALSE;
 	machine.state.pickPlaceMCInterface:= FALSE;
 	machine.state.pickPlaceMCSimulation:= TRUE;	
-	R40053:= R40053 AND ( 2#1111_1110_1111_1111);
+	wMBRun_StartReset.8 := FALSE;
 END_IF
 
 IF xMBStop_fillerMCSimulation THEN
 	xMBStop_fillerMCSimulation:= FALSE;
 	machine.state.pickPlaceMCSimulation:= FALSE;	
 	machine.state.pickPlaceMCInterface:= FALSE;
-	R40054:= R40054 AND ( 2#1111_1110_1111_1111);
+	wMBStop_StartReset.8 := FALSE;
 END_IF
 
 (* ######################################################################################################################### *)
-xMBRun_fillerMCInterface			:= R40053.9;
-xMBStop_fillerMCInterface			:= R40054.9;
+xMBRun_fillerMCInterface			:= wMBRun_StartReset.9;
+xMBStop_fillerMCInterface			:= wMBStop_StartReset.9;
 
 IF xMBRun_fillerMCInterface THEN
 	xMBRun_fillerMCInterface:= FALSE;
 	machine.state.pickPlaceMCSimulation:= FALSE;
 	machine.state.pickPlaceMCInterface:= TRUE;
-	R40053:= R40053 AND ( 2#1111_1101_1111_1111);
+	wMBRun_StartReset.9 := FALSE;
 END_IF
 
 IF xMBStop_fillerMCInterface THEN
 	xMBStop_fillerMCInterface:= FALSE;
 	machine.state.pickPlaceMCSimulation:= FALSE;	
 	machine.state.pickPlaceMCInterface:= FALSE;
-	R40054:= R40054 AND ( 2#1111_1101_1111_1111);
+	wMBStop_StartReset.9 := FALSE;
 END_IF
 
 (* ######################################################################################################################### *)

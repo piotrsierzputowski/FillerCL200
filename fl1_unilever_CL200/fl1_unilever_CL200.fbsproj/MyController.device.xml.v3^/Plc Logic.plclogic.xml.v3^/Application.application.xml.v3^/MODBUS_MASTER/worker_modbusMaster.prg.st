@@ -53,45 +53,45 @@ VAR
 	TON_MBErr: TON;
 END_VAR
 __IMPLEMENTATION__
-xMBStr_Clr_CPUCommErr:=R40051.13;
+xMBStr_Clr_CPUCommErr:=wMBStr_Production.13;
 IF xMBStr_Clr_CPUCommErr THEN
 	xMBStr_Clr_CPUCommErr:=FALSE;
 	xMB_NoCommWithCPU:=FALSE;
-	R40051:= R40051 AND ( 2#1101_1111_1111_1111);
+	wMBStr_Production.13 := FALSE;
 END_IF
 
-R46009.0 := xOut_Nozzle[1];
-R46009.1 := xOut_Nozzle[2];
-R46009.2 := xOut_Nozzle[3];
-R46009.3 := xOut_Nozzle[4];
-R46009.4 := xOut_Nozzle[5];
-R46009.5 := xOut_Nozzle[6];
-R46009.6 := xOut_Nozzle[7];
-R46009.7 := xOut_Nozzle[8];
-R46009.8 := xOut_Nozzle[9];
-R46009.9 := xOut_Nozzle[10];
-R46009.10 := xOut_Nozzle[11];
-R46009.11 := xOut_Nozzle[12];
-R46009.12 := xOut_Nozzle[13];
-R46009.13 := xOut_Nozzle[14];
-R46009.14 := xOut_Nozzle[15];
-R46009.15 := xOut_Nozzle[16];
-R46010.0 := xOut_Nozzle[17];
-R46010.1 := xOut_Nozzle[18];
-R46010.2 := xOut_Nozzle[19];
-R46010.3 := xOut_Nozzle[20];
-R46010.4 := xOut_Nozzle[21];
-R46010.5 := xOut_Nozzle[22];
-R46010.6 := xOut_Nozzle[23];
-R46010.7 := xOut_Nozzle[24];
-R46010.8 := xOut_Nozzle[25];
-R46010.9 := xOut_Nozzle[26];
-R46010.10 := xOut_Nozzle[27];
-R46010.11 := xOut_Nozzle[28];
-R46010.12 := xOut_Nozzle[29];
-R46010.13 := xOut_Nozzle[30];
-R46010.14 := xOut_Nozzle[31];
-R46010.15 := xOut_Nozzle[32];
+wMBDos_NozzleOut01_16.0 := xOut_Nozzle[1];
+wMBDos_NozzleOut01_16.1 := xOut_Nozzle[2];
+wMBDos_NozzleOut01_16.2 := xOut_Nozzle[3];
+wMBDos_NozzleOut01_16.3 := xOut_Nozzle[4];
+wMBDos_NozzleOut01_16.4 := xOut_Nozzle[5];
+wMBDos_NozzleOut01_16.5 := xOut_Nozzle[6];
+wMBDos_NozzleOut01_16.6 := xOut_Nozzle[7];
+wMBDos_NozzleOut01_16.7 := xOut_Nozzle[8];
+wMBDos_NozzleOut01_16.8 := xOut_Nozzle[9];
+wMBDos_NozzleOut01_16.9 := xOut_Nozzle[10];
+wMBDos_NozzleOut01_16.10 := xOut_Nozzle[11];
+wMBDos_NozzleOut01_16.11 := xOut_Nozzle[12];
+wMBDos_NozzleOut01_16.12 := xOut_Nozzle[13];
+wMBDos_NozzleOut01_16.13 := xOut_Nozzle[14];
+wMBDos_NozzleOut01_16.14 := xOut_Nozzle[15];
+wMBDos_NozzleOut01_16.15 := xOut_Nozzle[16];
+wMBDos_NozzleOut17_32.0 := xOut_Nozzle[17];
+wMBDos_NozzleOut17_32.1 := xOut_Nozzle[18];
+wMBDos_NozzleOut17_32.2 := xOut_Nozzle[19];
+wMBDos_NozzleOut17_32.3 := xOut_Nozzle[20];
+wMBDos_NozzleOut17_32.4 := xOut_Nozzle[21];
+wMBDos_NozzleOut17_32.5 := xOut_Nozzle[22];
+wMBDos_NozzleOut17_32.6 := xOut_Nozzle[23];
+wMBDos_NozzleOut17_32.7 := xOut_Nozzle[24];
+wMBDos_NozzleOut17_32.8 := xOut_Nozzle[25];
+wMBDos_NozzleOut17_32.9 := xOut_Nozzle[26];
+wMBDos_NozzleOut17_32.10 := xOut_Nozzle[27];
+wMBDos_NozzleOut17_32.11 := xOut_Nozzle[28];
+wMBDos_NozzleOut17_32.12 := xOut_Nozzle[29];
+wMBDos_NozzleOut17_32.13 := xOut_Nozzle[30];
+wMBDos_NozzleOut17_32.14 := xOut_Nozzle[31];
+wMBDos_NozzleOut17_32.15 := xOut_Nozzle[32];
 xMB_NoCommWithCPU:=FALSE;
 
 

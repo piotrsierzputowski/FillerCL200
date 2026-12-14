@@ -19,21 +19,21 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
-xMBRun_Wyl_Poz_Min:= R40057.3;
-xMBRun_Wyl_Poz_MAX:= R40057.1;
-xMBRun_Wyl_Poz_Posr1:= R40057.12;
-xMBRun_Wyl_Poz_Posr2:= R40057.2;
-xMBRun_Wyl_HOME:= R40057.0;
+xMBRun_Wyl_Poz_Min:= wMBRun_NozzleAxis.3;
+xMBRun_Wyl_Poz_MAX:= wMBRun_NozzleAxis.1;
+xMBRun_Wyl_Poz_Posr1:= wMBRun_NozzleAxis.12;
+xMBRun_Wyl_Poz_Posr2:= wMBRun_NozzleAxis.2;
+xMBRun_Wyl_HOME:= wMBRun_NozzleAxis.0;
 
-xMBStop_Wyl_Poz_Min:= R40058.3;
-xMBStop_Wyl_Poz_MAX:= R40058.1;
-xMBStop_Wyl_Poz_Posr1:= R40058.12;
-xMBStop_Wyl_Poz_Posr2:= R40058.2;
-xMBStop_Wyl_HOME:= R40058.0;
+xMBStop_Wyl_Poz_Min:= wMBStop_NozzleAxis.3;
+xMBStop_Wyl_Poz_MAX:= wMBStop_NozzleAxis.1;
+xMBStop_Wyl_Poz_Posr1:= wMBStop_NozzleAxis.12;
+xMBStop_Wyl_Poz_Posr2:= wMBStop_NozzleAxis.2;
+xMBStop_Wyl_HOME:= wMBStop_NozzleAxis.0;
 
 
-xMBRun_NozzleMoveToOutside	:= R40057.5;
-xMBStop_NozzleMoveToOutside	:= R40058.5;
+xMBRun_NozzleMoveToOutside	:= wMBRun_NozzleAxis.5;
+xMBStop_NozzleMoveToOutside	:= wMBStop_NozzleAxis.5;
 
 
 (* ################################################################################################################################ *)
@@ -213,7 +213,7 @@ CASE distep_NozzleMng OF
 IF (NOT machine.state.active) AND (xMBRun_NozzleMoveToOutside OR machine.state.nozzleMoveToOutside) THEN
 	CLR_MAN_GO_POS ();
 	xMBRun_NozzleMoveToOutside:= FALSE;
-	R40057:= R40057 AND ( 2#1111_1111_1101_1111);
+	wMBRun_NozzleAxis.5 := FALSE;
 	machine.nozzleManagement.drive.init ();
 	distep_NozzleMng:= 10;
 END_IF
@@ -265,7 +265,7 @@ END_IF
 (* ###################################### *)
 60:
 xMBRun_NozzleMoveToOutside:= FALSE;
-R40057:= R40057 AND ( 2#1111_1111_1101_1111);
+wMBRun_NozzleAxis.5 := FALSE;
 machine.nozzleManagement.drive.clrErr ();
 CLR_INIT ();
 machine.state.nozzleMoveToOutside:= FALSE;
@@ -275,7 +275,7 @@ distep_NozzleMng:= 0;
 (* ###################################### *)
 5000:
 xMBRun_NozzleMoveToOutside:= FALSE;
-R40057:= R40057 AND ( 2#1111_1111_1101_1111);
+wMBRun_NozzleAxis.5 := FALSE;
 machine.nozzleManagement.drive.clrErr ();
 CLR_INIT ();
 machine.state.nozzleMoveToOutside:= FALSE;

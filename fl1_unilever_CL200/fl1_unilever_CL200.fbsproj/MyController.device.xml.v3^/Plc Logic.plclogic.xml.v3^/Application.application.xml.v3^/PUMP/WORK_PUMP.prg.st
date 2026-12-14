@@ -24,10 +24,10 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ######################################################################################################### *)
-xMBRun_Pompa_PAUZA	:= R40055.4;
-xMBRun_Pompa_PRACA	:= R40055.5;
-xMBStop_Pompa_PAUZA	:= R40056.4;
-xMBStop_Pompa_PRACA	:= R40056.5;
+xMBRun_Pompa_PAUZA	:= wMBRun_Manual.4;
+xMBRun_Pompa_PRACA	:= wMBRun_Manual.5;
+xMBStop_Pompa_PAUZA	:= wMBStop_Manual.4;
+xMBStop_Pompa_PRACA	:= wMBStop_Manual.5;
 
 (* ######################################################################################################### *)
 g_b_Zn_MediumLevelOK:=  machine.TankBuffer.state.tankLowLevel;
@@ -42,7 +42,7 @@ IF xMBRun_Pompa_PAUZA THEN
 	xMBRun_Pompa_PAUZA:= FALSE;
 	machine.TankBuffer.drive.runPause ();
 	machine.tankVolume.drive.runWork ();
-	R40055:= R40055 AND ( 2#1111_1111_1110_1111);
+	wMBRun_Manual.4 := FALSE;
 END_IF
 (* ###############################################*)
 IF xMBStop_Pompa_PAUZA THEN
@@ -50,7 +50,7 @@ IF xMBStop_Pompa_PAUZA THEN
 	machine.TankBuffer.drive.stop ();
 	machine.tankVolume.drive.stopRefill ();
 	iTankStopRefill1:= iTankStopRefill1 + 1;
-	R40056:= R40056 AND ( 2#1111_1111_1110_1111);
+	wMBStop_Manual.4 := FALSE;
 END_IF
 
 (* ######################################################################################################### *)
@@ -59,7 +59,7 @@ IF xMBRun_Pompa_PRACA THEN
 	machine.TankBuffer.drive.runWork ();
 	machine.tankVolume.drive.runWork ();
 	
-	R40055:= R40055 AND ( 2#1111_1111_1101_1111);
+	wMBRun_Manual.5 := FALSE;
 END_IF
 (* ###############################################*)
 IF xMBStop_Pompa_PRACA THEN
@@ -67,7 +67,7 @@ IF xMBStop_Pompa_PRACA THEN
 	machine.TankBuffer.drive.stop ();
 	machine.tankVolume.drive.stopRefill ();
 	iTankStopRefill2:= iTankStopRefill2 + 1;
-	R40056:= R40056 AND ( 2#1111_1111_1101_1111);
+	wMBStop_Manual.5 := FALSE;
 END_IF
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)

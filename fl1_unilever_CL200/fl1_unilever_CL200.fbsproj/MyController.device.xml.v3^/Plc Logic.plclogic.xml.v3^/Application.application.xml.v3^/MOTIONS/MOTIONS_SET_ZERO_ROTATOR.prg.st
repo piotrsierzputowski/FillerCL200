@@ -24,8 +24,8 @@ __IMPLEMENTATION__
 (* ############################################################################################################################### *)
 (* ############################################################################################################################### *)
 (* ############################################################################################################################### *)
-xMBRun_SetZeroRotators	:= R40074.0;
-xMBStop_SetZeroRotators	:= R40075.0;
+xMBRun_SetZeroRotators	:= wMBRun_RotatorZero.0;
+xMBStop_SetZeroRotators	:= wMBStop_RotatorZero.0;
 
 xMBSt_RotatorsSetingZero:= rotatorMachine.xSetZeroRotator1 OR rotatorMachine.xSetZeroRotator2 OR 
 							rotatorMachine.xSetZeroRotator3 OR rotatorMachine.xSetZeroRotator4;
@@ -38,7 +38,7 @@ IF xMBRun_SetZeroRotators THEN
 	rotatorMachine.xSetZeroRotator4:= TRUE;
 	
 	xMBRun_SetZeroRotators:= FALSE;
-	R40074:= R40074 AND ( 2#1111_1111_1111_1110);
+	wMBRun_RotatorZero.0 := FALSE;
 END_IF
 
 IF xMBStop_SetZeroRotators THEN
@@ -48,7 +48,7 @@ IF xMBStop_SetZeroRotators THEN
 	rotatorMachine.xSetZeroRotator4:= FALSE;
 	
 	xMBStop_SetZeroRotators:= FALSE;
-	R40075:= R40075 AND ( 2#1111_1111_1111_1110);
+	wMBStop_RotatorZero.0 := FALSE;
 END_IF
 
 

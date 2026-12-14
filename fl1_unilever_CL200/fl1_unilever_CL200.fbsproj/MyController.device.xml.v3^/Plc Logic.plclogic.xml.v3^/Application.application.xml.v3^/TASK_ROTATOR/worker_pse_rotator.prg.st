@@ -22,34 +22,34 @@ wMB_ActPosRotatorCam_PSE	:= REAL_TO_WORD (rotatorMachine.pseRotatorCamera.state.
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-xMBRun_Go_Step_RotatorCam_Up			:= R40490.8;
-xMBRun_Go_Step_RotatorCam_Down			:= R40490.9;
+xMBRun_Go_Step_RotatorCam_Up			:= wMBRun_CentrStep.8;
+xMBRun_Go_Step_RotatorCam_Down			:= wMBRun_CentrStep.9;
 
-xMBStop_Go_Step_RotatorCam_Up			:= R40491.8;
-xMBStop_Go_Step_RotatorCam_Down			:= R40491.9;
+xMBStop_Go_Step_RotatorCam_Up			:= wMBStop_CentrStep.8;
+xMBStop_Go_Step_RotatorCam_Down			:= wMBStop_CentrStep.9;
 (* ################################################################################################################################ *)
-IF xMBRun_Go_Step_RotatorCam_Up			THEN	xJogCwRotatorAdj:= TRUE;	xMBRun_Go_Step_RotatorCam_Up:= FALSE;		R40490:= R40490 AND ( 2#1111_1110_1111_1111);	END_IF
-IF xMBStop_Go_Step_RotatorCam_Up		THEN	xJogCwRotatorAdj:= FALSE;	xMBStop_Go_Step_RotatorCam_Up:= FALSE;		R40491:= R40491 AND ( 2#1111_1110_1111_1111);	END_IF
-IF xMBRun_Go_Step_RotatorCam_Down		THEN	xJogCcwRotatorAdj:= TRUE;	xMBRun_Go_Step_RotatorCam_Down:= FALSE;		R40490:= R40490 AND ( 2#1111_1101_1111_1111);	END_IF
-IF xMBStop_Go_Step_RotatorCam_Down		THEN	xJogCcwRotatorAdj:= FALSE;	xMBStop_Go_Step_RotatorCam_Down:= FALSE;	R40491:= R40491 AND ( 2#1111_1101_1111_1111);	END_IF
+IF xMBRun_Go_Step_RotatorCam_Up			THEN	xJogCwRotatorAdj:= TRUE;	xMBRun_Go_Step_RotatorCam_Up:= FALSE;		wMBRun_CentrStep.8 := FALSE;	END_IF
+IF xMBStop_Go_Step_RotatorCam_Up		THEN	xJogCwRotatorAdj:= FALSE;	xMBStop_Go_Step_RotatorCam_Up:= FALSE;		wMBStop_CentrStep.8 := FALSE;	END_IF
+IF xMBRun_Go_Step_RotatorCam_Down		THEN	xJogCcwRotatorAdj:= TRUE;	xMBRun_Go_Step_RotatorCam_Down:= FALSE;		wMBRun_CentrStep.9 := FALSE;	END_IF
+IF xMBStop_Go_Step_RotatorCam_Down		THEN	xJogCcwRotatorAdj:= FALSE;	xMBStop_Go_Step_RotatorCam_Down:= FALSE;	wMBStop_CentrStep.9 := FALSE;	END_IF
 
 (* ################################################################################################################################ *)
-xMBRun_MoveTargetPos_RotatorCam			:= R40492.4;
-xMBStop_MoveTargetPos_RotatorCam		:= R40493.4;
+xMBRun_MoveTargetPos_RotatorCam			:= wMBRun_CentrMove.4;
+xMBStop_MoveTargetPos_RotatorCam		:= wMBStop_CentrMove.4;
 
 IF  xMBRun_MoveTargetPos_RotatorCam AND (NOT xMBRun_Go_Step_RotatorCam_Up) AND (NOT xMBRun_Go_Step_RotatorCam_Down) THEN
 	xMBRun_MoveTargetPos_RotatorCam:= FALSE;
 	rotatorMachine.pseRotatorCamera.drive.moveWorkPostion ();
-	R40492:= R40492 AND ( 2#1111_1111_1110_1111);
+	wMBRun_CentrMove.4 := FALSE;
 ELSIF xMBRun_MoveTargetPos_RotatorCam AND (xMBRun_Go_Step_RotatorCam_Up OR xMBRun_Go_Step_RotatorCam_Down) THEN
 	xMBRun_MoveTargetPos_RotatorCam:= FALSE;
-	R40492:= R40492 AND ( 2#1111_1111_1110_1111);
+	wMBRun_CentrMove.4 := FALSE;
 END_IF
 
 IF  xMBStop_MoveTargetPos_RotatorCam THEN
 	xMBStop_MoveTargetPos_RotatorCam:= FALSE;
 	rotatorMachine.pseRotatorCamera.drive.stopMove ();
-	R40493:= R40493 AND ( 2#1111_1111_1110_1111);
+	wMBStop_CentrMove.4 := FALSE;
 END_IF
 
 

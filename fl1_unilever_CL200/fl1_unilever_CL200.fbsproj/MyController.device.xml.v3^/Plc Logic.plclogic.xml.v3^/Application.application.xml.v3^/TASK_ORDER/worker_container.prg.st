@@ -20,45 +20,45 @@ __IMPLEMENTATION__
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 (* ##################################################################################### *)
-xMBRun_ContainerAdd		:= R403074.0;
-xMBStop_ContainerAdd	:= R403075.0;
+xMBRun_ContainerAdd		:= wMBRun_Container.0;
+xMBStop_ContainerAdd	:= wMBStop_Container.0;
 (* ##################################################################################### *)
 IF xMBRun_ContainerAdd THEN
 	machine.state.containerLevel:= machine.state.containerLevel + WORD_TO_REAL(wMB_ContainerAddValue);
 	xMBRun_ContainerAdd:= FALSE;
-	R403074:= R403074 AND ( 2#1111_1111_1111_1110);
+	wMBRun_Container.0 := FALSE;
 END_IF
 IF xMBStop_ContainerAdd THEN
 	xMBStop_ContainerAdd:= FALSE;
-	R403075:= R403075 AND ( 2#1111_1111_1111_1110);
+	wMBStop_Container.0 := FALSE;
 END_IF
 
 (* ##################################################################################### *)
-xMBRun_ContainerClr		:= R403074.1;
-xMBStop_ContainerClr	:= R403075.1;
+xMBRun_ContainerClr		:= wMBRun_Container.1;
+xMBStop_ContainerClr	:= wMBStop_Container.1;
 (* ##################################################################################### *)
 IF xMBRun_ContainerClr THEN
 	machine.state.containerLevel:= 0.0;
 	xMBRun_ContainerClr:= FALSE;
-	R403074:= R403074 AND ( 2#1111_1111_1111_1101);
+	wMBRun_Container.1 := FALSE;
 END_IF
 IF xMBStop_ContainerClr THEN
 	xMBStop_ContainerClr:= FALSE;
-	R403075:= R403075 AND ( 2#1111_1111_1111_1101);
+	wMBStop_Container.1 := FALSE;
 END_IF
 
 (* ##################################################################################### *)
-xMBRun_EmptyContainerClr	:= R403074.2;
-xMBStop_EmptyContainerClr	:= R403075.2;
+xMBRun_EmptyContainerClr	:= wMBRun_Container.2;
+xMBStop_EmptyContainerClr	:= wMBStop_Container.2;
 (* ##################################################################################### *)
 IF xMBRun_EmptyContainerClr THEN
 	xMB_ContainerEmpty:= FALSE;
 	xMBRun_EmptyContainerClr:= FALSE;
-	R403074:= R403074 AND ( 2#1111_1111_1111_1011);
+	wMBRun_Container.2 := FALSE;
 END_IF
 IF xMBStop_EmptyContainerClr THEN
 	xMBStop_EmptyContainerClr:= FALSE;
-	R403075:= R403075 AND ( 2#1111_1111_1111_1011);
+	wMBStop_Container.2 := FALSE;
 END_IF
 
 (* ######################################################################################### *)

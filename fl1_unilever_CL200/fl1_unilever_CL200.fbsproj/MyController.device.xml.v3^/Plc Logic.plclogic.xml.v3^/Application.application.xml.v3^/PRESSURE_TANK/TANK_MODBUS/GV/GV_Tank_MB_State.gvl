@@ -15,7 +15,7 @@ VAR_GLOBAL
 	(* MODBUS *)
 
 (* ######################################################################################### *)
-R403001		AT 		%MW3000:WORD;
+wMB_TankState		AT 		%MW3000:WORD;	// 403001: tank state: work, start, auto/manual, stop, power, low level
 xTank_MB_PRACA					 	 	: BOOL;
 xTank_MB_START					 	 	: BOOL;   		(* 1-wcisniety ,  0-niewcisniety *)
 xTank_MB_AUTO_MAN						: BOOL;
@@ -30,12 +30,11 @@ xTank_MB_OVR							: BOOL;
 	
 	
 (* ######################################################################################### *)
-R403002 		AT 		%MW3001:WORD;
 	
 (* ######################################################################################### *)
 (* ######################################################################################### *)
 (* ######################################################################################### *)
-R403008 		AT 		%MW3007:WORD;
+wMB_TankStateManual 		AT 		%MW3007:WORD;	// 403008: tank manual functions, water / buffer tank air, pumps
 xTank_MB_MANUAL							: BOOL;
 xMB_AirpressureFeedingWaterpump			: BOOL;
 xMB_ESTOP_ACK_BMS						: BOOL;
@@ -49,7 +48,7 @@ xMB_PumpFast							: BOOL;
 
 	(* ######################################################################################### *)
 
-R403009 		AT 		%MW3008:WORD;
+wMB_TankStateOptions 		AT 		%MW3008:WORD;	// 403009: tank options and forced functions, confirm step window
 xMB_TankVolumeMin_EndCycleMode					: BOOL;
 xMB_TankVolumeMin_LevelMin						: BOOL;
 xMB_TankPressure_OFF							: BOOL;
@@ -67,14 +66,14 @@ xMB_ConfirmStepWindow							: BOOL;
 
 	
 (* ######################################################################################### *)
-R403010 		AT 		%MW3009:WORD;
+wMB_TankStateContainer 		AT 		%MW3009:WORD;	// 403010: container empty, buffer tank pressure control valve
 xMB_ContainerEmpty								: BOOL;
 
 xMB_AdjValvePressureControlBuffertank			: BOOL;
 	
 (* ######################################################################################### *)
 (* ######################################################################################### *)
-R403014					AT	%MW3013:WORD;
+wMB_TankStateAuxValves					AT	%MW3013:WORD;	// 403014: dosing speed, refill pump, washing, prop cleaning, sprayball valves
 
 xMB_DosingSpeedValve							: BOOL;
 xMB_RefillPumpValve								: BOOL;
@@ -87,22 +86,17 @@ xMB_SprayballH13								: BOOL;
 	
 
 (* ######################################################################################### *)
-R403015					AT	%MW3014:WORD;
 wMB_Act_CycleStep			AT 	%MW3014:WORD;
 
 	
-R403016					AT	%MW3015:WORD;
 wMB_TimeToEndActCycle	 	AT 	%MW3015:WORD;
 		
-R403018					AT	%MW3017:WORD;
 wMB_TimeToEndALLCycle	 	AT 	%MW3017:WORD;
 		
 	
 (* ######################################################################################### *)
-R403020					AT	%MW3019:WORD;
 wMB_Act_NrCycleStep			AT 	%MW3019:WORD;
 
-R403022					AT	%MW3021:WORD;
 wMB_analogValueVolumeMeasure			AT 	%MW3021:WORD;
 (* ######################################################################################### *)
 wMB_PressureMeasureBuffertank   		AT 	%MW3024:WORD;
@@ -110,13 +104,11 @@ wMB_VolumeMeasureBuffertank   			AT 	%MW3025:WORD;
 wMB_TemperatureMeasureBuffertank		AT	%MW3026: WORD;
 
 (* ######################################################################################### *)
-R403028					AT	%MW3027: WORD;
 
-wMB_ActPointVolumeMeasureBuffertank_L			AT %MW3026 : WORD; 		(* [ 0.1 L] *)
 wMB_ActPointVolumeMeasureBuffertank_H			AT %MW3027 : WORD; 		(* [ 0.1 L] *)
 	
 (* ######################################################################################### *)
-R403029 		AT 		%MW3028:WORD;
+wMB_TankStatePumps 		AT 		%MW3028:WORD;	// 403029: high max level, pump leak / feedback
 xMB_HIGH_MAX_LEVEL								: BOOL;
 xMB_LeakDetectionPump							: BOOL;
 xMB_FeedbackHypoPump							: BOOL;
@@ -125,7 +117,7 @@ xMB_LeakDetectioMinorPump						: BOOL;
 
 
 (* ######################################################################################### *)
-R403030 		AT 		%MW3029:WORD;
+wMB_TankStateBufferValvesOpen 		AT 		%MW3029:WORD;	// 403030: buffer tank valves open
 xMB_ProductFeedingBuffertank_O					: BOOL;
 xMB_DrainValveBuffertank_O						: BOOL;
 xMB_SafteyValveCleaning_O						: BOOL;
@@ -136,7 +128,7 @@ xMB_ProduktPumpMinor_O							: BOOL;
 
 
 (* ######################################################################################### *)
-R403031 		AT 		%MW3030:WORD;
+wMB_TankStateBufferValvesClosed 		AT 		%MW3030:WORD;	// 403031: buffer tank valves closed
 xMB_ProductFeedingBuffertank_C					: BOOL;
 xMB_DrainValveBuffertank_C						: BOOL;
 xMB_SafteyValveCleaning_C						: BOOL;
@@ -148,10 +140,10 @@ xMB_ProduktPumpMinor_C							: BOOL;
 
 
 (* ######################################################################################### *)
-R403032 		AT 		%MW3031:WORD;
+wMB_TankStateReserved 		AT 		%MW3031:WORD;	// 403032: reserved (all bits FALSE)
 
 (* ######################################################################################### *)
-R403033 		AT 		%MW3032:WORD;
+wMB_TankStateRinseValves 		AT 		%MW3032:WORD;	// 403033: rinse valves X / Y / Z, CIP valve T
 
 xMB_CLEAN_AUTO_TANK_ONLY						: BOOL;
 xMB_CIPValve_T									: BOOL;
@@ -162,12 +154,10 @@ xMB_RinseValve_Z								: BOOL;
 
 (* ######################################################################################### *)
 (* ######################################################################################### *)
-R403034 		AT 		%MW3033:WORD;
 wMB_VolumeMeasureContainer					AT 	%MW3033:WORD;			
 
 
 (* ######################################################################################### *)
-R403035 		AT 		%MW3034:WORD;
 
 wCnt_ToProduce_L				AT	%MW3034:WORD;
 wCnt_ToProduce_H				AT	%MW3035:WORD;
@@ -182,7 +172,7 @@ wCnt_MainCounter				AT	%MW3040:WORD;
 
 
 (* ######################################################################################### *)
-R403042 		AT 		%MW3041:WORD;
+wMB_TankStateValves 		AT 		%MW3041:WORD;	// 403042: tank valves A ... S
 
 xMB_InletValve1_A						: BOOL;
 xMB_ManifoldValve_N						: BOOL;
@@ -203,14 +193,7 @@ xMB_ManifoldValve_S						: BOOL;
 
 (* ######################################################################################### *)
 //PLC nozzle dosing, act flow
-R403019					AT	%MW3018:WORD;
 
-R403043					AT	%MW3042: WORD;
-R403044					AT	%MW3043: WORD;
-R403045					AT	%MW3044: WORD;
-R403046					AT	%MW3045: WORD;
-R403047					AT	%MW3046: WORD;
-R403048					AT	%MW3047: WORD;
 
 
 (* ######################################################################################### *)

@@ -14,7 +14,6 @@ __DECLARATION__
 VAR_GLOBAL
 	
 (* ########################################################## *)
-R403101			AT		%MW3100:		WORD;
 
 wMB_CapperCentrPosition			AT		%MW4100:	WORD;
 wMB_CapperCentrLPosition		AT		%MW4101:	WORD;

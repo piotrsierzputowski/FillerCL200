@@ -33,14 +33,14 @@ machine.state.clearing:= xMB_EmptyingTankAutoClean OR xMB_PressureTankAutoClean 
 machine.state.autocleaning_step:=DINT_TO_INT(distep_AutoCleaning);
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_AutoCleaning				:= R40081.5;
-xMBStop_AutoCleaning			:= R40082.5;
+xMBRun_AutoCleaning				:= wMBRun_Cleaning.5;
+xMBStop_AutoCleaning			:= wMBStop_Cleaning.5;
 
 IF xMBRun_AutoCleaning THEN
 	xMB_NozzlesAutoVenting:= FALSE;
 	xMB_AutoCleaning:= TRUE;
 	xMBRun_AutoCleaning:= FALSE;
-	R40081:= R40081 AND ( 2#1111_1111_1101_1111);
+	wMBRun_Cleaning.5 := FALSE;
 END_IF
 
 IF xMBStop_AutoCleaning THEN
@@ -48,7 +48,7 @@ IF xMBStop_AutoCleaning THEN
 	xMB_AutoCleaning:= FALSE;
 	xMBStop_AutoCleaning:= FALSE;
 	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
-	R40082:= R40082 AND ( 2#1111_1111_1101_1111);
+	wMBStop_Cleaning.5 := FALSE;
 END_IF
 
 IF distep_AutoCleaning = E_AutoCleaningStep.DRAIN_OPEN_ALL THEN

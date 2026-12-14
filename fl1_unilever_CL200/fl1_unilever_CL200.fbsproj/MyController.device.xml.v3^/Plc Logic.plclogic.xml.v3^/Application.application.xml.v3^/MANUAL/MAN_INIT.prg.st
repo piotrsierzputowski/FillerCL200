@@ -45,11 +45,11 @@ __IMPLEMENTATION__
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-xMBRun_INIT:= 		R40055.15;
-xMBStop_INIT:= 		R40056.15;
+xMBRun_INIT:= 		wMBRun_Manual.15;
+xMBStop_INIT:= 		wMBStop_Manual.15;
 
-xMBRun_CenterPseDown_Confirm:= 		R40061.2;
-xMBRun_CenterPseDown_Skip	:= 		R40061.3;
+xMBRun_CenterPseDown_Confirm:= 		wMBRun_Confirm.2;
+xMBRun_CenterPseDown_Skip	:= 		wMBRun_Confirm.3;
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
@@ -59,13 +59,13 @@ IF xMB_CenterPseMoveConfirm AND (NOT machine.state.initializationRunning) THEN
 	IF xMBRun_CenterPseDown_Confirm THEN
 		xMBRun_CenterPseDown_Confirm:= FALSE;
 		xMBRun_CenterPseDown_Skip:= FALSE;
-		R40061:= R40061 AND ( 2#1111_1111_1111_1011);
+		wMBRun_Confirm.2 := FALSE;
 		xMB_CenterPseMoveConfirm:= FALSE;
 	END_IF
 	IF xMBRun_CenterPseDown_Skip THEN
 		xMBRun_CenterPseDown_Skip:= FALSE;
 		xMBRun_CenterPseDown_Confirm:= FALSE;
-		R40061:= R40061 AND ( 2#1111_1111_1111_0111);
+		wMBRun_Confirm.3 := FALSE;
 		xMB_CenterPseMoveConfirm:= FALSE;
 	END_IF	
 END_IF
@@ -93,10 +93,10 @@ CASE distep_Work_MAN_INIT OF
 E_ManInitStep.IDLE:
 IF ((xMBRun_INIT OR machine.cmd.init) AND (NOT machine.state.initializationStatus) AND xIn_PowerOn) THEN
 	xMBRun_INIT:= FALSE;
-	R40055:= R40055 AND ( 2#0111_1111_1111_1111);
+	wMBRun_Manual.15 := FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.CLEAR;
 ELSIF machine.cmd.init AND xIn_PowerOn THEN
-	R40055:= R40055 AND ( 2#0111_1111_1111_1111);
+	wMBRun_Manual.15 := FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.CLEAR;
 END_IF
 IF (xMBRun_INIT OR machine.cmd.init) AND (NOT machine.state.initializationStatus) AND (NOT xIn_PowerOn) THEN
@@ -106,7 +106,7 @@ IF (xMBRun_INIT OR machine.cmd.init) AND (NOT machine.state.initializationStatus
 	xOut_FlexStart:= FALSE;
 	xOut_FlexFastStart:= FALSE;
 	machine.cmd.init:= FALSE;
-	R40055:= R40055 AND ( 2#0111_1111_1111_1111);
+	wMBRun_Manual.15 := FALSE;
 END_IF
 
 IF xMBStop_INIT THEN
@@ -115,7 +115,7 @@ IF xMBStop_INIT THEN
 	xOut_FlexStart:= FALSE;
 	xOut_FlexFastStart:= FALSE;
 	machine.cmd.init:= FALSE;
-	R40056:= R40056 AND ( 2#0111_1111_1111_1111);
+	wMBStop_Manual.15 := FALSE;
 END_IF
 
 (* ################################################### *)
@@ -201,10 +201,10 @@ END_IF
 (* ###################################### *)
 (* ###################################### *)
 E_ManInitStep.CLEAR_HMI_REGISTERS:
-R40063:= R40063 AND ( 2#1111_0000_0000_0000);
-R40064:= R40064 AND ( 2#1111_0000_0000_0000);
-R40068:= R40068 AND ( 2#1111_1111_1110_0001);
-R40069:= R40069 AND ( 2#1111_1111_1110_0001);
+wMBRun_NozzleValves:= wMBRun_NozzleValves AND ( 2#1111_0000_0000_0000);
+wMBStop_NozzleValves:= wMBStop_NozzleValves AND ( 2#1111_0000_0000_0000);
+wMBRun_Valves:= wMBRun_Valves AND ( 2#1111_1111_1110_0001);
+wMBStop_Valves:= wMBStop_Valves AND ( 2#1111_1111_1110_0001);
 machine.tray.init ();
 distep_Work_MAN_INIT:= E_ManInitStep.CHECK_TRAY;
 
@@ -436,20 +436,20 @@ E_ManInitStep.CENTR_PSE_WAIT_CONFIRM:
 IF xMBRun_CenterPseDown_Confirm THEN
 	xMBRun_CenterPseDown_Confirm:= FALSE;
 	xMBRun_CenterPseDown_Skip:= FALSE;
-	R40061:= R40061 AND ( 2#1111_1111_1111_1011);
+	wMBRun_Confirm.2 := FALSE;
 	xMB_CenterPseMoveConfirm:= FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_MOVE_HOME;
 ELSIF xMBRun_CenterPseDown_Skip THEN
 	xMBRun_CenterPseDown_Skip:= FALSE;
 	xMBRun_CenterPseDown_Confirm:= FALSE;
-	R40061:= R40061 AND ( 2#1111_1111_1111_0111);
+	wMBRun_Confirm.3 := FALSE;
 	xMB_CenterPseMoveConfirm:= FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 ELSIF machine.state.globalAlarm THEN
 	xMBRun_CenterPseDown_Skip:= FALSE;
 	xMBRun_CenterPseDown_Confirm:= FALSE;
 	xMB_CenterPseMoveConfirm:= FALSE;
-	R40061:= R40061 AND ( 2#1111_1111_1111_0011);
+	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1111_1111_0011);
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 END_IF
 
@@ -701,20 +701,20 @@ E_ManInitStep.CENTR_PSE_2_WAIT_CONFIRM:
 IF xMBRun_CenterPseDown_Confirm THEN
 	xMBRun_CenterPseDown_Confirm:= FALSE;
 	xMBRun_CenterPseDown_Skip:= FALSE;
-	R40061:= R40061 AND ( 2#1111_1111_1111_1011);
+	wMBRun_Confirm.2 := FALSE;
 	xMB_CenterPseMoveConfirm:= FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_2_MOVE_HOME;
 ELSIF xMBRun_CenterPseDown_Skip THEN
 	xMBRun_CenterPseDown_Skip:= FALSE;
 	xMBRun_CenterPseDown_Confirm:= FALSE;
-	R40061:= R40061 AND ( 2#1111_1111_1111_0111);
+	wMBRun_Confirm.3 := FALSE;
 	xMB_CenterPseMoveConfirm:= FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 ELSIF machine.state.globalAlarm THEN
 	xMBRun_CenterPseDown_Skip:= FALSE;
 	xMBRun_CenterPseDown_Confirm:= FALSE;
 	xMB_CenterPseMoveConfirm:= FALSE;
-	R40061:= R40061 AND ( 2#1111_1111_1111_0011);
+	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1111_1111_0011);
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 END_IF
 

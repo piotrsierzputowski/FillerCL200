@@ -20,7 +20,7 @@ END_VAR
 __IMPLEMENTATION__
 (* ######################################################################################### *)
 (* ##################################################### *)	
-(* R45003 *)
+(* wMBErrRot0 *)
 Refr_R45003(
 	B00:= xMBErr_RotatorGlobal, 
 	B01:= xMBErr_Rotator1AxisError, 
@@ -38,10 +38,10 @@ Refr_R45003(
 	B13:= xMBErr_Rotator12VacuumPumpFault, 
 	B14:= xMBErr_Rotator34VacuumPumpFault, 
 	B15:= FALSE, 
-	W=> R45003);
+	W=> wMBErrRot0);
 	
 (* ##################################################### *)	
-(* R45004 *)
+(* wMBErrRot1 *)
 Refr_R45004(
 	B00:= xMBErr_RotatorCameraMotorAdj, 
 	B01:= xMBErr_RotatorCamMotorAdjMissPwr, 
@@ -59,7 +59,7 @@ Refr_R45004(
 	B13:= FALSE, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R45004);
+	W=> wMBErrRot1);
 	
 
 (* ######################################################################################### *)

@@ -25,8 +25,8 @@ xMBRun_CENTR_Poz_Chw		:= FALSE;
 xMBStop_CENTR_Poz_Chw	:= FALSE;
 xMB_CENTR_Poz_Chw		:= FALSE;
 
-R40059:= R40059 AND ( 2#1111_1111_0011_1111);
-R40060:= R40060 AND ( 2#1111_1111_0011_1111);
+wMBRun_Disable:= wMBRun_Disable AND ( 2#1111_1111_0011_1111);
+wMBStop_Disable:= wMBStop_Disable AND ( 2#1111_1111_0011_1111);
 
 (* ################################################################################################################################ *)
 xMBRun_Wyl_Poz_Min		:= FALSE;
@@ -48,8 +48,8 @@ xMB_Wyl_Poz_Max			:= FALSE;
 xNozzle_Man_Cw				:= FALSE;
 xNozzle_Man_Ccw				:= FALSE;
 
-R40057:= R40057 AND ( 2#1110_1111_1111_0000);
-R40058:= R40058 AND ( 2#1110_1111_1111_0000);
+wMBRun_NozzleAxis:= wMBRun_NozzleAxis AND ( 2#1110_1111_1111_0000);
+wMBStop_NozzleAxis:= wMBStop_NozzleAxis AND ( 2#1110_1111_1111_0000);
 
 (* ################################################################################################################################ *)
 xMBRun_PushPosIn		:= FALSE;
@@ -58,8 +58,8 @@ xMBStop_PushPosIn		:= FALSE;
 xMBRun_PushPosOut		:= FALSE;
 xMBStop_PushPosOut		:= FALSE;
 
-R40081:= R40081 AND ( 2#1111_0011_1111_1111);
-R40082:= R40082 AND ( 2#1111_0011_1111_1111);
+wMBRun_Cleaning:= wMBRun_Cleaning AND ( 2#1111_0011_1111_1111);
+wMBStop_Cleaning:= wMBStop_Cleaning AND ( 2#1111_0011_1111_1111);
 
 
 (* ################################################################################################################################ *)

@@ -22,8 +22,8 @@ END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-xMBRun_TestFiller			:= R40081.14;
-xMBStop_TestFiller			:= R40082.14;
+xMBRun_TestFiller			:= wMBRun_Cleaning.14;
+xMBStop_TestFiller			:= wMBStop_Cleaning.14;
 
 
 (* ################################################################################################################################ *)
@@ -31,13 +31,13 @@ xMBStop_TestFiller			:= R40082.14;
 IF xMBRun_TestFiller THEN
 	xMBRun_TestFiller:= FALSE;
 	xDemoWork:= TRUE;
-	R40081:= R40081 AND ( 2#1011_1111_1111_1111);	
+	wMBRun_Cleaning.14 := FALSE;	
 END_IF
 
 IF xMBStop_TestFiller THEN
 	xMBStop_TestFiller:= FALSE;
 	xDemoWork:= FALSE;
-	R40082:= R40082 AND ( 2#1011_1111_1111_1111);	
+	wMBStop_Cleaning.14 := FALSE;	
 END_IF
 
 

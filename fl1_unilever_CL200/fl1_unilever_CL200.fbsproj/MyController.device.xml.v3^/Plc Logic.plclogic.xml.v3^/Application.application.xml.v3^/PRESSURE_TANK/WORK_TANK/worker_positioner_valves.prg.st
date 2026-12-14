@@ -63,7 +63,7 @@ END_CASE
 (* ###################################################################################################################### *)
 
 
-xMBRun_BukertAll_Setpoint:=R40067.15;
+xMBRun_BukertAll_Setpoint:=wMBStr_PositionerAll.15;
 
 IF xMBRun_BukertAll_Setpoint THEN
 	machine.CorrectPositions.ClearCorrection();
@@ -72,25 +72,25 @@ IF xMBRun_BukertAll_Setpoint THEN
 		machine.vBurkPos[inx].setPosition ();	
 	END_FOR
 	xMBRun_BukertAll_Setpoint:=FALSE;
-	R40067:=R40067 AND (2#0111_1111_1111_1111);
+	wMBStr_PositionerAll.15 := FALSE;
 END_IF
 
 
 (* ###################################################################################################################### *)
 
-xMBClose_BukertAll:=R40067.8;
+xMBClose_BukertAll:=wMBStr_PositionerAll.8;
 
 IF xMBClose_BukertAll THEN
 	FOR inx:= 1 TO MAX_NR_NOZZLES DO
 		machine.vBurkPos[inx].closeValve ();	
 	END_FOR
 	xMBClose_BukertAll:=FALSE;
-	R40067:=R40067 AND (2#1111_1110_1111_1111);
+	wMBStr_PositionerAll.8 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
 
-xMBOpen_BukertAll:=R40067.9;
+xMBOpen_BukertAll:=wMBStr_PositionerAll.9;
 
 IF xMBOpen_BukertAll OR xPositionerValvesOpenAll THEN
 	xPositionerValvesOpenAll:=FALSE;
@@ -98,7 +98,7 @@ IF xMBOpen_BukertAll OR xPositionerValvesOpenAll THEN
 		machine.vBurkPos[inx].openValve ();	
 	END_FOR
 	xMBOpen_BukertAll:=FALSE;
-	R40067:=R40067 AND (2#1111_1101_1111_1111);
+	wMBStr_PositionerAll.9 := FALSE;
 END_IF
 
 
@@ -107,17 +107,17 @@ END_IF
 mapInputs();
 
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
-	// HMI: set position of one valve (R40065.0..15 = valves 1..16, R40066.0..15 = valves 17..32)
+	// HMI: set position of one valve (wMBStr_PositionerSet1.0..15 = valves 1..16, wMBStr_PositionerSet2.0..15 = valves 17..32)
 	wMask:= SHL(WORD#1, (inx - 1) MOD 16);
 	IF inx <= 16 THEN
-		IF (R40065 AND wMask) <> 0 THEN
+		IF (wMBStr_PositionerSet1 AND wMask) <> 0 THEN
 			machine.vBurkPos[inx].setPosition();
-			R40065:= R40065 AND NOT wMask;
+			wMBStr_PositionerSet1:= wMBStr_PositionerSet1 AND NOT wMask;
 		END_IF
 	ELSE
-		IF (R40066 AND wMask) <> 0 THEN
+		IF (wMBStr_PositionerSet2 AND wMask) <> 0 THEN
 			machine.vBurkPos[inx].setPosition();
-			R40066:= R40066 AND NOT wMask;
+			wMBStr_PositionerSet2:= wMBStr_PositionerSet2 AND NOT wMask;
 		END_IF
 	END_IF
 
@@ -151,7 +151,7 @@ FOR idx :=1 TO MAX_NR_NOZZLES DO
 	avgFlow[idx]:=fillerMachine.nozzleDosing[idx].state.dosingStat[1].rCalcDose/(fillerMachine.arrCycleTime[idx]);
 END_FOR
 
-xMBPar_BurkertCorrection_Enable:=R40171.5;
+xMBPar_BurkertCorrection_Enable:=wMBPar_Options3.5;
 
 IF xMBPar_BurkertCorrection_Enable AND xMBPar_DosingON  THEN
 	R_TRIG_Dosing(CLK:=fillerMachine.dosingModule.state.done);

@@ -14,8 +14,6 @@ __DECLARATION__
 VAR_GLOBAL
 (* MODBUS *)
 (* ######################################################################################### *)
-	R45010 		AT 		%MW5009:WORD;
-	R45011 		AT 		%MW5010:WORD;
 
 wMB_ActVacumRot1		AT 		%MW5009:WORD;
 wMB_ActVacumRot2		AT 		%MW5010:WORD;

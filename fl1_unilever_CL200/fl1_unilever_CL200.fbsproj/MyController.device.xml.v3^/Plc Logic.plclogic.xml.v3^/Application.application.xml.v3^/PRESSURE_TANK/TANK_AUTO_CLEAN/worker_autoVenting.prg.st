@@ -41,7 +41,7 @@ FOR inx := 1 TO MAX_NR_NOZZLES DO
 	END_IF
 END_FOR
 
-xMBParam_TestCyclesOnlyVenting:=R40416.3;
+xMBParam_TestCyclesOnlyVenting:=wMBPar_Venting.3;
 
 machine.fillerAutoVenting.param.deltaModeStop		:= TRUE;
 machine.fillerAutoVenting.param.delayStartVenting	:= 2.0;
