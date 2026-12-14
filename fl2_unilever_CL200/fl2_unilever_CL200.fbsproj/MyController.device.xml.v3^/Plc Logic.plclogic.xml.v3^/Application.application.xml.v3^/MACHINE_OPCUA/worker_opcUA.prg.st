@@ -12,7 +12,7 @@ __METADATA__
   }
 }
 __DECLARATION__
-PROGRAM worker_opcUA
+PROGRAM worker_OpcUA
 VAR
 	wDoorsLSB: WORD;
 	wDoorsHSB: WORD;

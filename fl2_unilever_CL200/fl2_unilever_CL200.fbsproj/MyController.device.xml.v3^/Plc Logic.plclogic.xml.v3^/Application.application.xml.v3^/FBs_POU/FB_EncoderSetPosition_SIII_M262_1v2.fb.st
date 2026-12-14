@@ -126,7 +126,7 @@ CASE uiStep OF
 	Axis			:= ifAxisRefAccess.Axis;
 	
 	__QUERYINTERFACE(ifAxis, ifScalingAccess);			// Obtain the axis scaling parameters
-	diIncResolution		:= ifScalingAccess.Scaling.IncrementResolution;
+	diIncResolution		:= LINT_TO_DINT(ifScalingAccess.Scaling.IncrementResolution);
 	lrPosResolution		:= ifScalingAccess.Scaling.PositionResolution;
 	udiGearIn			:= ifScalingAccess.Scaling.GearIn;
 	udiGearOut			:= ifScalingAccess.Scaling.GearOut;

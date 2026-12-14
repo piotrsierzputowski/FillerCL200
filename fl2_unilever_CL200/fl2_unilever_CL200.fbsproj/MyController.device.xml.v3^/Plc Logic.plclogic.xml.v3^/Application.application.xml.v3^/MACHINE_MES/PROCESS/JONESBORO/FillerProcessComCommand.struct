@@ -66,6 +66,7 @@ STRUCT
 	CIPBlow_Bypass	: DINT;
 	CIPBlow_Sprayballs : DINT;	
 	ReadyToBlow	: BOOL;
+	HandshakeConuter :DINT; // inkrementowana wartosc 0-10000
 	OilFlushReadyToStart	: BOOL;
 END_STRUCT
 END_TYPE
