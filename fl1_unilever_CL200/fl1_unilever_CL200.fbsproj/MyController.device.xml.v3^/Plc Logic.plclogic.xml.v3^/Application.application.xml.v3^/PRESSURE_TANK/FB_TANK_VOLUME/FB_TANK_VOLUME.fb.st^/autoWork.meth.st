@@ -74,6 +74,7 @@ IF xFeedingBySprayball THEN
 	sprayball.fastStart ();
 ELSE
 	prodFeeding.fastStart ();
+	xFeedRequest:= TRUE;
 END_IF
 IF (NOT TON_DelayPumpOn.Q) THEN
 	distep_FB_TankVolume:= 30;	
@@ -87,6 +88,7 @@ IF xFeedingBySprayball THEN
 	sprayball.fastStart ();
 ELSE
 	prodFeeding.fastStart ();
+	xFeedRequest:= TRUE;
 END_IF
 
 TON_DelayPumpOn(IN:= TRUE, PT:= timDelayPumpOn, Q=> , ET=> );
@@ -95,52 +97,31 @@ IF TON_DelayPumpOn.Q THEN
 END_IF
 
 IF (volumeMeasureBuffertank > param.setPointMAX) AND xTankRunAuto THEN
-	IF param.valveA_prod_mode THEN
-		sprayball.fastStop ();
-		prodFeeding.fastStop ();
-	END_IF
+	xFeedRequest:= FALSE;
 	state.done:= TRUE;
 	distep_FB_TankVolume:= 40;
 ELSIF (volumeMeasureBuffertank > param.setPointCLEAN) AND xTankRunClean AND (NOT xFeedingBySprayball) THEN
-	IF param.valveA_prod_mode THEN
-		sprayball.fastStop ();
-		prodFeeding.fastStop ();
-	END_IF
+	xFeedRequest:= FALSE;
 	state.done:= TRUE;
 	distep_FB_TankVolume:= 40;	
 ELSIF (volumeMeasureBuffertank > param.setPointMAX) AND xTankRunClean AND xFeedingBySprayball THEN
-	IF param.valveA_prod_mode THEN
-		sprayball.fastStop ();
-		prodFeeding.fastStop ();
-	END_IF
+	xFeedRequest:= FALSE;
 	state.done:= TRUE;
 	distep_FB_TankVolume:= 40;	
 ELSIF (volumeMeasureBuffertank > param.setPointRefillInLoop) AND xTankRunRefillInLoop THEN
-	IF param.valveA_prod_mode THEN
-		sprayball.fastStop ();
-		prodFeeding.fastStop ();
-	END_IF
+	xFeedRequest:= FALSE;
 	state.done:= TRUE;
 	distep_FB_TankVolume:= 40;	
 ELSIF (volumeMeasureBuffertank > param.setPointVENTING) AND xTankRunVenting THEN
-	IF param.valveA_prod_mode THEN
-		sprayball.fastStop ();
-		prodFeeding.fastStop ();
-	END_IF
+	xFeedRequest:= FALSE;
 	state.done:= TRUE;
 	distep_FB_TankVolume:= 40;	
 ELSIF (volumeMeasureBuffertank > param.setPointRNSING) AND xTankRunRinsing THEN
-	IF param.valveA_prod_mode THEN
-		sprayball.fastStop ();
-		prodFeeding.fastStop ();
-	END_IF
+	xFeedRequest:= FALSE;
 	state.done:= TRUE;
 	distep_FB_TankVolume:= 40;	
 ELSIF xEndCycleMode THEN
-	IF param.valveA_prod_mode THEN
-		sprayball.fastStop ();
-		prodFeeding.fastStop ();
-	END_IF
+	xFeedRequest:= FALSE;
 	state.done:= TRUE;
 	distep_FB_TankVolume:= 40;
 ELSIF (volumeMeasureBuffertank > param.setPointHIGHHIGH) THEN
@@ -181,7 +162,11 @@ END_IF
 currentStep:= distep_FB_TankVolume;
 state.externalRefillPump:= FALSE;
 sprayball.fastStop ();
-prodFeeding.fastStop ();
+// valveA_prod_mode: 1 - zawor A start/stop wg histerezy, 0 - zawor A otwarty przez cala produkcje
+IF param.valveA_prod_mode THEN
+	prodFeeding.fastStop ();
+END_IF
+xFeedRequest:= FALSE;
 distep_FB_TankVolume:= 10;
 
 
@@ -211,6 +196,7 @@ currentStep:= distep_FB_TankVolume;
 state.externalRefillPump:= FALSE;
 sprayball.fastStop ();
 prodFeeding.fastStop ();
+xFeedRequest:= FALSE;
 state.done:= FALSE;
 IF (NOT sprayball.state.out) AND (NOT prodFeeding.state.out) THEN
 	distep_FB_TankVolume:= 1030;	

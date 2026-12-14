@@ -17,3 +17,4 @@ VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
 prodFeeding.fastStart ();
+xFeedRequest:= TRUE;
