@@ -1,0 +1,46 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "b6c1d0a2-3f4e-4a51-9d27-18e4f0c6a104",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+TYPE E_NozzleDosingStep :
+(
+	IDLE               := 0,     // wait for start
+	START              := 10,    // pass-through
+	CHECK_PRESET       := 20,    // check preset dose, first or next dose
+	CALC_FIRST_DOSE    := 100,   // first dose: preset minus deficiency
+	CALC_NEXT_DOSE     := 200,   // next dose: apply preset change
+	RESET_TIMERS       := 300,   // reset cycle timers
+	CHECK_CYCLE_DELAY  := 310,   // choose cycle delay
+	CYCLE_DELAY        := 320,   // cycle delay, then reset counter
+	WAIT_COUNTER_RESET := 330,   // wait for flowmeter counter reset
+	SETTLE_RESET       := 340,   // reset settle timer
+	SETTLE             := 350,   // settle after counter reset (50 ms)
+	OPEN_VALVE         := 400,   // open nozzle valve
+	DOSING             := 410,   // dosing until calculated dose, timeout and counter check
+	CLOSE_VALVE        := 420,   // close nozzle valve
+	VALVE_CLOSED       := 1000,  // store dose at valve close
+	CORR_DELAY_RESET   := 1010,  // reset correction delay timer
+	CORR_DELAY         := 1020,  // wait before reading final dose (delayCalcCorrection)
+	READ_FINAL_DOSE    := 1030,  // read final dose
+	CALC_OVERFILL      := 1040,  // overfill = final dose - dose at close
+	CALC_CORRECTION    := 1050,  // calculate correction
+	CHECK_CORRECTION   := 1060,  // check correction limits
+	APPLY_CORRECTION   := 1080,  // apply correction to next dose
+	STORE_DOSING_TIME  := 1100,  // store dosing time
+	STORE_STATS        := 1110,  // store dosing statistics
+	NEXT_STAT_INDEX    := 1120,  // next statistics index
+	CYCLE_END          := 1130,  // pass-through
+	DONE               := 1500,  // dosing done
+	STOP               := 5000   // stop: close valve
+) DINT;
+END_TYPE

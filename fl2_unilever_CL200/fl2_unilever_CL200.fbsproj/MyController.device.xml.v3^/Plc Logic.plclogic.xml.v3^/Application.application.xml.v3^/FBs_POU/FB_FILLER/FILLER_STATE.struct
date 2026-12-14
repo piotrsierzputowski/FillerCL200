@@ -40,7 +40,7 @@ STRUCT
 	actPosNozzle	: REAL;
 	actVelNozzle	: REAL;
 	
-	distep_FB_Filler: DINT;
+	distep_FB_Filler: E_FillerStep;
 	
 	dosingTime		: REAL;
 	

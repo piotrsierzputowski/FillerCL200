@@ -35,7 +35,7 @@ CASE distep_FB_NozzleDosing OF
 	
 (* ################################################################ *)
 (* ################################################# *)
-0:
+E_NozzleDosingStep.IDLE:
 state.flow_Rdy := TRUE;
 IF enable AND (NOT extError) AND xStartDosing THEN
 	state.cntReset:= FALSE;
@@ -45,115 +45,115 @@ IF enable AND (NOT extError) AND xStartDosing THEN
 	state.done := FALSE;
 	state.rDoseOverFill:= 0;
 	state.rDosingEndValue:= 0;
-	distep_FB_NozzleDosing:= 10;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.START;
 ELSIF xStartDosing AND ((NOT enable) OR extError) THEN
 	xStartDosing:= FALSE;
 	state.flow_Rdy := FALSE;
 END_IF
 
 (* ################################################# *)
-10:
-distep_FB_NozzleDosing:= 20;
+E_NozzleDosingStep.START:
+distep_FB_NozzleDosing:= E_NozzleDosingStep.CHECK_PRESET;
 
 (* ################################################# *)
-20:
+E_NozzleDosingStep.CHECK_PRESET:
 IF rPresetDose < 0 OR rPresetDose < rDoseDeficiency THEN
 	state.err_CalcCorrection:= TRUE;
-	distep_FB_NozzleDosing:= 5000;	
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;	
 ELSIF xFirstDose THEN
-	distep_FB_NozzleDosing:= 100;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.CALC_FIRST_DOSE;
 ELSE
-	distep_FB_NozzleDosing:= 200;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.CALC_NEXT_DOSE;
 END_IF
 
 (* ################################################################ *)
 (* ################################################# *)
-100:
+E_NozzleDosingStep.CALC_FIRST_DOSE:
 rCalcDose := rPresetDose - rDoseDeficiency;
 IF (rCalcDose < 0) OR rPresetDose < rCorrectionDose THEN
 	rCalcDose:= 0;
 	state.err_CalcCorrection:= TRUE;
-	distep_FB_NozzleDosing:= 5000;	
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;	
 END_IF
 rOldPresetDose := rPresetDose;
-distep_FB_NozzleDosing:= 300;
+distep_FB_NozzleDosing:= E_NozzleDosingStep.RESET_TIMERS;
 
 (* ################################################################ *)
 (* ################################################# *)
-200:
+E_NozzleDosingStep.CALC_NEXT_DOSE:
 IF (rCalcDose + rPresetDose - rOldPresetDose) > 0 AND
 	(rPresetDose <> rOldPresetDose) 
 THEN
 	rCalcDose:= rCalcDose + rPresetDose - rOldPresetDose;
 END_IF
 rOldPresetDose := rPresetDose;
-distep_FB_NozzleDosing:= 300;
+distep_FB_NozzleDosing:= E_NozzleDosingStep.RESET_TIMERS;
  
 (* ################################################################ *)
 (* ################################################# *)
-300:
+E_NozzleDosingStep.RESET_TIMERS:
 TON_DelayCycle(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_CycleTimeout(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_CycleTimeMesurment(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_FlowmeterCountError(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_DelayCycle.Q) AND (NOT TON_CycleTimeout.Q) AND (NOT TON_CycleTimeMesurment.Q) AND (NOT TON_FlowmeterCountError.Q) THEN
-	distep_FB_NozzleDosing:= 310;	
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.CHECK_CYCLE_DELAY;	
 END_IF
 
 (* ################################################# *)
-310:
+E_NozzleDosingStep.CHECK_CYCLE_DELAY:
 IF (param.delayCycle = 0) THEN 
 	state.cntReset:= TRUE;
-	distep_FB_NozzleDosing:= 330;	
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.WAIT_COUNTER_RESET;	
 ELSE
-	distep_FB_NozzleDosing:= 320;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.CYCLE_DELAY;
 END_IF
 
 (* ################################################# *)
-320:
+E_NozzleDosingStep.CYCLE_DELAY:
 TON_DelayCycle(IN:= TRUE, PT:= timDelayCycle, Q=> , ET=> );
 IF TON_DelayCycle.Q THEN
 	state.cntReset:= TRUE;
-	distep_FB_NozzleDosing:= 330;	
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.WAIT_COUNTER_RESET;	
 END_IF
 
 (* ################################################# *)
-330:
+E_NozzleDosingStep.WAIT_COUNTER_RESET:
 IF (HSCSimFlow.CurrentValue < 100) THEN
 	state.cntReset:= FALSE;
-	distep_FB_NozzleDosing:= 340;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.SETTLE_RESET;
 ELSIF (NOT xStartDosing) THEN
-	distep_FB_NozzleDosing:= 5000;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;
 ELSIF extError OR (NOT enable) THEN
-	distep_FB_NozzleDosing:= 5000;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;
 END_IF
 
 (* ################################################# *)
-340:
+E_NozzleDosingStep.SETTLE_RESET:
 TON_DelayCycle(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_DelayCycle.Q) THEN
-	distep_FB_NozzleDosing:= 350;	
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.SETTLE;	
 END_IF
 
 (* ################################################# *)
-350:
+E_NozzleDosingStep.SETTLE:
 TON_DelayCycle(IN:= TRUE, PT:= T#50MS, Q=> , ET=> );
 IF TON_DelayCycle.Q THEN
-	distep_FB_NozzleDosing:= 400;	
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.OPEN_VALVE;	
 END_IF
 
 (* ################################################################ *)
 (* ################################################# *)
-400:
+E_NozzleDosingStep.OPEN_VALVE:
 nozzleValve:= TRUE;
 state.dosing:= TRUE;
 state.flowLatchWC:= FALSE;
 state.flowNC:= TRUE;
 state.flowWC:= FALSE;
-distep_FB_NozzleDosing:= 410;
+distep_FB_NozzleDosing:= E_NozzleDosingStep.DOSING;
 
 (* ################################################# *)
-410:
+E_NozzleDosingStep.DOSING:
 TON_CycleTimeout (IN:= TRUE, PT:= timMaxTimeCylce, Q=> , ET=> );
 
 IF HSCSimFlow.CurrentValue = oldHSCSimFlowCurrentValue THEN
@@ -176,96 +176,96 @@ ELSE
 END_IF
 
 IF (HSCSimFlow.CurrentValue >= dwCalcDose) THEN
-	distep_FB_NozzleDosing:= 420;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.CLOSE_VALVE;
 ELSIF (HSCSimFlow.CurrentValue >= dwPresetDose) THEN
-	distep_FB_NozzleDosing:= 420;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.CLOSE_VALVE;
 ELSIF TON_CycleTimeout.Q THEN
  	nozzleValve:= FALSE;
 	state.err_DosingCycle:= TRUE;
-	distep_FB_NozzleDosing:= 5000;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;
 ELSIF TON_FlowmeterCountError.Q THEN
  	nozzleValve:= FALSE;
 	state.err_FlowmeterCount:= TRUE;
-	distep_FB_NozzleDosing:= 5000;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;
 ELSIF extError OR (NOT enable) THEN
 	nozzleValve:= FALSE;
-	distep_FB_NozzleDosing:= 5000;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;
 END_IF
 
 (* ################################################# *)
-420:
+E_NozzleDosingStep.CLOSE_VALVE:
 nozzleValve:= FALSE;
 state.flowWC:= FALSE;
-distep_FB_NozzleDosing:= 1000;
+distep_FB_NozzleDosing:= E_NozzleDosingStep.VALVE_CLOSED;
 
 (* ################################################################ *)
 (* ################################################# *)
-1000:
+E_NozzleDosingStep.VALVE_CLOSED:
 // nozzle closed ,  delay to calc
 rDoseAtCloseNozzle := DWORD_TO_REAL(HSCSimFlow.CurrentValue);
 state.dosingStat[state.inxStat].rNozzleCloseDose:= rDoseAtCloseNozzle/10;
-distep_FB_NozzleDosing:= 1010;
+distep_FB_NozzleDosing:= E_NozzleDosingStep.CORR_DELAY_RESET;
  
 (* ################################################# *)
-1010:
+E_NozzleDosingStep.CORR_DELAY_RESET:
 TON_DelayCalcCorrection(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_DelayCalcCorrection.Q) THEN
-	distep_FB_NozzleDosing:= 1020;	
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.CORR_DELAY;	
 END_IF
 
 (* ################################################# *)
-1020:
+E_NozzleDosingStep.CORR_DELAY:
 TON_DelayCalcCorrection(IN:= TRUE, PT:= timDelayCalcCorrection, Q=> , ET=> );
 IF TON_DelayCalcCorrection.Q THEN
-	distep_FB_NozzleDosing:= 1030;	
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.READ_FINAL_DOSE;	
 ELSIF extError THEN	
-	distep_FB_NozzleDosing:= 5000;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;
 END_IF
 
 (* ################################################# *)
-1030:
+E_NozzleDosingStep.READ_FINAL_DOSE:
 rDoseAtEndCorrection := DWORD_TO_REAL(HSCSimFlow.CurrentValue);
-distep_FB_NozzleDosing:= 1040;
+distep_FB_NozzleDosing:= E_NozzleDosingStep.CALC_OVERFILL;
 
 (* ################################################# *)
-1040:
+E_NozzleDosingStep.CALC_OVERFILL:
 rDoseOverFill := rDoseAtEndCorrection - rDoseAtCloseNozzle;
-distep_FB_NozzleDosing:= 1050;
+distep_FB_NozzleDosing:= E_NozzleDosingStep.CALC_CORRECTION;
 
 (* ################################################# *)
-1050:
+E_NozzleDosingStep.CALC_CORRECTION:
 rCorrectionCalc:= (param.dosingCorrFactor * (rPresetDose - rDoseOverFill - rCalcDose)); 
-distep_FB_NozzleDosing:= 1060;
+distep_FB_NozzleDosing:= E_NozzleDosingStep.CHECK_CORRECTION;
 
 (* ################################################# *)
-1060:
+E_NozzleDosingStep.CHECK_CORRECTION:
 IF extError THEN	
-	distep_FB_NozzleDosing:= 5000;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;
 ELSIF ((rCalcDose + rCorrectionCalc) <= 0 AND rCorrectionCalc < 0) OR 
 	((rCalcDose + rCorrectionCalc) <= DWORD_TO_REAL(dwInitialDose) AND rCorrectionCalc < 0) OR
 	(rDoseAtCloseNozzle > rDoseAtEndCorrection)
 THEN
 	state.err_CalcCorrection:= TRUE;
-	distep_FB_NozzleDosing:= 5000;	
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;	
 ELSE
-	distep_FB_NozzleDosing:= 1080;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.APPLY_CORRECTION;
 END_IF
 
 (* ################################################# *)
-1080:
+E_NozzleDosingStep.APPLY_CORRECTION:
 state.dosingStat[state.inxStat].rCalcDose:= rCalcDose/10;
 rCalcDose:= rCalcDose + rCorrectionCalc;
-distep_FB_NozzleDosing:= 1100;
+distep_FB_NozzleDosing:= E_NozzleDosingStep.STORE_DOSING_TIME;
 
 (* ################################################################ *)
 (* ################################################# *)
-1100:
+E_NozzleDosingStep.STORE_DOSING_TIME:
 timDosingTime:= TON_CycleTimeMesurment.ET;
 state.dosing:= FALSE;
-distep_FB_NozzleDosing:= 1110;
+distep_FB_NozzleDosing:= E_NozzleDosingStep.STORE_STATS;
 
 (* ################################################# *)
-1110:
+E_NozzleDosingStep.STORE_STATS:
 state.dosingStat[state.inxStat].rActDose:= rDoseAtEndCorrection/10;
 state.dosingStat[state.inxStat].rOverfill:= rDoseOverFill/10;
 state.dosingStat[state.inxStat].rCycleTime:= TIME_TO_REAL(timDosingTime)/1000;
@@ -274,34 +274,34 @@ state.rDosingEndValue		:= state.dosingStat[state.inxStat].rActDose;
 state.rDosingOvrValue		:= state.dosingStat[state.inxStat].rOverfill;
 state.rDosingCalcValue		:= state.dosingStat[state.inxStat].rCalcDose;
 
-distep_FB_NozzleDosing:= 1120;
+distep_FB_NozzleDosing:= E_NozzleDosingStep.NEXT_STAT_INDEX;
 
 (* ################################################# *)
-1120:
+E_NozzleDosingStep.NEXT_STAT_INDEX:
 IF (state.inxStat < 10) THEN
 	state.inxStat:= state.inxStat + 1;
 ELSE
 	state.inxStat:= 1;	
 END_IF
-distep_FB_NozzleDosing:= 1130;
+distep_FB_NozzleDosing:= E_NozzleDosingStep.CYCLE_END;
 
 (* ################################################# *)
-1130:
-distep_FB_NozzleDosing:= 1500;
+E_NozzleDosingStep.CYCLE_END:
+distep_FB_NozzleDosing:= E_NozzleDosingStep.DONE;
 
 (* ################################################################ *)
 (* ################################################# *)
-1500:
+E_NozzleDosingStep.DONE:
 state.runing:= FALSE;
 state.inCycle:= FALSE;
 state.done:= TRUE;
 xStartDosing:= FALSE;
 xFirstDose:= FALSE;
-distep_FB_NozzleDosing:= 0;
+distep_FB_NozzleDosing:= E_NozzleDosingStep.IDLE;
 
 (* ################################################# *)
 (* ################################################# *)
-5000:
+E_NozzleDosingStep.STOP:
 xStartDosing:= FALSE;
 nozzleValve:= FALSE;
 state.runing:= FALSE;
@@ -311,7 +311,7 @@ state.dosing:= FALSE;
 state.cntReset:= FALSE;
 state.flowNC:= FALSE;
 state.flowWC := FALSE;
-distep_FB_NozzleDosing:= 0;
+distep_FB_NozzleDosing:= E_NozzleDosingStep.IDLE;
 
 END_CASE
 

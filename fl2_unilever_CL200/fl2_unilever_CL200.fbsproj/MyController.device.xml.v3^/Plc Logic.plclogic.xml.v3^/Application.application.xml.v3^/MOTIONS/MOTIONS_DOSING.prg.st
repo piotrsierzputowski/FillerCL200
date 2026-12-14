@@ -14,13 +14,13 @@ __METADATA__
 __DECLARATION__
 PROGRAM MOTIONS_DOSING
 VAR
-	distep_WorkDosing		: DINT:= 0;
+	distep_WorkDosing		: E_DosingSeqStep:= E_DosingSeqStep.IDLE;
 	TON_DosingTime			: TON;
 	ix 						: INT;
 	
 	oldFirstCarrier			: WORD;
 	oldLastCarrier			: WORD;
-
+	
 END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
@@ -55,25 +55,25 @@ END_IF
 CASE distep_WorkDosing OF
 	
 (* ########################################### *)
-0:
+E_DosingSeqStep.IDLE:
 IF machine.state.active AND (NOT machine.state.globalAlarm) AND (NOT machine.state.stoping) THEN
 	fillerMachine.fillerModule.drive.init ();
-	distep_WorkDosing:= 10;	
+	distep_WorkDosing:= E_DosingSeqStep.WAIT_START_DOSING;	
 END_IF
 
 
 (* ########################################### *)
-10:
+E_DosingSeqStep.WAIT_START_DOSING:
 IF machine.state.startDosing OR machine.state.endProductionTankCancel THEN
-	distep_WorkDosing:= 30;
+	distep_WorkDosing:= E_DosingSeqStep.CHECK_FIRST_CYCLE;
 ELSIF (NOT machine.state.active) OR machine.state.globalAlarm THEN
-	distep_WorkDosing:= 500;	
+	distep_WorkDosing:= E_DosingSeqStep.ABORT;	
 END_IF
 
 (* ########################################### *)
-20:
+E_DosingSeqStep.WAIT_VENTING_DONE:
 IF (NOT xMB_VentingRequest) THEN
-	distep_WorkDosing:= 30;	
+	distep_WorkDosing:= E_DosingSeqStep.CHECK_FIRST_CYCLE;	
 ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (NOT machine.state.paxChangingMode)) OR machine.state.stoping OR machine.state.globalAlarm THEN
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;
@@ -86,23 +86,23 @@ ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (N
 	R40061:= R40061 AND ( 2#1111_1111_1100_1111);
 	R40061:= R40061 AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
-	distep_WorkDosing:= 500;	
+	distep_WorkDosing:= E_DosingSeqStep.ABORT;	
 END_IF
 
 (* ########################################### *)
-30:
+E_DosingSeqStep.CHECK_FIRST_CYCLE:
 IF machine.state.firstCycle THEN
-	distep_WorkDosing:= 40;	
+	distep_WorkDosing:= E_DosingSeqStep.FIRST_CYCLE_WAIT_READY;	
 ELSE
-	distep_WorkDosing:= 230;
+	distep_WorkDosing:= E_DosingSeqStep.START_FILLER;
 END_IF
 
 
 (* ########################################### *)
-40:
+E_DosingSeqStep.FIRST_CYCLE_WAIT_READY:
 IF machine.state.startDosing AND machine.state.readyForFilling THEN
 	xMB_FirstCycle:= TRUE;
-	distep_WorkDosing:= 50;
+	distep_WorkDosing:= E_DosingSeqStep.FIRST_CYCLE_WAIT_DECISION;
 ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (NOT machine.state.paxChangingMode)) OR machine.state.stoping OR machine.state.globalAlarm THEN
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;
@@ -112,12 +112,12 @@ ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (N
 	xMBRun_FirstCylce_Skip:= FALSE;	
 	R40061:= R40061 AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
-	distep_WorkDosing:= 500;	
+	distep_WorkDosing:= E_DosingSeqStep.ABORT;	
 END_IF
 
+
 (* ########################################### *)
-(* ########################################### *)
-50:
+E_DosingSeqStep.FIRST_CYCLE_WAIT_DECISION:
 (* Oczekiwanie na decyzje *)
 IF xMBRun_FirstCylce_Ok THEN
 	xMBRun_FirstCylce_Ok:= FALSE;
@@ -129,7 +129,7 @@ IF xMBRun_FirstCylce_Ok THEN
 		oldFirstCarrier:= ETH_PackMLToFl_FirstCarrierNr+1;
 		oldLastCarrier:= ETH_PackMLToFl_LastCarrierNr+1;
 	END_IF
-	distep_WorkDosing:= 60;
+	distep_WorkDosing:= E_DosingSeqStep.FIRST_CYCLE_OK;
 ELSIF xMBRun_FirstCylce_Skip THEN
 	xMBRun_FirstCylce_Ok:= FALSE;
 	xMBRun_FirstCylce_Pax:= FALSE;
@@ -138,7 +138,7 @@ ELSIF xMBRun_FirstCylce_Skip THEN
 	machine.state.pushMoveBackDisable:= FALSE;
 	xMB_FirstCycle:= FALSE;
 	machine.center.fastStop ();
-	distep_WorkDosing:= 260;
+	distep_WorkDosing:= E_DosingSeqStep.SET_PACKAGE_DATA;
 ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (NOT machine.state.paxChangingMode)) OR machine.state.stoping OR machine.state.globalAlarm THEN
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;
@@ -148,7 +148,7 @@ ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (N
 	xMBRun_FirstCylce_Skip:= FALSE;	
 	R40061:= R40061 AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
-	distep_WorkDosing:= 500;	
+	distep_WorkDosing:= E_DosingSeqStep.ABORT;	
 ELSIF (NOT machine.state.readyForFilling) THEN
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;
@@ -158,15 +158,15 @@ ELSIF (NOT machine.state.readyForFilling) THEN
 	xMBRun_FirstCylce_Skip:= FALSE;	
 	R40061:= R40061 AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
-	distep_WorkDosing:= 500;		
+	distep_WorkDosing:= E_DosingSeqStep.ABORT;		
 END_IF
 
 (* ########################################### *)
-60:
-distep_WorkDosing:= 230;
+E_DosingSeqStep.FIRST_CYCLE_OK:
+distep_WorkDosing:= E_DosingSeqStep.START_FILLER;
 
 (* ########################################### *)
-230:
+E_DosingSeqStep.START_FILLER:
 IF (NOT machine.actOrderParam.trigEndBatch) AND (NOT machine.state.endProductionTankCancel) THEN
 	IF (ETH_PackMLToFl_FirstCarrierNr <> oldFirstCarrier) AND (ETH_PackMLToFl_FirstCarrierNr > 0) AND
 			(ETH_PackMLToFl_LastCarrierNr <> oldLastCarrier) AND (ETH_PackMLToFl_LastCarrierNr > 0) THEN
@@ -174,22 +174,22 @@ IF (NOT machine.actOrderParam.trigEndBatch) AND (NOT machine.state.endProduction
 		oldFirstCarrier:= ETH_PackMLToFl_FirstCarrierNr;
 		oldLastCarrier:= ETH_PackMLToFl_LastCarrierNr;
 		machine.state.dosingStarted:= FALSE;
-		distep_WorkDosing:= 240;
+		distep_WorkDosing:= E_DosingSeqStep.WAIT_FILLER_RUNNING;
 	ELSE
-		distep_WorkDosing:= 260;
+		distep_WorkDosing:= E_DosingSeqStep.SET_PACKAGE_DATA;
 	END_IF
 ELSIF machine.state.endProductionTankCancel THEN
-	distep_WorkDosing:= 260;
+	distep_WorkDosing:= E_DosingSeqStep.SET_PACKAGE_DATA;
 ELSIF (NOT machine.state.active) OR machine.state.globalAlarm THEN
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;
 	machine.state.doneDosing:= FALSE;	
-	distep_WorkDosing:= 500;	
+	distep_WorkDosing:= E_DosingSeqStep.ABORT;	
 END_IF
 
 
 (* ########################################### *)
-240:
+E_DosingSeqStep.WAIT_FILLER_RUNNING:
 IF machine.center.state.out OR machine.state.endProductionTankCancel THEN
 	machine.state.pushMoveBackDisable:= FALSE;
 END_IF
@@ -203,20 +203,21 @@ END_IF
 IF (NOT fillerMachine.fillerModule.state.runing) AND (NOT fillerMachine.fillerModule.state.done) AND (NOT machine.state.endProductionTankCancel) THEN
 	fillerMachine.fillerModule.drive.start ();	
 END_IF
+
 IF fillerMachine.fillerModule.state.runing OR machine.state.endProductionTankCancel THEN
 	machine.state.runningDosing:= TRUE;
-	distep_WorkDosing:= 250;
+	distep_WorkDosing:= E_DosingSeqStep.WAIT_FILLER_DONE;
 ELSIF fillerMachine.fillerModule.state.done THEN
-	distep_WorkDosing:= 250;
+	distep_WorkDosing:= E_DosingSeqStep.WAIT_FILLER_DONE;
 ELSIF (NOT machine.state.active) OR machine.state.globalAlarm THEN
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;
 	machine.state.doneDosing:= FALSE;	
-	distep_WorkDosing:= 500;	
+	distep_WorkDosing:= E_DosingSeqStep.ABORT;	
 END_IF
 
 (* ########################################### *)
-250:
+E_DosingSeqStep.WAIT_FILLER_DONE:
 IF machine.center.state.out OR machine.state.endProductionTankCancel THEN
 	machine.state.pushMoveBackDisable:= FALSE;
 END_IF
@@ -229,27 +230,27 @@ END_IF
 
 IF fillerMachine.fillerModule.state.done OR machine.state.endProductionTankCancel THEN
 	machine.state.firstCycle:= FALSE;
-	distep_WorkDosing:= 260;	
+	distep_WorkDosing:= E_DosingSeqStep.SET_PACKAGE_DATA;	
 ELSIF fillerMachine.fillerModule.state.error THEN
 	machine.state.runningDosing:= FALSE;
 	machine.state.doneDosing:= FALSE;	
 	machine.state.startDosing:= FALSE;
-	distep_WorkDosing:= 500;
+	distep_WorkDosing:= E_DosingSeqStep.ABORT;
 ELSIF (NOT machine.state.initializationStatus) THEN
 	fillerMachine.fillerModule.drive.stop ();
 	machine.state.runningDosing:= FALSE;
 	machine.state.doneDosing:= FALSE;	
-	distep_WorkDosing:= 500;	
+	distep_WorkDosing:= E_DosingSeqStep.ABORT;	
 ELSIF machine.state.initializationRunning THEN
 	fillerMachine.fillerModule.drive.stop ();
 	machine.state.runningDosing:= FALSE;
 	machine.state.doneDosing:= FALSE;	
 	machine.state.startDosing:= FALSE;
-	distep_WorkDosing:= 500;	
+	distep_WorkDosing:= E_DosingSeqStep.ABORT;	
 END_IF
 
 (* ########################################### *)
-260:
+E_DosingSeqStep.SET_PACKAGE_DATA:
 package.xPax:= TRUE;
 IF fillerMachine.fillerModule.state.noDosing THEN
 	machine.state.cycleCountAfterFinish:= machine.state.cycleCountAfterFinish + 1;
@@ -259,18 +260,18 @@ ELSE
 END_IF
 package.xCapped:= FALSE;
 package.xPackage:= TRUE;
-distep_WorkDosing:= 270;
+distep_WorkDosing:= E_DosingSeqStep.DOSING_DONE;
 
 (* ########################################### *)
-270:
+E_DosingSeqStep.DOSING_DONE:
 machine.state.runningDosing:= FALSE;
 machine.state.doneDosing:= TRUE;	
 machine.state.startDosing:= FALSE;
-distep_WorkDosing:= 280;
+distep_WorkDosing:= E_DosingSeqStep.DOSING_DONE_END;
 
 (* ################################################# *)
-280:
-distep_WorkDosing:= 10;
+E_DosingSeqStep.DOSING_DONE_END:
+distep_WorkDosing:= E_DosingSeqStep.WAIT_START_DOSING;
 
 
 
@@ -278,12 +279,12 @@ distep_WorkDosing:= 10;
 
 
 (* ########################################### *)
-500:
+E_DosingSeqStep.ABORT:
 fillerMachine.fillerModule.drive.init ();
-distep_WorkDosing:= 510;
+distep_WorkDosing:= E_DosingSeqStep.ABORT_MARK_PACKAGES;
 
 (* ########################################### *)
-510:
+E_DosingSeqStep.ABORT_MARK_PACKAGES:
 package.xPax:= TRUE;
 package.xFilled:= FALSE;
 package.xCapped:= FALSE;
@@ -291,10 +292,10 @@ package.xPackage:= TRUE;
 FOR ix:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.fillingPlate[ix]:= package;
 END_FOR
-distep_WorkDosing:= 520;
+distep_WorkDosing:= E_DosingSeqStep.ABORT_WAIT_ALARM_RESET;
 
 (* ########################################### *)
-520:
+E_DosingSeqStep.ABORT_WAIT_ALARM_RESET:
 IF (NOT machine.state.globalAlarm) THEN
 	fillerMachine.fillerModule.drive.init ();
 	xMBRun_FirstCylce_Ok:= FALSE;
@@ -303,7 +304,7 @@ IF (NOT machine.state.globalAlarm) THEN
 	R40061:= R40061 AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
 	
-	distep_WorkDosing:= 0;	
+	distep_WorkDosing:= E_DosingSeqStep.IDLE;	
 END_IF
 
 
