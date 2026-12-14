@@ -166,8 +166,7 @@ ELSIF (NOT fillerMachine.fillerModule.state.runing) AND (NOT machine.state.start
 	distep_Work_ALL:= 520;
 ELSIF fillerMachine.fillerModule.state.runing AND (NOT fillerMachine.fillerModule.state.tankLevel) AND (NOT machine.state.startDosing) THEN
 	distep_Work_ALL:= 520;
-ELSIF CHECK_POSITION(machine.MovePos_Nozzle.state.actPos, fillerMachine.fillerModule.param.NozzlesPos_Wait, 10, FALSE) AND
-		CHECK_POSITION(machine.MovePos_C1.state.actPos, fillerMachine.fillerModule.param.CentrPos_Wait, 10, FALSE) THEN
+ELSIF CHECK_POSITION(machine.MovePos_Nozzle.state.actPos, fillerMachine.fillerModule.param.NozzlesPos_Wait, 10, FALSE) THEN
 	distep_Work_ALL:= 520;	
 ELSIF machine.state.globalAlarm THEN
 	distep_Work_ALL:= 520;

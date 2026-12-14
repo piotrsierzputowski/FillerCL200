@@ -21,7 +21,7 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################# *)
-state.error:= state.err_AxisC OR state.err_AxisNozzle OR state.err_CentrClose OR state.err_Tray OR state.err_Barier OR 
+state.error:= state.err_AxisNozzle OR state.err_CentrClose OR state.err_Tray OR state.err_Barier OR 
 				state.err_DosingModule OR state.err_DosingCycle OR state.err_DryState;
   
 state.err_DosingModule	:= dosingModule.state.err_DosingModule;
@@ -29,7 +29,6 @@ state.err_DosingCycle	:= dosingModule.state.err_DosingCycle;
 state.err_DryState		:= dosingModule.state.err_DryState;
 
 (* ################################################################################################################# *)
-state.actPosC:= movePos_C1.state.actPos;
 
 state.actPosNozzle:= MovePos_Nozzle.state.actPos;
 

@@ -14,7 +14,7 @@ __DECLARATION__
 VAR_GLOBAL
 (* PARAMETRY *)
 xMBParam_WorkWithoutMES : BOOL;
-(* ############################################### *)
+
 (* ############################################### *)
 R40100		AT		%MW99:		WORD;
 xMBPar_FillerON				: BOOL;		(* Nalewarka ON/OFF *)
@@ -32,7 +32,7 @@ xMBPar_DosingON				: BOOL;	(* Dozowanie ON/OFF *)
 xMBPar_LeakErrON			: BOOL;
 xMBPar_LeakDetection		: BOOL;
 
-
+(* ###################################################################### *)
 R40101		AT		%MW100:	WORD;
 R40102		AT		%MW101:	WORD;
 R40103		AT		%MW102:	WORD;
@@ -98,8 +98,8 @@ wMB_OpoznienieStartuCentr		AT %MW124 : WORD;
 (* ###################################################################### *)
 wMB_Viscosity					AT %MW125 : WORD;
 
-
-(* ###################################################################### *)
+//wMB_Start_Imp_Azot				AT %MW126 : WORD;
+//wMB_Stop_Imp_Azot				AT %MW127 : WORD;
 
 wMB_Filler1_Mode				AT %MW126 : WORD;
 wMB_Filler2_Mode				AT %MW127 : WORD;
@@ -188,9 +188,9 @@ wMB_OpPodnWylewekPrzedCyklem		AT %MW155 : WORD;
 g_TIME_OpPodnWylewekPrzedCyklem				:TIME;
 wMB_RefillmaxTimeWork				AT %MW157 : WORD;
 
-(* ###################################################################### *)
-(* ###################################################################### *)
-(* Kontrola opakowania w PAX'ie *)
+
+
+
 
 (* ###################################################################### *)
 (* ###################################################################### *)
@@ -200,11 +200,11 @@ R40167		AT		%MW166:	WORD;
 R40168		AT		%MW167:	WORD;
 wMB_StartSepKontr						AT %MW165 : WORD;
 wMB_StopSepKontr						AT %MW166 : WORD;
-wMB_CzasWyjsciaSepKontr				AT %MW167 : WORD;
+wMB_CzasWyjsciaSepKontr					AT %MW167 : WORD;
 
-g_TIME_StartSepKontr				:TIME;
-g_TIME_StopSepKontr				:TIME;
-g_TIME_CzasWyjsciaSepKontr		:TIME;
+g_TIME_StartSepKontr				: TIME;
+g_TIME_StopSepKontr					: TIME;
+g_TIME_CzasWyjsciaSepKontr			: TIME;
 
 (* ###################################################################### *)
 (* ###################################################################### *)
@@ -238,7 +238,7 @@ xMBPar_Suchobieg_Oddzielny		(*AT %MX170.11*) : BOOL;
 xMBPar_OvrStopZakr				(*AT %MX170.13*) : BOOL;
 xMBPar_KontrCentrClose			(*AT %MX170.14*) : BOOL;
 xMBPar_Suchobieg_ON				(*AT %MX170.15*) : BOOL;
-xMBPar_NozzleCleaningBy8		(*AT %MX170.6*)	: BOOL;
+xMBPar_NozzleCleaningBy8			(*AT %MX170.6*)	: BOOL;
 
 
 
@@ -384,19 +384,11 @@ R40222		AT		%MW221:	WORD;
 R40223		AT		%MW222:	WORD;
 
 
-wMB_CENTR_Poz_Oczekiwania			AT %MW209 : WORD;			(* Oczekiwanie na opakowania *)
-wMB_CENTR_Poz_Chwytania				AT %MW210 : WORD;			(* Chwytanie opakowan *)
 wMB_Op_WYL_CENTR_mm					AT %MW211 : WORD;			(* Opoznienie wylewek do centrowników  w mm *)
 wMB_Op_WYL_CENTR						AT %MW212 : WORD;			(* Opoznienie wylewek do centrowników  w s *)
 wMB_Op_Powrotu_CENTR					AT %MW213 : WORD;			(* Opoznienie powrotu centrowników *)
 
-wMB_CENTR_Acc_Up 					AT %MW214 : WORD;
-wMB_CENTR_Dcc_Up 					AT %MW215 : WORD;
-wMB_CENTR_Acc_Down 					AT %MW216 : WORD;
-wMB_CENTR_Dcc_Down					AT %MW217 : WORD;
 
-wMB_CENTR_Speed_Opuszczanie			AT %MW218 : WORD;
-wMB_CENTR_Speed_Podnoszenie			AT %MW219 : WORD;
 
 wMB_DIST_MECH_WYL_CENTR				AT %MW220 : WORD;
 wMB_MIN_SAFETY_DIST_WYL_CENTR		AT %MW221 : WORD;
@@ -874,8 +866,8 @@ wMB_ServoPush_SpeedFilling			AT %MW416 : WORD;
 wMB_ServoPush_SpeedWait			AT %MW417 : WORD;
 wMB_ServoPush_Acc				AT %MW418 : WORD;
 wMB_ServoPush_Dcc				AT %MW419 : WORD;
-wMB_ServoPush_PosWait			AT %MW420 : WORD;
-wMB_ServoPush_PosFilling		AT %MW421 : WORD;			
+wMB_ServoPush_PosWait				AT %MW420 : WORD;
+wMB_ServoPush_PosFilling			AT %MW421 : WORD;			
 wMB_ServoPush_DelayFwd			AT %MW422 : WORD;
 
 
@@ -1162,7 +1154,7 @@ xMBRun_MoveTargetPos_OutVerifCam	: BOOL;
 xMBRun_MoveTargetPos_RotatorCam		: BOOL;
 
 xMBRun_MoveCleaningPos_FillerCentr	: BOOL;
-(* ########################################################## *)
+
 
 (* ########################################################## *)
 R40493		AT		%MW492:	WORD;
@@ -1238,8 +1230,8 @@ R40920		AT		%MW919:	WORD;
 
 wMB_BottlesMainCounter						AT %MW919 : WORD;
 
-
 (* ###################################################################### *)
+(* ########################################################## *)
 R40930		AT		%MW929:	WORD;
 
 xMB_Par_AutoCalcMode						: BOOL;
@@ -1336,7 +1328,7 @@ wMB_Burkert29Setpoint		AT		%MW3328:	INT;
 wMB_Burkert30Setpoint		AT		%MW3329:	INT;
 wMB_Burkert31Setpoint		AT		%MW3330:	INT;
 wMB_Burkert32Setpoint		AT		%MW3331:	INT;
-(* ###################################################################### *)
+
 
 (* ###################################################################### *)
 END_VAR

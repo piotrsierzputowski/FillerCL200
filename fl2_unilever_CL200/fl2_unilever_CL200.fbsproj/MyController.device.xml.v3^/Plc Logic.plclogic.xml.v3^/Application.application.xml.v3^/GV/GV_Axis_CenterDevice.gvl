@@ -12,40 +12,7 @@ __METADATA__
 }
 __DECLARATION__
 VAR_GLOBAL
-(* ############################################################ *)	
-(*  Os C - centrownik  *)
 (* ############################################################ *)
-MC_PWR_C1				: PLCO.MC_Power;
-MC_STOP_C1				: PLCO.MC_Stop;
-MC_Reset_C1				: PLCO.MC_Reset;
-
-MC_MoveABS_C1			: PLCO.MC_MoveAbsolute;
-
-(* ############################################################ *)
-xReset_C1				: BOOL;
-xStop_C1				: BOOL;
-
-(* ############################################################ *)
-wActual_Pos_C12			: INT;
-
-
-
-(* ############################################################ *)
-rV_Y12_Home_C1			: REAL:= 200;
-
-rACC_Up_C12				: REAL:= 50000;
-rDCC_Up_C12				: REAL:= 50000;
-rACC_Down_C12			: REAL:= 50000;
-rDCC_Down_C12			: REAL:= 50000;
-
-rVel_Up_C12				: REAL:= 300;
-rVel_Down_C12			: REAL:= 300;
-
-rVMan_C12				: REAL:= 500;
-
-(* ############################################################ *)
-xCw_Centr				: BOOL;
-xCcw_Centr				: BOOL;
 
 xFillerCentr_Up			: BOOL;
 xFillerCentr_Down		: BOOL;
@@ -78,13 +45,6 @@ xCapperCentrR_Down		: BOOL;
 xOutVerifCam_Up			: BOOL;
 xOutVerifCam_Down		: BOOL;
 
-
-(* ############################################################ *)
-xComOk_C1				: BOOL; // Indicates if the communication is OK. If drive is set to optional, xComOk = TRUE if WorkingState = Real. Works only if diSercosStat is connected.
-diDiagCode_C1			: DINT; // Reflects the diagnosis code of the device.
-
-(* ############################################################ *)
-diSercosStat_C1			: BOOL;
 
 (* ############################################################ *)
 

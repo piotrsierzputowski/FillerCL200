@@ -13,7 +13,7 @@ __METADATA__
 __DECLARATION__
 VAR_GLOBAL
 (* MODBUS *)
-(* ######################################################################################### *)
+	
 (* ######################################################################################### *)
 	R40001		AT 		%MW0:WORD;
 	xMB_PRACA					 	 	(*AT  %MX0.0*) : BOOL;
@@ -46,7 +46,7 @@ VAR_GLOBAL
 	xMB_PressureNotOk						: BOOL;
 	xMB_StopTankEmptying					: BOOL;
 	xMB_LineControlPurgeNotReady			: BOOL;
-
+	
 	
 (* ######################################################################################### *)
 	R40007 		AT 		%MW6:WORD;
@@ -227,13 +227,13 @@ VAR_GLOBAL
 	xMBHoldUp_TankLowLevel			: BOOL;
 	xMBHoldUp_TankPressureOutRange	: BOOL;
 	
+	
 
-(* ######################################################################################### *)
 (* ######################################################################################### *)
 	R40023					AT	%MW22:WORD;
 	xMBEndProd							(*AT  %MX22.0*) : BOOL;
 	xMB_StartProduction								: BOOL;
-
+	
 		
 	R40024					AT	%MW23:WORD;
 	xMB_EZ_Doz1						(*AT  %MX23.0*) : BOOL;
@@ -287,7 +287,6 @@ VAR_GLOBAL
 	g_W_Act_Pos_TRN		AT	%MW29:WORD;
 	g_W_Act_Pos_WYL		AT	%MW30:WORD;
 	g_W_Act_Pos_POMPA	AT	%MW31:WORD;
-	g_W_Act_Pos_CENTR	AT	%MW32:WORD;
 
 (* ######################################################################################### *)
 	R40034  				      AT	%MW33:WORD;
@@ -439,7 +438,7 @@ wMB_ConcentrationValue					AT	%MW1228:WORD;
 	R41233					AT	%MW1232:WORD;
 	
 	xMB_EZ_NozzleSealingCleanValve		: BOOL;	//1233.8
-
+	
 	xMB_Density				AT %MW1233 : WORD;
 
 (* ######################################################################################### *)
@@ -456,16 +455,16 @@ wMB_ConcentrationValue					AT	%MW1228:WORD;
 	
 	wMB_IN0 							AT %MW1235 : WORD;  (*PLC*)
 	wMB_IN1								AT %MW1236 : WORD;  (*STB_IN1*)
-	
-	
-	
+	//wMB_IN2								AT %MW1238 : WORD;  (*STB_IN1*)
+
+(* ######################################################################################### *)
 	R41238					AT	%MW1237:WORD;
 	xMB_PackMLGLmodeState		AT	%MW1237:WORD;
 	
 (* ######################################################################################### *)
 	R41239					AT	%MW1238:WORD;
 	xMB_RotatorPackMLmodeState		AT	%MW1238:WORD;
-(* ######################################################################################### *)
+	
 	
 (* ######################################################################################### *)
 	R41240					AT	%MW1239:WORD;
@@ -558,7 +557,7 @@ wMB_Burkert30ActPos					AT	%MW1279:WORD;
 wMB_Burkert31ActPos					AT	%MW1280:WORD;
 wMB_Burkert32ActPos					AT	%MW1281:WORD;
 wMB_BurkertAllActPos				AT	%MW1282:WORD;
-
+	
 (* ######################################################################################### *)
 R41301					AT	%MW1300:WORD;
 wMB_AvgFlowNozzle1				AT	%MW1300:WORD;

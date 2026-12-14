@@ -70,9 +70,8 @@ TYPE E_ManInitStep :
 	N1_MOVE_HOME_POS_2_INIT  := 1500,  // N1 to home position: init
 	N1_MOVE_HOME_POS_2       := 1510,  // N1 to home position
 	N1_AT_HOME_POS_2         := 1520,  // N1 at home position
-	C1_MOVE_WAIT_INIT        := 1600,  // C1 to wait position: init
-	C1_MOVE_WAIT             := 1610,  // C1 to wait position
-	C1_AT_WAIT               := 1620,  // C1 at wait position
+	CHECK_TRAY_2             := 1600,  // check tray in position (replaces C1 axis steps, FIL-44)
+	CENTR_PSE_TIMER_RESET    := 1620,  // reset centring PSE timer
 	CENTR_PSE_MOVE_WORK      := 1700,  // centring PSE to work position (via FL1)
 	CENTR_PSE_WAIT_WORK      := 1710,  // wait for centring PSE at work position
 	CENTR_PSE_WORK_DONE      := 1720,  // centring PSE at work position

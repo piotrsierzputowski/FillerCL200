@@ -97,8 +97,6 @@ ELSIF machine.state.globalAlarm THEN
 	machine.MovePos_P1.drive.init ();
 	distep_ManMovePush:= 1000;
 ELSIF xMBStop_PushPosIn OR xMBStop_PushPosOut THEN
-	machine.MovePos_C1.drive.stopMove ();
-	machine.MovePos_C1.drive.init ();
 	distep_ManMovePush:= 1000;
 ELSIF (NOT machine.state.initializationStatus) THEN
 	distep_ManMovePush:= 1000;

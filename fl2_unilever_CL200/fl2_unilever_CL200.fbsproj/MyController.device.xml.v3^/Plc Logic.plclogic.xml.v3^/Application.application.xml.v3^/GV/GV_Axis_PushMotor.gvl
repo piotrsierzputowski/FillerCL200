@@ -15,7 +15,6 @@ VAR_GLOBAL
 (* ############################################################ *)	
 (*  Os F1 - caps feeder *)
 (* ############################################################ *)
-MC_PWR_P1				: PLCO.MC_Power;
 MC_STOP_P1				: PLCO.MC_Stop;
 MC_Halt_P1				: PLCO.MC_Halt;
 MC_Reset_P1				: PLCO.MC_Reset;

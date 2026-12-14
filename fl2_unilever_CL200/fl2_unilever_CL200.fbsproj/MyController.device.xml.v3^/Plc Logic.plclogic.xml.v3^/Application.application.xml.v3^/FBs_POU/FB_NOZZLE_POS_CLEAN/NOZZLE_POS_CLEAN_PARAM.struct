@@ -18,15 +18,11 @@ STRUCT
 	delayNozzlesUpAfterFirstDose: REAL;
 	delayNozzlesUpAfterDosin	: REAL;
 	
-	CentrPos_Clean	 			: REAL;
-	CentrPos_Norm	 			: REAL;
 	NozzlesPos_Clean			: REAL;
 	NozzlesPos_Norm				: REAL;
 	NozzlesP1Pos_Clean			: REAL;
 	NozzlesP1Pos_Norm			: REAL;
 	
-	CentrDownSpeed				: REAL;
-	CentrUpSpeed				: REAL;
 	
 	NozzlesDownSpeed			: REAL;
 	NozzlesUpSpeed				: REAL;

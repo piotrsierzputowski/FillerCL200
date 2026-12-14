@@ -253,10 +253,6 @@ fillerMachine.fillerModule.param.delayNozzlesDown					:= WORD_TO_REAL (wMB_Op_WY
 fillerMachine.fillerModule.param.delayNozzlesUpAfterFirstDose		:= WORD_TO_REAL (wMB_OpPodnWylewekPrzedCyklem)/ 100;
 fillerMachine.fillerModule.param.delayNozzlesUpAfterDosin			:= WORD_TO_REAL (wMB_OpPodnWylewek)/ 100;
 
-fillerMachine.fillerModule.param.CentrPos_Wait					:= WORD_TO_REAL (wMB_CENTR_Poz_Oczekiwania);
-fillerMachine.fillerModule.param.CentrPos_Dosing					:= WORD_TO_REAL (wMB_CENTR_Poz_Chwytania);
-fillerMachine.fillerModule.param.CentrDownSpeed					:= WORD_TO_REAL (wMB_CENTR_Speed_Opuszczanie);
-fillerMachine.fillerModule.param.CentrUpSpeed						:= WORD_TO_REAL (wMB_CENTR_Speed_Podnoszenie);
 
 
 fillerMachine.fillerModule.param.NozzlesPos_Wait					:= WORD_TO_REAL (wMB_NozzleMinPos);
@@ -287,7 +283,6 @@ fillerMachine.fillerModule.drive (
 	stopping:= machine.state.stoping,
 	centerOnlyCheck:= (*ETH_EndProduction_PaxFeeder.endProdActive OR*) machine.state.startProduction,
  	param:= fillerMachine.fillerModule.param, 
-	movePos_C1:= machine.MovePos_C1, 
 	MovePos_Nozzle:= machine.MovePos_Nozzle, 
 	tray:= machine.tray, 
 	center:= machine.center,
@@ -304,9 +299,6 @@ fillerMachine.fillerModule.drive (
 	state=> fillerMachine.fillerModule.state);
 
 IF fillerMachine.fillerModule.state.error THEN
-	IF fillerMachine.fillerModule.state.err_AxisC THEN
-		xMBErr_Centr:= TRUE;
-	END_IF
 	IF fillerMachine.fillerModule.state.err_AxisNozzle THEN
 		xMBErr_NozzleAxis:= TRUE;
 	END_IF

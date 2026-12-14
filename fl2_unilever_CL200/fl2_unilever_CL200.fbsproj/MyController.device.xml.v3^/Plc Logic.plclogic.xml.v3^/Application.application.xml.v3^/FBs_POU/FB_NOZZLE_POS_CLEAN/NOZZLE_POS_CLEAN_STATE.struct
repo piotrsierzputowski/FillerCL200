@@ -21,12 +21,11 @@ STRUCT
 	cleaningPosition: BOOL;
 	
 	error			: BOOL;
-	err_AxisC		: BOOL;
+	err_AxisP1		: BOOL;
 	err_AxisNozzle	: BOOL;
 	err_Tray		: BOOL;
 	err_Barier		: BOOL;
 	
-	actPosC			: REAL;
 	actVelC			: REAL;
 	actPosNozzle	: REAL;
 	actVelNozzle	: REAL;

@@ -124,10 +124,6 @@ rACC_Down_Nozzle				:= WORD_TO_REAL(wMB_Nozzle_Acc_Down);
 rDCC_Down_Nozzle				:= WORD_TO_REAL(wMB_Nozzle_Dcc_Down);
 
 (* ###################################################################### *)
-rACC_Up_C12						:= WORD_TO_REAL(wMB_CENTR_Acc_Up);
-rDCC_Up_C12						:= WORD_TO_REAL(wMB_CENTR_Dcc_Up);
-rACC_Down_C12					:= WORD_TO_REAL(wMB_CENTR_Acc_Down);
-rDCC_Down_C12					:= WORD_TO_REAL(wMB_CENTR_Dcc_Down);
 
 (* ###################################################################### *)
 rACC_P							:= WORD_TO_REAL(wMB_ServoPush_Acc) * 100;

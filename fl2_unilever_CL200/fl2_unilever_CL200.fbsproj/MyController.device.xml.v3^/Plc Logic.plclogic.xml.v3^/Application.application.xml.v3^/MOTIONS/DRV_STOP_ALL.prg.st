@@ -51,19 +51,17 @@ distep_DRV_Stop:= 200;
 (* ############################################################ *)
 200:
 xStop_N1:= TRUE;
-xStop_C1:= TRUE;
 distep_DRV_Stop:= 210;
 
 (* ############################################################ *)
 210:
-IF (NOT xStop_N1) AND (NOT xStop_C1) THEN
+IF (NOT xStop_N1) THEN
 	distep_DRV_Stop:= 300;
 END_IF
 
 (* ############################################################ *)
 300:
-IF  (N1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.Standstill) AND
-	 (C1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.Standstill) THEN
+IF  (N1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.Standstill) THEN
 	distep_DRV_Stop:= 500;
 ELSE
 	distep_DRV_Stop:= 400;
@@ -74,13 +72,12 @@ END_IF
 400:
 (* Reset napedow *)
 xReset_N1:= TRUE;
-xReset_C1:= TRUE;
 xReset_P1:= TRUE;
 distep_DRV_Stop:= 410;
 
 (* ############################################################ *)
 410:
-IF (NOT xReset_N1) AND (NOT xReset_C1) AND (NOT xReset_P1) THEN
+IF (NOT xReset_N1) AND (NOT xReset_P1) THEN
 	distep_DRV_Stop:= 420;
 END_IF
 

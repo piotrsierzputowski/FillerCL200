@@ -32,7 +32,6 @@ VAR_INPUT
 	param						: FILLER_PARAM;
 END_VAR
 VAR_IN_OUT
-	movePos_C1					: MOVE_POS;
 	movePos_Nozzle				: MOVE_POS;
 	tray						: FB_ACTUATOR;
 	center						: FB_ACTUATOR;
@@ -144,14 +143,12 @@ END_IF
 (* ################################################# *)
 E_FillerStep.CHECK_START_POS:
 vN_ManifoldValve.fastStart();
-movePos_C1.drive.init ();
 movePos_Nozzle.drive.init ();
-IF CHECK_POSITION(movePos_C1.state.actPos, param.CentrPos_Wait, 10, FALSE) AND
-	CHECK_POSITION(movePos_Nozzle.state.actPos, param.NozzlesPos_Wait, 10, FALSE) AND
-		vN_ManifoldValve.state.outOK THEN
+IF CHECK_POSITION(movePos_Nozzle.state.actPos, param.NozzlesPos_Wait, 10, FALSE) AND
+	vN_ManifoldValve.state.outOK THEN
 	distep_FB_Filler:= E_FillerStep.PREPARE;
 ELSE
-	distep_FB_Filler:= E_FillerStep.HOME_C1_MOVE;
+	distep_FB_Filler:= E_FillerStep.HOME_NOZZLES_MOVE;
 END_IF
 
 
@@ -206,7 +203,7 @@ TON_DelayNozzlesUpAfterDosing (IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_DelayCentrDown.Q) AND (NOT TON_CheckCentrClose.Q) AND (NOT TON_KeepCheckCentrClose.Q) AND (NOT TON_DelayNozzlesDown.Q) AND 
 	(NOT TON_DelayNozzlesUpAfterFirstDose.Q) AND (NOT TON_DelayNozzlesUpAfterDosing.Q) THEN
 	IF (param.delayCentrDown = 0) THEN
-		distep_FB_Filler:= E_FillerStep.C1_MOVE_DOSING_POS;
+		distep_FB_Filler:= E_FillerStep.CHECK_BARRIER_DOWN;
 	ELSE
 		distep_FB_Filler:= E_FillerStep.CENTR_DOWN_DELAY;	
 	END_IF
@@ -216,39 +213,17 @@ END_IF
 E_FillerStep.CENTR_DOWN_DELAY:
 TON_DelayCentrDown(IN:= TRUE, PT:= timDelayCentrDown, Q=> , ET=> );
 IF TON_DelayCentrDown.Q THEN
-	distep_FB_Filler:= E_FillerStep.C1_MOVE_DOSING_POS;	
+	distep_FB_Filler:= E_FillerStep.CHECK_BARRIER_DOWN;	
 END_IF
 
 (* ################################################# *)
-E_FillerStep.C1_MOVE_DOSING_POS:
-MovePos_C1.param.target:= param.CentrPos_Dosing;
-MovePos_C1.param.speed:=  param.CentrDownSpeed;
-IF CHECK_POSITION(movePos_C1.state.actPos, param.CentrPos_Dosing, 10, FALSE) THEN
+E_FillerStep.CHECK_BARRIER_DOWN:
+IF barierSensor THEN
 	distep_FB_Filler:= E_FillerStep.CENTR_CLOSE;
-ELSE
-	IF barierSensor THEN
-		movePos_C1.drive.startMove ();
-		distep_FB_Filler:= E_FillerStep.C1_WAIT_DOSING_POS;
-	ELSE 
-		state.err_Barier:= TRUE;	
-	END_IF
+ELSE 
+	state.err_Barier:= TRUE;	
 END_IF
 
-
-(* ################################################# *)
-E_FillerStep.C1_WAIT_DOSING_POS:
-IF movePos_C1.state.done THEN
-	movePos_C1.drive.init ();
-	distep_FB_Filler:= E_FillerStep.CENTR_CLOSE;
-ELSIF MovePos_C1.state.error THEN
-	movePos_C1.drive.init ();
-	state.err_AxisC:= TRUE;
-	distep_FB_Filler:= E_FillerStep.STOP;
-ELSIF (NOT barierSensor) THEN
-	movePos_C1.drive.stopMove ();
-	state.err_Barier:= TRUE;
-	distep_FB_Filler:= E_FillerStep.STOP;
-END_IF
 
 (* ################################################# *)
 E_FillerStep.CENTR_CLOSE:
@@ -602,20 +577,13 @@ distep_FB_Filler:= E_FillerStep.CENTR_WAIT_OPEN;
 E_FillerStep.CENTR_WAIT_OPEN:
 center.fastStop ();
 IF (NOT center.state.out) THEN
-	distep_FB_Filler:= E_FillerStep.C1_MOVE_WAIT_POS;	
+	distep_FB_Filler:= E_FillerStep.CHECK_TRAY_BARRIER_UP;	
 END_IF
 
 (* ################################################# *)
-E_FillerStep.C1_MOVE_WAIT_POS:
-MovePos_C1.param.target:= param.CentrPos_Wait;
-MovePos_C1.param.speed:=  param.CentrUpSpeed;
+E_FillerStep.CHECK_TRAY_BARRIER_UP:
 IF (tray.state.inOK OR trayInSensor) AND barierSensor THEN
-	IF CHECK_POSITION(movePos_C1.state.actPos, param.CentrPos_Wait, 10, FALSE) THEN
-		distep_FB_Filler:= E_FillerStep.NOZZLES_FINAL_WAIT_POS;
-	ELSE
-		movePos_C1.drive.startMove ();
-		distep_FB_Filler:= E_FillerStep.C1_WAIT_WAIT_POS;
-	END_IF
+	distep_FB_Filler:= E_FillerStep.NOZZLES_FINAL_WAIT_POS;
 ELSIF (NOT 	tray.state.inOK) AND (NOT trayInSensor) THEN
 	state.err_Tray:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
@@ -624,25 +592,6 @@ ELSIF (NOT barierSensor) THEN
 	distep_FB_Filler:= E_FillerStep.STOP;
 END_IF
 
-
-(* ################################################# *)
-E_FillerStep.C1_WAIT_WAIT_POS:
-IF movePos_C1.state.done THEN
-	movePos_C1.drive.init ();
-	distep_FB_Filler:= E_FillerStep.NOZZLES_FINAL_WAIT_POS;
-ELSIF MovePos_C1.state.error THEN
-	movePos_C1.drive.init ();
-	state.err_AxisC:= TRUE;
-	distep_FB_Filler:= E_FillerStep.STOP;
-ELSIF (NOT tray.state.inOK) AND (NOT trayInSensor) THEN
-	movePos_C1.drive.stopMove ();
-	state.err_Tray:= TRUE;
-	distep_FB_Filler:= E_FillerStep.STOP;
-ELSIF (NOT barierSensor) THEN
-	movePos_C1.drive.stopMove ();
-	state.err_Barier:= TRUE;
-	distep_FB_Filler:= E_FillerStep.STOP;
-END_IF
 
 (* ################################################# *)
 E_FillerStep.NOZZLES_FINAL_WAIT_POS:
@@ -690,8 +639,7 @@ END_IF
 
 (* ################################################# *)
 E_FillerStep.RELEASE_TRAY:
-IF CHECK_POSITION(movePos_C1.state.actPos, param.CentrPos_Wait, 10, FALSE) AND
-	CHECK_POSITION(movePos_Nozzle.state.actPos, param.NozzlesPos_Wait, 10, FALSE) THEN
+IF CHECK_POSITION(movePos_Nozzle.state.actPos, param.NozzlesPos_Wait, 10, FALSE) THEN
 	state.done:= TRUE;
 	state.doneCycle:= TRUE;
 	tray.start ();
@@ -755,7 +703,6 @@ distep_FB_Filler:= E_FillerStep.IDLE;
 E_FillerStep.DOSING_ERROR:
 // dosing error
 state.nozzleOnDownPos	:= FALSE;
-movePos_C1.drive.stopMove ();
 movePos_Nozzle.drive.stopMove ();
 distep_FB_Filler:= E_FillerStep.DOSING_ERROR_END;
 
@@ -764,38 +711,6 @@ E_FillerStep.DOSING_ERROR_END:
 distep_FB_Filler:= E_FillerStep.STOP;
 
 (* #################################################################################### *)
-(* ################################################# *)
-E_FillerStep.HOME_C1_MOVE:
-movePos_C1.param.target:= param.CentrPos_Wait;
-movePos_C1.param.speed:=  param.CentrDownSpeed/2;
-IF CHECK_POSITION(movePos_C1.state.actPos, param.CentrPos_Wait, 10, FALSE) THEN
-	distep_FB_Filler:= E_FillerStep.HOME_NOZZLES_MOVE;
-ELSE
-	IF barierSensor THEN
-		movePos_C1.drive.startMove ();
-		distep_FB_Filler:= E_FillerStep.HOME_C1_WAIT;
-	ELSIF (NOT 	barierSensor) THEN
-		state.err_Barier:= TRUE;
-		distep_FB_Filler:= E_FillerStep.STOP;
-	END_IF
-END_IF
-
-
-(* ################################################# *)
-E_FillerStep.HOME_C1_WAIT:
-IF movePos_C1.state.done THEN
-	movePos_C1.drive.init ();
-	distep_FB_Filler:= E_FillerStep.HOME_NOZZLES_MOVE;
-ELSIF MovePos_C1.state.error THEN
-	movePos_C1.drive.init ();
-	state.err_AxisC:= TRUE;
-	distep_FB_Filler:= E_FillerStep.STOP;
-ELSIF (NOT barierSensor) THEN
-	movePos_C1.drive.stopMove ();
-	state.err_Barier:= TRUE;
-	distep_FB_Filler:= E_FillerStep.STOP;
-END_IF
-
 (* ################################################# *)
 E_FillerStep.HOME_NOZZLES_MOVE:
 // zjazd wylewek

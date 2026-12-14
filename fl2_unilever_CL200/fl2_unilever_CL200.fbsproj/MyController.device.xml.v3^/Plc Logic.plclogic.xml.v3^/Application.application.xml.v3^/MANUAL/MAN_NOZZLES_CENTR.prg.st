@@ -63,26 +63,4 @@ END_IF
 
 
 (* ###################################################################################################################### *)
-IF xMBRun_Go_Step_CentrUp THEN
-	xMBRun_Go_Step_CentrUp:= FALSE;
-	xCw_Centr:= TRUE;
-	R40079:= R40079 AND ( 2#1110_1111_1111_1111);
-END_IF
-IF xMBStop_Go_Step_CentrUp THEN
-	xMBStop_Go_Step_CentrUp:= FALSE;
-	xCw_Centr:= FALSE;
-	R40080:= R40080 AND ( 2#1110_1111_1111_1111);
-END_IF
-
-IF xMBRun_Go_Step_CentrDown THEN
-	xMBRun_Go_Step_CentrDown:= FALSE;
-	xCcw_Centr:= TRUE;
-	R40079:= R40079 AND ( 2#1101_1111_1111_1111);
-END_IF
-IF xMBStop_Go_Step_CentrDown THEN
-	xMBStop_Go_Step_CentrDown:= FALSE;
-	xCcw_Centr:= FALSE;
-	R40080:= R40080 AND ( 2#1101_1111_1111_1111);
-END_IF
-
 (* ###################################################################################################################### *)

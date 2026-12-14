@@ -31,12 +31,10 @@ CASE distep_CheckConnection OF
 	
 0:
 IF (P1_Axis.SercosDiagnostics.ConnectionState =  S3M.ET_SlaveCommunicationState.NoCommunication) OR 
-	( N1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoCommunication) OR 
-		(C1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoCommunication) THEN
+	( N1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoCommunication) THEN
 	distep_CheckConnection:= 10;
 ELSIF (P1_Axis.SercosDiagnostics.ConnectionState =  S3M.ET_SlaveCommunicationState.NoData) OR 	
-	( N1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoData) OR 
-		(C1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoData) THEN
+	( N1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoData) THEN
 	distep_CheckConnection:= 10;
 END_IF
 
@@ -76,14 +74,6 @@ machine.axis_N1_PwrON.drive(
 	ifAxisDevice:= N1_Axis, 
 	state=> machine.axis_N1_PwrON.state);
 
-(* ###################################################################################################################### *)
-machine.axis_C1_PwrON.drive(
-	enable:= machine.state.emergencyDelayed, 
-	connectionState:= C1_Axis.SercosDiagnostics.ConnectionState, 
-	param:= machine.axis_C1_PwrON.param, 
-	ifAxisDevice:= C1_Axis, 
-	state=> machine.axis_C1_PwrON.state);
-	
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

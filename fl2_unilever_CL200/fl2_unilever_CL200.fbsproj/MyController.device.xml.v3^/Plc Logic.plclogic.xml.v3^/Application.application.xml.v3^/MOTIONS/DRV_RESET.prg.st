@@ -41,7 +41,6 @@ END_IF
 (* ############################################################ *)
 5:
 xReset_N1:= FALSE;
-xReset_C1:= FALSE;
 distep_DRV_Reset:= 10;
 
 (* ############################################################ *)
@@ -58,11 +57,7 @@ TON_WaitForRST_ALL(IN:= TRUE, PT:=T#5S , Q=> , ET=> );
 IF (N1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) AND (NOT xReset_N1)  THEN
 	xReset_N1:= TRUE;
 END_IF 
-IF (C1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) AND (NOT xReset_C1)  THEN
-	xReset_C1:= TRUE;
-END_IF 
-IF (N1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.Standstill) AND
-	(C1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.Standstill) THEN
+IF (N1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.Standstill) THEN
 	TON_WaitForRST_ALL(IN:= FALSE, PT:= , Q=> , ET=> );
 	distep_DRV_Reset:= 30;
 ELSIF TON_WaitForRST_ALL.Q THEN

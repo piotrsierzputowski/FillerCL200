@@ -16,7 +16,6 @@ METHOD clr_error
 VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
-state.err_AxisC			:= FALSE;
 state.err_AxisNozzle	:= FALSE;
 state.err_CentrClose	:= FALSE;
 state.err_Tray			:= FALSE;

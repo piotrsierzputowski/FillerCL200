@@ -51,10 +51,6 @@ END_IF
 
 machine.nozzlePosCleaning.param.delayCentrDown		:= 0.0;
 machine.nozzlePosCleaning.param.delayNozzlesDown	:= 0.0;
-machine.nozzlePosCleaning.param.CentrDownSpeed		:= 1000.0;
-machine.nozzlePosCleaning.param.CentrUpSpeed		:= 1000.0;
-machine.nozzlePosCleaning.param.CentrPos_Clean		:= 1520.0;
-machine.nozzlePosCleaning.param.CentrPos_Norm		:= 330.0;
 machine.nozzlePosCleaning.param.NozzlesDownSpeed	:= 500.0;
 machine.nozzlePosCleaning.param.NozzlesUpSpeed		:= 1000.0;
 machine.nozzlePosCleaning.param.NozzlesPos_Clean	:= machine.config.nozzlesPos_Clean;
@@ -71,7 +67,6 @@ machine.nozzlePosCleaning.drive(
 	barierSensor:= xNozzleBarierOK, 
 	initStatus:= machine.state.initializationStatus, 
 	param:= machine.nozzlePosCleaning.param, 
-	movePos_C1:= machine.MovePos_C1, 
 	movePos_Nozzle:= machine.MovePos_Nozzle, 
 	movePos_P1 := machine.MovePos_P1,
 	tray:= machine.tray, 
@@ -81,7 +76,7 @@ machine.nozzlePosCleaning.drive(
 	state=> machine.nozzlePosCleaning.state);
 
 IF machine.nozzlePosCleaning.state.error THEN
-	IF machine.nozzlePosCleaning.state.err_AxisC THEN
+	IF machine.nozzlePosCleaning.state.err_AxisP1 THEN
 		xMBErr_Centr:= TRUE;
 	END_IF
 	IF machine.nozzlePosCleaning.state.err_AxisNozzle THEN
