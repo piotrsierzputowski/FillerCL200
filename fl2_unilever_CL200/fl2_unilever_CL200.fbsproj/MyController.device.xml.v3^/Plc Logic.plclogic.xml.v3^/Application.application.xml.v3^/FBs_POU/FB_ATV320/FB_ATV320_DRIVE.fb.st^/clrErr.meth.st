@@ -19,7 +19,6 @@ __IMPLEMENTATION__
 CASE diStep OF
 	0:
 		xAuxReset := TRUE; 
-		//xCanNodeReset := NOT q_stState.can_OK; 
 		q_stState.errTorque:= FALSE;
 		q_stState.errAxis:= FALSE;
 		q_xAlarm := FALSE;

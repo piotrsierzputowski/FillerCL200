@@ -25,8 +25,6 @@ xIn_InputPaxSensor		: BOOL;
 xIn_PaxSensor			: BOOL;
 
 (* Digital Outpuys  *)	
-//xOut_FlowStart			: BOOL;
-//xOut_FlowDosing			: BOOL;
 xOut_CentringDevice		: BOOL;
 xOut_Tray				: BOOL;
 
@@ -139,8 +137,6 @@ xIn_NozzleBarier4		: BOOL;
 
 
 xIn_TrayInSens			: BOOL;
-//xIn_TrayIn1Sens			: BOOL;
-//xIn_TrayIn2Sens			: BOOL;
 
 xIn_TrayOpen1			: BOOL;
 xIn_TrayOpen2			: BOOL;
@@ -170,7 +166,6 @@ xIn_KeyUnlockCoverES10	: BOOL;
 xIn_KeyUnlockCoverES11	: BOOL;
 
 (* ########################### *)
-//xIn_KeyUnlockCoverES14	: BOOL;
 xIn_KeyUnlockCoverES15	: BOOL;
 xIn_KeyUnlockCoverES16	: BOOL;
 xIn_KeyUnlockCoverES17	: BOOL;

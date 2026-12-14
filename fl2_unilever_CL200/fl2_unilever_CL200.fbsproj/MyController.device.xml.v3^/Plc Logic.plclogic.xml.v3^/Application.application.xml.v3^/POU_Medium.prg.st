@@ -29,17 +29,13 @@ worker_PackOS ();
 //# PackTag
 CASE machine.lineConfig.MES OF
 	JEFFERSON_CITY:
-		//worker_MES_JeffersonCity(); //Please comment all other 'worker_MES_City' and exclude from build
 	MONTERREY:
-		//worker_MES_Monterrey(); //Please comment all other 'worker_MES_City' 
 	BYDGOSZCZ:
-		//worker_MES_Bydgoszcz(); //Please comment all other 'worker_MES_City' 
 	JONESBORO:
 		worker_MES_JB();
 	SIMULATION:
 		worker_MES_Sim();
 END_CASE
 
-//visu_flowmeter();
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

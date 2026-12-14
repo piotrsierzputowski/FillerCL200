@@ -26,7 +26,6 @@ VAR_IN_OUT
 	vA_MainInletValve		: FB_ACTUATOR;
 	vD_tankInletDrain		: FB_ACTUATOR;	
 	vF_TankDrainValve		: FB_ACTUATOR;
-	//vE_inletDrainValve		: FB_ACTUATOR;
 	vH_sprayBolls			: FB_ACTUATOR;
 	vJ1_colectorDrainValve	: FB_ACTUATOR;
 	vJ2_colectorDrainValve	: FB_ACTUATOR;
@@ -70,7 +69,7 @@ timInletDrainCleaningDuration := REAL_TO_TIME (param.inletDrainCleaningDuration 
 timMainInletValveCleaningDuration := REAL_TO_TIME (param.mainInletValveCleaningDuration * 1000);
 
 (* ################################################################################################################################ *)
-state.drain:= vF_TankDrainValve.state.out;// OR vF1_safetyPumpValve.state.out;
+state.drain:= vF_TankDrainValve.state.out;
 state.distep:= distep_FB_ConnectionClean;
 (* ################################################################################################################################ *)
 IF xStartConnectionClean THEN

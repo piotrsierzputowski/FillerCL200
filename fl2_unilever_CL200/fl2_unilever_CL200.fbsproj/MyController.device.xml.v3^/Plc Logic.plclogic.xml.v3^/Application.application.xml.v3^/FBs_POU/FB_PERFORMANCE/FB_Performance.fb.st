@@ -24,10 +24,6 @@ VAR_OUTPUT
 	state : PERFORMANCE_STATE;	
 END_VAR
 VAR
-	(*
-	counter : INT;
-	tim 	: TON;
-	*)	
 	total_counter : INT;
 	iCntInCycleTrig	: INT;
 
@@ -165,8 +161,6 @@ xOneCycleTimeEN:= FALSE;
 rOneCycle:= TIME_TO_REAL (timOneCycle) /1000;
 IF (rOneCycle > 0) THEN
 	rPerfOneCycle:= (60/	rOneCycle)  * iCntInCycleTrig;;
-(*ELSE
-	rPerfOneCycle:= 0;*)
 END_IF
 iCntCycle:= iCntCycle + 1;
 distep_OneCyclePerformance:= 40;
@@ -253,15 +247,3 @@ END_CASE
 
 //###########################################################################################################################
 
-(*
-tim (IN:= TRUE, PT:= T#20S, Q=> , ET=> );
-IF tim.Q THEN
-	tim (IN:= FALSE, PT:= T#0S, Q=> , ET=> );
-	IF counter <> 0 THEN		
-		state.avr_OneCycle := counter * 3;
-		state.oneCycle := counter * 3;
-		state.tenCycles := counter * 3;			
-	END_IF
-	counter := 0;
-END_IF
-*)

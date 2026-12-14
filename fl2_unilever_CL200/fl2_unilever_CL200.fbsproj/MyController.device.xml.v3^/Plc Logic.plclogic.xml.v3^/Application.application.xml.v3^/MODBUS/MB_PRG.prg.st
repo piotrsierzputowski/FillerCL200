@@ -51,7 +51,6 @@ xMB_DOOR6_Zx:= TRUE;
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 xMB_OpWait:= (NOT xMB_Kolejka);
-(*xMB_Z7_Active:=  (NOT ZAKR_ON);*)
 
 xMB_PRACA:= machine.state.active OR machine.packML_u2.state.workState.execute OR ETH_FL2ToFL1_State.workState.execute;
 xMB_PRACA_Zx:= machine.state.active;

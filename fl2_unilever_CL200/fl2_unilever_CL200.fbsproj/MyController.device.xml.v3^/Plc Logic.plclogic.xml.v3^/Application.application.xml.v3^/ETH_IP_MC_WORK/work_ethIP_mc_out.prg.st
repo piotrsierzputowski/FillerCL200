@@ -71,7 +71,7 @@ qwEthernetIP_QW5.10:= 				ETH_FLToMC_SDI_Out.Done[2];
 qwEthernetIP_QW5.11:= 				ETH_FLToMC_SDI_Out.xSafeToMoveCarriers;
 qwEthernetIP_QW5.12:= 				ETH_FLToMC_Active;
 qwEthernetIP_QW5.13:= 				ETH_FLToMC_uns_blockTag;
-qwEthernetIP_QW5.14:=				machine.filler_station1.state.xFillingInProgress;//fillerMachine.fillerModule.state.readyForFilling;
+qwEthernetIP_QW5.14:=				machine.filler_station1.state.xFillingInProgress;
 qwEthernetIP_QW5.15:=				fillerMachine.fillerModule.state.inCycle;
 
 

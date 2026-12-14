@@ -25,7 +25,6 @@ deltaY: REAL;
 MC_Power_N1				: PLCO.MC_Power;
 MC_Reset_N1				: PLCO.MC_Reset;
 MC_Stop_N1				: PLCO.MC_Stop;
-//MC_ReadStatus_WYL		: PLCO.MC_ReadStatus;
 MC_MoveABS_N1			: PLCO.MC_MoveAbsolute;
 MC_MoveRel_N1			: PLCO.MC_MoveRelative;
 MC_Home_N1				: PLCO.MC_Home;

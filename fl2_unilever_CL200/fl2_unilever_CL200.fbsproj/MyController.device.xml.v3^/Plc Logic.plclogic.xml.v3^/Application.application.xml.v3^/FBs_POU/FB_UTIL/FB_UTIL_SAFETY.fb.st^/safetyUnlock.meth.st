@@ -26,7 +26,6 @@ END_IF
 TON_UnlockPulse(IN:= xUnlock, PT:= T#3S, Q=> , ET=> );
 IF TON_UnlockPulse.Q THEN
 	xOutUnlock:= TRUE;	
-	//xUnlockStopMode:= 0;
 END_IF
 
 (* ############################################################################################################### *)

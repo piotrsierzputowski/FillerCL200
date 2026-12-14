@@ -21,6 +21,4 @@ xStop:= TRUE;
 
 xCheckingOut:= FALSE;
 xCheckingIn:= TRUE;
-//TON_In(IN:= FALSE, PT:= , Q=> , ET=> );
-//TON_Out(IN:= FALSE, PT:= , Q=> , ET=> );
 

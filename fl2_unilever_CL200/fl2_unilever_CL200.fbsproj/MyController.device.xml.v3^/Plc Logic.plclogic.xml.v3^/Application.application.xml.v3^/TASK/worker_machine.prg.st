@@ -46,9 +46,8 @@ worker_line_config ();
 config ();
 
 (* ############################################################################################################## *)
-//worker_exModule ();
 machine.safetyStatus:= ETH_PDPToFl2_safetyStatus;
-machine.safetyStatus.estopStatus:= ETH_PDPToFl2_safetyStatus.estopStatus;// OR 2#1111_1111_1100_0000_0000_0000_0000_0000;
+machine.safetyStatus.estopStatus:= ETH_PDPToFl2_safetyStatus.estopStatus;
 
 xIn_Estop_OK:= machine.safetyStatus.estopComplete OR machine.config.safetySim;
 xIn_Guard_OK:= (machine.safetyStatus.fillerRDY ) OR machine.config.safetySim;
@@ -64,7 +63,6 @@ machine.state.ventilationRun:= TRUE;
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-//diTotalDose:= (wMB_TotalDoseH * 16#FFFF) + wMB_TotalDoseL;
 
 (* ############################################################################################################## *)
 machine.state.emergencyDelayed		:= xMB_PWR OR machine.config.safetySim;
@@ -138,10 +136,7 @@ machine.utilSafety(
 	xReset:= xIn_KeyReset OR ETH_Cap1ToFl.keyReset, 
 	xEstopOK:= xIn_Estop_OK, 
 	xGuardOK:= xIn_Guard_OK, 
-	//xSafetyExOK:= xIn_SafetyEx_OK,
 	xSafetyExOK:= TRUE, 
-	//xExternalEstop1:= ETH_CapperToFiller.estopStatus AND (NOT xTank_MBErr_TempOvr), 
-	//xExternalEstop1:= TRUE,
 	xExternalEstop1:= ETH_Cap1ToFl.estopStatus,
 	xExternalEstop2:= TRUE, 
 	xExternalEstop3:= TRUE, 
@@ -149,7 +144,6 @@ machine.utilSafety(
 	xUnlock:= xIn_UnlockDoor, 
 	xActive:= machine.state.active,
 	xPressureOK:= machine.airPressure.xAirPressureOK,
-	//xPressureOK:= TRUE, 
 	xOutReset=> xOut_SafetyReset, 
 	xOutResetEx=> xOut_SafetyExReset, 
 	xOutLedRst=> xOut_SafetyLED, 
@@ -161,7 +155,7 @@ machine.utilSafety(
 	
 
 IF xIn_Estop_OK AND xIn_Guard_OK AND (NOT machine.airPressure.xAirPressureOK) THEN
-	R_TRIG_RstSafetyValve(CLK:= xIn_KeyReset (*OR machine.state.unPackReset*), Q=> );
+	R_TRIG_RstSafetyValve(CLK:= xIn_KeyReset , Q=> );
 	IF R_TRIG_RstSafetyValve.Q THEN
 		machine.utilSafety.resetValve ();	
 	END_IF
@@ -169,7 +163,6 @@ END_IF
 	
 
 IF xIn_KeyReset AND (NOT xIn_Estop_OK) THEN
-	//xMB_ESTOP_NotRealesed:= TRUE;
 	xMB_InitDrives:= FALSE;
 	IF xIn_EstopSwitch1 THEN		xMB_EstopSwitch1:= TRUE;	ELSE	xMB_EstopSwitch1:= FALSE;	END_IF
 	IF xIn_EstopSwitch2 THEN		xMB_EstopSwitch2:= TRUE;	ELSE	xMB_EstopSwitch2:= FALSE;	END_IF
@@ -185,7 +178,6 @@ IF xIn_Estop_OK THEN
 END_IF	
 
 IF xIn_KeyReset AND xIn_Estop_OK AND (NOT xIn_Guard_OK) THEN
-	//xMB_GUARD_Opened:= TRUE;
 	xMB_InitDrives:= FALSE;
 	IF xIn_FrontDoor1 	THEN 	xMB_FrontDoor1:= TRUE; 		ELSE 	xMB_FrontDoor1:= FALSE; 	END_IF
 	IF xIn_FrontDoor2 	THEN 	xMB_FrontDoor2:= TRUE;		ELSE 	xMB_FrontDoor2:= FALSE; 	END_IF
@@ -277,10 +269,8 @@ END_CASE
 		blink:= machine.state.active AND (NOT machine.state.globalAlarm) AND (xMB_FirstCycle OR xMB_FirstPush OR  
 					((NOT machine.tankVolume.state.tankLowLevel) AND xMBPar_DosingON)) AND  
 						(NOT machine.state.containerEmpty) AND machine.state.containerOK,
-		//blink:= FALSE, 
 		const:= machine.state.active  AND (NOT machine.state.globalAlarm) AND (NOT xMB_FirstCycle) AND (NOT xMB_FirstPush) AND (NOT machine.state.containerEmpty) AND
 					(machine.tankVolume.state.tankLowLevel OR (NOT xMBPar_DosingON)) AND machine.state.containerOK,
-		//const:= FALSE, 
 		timOn:= 0.3, 
 		timOff:= 0.6, 
 		out=> xOut_LampGreen);
@@ -303,9 +293,7 @@ END_CASE
 		
 	machine.lamp.white(
 		blink:= FALSE,
-		//blink:= machine.state.active  AND (NOT machine.state.globalAlarm) AND xMB_FirstCycle, 
 		const:= (NOT machine.state.active) AND (NOT machine.state.globalAlarm),
- 		//const:= (NOT machine.state.globalAlarm) AND (NOT xMB_FirstCycle),
 		timOn:= 0.3, 
 		timOff:= 0.6, 
 		out=> xOut_LampWhite);

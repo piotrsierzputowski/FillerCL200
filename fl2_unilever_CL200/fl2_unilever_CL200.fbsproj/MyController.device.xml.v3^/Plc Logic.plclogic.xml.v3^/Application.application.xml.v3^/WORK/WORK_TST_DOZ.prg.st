@@ -46,7 +46,6 @@ distep_WorkTrybTestowyDozow:= 0;
 
 (* ################################################ *)
 100:
-//machine.xMB_FillerTestCycleRunning.fastStart ();
 fillerMachine.dosingModule.drive.init ();
 IF xMBPar_DosingON  THEN
  	fillerMachine.dosingModule.drive.runModule ();
@@ -71,7 +70,6 @@ distep_WorkTrybTestowyDozow:= 120;
 
 (* ###################################### *)
 120:
-//fillerMachine.dosingModule.drive.start ();
 IF fillerMachine.dosingModule.state.done THEN
 	distep_WorkTrybTestowyDozow:= 130;
 ELSIF fillerMachine.dosingModule.state.error THEN
@@ -86,7 +84,6 @@ END_IF
 
 (* ###################################### *)
 130:
-//machine.xMB_FillerTestCycleRunning.faststop();
 distep_WorkTrybTestowyDozow:= 1000;
 
 

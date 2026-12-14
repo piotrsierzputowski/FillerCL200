@@ -161,7 +161,7 @@ CASE distep_packTagCtrlLine OF
 		END_IF
 		
 	1200:
-		IF (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.stopped) (*AND	machine.packML_u2.state.workMode.auto*) THEN
+		IF (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.stopped)  THEN
 			packtag.stationMaster.cmd.reset := TRUE;
 			distep_packTagCtrlLine := 1300;
 		ELSE

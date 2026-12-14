@@ -53,18 +53,12 @@ END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(* Old condition for stopping the filling machine.
-IF xMB_TankVolumeMin_EndCycleMode AND (rVolumeMeasureBuffertank_L < rSetPointMIN_STOP_VolumeMeasureBuffertank) THEN
-	(*xMB_TankVolumeMin_EndCycleMode:= FALSE;*)
-	xTANK_Send_MFILL_TankMinLevel:= TRUE;
-END_IF
-*)
 (* New condition - machine should stop even when operator did not shitch on finish tank mode *)
 IF (rVolumeMeasureBuffertank_L  < rSetPointMIN_STOP_VolumeMeasureBuffertank) THEN
 	xTANK_Send_MFILL_TankMinLevel:= TRUE;
 END_IF	
 
-IF (wMB_MaxDosingRepeatAfterTankEnd < 1) THEN// OR (wMB_MaxDosingRepeatAfterTankEnd > 10) THEN
+IF (wMB_MaxDosingRepeatAfterTankEnd < 1) THEN
 	g_W_MaxCycleToStop:= 1;	
 ELSE
 	g_W_MaxCycleToStop:= wMB_MaxDosingRepeatAfterTankEnd;

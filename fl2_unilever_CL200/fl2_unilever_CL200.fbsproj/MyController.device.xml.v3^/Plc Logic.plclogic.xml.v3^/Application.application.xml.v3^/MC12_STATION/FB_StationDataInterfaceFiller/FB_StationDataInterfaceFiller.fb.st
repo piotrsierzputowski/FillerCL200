@@ -14,7 +14,6 @@ __METADATA__
 __DECLARATION__
 FUNCTION_BLOCK FB_StationDataInterfaceFiller
 VAR_INPUT
-	//processData : POINTER TO FB_ProcessData; //Pointer to the ProcessData structure for all carriers. On the Station side set 0;
 	active		: BOOL;
 	fillerON	: BOOL;
 	alarm		: BOOL;
@@ -56,7 +55,6 @@ CASE distep_StationDataInterface OF
 IF stationDataInterface.StationIn.Start[0] AND active THEN
 	state.gripperClosed:= FALSE;
 	state.xFillingInProgress:=TRUE;
-	//stationDataInterface.StationOut.Done[0]:= TRUE;
 	IF fillerON THEN
 		center.fastStart ();
 	END_IF
@@ -86,15 +84,6 @@ TON_WaitForNextStep(IN:= FALSE, PT:= , Q=> , ET=> );
 readyForFilling:= TRUE;
 distep_StationDataInterface:= 40;
 
-(*
-IF stationDataInterface.StationIn.Start[1] THEN
-	readyForFilling:= TRUE;
-	distep_StationDataInterface:= 40;
-ELSIF (NOT stationDataInterface.StationIn.Start[0]) AND (NOT stationDataInterface.StationIn.Start[1]) AND (NOT stationDataInterface.StationIn.Start[2]) THEN
-	distep_StationDataInterface:= 600;
-END_IF
-*)
-
 (* ###################################### *)
 40:
 IF nozzleOnDownPos THEN
@@ -109,9 +98,6 @@ ELSIF endFilling THEN
 	distep_StationDataInterface:= 100;
 ELSIF (NOT stationDataInterface.StationIn.Start[0]) AND (NOT stationDataInterface.StationIn.Start[1]) AND (NOT stationDataInterface.StationIn.Start[2]) THEN
 	distep_StationDataInterface:= 600;
-(*ELSIF (NOT active) AND (NOT startFilling) THEN
-	readyForFilling:= FALSE;
-	distep_StationDataInterface:= 500;*)
 END_IF
 
 (* ###################################### *)
@@ -127,12 +113,6 @@ IF endFilling THEN
 	readyForFilling:= FALSE;
 	stationDataInterface.StationOut.Done[0]:= TRUE;
 	distep_StationDataInterface:= 100;
-(*ELSIF (NOT startFilling) AND (NOT endFilling) AND (NOT stationDataInterface.StationIn.Start[0]) AND stationDataInterface.StationIn.Start[1] AND
-		(NOT stationDataInterface.StationIn.Start[2]) THEN
-	distep_StationDataInterface:= 40;*)
-(*ELSIF (NOT active) AND (NOT startFilling) THEN
-	readyForFilling:= FALSE;
-	distep_StationDataInterface:= 500;*)
 ELSIF alarm THEN
 	distep_StationDataInterface:= 60;	
 ELSIF (NOT stationDataInterface.StationIn.Start[0]) AND (NOT stationDataInterface.StationIn.Start[1]) AND (NOT stationDataInterface.StationIn.Start[2]) THEN
@@ -143,17 +123,6 @@ END_IF
 60:
 readyForFilling:= FALSE;
 distep_StationDataInterface:= 130;	
-(*
-IF (NOT alarm) AND active THEN
-	IF  dosingStarted THEN
-		readyForFilling:= FALSE;
-		stationDataInterface.StationOut.Done[1]:= TRUE;
-		distep_StationDataInterface:= 100;
-	ELSE
-		distep_StationDataInterface:= 20;
-	END_IF
-END_IF
-*)
 
 (* ###################################### *)
 100:

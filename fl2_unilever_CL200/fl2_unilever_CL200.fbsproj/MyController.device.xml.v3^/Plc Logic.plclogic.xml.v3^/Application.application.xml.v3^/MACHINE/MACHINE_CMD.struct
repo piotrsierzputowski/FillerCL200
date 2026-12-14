@@ -17,10 +17,8 @@ STRUCT
 	manual		: BOOL;
 	run			: BOOL;
 	clearing	: BOOL;
-	//stop		: BOOL;
 	hold		: BOOL;
 	formatChange: BOOL;
-	//reset		: BOOL;
 	
 	reset 		: BOOL;
 	start 		: BOOL;

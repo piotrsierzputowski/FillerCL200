@@ -55,25 +55,4 @@ xMBErrEN_DrainValveMatrixMinor_RM25AA11_C		(*AT  %MX5.11*) : BOOL;
 xMBErrEN_RinsewaterValveMatrix_RM25AA12_O		(*AT  %MX5.12*) : BOOL;
 xMBErrEN_RinsewaterValveMatrix_RM25AA12_C		(*AT  %MX5.13*) : BOOL;
 
-(*
-
-xMBErrEN_Nozzle1_Valve_O							(*AT  %MX6.0*) : BOOL;
-xMBErrEN_Nozzle1_Valve_C							(*AT  %MX6.1*) : BOOL;
-xMBErrEN_Nozzle2_Valve_O							(*AT  %MX6.0*) : BOOL;
-xMBErrEN_Nozzle2_Valve_C							(*AT  %MX6.1*) : BOOL;
-xMBErrEN_Nozzle3_Valve_O							(*AT  %MX6.0*) : BOOL;
-xMBErrEN_Nozzle3_Valve_C							(*AT  %MX6.1*) : BOOL;
-xMBErrEN_Nozzle4_Valve_O							(*AT  %MX6.0*) : BOOL;
-xMBErrEN_Nozzle4_Valve_C							(*AT  %MX6.1*) : BOOL;
-xMBErrEN_Nozzle5_Valve_O							(*AT  %MX6.0*) : BOOL;
-xMBErrEN_Nozzle5_Valve_C							(*AT  %MX6.1*) : BOOL;
-xMBErrEN_Nozzle6_Valve_O							(*AT  %MX6.0*) : BOOL;
-xMBErrEN_Nozzle6_Valve_C							(*AT  %MX6.1*) : BOOL;
-xMBErrEN_Nozzle7_Valve_O							(*AT  %MX6.0*) : BOOL;
-xMBErrEN_Nozzle7_Valve_C							(*AT  %MX6.1*) : BOOL;
-xMBErrEN_Nozzle8_Valve_O							(*AT  %MX6.0*) : BOOL;
-xMBErrEN_Nozzle8_Valve_C							(*AT  %MX6.1*) : BOOL;
-
-*)
-
 END_VAR

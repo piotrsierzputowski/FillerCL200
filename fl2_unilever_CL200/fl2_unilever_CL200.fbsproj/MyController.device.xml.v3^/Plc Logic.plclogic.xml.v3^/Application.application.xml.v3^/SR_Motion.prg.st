@@ -39,9 +39,7 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
-//IF (NOT xLMC078BootOk) THEN RETURN; END_IF
 
-//BC_TM5NS31.OutputsActiveSet:= TRUE;
 IO_BC_Device.IOStatusControl.ConfiguredOutputsActive:= TRUE;
 //IO_BC_Device
 a:= Ethernet_2_Status.Status;

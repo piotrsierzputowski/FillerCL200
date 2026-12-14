@@ -160,8 +160,6 @@ xMB_RinseValve_Y								: BOOL;
 xMB_RinseValve_Z								: BOOL;
 
 (* ######################################################################################### *)
-//R403034 		AT 		%MW3033:WORD;
-//wMB_PressureMeasureAnalog				AT 	%MW3033:WORD;
 
 (* ######################################################################################### *)
 R403034 		AT 		%MW3033:WORD;
@@ -213,16 +211,6 @@ R403045					AT	%MW3044: WORD;
 R403046					AT	%MW3045: WORD;
 R403047					AT	%MW3046: WORD;
 R403048					AT	%MW3047: WORD;
-
-(*FL_Pressure					AT	%MW3042: WORD;
-FL_Volume					AT	%MW3043: WORD;
-FL_Valves1					AT	%MW3044: WORD;
-FL_Nozzles1					AT	%MW3045: WORD;
-FL_Nozzles2					AT	%MW3046: WORD;
-FL_Valves2					AT	%MW3047: WORD;
-FL_CIP_stage				AT	%MW3048: WORD;
-
-//R403050					AT	%MW3049: WORD;*)
 
 
 (* ######################################################################################### *)

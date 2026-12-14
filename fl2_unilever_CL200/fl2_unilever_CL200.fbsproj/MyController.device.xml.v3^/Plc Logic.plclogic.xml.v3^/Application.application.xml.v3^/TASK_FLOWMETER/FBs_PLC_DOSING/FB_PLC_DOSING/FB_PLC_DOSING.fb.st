@@ -282,9 +282,6 @@ distep_FB_Dosing:= 230;
 230:
 TON_CycleTimeout(IN:= TRUE, PT:= timMaxTimeCylce, Q=> , ET=> );
 
-(*IF flowEnd THEN
-	xPaxDosing:= TRUE;	
-END_IF*)
 IF flow_All_WC OR state.flowLatchWC OR flow_End THEN	
 	distep_FB_Dosing:= 240;
 ELSIF xStopDosing THEN
@@ -292,8 +289,6 @@ ELSIF xStopDosing THEN
 ELSIF TON_CycleTimeout.Q THEN
 	state.err_DosingCycle:= TRUE;
 	distep_FB_Dosing:= 5000;
-(*ELSIF (NOT flow_Rdy) THEN
-	distep_FB_Dosing:= 5000; *)
 ELSIF (NOT xStartDosing) THEN
 	distep_FB_Dosing:= 500;
 ELSIF (NOT enable) THEN
@@ -323,12 +318,8 @@ ELSIF xStopDosing THEN
 ELSIF TON_CycleTimeout.Q THEN
 	state.err_DosingCycle:= TRUE;
 	distep_FB_Dosing:= 5000;
-(*ELSIF (NOT flow_Rdy) THEN
-	distep_FB_Dosing:= 5000; *)
 ELSIF (NOT xStartDosing) THEN
 	distep_FB_Dosing:= 500;
-(*ELSIF extError THEN
-	distep_FB_Dosing:= 500;*)
 ELSIF (NOT enable) THEN
 	distep_FB_Dosing:= 500;	
 END_IF
@@ -415,8 +406,6 @@ ELSIF xStopDosing THEN
 	distep_FB_Dosing:= 500;				
 ELSIF (NOT xStartDosing) THEN
 	distep_FB_Dosing:= 500;
-(*ELSIF extError THEN
-	distep_FB_Dosing:= 500;*)
 ELSIF (NOT enable) THEN
 	distep_FB_Dosing:= 500;	
 END_IF
@@ -443,8 +432,6 @@ ELSIF xStopDosing THEN
 	distep_FB_Dosing:= 500;				
 ELSIF (NOT xStartDosing) THEN
 	distep_FB_Dosing:= 500;
-(*ELSIF extError THEN
-	distep_FB_Dosing:= 500;*)
 ELSIF (NOT enable) THEN
 	distep_FB_Dosing:= 500;	
 END_IF
@@ -471,8 +458,6 @@ ELSIF xStopDosing THEN
 	distep_FB_Dosing:= 500;				
 ELSIF (NOT xStartDosing) THEN
 	distep_FB_Dosing:= 500;
-(*ELSIF extError THEN
-	distep_FB_Dosing:= 500;*)
 ELSIF (NOT enable) THEN
 	distep_FB_Dosing:= 500;	
 END_IF
@@ -503,7 +488,6 @@ state.runing:= FALSE;
 state.flowLatchWC:= FALSE;
 flowDosing:= FALSE;
 state.done:= TRUE;
-//inputValve.fastStop ();
 distep_FB_Dosing:= 2110;
 
 (* ################################################# *)

@@ -22,7 +22,6 @@ __IMPLEMENTATION__
 (* ################################################################################## *)
 wEstopStatus1:= DWORD_TO_WORD ( ETH_PDPToFl2_safetyStatus.estopStatus );
 wEstopStatus2:= DWORD_TO_WORD (SHR( ETH_PDPToFl2_safetyStatus.estopStatus,16));
-//ETH_FL1ToPDP_KeyResetES10		:= xIn_KeyResetES12;
 machine.state.mainAirValve_pdp			:= wEstopStatus2.6;
 machine.state.mainAirValve_fl			:= wEstopStatus2.7;
 machine.state.mainAirValve_tank1		:= wEstopStatus2.8;
@@ -32,9 +31,6 @@ machine.state.mainAirValve_tm			:= wEstopStatus2.11;
 machine.state.mainAirValve_outfeeed		:= wEstopStatus2.12;
 machine.state.mainAirValve_cdp			:= wEstopStatus2.13;
 machine.state.mainAirValve_bunkerCdp	:= wEstopStatus2.14;
-//ETH_FL1ToPDP_KeyUnlockCoverES10	:= xIn_KeyUnlockCoverES12;
-//ETH_FL1ToPDP_KeyResetES11		:= xIn_KeyResetES13;
-//ETH_FL1ToPDP_KeyUnlockCoverES11	:= xIn_KeyUnlockCoverES13;
 
 xIn_KeyUnlockCoverES01:= machine.safetyStatus.stopStatus.0;
 xIn_KeyUnlockCoverES02:= machine.safetyStatus.stopStatus.1;

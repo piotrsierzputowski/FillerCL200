@@ -94,8 +94,6 @@ distep_CheckMainValve:= 330;
 330:
 IF safetyStatus THEN
 	distep_CheckMainValve:= 100;		
-(*ELSIF (NOT sensorS1)  OR (NOT sensorS2) THEN
-	distep_CheckMainValve:= 500;*)
 END_IF
 
 

@@ -175,7 +175,6 @@ END_IF
 
 // ############################################
 210:
-//vF_TankDrainValve.fastStart ();
 TON_WaitOpenNozzle(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_WaitCloseNozzle(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_WaitOpenNozzle.Q) AND (NOT TON_WaitCloseNozzle.Q) THEN

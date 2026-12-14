@@ -30,7 +30,6 @@ VAR_GLOBAL
 	
 	uns_blockTag		: BOOL;
 	
-	//arrAlarm			: ARRAY[1..20] OF PML_AlarmBasicType;
 	arrAlarm			: ARRAY[0..319] OF PackOS_AlarmBasic;
 	
 END_VAR

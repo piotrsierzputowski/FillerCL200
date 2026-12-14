@@ -74,17 +74,6 @@ IF TON_LevelSensorSignalMiss.Q OR LevelSensorError THEN
 	 LevelSensorError := FALSE;
 END_IF
 (* ######################################################################################################### *)
-(*IF machine.tankPressure.state.MaxPressureExceeded THEN
-	xTank_MBErr_PressureNoStering:=TRUE;
-END_IF
-(* ######################################################################################################### *)
-xPressureSensorPowerON_1 := ibModule_9_IBStatusIW0>0 ;
-TON_PressureSensorSignalMiss(IN:=(xPressureSensorPowerON_1),PT:= T#10S, Q=> , ET=> );
-IF TON_PressureSensorSignalMiss.Q THEN
-	xNoSignalFromPressureSensor:=TRUE;
-ELSE
-	xNoSignalFromPressureSensor:=FALSE;
-END_IF*)
 (* ######################################################################################################### *)
 (*sprawdzanie czy poziom w zbiorniku się zmienia*)
 // Warunki aktywne: dozowanie AND zawór OK AND pompa

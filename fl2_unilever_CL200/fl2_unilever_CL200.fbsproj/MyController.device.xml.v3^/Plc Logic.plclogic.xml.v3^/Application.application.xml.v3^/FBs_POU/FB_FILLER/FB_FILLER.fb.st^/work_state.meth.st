@@ -33,7 +33,6 @@ state.actPosC:= movePos_C1.state.actPos;
 
 state.actPosNozzle:= MovePos_Nozzle.state.actPos;
 
-//state.tankLevel:= tankBuffer.state.tankLowLevel;
 state.tankLevel:= tankPressureLevel.state.tankLowLevel;
 (* ################################################################################################################# *)
 (* ################################################################################################################# *)

@@ -129,7 +129,6 @@ END_IF
 IF (xMBRun_INIT OR machine.cmd.init) AND (NOT machine.state.initializationStatus) AND (NOT xIn_PowerOn) THEN
 	xMBRun_INIT:= FALSE;
 	CLR_INIT ();
-	//machine.center.fastStop ();
 	machine.state.manualMode:= FALSE;
 	xOut_FlexStart:= FALSE;
 	xOut_FlexFastStart:= FALSE;
@@ -140,7 +139,6 @@ END_IF
 IF xMBStop_INIT THEN
 	xMBStop_INIT:= FALSE;
 	CLR_INIT ();
-	//machine.center.fastStop ();
 	xOut_FlexStart:= FALSE;
 	xOut_FlexFastStart:= FALSE;
 	machine.cmd.init:= FALSE;
@@ -152,7 +150,6 @@ END_IF
 10:
 CLR_INIT ();
 machine.sealingCleanValve.fastStop();
-//machine.center.fastStop ();
 machine.state.manualMode:= FALSE;
 xOut_FlexStart:= FALSE;
 xOut_FlexFastStart:= FALSE;
@@ -323,7 +320,6 @@ distep_Work_MAN_INIT:= 250;
 250:
 machine.MovePos_Nozzle.drive.init ();
 machine.MovePos_Nozzle.param.speed:= 500;
-//machine.MovePos_Y1.param.target:= 50;
 machine.MovePos_Nozzle.param.target:= 0;
 MC_MoveRel_N1.Execute:= FALSE;
 MC_MoveRel_N1.Distance:= 10.0;
@@ -365,7 +361,6 @@ distep_Work_MAN_INIT:= 280;
 MC_SetPos_N1.Execute:= TRUE;
 IF MC_SetPos_N1.Done THEN
 	MC_SetPos_N1.Execute:= FALSE;
-	//wErrInitCnt:= 0;
 	machine.state.axisYhomed:= TRUE;
 	distep_Work_MAN_INIT:= 290;
 ELSIF MC_SetPos_N1.Error THEN
@@ -650,7 +645,6 @@ distep_Work_MAN_INIT:= 560;
 MC_SetPos_P1.Execute:= TRUE;
 IF MC_SetPos_P1.Done THEN
 	MC_SetPos_P1.Execute:= FALSE;
-	//wErrInitCnt:= 0;
 	distep_Work_MAN_INIT:= 570;
 ELSIF MC_SetPos_P1.Error THEN
 	xMBErr_HNozzleDriveAxis:= TRUE;
@@ -992,13 +986,6 @@ END_IF
 TON_WaitForCentrStart(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_WaitForCentrStart.Q) THEN
 	distep_Work_MAN_INIT:= 1800;
-	(*
-	IF (NOT machine.param.fl2_production) THEN
-		distep_Work_MAN_INIT:= 1720;
-	ELSE
-		distep_Work_MAN_INIT:= 1700;
-	END_IF
-	*)
 END_IF
 
 (* ############################################################################################################## *)
@@ -1071,11 +1058,6 @@ distep_Work_MAN_INIT:= 2000;
 (* ###################################### *)
 2000:
 distep_Work_MAN_INIT:= 2100;
-(*IF ABS (wMB_ActPosFillerCentr_PSE - wMB_FillerCentrPosition) < 10 THEN
-	distep_Work_MAN_INIT:= 2100;	
-ELSE
-	distep_Work_MAN_INIT:= 2010;
-END_IF*)
 
 (* ###################################### *)
 2010:
@@ -1123,7 +1105,6 @@ FOR inx:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.nozzles[inx].close:= TRUE;
 END_FOR	
 distep_Work_MAN_INIT:= 4000;
-//distep_Work_MAN_INIT:= 3200;
 
 
 
@@ -1143,7 +1124,6 @@ FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	machine.vBurkPos[inx].setPosition ();	
 END_FOR
 distep_Work_MAN_INIT:= 3220;
-//distep_Work_MAN_INIT:= 4000;
 
 (* ###################################### *)
 3220:

@@ -72,7 +72,7 @@ ETH_FL2ToFL1:= ETH_FLToCap1;
 
 ETH_FL2ToFL1_PushActPos:= machine.MovePos_P1.state.actPos;
 ETH_FL2ToFL1_PushRuning:= machine.MovePos_P1.state.runing;
-ETH_FL2ToFL1_StartDosingPump:=FALSE;//xOut_ExternalPump;
+ETH_FL2ToFL1_StartDosingPump:=FALSE;
 
 ETH_FL2ToFL1_NozzleH_WaitPos	:= machine.state.nozzleH_CleaningPos;
 ETH_FL2ToFL1_NozzleH_FillingPos	:= machine.state.nozzleH_FillingPos;
@@ -106,7 +106,6 @@ ETH_FLToPDP.globalAlarm								:= machine.state.globalAlarm;
 ETH_FLToPDP.estopStatus								:= xIn_Estop_OK;
 ETH_FLToPDP.guardStatus								:= xIn_Guard_OK;
 
-//ETH_Fl2ToPDP.conveyor								:= xOut_FlexStart;
 ETH_FLToPDP.stoping									:= machine.state.stoping;
 ETH_FLToPDP.clearing								:= machine.state.clearing;
 ETH_FLToPDP.finishProduction						:= machine.state.finishProduction;
@@ -116,7 +115,6 @@ ETH_FLToPDP.keyReset								:= xIn_KeyReset;
 ETH_FLToPDP.keyStart								:= xIn_KeyStart;
 ETH_FLToPDP.keyStop									:= xIn_KeyStop;
 
-//ETH_Fl2ToPDP.recepNr								:= g_W_ACT_RecepNR;.
 ETH_FLToPDP.recepNr									:= 1;
 
 ETH_FL2ToFL1_UserCounter	:= userCounter;

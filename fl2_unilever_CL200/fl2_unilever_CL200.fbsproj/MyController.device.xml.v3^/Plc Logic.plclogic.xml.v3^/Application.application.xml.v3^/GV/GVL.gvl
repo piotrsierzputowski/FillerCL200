@@ -30,7 +30,7 @@ VAR_GLOBAL
 	xCmdRstLMC078		: BOOL; // Command to reset the LMC078
 
 	// Communication state and commands
-	xSercosStat			: BOOL;	// If Sercos bus is running (= state 4) then xSercosStat = TRUE
+	xSercosStat			: BOOL;
 	diSercosStat		: DINT; // Indicates the Sercos state
 	xSercosRingOk		: BOOL; // Indicates if the sercos ring is closed
 	xSercosSlaveCom		: BOOL; // Indicates if slave communication to all sercos slaves is ok

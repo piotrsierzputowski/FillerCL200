@@ -82,9 +82,9 @@ MachinePackTag.Status.MachSpeed			:= 170.0;
 IF machine.packML_u2.state.workState.execute OR machine.packML_u2.state.workState.starting OR 
 	machine.packML_u2.state.workState.completing OR machine.packML_u2.state.workState.stopping OR 
 		machine.packML_u2.state.workState.held OR machine.packML_u2.state.workState.suspended THEN
-	MachinePackTag.Status.CurMachSpeed		:= rGlobalFillerPerformance;//WORD_TO_REAL (wFillerPerformance);
+	MachinePackTag.Status.CurMachSpeed		:= rGlobalFillerPerformance;
 ELSE
-	MachinePackTag.Status.CurMachSpeed		:= 0.0;//WORD_TO_REAL (wFillerPerformance);
+	MachinePackTag.Status.CurMachSpeed		:= 0.0;
 END_IF
 MachinePackTag.Status.UnitModeCurrent	:= machine.packML_u2.state.workMode.nMode;
 MachinePackTag.Status.StateCurrent		:= machine.packML_u2.state.workState.nState;
@@ -94,8 +94,8 @@ MachinePackTag.Status.EquipmentInterlock.Blocked	:= blockedDelay.Q;
 MachinePackTag.Status.EquipmentInterlock.Starved	:= starvedDelay.Q;
 
 MachinePackTag.Status.MaterialInterlock[0]	:= (NOT xMBHoldUp_TankLowLevel);
-MachinePackTag.Status.MaterialInterlock[1]	:= TRUE;//(NOT wMBInfoZator_QueOpakMFill);
-MachinePackTag.Status.MaterialInterlock[2]	:= TRUE;//(NOT wMBInfoZator_ContainerEmpty);
+MachinePackTag.Status.MaterialInterlock[1]	:= TRUE;
+MachinePackTag.Status.MaterialInterlock[2]	:= TRUE;
 
 MachinePackTag.Status.MaterialInterlocked	:= CheckTable(MachinePackTag.Status.MaterialInterlock);
 
@@ -129,7 +129,6 @@ ELSE
 END_IF
 
 
-//IF ((wMBErr0 AND 16#EFFE) <> 0) THEN
 IF xErrCheck THEN
 	exceptionData:= AlarmsFiller_400003 (R41003);
 	distepExeption:= 500;
@@ -252,7 +251,7 @@ distepExeption:= 500;
 
 
 500:
-MachinePackTag.Admin.StopReason.ID:= exceptionData.dExceptionID; //StopReasonIDCalc(wMBErr0, wMBErr1, wMBErr2, wMBErr3, 0, 0, 0, 0, 0, 0);
+MachinePackTag.Admin.StopReason.ID:= exceptionData.dExceptionID;
 MachinePackTag.Admin.StopReason.Category:= ALARM;
 MachinePackTag.Admin.StopReason.Message:= exceptionData.strException;
 MachinePackTag.Admin.StopReason.Trigger:= TRUE;

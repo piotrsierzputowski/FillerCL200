@@ -49,28 +49,6 @@ ELSIF (NOT enable) THEN
 	distep_cameraProductChangeState := 0;
 END_IF
 
-(*
-IF xSendProgramToCamera AND state.connected AND xEnableProgChange AND (NOT TON_WaitForConnect.Q) AND (NOT TON_CameraProductChange.Q) THEN
-	xCameraTriggerActive := FALSE;
-	xSendProgramToCamera := FALSE;
-	IF (param.camType = CAM_TYPE._COGNEX) THEN
-		distep_cameraProductChangeState := 40;	
-	ELSE
-		distep_cameraProductChangeState := 60;
-	END_IF
-	(*IF (param.camType = CAM_TYPE._OMRON) THEN
-		distep_cameraProductChangeState := 100;	
-	ELSIF (param.camType = CAM_TYPE._SICK) THEN
-		distep_cameraProductChangeState := 200;		
-	ELSE
-		distep_cameraProductChangeState := 100;	
-	END_IF*)
-ELSIF (NOT enable) THEN
-	xSendProgramToCamera:= FALSE;
-	distep_cameraProductChangeState := 0;
-END_IF
-*)
-
 (* ###################################### *)
 40:
 camTCP.ResetResult();

@@ -29,7 +29,6 @@ END_IF
 (* ################################################# *)
 10:
 IF (NOT machine.safetyStatus.fillerRDY)  THEN
-	(*xTank_MBErr_EMRG_STOP:= TRUE;*)
 	distep_Tank_WorkCtrlPWR:= 20;
 END_IF
 

@@ -51,20 +51,15 @@ END_IF
 
 (* ################################################# *)
 10:
-//machine.nozzlePosCleaning.drive.init ();
 distep_ConnectonTankAutoClean:= 20;
 
 (* ################################################# *)
 20:
-//machine.nozzlePosCleaning.drive.start ();
 distep_ConnectonTankAutoClean:= 30;
 
 (* ################################################# *)
 30:
-//IF machine.nozzlePosCleaning.state.done THEN
 	distep_ConnectonTankAutoClean:= 100;
-//ELSIF machine.nozzlePosCleaning.state.error THEN
-//	distep_ConnectonTankAutoClean:= 1000;	
 IF (NOT xMB_ConnectionTankAutoClean) THEN
 	distep_ConnectonTankAutoClean:= 1000;	
 ELSIF (NOT machine.state.emergencyDelayed) THEN
@@ -132,27 +127,21 @@ END_IF
 
 (* ################################################# *)
 310:
-//machine.nozzlePosCleaning.drive.back ();
 distep_ConnectonTankAutoClean:= 320;
 
 (* ################################################# *)
 320:
-//IF machine.nozzlePosCleaning.state.doneBack THEN
 	distep_ConnectonTankAutoClean:= 330;	
 IF machine.state.globalAlarm THEN
-//	machine.nozzlePosCleaning.drive.stop ();
 	distep_ConnectonTankAutoClean:= 1000;
 ELSIF machine.state.initializationRunning THEN
-//	machine.nozzlePosCleaning.drive.stop ();
 	distep_ConnectonTankAutoClean:= 1000;
 ELSIF (NOT machine.state.initializationStatus) THEN
-//	machine.nozzlePosCleaning.drive.stop ();
 	distep_ConnectonTankAutoClean:= 1000;
 END_IF
 
 (* ################################################# *)
 330:
-//machine.tray.fastStart ();
 distep_ConnectonTankAutoClean:= 1000;
 
 (* ################################################# *)

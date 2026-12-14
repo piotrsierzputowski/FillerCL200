@@ -43,7 +43,7 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################### *)
-IF (NOT xEstopOK) (*AND (NOT xGuardOK)*) AND (NOT es_Active) THEN
+IF (NOT xEstopOK)  AND (NOT es_Active) THEN
 	timBlinkLow:= T#1S;
 	timBlinkHigh:= T#200MS;
 	xBlinkEn:= TRUE;
@@ -64,7 +64,6 @@ END_IF
 
 
 (* ############################################################################################################### *)
-//BLINK_OUT(ENABLE:= xBlinkEn, TIMELOW:= timBlinkLow, TIMEHIGH:= timBlinkHigh, OUT=> xBlinkOut);
 BLINK_OUT (i_xEnable:= xBlinkEn,i_xStart:= TRUE,i_timLow:= timBlinkLow,	i_timHigh:= timBlinkHigh,	q_xActive=> ,q_xOutput=> xBlinkOut);
 (* ############################################################################################################### *)
 IF xBlinkEn THEN

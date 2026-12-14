@@ -16,6 +16,5 @@ METHOD clrError
 VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
-//state.error:= FALSE;
 state.errorAxis:= FALSE;
 state.errorSercos:= FALSE;

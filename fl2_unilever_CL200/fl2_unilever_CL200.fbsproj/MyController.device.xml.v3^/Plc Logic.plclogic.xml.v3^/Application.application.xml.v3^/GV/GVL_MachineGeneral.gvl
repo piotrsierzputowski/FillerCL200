@@ -20,7 +20,6 @@ VAR_GLOBAL
 	
 (* ########################################################################################################## *)
 	xPushAxisHomed		: BOOL:= FALSE;
-	//nozzleCount					: INT:= 8;
 	iAdjValvePressureControl			: INT;
 	iTankLevelAnalogComm			: INT;
 	

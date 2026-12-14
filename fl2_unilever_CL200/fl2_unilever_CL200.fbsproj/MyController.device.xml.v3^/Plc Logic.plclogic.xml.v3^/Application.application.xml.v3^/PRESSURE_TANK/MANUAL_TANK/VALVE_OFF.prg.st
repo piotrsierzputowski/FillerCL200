@@ -18,7 +18,6 @@ END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(*xAdjValvePressureControlBuffertank_SteringEN:= FALSE;*)
 (* ###################################################################################################################### *)
 (* DM72F0 *)
 (* ###################################################################################################################### *)
@@ -29,7 +28,6 @@ machine.tankPressure.drive.manualPressureFeedOff();
 (* DO12TE *)
 machine.tankVolume.drive.closeInputValve ();
 machine.vF_TankDrainValve.fastStop ();
-//machine.vF1_safetyPumpValve.fastStop ();
 machine.vK_cleaningValve.fastStop ();
 machine.vH_sprayBollsValve.fastStop ();
 xOut_AirpressureFeedingWaterpump:= FALSE;

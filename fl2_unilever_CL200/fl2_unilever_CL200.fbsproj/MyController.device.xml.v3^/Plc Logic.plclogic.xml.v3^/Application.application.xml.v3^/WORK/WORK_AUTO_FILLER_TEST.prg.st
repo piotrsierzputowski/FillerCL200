@@ -45,7 +45,6 @@ distep_WorkAutoFillerTest:= 120;
 (* ################################################ *)
 120:
 IF fillerMachine.fillerModule.state.done THEN
-	//fillerMachine.fillerModule.drive.clrDone ();
 	distep_WorkAutoFillerTest:= 130;	
 ELSIF fillerMachine.fillerModule.state.error THEN
 	distep_WorkAutoFillerTest:= 500;

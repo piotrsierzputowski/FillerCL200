@@ -52,14 +52,6 @@ stop ();
 state.errMaxTimePump:= TRUE;
 distep_TimeWork:= 0;
 
-(*
-(* ###############################################*)
-30:
-IF (NOT xError) THEN
-	
-END_IF
-*)
-
 
 END_CASE
 

@@ -34,10 +34,9 @@ END_IF
 
 (* ################################################# *)
 5:
-//CIP_output.CIP_ready:=TRUE;
 CIP_output.CIP_return_pump_cmd:=TRUE;
 CIP_output.CIP_purge_request:=TRUE;
-IF CIP_input.CIP_Route_ok (*AND CIP_input.CIP_Ready*) AND CIP_input.CIP_Purge_ready THEN
+IF CIP_input.CIP_Route_ok  AND CIP_input.CIP_Purge_ready THEN
 	distep_FB_TankEmptying:= 10;
 ELSIF NOT(xTankStartEmptying) THEN
 	distep_FB_TankEmptying:= 1000;	
@@ -271,7 +270,6 @@ END_IF
 540:
 CIP_output.CIP_supply:=FALSE;
 CIP_output.CIP_return_pump_cmd:=FALSE;
-//CIP_output.CIP_ready:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
 TON_WaitForPressurInManifoldOff (IN:= FALSE, PT:= T#1S, Q=> , ET=> );
 IF (NOT TON_WaitForPressurInManifoldOff.Q) THEN
@@ -333,7 +331,6 @@ tankPressure.drive.releasePressure();
 
 CIP_output.CIP_supply:=FALSE;
 CIP_output.CIP_return_pump_cmd:=FALSE;
-//CIP_output.CIP_ready:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
 
 distep_FB_TankEmptying:= 1010;

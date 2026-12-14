@@ -31,19 +31,11 @@ xMBParam_CleanInLoop		:= R403100.3;
 xMBParam_CleaningParamLatch := R403100.4;
 
 
-//xOut_DosingSpeedFast:= xMBParam_FlowFast;
 iTankLevelAnalogComm := REAL_TO_INT(machine.tankVolume.state.tankActlevel/100*32767);
 xOut_RunPermissive	:= (machine.tankVolume.state.outProductFeeding AND machine.vA_MainInletValve.state.outOK) OR
 						CIP_Outputs.CIP_Ready;
 (* ###################################################################################################################### *)
 (* COUNT TIME PPHASE ALL *)
-(*
-TON_TimePhaseALL(IN:= g_b_TimePhaseAll_EN, PT:= g_TIME_TimePhase, Q=> , ET=> );
-IF TON_TimePhaseALL.Q AND g_b_TimePhaseAll_EN THEN
-	g_b_TimePhaseAll_END:= TRUE;
-	g_b_TimePhaseAll_EN:= FALSE;
-END_IF
-*)
 g_b_Opak_Tank_OK:= (((NOT xTANK_Send_MFILL_TankMinLevel) OR g_b_EndProdState) AND xTank_Zn_PRACA) OR 
 						(NOT xMBPar_FillerON) OR (NOT xMBPar_DosingON);
 
@@ -89,13 +81,6 @@ CASE wMB_TankPressure_Mode OF
 	4:	distep_WorkTankAuto:= 100;
 	5:	distep_WorkTankAuto:= 100;
 	6:	distep_WorkTankAuto:= 100;
-	(*
-	2:  distep_WorkTankAuto:= 1000;
-	3:	distep_WorkTankAuto:= 3000;
-	4:	distep_WorkTankAuto:= 3000;
-	5:	distep_WorkTankAuto:= 3000;
-	6:	distep_WorkTankAuto:= 3000;
-	*)
 	ELSE
 		distep_WorkTankAuto:= 20;
 END_CASE
@@ -182,12 +167,9 @@ IF machine.config.factorySim AND machine.packML_u2.state.workMode.auto THEN
 END_IF
 machine.vN_ManifoldValve.fastStart ();
 machine.tankVolume.drive.runWork ();
-//WORK_VOLUME_BUFFERTANK.START:= TRUE;
 machine.tankPressure.drive.releasePressure();
-//distep_WorkTankAuto:= 230;
 
 IF machine.tankVolume.state.tankLowLevel THEN
-//WORK_VOLUME_BUFFERTANK.START:= TRUE;
 	machine.tankPressure.drive.start();
 distep_WorkTankAuto:= 230;
 END_IF
@@ -219,7 +201,6 @@ END_IF
 (* ################################################# *)
 240:
 machine.tankPressure.drive.stop();
-//WORK_VOLUME_BUFFERTANK.START:= FALSE;
 machine.tankVolume.drive.stop ();
 distep_WorkTankAuto:= 250;
 
@@ -352,7 +333,6 @@ distep_WorkTankAuto:= 0;
 xMB_ConfirmStepWindow:= FALSE;
 CALC_TIME_TO_END.START:= FALSE;
 CALC_TIME_TO_END_ALL.START:= FALSE;
-//WORK_TANK_STEP.START:= FALSE;
 VALVE_OFF ();
 xTank_Zn_PRACA:= FALSE;
 distep_WorkTankAuto:= 8010;

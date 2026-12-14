@@ -19,29 +19,6 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
-(*
-
-	ETH_MCToFl1						: ETH_DATE;	
-
-	ETH_MCToFl1_SDI_In				: ST_SDI_In;
-	ETH_MCToRotator1_SDI_In			: ST_SDI_In;
-	ETH_MCToRotator1_Path1			: BOOL;
-	ETH_MCToRotator1_Path2			: BOOL;
-	ETH_MCToRotator2_SDI_In			: ST_SDI_In;
-	ETH_MCToRotator2_Path1			: BOOL;
-	ETH_MCToRotator2_Path2			: BOOL;	
-	
-	ETH_PackMLToFl1_Cmd 			: ETH_PACKML_CMD;
-	ETH_PackMLToFl1_PDPpackMLState	: PackML_CurrState_Type;
-	ETH_PackMLToFl1_MCpackMLState	: PackML_CurrState_Type;
-	ETH_PackMLToFl1_FL1packMLState	: PackML_CurrState_Type;
-	ETH_PackMLToFl1_FL2packMLState	: PackML_CurrState_Type;
-	ETH_PackMLToFl1_CAP1packMLState	: PackML_CurrState_Type;
-	ETH_PackMLToFl1_CAP2packMLState	: PackML_CurrState_Type;
-	ETH_PackMLToFl1_CDPpackMLState	: PackML_CurrState_Type;
-	ETH_PackMLToFl1_OUTpackMLState	: PackML_CurrState_Type;
-	
-*)
 
 (* ###################################################################################################################### *)
 ETH_MCToFl.work					:= iwEthernetIP_IW0.0;
@@ -75,7 +52,7 @@ ETH_PackMLToFl_Cmd.startCmd		:= iwEthernetIP_IW3.2;
 ETH_PackMLToFl_Cmd.stopCmd			:= iwEthernetIP_IW3.3; 
 
 (* ######################################################################## *)
-bTempPackMLState:= WORD_TO_BYTE (SHR(iwEthernetIP_IW3,8)); //WORD_TO_BYTE (iwEthernetIP_IW3_1 / 16#FF);
+bTempPackMLState:= WORD_TO_BYTE (SHR(iwEthernetIP_IW3,8));
 ETH_PackMLToFl_PDPpackMLState	:= BYTE_TO_PackML_CurrState (bTempPackMLState);
 
 bTempPackMLState:= WORD_TO_BYTE (iwEthernetIP_IW4);
@@ -106,21 +83,7 @@ ETH_MCToFl_SDI_In.Start[1]		:= iwEthernetIP_IW7.9;
 ETH_MCToFl_SDI_In.Start[2]		:= iwEthernetIP_IW7.10;
 
 (* ######################################################################## *)
-(*
-ETH_MCToRotator1_SDI_In.Start[0]	:= iwEthernetIP_IW8.0;
-ETH_MCToRotator1_SDI_In.Start[1]	:= iwEthernetIP_IW8.1;
-ETH_MCToRotator1_SDI_In.Start[2]	:= iwEthernetIP_IW8.2;
-ETH_MCToRotator1_Path1				:= iwEthernetIP_IW8.3;
-ETH_MCToRotator1_Path2				:= iwEthernetIP_IW8.4;
-*)			
 (* ######################################################################## *)
-(*
-ETH_MCToRotator2_SDI_In.Start[0]	:= iwEthernetIP_IW8.8;
-ETH_MCToRotator2_SDI_In.Start[1]	:= iwEthernetIP_IW8.9;
-ETH_MCToRotator2_SDI_In.Start[2]	:= iwEthernetIP_IW8.10;
-ETH_MCToRotator2_Path1				:= iwEthernetIP_IW8.11;
-ETH_MCToRotator2_Path2				:= iwEthernetIP_IW8.12;
-*)
 
 (* ######################################################################## *)
 

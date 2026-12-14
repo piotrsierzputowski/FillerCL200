@@ -48,7 +48,6 @@ VAR
 	diStateRequested			: DINT;
 	
 	// packML fb ModeManager
-	//fbModeManager				: PackML.FB_ModeManager;
 	fbUnitModeManager 			: PackML.FB_UnitModeManager2;
 	
 	xEnable						: BOOL;

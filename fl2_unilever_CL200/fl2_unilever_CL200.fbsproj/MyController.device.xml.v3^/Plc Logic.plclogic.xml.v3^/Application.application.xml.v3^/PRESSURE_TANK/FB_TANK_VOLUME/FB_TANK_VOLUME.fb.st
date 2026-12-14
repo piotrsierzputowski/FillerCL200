@@ -116,12 +116,6 @@ queMinLevel(
 state.tankMinLevel:= NOT (queMinLevel.out);
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-(*IF (pressureMeasureBuffertank < (param.setPressure + (3 * param.setPressureHistHigh))) AND 
-	(pressureMeasureBuffertank > (param.setPressure - (3 * param.setPressureHistLow))) THEN
-	state.tankPressureOK:= TRUE;
-ELSE
-	state.tankPressureOK:= FALSE;	
-END_IF*)
 
 IF (pressureMeasureBuffertank < (param.setPressure + 10)) AND 
 	(pressureMeasureBuffertank > (param.setPressure - 10)) THEN
@@ -148,7 +142,6 @@ state.outProductFeeding	:= prodFeeding.state.out;
 state.distep_FB_TankVolume:= distep_FB_TankVolume;
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-//manWork ();
 autoWork ();
 pumpTimeWork ();
 

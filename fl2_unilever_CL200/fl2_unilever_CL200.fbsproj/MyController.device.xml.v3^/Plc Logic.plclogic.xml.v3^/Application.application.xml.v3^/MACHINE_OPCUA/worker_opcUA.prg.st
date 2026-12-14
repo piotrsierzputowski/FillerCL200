@@ -34,24 +34,6 @@ wDoorsLSB:= DWORD_TO_WORD (machine.safetyStatus.doorsStatus);
 wDoorsHSB:= DWORD_TO_WORD (SHR(machine.safetyStatus.doorsStatus,16));
 
 
-(*
-opcUA_machine.pdpChangeOver		:= ETH_PackMLToFl2_pdpChangeOver;
-opcUA_machine.mcChangeOver		:= ETH_PackMLToFl2_mcChangeOver;
-opcUA_machine.flChangeOver		:= ETH_PackMLToFl2_flChangeOver;
-opcUA_machine.capChangeOver		:= ETH_PackMLToFl2_capChangeOver;
-opcUA_machine.cdpChangeOver		:= ETH_PackMLToFl2_cdpChangeOver;
-opcUA_machine.outChangeOver		:= ETH_PackMLToFl2_outChangeOver;
-
-opcUA_machine.completingState	:= ETH_PackMLToFl2_completingState;
-opcUA_machine.completeState		:= ETH_PackMLToFl2_completeState;
-*)
-
-(*
-opcUA_machine.changeOverRequest	:= ETH_PackMLToFl1_pdpChangeOver OR ETH_PackMLToFl1_mcChangeOver OR ETH_PackMLToFl1_flChangeOver OR
-									ETH_PackMLToFl1_capChangeOver OR ETH_PackMLToFl1_cdpChangeOver OR ETH_PackMLToFl1_outChangeOver;
-opcUA_machine.CIPRequest		:= ETH_PackMLToFl1_flChangeOver;
-*)
-
 
 opcUA_machine.PDP_PackMLMode	:= machine.packML_u2.state.workMode;
 opcUA_machine.MC_PackMLMode		:= machine.packML_u2.state.workMode;

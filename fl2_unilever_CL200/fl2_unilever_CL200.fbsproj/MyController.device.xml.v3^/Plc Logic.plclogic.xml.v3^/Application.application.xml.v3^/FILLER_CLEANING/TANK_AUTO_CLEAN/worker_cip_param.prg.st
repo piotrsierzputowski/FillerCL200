@@ -24,22 +24,22 @@ machine.param.cleaning_param.tankEmpting_timeAfterEmptying						:= WORD_TO_REAL(
 machine.param.cleaning_param.tankEmpting_tankEmptyLevel							:= INT_TO_REAL(iTankZeroLevel);
 
 machine.param.cleaning_param.connectionCleaning_timeAfterEmptying				:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
-machine.param.cleaning_param.connectionCleaning_setTankLvlMax					:= wMB_SetPointMAX_CLEAN_VolumeMeasureBuffertank/10;//rSetPointMAX_VolumeMeasureBuffertank;
+machine.param.cleaning_param.connectionCleaning_setTankLvlMax					:= wMB_SetPointMAX_CLEAN_VolumeMeasureBuffertank/10;
 machine.param.cleaning_param.connectionCleaning_inletDrainCleaningDuration		:= WORD_TO_REAL(wMB_TankClean_InletValveCleaningTime);
 
 machine.param.cleaning_param.tankCleaning_timeAfterEmptying						:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
 machine.param.cleaning_param.tankCleaning_sprayballDuration						:= WORD_TO_REAL(wMB_TankClean_SprayballCleanTime);
 machine.param.cleaning_param.tankCleaning_sprayballBreakDuration				:= WORD_TO_REAL(wMB_TankClean_SprayballCleanIdleTime);
 machine.param.cleaning_param.tankCleaning_nrSprayballCycles						:= WORD_TO_INT (wMB_TankClean_SprayballCleanRepeat);
-machine.param.cleaning_param.tankCleaning_setTankLvlMax							:= wMB_SetPointMAX_CLEAN_VolumeMeasureBuffertank/10;//rSetPointMAX_VolumeMeasureBuffertank;
+machine.param.cleaning_param.tankCleaning_setTankLvlMax							:= wMB_SetPointMAX_CLEAN_VolumeMeasureBuffertank/10;
 
 machine.param.cleaning_param.nozzlesCleaning_timeAfterEmptying					:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
 machine.param.cleaning_param.nozzlesCleaning_iCntNozzleCycleClean				:= WORD_TO_INT(wMB_CntNozzleCycleClean);
 machine.param.cleaning_param.nozzlesCleaning_timeNozzlesOpen					:= WORD_TO_REAL(wMB_NozzleCleanTime);
 machine.param.cleaning_param.nozzlesCleaning_timeNozzleDelayClose				:= 1;
 machine.param.cleaning_param.nozzlesCleaning_timeManifoldCleaning				:= WORD_TO_REAL(wMB_ManifoldCleaningTime);
-machine.param.cleaning_param.nozzlesCleaning_setTankLvlMax						:= wMB_SetPointMAX_CLEAN_VolumeMeasureBuffertank/10;//rSetPointMAX_VolumeMeasureBuffertank;
-machine.param.cleaning_param.nozzlesCleaning_setTankLvlMin						:= wMB_SetPointMIN_CLEAN_VolumeMeasureBuffertank/10;//rSetPointMIN_VolumeMeasureBuffertank;
+machine.param.cleaning_param.nozzlesCleaning_setTankLvlMax						:= wMB_SetPointMAX_CLEAN_VolumeMeasureBuffertank/10;
+machine.param.cleaning_param.nozzlesCleaning_setTankLvlMin						:= wMB_SetPointMIN_CLEAN_VolumeMeasureBuffertank/10;
 
 machine.param.cleaning_param.nozzlesBlowing_timeAfterEmptying					:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
 machine.param.cleaning_param.nozzlesBlowing_iCntNozzleCycleBlow					:= WORD_TO_INT(wMB_BlowingReapeatCycle);

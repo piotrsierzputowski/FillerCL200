@@ -82,144 +82,14 @@ END_IF
 (* ################################################# *)
 110:
 CIP_output.CIP_supply:=TRUE;
-//IF CIP_input.CIP_running THEN
 CIP_output.CIP_return_pump_cmd:=TRUE;
-distep_FB_TankCleaning:= 300;//200;
+distep_FB_TankCleaning:= 300;
 IF NOT(xStartTankCleaning) THEN
 	distep_FB_TankCleaning:= 1000;
-ELSIF xAlarm THEN// OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	distep_FB_TankCleaning:= 5000;	
 END_IF
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-(*
-(* ################################################# *)
-200:
-vN_ManifoldValve.fastStop();
-vF_TankDrainValve.fastStart();
-//vK_cleaningValve.fastStart();
-//vM_TankDrainValve.fastStart();
-vT_CIPValve.fastStart();
-CIP_output.CIP_ready:=TRUE;
-
-
-IF vF_TankDrainValve.state.outOK  AND CIP_input.CIP_running(*AND vT_CIPValve.state.outOK AND vK_cleaningValve.state.outOK*) THEN
-	distep_FB_TankCleaning:= 210;
-END_IF
-
-IF NOT(xStartTankCleaning) THEN
-	TON_Sprayball(IN:= FALSE);
-	TON_VentingValveCleaning(IN:= FALSE);
-	vK_cleaningValve.fastStop ();
-	distep_FB_TankCleaning:= 1000;
-ELSIF xAlarm OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
-	TON_Sprayball(IN:= FALSE);
-	TON_VentingValveCleaning(IN:= FALSE);
-	vK_cleaningValve.fastStop ();
-	distep_FB_TankCleaning:= 5000;	
-END_IF
-
-(* ################################################# *)
-210:
-TON_VentingValveCleaningDelay(IN:= TRUE, PT:= T#3S);
-IF (*iActSprayballCycle = 0 AND*) NOT(TON_VentingValveCleaning.Q) AND TON_VentingValveCleaningDelay.Q THEN
-	vK_cleaningValve.fastStart();
-	TON_VentingValveCleaning(IN:= TRUE, PT:= timVentingValveCleaning);
-END_IF
-
-IF TON_VentingValveCleaning.Q THEN
-	TON_VentingValveCleaningDelay(IN:=FALSE);
-	TON_VentingValveCleaning(IN:=FALSE);
-	TON_Sprayball(IN:=FALSE);
-	vK_cleaningValve.fastStop ();
-	distep_FB_TankCleaning:= 220;
-END_IF
-
-IF NOT(xStartTankCleaning) THEN
-	TON_Sprayball(IN:= FALSE);
-	TON_VentingValveCleaning(IN:= FALSE);
-	vK_cleaningValve.fastStop ();
-	distep_FB_TankCleaning:= 1000;
-ELSIF xAlarm OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
-	TON_Sprayball(IN:= FALSE);
-	TON_VentingValveCleaning(IN:= FALSE);
-	vK_cleaningValve.fastStop ();
-	distep_FB_TankCleaning:= 5000;	
-END_IF
-
-(* ################################################# *)
-220:
-TON_Sprayball(IN:= TRUE, PT:=timSprayballBreakDuration);
-IF TON_Sprayball.Q THEN
-	vH_sprayBolls.fastStart();
-	IF vH_sprayBolls.state.outOK THEN
-		TON_Sprayball(IN:= FALSE);
-		distep_FB_TankCleaning:= 230;
-	END_IF
-ELSIF NOT(xStartTankCleaning) THEN
-	TON_Sprayball(IN:= FALSE);
-	TON_VentingValveCleaning(IN:= FALSE);
-	distep_FB_TankCleaning:= 1000;
-ELSIF xAlarm OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
-	TON_Sprayball(IN:= FALSE);
-	TON_VentingValveCleaning(IN:= FALSE);
-	distep_FB_TankCleaning:= 5000;	
-END_IF
-
-(* ################################################# *)
-230:
-TON_Sprayball(IN:= TRUE, PT:=timSprayballDuration);
-IF TON_Sprayball.Q THEN
-	vH_sprayBolls.fastStop();
-	IF vH_sprayBolls.state.inOK THEN
-		TON_Sprayball(IN:= FALSE);
-		distep_FB_TankCleaning:= 240;
-	END_IF
-ELSIF NOT(xStartTankCleaning) THEN
-	TON_Sprayball(IN:= FALSE);
-	TON_VentingValveCleaning(IN:= FALSE);
-	distep_FB_TankCleaning:= 1000;
-ELSIF xAlarm OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
-	TON_Sprayball(IN:= FALSE);
-	TON_VentingValveCleaning(IN:= FALSE);
-	distep_FB_TankCleaning:= 5000;	
-END_IF
-(* ################################################# *)
-240:
-TON_Sprayball(IN:= TRUE, PT:=timSprayballBreakDuration);
-IF TON_Sprayball.Q THEN
-	vI_sprayBolls.fastStart();
-	IF vI_sprayBolls.state.outOK THEN
-		TON_Sprayball(IN:= FALSE);
-		distep_FB_TankCleaning:= 250;
-	END_IF
-ELSIF NOT(xStartTankCleaning) THEN
-	TON_Sprayball(IN:= FALSE);
-	TON_VentingValveCleaning(IN:= FALSE);
-	distep_FB_TankCleaning:= 1000;
-ELSIF xAlarm OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
-	TON_Sprayball(IN:= FALSE);
-	TON_VentingValveCleaning(IN:= FALSE);
-	distep_FB_TankCleaning:= 5000;	
-END_IF
-
-(* ################################################# *)
-250:
-TON_Sprayball(IN:= TRUE, PT:=timSprayballDuration);
-IF TON_Sprayball.Q THEN
-	vI_sprayBolls.fastStop();
-	IF vI_sprayBolls.state.inOK THEN
-		TON_Sprayball(IN:= FALSE);
-		distep_FB_TankCleaning:= 270;
-	END_IF
-ELSIF NOT(xStartTankCleaning) THEN
-	TON_Sprayball(IN:= FALSE);
-	TON_VentingValveCleaning(IN:= FALSE);
-	distep_FB_TankCleaning:= 1000;
-ELSIF xAlarm OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
-	TON_Sprayball(IN:= FALSE);
-	TON_VentingValveCleaning(IN:= FALSE);
-	distep_FB_TankCleaning:= 5000;	
-END_IF*)
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 (* ################################################# *)
 200:
@@ -239,14 +109,13 @@ IF NOT(xStartTankCleaning) THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 1000;
-ELSIF xAlarm (*OR (volumeMeasureBuffertank > param.setTankLvlMax)*) THEN
+ELSIF xAlarm  THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 5000;	
 END_IF
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
 	vD_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
 	CIP_output.CIP_open_drain := FALSE;
@@ -260,14 +129,13 @@ IF TON_Sprayball.Q THEN
 	TON_Sprayball(IN:=FALSE);
 	vI_sprayBolls.fastStop();
 	distep_FB_TankCleaning:= 210;
-ELSIF xAlarm (*OR (volumeMeasureBuffertank > param.setTankLvlMax)*) THEN
+ELSIF xAlarm  THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 5000;
 END_IF;
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
 	vD_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
 	CIP_output.CIP_open_drain := FALSE;
@@ -286,14 +154,13 @@ IF NOT(xStartTankCleaning) THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 1000;
-ELSIF xAlarm (*OR (volumeMeasureBuffertank > param.setTankLvlMax)*) THEN
+ELSIF xAlarm  THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 5000;	
 END_IF
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
 	vD_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
 	CIP_output.CIP_open_drain := FALSE;
@@ -309,14 +176,13 @@ ELSIF NOT(xStartTankCleaning) THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 1000;
-ELSIF xAlarm (*OR (volumeMeasureBuffertank > param.setTankLvlMax)*) THEN
+ELSIF xAlarm  THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 5000;	
 END_IF
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
 	vD_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
 	CIP_output.CIP_open_drain := FALSE;
@@ -329,14 +195,13 @@ IF TON_Sprayball.Q THEN
 	TON_Sprayball(IN:=FALSE);
 	vK_cleaningValve.fastStop();
 	distep_FB_TankCleaning:= 230;
-ELSIF xAlarm (*OR (volumeMeasureBuffertank > param.setTankLvlMax)*) THEN
+ELSIF xAlarm  THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 5000;
 END_IF;
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
 	vD_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
 	CIP_output.CIP_open_drain := FALSE;
@@ -358,7 +223,6 @@ ELSIF xAlarm THEN
 END_IF
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
 	vD_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
 	CIP_output.CIP_open_drain := FALSE;
@@ -369,7 +233,7 @@ IF NOT(xStartTankCleaning) THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 1000;
-ELSIF xAlarm (*OR (volumeMeasureBuffertank > param.setTankLvlMax)*) THEN
+ELSIF xAlarm  THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 5000;	
@@ -385,14 +249,13 @@ ELSIF NOT(xStartTankCleaning) THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 1000;
-ELSIF xAlarm (*OR (volumeMeasureBuffertank > param.setTankLvlMax)*) THEN
+ELSIF xAlarm  THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 5000;	
 END_IF
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
 	vD_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
 	CIP_output.CIP_open_drain := FALSE;
@@ -405,14 +268,13 @@ IF TON_Sprayball.Q THEN
 	TON_Sprayball(IN:=FALSE);
 	vH_sprayBolls.fastStop();
 	distep_FB_TankCleaning:= 250;
-ELSIF xAlarm (*OR (volumeMeasureBuffertank > param.setTankLvlMax)*) THEN
+ELSIF xAlarm  THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 5000;
 END_IF;
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
 	vD_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
 	CIP_output.CIP_open_drain := FALSE;
@@ -434,7 +296,6 @@ ELSIF xAlarm THEN
 END_IF
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
 	vD_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
 	CIP_output.CIP_open_drain := FALSE;
@@ -445,7 +306,7 @@ IF NOT(xStartTankCleaning) THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 1000;
-ELSIF xAlarm (*OR (volumeMeasureBuffertank > param.setTankLvlMax)*) THEN
+ELSIF xAlarm  THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 5000;	
@@ -456,10 +317,6 @@ tankPressure.drive.stop();
 iActSprayballCycle := iActSprayballCycle + 1;
 IF StageEnd THEN
 	distep_FB_TankCleaning:= 470;
-(*ELSIF
-	iActSprayballCycle >= param.nrSprayballCycles THEN
-	iActSprayballCycle := 0;		
-	distep_FB_TankCleaning:= 200;//470;*)
 ELSE
 	distep_FB_TankCleaning:= 200;
 END_IF
@@ -497,14 +354,13 @@ ELSIF NOT(xStartTankCleaning) THEN
 	TON_VentingValveCleaning(IN:= FALSE);
 	TON_VentingValveCleaningDelay(IN:= FALSE);
 	distep_FB_TankCleaning:= 1000;
-ELSIF xAlarm (*OR (volumeMeasureBuffertank > param.setTankLvlMax)*) THEN
+ELSIF xAlarm  THEN
 	TON_Sprayball(IN:= FALSE);
 	TON_VentingValveCleaning(IN:= FALSE);
 	distep_FB_TankCleaning:= 5000;	
 END_IF
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
 	vD_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
 	CIP_output.CIP_open_drain := FALSE;
@@ -515,7 +371,7 @@ END_IF
 (* ################################################# *)
 470:
 vD_tankInletDrain.fastStart();
-CIP_output.CIP_open_drain:=FALSE;//TRUE;
+CIP_output.CIP_open_drain:=FALSE;
 
 TON_Sprayball(IN:= TRUE, PT:=T#1S);
 
@@ -527,45 +383,24 @@ END_IF
 (* ################################################# *)
 480:
 
-//CIP_output.CIP_ready:=FALSE;
-
-//vA_MainInletValve.fastStart();
 vH_sprayBolls.fastStop();
 vI_sprayBolls.fastStop();
 vK_cleaningValve.fastStop();
-//vD_tankInletDrain.fastStop();
 vT_CIPValve.fastStop();
-(*IF rSetPressure > 0 THEN
-	tankPressure.drive.start();
-END_IF*)
 
 distep_FB_TankCleaning:= 500;
 
 (* ################################################# *)
-(*490:
-tankPressure.drive.stop();
-iActSprayballCycle := iActSprayballCycle + 1;
-IF iActSprayballCycle >= param.nrSprayballCycles THEN
-	iActSprayballCycle := 0;		
-	distep_FB_TankCleaning:= 500;
-ELSE
-	distep_FB_TankCleaning:= 200;
-END_IF*)
 
 (* ################################################# *)
 (* ################################################# *)
 500:
-//CIP_output.CIP_ready:=FALSE;
-//IF NOT CIP_input.CIP_running THEN
 	distep_FB_TankCleaning:= 501;
-//END_IF
 
 (* ################################################# *)
 501:
-//vA_MainInletValve.fastStop();
 vH_sprayBolls.fastStop();
 vI_sprayBolls.fastStop();
-//vD_tankInletDrain.fastStop();
 vK_cleaningValve.fastStop ();
 vT_CIPValve.fastStop();
 distep_FB_TankCleaning:= 505;
@@ -575,7 +410,7 @@ distep_FB_TankCleaning:= 505;
 IF rSetPressure > 0 THEN
 	tankPressure.drive.start();
 END_IF
-distep_FB_TankCleaning:= 520;//510;
+distep_FB_TankCleaning:= 520;
 
 (* ################################################# *)
 510:
@@ -583,7 +418,7 @@ IF xTankEmpty THEN
 	distep_FB_TankCleaning:= 520;
 ELSIF (NOT xStartTankCleaning) THEN
 	distep_FB_TankCleaning:= 1000;
-ELSIF xAlarm (*OR (volumeMeasureBuffertank > param.setTankLvlMax)*) THEN
+ELSIF xAlarm  THEN
 	distep_FB_TankCleaning:= 5000;	
 END_IF
 
@@ -643,7 +478,6 @@ distep_FB_TankCleaning:= 1010;
 vA_MainInletValve.fastStop ();
 vH_sprayBolls.fastStop();
 vI_sprayBolls.fastStop();
-//vD_tankInletDrain.fastStop ();
 vF_TankDrainValve.fastStop ();
 vH_sprayBolls.fastStop ();
 vI_sprayBolls.fastStop ();
@@ -657,7 +491,6 @@ tankPressure.drive.releasePressure();
 
 CIP_output.CIP_supply:=FALSE;
 CIP_output.CIP_return_pump_cmd:=FALSE;
-//CIP_output.CIP_ready:=FALSE;
 
 distep_FB_TankCleaning:= 1020;
 

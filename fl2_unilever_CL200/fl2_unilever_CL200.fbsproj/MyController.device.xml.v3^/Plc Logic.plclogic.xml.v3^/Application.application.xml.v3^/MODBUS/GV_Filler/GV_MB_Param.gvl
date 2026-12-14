@@ -674,10 +674,6 @@ g_TIME_Sanitization_Time					:TIME;
 
 
 (* ########################################################## *)
-//g_TIME_Czas_Spr_Opak_WE					:TIME;
-//g_TIME_Czas_Spr_Opak_FC_WE				:TIME;
-//g_TIME_Start_Sep_WY_Nal	 				:TIME;
-//g_TIME_Stop_Sep_WY_Nal	 				:TIME;
 g_TIME_Czas_braku_Opk_Sep_WY_Nal   		:TIME;
 g_TIME_Max_Czas_Poz_Wyl  				:TIME;
 timMaxTimeNozzleCycle 				:TIME;
@@ -721,8 +717,6 @@ g_TIME_Max_Czas_Cyklu_Doz				: TIME;
 g_TIME_Op_Powrotu_CENTR					: TIME;
 
 
-
-//g_TIME_PrzepCzasWyjazduOpak_Nal			: TIME;
 
 
 (* ###################################################################### *)
@@ -917,17 +911,6 @@ wMB_QUE_Platynki_2_OFF					AT %MW433 : WORD;
 
 g_TIME_StartSepPrzygrzewanie2				:TIME;
 g_TIME_StopSepPrzygrzewanie2				:TIME;
-(*	
-g_TIME_StartSilPrzygrzewanie2				:TIME;
-g_TIME_StopSilPrzygrzewanie2				:TIME;
-g_TIME_StartCentrPrzygrzewanie2				:TIME;
-g_TIME_StopCentrPrzygrzewanie2				:TIME;
-g_TIME_StartProzniPrzygrzewanie2			:TIME;
-g_TIME_StopProzniPrzygrzewanie2				:TIME;
-
-g_TIME_StartPodPlatynkiPrzygrzewanie2		:TIME;
-g_TIME_StopPodPlatynkiPrzygrzewanie2		:TIME;
-*)
 
 wMB_RelayTank : WORD;
 

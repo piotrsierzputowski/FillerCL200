@@ -90,8 +90,6 @@ Refr_008(
 	B03:= xMB_AutoVentingStart, 
 	B04:= xMB_AutoVentingStop, 
 	B05:= xMB_SepWeNal, 
-	//B06:= machine.TankBuffer.state.tankRunPause OR machine.tankVolume.state.tankRunPause,    //xMB_Pompa_PAUZA, 
-	//B07:= machine.TankBuffer.state.tankRunWork OR machine.tankVolume.state.tankRunWork,   //xMB_Pompa_PRACA, 
 	B06:= machine.tankVolume.state.tankRunPause,    //xMB_Pompa_PAUZA, 
 	B07:= machine.tankVolume.state.tankRunWork,   //xMB_Pompa_PRACA, 
 	B08:= xMB_SepWyNal, 
@@ -453,49 +451,8 @@ Refr_1235(
 	
 (* ############################################################ *)
 (* 40076 *)
-(*
-Refr_049(
-	B00:= xMB_EZ_SepPrzygrzewanie2, 
-	B01:= xMB_EZ_SilPrzygrzewanie2, 
-	B02:= xMB_EZ_CentrPrzygrzewanie2, 
-	B03:= xMB_EZ_ProzniaPrzygrzewanie2, 
-	B04:= xMB_EZ_SilPodPrzygrzewanie2, 
-	B05:= FALSE, 
-	B06:= xMB_EZ_SepZgrzewanie2, 
-	B07:= xMB_EZ_SilZgrzewanie2, 
-	B08:= FALSE, 
-	B09:= FALSE, 
-	B10:= xMB_EZ_Sep_NakWieczk1, 
-	B11:= xMB_EZ_Sil_NakWieczk1, 
-	B12:= xMB_EZ_Centr_NakWieczk1, 
-	B13:= xMB_EZ_Proznia_NakWieczk1, 
-	B14:= xMB_EZ_SilPod_NakWieczk1, 
-	B15:= xMB_EZ_Sep_WbWieczk1, 
-	W=> R40049);
-*)	
 	
 (* ############################################################ *)
-(*
-(* 401230 *)
-Refr_1230(
-	B00:= FALSE, 
-	B01:= FALSE, 
-	B02:= FALSE, 
-	B03:= FALSE, 
-	B04:= FALSE, 
-	B05:= FALSE, 
-	B06:= xMB_SEP_CTRL_CAP, 
-	B07:= xMB_Reject, 
-	B08:= xMB_RejectConveyor, 
-	B09:= FALSE, 
-	B10:= FALSE, 
-	B11:= FALSE, 
-	B12:= FALSE, 
-	B13:= FALSE, 
-	B14:= FALSE, 
-	B15:= FALSE, 
-	W=> R41230);
-*)
 (* ######################################################################################### *)
 	
 (* ############################################################ *)

@@ -19,21 +19,6 @@ END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(*xMBRun_NozzlesAutoClean		:= R40081.3;
-xMBStop_NozzlesAutoClean	:= R40082.3;
-
-IF xMBRun_NozzlesAutoClean THEN
-	xMB_NozzlesAutoVenting:= TRUE;
-	xMBRun_NozzlesAutoClean:= FALSE;
-	R40081:= R40081 AND ( 2#1111_1111_1111_0111);
-END_IF
-
-IF xMBStop_NozzlesAutoClean THEN
-	xMB_NozzlesAutoVenting:= FALSE;
-	xMBStop_NozzlesAutoClean:= FALSE;
-	R40082:= R40082 AND ( 2#1111_1111_1111_0111);
-END_IF
-*)
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -86,8 +71,6 @@ IF (NOT xMB_NozzlesAutoClean) THEN
 	distep_AutoVenting:= 70;
 ELSIF (NOT xMB_NozzlesAutoVenting) THEN
 	distep_AutoVenting:= 1000;	
-(*ELSIF (NOT xMB_In_DS_CipActive) THEN
-	distep_AutoCleaning:= 1000;	*)
 ELSIF (NOT machine.state.emergencyDelayed) THEN
 	distep_AutoVenting:= 5000;	
 END_IF

@@ -66,7 +66,7 @@ CASE distep_StationCtrl OF
 		ELSIF machine.packML_u2.state.workState.completing AND NOT machine.packML_u2.state.xCompletingDone THEN
 			stateChangeAborted := FALSE;
 			distep_StationCtrl := 1000;
-		ELSIF NOT machine.packML_u2.state.stationAborted (*AND machine.packML_u2.state.workMode.auto*) THEN
+		ELSIF NOT machine.packML_u2.state.stationAborted  THEN
 			stateChangeAborted := FALSE;
 			distep_StationCtrl := 0;
 		END_IF

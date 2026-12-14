@@ -22,20 +22,10 @@ END_VAR
 VAR_IN_OUT
 	tankVolume					: TANK_VOLUME;
 	tankPressure				: TANK_PRESSURE;
-	//inputValve					: FB_ACTUATOR;
 	colectorDrainValve1			: FB_ACTUATOR;
 	colectorDrainValve2			: FB_ACTUATOR;
-	//vF_TankDrainValve			: FB_ACTUATOR;
-	//nozzleCleaning				: FB_NOZZLE_POS_CLEAN;
 	sealingCleanValve			: FB_ACTUATOR;
 	vN_ManifoldValve			: FB_ACTUATOR;
-	//waterRinsingValveX			: FB_ACTUATOR;
-	//waterRinsingValveY			: FB_ACTUATOR;
-	//waterRinsingValveZ			: FB_ACTUATOR;
-	//manifoldvalveO				: FB_ACTUATOR;
-	//manifoldvalveP				: FB_ACTUATOR;
-	//manifoldvalveR				: FB_ACTUATOR;
-	//manifoldvalveS				: FB_ACTUATOR;
 	nozzles							: ARRAY [1..MAX_NR_NOZZLES] OF ETH_NOZZLE;
 	dosingModule					: PLC_DOSING;
 	vT_CIPValve						: FB_ACTUATOR;
@@ -222,7 +212,7 @@ END_IF
 210:
 inx:=inx+1;
 IF inx>MAX_NR_NOZZLES THEN
-	distep_FB_OilFlush:= 300;//400;
+	distep_FB_OilFlush:= 300;
 ELSE
 	dosingModule.drive.init();
 	distep_FB_OilFlush:= 200;
@@ -230,68 +220,6 @@ END_IF
 	
 ///////////////////////////////////////////////////////////////////////////////////////////////////////// flushin all nozzles at same time
 (* ################################################# *)
-(*280:
-TON_ErrTimeOut(IN:=CIP_input.CIP_OilFlushStarted,PT:=T#5M);
-	
-flushingDone:=TRUE;
-
-IF CIP_input.CIP_Purge_ready THEN
-	FOR inx :=1 TO MAX_NR_NOZZLES DO
-		nozzles[inx].open:= TRUE;
-		nozzles[inx].close:= FALSE;
-	END_FOR
-END_IF
-
-FOR inx := 1 TO MAX_NR_NOZZLES DO
-	IF HSCSimFlow[inx].CurrentValue > param.flushDose THEN
-		nozzles[inx].open:= FALSE;
-		nozzles[inx].close:= TRUE;
-	ELSE
-		flushingDone := FALSE;		
-	END_IF
-END_FOR
-
-IF NOT CIP_input.CIP_Purge_ready THEN
-	FOR inx :=1 TO MAX_NR_NOZZLES DO
-		nozzles[inx].open:= FALSE;
-		nozzles[inx].close:= TRUE;
-	END_FOR	
-END_IF
-
-IF tankVolume.state.tankActlevel > 5 THEN
-	CIP_output.CIP_Ready_for_OilFlush:=FALSE;
-END_IF
-IF tankVolume.state.tankActlevel < 3 THEN
-	CIP_output.CIP_Ready_for_OilFlush:=TRUE;
-END_IF
-
-IF flushingDone THEN
-	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
-	TON_NozzleCloseDelay(IN:= FALSE, PT:= , Q=> , ET=> );
-	TON_ErrTimeOut(IN:=FALSE);
-	distep_FB_OilFlush:= 290;
-ELSIF TON_ErrTimeOut.Q THEN
-	state.err_flushing_timeout:=TRUE;
-	distep_FB_OilFlush:= 5000;
-ELSIF (NOT xStartOilFlush) THEN
-	distep_FB_OilFlush:= 1000;	
-ELSIF xAlarm THEN
-	distep_FB_OilFlush:= 1000;
-END_IF
-	
-(* ################################################# *)
-290:
-TON_NozzleOpen(IN:= TRUE, PT:= T#2S , Q=> , ET=> );
-	
-FOR inx :=1 TO MAX_NR_NOZZLES DO
-	nozzles[inx].open:= FALSE;
-	nozzles[inx].close:= TRUE;
-END_FOR
-
-IF TON_NozzleOpen.Q THEN
-	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
-	distep_FB_OilFlush:= 400;
-END_IF*)
 
 ////////////////////////////////////////////////////////////////////// Holding oil phase
 (* ################################################# *)
@@ -349,7 +277,7 @@ FOR inx :=1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= TRUE;
 	nozzles[inx].close:= FALSE;
 END_FOR
-IF (*NOT CIP_input.CIP_OilFlushStarted AND*) tankVolume.state.tankActlevel < 1 THEN
+IF  tankVolume.state.tankActlevel < 1 THEN
 	distep_FB_OilFlush:= 410;
 ELSIF (NOT xStartOilFlush) THEN
 	distep_FB_OilFlush:= 1000;	
@@ -428,7 +356,7 @@ END_IF
 sealingCleanValve.fastStop ();
 TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_NozzleOpen.Q) THEN
-	distep_FB_OilFlush:= 850;//810;	
+	distep_FB_OilFlush:= 850;
 END_IF
 
 (* ################################################# *)
@@ -544,7 +472,6 @@ END_IF
 
 (* ################################################# *)
 5020:
-//sealingCleanValve.fastStop ();
 tankPressure.drive.stop ();
 colectorDrainValve1.fastStop ();
 colectorDrainValve2.fastStop ();

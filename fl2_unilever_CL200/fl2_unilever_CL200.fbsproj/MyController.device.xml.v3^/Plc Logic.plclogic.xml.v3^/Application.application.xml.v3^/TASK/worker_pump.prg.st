@@ -23,7 +23,6 @@ __IMPLEMENTATION__
 (* ############################################################################################################## *)
 xIn_InputValveOpen			:= TRUE;
 xIn_InputValveClose			:= TRUE;
-//xIn_ExtPumpValveOpen		:= TRUE;
 xIn_ExtPumpValveClose		:= TRUE;
 
 (* ############################################################################################################## *)
@@ -58,7 +57,6 @@ machine.pumpDryControl.param.tDrySensorCleanOFF	:= WORD_TO_REAL (wMB_CzasKontrSu
 machine.pumpDryControl.param.tDrySensorWorkON	:= WORD_TO_REAL (wMB_CzasKontrSuchobieguOFF) / 10;
 machine.pumpDryControl.param.tDrySensorWorkOFF	:= WORD_TO_REAL (wMB_CzasKontrSuchobieguON) / 10;
 
-//xIn_DrySensor:= xIn_TankMinSens;
 xIn_DrySensor:= TRUE;
 
 machine.pumpDryControl.drive (
@@ -112,9 +110,6 @@ ELSE
 END_IF
 
 machine.TankBuffer.drive(
-	//xLowLevelSensor:= (NOT QUE_Zn_LowTankLevel_IN), 
-	//xDownSensor:= (NOT xIn_TankOverflowSens), 
-	//xUpSensor:= (NOT  xIn_TankOverflowSens), 
 	xLowLevelSensor:= ( xTank_LowlevelSens), 
 	xDownSensor:= ( xTank_MinlevelSens), 
 	xUpSensor:=  ( xTank_MaxlevelSens), 
@@ -125,23 +120,10 @@ machine.TankBuffer.drive(
 	param:= machine.TankBuffer.param, 
 	state=> machine.TankBuffer.state);
 
-(*machine.TankBuffer.drive(
-	xLowLevelSensor:= xIn_TankMinSens, 
-	xDownSensor:= xIn_TankMaxSens, 
-	xUpSensor:= (NOT xIn_TankOverflowSens), 
-	xOvrSensor:= TRUE, 
-	xValveOpenSens:= xIn_ExtPumpValveOpen, 
-	xValveCloseSens:= TRUE, 
-	xError:= xMBErr_AWARIA OR xMBErr_AWARIA_Z1x, 
-	param:= machine.TankBuffer.param, 
-	state=> machine.TankBuffer.state);*)
-
 	
 xOut_ExtPump_Valve:= machine.TankBuffer.state.outValvePump;
-//xOut_ExternalPump:= machine.TankBuffer.state.outPump;	
 	
 IF machine.TankBuffer.state.errMaxTimePump THEN
-	///xMBErr_ExternalPump:= TRUE;
 	machine.TankBuffer.drive.clearError ();	
 END_IF
 

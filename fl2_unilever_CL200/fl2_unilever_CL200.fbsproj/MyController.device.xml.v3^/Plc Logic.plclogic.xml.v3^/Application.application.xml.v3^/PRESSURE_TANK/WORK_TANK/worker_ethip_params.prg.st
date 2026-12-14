@@ -89,7 +89,6 @@ IPArr:=FL_CPX_1_RemoteAdapter.IpAddress;
 IPAddress.A:=IPArr[1];
 IPAddress.B:=IPArr[2];
 IPAddress.C:=IPArr[3];
-//IPAddress.D:=81; //82, 83, 84
 
 IF idx <= 16 THEN
 	port:=idx;
@@ -123,7 +122,6 @@ CASE comm_step OF
 			xStartTuningFl1:=FALSE;		
 		END_IF
 		
-		//WriteEthip.i_xExecute					:=FALSE;
 			
 	10:	//Write Control Deviation - 0,1 - FL32
 		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
@@ -631,9 +629,6 @@ WriteEthip(
 IF WriteEthip.q_xError THEN
 	errorstep:=comm_step;
 	errorDevice:=idx;
-	//xStartParams := FALSE;
-	//comm_step := 0;
-	//WriteEthip.i_xExecute				:=FALSE;
 	
 END_IF
 

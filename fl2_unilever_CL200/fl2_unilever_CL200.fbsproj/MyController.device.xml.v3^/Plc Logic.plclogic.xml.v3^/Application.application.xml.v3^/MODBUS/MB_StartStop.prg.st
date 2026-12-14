@@ -37,27 +37,11 @@ xMBStop_START_HMI					:= R40054.0;
 xMB_START_HMI:= machine.state.active;
 
 (* ###################################################################################################################### *)
-//TON_StartPulse(IN:= ETH_FillerToCapper_StartPulse OR ETH_FillerToCDP_StartPulse, PT:= T#2S, Q=> , ET=> );
-//IF TON_StartPulse.Q THEN
-//	ETH_FillerToCapper_StartPulse:= FALSE;	
-//	ETH_FillerToCDP_StartPulse:= FALSE;
-//END_IF
-
-//TON_StopPulse(IN:= ETH_FillerToCapper_StopPulse OR ETH_FillerToCDP_StopPulse, PT:= T#1S, Q=> , ET=> );
-//IF TON_StopPulse.Q THEN
-//	ETH_FillerToCapper_StopPulse:= FALSE;
-//	ETH_FillerToCDP_StopPulse:= FALSE;	
-//END_IF
 
 
-
-//machine.config.capperStart				:= FALSE;
-//machine.config.cdpStart					:= TRUE;
-//machine.config.capperStop				:= FALSE;
-//machine.config.cdpStop					:= TRUE;
 
 (* ###################################################################################################################### *)
-IF xMBRun_START_HMI (*OR (ETH_CapperToFiller_StartPulse AND machine.config.startFromCapper)*) THEN
+IF xMBRun_START_HMI  THEN
  	xMBRun_START_HMI:= FALSE;
 	xStartHMI:= TRUE;
 	R40053:= R40053 AND ( 2#1111_1111_1111_1110);
@@ -83,9 +67,6 @@ xMBRun_RESET_HMI					:= R40053.1;
 
 IF xMBRun_RESET_HMI THEN
 	iResetCnt:= iResetCnt + 1;
-//	IF (NOT machine.state.active) THEN
-//		machine.cmd.init:= TRUE;
-//	END_IF
 	xResetHMI:= TRUE;
 	xMBRun_RESET_HMI:= FALSE;
 	R40053:= R40053 AND ( 2#1111_1111_1111_1101);
@@ -100,7 +81,6 @@ xMBStop_START_LongStop_HMI			:= R40054.1;
 
 IF xMBStop_START_LongStop_HMI THEN
 	iLongStopCnt:= iLongStopCnt + 1;
-	//CLR_INIT ();
 	xAbortHMI:= TRUE;
 	xMBStop_START_LongStop_HMI:= FALSE;
 	R40054:= R40054 AND ( 2#1111_1111_1111_1101);
@@ -109,9 +89,6 @@ END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(*IF ETH_CapperToFiller_StopPulse THEN
-	machine.state.stoping:= TRUE;	
-END_IF*)
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

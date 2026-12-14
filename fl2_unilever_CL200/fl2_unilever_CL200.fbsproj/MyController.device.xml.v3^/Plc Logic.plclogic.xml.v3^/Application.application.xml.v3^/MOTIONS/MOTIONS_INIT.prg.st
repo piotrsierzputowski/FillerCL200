@@ -45,13 +45,6 @@ Rotator2_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
 Rotator3_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
 Rotator4_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
 P1_Axis.Axis.SetAxisTypeLinearWithLimits(i_lrNegativeDirectionLimit:= -10.0, i_lrPositiveDirectionLimit:= 9000.0);
-(*
-C1_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 4140.0); // unit: deg
-PAXConv_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 15000.0); // unit: deg
-Push_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
-MB1_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
-MB2_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
-*)
 machine.axis_N1_PwrON.drive.init();
 machine.axis_P1_PwrON.drive.init();
 machine.axis_C1_PwrON.drive.init();
@@ -138,7 +131,6 @@ END_IF
 IF (NOT xIn_Estop_OK) THEN
 	xMBErr_EMRG_STOP:= TRUE;
 ELSIF xIn_Estop_OK AND (NOT xIn_Guard_OK) THEN
-	//xMBErr_DOOR1_Z1:= TRUE;
 END_IF
 distep_DRV_Init := 2000;
 

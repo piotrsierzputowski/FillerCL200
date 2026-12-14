@@ -522,7 +522,6 @@ VAR_GLOBAL
 
 	xMBStop_SlowConveyorsAll						: BOOL;
 	
-	//xMBRun_StopAutoClean							: BOOL;
 	xMBStop_PushPosIn		 						: BOOL;		(* Dojazd centrownikow na pozycje oczekiwania *)
 	xMBStop_PushPosOut								: BOOL;		(* Dojazd centrownikow na pozycje chwytania *)
 	xMBStop_Go_Step_In								: BOOL;

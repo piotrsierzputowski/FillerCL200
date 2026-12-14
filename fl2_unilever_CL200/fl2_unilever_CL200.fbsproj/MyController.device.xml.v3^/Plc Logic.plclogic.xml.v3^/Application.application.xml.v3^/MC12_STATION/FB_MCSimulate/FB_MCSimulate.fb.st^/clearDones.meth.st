@@ -22,5 +22,4 @@ END_VAR
 __IMPLEMENTATION__
 FOR i := 0 TO Const_udiMaxNumberOfStartDoneCommands DO
 	dataInterface.StationOut.Done[i]:= FALSE;
-	//dataInterface.Out.Done[i]:= FALSE;
 END_FOR

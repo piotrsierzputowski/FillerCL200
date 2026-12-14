@@ -103,12 +103,10 @@ machine.producesCheck(
 	
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-	//R_TRIG_FILLER(CLK:= fillerMachine.fillerModule.state.done, Q=> );
 IF xMBPar_DosingON THEN
 	IF machine.state.transparentMode THEN
 		R_TRIG_FILLER(CLK:= machine.state.startDosing, Q=> );
 	ELSE
-		//R_TRIG_FILLER(CLK:= xOut_FlowDosing, Q=> );
 		R_TRIG_FILLER(CLK:= machine.state.startDosing, Q=> );	
 	END_IF
 	
@@ -139,56 +137,6 @@ IF xMBPar_DosingON THEN
 		
 		machine.state.containerCmdSubLiquidCycle:=  TRUE;
 		
-		//ETH_FillerToSTM_CmdEndCycle:= TRUE;
-		(*
-		machine.state.packOS_NozzleDosingCnt:= machine.state.packOS_NozzleDosingCnt;
-		machine.state.packOS_NozzleActValue[1]:= nozzlesStatistics[1];
-		machine.state.packOS_NozzleActValue[2]:= nozzlesStatistics[2];
-		machine.state.packOS_NozzleActValue[3]:= nozzlesStatistics[3];
-		machine.state.packOS_NozzleActValue[4]:= nozzlesStatistics[4];
-		machine.state.packOS_NozzleActValue[5]:= nozzlesStatistics[5];
-		machine.state.packOS_NozzleActValue[6]:= nozzlesStatistics[6];
-		machine.state.packOS_NozzleActValue[7]:= nozzlesStatistics[7];
-		machine.state.packOS_NozzleActValue[8]:= nozzlesStatistics[8];
-		machine.state.packOS_NozzleActValue[9]:= nozzlesStatistics[9];
-		machine.state.packOS_NozzleActValue[10]:= nozzlesStatistics[10];
-		machine.state.packOS_NozzleActValue[11]:= nozzlesStatistics[11];
-		machine.state.packOS_NozzleActValue[12]:= nozzlesStatistics[12];
-		machine.state.packOS_NozzleActValue[13]:= nozzlesStatistics[13];
-		machine.state.packOS_NozzleActValue[14]:= nozzlesStatistics[14];
-		machine.state.packOS_NozzleActValue[15]:= nozzlesStatistics[15];
-		machine.state.packOS_NozzleActValue[16]:= nozzlesStatistics[16];
-		
-		WDW_NS1 (i_wLow:= R46037,i_wHigh:= R46038,q_dwOput=>machine.state.packOS_NozzleOvrValue[1]);
-		WDW_NS2 (i_wLow:= R46039,i_wHigh:= R46040,q_dwOput=>machine.state.packOS_NozzleOvrValue[2]);
-		WDW_NS3 (i_wLow:= R46041,i_wHigh:= R46042,q_dwOput=>machine.state.packOS_NozzleOvrValue[3]);
-		WDW_NS4 (i_wLow:= R46043,i_wHigh:= R46044,q_dwOput=>machine.state.packOS_NozzleOvrValue[4]);
-		WDW_NS5 (i_wLow:= R46045,i_wHigh:= R46046,q_dwOput=>machine.state.packOS_NozzleOvrValue[5]);
-		WDW_NS6 (i_wLow:= R46047,i_wHigh:= R46048,q_dwOput=>machine.state.packOS_NozzleOvrValue[6]);
-		
-		WDW_NS7 (i_wLow:= R46237,i_wHigh:= R46238,q_dwOput=>machine.state.packOS_NozzleOvrValue[7]);
-		WDW_NS8 (i_wLow:= R46239,i_wHigh:= R46240,q_dwOput=>machine.state.packOS_NozzleOvrValue[8]);
-		WDW_NS9 (i_wLow:= R46241,i_wHigh:= R46242,q_dwOput=>machine.state.packOS_NozzleOvrValue[9]);
-		WDW_NS10 (i_wLow:= R46243,i_wHigh:= R46244,q_dwOput=>machine.state.packOS_NozzleOvrValue[10]);
-		WDW_NS11 (i_wLow:= R46245,i_wHigh:= R46246,q_dwOput=>machine.state.packOS_NozzleOvrValue[11]);
-		WDW_NS12 (i_wLow:= R46247,i_wHigh:= R46248,q_dwOput=>machine.state.packOS_NozzleOvrValue[12]);
-		
-		WDW_NS13 (i_wLow:= R46437,i_wHigh:= R46438,q_dwOput=>machine.state.packOS_NozzleOvrValue[13]);
-		WDW_NS14 (i_wLow:= R46439,i_wHigh:= R46440,q_dwOput=>machine.state.packOS_NozzleOvrValue[14]);
-		WDW_NS15 (i_wLow:= R46441,i_wHigh:= R46442,q_dwOput=>machine.state.packOS_NozzleOvrValue[15]);
-		WDW_NS16 (i_wLow:= R46443,i_wHigh:= R46444,q_dwOput=>machine.state.packOS_NozzleOvrValue[16]);
-	
-		ETH_FillerPackOS_NozzleDosingCnt	:= machine.state.packOS_NozzleDosingCnt;
-		ETH_FillerPackOS_NozzleActValue		:= machine.state.packOS_NozzleActValue;
-		ETH_FillerPackOS_NozzleOvrValue		:= machine.state.packOS_NozzleOvrValue;
-
-		ETH_FillerPackOS_fillerTankSetAirPressure	:= rSetPointPressureMeasureBuffertank;
-		ETH_FillerPackOS_fillerTankActAirPressure	:= rPressureMeasureBuffertank_Bar;
-		ETH_FillerPackOS_fillerTankActLevel			:= rVolumeMeasureBuffertank_L*10;
-		ETH_FillerPackOS_fillerDosingTime			:= fillerMachine.fillerModule.state.dosingTime;
- 		
-		ETH_FillerToSTM_CmdEndCycle:= TRUE;
-		*)
 	END_IF
 ELSE
 	IF machine.state.active OR machine.state.transparentMode THEN
@@ -238,7 +186,7 @@ fillerMachine.dosingModule.param.externalPump				:= xMB_ExtPompa_ON;
 fillerMachine.dosingModule.param.pumpStartStop			:= xMB_PompaStartStop;
 fillerMachine.dosingModule.param.spillwayCloseCycle		:= xMB_PrzelewCloseCycle;
 fillerMachine.dosingModule.param.spillwayPressureDownEN	:= xSpillwayPressureDownEN;
-fillerMachine.dosingModule.param.maxTimeCylce				:= WORD_TO_REAL(wMB_Plc_DosMaxTimeCycle)/100; //WORD_TO_REAL (wMB_MaxTimeNozzleCycle) / 10;
+fillerMachine.dosingModule.param.maxTimeCylce				:= WORD_TO_REAL(wMB_Plc_DosMaxTimeCycle)/100;
 
 	
 fillerMachine.dosingModule.param.firstDose				:= 0.1;
@@ -260,7 +208,6 @@ fillerMachine.dosingModule.drive(
 	initStatus:= machine.state.initializationStatus, 
 	param:= fillerMachine.dosingModule.param, 
 	inputValve:= machine.inputValve, 
-	//spillway:= machine.spillway, 
 	tray:= machine.tray, 
 	TankBuffer:= machine.TankBuffer, 
 	xSpillwayPressureDownTrig:= xSpillwayPressureDownTrig, 
@@ -343,7 +290,6 @@ fillerMachine.fillerModule.drive (
 	movePos_C1:= machine.MovePos_C1, 
 	MovePos_Nozzle:= machine.MovePos_Nozzle, 
 	tray:= machine.tray, 
-	//spillway:= machine.spillway, 
 	center:= machine.center,
 	dosingModule:= fillerMachine.dosingModule, 
 	pumpDryControl:= machine.pumpDryControl,

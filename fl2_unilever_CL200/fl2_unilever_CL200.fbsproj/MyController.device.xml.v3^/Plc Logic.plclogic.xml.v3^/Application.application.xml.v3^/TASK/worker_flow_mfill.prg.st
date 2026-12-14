@@ -25,17 +25,12 @@ __IMPLEMENTATION__
 (* ############################################################################################################## *)
 xMB_Kolejka:= g_b_Zn_KOL_MFILL;
 (* ########################################################################################## *)
-//xQueCondition:= xIn_QueSensor AND machine.inputConveyor1.state.runing;
-//xQueCondition:= xIn_QueSensor AND xIn_InputPaxSensor AND xIn_PaxSensor AND machine.inputConveyor1.state.runing;
-xQueCondition:= xIn_InputPaxSensor AND xIn_PaxSensor;// AND machine.inputConveyor1.state.runing;
+xQueCondition:= xIn_InputPaxSensor AND xIn_PaxSensor;
 
 machine.fillerQue (
 	sensor:= xQueCondition AND (machine.state.active OR machine.state.transparentMode), 
 	rTimeOn:= (WORD_TO_REAL (wMB_Czas_kolejki_MFILL_ON) / 10) * 2 , 
-	//rTimeOff:= WORD_TO_REAL (wMB_Czas_kolejki_MFILL_OFF) / 10,
 	rTimeOff:= 0.1, 
-	//rTimeOn:= 3.0, 
-	//rTimeOff:= 0.5, 
 	out=> g_b_Zn_KOL_MFILL);
 	
 	

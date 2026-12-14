@@ -53,7 +53,7 @@ IF xStartCorrection THEN
 		IF AvgFlowSpeed[idx] > targetFlow + param.deadband OR AvgFlowSpeed[idx] < targetFlow - param.deadband THEN
 			diff:=targetFlow-AvgFlowSpeed[idx];
 			IF AvgFlowSpeed[idx] > 0 THEN
-				diff_procentage:= 1;//(targetFlow / AvgFlowSpeed[idx]) * 2;	
+				diff_procentage:= 1;
 			ELSE
 				diff_procentage:= 1;
 			END_IF

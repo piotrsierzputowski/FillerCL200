@@ -60,7 +60,7 @@ END_IF
 TON_ConnectionCleaning(IN:=FALSE);
 TON_EmptyingTank(IN:=FALSE);
 IF NOT(TON_ConnectionCleaning.Q) AND NOT(TON_EmptyingTank.Q) THEN
-	distep_FB_ConnectionClean:= 20;//100;
+	distep_FB_ConnectionClean:= 20;
 END_IF
 
 (* ################################################# *)
@@ -92,7 +92,7 @@ IF vD_tankInletDrain.state.outOK THEN
 	distep_FB_ConnectionClean:= 105;
 ELSIF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	distep_FB_ConnectionClean:= 5000;		
 END_IF
 
@@ -100,14 +100,12 @@ END_IF
 105:
 TON_ConnectionCleaning(IN:= TRUE, PT:=T#1S);
 IF TON_ConnectionCleaning.Q THEN
-	//vF_TankDrainValve.fastStart();
 	vA_MainInletValve.fastStop();
 	vN_ManifoldValve.fastStop();
 	vO_ManifoldValve.fastStop();
 	vP_ManifoldValve.fastStop();
 	vR_ManifoldValve.fastStop();
 	vS_ManifoldValve.fastStop();
-	//vD_tankDirectInput.fastStop();
 
 
 	IF vA_MainInletValve.state.inOK THEN
@@ -117,7 +115,7 @@ END_IF
 
 IF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	distep_FB_ConnectionClean:= 5000;	
 END_IF
 
@@ -156,7 +154,7 @@ ELSIF StageEnd THEN
 ELSIF NOT(xStartConnectionClean) THEN
 	TON_ConnectionCleaning(IN:= FALSE);
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	TON_ConnectionCleaning(IN:= FALSE);
 	distep_FB_ConnectionClean:= 5000;	
 ELSIF NOT CIP_input.CIP_running THEN
@@ -165,27 +163,22 @@ END_IF
 
 (* ################################################# *)
 200:
-//vD_tankDirectInput.fastStop();
 vF_TankDrainValve.fastStart();
 vA_MainInletValve.fastStart();
 TON_ConnectionCleaning(IN:=FALSE);
 
-//IF vD_tankDirectInput.state.inOK THEN
 IF vF_TankDrainValve.state.outOK AND vA_MainInletValve.state.outOK THEN
 	distep_FB_ConnectionClean:= 205;	
 ELSIF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	distep_FB_ConnectionClean:= 5000;	
 END_IF
 
 (* ################################################# *)
 205:
-//vF1_safetyPumpValve.fastStop();
 TON_ConnectionCleaning(IN:= TRUE, PT:=T#1S);
 IF TON_ConnectionCleaning.Q THEN
-	//vF_TankDrainValve.fastStart();
-	//vA_MainInletValve.fastStart();
 	vD_tankInletDrain.fastStop();
 
 
@@ -194,17 +187,9 @@ IF TON_ConnectionCleaning.Q THEN
 	END_IF
 END_IF
 
-(*IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
-	vD_tankInletDrain.fastStart();
-ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	CIP_output.CIP_open_drain := FALSE;
-	vD_tankInletDrain.fastStop();
-END_IF*)
-
 IF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	distep_FB_ConnectionClean:= 5000;	
 END_IF
 
@@ -217,15 +202,8 @@ END_IF
 
 (* ################################################# *)
 220:
-TON_ConnectionCleaning(IN:= TRUE, PT:=timInletDrainCleaningDuration);//timMainInletValveCleaningDuration);
+TON_ConnectionCleaning(IN:= TRUE, PT:=timInletDrainCleaningDuration);
 
-(*IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
-	vD_tankInletDrain.fastStart();
-ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	CIP_output.CIP_open_drain := FALSE;
-	vD_tankInletDrain.fastStop();
-END_IF*)
 maintainTankLevel();
 
 IF TON_ConnectionCleaning.Q  THEN
@@ -236,7 +214,7 @@ ELSIF StageEnd THEN
 ELSIF NOT(xStartConnectionClean) THEN
 	TON_ConnectionCleaning(IN:= FALSE);
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	TON_ConnectionCleaning(IN:= FALSE);
 	distep_FB_ConnectionClean:= 5000;		
 ELSIF NOT CIP_input.CIP_running THEN
@@ -253,7 +231,7 @@ IF vN_ManifoldValve.state.outOK AND vO_ManifoldValve.state.outOK THEN
 	distep_FB_ConnectionClean:= 235;	
 ELSIF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	distep_FB_ConnectionClean:= 5000;	
 END_IF
 
@@ -269,7 +247,7 @@ END_IF
 
 IF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	distep_FB_ConnectionClean:= 5000;	
 END_IF
 
@@ -284,13 +262,6 @@ END_IF
 245:
 TON_ConnectionCleaning(IN:= TRUE, PT:=timMainInletValveCleaningDuration);
 
-(*IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
-	vD_tankInletDrain.fastStart();
-ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	CIP_output.CIP_open_drain := FALSE;
-	vD_tankInletDrain.fastStop();
-END_IF*)
 maintainTankLevel();
 
 IF TON_ConnectionCleaning.Q  THEN
@@ -301,7 +272,7 @@ ELSIF StageEnd THEN
 ELSIF NOT(xStartConnectionClean) THEN
 	TON_ConnectionCleaning(IN:= FALSE);
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	TON_ConnectionCleaning(IN:= FALSE);
 	distep_FB_ConnectionClean:= 5000;		
 ELSIF NOT CIP_input.CIP_running THEN
@@ -318,7 +289,7 @@ IF vN_ManifoldValve.state.outOK AND vP_ManifoldValve.state.outOK THEN
 	distep_FB_ConnectionClean:= 255;	
 ELSIF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	distep_FB_ConnectionClean:= 5000;	
 END_IF
 
@@ -334,7 +305,7 @@ END_IF
 
 IF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	distep_FB_ConnectionClean:= 5000;	
 END_IF
 
@@ -349,13 +320,6 @@ END_IF
 265:
 TON_ConnectionCleaning(IN:= TRUE, PT:=timMainInletValveCleaningDuration);
 
-(*IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
-	vD_tankInletDrain.fastStart();
-ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	CIP_output.CIP_open_drain := FALSE;
-	vD_tankInletDrain.fastStop();
-END_IF*)
 maintainTankLevel();
 
 IF TON_ConnectionCleaning.Q  THEN
@@ -366,7 +330,7 @@ ELSIF StageEnd THEN
 ELSIF NOT(xStartConnectionClean) THEN
 	TON_ConnectionCleaning(IN:= FALSE);
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	TON_ConnectionCleaning(IN:= FALSE);
 	distep_FB_ConnectionClean:= 5000;		
 ELSIF NOT CIP_input.CIP_running THEN
@@ -384,7 +348,7 @@ IF vN_ManifoldValve.state.outOK AND vR_ManifoldValve.state.outOK THEN
 	distep_FB_ConnectionClean:= 275;	
 ELSIF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	distep_FB_ConnectionClean:= 5000;	
 END_IF
 
@@ -400,7 +364,7 @@ END_IF
 
 IF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	distep_FB_ConnectionClean:= 5000;	
 END_IF
 
@@ -415,13 +379,6 @@ END_IF
 285:
 TON_ConnectionCleaning(IN:= TRUE, PT:=timMainInletValveCleaningDuration);
 
-(*IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
-	vD_tankInletDrain.fastStart();
-ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	CIP_output.CIP_open_drain := FALSE;
-	vD_tankInletDrain.fastStop();
-END_IF*)
 maintainTankLevel();
 
 IF TON_ConnectionCleaning.Q  THEN
@@ -432,7 +389,7 @@ ELSIF StageEnd THEN
 ELSIF NOT(xStartConnectionClean) THEN
 	TON_ConnectionCleaning(IN:= FALSE);
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	TON_ConnectionCleaning(IN:= FALSE);
 	distep_FB_ConnectionClean:= 5000;		
 ELSIF NOT CIP_input.CIP_running THEN
@@ -450,7 +407,7 @@ IF vN_ManifoldValve.state.outOK AND vS_ManifoldValve.state.outOK THEN
 	distep_FB_ConnectionClean:= 295;	
 ELSIF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	distep_FB_ConnectionClean:= 5000;	
 END_IF
 
@@ -466,7 +423,7 @@ END_IF
 
 IF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	distep_FB_ConnectionClean:= 5000;	
 END_IF
 
@@ -481,13 +438,6 @@ END_IF
 305:
 TON_ConnectionCleaning(IN:= TRUE, PT:=timMainInletValveCleaningDuration);
 
-(*IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	//CIP_output.CIP_open_drain := TRUE;
-	vD_tankInletDrain.fastStart();
-ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	CIP_output.CIP_open_drain := FALSE;
-	vD_tankInletDrain.fastStop();
-END_IF*)
 maintainTankLevel();
 
 IF TON_ConnectionCleaning.Q  THEN
@@ -498,7 +448,7 @@ ELSIF StageEnd THEN
 ELSIF NOT(xStartConnectionClean) THEN
 	TON_ConnectionCleaning(IN:= FALSE);
 	distep_FB_ConnectionClean:= 1000;
-ELSIF xAlarm THEN //OR (volumeMeasureBuffertank > param.setTankLvlMax) THEN
+ELSIF xAlarm THEN
 	TON_ConnectionCleaning(IN:= FALSE);
 	distep_FB_ConnectionClean:= 5000;		
 ELSIF NOT CIP_input.CIP_running THEN
@@ -515,16 +465,12 @@ END_IF;
 (* ################################################# *)
 500:
 vD_tankInletDrain.fastStart();
-CIP_output.CIP_open_drain:=FALSE;//TRUE;
+CIP_output.CIP_open_drain:=FALSE;
 
-//CIP_output.CIP_ready:=FALSE;
-//IF NOT CIP_input.CIP_running THEN
 	distep_FB_ConnectionClean:= 505;
-//END_IF
 
 (* ################################################# *)
 505:
-//vF1_safetyPumpValve.fastStop();
 TON_ConnectionCleaning(IN:= TRUE, PT:=T#1S);
 IF TON_ConnectionCleaning.Q THEN
 	TON_ConnectionCleaning(IN:= FALSE);
@@ -534,7 +480,6 @@ END_IF
 (* ################################################# *)
 510:
 vA_MainInletValve.fastStop();
-//vD_tankInletDrain.fastStop();
 vD_tankInletDrain.fastStart();
 vF_TankDrainValve.fastStop();
 vN_ManifoldValve.fastStop();
@@ -556,7 +501,6 @@ distep_FB_ConnectionClean:= 1010;
 (* ################################################# *)
 1010:
 vA_MainInletValve.fastStop ();
-//vD_tankInletDrain.fastStop ();
 vF_TankDrainValve.fastStop ();
 vH_sprayBolls.fastStop ();
 vJ1_colectorDrainValve.fastStop ();
@@ -572,7 +516,6 @@ tankPressure.drive.releasePressure();
 
 CIP_output.CIP_supply:=FALSE;
 CIP_output.CIP_return_pump_cmd:=FALSE;
-//CIP_output.CIP_ready:=FALSE;
 
 distep_FB_ConnectionClean:= 1020;
 

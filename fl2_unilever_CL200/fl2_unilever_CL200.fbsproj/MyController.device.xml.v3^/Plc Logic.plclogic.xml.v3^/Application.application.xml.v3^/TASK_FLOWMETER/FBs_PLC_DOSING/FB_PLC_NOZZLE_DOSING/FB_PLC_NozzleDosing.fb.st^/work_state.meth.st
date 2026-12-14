@@ -24,11 +24,6 @@ state.rDosingActValue	:= DWORD_TO_REAL (HSCSimFlow.CurrentValue);
 state.rActDosingTime	:= TIME_TO_REAL (TON_CycleTimeMesurment.ET) / 1000;
 state.rDoseOverFill		:= rDoseOverFill/10;
 
-(*IF state.rDosingActValue > 20 THEN
-	state.rHmiDosingActValue := DWORD_TO_REAL(HSCSimFlow.CurrentValue)/10;
-ELSE
-	state.rHmiDosingActValue := state.rDosingEndValue;	
-END_IF*)
 IF state.inCycle THEN
 	state.rHmiDosingActValue := DWORD_TO_REAL(HSCSimFlow.CurrentValue)/10;
 ELSE

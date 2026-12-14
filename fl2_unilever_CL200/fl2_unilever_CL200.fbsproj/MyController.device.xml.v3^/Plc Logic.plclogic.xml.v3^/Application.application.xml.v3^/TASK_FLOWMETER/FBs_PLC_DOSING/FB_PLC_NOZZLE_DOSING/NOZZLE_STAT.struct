@@ -18,8 +18,6 @@ STRUCT
 	rCalcDose		: REAL;
 	rOverfill		: REAL;
 	rCycleTime		: REAL;
-	//rActTankLevel	: REAL;
-	//rActTankPressure: REAL;
 	
 END_STRUCT
 END_TYPE

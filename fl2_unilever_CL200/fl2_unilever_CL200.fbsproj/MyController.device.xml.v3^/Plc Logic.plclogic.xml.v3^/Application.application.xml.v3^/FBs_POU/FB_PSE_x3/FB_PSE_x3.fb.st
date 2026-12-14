@@ -115,8 +115,6 @@ ELSE
 	END_IF
 END_IF
 
-//state.posDifference:= ABS(PSE_Adj_CentrL.state.actualPos_mm - PSE_Adj_CentrR.state.actualPos_mm);
-
 
 (* ############################################################################################################# *)
 R_Trig_Jog(CLK:= (Jog_Cw OR Jog_Ccw) OR (JogL_Cw OR JogL_Ccw) OR (JogM_Cw OR JogM_Ccw) OR (JogR_Cw OR JogR_Ccw), Q=> );
@@ -140,7 +138,6 @@ PSE_Adj_CentrR.drive.jogCcw	:= JogR_Ccw OR Jog_Ccw OR xIntJog_Cww;
 
 
 (* ############################################################################################################# *)
-//IF (NOT state.runing) AND (NOT xStartMoveTarget) THEN
 IF (NOT state.runing) AND (NOT xStartMoveTarget) THEN
 	PSE_Adj_CentrL.param.workPos 	:= param.targetLPos;
 	PSE_Adj_CentrM.param.workPos 	:= param.targetLPos;

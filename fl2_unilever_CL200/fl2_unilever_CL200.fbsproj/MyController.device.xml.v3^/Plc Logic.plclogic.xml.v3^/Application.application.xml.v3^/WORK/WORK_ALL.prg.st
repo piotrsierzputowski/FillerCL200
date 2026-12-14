@@ -228,7 +228,6 @@ xOut_FlexFastStart:= FALSE;
 xOut_Work:= FALSE;
 
 machine.TankBuffer.drive.stop ();
-//machine.center.fastStop ();
 
 fillerMachine.dosingModule.drive.stop ();
 fillerMachine.dosingModule.drive.stopModule ();

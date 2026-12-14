@@ -47,8 +47,6 @@ END_IF
 
 
 
-// SercosMaster.SercosPhaseChanger.DesiredPhase := etSercosPhaseSet;
-
 IF i_xInit AND NOT xRTrig1 THEN
 	xRTrig1 := TRUE;
 	diInitSercos3State := 1;
@@ -77,21 +75,8 @@ CASE diInitSercos3State OF
 	// -----------------------	
 	10: // Konfiguracja osi
 		// skalowanie
-		//DRV01_Traverse_Lxm32S.Scaling.PositionResolution := gc_lrTraverse_Resolution;
-		//DRV01_Traverse_Lxm32S.Scaling.GearIn := gc_udiTraverse_GearIn;
-		//DRV01_Traverse_Lxm32S.Scaling.GearOut := gc_udiTraverse_GearOut;
 		// typ osi: liniowa bez software-owych limitow
-		//DRV01_Traverse_Lxm32S.Axis.SetAxisTypeLinearWithoutLimits(
-		//						q_xError => ,
-		//						q_etResult => );
 		// typ osi: liniowa z software-owymi limitami
-		(*
-		DRV_Lexium32S.Axis.SetAxisTypeLinearWithLimits(
-								i_lrNegativeDirectionLimit := -10.0,
-								i_lrPositiveDirectionLimit := 1000.0,
-								q_xError => ,
-								q_etResult => );
-		*)
 		diInitSercos3State := 20;
 	// -----------------------		
 	20: // Sercos w tryb operacyjny (faza 4) 

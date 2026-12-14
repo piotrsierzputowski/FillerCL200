@@ -57,24 +57,6 @@ xTank_MBErr_RinseValveY_C					: BOOL;
 (* ######################################################################################### *)
 R403005 		AT 		%MW3004:WORD;
 g_W_Tank_MBErr2 								AT  %MW3004 : WORD;
-(*
-xTank_MBErr_PressureReliefValvePump_O		: BOOL;
-xTank_MBErr_PressureReliefValvePump_C		: BOOL;
-xTank_MBErr_SanitationSproeibol_O			: BOOL;
-xTank_MBErr_SanitationSproeibol_C			: BOOL;
-xTank_MBErr_ProduktPumpMinor_O				: BOOL;
-xTank_MBErr_ProduktPumpMinor_C				: BOOL;
-xTank_MBErr_WarmwaterFeedingValve_O	 		: BOOL;
-xTank_MBErr_WarmwaterFeedingValve_C	 		: BOOL;
-xTank_MBErr_ColdwaterFeedingValve_O	 		: BOOL;
-xTank_MBErr_ColdwaterFeedingValve_C	 		: BOOL;
-xTank_MBErr_ProductFeedingValveFillonly_O   : BOOL;
-xTank_MBErr_ProductFeedingValveFillonly_C   : BOOL;
-xTank_MBErr_ProductValveMatrixFillonly_O	: BOOL;
-xTank_MBErr_ProductValveMatrixFillonly_C	: BOOL;
-xTank_MBErr_DrainValveMatrixFillonly_O    	: BOOL;
-xTank_MBErr_DrainValveMatrixFillonly_C    	: BOOL;
-*)
 xTank_MBErr_TankDrainValve_I_O			: BOOL;
 xTank_MBErr_TankDrainValve_I_C			: BOOL;
 xTank_MBErr_CIPValve_T_O		: BOOL;
@@ -120,25 +102,6 @@ xTank_MBErr_CollectorDrainValve_I_C			: BOOL;
 
 xTank_MBErr_RinseValveZ_O					: BOOL;
 xTank_MBErr_RinseValveZ_C					: BOOL;
-
-(*
-xTank_MBErr_ProductFeedingValveHypo_O		: BOOL;
-xTank_MBErr_ProductFeedingValveHypo_C		: BOOL;
-xTank_MBErr_ProductValveMatrixHypo_O		: BOOL;
-xTank_MBErr_ProductValveMatrixHypo_C		: BOOL;
-xTank_MBErr_DrainValveMatrixHypo_O			: BOOL;
-xTank_MBErr_DrainValveMatrixHypo_C			: BOOL;
-xTank_MBErr_ProductFeedingValveMinor_O		: BOOL;
-xTank_MBErr_ProductFeedingValveMinor_C		: BOOL;
-xTank_MBErr_ProductValveMatrixMinor_O		: BOOL;
-xTank_MBErr_ProductValveMatrixMinor_C		: BOOL;
-xTank_MBErr_DrainValveMatrixMinor_O			: BOOL;
-xTank_MBErr_DrainValveMatrixMinor_C			: BOOL;
-xTank_MBErr_RinsewaterValveMatrix_O			: BOOL;
-xTank_MBErr_RinsewaterValveMatrix_C			: BOOL;
-xTank_MBErr_Pompa_MAX_G						: BOOL;
-xTank_MBErr_Pompa_MAX_D						: BOOL;
-*)
 
 R403007 		AT 		%MW3006:WORD;
 g_W_Tank_MBErr4 								AT  %MW3006 : WORD;

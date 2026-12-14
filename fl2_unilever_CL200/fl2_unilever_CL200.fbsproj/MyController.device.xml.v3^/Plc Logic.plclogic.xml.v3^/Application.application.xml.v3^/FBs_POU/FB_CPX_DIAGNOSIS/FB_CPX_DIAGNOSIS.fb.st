@@ -16,7 +16,6 @@ FUNCTION_BLOCK FB_CPX_DIAGNOSIS
 VAR_INPUT
 	i_xEnable				: BOOL;
 	i_sDeviceName			: STRING(INT#255);
-	//i_xAlarmNumber			: POINTER TO BOOL;
 	i_iDynamicTextNumber	: INT;
 	i_IPAddress				: TCP_ADDR;
 	i_pDiagData				: POINTER TO ARRAY [0..23] OF WORD;
@@ -65,8 +64,6 @@ IF NumberOfActiveErrors > 0 THEN
 	IF LastNumberOfActiveErrors <> NumberOfActiveErrors THEN
 		q_stState.error := TRUE;
 	END_IF
-//ELSE
-//	q_stState.error := FALSE;
 END_IF
 LastNumberOfActiveErrors := NumberOfActiveErrors;
 

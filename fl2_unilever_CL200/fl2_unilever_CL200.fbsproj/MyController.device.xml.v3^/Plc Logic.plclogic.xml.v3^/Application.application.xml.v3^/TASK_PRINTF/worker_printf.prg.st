@@ -25,7 +25,6 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
-//machine.printf_flData.param.hostIP:= '172.16.111.240';
 machine.printf_flData.param.hostIP:= '172.29.48.251';
 machine.printf_flData.param.hostPort:= 2000;
 machine.printf_flData.param.timoutConnect:= 5.0;
@@ -42,7 +41,6 @@ machine.printf_flData.drive(
 R_TRIG_FILLER(CLK:= fillerMachine.fillerModule.state.done, Q=> );
 
 IF R_TRIG_FILLER.Q OR xTestSend THEN
-	//machine.printf_flData.drive.send('Test');
 	machine.printf_flData.drive.sendStatistics ();
 	xTestSend:= FALSE;
 END_IF
@@ -50,7 +48,6 @@ END_IF
 
 IF xTestSend1 THEN
 	machine.printf_flData.drive.send('Test');
-	//machine.printf_flData.drive.sendStatistics ();
 	xTestSend1:= FALSE;
 END_IF
 

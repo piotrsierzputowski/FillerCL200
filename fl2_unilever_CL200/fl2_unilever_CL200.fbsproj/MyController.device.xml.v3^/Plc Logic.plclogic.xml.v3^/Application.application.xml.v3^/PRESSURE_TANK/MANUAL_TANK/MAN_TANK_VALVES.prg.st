@@ -147,76 +147,8 @@ END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(*xMBRun_SprayballValve_H11		:= R403072.7;
-xMBStop_SprayballValve_H11		:= R403073.7;
-
-xMB_SprayballValve_H11:= machine.vH11_sprayBollValve1.state.out;
-(* ##################################################################################### *)
-IF xMBRun_SprayballValve_H11 THEN
-	xMBRun_SprayballValve_H11:= FALSE;
-	machine.vH11_sprayBollValve1.fastStart ();
-	R403072:= R403072 AND ( 2#1111_1111_0111_1111);
-END_IF
-IF xMBStop_SprayballValve_H11 THEN
-	xMBStop_SprayballValve_H11:= FALSE;
-	machine.vH11_sprayBollValve1.fastStop ();
-	R403073:= R403073 AND ( 2#1111_1111_0111_1111);
-END_IF
-
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_SprayballValve_H12		:= R403072.8;
-xMBStop_SprayballValve_H12		:= R403073.8;
-
-xMB_SprayballValve_H12:= machine.vH12_sprayBollValve2.state.out;
-(* ##################################################################################### *)
-IF xMBRun_SprayballValve_H12 THEN
-	xMBRun_SprayballValve_H12:= FALSE;
-	machine.vH12_sprayBollValve2.fastStart ();
-	R403072:= R403072 AND ( 2#1111_1110_1111_1111);
-END_IF
-IF xMBStop_SprayballValve_H12 THEN
-	xMBStop_SprayballValve_H12:= FALSE;
-	machine.vH12_sprayBollValve2.fastStop ();
-	R403073:= R403073 AND ( 2#1111_1110_1111_1111);
-END_IF
-
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
-xMBRun_SprayballValve_H13		:= R403072.9;
-xMBStop_SprayballValve_H13		:= R403073.9;
-
-xMB_SprayballValve_H13:= machine.vH13_sprayBollValve3.state.out;
-(* ##################################################################################### *)
-IF xMBRun_SprayballValve_H13 THEN
-	xMBRun_SprayballValve_H13:= FALSE;
-	machine.vH13_sprayBollValve3.fastStart ();
-	R403072:= R403072 AND ( 2#1111_1101_1111_1111);
-END_IF
-IF xMBStop_SprayballValve_H13 THEN
-	xMBStop_SprayballValve_H13:= FALSE;
-	machine.vH13_sprayBollValve3.fastStop ();
-	R403073:= R403073 AND ( 2#1111_1101_1111_1111);
-END_IF
-
-*)
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
-(*xMBRun_MainDrainValve_I			:= R403072.10;
-xMBStop_MainDrainValve_I		:= R403073.10;
-
-xMB_MainDrainValve_I:= machine.vI_MainDrainValve.state.out;
-(* ##################################################################################### *)
-IF xMBRun_MainDrainValve_I THEN
-	xMBRun_MainDrainValve_I:= FALSE;
-	machine.vI_MainDrainValve.fastStart ();
-	R403072:= R403072 AND ( 2#1111_1011_1111_1111);
-END_IF
-IF xMBStop_MainDrainValve_I THEN
-	xMBStop_MainDrainValve_I:= FALSE;
-	machine.vI_MainDrainValve.fastStop ();
-	R403073:= R403073 AND ( 2#1111_1011_1111_1111);
-END_IF*)
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

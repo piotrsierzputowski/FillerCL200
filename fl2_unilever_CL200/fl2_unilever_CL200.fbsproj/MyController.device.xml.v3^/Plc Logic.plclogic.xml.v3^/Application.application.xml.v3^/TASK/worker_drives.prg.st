@@ -27,7 +27,6 @@ END_VAR
 
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
-//worker_feeder ();
 worker_mcMode ();
 
 worker_pump ();
@@ -66,7 +65,7 @@ machine.center.param.timStop		:= 0.0;
 machine.center.param.speed			:= 0.0;
 machine.center.param.maxTimeIn		:= 3.0;
 machine.center.param.maxTimeOut		:= 3.0;
-machine.center.param.ctrl			:= TRUE;//xMBPar_KontrCentrClose;
+machine.center.param.ctrl			:= TRUE;
 machine.center.sens.disable			:= FALSE;
 machine.center.sens.in				:= FALSE;
 

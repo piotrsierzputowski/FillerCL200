@@ -78,7 +78,6 @@ ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (N
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;
 	machine.state.doneDosing:= FALSE;	
-	//machine.center.fastStop ();
 	xMBRun_FirstCylce_Ok:= FALSE;
 	xMBRun_FirstCylce_Pax:= FALSE;
 	xMBRun_FirstCylce_Skip:= FALSE;	
@@ -108,7 +107,6 @@ ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (N
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;
 	machine.state.doneDosing:= FALSE;	
-	//machine.center.fastStop ();
 	xMBRun_FirstCylce_Ok:= FALSE;
 	xMBRun_FirstCylce_Pax:= FALSE;
 	xMBRun_FirstCylce_Skip:= FALSE;	
@@ -145,7 +143,6 @@ ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (N
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;
 	machine.state.doneDosing:= FALSE;	
-	//machine.center.fastStop ();
 	xMBRun_FirstCylce_Ok:= FALSE;
 	xMBRun_FirstCylce_Pax:= FALSE;
 	xMBRun_FirstCylce_Skip:= FALSE;	
@@ -156,7 +153,6 @@ ELSIF (NOT machine.state.readyForFilling) THEN
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;
 	machine.state.doneDosing:= FALSE;	
-	//machine.center.fastStop ();
 	xMBRun_FirstCylce_Ok:= FALSE;
 	xMBRun_FirstCylce_Pax:= FALSE;
 	xMBRun_FirstCylce_Skip:= FALSE;	
@@ -232,7 +228,6 @@ IF fillerMachine.fillerModule.state.nozzleOnDownPos THEN
 END_IF
 
 IF fillerMachine.fillerModule.state.done OR machine.state.endProductionTankCancel THEN
-	//machine.fillerModule.drive.clrDone ();
 	machine.state.firstCycle:= FALSE;
 	distep_WorkDosing:= 260;	
 ELSIF fillerMachine.fillerModule.state.error THEN
@@ -240,9 +235,6 @@ ELSIF fillerMachine.fillerModule.state.error THEN
 	machine.state.doneDosing:= FALSE;	
 	machine.state.startDosing:= FALSE;
 	distep_WorkDosing:= 500;
-(*ELSIF machine.state.globalAlarm THEN
-	machine.fillerModule.drive.stop ();
-	distep_WorkDosing:= 500;*)
 ELSIF (NOT machine.state.initializationStatus) THEN
 	fillerMachine.fillerModule.drive.stop ();
 	machine.state.runningDosing:= FALSE;

@@ -13,7 +13,7 @@ __METADATA__
 __DECLARATION__
 TYPE StationDataInterfaceFiller_PARAM :
 STRUCT
-	xStation 			: BOOL; // Station side := 1, Multicarrier side = 0
+	xStation 			: BOOL;
 	udiStationNumber 	: UDINT; // Needed only on the MC side (xStation = 0)
 	faster				: BOOL;
 END_STRUCT

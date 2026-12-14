@@ -60,8 +60,6 @@ distep_FB_NozzleDosing:= 20;
 IF rPresetDose < 0 OR rPresetDose < rDoseDeficiency THEN
 	state.err_CalcCorrection:= TRUE;
 	distep_FB_NozzleDosing:= 5000;	
-//ELSIF venting  THEN
-//	distep_FB_NozzleDosing:= 150;
 ELSIF xFirstDose THEN
 	distep_FB_NozzleDosing:= 100;
 ELSE
@@ -94,8 +92,6 @@ distep_FB_NozzleDosing:= 300;
 (* ################################################################ *)
 (* ################################################# *)
 300:
-//state.dosingStat[state.inxStat].rActTankLevel:= volumeMeasureBuffertank;
-//state.dosingStat[state.inxStat].rActTankPressure:= pressureMeasureBuffertank;
 TON_DelayCycle(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_CycleTimeout(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_CycleTimeMesurment(IN:= FALSE, PT:= , Q=> , ET=> );
@@ -258,7 +254,7 @@ END_IF
 (* ################################################# *)
 1080:
 state.dosingStat[state.inxStat].rCalcDose:= rCalcDose/10;
-rCalcDose:= rCalcDose + rCorrectionCalc;// + rCorrectionDose;
+rCalcDose:= rCalcDose + rCorrectionCalc;
 distep_FB_NozzleDosing:= 1100;
 
 (* ################################################################ *)
@@ -271,7 +267,6 @@ distep_FB_NozzleDosing:= 1110;
 (* ################################################# *)
 1110:
 state.dosingStat[state.inxStat].rActDose:= rDoseAtEndCorrection/10;
-//state.dosingStat[state.inxStat].rCalcDose:= rCalcDose/10;
 state.dosingStat[state.inxStat].rOverfill:= rDoseOverFill/10;
 state.dosingStat[state.inxStat].rCycleTime:= TIME_TO_REAL(timDosingTime)/1000;
 

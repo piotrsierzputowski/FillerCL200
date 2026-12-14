@@ -18,7 +18,6 @@ END_VAR
 __IMPLEMENTATION__
 cmd.Home 			:= FALSE;
 cmd.ServiceHome 	:= FALSE;
-//cmd.Stop	 		:= FALSE;
 cmd.MoveAbsolute 	:= FALSE;
 cmd.JogPositive 	:= FALSE;
 cmd.JogNegative 	:= FALSE;

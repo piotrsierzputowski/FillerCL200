@@ -16,14 +16,6 @@ METHOD handle_pseMotor
 VAR_INPUT
 END_VAR
 VAR
-	(*
-	numerator				: REAL;
-	denominator				: REAL;
-	numberOfStepsPerRev		: REAL;
-	shiftPerRotation		: REAL;
-	numberOfRevToDo			: REAL;
-	directionSign			: REAL;
-	*)
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
@@ -101,7 +93,6 @@ IF cmd.SaveParam	 	THEN	distep_PseMotor:= 1800;	END_IF
 (* #################################################################### *)
 (* ##################################################### *)
 200:
-//cmd.Home			:= FALSE;
 output.RequestIdent := MODIFY_PARAM_DWORD;
 output.Param 		:= ACTUAL_VALUE_10;
 output.ParamValue 	:= 0; // set ActPosition as 0
@@ -202,10 +193,6 @@ IF NOT Param.direction THEN output.ControlWord := 2#0001_0001_1000; ELSE output.
 
 IF state.error THEN
 	distep_PseMotor:= 5000;	
-(*ELSIF state.actualPos_mm >= param.posMoveLimit THEN
-	cmd.JogPositive:= FALSE;
-	output.ControlWord := 0;
-	distep_PseMotor:= 0;*)
 ELSIF (NOT cmd.JogPositive) THEN
 	output.ControlWord := 0;
 	distep_PseMotor:= 0;
@@ -250,7 +237,6 @@ END_IF
 
 (* ##################################################### *)
 1010:
-//wDeltaTargetPos:= ABS(param.targetPos - state.actualPos);
 TON_WaitForMoveAbs(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_CheckPosition(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_WaitForMoveAbs.Q) AND (NOT TON_CheckPosition.Q) THEN
@@ -289,11 +275,6 @@ END_IF
 (* ##################################################### *)
 // cmd.SetDirection
 1500:
-//output.RequestIdent := MODIFY_PARAM_WORD;
-//output.Param 		:= DIRECTION_26;
-//output.ParamValue 	:= BOOL_TO_UDINT (Param.direction);
-//cmd.SetDirection 	:= FALSE;
-//distep_PseMotor		:= 1510; 	
 
 (* ##################################################### *)
 1510:
@@ -302,25 +283,7 @@ END_IF
 // DO NOT WORK
 
 
-//IF state.error THEN
-//	distep_PseMotor:= 5000;	
-//ELSIF input.ResponseIdent = TRANSFER_PARAM_WORD THEN
-//	output.RequestIdent:= NO_REQUEST;
-//	distep_PseMotor:= 0;
-//	state.DirectionSetupDone := TRUE;
-//ELSIF input.ResponseIdent = NO_RESPONSE AND cmd.SetDirection THEN	
 //	(* Wait for response *)
-//ELSIF (NOT cmd.SetDirection) THEN
-//	output.RequestIdent:= NO_REQUEST;
-//	distep_PseMotor:= 0;
-//ELSIF input.ResponseIdent = CANNOT_PROCESS_REQ THEN
-//	output.RequestIdent:= NO_REQUEST;
-//	distep_PseMotor:= 5000;
-//END_IF
-
-//output.RequestIdent:= NO_REQUEST;
-//distep_PseMotor:= 0;
-//state.DirectionSetupDone := TRUE;
 
 
 (* #################################################################### *)

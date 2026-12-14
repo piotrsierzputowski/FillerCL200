@@ -49,15 +49,6 @@ END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(*
-xOut_DosingPLCModule:= wMB_Plc_FlowCtrlByPlc;
-IF NOT(wMB_Plc_FlowCtrlByPlc) THEN 	
-	FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
-		fillerMachine.nozzleDosing[idxNozzle].drive.closeNozzle();
-	END_FOR
-	RETURN;	
-END_IF 
-*)
 worker_festo_io ();
 
 FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO

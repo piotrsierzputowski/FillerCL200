@@ -40,7 +40,6 @@ END_IF
 
 (* ################################################# *)
 5:
-//CIP_output.CIP_ready:=TRUE;
 IF CIP_input.CIP_Stage <> 1 THEN
 	CIP_Output.CIP_open_drain := TRUE;
 	CIP_output.CIP_blow_request:= FALSE;
@@ -88,7 +87,6 @@ distep_FB_NozzlesCleaning:= 40;
 
 (* ################################################# *)
 40:
-//IF tankPressure.state.xPressureValueOk THEN
 	distep_FB_NozzlesCleaning:= 100;
 IF (NOT xStartNozzlesCleaning) THEN
 	distep_FB_NozzlesCleaning:= 5000;
@@ -98,13 +96,8 @@ END_IF
 
 (* ################################################# *)
 100:
-(*IF volumeMeasureBuffertank < param.setTankLvlMax THEN
-		vA_MainInletValve.fastStart();*)
 		
 	distep_FB_NozzlesCleaning:= 110;
-//ELSE
-//	distep_FB_NozzlesCleaning:= 200;
-//END_IF
 
 (* ################################################# *)
 110:
@@ -119,12 +112,11 @@ END_IF
 IF vA_MainInletValve.state.outOK AND vN_ManifoldValve.state.outOK THEN
 	CIP_output.CIP_supply:=TRUE;
 	CIP_output.CIP_ready:=TRUE;
-	//CIP_output.CIP_open_drain:=FALSE;
 	vD_tankInletDrain.fastStop();
 	
 	IF CIP_input.CIP_running THEN
 		CIP_output.CIP_return_pump_cmd:=TRUE;
-		distep_FB_NozzlesCleaning:= 230;//120;
+		distep_FB_NozzlesCleaning:= 230;
 	END_IF
 END_IF
 
@@ -141,8 +133,6 @@ END_IF
 
 (* ################################################# *)
 120:
-//IF volumeMeasureBuffertank >= param.setTankLvlMin THEN
-	//vA_MainInletValve.fastStop();
 	CIP_output.CIP_supply:=FALSE;
 	distep_FB_NozzlesCleaning:= 200;
 IF (NOT xStartNozzlesCleaning) THEN
@@ -156,7 +146,6 @@ END_IF
 
 (* ################################################# *)
 200:
-//vA_MainInletValve.fastStop();
 
 vN_ManifoldValve.fastStart();
 vO_ManifoldValve.fastStart();
@@ -280,8 +269,6 @@ IF iActOpenNozzle > 1 THEN
 	TON_NozzleCloseDelay(IN:=TRUE, PT:=timNozzlesDelayClose);
 	IF TON_NozzleCloseDelay.Q THEN
 		TON_NozzleCloseDelay(IN:=FALSE);
-		//nozzles[iActOpenNozzle-1].open:= FALSE;
-		//nozzles[iActOpenNozzle-1].close:= TRUE;
 		IF StageEnd THEN //CIP_input.CIP_End THEN
 			iActNozzleCleanCycle := 1;
 			distep_FB_NozzlesCleaning:= 435;
@@ -406,55 +393,9 @@ END_IF
 
 (* ################################################# *)
 420:
-(*
-CASE iActOpenNozzle OF
-	1: 	FOR idx := 1 TO 8 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-		FOR idx := 9 TO 32 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-	2: 	FOR idx := 1 TO 8 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-		FOR idx := 9 TO 16 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-		FOR idx := 17 TO 32 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-	3: 	FOR idx := 1 TO 16 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-		FOR idx := 17 TO 24 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-		FOR idx := 25 TO 32 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-	4: 	FOR idx := 1 TO 24 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-		FOR idx := 25 TO 32 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-END_CASE
-*)
 TON_NozzleCloseDelay(IN:=TRUE, PT:=timNozzlesDelayClose);
 IF TON_NozzleCloseDelay.Q THEN
 	TON_NozzleCloseDelay(IN:=FALSE);
-	//nozzles[iActOpenNozzle-1].open:= FALSE;
-	//nozzles[iActOpenNozzle-1].close:= TRUE;
 	IF StageEnd THEN //CIP_input.CIP_End THEN
 		iActNozzleCleanCycle := 1;
 		distep_FB_NozzlesCleaning:= 435;
@@ -481,12 +422,6 @@ END_IF
 (* ################################################# *)
 430:
 iActNozzleCleanCycle := iActNozzleCleanCycle + 1;
-(*IF iActNozzleCleanCycle >= param.iCntNozzleCycleClean THEN
-	iActNozzleCleanCycle := 1;
-	distep_FB_NozzlesCleaning:= 335;
-ELSE
-	distep_FB_NozzlesCleaning:= 300;
-END_IF*)
 IF StageEnd THEN //CIP_input.CIP_End THEN
 	iActNozzleCleanCycle := 1;
 	distep_FB_NozzlesCleaning:= 435;
@@ -500,14 +435,10 @@ CIP_Output.CIP_open_drain := FALSE;
 CIP_output.CIP_blow_request:= TRUE;
 
 vD_tankInletDrain.fastStart();
-//CIP_output.CIP_open_drain := FALSE;//TRUE;
 TON_NozzleOpen(IN:=TRUE,PT:=T#1S);
-//CIP_output.CIP_ready:=FALSE;
-//IF NOT CIP_input.CIP_running THEN
 IF CIP_input.CIP_BlowReady AND TON_NozzleOpen.Q THEN
 	distep_FB_NozzlesCleaning:= 440;
 END_IF
-//END_IF
 
 (* ################################################# *)
 440:
@@ -554,7 +485,6 @@ distep_FB_NozzlesCleaning:= 1010;
 (* ################################################# *)
 1010:
 vA_MainInletValve.fastStop ();
-//vD_tankInletDrain.fastStop ();
 vF_TankDrainValve.fastStop ();
 vH_sprayBolls.fastStop ();
 vJ1_colectorDrainValve.fastStop ();
@@ -570,7 +500,6 @@ tankPressure.drive.releasePressure();
 
 CIP_output.CIP_supply:=FALSE;
 CIP_output.CIP_return_pump_cmd:=FALSE;
-//CIP_output.CIP_ready:=FALSE;
 
 distep_FB_NozzlesCleaning:= 1020;
 
@@ -590,7 +519,6 @@ distep_FB_NozzlesCleaning:= 0;
 (* ################################################# *)
 5000:
 vA_MainInletValve.fastStop ();
-//vD_tankInletDrain.fastStop ();
 vF_TankDrainValve.fastStop ();
 vH_sprayBolls.fastStop ();
 vJ1_colectorDrainValve.fastStop ();

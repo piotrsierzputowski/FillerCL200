@@ -65,10 +65,6 @@ END_IF
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-(*
-machine.state.liquidCycleVolume:= ETH_STMToFiller_SetNozzle[1] + ETH_STMToFiller_SetNozzle[2] + ETH_STMToFiller_SetNozzle[3] + ETH_STMToFiller_SetNozzle[4]+
-									ETH_STMToFiller_SetNozzle[5] + ETH_STMToFiller_SetNozzle[6] + ETH_STMToFiller_SetNozzle[7] + ETH_STMToFiller_SetNozzle[8];
-*)
 									
 wMB_VolumeMeasureContainer:=  REAL_TO_WORD (machine.state.containerLevel);
 //xMB_ContainerEmpty

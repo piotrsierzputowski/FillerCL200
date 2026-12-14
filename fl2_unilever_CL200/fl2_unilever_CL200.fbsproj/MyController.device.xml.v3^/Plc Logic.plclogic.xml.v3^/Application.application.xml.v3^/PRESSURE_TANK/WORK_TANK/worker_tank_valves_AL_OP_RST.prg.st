@@ -84,118 +84,12 @@ END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(*machine.vO_InletValveIBC.param.initActive		:= FALSE;
-machine.vO_InletValveIBC.param.ctrl				:= TRUE;
-machine.vO_InletValveIBC.param.maxTimeIn			:= 2.5;
-machine.vO_InletValveIBC.param.maxTimeOut		:= 2.5;
-machine.vO_InletValveIBC.param.timStart			:= 0.0;
-machine.vO_InletValveIBC.param.timStop			:= 0.0;
-
-machine.vO_InletValveIBC.param.speed				:= 0.0;
-machine.vO_InletValveIBC.sens.disable			:= FALSE;
-machine.vO_InletValveIBC.sens.in					:= FALSE;
-
-machine.vO_InletValveIBC(
-	sens:= machine.vO_InletValveIBC.sens, 
-	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
-	inEndSensor:= xIn_O_CleaningLoopValve1Close, 
-	outEndSensor:= xIn_O_CleaningLoopValve1Open, 
-	param:= machine.vO_InletValveIBC.param, 
-	state=> );
-	
-//xOut_O_CleaningInLoopValve1:= vO_cleaningInLoopValve1.state.out;
-
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_IBCInletValve1O(CLK:= machine.vO_InletValveIBC.state.outErr, Q=> );	IF R_TRIG_IBCInletValve1O.Q THEN	xTank_MBErr_IBCInletValve_O_O:= TRUE;	END_IF
-	R_TRIG_IBCInletValve1C(CLK:= machine.vO_InletValveIBC.state.inErr, Q=> );	IF R_TRIG_IBCInletValve1C.Q THEN	xTank_MBErr_IBCInletValve_O_C:= TRUE;	END_IF
-END_IF
-*)
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(*machine.vP_cleaningInLoopValve2.param.initActive		:= FALSE;
-machine.vP_cleaningInLoopValve2.param.ctrl				:= TRUE;
-machine.vP_cleaningInLoopValve2.param.maxTimeIn			:= 2.5;
-machine.vP_cleaningInLoopValve2.param.maxTimeOut		:= 2.5;
-machine.vP_cleaningInLoopValve2.param.timStart			:= 0.0;
-machine.vP_cleaningInLoopValve2.param.timStop			:= 0.0;
-
-machine.vP_cleaningInLoopValve2.param.speed				:= 0.0;
-machine.vP_cleaningInLoopValve2.sens.disable			:= FALSE;
-machine.vP_cleaningInLoopValve2.sens.in					:= FALSE;
-
-machine.vP_cleaningInLoopValve2(
-	sens:= machine.vP_cleaningInLoopValve2.sens, 
-	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
-	inEndSensor:= xIn_P_CleaningLoopValve2Close, 
-	outEndSensor:= xIn_P_CleaningLoopValve2Open, 
-	param:= machine.vP_cleaningInLoopValve2.param, 
-	state=> );
-	
-xOut_P_CleaningInLoopValve2:= machine.vP_cleaningInLoopValve2.state.out;
-
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_CleaningInLoopValve2O(CLK:= machine.vP_cleaningInLoopValve2.state.outErr, Q=> );	IF R_TRIG_CleaningInLoopValve2O.Q THEN	xTank_MBErr_CleaningInLoopValve_P_O:= TRUE;	END_IF
-	R_TRIG_CleaningInLoopValve2C(CLK:= machine.vP_cleaningInLoopValve2.state.inErr, Q=> );	IF R_TRIG_CleaningInLoopValve2C.Q THEN	xTank_MBErr_CleaningInLoopValve_P_C:= TRUE;	END_IF
-END_IF
-*)
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(*machine.vR_coldWaterCleaningValve.param.initActive		:= FALSE;
-machine.vR_coldWaterCleaningValve.param.ctrl			:= TRUE;
-machine.vR_coldWaterCleaningValve.param.maxTimeIn		:= 2.5;
-machine.vR_coldWaterCleaningValve.param.maxTimeOut		:= 2.5;
-machine.vR_coldWaterCleaningValve.param.timStart		:= 0.0;
-machine.vR_coldWaterCleaningValve.param.timStop			:= 0.0;
-
-machine.vR_coldWaterCleaningValve.param.speed			:= 0.0;
-machine.vR_coldWaterCleaningValve.sens.disable			:= FALSE;
-machine.vR_coldWaterCleaningValve.sens.in				:= FALSE;
-
-machine.vR_coldWaterCleaningValve(
-	sens:= machine.vR_coldWaterCleaningValve.sens, 
-	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
-	inEndSensor:= xIn_R_ColdWaterCleaningValveClose, 
-	outEndSensor:= xIn_R_ColdWaterCleaningValveOpen, 
-	param:= machine.vR_coldWaterCleaningValve.param, 
-	state=> );
-	
-xOut_R_ColdWaterCleaningValve:= machine.vR_coldWaterCleaningValve.state.out;
-
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_ColdWaterCleaningValveO(CLK:= machine.vR_coldWaterCleaningValve.state.outErr, Q=> );	IF R_TRIG_ColdWaterCleaningValveO.Q THEN	xTank_MBErr_ColdWaterCleaningValve_R_O:= TRUE;	END_IF
-	R_TRIG_ColdWaterCleaningValveC(CLK:= machine.vR_coldWaterCleaningValve.state.inErr, Q=> );	IF R_TRIG_ColdWaterCleaningValveC.Q THEN	xTank_MBErr_ColdWaterCleaningValve_R_C:= TRUE;	END_IF
-END_IF
-
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
-machine.vS_mixedWaterCleaningValve.param.initActive		:= FALSE;
-machine.vS_mixedWaterCleaningValve.param.ctrl			:= TRUE;
-machine.vS_mixedWaterCleaningValve.param.maxTimeIn		:= 2.5;
-machine.vS_mixedWaterCleaningValve.param.maxTimeOut		:= 2.5;
-machine.vS_mixedWaterCleaningValve.param.timStart		:= 0.0;
-machine.vS_mixedWaterCleaningValve.param.timStop		:= 0.0;
-
-machine.vS_mixedWaterCleaningValve.param.speed			:= 0.0;
-machine.vS_mixedWaterCleaningValve.sens.disable			:= FALSE;
-machine.vS_mixedWaterCleaningValve.sens.in				:= FALSE;
-
-machine.vS_mixedWaterCleaningValve(
-	sens:= machine.vS_mixedWaterCleaningValve.sens, 
-	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
-	inEndSensor:= xIn_S_MixedWaterCleaningValveClose, 
-	outEndSensor:= xIn_S_MixedWaterCleaningValveOpen, 
-	param:= machine.vS_mixedWaterCleaningValve.param, 
-	state=> );
-	
-xOut_S_MixedWaterCleaningValve:= machine.vS_mixedWaterCleaningValve.state.out;
-
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_MixedWaterCleaningValveO(CLK:= machine.vS_mixedWaterCleaningValve.state.outErr, Q=> );	IF R_TRIG_MixedWaterCleaningValveO.Q THEN	xTank_MBErr_MixedWaterCleaningValve_S_O:= TRUE;	END_IF
-	R_TRIG_MixedWaterCleaningValveC(CLK:= machine.vS_mixedWaterCleaningValve.state.inErr, Q=> );	IF R_TRIG_MixedWaterCleaningValveC.Q THEN	xTank_MBErr_MixedWaterCleaningValve_S_C:= TRUE;	END_IF
-END_IF
-*)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

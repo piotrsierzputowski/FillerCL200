@@ -86,7 +86,6 @@ IF TON_In.Q THEN
 	state.inErr:= TRUE;	
 END_IF
 IF (NOT state.out) AND inEndSensor THEN
-	//xCheckingIn:= FALSE;
 	TON_In(IN:= FALSE);
 	state.inOK:= TRUE;
 	state.inErr:= FALSE;
@@ -103,7 +102,6 @@ IF TON_Out.Q THEN
 END_IF
 
 IF state.out AND outEndSensor THEN
-	//xCheckingOut:= FALSE;
 	TON_Out(IN:= FALSE);
 	state.outOK:= TRUE;
 	state.outErr:= FALSE;
@@ -112,32 +110,6 @@ ELSE
 	state.outOK:= FALSE;
 END_IF
 
-
-(*
-TON_In(IN:= param.ctrl AND (NOT state.out) AND (NOT inEndSensor), PT:= timeIn, Q=> , ET=> );
-IF TON_In.Q THEN
-	state.inErr:= TRUE;	
-END_IF
-IF (NOT state.out) AND inEndSensor THEN
-	state.inOK:= TRUE;
-	state.inErr:= FALSE;
-	state.outErr:= FALSE;
-ELSE
-	state.inOK:= FALSE;
-END_IF
-
-TON_Out(IN:= param.ctrl AND state.out AND (NOT outEndSensor), PT:= timeOut, Q=> , ET=> );
-IF TON_Out.Q THEN
-	state.outErr:= TRUE;	
-END_IF
-IF state.out AND outEndSensor THEN
-	state.outOK:= TRUE;
-	state.outErr:= FALSE;
-	state.inErr:= FALSE;
-ELSE
-	state.outOK:= FALSE;
-END_IF
-*)
 
 (* ###################################################################################################################### *)
 CASE distep_ACTUATOR OF

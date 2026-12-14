@@ -117,7 +117,7 @@ CASE distep_FB_Filler OF
 
 (* ################################################# *)
 0:
-IF enable AND (NOT extError) AND xStartFiller (*AND (NOT cycleEnd)*) THEN
+IF enable AND (NOT extError) AND xStartFiller  THEN
 	state.done:= FALSE;
 	state.doneCycle:= FALSE;
 	state.doneBack:= FALSE;
@@ -125,7 +125,6 @@ IF enable AND (NOT extError) AND xStartFiller (*AND (NOT cycleEnd)*) THEN
 	state.runing:= TRUE;
 	tray.activate ();
 	center.activate ();
-	//spillway.activate ();
 	inputValve.activate ();
 	
 	IF param.centrON AND (center.param.timStart = 0)  THEN
@@ -133,16 +132,12 @@ IF enable AND (NOT extError) AND xStartFiller (*AND (NOT cycleEnd)*) THEN
 	END_IF
 	state.nozzleOnDownPos	:= FALSE;
 	distep_FB_Filler:= 10;
-(*ELSIF cycleEnd AND xStartFiller THEN
-	xStartFiller:= FALSE;*)
 ELSIF (NOT xStartFiller) AND (NOT testCycle) THEN
 	IF dosingModule.state.flowNC OR dosingModule.state.flowWC THEN
 		IF param.pumpStartStop THEN
 			dosingModule.drive.stopModule ();
 			dosingModule.drive.init ();
 		END_IF
-		//dosingModule.drive.stopModule ();
-		//dosingModule.drive.init ();
 	END_IF
 END_IF
 
@@ -167,9 +162,8 @@ distep_FB_Filler:= 30;
 (* ################################################# *)
 30:
 //.IF param.dosingON AND (TankBuffer.state.tankLowLevel (*OR prodEnd*) OR lowlevelIgnore) AND pressureOK AND work THEN
-IF param.dosingON AND (tankPressureLevel.state.tankLowLevel (*OR prodEnd*) OR lowlevelIgnore) AND pressureOK AND work AND containerOK AND (NOT liquidRefilling) THEN
+IF param.dosingON AND (tankPressureLevel.state.tankLowLevel  OR lowlevelIgnore) AND pressureOK AND work AND containerOK AND (NOT liquidRefilling) THEN
 	distep_FB_Filler:= 40;
-//ELSIF param.dosingON AND (NOT TankBuffer.state.tankLowLevel) AND work AND stopping THEN
 ELSIF param.dosingON AND (NOT tankPressureLevel.state.tankLowLevel) AND work AND stopping THEN	
 	distep_FB_Filler:= 5000; 
 ELSIF param.dosingON AND (NOT containerOK) AND work AND stopping THEN
@@ -354,12 +348,8 @@ END_IF
 
 (* ################################################# *)
 310:
-(*IF movePos_Nozzle.state.actPos > (param.NozzlesPos_StartDosing - 300) AND (NOT dosingModule.state.runing) THEN
-	dosingModule.drive.start ();	
-	state.dosingRun			:= TRUE;
-END_IF*)
+// TODO FIL-06: start dozowania od progu pozycji N1 (actPos > NozzlesPos_StartDosing - 300) zamiast czekania na done - wersja zakomentowana w historii Git (commit 2ea15ed).
 IF movePos_Nozzle.state.done THEN
-	//movePos_Nozzle.drive.clrDone ();
 	distep_FB_Filler:= 320;
 ELSIF movePos_Nozzle.state.error THEN
 	movePos_Nozzle.drive.init ();
@@ -400,9 +390,6 @@ ELSIF dosingModule.state.done THEN
 ELSIF dosingModule.state.error THEN
 	// error during dosing 
 	distep_FB_Filler:= 6000;
-(*ELSIF (NOT initStatus) THEN
-	movePos_Nozzle.drive.stopMove ();
-	distep_FB_Filler:= 5000;*)
 ELSIF TON_WaitForStartDosing.Q THEN
 	state.err_DosingCycle:= TRUE;
 	distep_FB_Filler:= 5000;
@@ -475,7 +462,6 @@ ELSIF dosingModule.state.error THEN
 	distep_FB_Filler:= 6000;
 ELSIF movePos_Nozzle.state.done THEN
 	// NozzlesPos_InCycle2 OK
-	//movePos_Nozzle.drive.clrDone ();
 	IF (NOT param.centrDelayOFF) THEN
 		center.fastStop ();
 	END_IF
@@ -585,7 +571,6 @@ END_IF
 (* ################################################# *)
 1040:
 IF movePos_Nozzle.state.done THEN
-	//movePos_Nozzle.drive.clrDone ();
 	distep_FB_Filler:= 1050;
 ELSIF movePos_Nozzle.state.runing THEN
 	distep_FB_Filler:= 1030;	
@@ -664,7 +649,6 @@ END_IF
 movePos_Nozzle.param.target:= param.NozzlesPos_Wait;
 movePos_Nozzle.param.speed:=  param.NozzlesUpSpeedAfterCycle;
 IF movePos_Nozzle.state.done THEN
-	//movePos_Nozzle.drive.clrDone ();
 	distep_FB_Filler:= 1140;
 ELSIF movePos_Nozzle.state.error THEN
 	movePos_Nozzle.drive.init ();
@@ -716,9 +700,6 @@ ELSIF (NOT CHECK_POSITION(movePos_Nozzle.state.actPos, param.NozzlesPos_Wait, 10
 END_IF
 IF tray.state.out THEN
 	distep_FB_Filler:= 1220;
-(*ELSIF (NOT initStatus) THEN
-	movePos_Nozzle.drive.stopMove ();
-	distep_FB_Filler:= 5000;*)
 END_IF
 
 
@@ -755,8 +736,6 @@ state.inCycle:= FALSE;
 state.runing:= FALSE;
 state.inCycle:= FALSE;
 tray.deactive ();
-//center.deactive ();
-//spillway.deactive ();
 inputValve.deactive ();
 dosingModule.drive.stop ();
 tankBuffer.drive.stop ();
@@ -836,7 +815,6 @@ END_IF
 (* ################################################# *)
 8030:
 IF movePos_Nozzle.state.done THEN
-	//movePos_Nozzle.drive.clrDone ();
 	movePos_Nozzle.drive.init ();
 	distep_FB_Filler:= 8040;
 ELSIF movePos_Nozzle.state.error THEN
