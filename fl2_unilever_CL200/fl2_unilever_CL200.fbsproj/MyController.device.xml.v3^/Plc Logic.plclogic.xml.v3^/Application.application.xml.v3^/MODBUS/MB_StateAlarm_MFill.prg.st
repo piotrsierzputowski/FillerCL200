@@ -47,7 +47,7 @@ Refr_1003(
 	B13:= xMBErr_HMI_No_RDY, 
 	B14:= FALSE, 
 	B15:= xMBErr_Ext_Err, 
-	W=> R41003);
+	W=> wMBErr0);
 
 (* ##################################################### *)
 (* 41004 *)
@@ -69,7 +69,7 @@ Refr_1004(
 	B13:= xMBErr_MainAirValveFault, 
 	B14:= xMBErr_TankFL1AirValveFault, 
 	B15:= xMBErr_TankFL2AirValveFault, 
-	W=> R41004);
+	W=> wMBErr1);
 	
 (* ##################################################### *)
 (* 41005 *)
@@ -93,7 +93,7 @@ Refr_1005(
 	B13:= xMBErr_pseFillerCentr_R, 
 	B14:= xMBErr_pseFillerCentr_MissingPwr, 
 	B15:= xMBErr_pseFillerCentr_PosDifference, 
-	W=> R41005);
+	W=> wMBErr2);
 	
 (* ##################################################### *)
 (* 41006 *)
@@ -114,7 +114,7 @@ Refr_1006(
 	B13:= xMBErr_Vacum, 
 	B14:= xMBErr_TimeoutPaxFeeder, 
 	B15:= xMBErr_PaxBreak, 
-	W=> R41006);
+	W=> wMBErr3);
 	
 (* ##################################################### *)
 (* 41007 *)
@@ -135,7 +135,7 @@ Refr_1007(
 	B13:= xMBErr_Nozzle14_Burkert, 
 	B14:= xMBErr_Nozzle15_Burkert, 
 	B15:= xMBErr_Nozzle16_Burkert, 
-	W=> R41007);
+	W=> wMBErr4);
 	
 (* ##################################################### *)
 (* 41008 *)
@@ -156,7 +156,7 @@ Refr_1008(
 	B13:= xMBErr_Nozzle30_Burkert, 
 	B14:= xMBErr_Nozzle31_Burkert, 
 	B15:= xMBErr_Nozzle32_Burkert, 
-	W=> R41008);
+	W=> wMBErr5);
 	
 	
 (* ##################################################### *)
@@ -177,7 +177,7 @@ Refr_1009(
 	B13:= xMBErr_Nozzle14_Extended, 
 	B14:= xMBErr_Nozzle15_Extended, 
 	B15:= xMBErr_Nozzle16_Extended, 
-	W=> R41009);
+	W=> wMBErr6);
 
 (* ##################################################### *)
 (* 41010 *)
@@ -198,7 +198,7 @@ Refr_1010(
 	B13:= xMBErr_Nozzle30_Extended, 
 	B14:= xMBErr_Nozzle31_Extended, 
 	B15:= xMBErr_Nozzle32_Extended, 
-	W=> R41010);
+	W=> wMBErr7);
 	
 (* ##################################################### *)
 (* 41011 *)
@@ -219,7 +219,7 @@ Refr_1011(
 	B13:= xMBErr_BurkerInitFault, 
 	B14:= xMBErr_WorkModeSetFault, 
 	B15:= xMBErr_PSERotatorCamera, 
-	W=> R41011);
+	W=> wMBErr8);
 		
 (* ##################################################### *)
 (* 41012 *)
@@ -240,7 +240,7 @@ Refr_1012(
 	B13:= FALSE, 
 	B14:= FALSE, 
 	B15:= xMBErr_Tank_HHLevelSesnor, 
-	W=> R41012);
+	W=> wMBErr9);
 
 		
 (* ######################################################################################### *)

@@ -35,7 +35,6 @@ wMB_IN0.13:= xIn_CS40_FronDoorR;
 wMB_IN0.14:= FALSE;
 wMB_IN0.15:= xIn_CS40_PlatineDoor;
 
-R41236:= wMB_IN0;
 
 wMB_IN1.0:= xIn_DrySensor;
 wMB_IN1.1:= xIn_TankMinSens;
@@ -48,6 +47,5 @@ wMB_IN1.7:= xIn_CentrCloseSensor;
 
 wMB_IN1.15:= xMB_EZ_Sil_WbWieczk1;
 
-R41237:= wMB_IN1;
 
 (* ######################################################################################################### *)

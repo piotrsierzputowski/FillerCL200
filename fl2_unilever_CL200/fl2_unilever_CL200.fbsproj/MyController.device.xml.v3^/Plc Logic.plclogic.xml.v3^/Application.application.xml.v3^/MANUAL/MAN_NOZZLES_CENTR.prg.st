@@ -21,44 +21,44 @@ __IMPLEMENTATION__
 (* ################################################# *)
 (* Obsluga ruchu manualnego *)
 (* ####################################################################################### *)
-xMBRun_Go_Step_NozzlesUp		:= R40079.10;
-xMBRun_Go_Step_NozzlesDown		:= R40079.11;
-xMBStop_Go_Step_NozzlesUp		:= R40080.10;
-xMBStop_Go_Step_NozzlesDown		:= R40080.11;
+xMBRun_Go_Step_NozzlesUp		:= wMBRun_StepMove.10;
+xMBRun_Go_Step_NozzlesDown		:= wMBRun_StepMove.11;
+xMBStop_Go_Step_NozzlesUp		:= wMBStop_StepMove.10;
+xMBStop_Go_Step_NozzlesDown		:= wMBStop_StepMove.11;
 
-xMBRun_Go_Step_CentrUp			:= R40079.12;
-xMBRun_Go_Step_CentrDown		:= R40079.13;
-xMBStop_Go_Step_CentrUp			:= R40080.12;
-xMBStop_Go_Step_CentrDown		:= R40080.13;
+xMBRun_Go_Step_CentrUp			:= wMBRun_StepMove.12;
+xMBRun_Go_Step_CentrDown		:= wMBRun_StepMove.13;
+xMBStop_Go_Step_CentrUp			:= wMBStop_StepMove.12;
+xMBStop_Go_Step_CentrDown		:= wMBStop_StepMove.13;
 
 (* ###################################################################################################################### *)
 IF xMBRun_Go_Step_NozzlesUp  THEN
 	xMBRun_Go_Step_NozzlesUp:= FALSE;
 	xMB_NozzleColision:= FALSE;
 	xNozzle_Man_Cw:= TRUE;
-	R40079:= R40079 AND ( 2#1111_1011_1111_1111);
+	wMBRun_StepMove.10 := FALSE;
 END_IF
 IF xMBStop_Go_Step_NozzlesUp THEN
 	xMBStop_Go_Step_NozzlesUp:= FALSE;
 	xNozzle_Man_Cw:= FALSE;
-	R40080:= R40080 AND ( 2#1111_1011_1111_1111);
+	wMBStop_StepMove.10 := FALSE;
 END_IF
 
 IF xMBRun_Go_Step_NozzlesDown AND xIn_TrayInSens THEN
 	xMBRun_Go_Step_NozzlesDown:= FALSE;
 	xMB_NozzleColision:= FALSE;
 	xNozzle_Man_Ccw:= TRUE;
-	R40079:= R40079 AND ( 2#1111_0111_1111_1111);
+	wMBRun_StepMove.11 := FALSE;
 ELSIF xMBRun_Go_Step_NozzlesDown AND (NOT xIn_TrayInSens) AND (NOT xMB_NozzleColision) THEN
 	xMBRun_Go_Step_NozzlesDown:= FALSE;
 	xNozzle_Man_Ccw:= FALSE;
 	xMB_NozzleColision:= TRUE;
-	R40079:= R40079 AND ( 2#1111_0111_1111_1111);
+	wMBRun_StepMove.11 := FALSE;
 END_IF
 IF xMBStop_Go_Step_NozzlesDown THEN
 	xMBStop_Go_Step_NozzlesDown:= FALSE;
 	xNozzle_Man_Ccw:= FALSE;
-	R40080:= R40080 AND ( 2#1111_0111_1111_1111);
+	wMBStop_StepMove.11 := FALSE;
 END_IF
 
 

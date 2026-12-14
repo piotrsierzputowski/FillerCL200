@@ -24,10 +24,10 @@ __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBParam_FlowFast			:= R403100.0;
-xMBParam_WaterForClean		:= R403100.2;
-xMBParam_CleanInLoop		:= R403100.3;
-xMBParam_CleaningParamLatch := R403100.4;
+xMBParam_FlowFast			:= wMBPar_Tank.0;
+xMBParam_WaterForClean		:= wMBPar_Tank.2;
+xMBParam_CleanInLoop		:= wMBPar_Tank.3;
+xMBParam_CleaningParamLatch := wMBPar_Tank.4;
 
 
 iTankLevelAnalogComm := REAL_TO_INT(machine.tankVolume.state.tankActlevel/100*32767);

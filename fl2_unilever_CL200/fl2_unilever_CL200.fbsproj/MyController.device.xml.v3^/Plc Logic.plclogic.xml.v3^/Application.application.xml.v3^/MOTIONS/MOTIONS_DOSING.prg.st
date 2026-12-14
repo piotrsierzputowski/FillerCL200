@@ -24,16 +24,16 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
-xMBRun_VentingRequest_Confirm	:= R40061.4;
-xMBRun_VentingRequest_Skip		:= R40061.5;
+xMBRun_VentingRequest_Confirm	:= wMBRun_Confirm.4;
+xMBRun_VentingRequest_Skip		:= wMBRun_Confirm.5;
 
 (* ############################################################################################################## *)
-xMBRun_FirstCylce_Ok	:= R40061.8;
-xMBRun_FirstCylce_Pax	:= R40061.9;
-xMBRun_FirstCylce_Skip	:= R40061.10;
+xMBRun_FirstCylce_Ok	:= wMBRun_Confirm.8;
+xMBRun_FirstCylce_Pax	:= wMBRun_Confirm.9;
+xMBRun_FirstCylce_Skip	:= wMBRun_Confirm.10;
 
-xMBRun_FirstPush_Ok		:= R40061.11;
-xMBRun_FirstPush_Skip	:= R40061.13;
+xMBRun_FirstPush_Ok		:= wMBRun_Confirm.11;
+xMBRun_FirstPush_Skip	:= wMBRun_Confirm.13;
 
 
 (* ############################################################################################################## *)
@@ -41,13 +41,13 @@ IF xMBRun_VentingRequest_Confirm THEN
 	xMBRun_VentingRequest_Confirm:= FALSE;
 	xMBRun_VentingRequest_Skip:= FALSE;
 	xMB_VentingRequest:= FALSE;	
-	R40061:= R40061 AND ( 2#1111_1111_1100_1111);
+	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1111_1100_1111);
 END_IF
 
 IF xMBRun_VentingRequest_Skip THEN
 	xMBRun_VentingRequest_Confirm:= FALSE;
 	xMBRun_VentingRequest_Skip:= FALSE;
-	R40061:= R40061 AND ( 2#1111_1111_1100_1111);
+	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1111_1100_1111);
 END_IF
 
 (* ############################################################################################################## *)
@@ -83,8 +83,8 @@ ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (N
 	xMBRun_FirstCylce_Skip:= FALSE;	
 	xMBRun_VentingRequest_Confirm:= FALSE;
 	xMBRun_VentingRequest_Skip:= FALSE;
-	R40061:= R40061 AND ( 2#1111_1111_1100_1111);
-	R40061:= R40061 AND ( 2#1111_1000_1111_1111);
+	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1111_1100_1111);
+	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
 	distep_WorkDosing:= E_DosingSeqStep.ABORT;	
 END_IF
@@ -110,7 +110,7 @@ ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (N
 	xMBRun_FirstCylce_Ok:= FALSE;
 	xMBRun_FirstCylce_Pax:= FALSE;
 	xMBRun_FirstCylce_Skip:= FALSE;	
-	R40061:= R40061 AND ( 2#1111_1000_1111_1111);
+	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
 	distep_WorkDosing:= E_DosingSeqStep.ABORT;	
 END_IF
@@ -123,7 +123,7 @@ IF xMBRun_FirstCylce_Ok THEN
 	xMBRun_FirstCylce_Ok:= FALSE;
 	xMBRun_FirstCylce_Pax:= FALSE;
 	xMBRun_FirstCylce_Skip:= FALSE;	
-	R40061:= R40061 AND ( 2#1111_1000_1111_1111);
+	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
 	IF (NOT machine.state.dosingStarted) THEN
 		oldFirstCarrier:= ETH_PackMLToFl_FirstCarrierNr+1;
@@ -134,7 +134,7 @@ ELSIF xMBRun_FirstCylce_Skip THEN
 	xMBRun_FirstCylce_Ok:= FALSE;
 	xMBRun_FirstCylce_Pax:= FALSE;
 	xMBRun_FirstCylce_Skip:= FALSE;	
-	R40061:= R40061 AND ( 2#1111_1000_1111_1111);
+	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1000_1111_1111);
 	machine.state.pushMoveBackDisable:= FALSE;
 	xMB_FirstCycle:= FALSE;
 	machine.center.fastStop ();
@@ -146,7 +146,7 @@ ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (N
 	xMBRun_FirstCylce_Ok:= FALSE;
 	xMBRun_FirstCylce_Pax:= FALSE;
 	xMBRun_FirstCylce_Skip:= FALSE;	
-	R40061:= R40061 AND ( 2#1111_1000_1111_1111);
+	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
 	distep_WorkDosing:= E_DosingSeqStep.ABORT;	
 ELSIF (NOT machine.state.readyForFilling) THEN
@@ -156,7 +156,7 @@ ELSIF (NOT machine.state.readyForFilling) THEN
 	xMBRun_FirstCylce_Ok:= FALSE;
 	xMBRun_FirstCylce_Pax:= FALSE;
 	xMBRun_FirstCylce_Skip:= FALSE;	
-	R40061:= R40061 AND ( 2#1111_1000_1111_1111);
+	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
 	distep_WorkDosing:= E_DosingSeqStep.ABORT;		
 END_IF
@@ -301,7 +301,7 @@ IF (NOT machine.state.globalAlarm) THEN
 	xMBRun_FirstCylce_Ok:= FALSE;
 	xMBRun_FirstCylce_Pax:= FALSE;
 	xMBRun_FirstCylce_Skip:= FALSE;	
-	R40061:= R40061 AND ( 2#1111_1000_1111_1111);
+	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
 	
 	distep_WorkDosing:= E_DosingSeqStep.IDLE;	

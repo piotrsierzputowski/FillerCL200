@@ -19,7 +19,7 @@ END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_TankPressure_OFF:= R403057.2;
+xMBRun_TankPressure_OFF:= wMBRun_TankOptions.2;
 (* ##################################################################################### *)
 IF xMBRun_TankPressure_OFF AND (NOT xTank_Zn_PRACA) THEN
 	xMB_TankPressure_OFF:= TRUE;
@@ -30,9 +30,9 @@ IF xMBRun_TankPressure_OFF AND (NOT xTank_Zn_PRACA) THEN
 	xMB_TankVolumeMin_EndCycleMode:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
-	R403057:= R403057 AND ( 2#1111_1111_1111_1011);
+	wMBRun_TankOptions.2 := FALSE;
 ELSIF xMBRun_TankPressure_OFF AND (xTank_Zn_PRACA) THEN
-	R403057:= R403057 AND ( 2#1111_1111_1111_1011);
+	wMBRun_TankOptions.2 := FALSE;
 END_IF
 
 IF xMB_TankPressure_OFF OR xPressureContinuousRelease THEN
@@ -52,95 +52,95 @@ END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_FF_DrainValveBuffertank:= R403057.3;
+xMBRun_FF_DrainValveBuffertank:= wMBRun_TankOptions.3;
 
 xMB_FF_DrainValveBuffertank:= machine.tankEmpting.state.drain;
 (* ##################################################################################### *)
 IF xMBRun_FF_DrainValveBuffertank AND xMB_FF_DrainValveBuffertank THEN
 	xMBRun_FF_DrainValveBuffertank:= FALSE;
 	machine.vF_TankDrainValve.fastStop ();
-	R403057:= R403057 AND ( 2#1111_1111_1111_0111);
+	wMBRun_TankOptions.3 := FALSE;
 END_IF
 IF xMBRun_FF_DrainValveBuffertank AND (NOT xMB_FF_DrainValveBuffertank) THEN
 	xMBRun_FF_DrainValveBuffertank:= FALSE;
 	machine.vF_TankDrainValve.fastStart ();
-	R403057:= R403057 AND ( 2#1111_1111_1111_0111);
+	wMBRun_TankOptions.3 := FALSE;
 END_IF
 (* ###################################################################################################################### *)
-xMBRun_FF_ProductFeedingBuffertank:= R403057.4;
+xMBRun_FF_ProductFeedingBuffertank:= wMBRun_TankOptions.4;
 
 xMB_FF_ProductFeedingBuffertank:= machine.tankVolume.state.outProductFeeding;
 (* ##################################################################################### *)
 IF xMBRun_FF_ProductFeedingBuffertank AND xMB_FF_ProductFeedingBuffertank THEN
 	xMBRun_FF_ProductFeedingBuffertank:= FALSE;
 	machine.tankVolume.drive.closeInputValve ();
-	R403057:= R403057 AND ( 2#1111_1111_1110_1111);
+	wMBRun_TankOptions.4 := FALSE;
 END_IF
 IF xMBRun_FF_ProductFeedingBuffertank AND (NOT xMB_FF_ProductFeedingBuffertank) THEN
 	xMBRun_FF_ProductFeedingBuffertank:= FALSE;
 	machine.tankVolume.drive.openInputValve ();
-	R403057:= R403057 AND ( 2#1111_1111_1110_1111);
+	wMBRun_TankOptions.4 := FALSE;
 END_IF
 
 (* ##################################################################################### *)
-xMBRun_ProductFeedingBuffertank:= R403070.0;
-xMBStop_ProductFeedingBuffertank:= R403071.0;
+xMBRun_ProductFeedingBuffertank:= wMBRun_BufferValves.0;
+xMBStop_ProductFeedingBuffertank:= wMBStop_BufferValves.0;
 (* ##################################################################################### *)
 (* Napelnianie zbiornika w trybie recznym *)
 IF xMBRun_ProductFeedingBuffertank AND (NOT xTank_Zn_PRACA) THEN
 	machine.tankVolume.drive.openInputValve ();
-	R403070:= R403070 AND ( 2#1111_1111_1111_1110);
+	wMBRun_BufferValves.0 := FALSE;
 ELSIF xMBRun_ProductFeedingBuffertank AND xTank_Zn_PRACA THEN
-	R403070:= R403070 AND ( 2#1111_1111_1111_1110);
+	wMBRun_BufferValves.0 := FALSE;
 END_IF
 IF xMBStop_ProductFeedingBuffertank THEN
 	machine.tankVolume.drive.closeInputValve ();
-	R403071:= R403071 AND ( 2#1111_1111_1111_1110);
+	wMBStop_BufferValves.0 := FALSE;
 END_IF
 (* ###################################################################################################################### *)
-xMBRun_FF_AirpressureFeedingBuffertank:= R403057.5;
+xMBRun_FF_AirpressureFeedingBuffertank:= wMBRun_TankOptions.5;
 
 xMB_FF_AirpressureFeedingBuffertank:= xOut_AirpressureFeedingBuffertank;
 (* ##################################################################################### *)
 IF xMBRun_FF_AirpressureFeedingBuffertank AND xMB_FF_AirpressureFeedingBuffertank THEN
 	xMBRun_FF_AirpressureFeedingBuffertank:= FALSE;
 	xOut_AirpressureFeedingBuffertank:= FALSE;
-	R403057:= R403057 AND ( 2#1111_1111_1101_1111);
+	wMBRun_TankOptions.5 := FALSE;
 END_IF
 IF xMBRun_FF_AirpressureFeedingBuffertank AND (NOT xMB_FF_AirpressureFeedingBuffertank) THEN
 	xMBRun_FF_AirpressureFeedingBuffertank:= FALSE;
 	xOut_AirpressureFeedingBuffertank:= TRUE;
-	R403057:= R403057 AND ( 2#1111_1111_1101_1111);
+	wMBRun_TankOptions.5 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_AirpressureFeedingWaterpump:= R403055.1;
-xMBStop_AirpressureFeedingWaterpump:= R403056.1;
+xMBRun_AirpressureFeedingWaterpump:= wMBRun_TankManual.1;
+xMBStop_AirpressureFeedingWaterpump:= wMBStop_TankManual.1;
 (* ##################################################################################### *)
 IF xMBRun_AirpressureFeedingWaterpump THEN
 	xOut_AirpressureFeedingWaterpump:= TRUE;
-	R403055:= R403055 AND ( 2#1111_1111_1111_1101);
+	wMBRun_TankManual.1 := FALSE;
 END_IF
 IF xMBStop_AirpressureFeedingWaterpump THEN
 	xOut_AirpressureFeedingWaterpump:= FALSE;
-	R403056:= R403056 AND ( 2#1111_1111_1111_1101);
+	wMBStop_TankManual.1 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_AirpressureFeedingBuffertank:= R403055.5;
-xMBStop_AirpressureFeedingBuffertank:= R403056.5;
+xMBRun_AirpressureFeedingBuffertank:= wMBRun_TankManual.5;
+xMBStop_AirpressureFeedingBuffertank:= wMBStop_TankManual.5;
 (* ##################################################################################### *)
 IF xMBRun_AirpressureFeedingBuffertank THEN
 	xOut_AirpressureFeedingBuffertank:= TRUE;
 	xMan_AirpressureFeedingBuffertank:=TRUE;
-	R403055:= R403055 AND ( 2#1111_1111_1101_1111);
+	wMBRun_TankManual.5 := FALSE;
 END_IF
 IF xMBStop_AirpressureFeedingBuffertank THEN
 	xOut_AirpressureFeedingBuffertank:= FALSE;
 	xMan_AirpressureFeedingBuffertank:=FALSE;
-	R403056:= R403056 AND ( 2#1111_1111_1101_1111);
+	wMBStop_TankManual.5 := FALSE;
 END_IF
 
 IF NOT machine.state.manualMode OR NOT machine.tankPressure.state.safety THEN
@@ -153,8 +153,8 @@ END_IF
 (* ###################################################################################################################### *)
 
 (* ###################################################################################################################### *)
-xMBRun_DrainValveBuffertank:= R403070.1;
-xMBStop_DrainValveBuffertank:= R403071.1;
+xMBRun_DrainValveBuffertank:= wMBRun_BufferValves.1;
+xMBStop_DrainValveBuffertank:= wMBStop_BufferValves.1;
 
 (* ##################################################################################### *)
 IF xMBRun_DrainValveBuffertank THEN
@@ -166,42 +166,42 @@ IF xMBRun_DrainValveBuffertank THEN
 		machine.tankPressure.drive.stop ();
 		machine.tankPressure.drive.releasePressure();
 	END_IF
-	R403070:= R403070 AND ( 2#1111_1111_1111_1101);
+	wMBRun_BufferValves.1 := FALSE;
 END_IF
 IF xMBStop_DrainValveBuffertank THEN
 	machine.vF_TankDrainValve.fastStop ();
-	R403071:= R403071 AND ( 2#1111_1111_1111_1101);
+	wMBStop_BufferValves.1 := FALSE;
 END_IF
 
 
 (* ###################################################################################################################### *)
-xMBRun_ManDrainValveBuffertank:= R403070.7;
-xMBStop_ManDrainValveBuffertank:= R403071.7;
+xMBRun_ManDrainValveBuffertank:= wMBRun_BufferValves.7;
+xMBStop_ManDrainValveBuffertank:= wMBStop_BufferValves.7;
 
 (* ##################################################################################### *)
 
 
 
 (* ###################################################################################################################### *)
-xMBRun_SimEndBatch:= R403070.8;
-xMBStop_SimEndBatch:= R403071.8;
+xMBRun_SimEndBatch:= wMBRun_BufferValves.8;
+xMBStop_SimEndBatch:= wMBStop_BufferValves.8;
 
 (* ##################################################################################### *)
 IF xMBRun_SimEndBatch THEN
 	xMBRun_SimEndBatch:= FALSE;
 	xMB_SimEndBatch:= TRUE;
-	R403070:= R403070 AND ( 2#1111_1110_1111_1111);
+	wMBRun_BufferValves.8 := FALSE;
 END_IF
 IF xMBStop_SimEndBatch THEN
 	xMBStop_SimEndBatch:= FALSE;
 	xMB_SimEndBatch:= FALSE;
-	R403071:= R403071 AND ( 2#1111_1110_1111_1111);
+	wMBStop_BufferValves.8 := FALSE;
 END_IF
 
 
 (* ###################################################################################################################### *)
-xMBRun_ColectorDrainValve:= R403070.9;
-xMBStop_ColectorDrainValve:= R403071.9;
+xMBRun_ColectorDrainValve:= wMBRun_BufferValves.9;
+xMBStop_ColectorDrainValve:= wMBStop_BufferValves.9;
 
 xMB_ColectorDrainValve:=  machine.vJ1_colectorDrainValve.state.out;
 
@@ -215,102 +215,102 @@ IF xMBRun_ColectorDrainValve THEN
 		machine.tankPressure.drive.stop ();
 		machine.tankPressure.drive.releasePressure();
 	END_IF
-	R403070:= R403070 AND ( 2#1111_1101_1111_1111);
+	wMBRun_BufferValves.9 := FALSE;
 END_IF
 IF xMBStop_ColectorDrainValve THEN
 	machine.vJ1_colectorDrainValve.fastStop ();
 	xMBStop_ColectorDrainValve:= FALSE;
-	R403071:= R403071 AND ( 2#1111_1101_1111_1111);
+	wMBStop_BufferValves.9 := FALSE;
 END_IF
 
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_SafteyValveCleaning:= R403070.2;
-xMBStop_SafteyValveCleaning:= R403071.2;
+xMBRun_SafteyValveCleaning:= wMBRun_BufferValves.2;
+xMBStop_SafteyValveCleaning:= wMBStop_BufferValves.2;
 
 (* ##################################################################################### *)
 IF xMBRun_SafteyValveCleaning THEN
 	machine.vK_cleaningValve.fastStart ();
-	R403070:= R403070 AND ( 2#1111_1111_1111_1011);
+	wMBRun_BufferValves.2 := FALSE;
 END_IF
 IF xMBStop_SafteyValveCleaning THEN
 	machine.vK_cleaningValve.fastStop ();
-	R403071:= R403071 AND ( 2#1111_1111_1111_1011);
+	wMBStop_BufferValves.2 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_SanitationSproeibol:= R403070.5;
-xMBStop_SanitationSproeibol:= R403071.5;
+xMBRun_SanitationSproeibol:= wMBRun_BufferValves.5;
+xMBStop_SanitationSproeibol:= wMBStop_BufferValves.5;
 
 (* ##################################################################################### *)
 IF xMBRun_SanitationSproeibol THEN
 	machine.vH_sprayBollsValve.fastStart ();
-	R403070:= R403070 AND ( 2#1111_1111_1101_1111);
+	wMBRun_BufferValves.5 := FALSE;
 END_IF
 IF xMBStop_SanitationSproeibol THEN
 	machine.vH_sprayBollsValve.fastStop ();
-	R403071:= R403071 AND ( 2#1111_1111_1101_1111);
+	wMBStop_BufferValves.5 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_RefillPumpValve		:= R403076.1;
-xMBStop_RefillPumpValve		:= R403077.1;
+xMBRun_RefillPumpValve		:= wMBRun_TankAuxValves.1;
+xMBStop_RefillPumpValve		:= wMBStop_TankAuxValves.1;
 
 xMB_RefillPumpValve:= xOut_RefillingPump;
 (* ##################################################################################### *)
 IF xMBRun_RefillPumpValve THEN
 	xMBRun_RefillPumpValve:= FALSE;
 	xOut_RefillingPump:= TRUE;
-	R403076:= R403076 AND ( 2#1111_1111_1111_1101);
+	wMBRun_TankAuxValves.1 := FALSE;
 END_IF
 IF xMBStop_RefillPumpValve THEN
 	xMBStop_RefillPumpValve:= FALSE;
 	xOut_RefillingPump:= FALSE;
-	R403077:= R403077 AND ( 2#1111_1111_1111_1101);
+	wMBStop_TankAuxValves.1 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_WashingPearValve		:= R403076.2;
-xMBStop_WashingPearValve	:= R403077.2;
+xMBRun_WashingPearValve		:= wMBRun_TankAuxValves.2;
+xMBStop_WashingPearValve	:= wMBStop_TankAuxValves.2;
 
 xMB_WashingPearValve:= machine.vH_sprayBollsValve.state.out;
 (* ##################################################################################### *)
 IF xMBRun_WashingPearValve THEN
 	xMBRun_WashingPearValve:= FALSE;
 	machine.vH_sprayBollsValve.fastStart ();
-	R403076:= R403076 AND ( 2#1111_1111_1111_1011);
+	wMBRun_TankAuxValves.2 := FALSE;
 END_IF
 IF xMBStop_WashingPearValve THEN
 	xMBStop_WashingPearValve:= FALSE;
 	machine.vH_sprayBollsValve.fastStop ();
-	R403077:= R403077 AND ( 2#1111_1111_1111_1011);
+	wMBStop_TankAuxValves.2 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_PropCleaningValve	:= R403076.3;
-xMBStop_PropCleaningValve	:= R403077.3;
+xMBRun_PropCleaningValve	:= wMBRun_TankAuxValves.3;
+xMBStop_PropCleaningValve	:= wMBStop_TankAuxValves.3;
 
 xMB_PropCleaningValve:= machine.vK_cleaningValve.state.out;
 (* ##################################################################################### *)
 IF xMBRun_PropCleaningValve THEN
 	xMBRun_PropCleaningValve:= FALSE;
 	machine.vK_cleaningValve.fastStart ();
-	R403076:= R403076 AND ( 2#1111_1111_1111_0111);
+	wMBRun_TankAuxValves.3 := FALSE;
 END_IF
 IF xMBStop_PropCleaningValve THEN
 	xMBStop_PropCleaningValve:= FALSE;
 	machine.vK_cleaningValve.fastStop ();
-	R403077:= R403077 AND ( 2#1111_1111_1111_0111);
+	wMBStop_TankAuxValves.3 := FALSE;
 END_IF
 
 

@@ -40,37 +40,37 @@ __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBStr_Clr_Buf_BAD				:= R40050.0;
-xMBStr_Clr_Cnt					:= R40050.1;
-xMBStr_Clr_Cnt_BAD				:= R40050.2;
-xMBStr_START_Rcv				:= R40050.3;
-xMBStr_PLC_EN					:= R40050.4;
-xMBStr_PLC_DIS					:= R40050.5;
-xMBStr_HMI_OK					:= R40050.6;
-xMBStr_Clr_ZakrOFF_Info			:= R40050.7;
-xMBStr_Clr_Err_Z5				:= R40050.9;
-xMBStr_ClrEndOfLiquid			:= R40050.10;
-xMBStr_CLR_MAX_CzasPompy		:= R40050.11;
-xMBStr_CLR_QUE					:= R40050.12;
-xMBStr_CLR_Kolizja				:= R40050.14;
-xMBStr_CLR_Cnt_Zakr				:= R40050.15;
+xMBStr_Clr_Buf_BAD				:= wMBStr_ClearAck.0;
+xMBStr_Clr_Cnt					:= wMBStr_ClearAck.1;
+xMBStr_Clr_Cnt_BAD				:= wMBStr_ClearAck.2;
+xMBStr_START_Rcv				:= wMBStr_ClearAck.3;
+xMBStr_PLC_EN					:= wMBStr_ClearAck.4;
+xMBStr_PLC_DIS					:= wMBStr_ClearAck.5;
+xMBStr_HMI_OK					:= wMBStr_ClearAck.6;
+xMBStr_Clr_ZakrOFF_Info			:= wMBStr_ClearAck.7;
+xMBStr_Clr_Err_Z5				:= wMBStr_ClearAck.9;
+xMBStr_ClrEndOfLiquid			:= wMBStr_ClearAck.10;
+xMBStr_CLR_MAX_CzasPompy		:= wMBStr_ClearAck.11;
+xMBStr_CLR_QUE					:= wMBStr_ClearAck.12;
+xMBStr_CLR_Kolizja				:= wMBStr_ClearAck.14;
+xMBStr_CLR_Cnt_Zakr				:= wMBStr_ClearAck.15;
 
 
 (* ###################################################################################################################### *)
-xMBStr_Clr_Cnt_Zx				:= R40550.1;
-xMBStr_PLC_EN_Zx				:= R40550.4;
-xMBStr_PLC_DIS_Zx				:= R40550.5;
-xMBStr_Clr_Cnt_Z12				:= R40550.6;
+xMBStr_Clr_Cnt_Zx				:= wMBStr_ClearAckZx.1;
+xMBStr_PLC_EN_Zx				:= wMBStr_ClearAckZx.4;
+xMBStr_PLC_DIS_Zx				:= wMBStr_ClearAckZx.5;
+xMBStr_Clr_Cnt_Z12				:= wMBStr_ClearAckZx.6;
 
 
 (* ###################################################################################################################### *)
-xMBStr_SkipTrawersingCycleMax	:= R40051.14;
-xMBStr_ClrTrawersingCycleMax	:= R40051.15;
+xMBStr_SkipTrawersingCycleMax	:= wMBStr_Production.14;
+xMBStr_ClrTrawersingCycleMax	:= wMBStr_Production.15;
 
 IF xMBStr_SkipTrawersingCycleMax THEN
 	xMBStr_SkipTrawersingCycleMax:= FALSE;
 	xMB_TrawersingCycleMax:= FALSE;
-	R40051:= R40051 AND ( 2#1011_1111_1111_1111);
+	wMBStr_Production.14 := FALSE;
 END_IF
 
 
@@ -78,7 +78,7 @@ IF xMBStr_ClrTrawersingCycleMax THEN
 	xMBStr_ClrTrawersingCycleMax:= FALSE;
 	xMB_TrawersingCycleMax:= FALSE;
 	trawersingCycleCounter:= 0;
-	R40051:= R40051 AND ( 2#0111_1111_1111_1111);
+	wMBStr_Production.15 := FALSE;
 END_IF
 
 
@@ -104,12 +104,12 @@ END_IF
 (* ############################################################ *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_ConfirmUNSBlock			:= R40061.0;
+xMBRun_ConfirmUNSBlock			:= wMBRun_Confirm.0;
 
 IF xMBRun_ConfirmUNSBlock  THEN
 	xMBRun_ConfirmUNSBlock:= FALSE;
 	xMB_UNS_Block:= FALSE;
-	R40061:= R40061 AND ( 2#1111_1111_1111_1110);
+	wMBRun_Confirm.0 := FALSE;
 END_IF;
 
 IF (NOT uns_blockTag) THEN
@@ -120,19 +120,19 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBStr_StartProduction				:= R40051.6;
+xMBStr_StartProduction				:= wMBStr_Production.6;
 
 xMB_StartProduction:= machine.state.startProduction;
 (* ############################################################ *)
 IF xMBStr_StartProduction  THEN
 	xMBStr_StartProduction:= FALSE;
 	machine.state.startProduction:= TRUE;
-	R40051:= R40051 AND ( 2#1111_1111_1011_1111);
+	wMBStr_Production.6 := FALSE;
 END_IF;
 
 
 (* ###################################################################################################################### *)
-xMBStr_EndProd					:= R40051.7;
+xMBStr_EndProd					:= wMBStr_Production.7;
 
 xMBEndProd:= machine.state.finishProduction;
 (* ############################################################ *)
@@ -142,44 +142,44 @@ IF xMBStr_EndProd  THEN
 	machine.state.finishProduction:= TRUE;
 	wCycleEndProd:= 8;
 	iCnt_MaxToStopProd:= WORD_TO_INT (g_W_MaxCycleToStop);
-	R40051:= R40051 AND ( 2#1111_1111_0111_1111);
+	wMBStr_Production.7 := FALSE;
 END_IF;
 
 (* ###################################################################################################################### *)
-xMBStr_CancelOrder:= R40051.12;
+xMBStr_CancelOrder:= wMBStr_Production.12;
 (* ###################################################################################################################### *)
 IF xMBStr_CancelOrder  THEN
 	xMBStr_CancelOrder:= FALSE;
-	R40051:= R40051 AND ( 2#1110_1111_1111_1111);
+	wMBStr_Production.12 := FALSE;
 END_IF;
 
 (* ###################################################################################################################### *)
-xMBStr_EmptingPipeAfterFinish		:= R40052.0;
-xMBStr_NoEmptingPipeAfterFinish		:= R40052.1;
+xMBStr_EmptingPipeAfterFinish		:= wMBStr_Misc.0;
+xMBStr_NoEmptingPipeAfterFinish		:= wMBStr_Misc.1;
 
 xMB_EmptingPipeAfterFinish:= machine.actOrderParam.emtingTankAfterEndOrder;
 (* ###################################################################################################################### *)
 IF xMBStr_EmptingPipeAfterFinish  THEN
 	xMBStr_EmptingPipeAfterFinish:= FALSE;
 	machine.actOrderParam.emtingTankAfterEndOrder:= TRUE; 
-	R40052:= R40052 AND ( 2#1111_1111_1111_1110);
+	wMBStr_Misc.0 := FALSE;
 END_IF;
 
 IF xMBStr_NoEmptingPipeAfterFinish  THEN
 	xMBStr_NoEmptingPipeAfterFinish:= FALSE;
 	machine.actOrderParam.emtingTankAfterEndOrder:= FALSE;  
-	R40052:= R40052 AND ( 2#1111_1111_1111_1101);
+	wMBStr_Misc.1 := FALSE;
 END_IF;
 
 
 (* ###################################################################################################################### *)
-xMBStr_ClrMainCounter				:= R40052.2;
+xMBStr_ClrMainCounter				:= wMBStr_Misc.2;
 
 IF xMBStr_ClrMainCounter  THEN
 	xMBStr_ClrMainCounter:= FALSE;
  	machine.state.mainCounter:= 0;
 	machine.actOrderParam.diCnt_ToProduce:= 0;
-	R40052:= R40052 AND ( 2#1111_1111_1111_1011);
+	wMBStr_Misc.2 := FALSE;
 END_IF;
 
 
@@ -197,7 +197,7 @@ xMB_MFill_Active_Zx:= g_b_Zn_PRACA_EN;
 IF xMBStr_PLC_EN  THEN
 	xMBStr_PLC_EN:= FALSE;
 	g_b_Zn_PRACA_EN:= TRUE;
-	R40050:= R40050 AND ( 2#1111_1111_1110_1111);
+	wMBStr_ClearAck.4 := FALSE;
 END_IF;
 
 (* ###################################### *)
@@ -205,7 +205,7 @@ END_IF;
 IF xMBStr_PLC_DIS  THEN
 	xMBStr_PLC_DIS:= FALSE;
 	g_b_Zn_PRACA_EN:= FALSE;
-	R40050:= R40050 AND ( 2#1111_1111_1101_1111);
+	wMBStr_ClearAck.5 := FALSE;
 END_IF;
 
 (* ###################################################################################################################### *)
@@ -223,7 +223,7 @@ END_IF
 IF xMBStr_START_Rcv THEN
 	xMB_START:= FALSE;
 	xMBStr_START_Rcv:= FALSE;
-	R40050:= R40050 AND ( 2#1111_1111_1111_0111);
+	wMBStr_ClearAck.3 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
@@ -232,7 +232,7 @@ END_IF
 IF xMBStr_CLR_Cnt THEN
 	xMBStr_CLR_Cnt:= FALSE;
 	userCounter:= 0;
-	R40050:= R40050 AND ( 2#1111_1111_1111_1101);
+	wMBStr_ClearAck.1 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
@@ -241,14 +241,14 @@ END_IF
 IF xMBStr_CLR_MAX_CzasPompy THEN
 	xMBStr_CLR_MAX_CzasPompy:= FALSE;
 	xMB_Max_Czas_Pompy_Zewn:= FALSE;
-	R40050:= R40050 AND ( 2#1111_1011_1111_1111);
+	wMBStr_ClearAck.10 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ############################################################################# *)
-xMBRun_DOOR_DIS:= R40059.13;
-xMBStop_DOOR_DIS:= R40060.13;
+xMBRun_DOOR_DIS:= wMBRun_Disable.13;
+xMBStop_DOOR_DIS:= wMBStop_Disable.13;
 
 (* ############################################################################# *)
 xMB_DOOR_DIS:= g_b_Zn_Drzwi_DIS;
@@ -258,13 +258,13 @@ IF xMBRun_DOOR_DIS THEN
 	xMBRun_DOOR_DIS:= FALSE;
 	g_b_Zn_Drzwi_DIS:= TRUE;
 	TON_DoorClose_Dis(IN:= FALSE, PT:= , Q=> , ET=> );
-	R40059:= R40059 AND ( 2#1101_1111_1111_1111);
+	wMBRun_Disable.13 := FALSE;
 END_IF
 IF xMBStop_DOOR_DIS THEN
 	xMBStop_DOOR_DIS:= FALSE;
 	g_b_Zn_Drzwi_DIS:= FALSE;
 	TON_DoorClose_Dis(IN:= FALSE, PT:= , Q=> , ET=> );
-	R40060:= R40060 AND ( 2#1101_1111_1111_1111);
+	wMBStop_Disable.13 := FALSE;
 END_IF
 
 g_b_CloseAllDoor:= xIn_CS40_FronDoorL AND xIn_CS40_FronDoorR;
@@ -280,7 +280,7 @@ END_IF
 IF xMBStr_CLR_Kolizja THEN
 	xMBStr_CLR_Kolizja:= FALSE;
 	xMB_NozzleColision:= FALSE;
-	R40050:= R40050 AND ( 2#1011_1111_1111_1111);
+	wMBStr_ClearAck.14 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
@@ -288,7 +288,7 @@ END_IF
 IF xMBStr_ClrEndOfLiquid THEN
 	xMBStr_ClrEndOfLiquid:= FALSE;
 	xMB_EndOfLiquid:= FALSE;
-	R40050:= R40050 AND ( 2#1111_1011_1111_1111);
+	wMBStr_ClearAck.10 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)

@@ -59,18 +59,18 @@ IF g_b_Zn_MAN_Exit    THEN
 	xMB_AutoFillerTest:= FALSE;
 	xMB_FillerTestCycleRunning:= FALSE;
 	xMBRun_TrybPracyTestDozow:= FALSE;
-	R40057:= R40057 AND ( 2#1101_1111_1111_1111);
+	wMBRun_NozzleAxis.13 := FALSE;
 	xMBRun_CyklDozowStart:= FALSE;
-	R40057:= R40057 AND ( 2#1011_1111_1111_1111);
+	wMBRun_NozzleAxis.14 := FALSE;
 	xMBStop_TrybPracyTestDozow:= FALSE;
-	R40058:= R40058 AND ( 2#1101_1111_1111_1111);
+	wMBStop_NozzleAxis.13 := FALSE;
 	xMBStop_CyklDozowStart:= FALSE;
-	R40058:= R40058 AND ( 2#1011_1111_1111_1111);
+	wMBStop_NozzleAxis.14 := FALSE;
 		
-	R40063:= R40063 AND ( 2#1111_0000_0000_0000);
-	R40064:= R40064 AND ( 2#1111_0000_0000_0000);
-	R40068:= R40068 AND ( 2#1111_1111_1110_0001);
-	R40069:= R40069 AND ( 2#1111_1111_1110_0001);
+	wMBRun_NozzleValves:= wMBRun_NozzleValves AND ( 2#1111_0000_0000_0000);
+	wMBStop_NozzleValves:= wMBStop_NozzleValves AND ( 2#1111_0000_0000_0000);
+	wMBRun_Valves:= wMBRun_Valves AND ( 2#1111_1111_1110_0001);
+	wMBStop_Valves:= wMBStop_Valves AND ( 2#1111_1111_1110_0001);
 	
 
 	CLR_INIT ();
@@ -117,8 +117,8 @@ END_IF
 (* ###################################################################################################################### *)
 (* DOZOWNIK *)
 (* ###################################################################################################################### *)
-xMBRun_MANUAL:= R40055.0;
-xMBStop_MANUAL:= R40056.0;
+xMBRun_MANUAL:= wMBRun_Manual.0;
+xMBStop_MANUAL:= wMBStop_Manual.0;
 
 xMB_MANUAL:= machine.state.manualMode;
 (* ###################################### *)
@@ -126,7 +126,7 @@ xMB_MANUAL:= machine.state.manualMode;
 IF xMBRun_MANUAL THEN
 	machine.state.manualMode:= TRUE;
 	xMBRun_MANUAL:= FALSE;
-	R40055:= R40055 AND ( 2#1111_1111_1111_1110);
+	wMBRun_Manual.0 := FALSE;
 END_IF;
 
 (* ###################################### *)
@@ -155,7 +155,7 @@ IF xMBStop_MANUAL THEN
 	machine.vK_cleaningValve.fastStop ();	
 	
 	xMBStop_MANUAL:= FALSE;
-	R40056:= R40056 AND ( 2#1111_1111_1111_1110);
+	wMBStop_Manual.0 := FALSE;
 END_IF;
 
 (* ###################################################################################################################### *)
@@ -167,8 +167,8 @@ g_b_Zn_EN1_MAN_WORKS:=  (NOT machine.state.active);
 
 
 (* ###################################################################################################################### *)
-xMBRun_TrybPracyTestDozow:= R40057.13;
-xMBStop_TrybPracyTestDozow:= R40058.13;
+xMBRun_TrybPracyTestDozow:= wMBRun_NozzleAxis.13;
+xMBStop_TrybPracyTestDozow:= wMBStop_NozzleAxis.13;
 (* ###################################### *)
 (* Tryb testowy dozownika  Enable / Disable *)
 IF ( g_b_Zn_EN1_MAN_WORKS AND xMBRun_TrybPracyTestDozow )THEN
@@ -177,20 +177,20 @@ IF ( g_b_Zn_EN1_MAN_WORKS AND xMBRun_TrybPracyTestDozow )THEN
 	END_IF 
 	xMB_AutoFillerTest:= TRUE;
 	xMBRun_TrybPracyTestDozow:= FALSE;
-	R40057:= R40057 AND ( 2#1101_1111_1111_1111);
+	wMBRun_NozzleAxis.13 := FALSE;
 ELSIF (NOT g_b_Zn_EN1_MAN_WORKS) AND xMBRun_TrybPracyTestDozow THEN
 	xMBRun_TrybPracyTestDozow:= FALSE;
-	R40057:= R40057 AND ( 2#1101_1111_1111_1111);
+	wMBRun_NozzleAxis.13 := FALSE;
 END_IF;
 IF ( g_b_Zn_EN1_MAN_WORKS AND xMBStop_TrybPracyTestDozow) THEN
 	xMB_AutoFillerTest:= FALSE;
 	xMBStop_TrybPracyTestDozow:= FALSE;
-	R40058:= R40058 AND ( 2#1101_1111_1111_1111);
+	wMBStop_NozzleAxis.13 := FALSE;
 END_IF;
 
 (* ###################################################################################################################### *)
-xMBRun_CyklDozowStart:= R40057.14;
-xMBStop_CyklDozowStart:= R40058.14;
+xMBRun_CyklDozowStart:= wMBRun_NozzleAxis.14;
+xMBStop_CyklDozowStart:= wMBStop_NozzleAxis.14;
 (* ###################################### *)
 (* Tryb testowy dozownika  -  start cyklu  *)
 IF ( g_b_Zn_EN1_MAN_WORKS AND xMBRun_CyklDozowStart )THEN
@@ -198,20 +198,20 @@ IF ( g_b_Zn_EN1_MAN_WORKS AND xMBRun_CyklDozowStart )THEN
 		xMB_FillerTestCycleRunning:= TRUE;
 	END_IF
 	xMBRun_CyklDozowStart:= FALSE;
-	R40057:= R40057 AND ( 2#1011_1111_1111_1111);
+	wMBRun_NozzleAxis.14 := FALSE;
 ELSIF (NOT g_b_Zn_EN1_MAN_WORKS) AND xMBRun_CyklDozowStart THEN
 	xMBRun_CyklDozowStart:= FALSE;
-	R40057:= R40057 AND ( 2#1011_1111_1111_1111);
+	wMBRun_NozzleAxis.14 := FALSE;
 END_IF;
 IF ( g_b_Zn_EN1_MAN_WORKS AND xMBStop_CyklDozowStart) THEN
 	xMB_FillerTestCycleRunning:= FALSE;
 	xMBStop_CyklDozowStart:= FALSE;
-	R40058:= R40058 AND ( 2#1011_1111_1111_1111);
+	wMBStop_NozzleAxis.14 := FALSE;
 END_IF;
 
 (* ###################################################################################################################### *)
-xMBRun_Sep_WY:= R40055.6;
-xMBStop_Sep_WY:= R40056.6;
+xMBRun_Sep_WY:= wMBRun_Manual.6;
+xMBStop_Sep_WY:= wMBStop_Manual.6;
 (* ###################################### *)
 xMB_SepWyNal:= xOut_OutputtSep;
 (* ###################################### *)
@@ -219,37 +219,37 @@ xMB_SepWyNal:= xOut_OutputtSep;
 IF ( g_b_Zn_EN_MAN_WORKS AND xMBRun_Sep_WY )THEN
 	xMBRun_Sep_WY:= FALSE;
 	xOut_OutputtSep:= TRUE;
-	R40055:= R40055 AND ( 2#1111_1111_1011_1111);
+	wMBRun_Manual.6 := FALSE;
 END_IF;
 IF ( g_b_Zn_EN1_MAN_WORKS AND xMBStop_Sep_WY) THEN
 	xOut_OutputtSep:= FALSE;
 	xMBStop_Sep_WY:= FALSE;
-	R40056:= R40056 AND ( 2#1111_1111_1011_1111);
+	wMBStop_Manual.6 := FALSE;
 END_IF;
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_SepSpr:= R40055.3;
-xMBStop_SepSpr:= R40056.3;
+xMBRun_SepSpr:= wMBRun_Manual.3;
+xMBStop_SepSpr:= wMBStop_Manual.3;
 (* ###################################### *)
 (* Separator sprawdzajacy / Separator wejsciowy*)
 xMB_SepWeNal:= xOut_InputSep;
 IF ( g_b_Zn_EN_MAN_WORKS AND xMBRun_SepSpr )THEN
 	xMBRun_SepSpr:= FALSE;
 	xOut_InputSep:= TRUE;
-	R40055:= R40055 AND ( 2#1111_1111_1111_0111);
+	wMBRun_Manual.3 := FALSE;
 END_IF;
 IF ( g_b_Zn_EN1_MAN_WORKS AND xMBStop_SepSpr) THEN
 	xMBRun_SepSpr:= FALSE;
 	xMBStop_SepSpr:= FALSE;
 	xOut_InputSep:= FALSE;
-	R40056:= R40056 AND ( 2#1111_1111_1111_0111);
+	wMBStop_Manual.3 := FALSE;
 END_IF;
 
 
 (* ###################################################################################################################### *)
-xMBRun_RYN:= R40055.11;
-xMBStop_RYN:= R40056.11;
+xMBRun_RYN:= wMBRun_Manual.11;
+xMBStop_RYN:= wMBStop_Manual.11;
 (* ###################################### *)
 (* Rynienka  - nalewarka *)
 (* Sprawdzenie pozycji  wylewek *)
@@ -268,51 +268,51 @@ IF (g_b_Ruch_Ryn_EN) THEN
 		xMB_Ryn:= TRUE;
 		xMBRun_RYN:= FALSE;
 		machine.tray.fastStart ();
-		R40055:= R40055 AND ( 2#1111_0111_1111_1111);
+		wMBRun_Manual.11 := FALSE;
 	END_IF;
 	IF ( g_b_Zn_EN1_MAN_WORKS AND xMBStop_RYN) THEN
 		xMB_Ryn:=FALSE;
 		xMBStop_RYN:= FALSE;
 		machine.tray.fastStop();
-		R40056:= R40056 AND ( 2#1111_0111_1111_1111);
+		wMBStop_Manual.11 := FALSE;
 	END_IF;
 ELSIF (NOT g_b_Ruch_Ryn_EN) THEN
 	IF  g_b_Zn_EN_MAN_WORKS AND xMBRun_RYN THEN
 		xMBRun_RYN:= FALSE;
 		xMB_NozzleColision:= TRUE;
-		R40055:= R40055 AND ( 2#1111_0111_1111_1111);
+		wMBRun_Manual.11 := FALSE;
 	END_IF;
 	IF xMBStop_RYN THEN
 		xMBStop_RYN:= FALSE;
 		xMBRun_RYN:= FALSE;
 		xMB_NozzleColision:= FALSE;
-		R40056:= R40056 AND ( 2#1111_0111_1111_1111);
+		wMBStop_Manual.11 := FALSE;
 	END_IF
 ELSE
 	IF xMBRun_RYN THEN
 		xMBRun_RYN:= FALSE;
-		R40055:= R40055 AND ( 2#1111_0111_1111_1111);
+		wMBRun_Manual.11 := FALSE;
 	END_IF
 	IF xMBStop_RYN THEN
 		xMBStop_RYN:= FALSE;
 		xMBRun_RYN:= FALSE;
-		R40055:= R40055 AND ( 2#1111_0111_1111_1111);
-		R40056:= R40056 AND ( 2#1111_0111_1111_1111);
+		wMBRun_Manual.11 := FALSE;
+		wMBStop_Manual.11 := FALSE;
 	END_IF
 END_IF
 
 
 (* ###################################################################################################################### *)
 (* ###################################### *)
-xMBRun_CENTR_GD_EN:= R40055.9;
-xMBStop_CENTR_GD_EN:= R40056.9;
+xMBRun_CENTR_GD_EN:= wMBRun_Manual.9;
+xMBStop_CENTR_GD_EN:= wMBStop_Manual.9;
 (* ###################################### *)
 (* Centrownik -  obsluga ruchu gora-dol *)
 IF  g_b_Zn_EN_MAN_WORKS AND xMBRun_CENTR_GD_EN  THEN
 	g_b_Zn_CENTR_EN:= TRUE;
 	xMB_Centr_GD_EN:= TRUE;
 	xMBRun_CENTR_GD_EN:= FALSE;
-	R40055:= R40055 AND ( 2#1111_1101_1111_1111);
+	wMBRun_Manual.9 := FALSE;
 	(* Zablokowanie ruchu recznego wylewek *)
 	g_b_Zn_WYL_GD_EN:= FALSE;
 	xMB_Wyl_GD_EN:= FALSE;
@@ -321,15 +321,15 @@ IF  g_b_Zn_EN_MAN_WORKS AND xMBRun_CENTR_GD_EN  THEN
 
 	(* Zablokowanie ruchu na pozycje *)
 	CLR_MAN_GO_POS();
-	R40055:= R40055 AND ( 2#1111_1100_1111_1111);
-	R40056:= R40056 AND ( 2#1111_1100_1111_1111);
+	wMBRun_Manual:= wMBRun_Manual AND ( 2#1111_1100_1111_1111);
+	wMBStop_Manual:= wMBStop_Manual AND ( 2#1111_1100_1111_1111);
 END_IF
 
 IF  g_b_Zn_EN_MAN_WORKS AND xMBStop_CENTR_GD_EN THEN
 	g_b_Zn_CENTR_EN:= FALSE;
 	xMB_Centr_GD_EN:=FALSE;
 	xMBStop_CENTR_GD_EN:= FALSE;
-	R40056:= R40056 AND ( 2#1111_1101_1111_1111);
+	wMBStop_Manual.9 := FALSE;
 END_IF
 
 
@@ -338,8 +338,8 @@ IF xOut_CentrEN AND xOut_CentrDIR AND (NOT xNozzleBarierOK)  AND (NOT xMBErr_Bar
 	xMB_Centr_GD_EN:=FALSE;
 	xMBStop_CENTR_GD_EN:= FALSE;
 	xOut_CentrEN:= FALSE;
-	R40055:= R40055 AND ( 2#1111_1101_1111_1111);
-	R40056:= R40056 AND ( 2#1111_1101_1111_1111);
+	wMBRun_Manual.9 := FALSE;
+	wMBStop_Manual.9 := FALSE;
 	(* Blad bariery *)
 	IF (NOT xIn_NozzlePresent[1]) THEN xMBErr_Nozzle01_Extended:= TRUE;	END_IF
 	IF (NOT xIn_NozzlePresent[2]) THEN xMBErr_Nozzle02_Extended:= TRUE;	END_IF
@@ -381,21 +381,21 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_Disable_SuchoBieg:= R40059.9;
-xMBStop_Disable_SuchoBieg:= R40060.9;
+xMBRun_Disable_SuchoBieg:= wMBRun_Disable.9;
+xMBStop_Disable_SuchoBieg:= wMBStop_Disable.9;
 (* ###################################### *)
 (* Blokada sucho biegu  *)
 IF xMBRun_Disable_SuchoBieg THEN
 	xMBRun_Disable_SuchoBieg:= FALSE;
 	xMB_BlokadaSuchoBieguState:= TRUE;
-	R40059:= R40059 AND ( 2#1111_1101_1111_1111);
+	wMBRun_Disable.9 := FALSE;
 END_IF
 
 IF  xMBStop_Disable_SuchoBieg THEN
 	xMBStop_Disable_SuchoBieg:= FALSE;
 	xMBRun_Disable_SuchoBieg:= FALSE;
 	xMB_BlokadaSuchoBieguState:= FALSE;
-	R40060:= R40060 AND ( 2#1111_1101_1111_1111);
+	wMBStop_Disable.9 := FALSE;
 END_IF
 
 IF (NOT g_b_Zn_SuchoBiegDisable) AND xMB_BlokadaSuchoBieguState THEN
@@ -404,22 +404,22 @@ END_IF
 
 
 (* ###################################################################################################################### *)
-xMBRun_MainZawor:= R40057.11;
-xMBStop_MainZawor:= R40058.11;
+xMBRun_MainZawor:= wMBRun_NozzleAxis.11;
+xMBStop_MainZawor:= wMBStop_NozzleAxis.11;
 xMB_MainZawor1:= machine.inputValve.state.out;
 (* ###################################### *)
 (* Zawor wejsciowy sterowanie reczne  *)
 IF xMBRun_MainZawor THEN
 	xMBRun_MainZawor:= FALSE;
 	machine.inputValve.fastStart ();
-	R40057:= R40057 AND ( 2#1111_0111_1111_1111);
+	wMBRun_NozzleAxis.11 := FALSE;
 END_IF
 
 IF  xMBStop_MainZawor THEN
 	xMBStop_MainZawor:= FALSE;
 	xMBRun_MainZawor:= FALSE;
-	R40058:= R40058 AND ( 2#1111_0111_1111_1111);
-	R40057:= R40057 AND ( 2#1111_0111_1111_1111);
+	wMBStop_NozzleAxis.11 := FALSE;
+	wMBRun_NozzleAxis.11 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
@@ -428,8 +428,8 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 
-xMBRun_Cleaning:= R40055.12;
-xMBStop_Cleaning:= R40056.12;
+xMBRun_Cleaning:= wMBRun_Manual.12;
+xMBStop_Cleaning:= wMBStop_Manual.12;
 (* ###################################### *)
 (* Mycie *)
 IF xMBRun_Cleaning THEN
@@ -437,7 +437,7 @@ IF xMBRun_Cleaning THEN
 	xMB_Cleaning:= TRUE;
 	xZnCleaning:= TRUE;
 	machine.inputValve.fastStart ();
-	R40055:= R40055 AND ( 2#1110_1111_1111_1111);
+	wMBRun_Manual.12 := FALSE;
 END_IF
 
 IF  xMBStop_Cleaning THEN
@@ -445,13 +445,13 @@ IF  xMBStop_Cleaning THEN
 	xMBStop_Cleaning:= FALSE;
 	xMB_Cleaning:= FALSE;
 	xZnCleaning:= FALSE;
-	R40056:= R40056 AND ( 2#1110_1111_1111_1111);
-	R40055:= R40055 AND ( 2#1110_1111_1111_1111);
+	wMBStop_Manual.12 := FALSE;
+	wMBRun_Manual.12 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
-xMBRun_Odp:= R40055.1;
-xMBStop_Odp:= R40056.1;
+xMBRun_Odp:= wMBRun_Manual.1;
+xMBStop_Odp:= wMBStop_Manual.1;
 (* ###################################### *)
 (* Odpowietrzanie *)
 IF xMBRun_Odp THEN
@@ -460,7 +460,7 @@ IF xMBRun_Odp THEN
 	xMB_Odp_Stop:= FALSE;
 	xZnVenting:= TRUE;
 	machine.inputValve.fastStart ();
-	R40055:= R40055 AND ( 2#1111_1111_1111_1101);
+	wMBRun_Manual.1 := FALSE;
 END_IF
 
 IF  xMBStop_Odp THEN
@@ -469,14 +469,14 @@ IF  xMBStop_Odp THEN
 	xMB_Odp_Start:= FALSE;
 	xMB_Odp_Stop:= FALSE;
 	xZnVenting:= FALSE;
-	R40056:= R40056 AND ( 2#1111_1111_1111_1101);
-	R40055:= R40055 AND ( 2#1111_1111_1111_1101);
+	wMBStop_Manual.1 := FALSE;
+	wMBRun_Manual.1 := FALSE;
 END_IF
 
 
 (* ###################################################################################################################### *)
-xMBRun_AutoVenting	:= R40055.2;
-xMBStop_AutoVenting	:= R40056.2;
+xMBRun_AutoVenting	:= wMBRun_Manual.2;
+xMBStop_AutoVenting	:= wMBStop_Manual.2;
 
 
 (* ###################################### *)
@@ -487,7 +487,7 @@ IF xMBRun_AutoVenting THEN
 	END_IF
 	xMBRun_AutoVenting:= FALSE;
 	xMB_AutoVentingStop:= FALSE;
-	R40055:= R40055 AND ( 2#1111_1111_1111_1011);
+	wMBRun_Manual.2 := FALSE;
 END_IF
 
 IF  xMBStop_AutoVenting THEN
@@ -495,8 +495,8 @@ IF  xMBStop_AutoVenting THEN
 	xMBStop_AutoVenting:= FALSE;
 	xMB_AutoVentingStart:= FALSE;
 	xMB_AutoVentingStop:= FALSE;
-	R40056:= R40056 AND ( 2#1111_1111_1111_1011);
-	R40055:= R40055 AND ( 2#1111_1111_1111_1011);
+	wMBStop_Manual.2 := FALSE;
+	wMBRun_Manual.2 := FALSE;
 END_IF
 
 
@@ -509,8 +509,8 @@ END_IF
 (* ###################################################################################################################### *)
 
 (* ###################################################################################################################### *)
-xMBRun_TRN:= R40055.7;
-xMBStop_TRN:= R40056.7;
+xMBRun_TRN:= wMBRun_Manual.7;
+xMBStop_TRN:= wMBStop_Manual.7;
 (* ###################################### *)
 xMB_TRN:= xOut_FlexStart;
 (* ###################################### *)
@@ -520,7 +520,7 @@ IF ( (NOT machine.state.active) AND xMBRun_TRN) THEN
 	xOut_FlexStart:= TRUE;
 	xOut_FlexFastStart:= FALSE;
 	xTestPaxFeeder:= TRUE;
-	R40055:= R40055 AND ( 2#1111_1111_0111_1111);
+	wMBRun_Manual.7 := FALSE;
 END_IF;
 
 IF ((NOT machine.state.active)  AND xMBStop_TRN) THEN
@@ -529,14 +529,14 @@ IF ((NOT machine.state.active)  AND xMBStop_TRN) THEN
 	xOut_FlexFastStart:= FALSE;
 	xTestPaxFeeder:= FALSE;
 	
-	R40056:= R40056 AND ( 2#1111_1111_0111_1111);
+	wMBStop_Manual.7 := FALSE;
 END_IF
 
 
 
 (* ###################################################################################################################### *)
-xMBRun_SlowConveyorsAll				:= R40081.7;
-xMBStop_SlowConveyorsAll			:= R40082.7;
+xMBRun_SlowConveyorsAll				:= wMBRun_Cleaning.7;
+xMBStop_SlowConveyorsAll			:= wMBStop_Cleaning.7;
 
 (* ###################################### *)
 xMB_SlowConveyorsAll:= xOut_FlexStart AND machine.state.convSlowModeForCleaning;
@@ -548,7 +548,7 @@ IF ( (NOT machine.state.active) AND xMBRun_SlowConveyorsAll) THEN
 	xOut_FlexStart:= TRUE;
 	xOut_FlexFastStart:= FALSE;
 	machine.state.convSlowModeForCleaning:= TRUE;
-	R40081:= R40081 AND ( 2#1111_1111_0111_1111);
+	wMBRun_Cleaning.7 := FALSE;
 END_IF;
 
 IF ((NOT machine.state.active)  AND xMBStop_SlowConveyorsAll) THEN
@@ -556,41 +556,41 @@ IF ((NOT machine.state.active)  AND xMBStop_SlowConveyorsAll) THEN
 	xOut_FlexStart:= FALSE;
 	xOut_FlexFastStart:= FALSE;
 	machine.state.convSlowModeForCleaning:= FALSE;
-	R40082:= R40082 AND ( 2#1111_1111_0111_1111);
+	wMBStop_Cleaning.7 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
-xMBRun_CENTR:= R40055.13;
-xMBStop_CENTR:= R40056.13;
+xMBRun_CENTR:= wMBRun_Manual.13;
+xMBStop_CENTR:= wMBStop_Manual.13;
 xMB_Centr:= machine.center.state.out;
 (* ###################################### *)
 (* Centrownik  - nalewarka *)
 IF  (g_b_Zn_EN_MAN_WORKS AND xMBRun_CENTR) THEN
 	xMBRun_CENTR:= FALSE;
 	machine.center.fastStart();
-	R40055:= R40055 AND ( 2#1101_1111_1111_1111);
+	wMBRun_Manual.13 := FALSE;
 END_IF;
 IF  (g_b_Zn_EN1_MAN_WORKS AND xMBStop_CENTR) THEN
 	xMBStop_CENTR:= FALSE;
 	machine.center.fastStop ();
-	R40056:= R40056 AND ( 2#1101_1111_1111_1111);
+	wMBStop_Manual.13 := FALSE;
 END_IF;
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* Zawory uszczelniające wylewki *)
-xMBRun_NozzleSealingCleanValve	:= R40083.2;
-xMBStop_NozzleSealingCleanValve	:= R40083.3;
+xMBRun_NozzleSealingCleanValve	:= wMBStr_SealingCleanValve.2;
+xMBStop_NozzleSealingCleanValve	:= wMBStr_SealingCleanValve.3;
 xMB_EZ_NozzleSealingCleanValve:= xOut_NozzleSealingCleanValve;
 IF (g_b_Zn_EN_MAN_WORKS AND  xMBRun_NozzleSealingCleanValve ) THEN
 	xMBRun_NozzleSealingCleanValve:=FALSE;
 	machine.sealingCleanValve.fastStart();
-	R40083:= R40083 AND ( 2#1111_1111_1111_1011);
+	wMBStr_SealingCleanValve.2 := FALSE;
 END_IF
 IF (g_b_Zn_EN_MAN_WORKS AND  xMBStop_NozzleSealingCleanValve ) THEN
 	xMBStop_NozzleSealingCleanValve:=FALSE;
 	machine.sealingCleanValve.fastStop();
-	R40083:= R40083 AND ( 2#1111_1111_1111_0111);
+	wMBStr_SealingCleanValve.3 := FALSE;
 END_IF
 
 

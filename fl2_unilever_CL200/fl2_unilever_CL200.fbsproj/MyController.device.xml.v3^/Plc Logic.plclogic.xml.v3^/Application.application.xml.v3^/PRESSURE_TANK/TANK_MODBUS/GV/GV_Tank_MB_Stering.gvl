@@ -18,7 +18,7 @@ VAR_GLOBAL
 (* MODBUS *)
 
 (* ######################################################################################### *)
-R403050		AT		%MW3049:WORD;
+wMBStr_TankClearAck		AT		%MW3049:WORD;	// 403050: tank: clear counters, PLC enable, start / stop
 
 xTank_MBStr_Clr_Cnt				: BOOL;
 xTank_MBStr_Clr_Cnt_BAD			: BOOL;
@@ -36,7 +36,7 @@ xTank_MBStr_STOP				: BOOL;
 
 
 (* ######################################################################################### *)
-R403055		AT		%MW3054:WORD;
+wMBRun_TankManual		AT		%MW3054:WORD;	// 403055: tank manual functions, pumps - set
 (*xMBRun_MANUAL					AT  %MX54.0 : BOOL;		(* Uruchom tryb reczny *)*)
 xTank_MBRun_MANUAL					: BOOL;
 
@@ -48,9 +48,9 @@ xMBRun_ReleaseFillonlyPump_AL25MG09	: BOOL;
 xMBRun_PumpSlow						: BOOL;
 xMBRun_PumpFast						: BOOL;
 
-
-R403056		AT		%MW3055:WORD;
-xTank_MBStop_MANUAL: BOOL:= R403056.0;
+(* ######################################################################################### *)
+wMBStop_TankManual		AT		%MW3055:WORD;	// 403056: tank manual functions, pumps - reset
+xTank_MBStop_MANUAL: BOOL:= wMBStop_TankManual.0;
 
 xMBStop_AirpressureFeedingWaterpump	: BOOL;
 
@@ -63,7 +63,7 @@ xMBStop_PumpFast					: BOOL;
 
 
 (* ######################################################################################### *)
-R403057		AT		%MW3056:WORD;
+wMBRun_TankOptions		AT		%MW3056:WORD;	// 403057: tank options and forced functions - set
 xMBRun_TankVolumeMin_EndCycleMode		: BOOL;
 xMBRun_TankVolumeMin_LevelMin			: BOOL;
 xMBRun_TankPressure_OFF					: BOOL;
@@ -73,7 +73,7 @@ xMBRun_FF_AirpressureFeedingBuffertank	: BOOL;
 
 
 (* ######################################################################################### *)
-R403058		AT		%MW3057:WORD;
+wMBStop_TankOptions		AT		%MW3057:WORD;	// 403058: tank options and forced functions - reset
 xMBStop_TankVolumeMin_EndCycleMode		: BOOL;
 xMBStop_TankVolumeMin_LevelMin			: BOOL;
 xMBStop_TankPressure_OFF				: BOOL;
@@ -85,23 +85,20 @@ xMBStop_ConfirmStepWindow				: BOOL;
 	
 	
 (* ######################################################################################### *)
-R403059		AT		%MW3058:WORD;
 
-(* ######################################################################################### *)
-R403060		AT		%MW3059:WORD;
-
-(* ######################################################################################### *)
 (* ######################################################################################### *)
 
 (* ######################################################################################### *)
-R403067		AT		%MW3066:WORD;
+(* ######################################################################################### *)
+
+(* ######################################################################################### *)
 wMB_AdjValvePressureControlBuffertank  AT		%MW3066:		WORD;
 
 
 (* ######################################################################################### *)
 (* ######################################################################################### *)
 (* ######################################################################################### *)
-R403070		AT		%MW3069:WORD;
+wMBRun_BufferValves		AT		%MW3069:WORD;	// 403070: buffer tank valves, rinsing, CIP valve T - set
 xMBRun_ProductFeedingBuffertank				: BOOL;
 xMBRun_DrainValveBuffertank					: BOOL;
 xMBRun_SafteyValveCleaning					: BOOL;
@@ -118,10 +115,10 @@ xMBRun_SprayballH13							: BOOL;
 xMBRun_XRinsing								: BOOL;
 xMBRun_YRinsing								: BOOL;
 xMBRun_ZRinsing								: BOOL;
-xMBRun_CIPValve_T							: BOOL;
+xMBRun_CIPValve_T							: BOOL;				// 15
 
 (* ######################################################################################### *)
-R403071		AT		%MW3070:WORD;
+wMBStop_BufferValves		AT		%MW3070:WORD;	// 403071: buffer tank valves, rinsing, CIP valve T - reset
 xMBStop_ProductFeedingBuffertank			: BOOL;
 xMBStop_DrainValveBuffertank				: BOOL;
 xMBStop_SafteyValveCleaning					: BOOL;
@@ -140,8 +137,8 @@ xMBStop_YRinsing							: BOOL;
 xMBStop_ZRinsing							: BOOL;
 xMBStop_CIPValve_T							: BOOL;				// 15
 
-
-R403072		AT		%MW3071:WORD;
+(* ######################################################################################### *)
+wMBRun_TankValves		AT		%MW3071:WORD;	// 403072: tank valves A ... S - set
 
 xMBRun_InletValve1_A						: BOOL;				// 0
 xMBRun_ManifoldValve_N						: BOOL;				// 1
@@ -161,7 +158,7 @@ xMBRun_ManifoldValve_R						: BOOL;				// 14
 xMBRun_ManifoldValve_S						: BOOL;				// 15
 
 (* ######################################################################################### *)
-R403073		AT		%MW3072:WORD;
+wMBStop_TankValves		AT		%MW3072:WORD;	// 403073: tank valves A ... S - reset
 
 xMBStop_InletValve1_A						: BOOL;
 xMBStop_ManifoldValve_N						: BOOL;
@@ -182,20 +179,20 @@ xMBStop_ManifoldValve_S						: BOOL;
 
 
 (* ######################################################################################### *)
-R403074		AT		%MW3073:WORD;
+wMBRun_Container		AT		%MW3073:WORD;	// 403074: container add / clear - set
 xMBRun_ContainerAdd					: BOOL;
 xMBRun_ContainerClr					: BOOL;
 xMBRun_EmptyContainerClr			: BOOL;
 
 (* ######################################################################################### *)
-R403075		AT		%MW3074:WORD;
+wMBStop_Container		AT		%MW3074:WORD;	// 403075: container add / clear - reset
 
 xMBStop_ContainerAdd				: BOOL;
 xMBStop_ContainerClr				: BOOL;
 xMBStop_EmptyContainerClr			: BOOL;
 
 (* ######################################################################################### *)
-R403076		AT		%MW3075:WORD;
+wMBRun_TankAuxValves		AT		%MW3075:WORD;	// 403076: refill pump, washing, prop cleaning valves - set
 
 xMBRun_DosingSpeedValve			: BOOL;
 xMBRun_RefillPumpValve			: BOOL;
@@ -204,7 +201,7 @@ xMBRun_PropCleaningValve		: BOOL;
 xMBRun_CleanPressureTankOnly	: BOOL;
 
 (* ######################################################################################### *)
-R403077		AT		%MW3076:WORD;
+wMBStop_TankAuxValves		AT		%MW3076:WORD;	// 403077: refill pump, washing, prop cleaning valves - reset
 
 xMBStop_DosingSpeedValve		: BOOL;
 xMBStop_RefillPumpValve			: BOOL;

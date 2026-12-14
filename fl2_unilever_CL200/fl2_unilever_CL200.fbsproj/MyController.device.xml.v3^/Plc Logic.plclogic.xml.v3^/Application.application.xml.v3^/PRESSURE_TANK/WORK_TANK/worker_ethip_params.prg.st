@@ -43,41 +43,41 @@ END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 	
-xMBRun_BukertAll_ConfigFl2:=R40067.14;
+xMBRun_BukertAll_ConfigFl2:=wMBStr_PositionerAll.14;
 
 IF xMBRun_BukertAll_ConfigFl2 THEN
 	xMBRun_BukertAll_ConfigFl2:=FALSE;
-	R40067:=R40067 AND (2#1011_1111_1111_1111);
+	wMBStr_PositionerAll.14 := FALSE;
 	xStartParamsFl2:=TRUE;
 END_IF
 
 (* ###################################################################################################################### *)
 	
-xMBRun_BukertAll_TuneFl2:=R40067.13;
+xMBRun_BukertAll_TuneFl2:=wMBStr_PositionerAll.13;
 
 IF xMBRun_BukertAll_TuneFl2 THEN
 	xMBRun_BukertAll_TuneFl2:=FALSE;
-	R40067:=R40067 AND (2#1101_1111_1111_1111);
+	wMBStr_PositionerAll.13 := FALSE;
 	xStartTuningFl2:=TRUE;
 END_IF
 
 (* ###################################################################################################################### *)
 	
-xMBRun_BukertAll_ConfigFl1:=R40067.12;
+xMBRun_BukertAll_ConfigFl1:=wMBStr_PositionerAll.12;
 
 IF xMBRun_BukertAll_ConfigFl1 THEN
 	xMBRun_BukertAll_ConfigFl1:=FALSE;
-	R40067:=R40067 AND (2#1110_1111_1111_1111);
+	wMBStr_PositionerAll.12 := FALSE;
 	xStartParamsFl1:=TRUE;
 END_IF
 
 (* ###################################################################################################################### *)
 	
-xMBRun_BukertAll_TuneFl1:=R40067.11;
+xMBRun_BukertAll_TuneFl1:=wMBStr_PositionerAll.11;
 
 IF xMBRun_BukertAll_TuneFl1 THEN
 	xMBRun_BukertAll_TuneFl1:=FALSE;
-	R40067:=R40067 AND (2#1111_0111_1111_1111);
+	wMBStr_PositionerAll.11 := FALSE;
 	xStartTuningFl1:=TRUE;
 END_IF
 

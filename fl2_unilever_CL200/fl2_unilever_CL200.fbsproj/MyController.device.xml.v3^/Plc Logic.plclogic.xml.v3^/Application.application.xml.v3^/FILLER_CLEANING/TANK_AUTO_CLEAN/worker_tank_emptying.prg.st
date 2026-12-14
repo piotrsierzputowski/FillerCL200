@@ -20,21 +20,21 @@ END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_EmptyingTankAutoClean	:= R40081.0;
-xMBStop_EmptyingTankAutoClean	:= R40082.0;
+xMBRun_EmptyingTankAutoClean	:= wMBRun_Cleaning.0;
+xMBStop_EmptyingTankAutoClean	:= wMBStop_Cleaning.0;
 
 IF xMBRun_EmptyingTankAutoClean THEN
 	IF (NOT xMB_AutoVentingStart) AND (NOT xMB_AutoCleaning) AND NOT (xMB_OilFlush) AND (NOT ETH_OtherFL_ClnVentActive) THEN
 		xMB_EmptyingTankAutoClean:= TRUE;
 	END_IF
 	xMBRun_EmptyingTankAutoClean:= FALSE;
-	R40081:= R40081 AND ( 2#1111_1111_1111_1110);
+	wMBRun_Cleaning.0 := FALSE;
 END_IF
 
 IF xMBStop_EmptyingTankAutoClean THEN
 	xMB_EmptyingTankAutoClean:= FALSE;
 	xMBStop_EmptyingTankAutoClean:= FALSE;
-	R40082:= R40082 AND ( 2#1111_1111_1111_1110);
+	wMBStop_Cleaning.0 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)

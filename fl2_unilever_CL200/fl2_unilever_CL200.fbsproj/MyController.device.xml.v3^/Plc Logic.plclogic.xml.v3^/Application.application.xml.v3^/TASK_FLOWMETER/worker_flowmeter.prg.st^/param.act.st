@@ -13,67 +13,67 @@ __METADATA__
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-wMB_Plc_DosDelayCycle			:= R46102;
+wMB_Plc_DosDelayCycle			:= wMBDos_DosDelayCycle;
 
-wMB_Plc_TotalDoseL				:= R46107;
-wMB_Plc_TotalDoseH				:= R46108;
+wMB_Plc_TotalDoseL				:= wMBDos_TotalDoseL;
+wMB_Plc_TotalDoseH				:= wMBDos_TotalDoseH;
 
-wMB_Plc_InitialDose				:= R46103;
-wMB_Plc_MainDose				:= R46105;
-
-
-wMB_Plc_NozzleCorr[1]			:= R46110;
-wMB_Plc_NozzleCorr[2]			:= R46111;
-wMB_Plc_NozzleCorr[3]			:= R46112;
-wMB_Plc_NozzleCorr[4]			:= R46113;
-wMB_Plc_NozzleCorr[5]			:= R46114;
-wMB_Plc_NozzleCorr[6]			:= R46115;
-wMB_Plc_NozzleCorr[7]			:= R46116;
-wMB_Plc_NozzleCorr[8]			:= R46117;
-wMB_Plc_NozzleCorr[9]			:= R46118;
-wMB_Plc_NozzleCorr[10]			:= R46119;
-
-wMB_Plc_NozzleCorr[11]			:= R46120;
-wMB_Plc_NozzleCorr[12]			:= R46121;
-wMB_Plc_NozzleCorr[13]			:= R46122;
-wMB_Plc_NozzleCorr[14]			:= R46123;
-wMB_Plc_NozzleCorr[15]			:= R46124;
-wMB_Plc_NozzleCorr[16]			:= R46125;
-wMB_Plc_NozzleCorr[17]			:= R46126;
-wMB_Plc_NozzleCorr[18]			:= R46127;
-wMB_Plc_NozzleCorr[19]			:= R46128;
-wMB_Plc_NozzleCorr[20]			:= R46129;
-
-wMB_Plc_NozzleCorr[21]			:= R46130;
-wMB_Plc_NozzleCorr[22]			:= R46131;
-wMB_Plc_NozzleCorr[23]			:= R46132;
-wMB_Plc_NozzleCorr[24]			:= R46133;
-wMB_Plc_NozzleCorr[25]			:= R46134;
-wMB_Plc_NozzleCorr[26]			:= R46135;
-wMB_Plc_NozzleCorr[27]			:= R46136;
-wMB_Plc_NozzleCorr[28]			:= R46137;
-wMB_Plc_NozzleCorr[29]			:= R46138;
-wMB_Plc_NozzleCorr[30]			:= R46139;
-
-wMB_Plc_NozzleCorr[31]			:= R46140;
-wMB_Plc_NozzleCorr[32]			:= R46141;
+wMB_Plc_InitialDose				:= wMBDos_InitialDose;
+wMB_Plc_MainDose				:= wMBDos_MainDose;
 
 
-wMB_Plc_DosDelayCalcCorrection	:= R46151;
-wMB_Plc_DosMaxTimeCycle			:= R46153;
-wMB_Plc_DosingCorrFactor		:= R46154;
-wMB_Plc_DeficiencyDose			:= R46155;
-wMB_Plc_NozzleNumberBefore		:= R46156;
+wMB_Plc_NozzleCorr[1]			:= wMBDos_NozzleCorr01;
+wMB_Plc_NozzleCorr[2]			:= wMBDos_NozzleCorr02;
+wMB_Plc_NozzleCorr[3]			:= wMBDos_NozzleCorr03;
+wMB_Plc_NozzleCorr[4]			:= wMBDos_NozzleCorr04;
+wMB_Plc_NozzleCorr[5]			:= wMBDos_NozzleCorr05;
+wMB_Plc_NozzleCorr[6]			:= wMBDos_NozzleCorr06;
+wMB_Plc_NozzleCorr[7]			:= wMBDos_NozzleCorr07;
+wMB_Plc_NozzleCorr[8]			:= wMBDos_NozzleCorr08;
+wMB_Plc_NozzleCorr[9]			:= wMBDos_NozzleCorr09;
+wMB_Plc_NozzleCorr[10]			:= wMBDos_NozzleCorr10;
 
-wMB_Plc_TotalDoseMin_L			:= R46157;
-wMB_Plc_TotalDoseMin_H			:= R46158;
-wMB_Plc_TotalDoseMax_L			:= R46159;
-wMB_Plc_TotalDoseMax_H			:= R46160;
+wMB_Plc_NozzleCorr[11]			:= wMBDos_NozzleCorr11;
+wMB_Plc_NozzleCorr[12]			:= wMBDos_NozzleCorr12;
+wMB_Plc_NozzleCorr[13]			:= wMBDos_NozzleCorr13;
+wMB_Plc_NozzleCorr[14]			:= wMBDos_NozzleCorr14;
+wMB_Plc_NozzleCorr[15]			:= wMBDos_NozzleCorr15;
+wMB_Plc_NozzleCorr[16]			:= wMBDos_NozzleCorr16;
+wMB_Plc_NozzleCorr[17]			:= wMBDos_NozzleCorr17;
+wMB_Plc_NozzleCorr[18]			:= wMBDos_NozzleCorr18;
+wMB_Plc_NozzleCorr[19]			:= wMBDos_NozzleCorr19;
+wMB_Plc_NozzleCorr[20]			:= wMBDos_NozzleCorr20;
+
+wMB_Plc_NozzleCorr[21]			:= wMBDos_NozzleCorr21;
+wMB_Plc_NozzleCorr[22]			:= wMBDos_NozzleCorr22;
+wMB_Plc_NozzleCorr[23]			:= wMBDos_NozzleCorr23;
+wMB_Plc_NozzleCorr[24]			:= wMBDos_NozzleCorr24;
+wMB_Plc_NozzleCorr[25]			:= wMBDos_NozzleCorr25;
+wMB_Plc_NozzleCorr[26]			:= wMBDos_NozzleCorr26;
+wMB_Plc_NozzleCorr[27]			:= wMBDos_NozzleCorr27;
+wMB_Plc_NozzleCorr[28]			:= wMBDos_NozzleCorr28;
+wMB_Plc_NozzleCorr[29]			:= wMBDos_NozzleCorr29;
+wMB_Plc_NozzleCorr[30]			:= wMBDos_NozzleCorr30;
+
+wMB_Plc_NozzleCorr[31]			:= wMBDos_NozzleCorr31;
+wMB_Plc_NozzleCorr[32]			:= wMBDos_NozzleCorr32;
+
+
+wMB_Plc_DosDelayCalcCorrection	:= wMBDos_DosDelayCalcCorr;
+wMB_Plc_DosMaxTimeCycle			:= wMBDos_DosMaxTimeCycle;
+wMB_Plc_DosingCorrFactor		:= wMBDos_DosingCorrFactor;
+wMB_Plc_DeficiencyDose			:= wMBDos_DeficiencyDose;
+wMB_Plc_NozzleNumberBefore		:= wMBDos_NozzleNumberBefore;
+
+wMB_Plc_TotalDoseMin_L			:= wMBDos_TotalDoseMin_L;
+wMB_Plc_TotalDoseMin_H			:= wMBDos_TotalDoseMin_H;
+wMB_Plc_TotalDoseMax_L			:= wMBDos_TotalDoseMax_L;
+wMB_Plc_TotalDoseMax_H			:= wMBDos_TotalDoseMax_H;
 
 
 
-xClrCorDosing					:= R46055.10;
-R46055.10 := FALSE;
+xClrCorDosing					:= wMBDos_Cmd.10;
+wMBDos_Cmd.10 := FALSE;
 
 rTotalDose := wMB_Plc_TotalDoseL + wMB_Plc_TotalDoseH*16#FFFF;
 FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO

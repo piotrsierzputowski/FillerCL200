@@ -16,7 +16,7 @@ VAR_GLOBAL
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ############################################### *)
-R403100			AT		%MW3099:		WORD;
+wMBPar_Tank			AT		%MW3099:		WORD;	// 403100: tank parameters: fast flow, water for cleaning, clean in loop
 
 xMBParam_FlowFast				(*AT %MX99.0*) 	: BOOL;		(* Slow/Fast speed *)
 xMBParam_WaterForClean							: BOOL;		// 0- cold,   1- mixed
@@ -26,16 +26,6 @@ xMBParam_CleaningParamLatch						: BOOL;
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################### *)
-R403101			AT		%MW3100:		WORD;
-R403102			AT		%MW3101:		WORD;
-R403103			AT		%MW3102:		WORD;
-R403104			AT		%MW3103:		WORD;
-R403105			AT		%MW3104:		WORD;
-R403106			AT		%MW3105:		WORD;
-R403107			AT		%MW3106:		WORD;
-R403108			AT		%MW3107:		WORD;
-R403109			AT		%MW3108:		WORD;
-R403110			AT		%MW3109:		WORD;
 
 wMB_MaxTimeWork_AirpressureFeedingWaterpump_S 		AT %MW3100 : WORD; 		(* [s] *)
 wMB_MaxTimeWork_AirpressureFeedingWaterpump_M 		AT %MW3101 : WORD; 		(* [s] *)
@@ -59,30 +49,18 @@ timTimeOFF_AirpressureFeedingBuffertank			: TIME;
 
 (* ###################################################################### *)
 (* ###################################################################### *)
-R403111			AT		%MW3110:		WORD;
-R403112			AT		%MW3111:		WORD;
-R403113			AT		%MW3112:		WORD;
-R403114			AT		%MW3113:		WORD;
-R403115			AT		%MW3114:		WORD;
 
 
 wMB_MaxDosingRepeatAfterTankEnd						AT %MW3113 : WORD; 	(* 0.01 Bar *)
 wMB_DosingSpeedEnum									AT %MW3114 : WORD;	//0 - as CPU set, 1 - slow, 2 - fast
 
 (* ###################################################################### *)
-R403116			AT		%MW3115:		WORD;
 
 wMB_ContainerAddValue				AT %MW3115 : WORD; 	(* 0.01 Bar *)				
 
 (* ###################################################################### *)
-R403117			AT		%MW3116:		WORD;
-R403118			AT		%MW3117:		WORD;
-R403119			AT		%MW3118:		WORD;
 
 (* ###################################################################### *)
-R403120			AT		%MW3119:		WORD;
-R403121			AT		%MW3120:		WORD;
-R403122			AT		%MW3121:		WORD;
 
 
 wMB_PressureMeasureBuffertank_Hist_High			AT %MW3119 : WORD; 		(* 0.01 Bar *)
@@ -91,10 +69,6 @@ wMB_PressureMeasureBuffertank_Hist_Low			AT %MW3120 : WORD; 		(* 0.01 Bar *)
 wMB_PressureValueForCleaning					AT %MW3121 : WORD; 		(* 0.01 Bar *)
 
 (* ###################################################################### *)
-R403123			AT		%MW3122:		WORD;
-R403124			AT		%MW3123:		WORD;
-R403125			AT		%MW3124:		WORD;
-R403126			AT		%MW3125:		WORD;
 
 wMB_TimeForEmpty								AT %MW3122 : WORD; 										
 wMB_TimeON_SanitationSproeibol_S				AT %MW3123 : WORD; 		(* [s] *)
@@ -103,13 +77,6 @@ wMB_SetPointHighMAX_VolumeMeasureBuffertank		AT %MW3125 : WORD; 		(* [ 0.1 L] *)
 wMB_DrainWay			AT		%MW3126:		WORD;
 
 
-R403129			AT		%MW3128:		WORD;
-R403130			AT		%MW3129:		WORD;
-R403131			AT		%MW3130:		WORD;
-R403132			AT		%MW3131:		WORD;
-R403133			AT		%MW3132:		WORD;
-R403134			AT		%MW3133:		WORD;
-R403135			AT		%MW3134:		WORD;
 
 wMB_TankClean_AfterEmptyingTankTime				AT %MW3127 : WORD;
 wMB_TankClean_EmptyingTankTime					AT %MW3128 : WORD;
@@ -121,7 +88,6 @@ wMB_NozzlesClean_EmptyingTankTime				AT %MW3133 : WORD;
 wMB_PressureTolerance							AT %MW3134 : WORD;
 
 (* ###################################################################### *)
-R403136			AT		%MW3135:		WORD;
 
 wMB_BlowingPointPressureMeasureBuffertank		AT %MW3135 : WORD; 		(* [ 0.01 Bar] *)
 wMB_BlowingTimeOpenNozzle						AT %MW3136 : WORD; 		(* [ 0.01 Bar] *)
@@ -129,7 +95,6 @@ wMB_BlowingTimeOpenDrain						AT %MW3137 : WORD; 		(* [ 0.01 Bar] *)
 wMB_BlowingReapeatCycle							AT %MW3138 : WORD; 		(* [ 0.01 Bar] *)
 
 (* ###################################################################### *)
-R403140			AT		%MW3139:		WORD;
 
 wMB_EmptyingPointPressureMeasureBuffertank		AT %MW3139 : WORD; 		(* [ 0.01 Bar] *)
 
@@ -143,10 +108,9 @@ wMB_AutoClean_ConnectionTime					AT %MW3145 : WORD;
 wMB_AutoClean_TankTime							AT %MW3146 : WORD; 	
 
 
+
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(* ###################################################################### *)
-R403149			AT		%MW3148:		WORD;
 wMB_SetPointMAX_CLEAN_VolumeMeasureBuffertank	AT %MW3148 : WORD; 		(* [ 0.1 L] *)
 
 (* ###################################################################################################################### *)
@@ -154,7 +118,6 @@ wMB_SetPointMAX_CLEAN_VolumeMeasureBuffertank	AT %MW3148 : WORD; 		(* [ 0.1 L] *
 (* ###################################################################### *)
 (* ###################################################################### *)
 (* ###################################################################### *)
-R403150			AT		%MW3149:		WORD;
 
 wMB_TankPressure_Mode							AT %MW3149 : WORD; 		(* [] *)	
 (*
@@ -173,9 +136,6 @@ wMB_TankPressure_Mode							AT %MW3149 : WORD; 		(* [] *)
 *)
 
 (* ###################################################################### *)
-R403151			AT		%MW3150:		WORD;
-R403152			AT		%MW3151:		WORD;
-R403153			AT		%MW3152:		WORD;
 
 wMB_TimePhase_S									AT %MW3150 : WORD; 		(* [] *)
 wMB_TimePhase_M									AT %MW3151 : WORD; 		(* [] *)
@@ -184,12 +144,6 @@ wMB_TimePhase_H									AT %MW3152 : WORD; 		(* [] *)
 g_TIME_TimePhase	: TIME;
 
 (* ###################################################################### *)
-R403154			AT		%MW3153:		WORD;
-R403155			AT		%MW3154:		WORD;
-R403156			AT		%MW3155:		WORD;
-R403157			AT		%MW3156:		WORD;
-R403158			AT		%MW3157:		WORD;
-R403159			AT		%MW3158:		WORD;
 
 wMB_SetPointMAX_VolumeMeasureBuffertank			AT %MW3153 : WORD; 		(* [ 0.1 L] *)
 wMB_SetPointPressureMeasureBuffertank			AT %MW3154 : WORD; 		(* [ 0.01 Bar] *)
@@ -202,7 +156,6 @@ wMB_CleanSetPointPressureMeasureBuffertank		AT %MW3158 : WORD; 		(* [ 0.01 Bar] 
 (* ###################################################################################################################### *)
 (* ###################################################################### *)
 wMB_OilFlushingSetPointPressureMeasureBuffertank		AT %MW3159 : WORD; 		(* [ 0.01 Bar] *)
-R403160			AT		%MW3159:		WORD;
 
 xMBPar_TankVolumeCalc_Mode			: BOOL; 		(* [] *)
 xMBPar_TankVolumeMin_Stop			: BOOL;
@@ -210,7 +163,6 @@ xMBPar_TankVolumeMin_Stop			: BOOL;
 
 (* ###################################################################################################################### *)
 (* ###################################################################### *)
-R403170			AT		%MW3169:		WORD;
 
 wMB_TankClean_SprayballCleanTime		AT %MW3169 : WORD;
 wMB_TankClean_SprayballCleanIdleTime	AT %MW3170 : WORD;
@@ -218,18 +170,11 @@ wMB_TankClean_SprayballCleanRepeat		AT %MW3171 : WORD;
    
 (* ###################################################################################################################### *)
 (* ###################################################################### *)
-R403200			AT		%MW3199:		WORD;
-R403201			AT		%MW3200:		WORD;
 
 (* ###################################################################### *)
-R403202			AT		%MW3201:		WORD;
-R403203			AT		%MW3202:		WORD;
 
 
 (* ###################################################################### *)
-R403204			AT		%MW3203:		WORD;
-R403205			AT		%MW3204:		WORD;
-R403206			AT		%MW3205:		WORD;
 
 wMB_TimePhase_Step1_S									AT %MW3203 : WORD; 		(* [] *)
 wMB_TimePhase_Step1_M									AT %MW3204 : WORD; 		(* [] *)
@@ -237,8 +182,6 @@ wMB_TimePhase_Step1_H									AT %MW3205 : WORD; 		(* [] *)
 
 g_TIME_TimePhaseStep1	: TIME;
 (* ###################################################################### *)
-R403207			AT		%MW3206:		WORD;
-R403208			AT		%MW3207:		WORD;
 
 
 wMBRar_TankEndWork_Mode_Step1							AT %MW3206 : WORD;
@@ -251,24 +194,16 @@ Warunek zakończenia :
 *)
 
 (* ###################################################################### *)
-R403209			AT		%MW3208:		WORD;
 
 (* ###################################################################### *)
 (* ###################################################################### *)
 
 (* ###################################################################################################################### *)
 (* ###################################################################### *)
-R403220			AT		%MW3219:		WORD;
-R403221			AT		%MW3220:		WORD;
 
 (* ###################################################################### *)
-R403222			AT		%MW3221:		WORD;
-R403223			AT		%MW3222:		WORD;
 
 (* ###################################################################### *)
-R403224			AT		%MW3223:		WORD;
-R403225			AT		%MW3224:		WORD;
-R403226			AT		%MW3225:		WORD;
 
 wMB_TimePhase_Step2_S									AT %MW3223 : WORD; 		(* [] *)
 wMB_TimePhase_Step2_M									AT %MW3224 : WORD; 		(* [] *)
@@ -276,32 +211,22 @@ wMB_TimePhase_Step2_H									AT %MW3225 : WORD; 		(* [] *)
 
 g_TIME_TimePhaseStep2	: TIME;
 (* ###################################################################### *)
-R403227			AT		%MW3226:		WORD;
-R403228			AT		%MW3227:		WORD;
 
 
 wMBRar_TankEndWork_Mode_Step2							AT %MW3226 : WORD;
 
 
 (* ###################################################################### *)
-R403229			AT		%MW3228:		WORD;
 
 (* ###################################################################### *)
 (* ###################################################################### *)
 
 (* ###################################################################################################################### *)
 (* ###################################################################### *)
-R403240			AT		%MW3239:		WORD;
-R403241			AT		%MW3240:		WORD;
 
 (* ###################################################################### *)
-R403242			AT		%MW3241:		WORD;
-R403243			AT		%MW3242:		WORD;
 
 (* ###################################################################### *)
-R403244			AT		%MW3243:		WORD;
-R403245			AT		%MW3244:		WORD;
-R403246			AT		%MW3245:		WORD;
 
 wMB_TimePhase_Step3_S									AT %MW3243 : WORD; 		(* [] *)
 wMB_TimePhase_Step3_M									AT %MW3244 : WORD; 		(* [] *)
@@ -309,15 +234,12 @@ wMB_TimePhase_Step3_H									AT %MW3245 : WORD; 		(* [] *)
 
 g_TIME_TimePhaseStep3	: TIME;
 (* ###################################################################### *)
-R403247			AT		%MW3246:		WORD;
-R403248			AT		%MW3247:		WORD;
 
 
 wMBRar_TankEndWork_Mode_Step3							AT %MW3246 : WORD;
 
 
 (* ###################################################################### *)
-R403249			AT		%MW3248:		WORD;
 
 
 (* ###################################################################### *)
@@ -325,17 +247,10 @@ R403249			AT		%MW3248:		WORD;
 
 (* ###################################################################################################################### *)
 (* ###################################################################### *)
-R403260			AT		%MW3259:		WORD;
-R403261			AT		%MW3260:		WORD;
 
 (* ###################################################################### *)
-R403262			AT		%MW3261:		WORD;
-R403263			AT		%MW3262:		WORD;
 
 (* ###################################################################### *)
-R403264			AT		%MW3263:		WORD;
-R403265			AT		%MW3264:		WORD;
-R403266			AT		%MW3265:		WORD;
 
 wMB_TimePhase_Step4_S									AT %MW3263 : WORD; 		(* [] *)
 wMB_TimePhase_Step4_M									AT %MW3264 : WORD; 		(* [] *)
@@ -343,36 +258,27 @@ wMB_TimePhase_Step4_H									AT %MW3265 : WORD; 		(* [] *)
 
 g_TIME_TimePhaseStep4	: TIME;
 (* ###################################################################### *)
-R403267			AT		%MW3266:		WORD;
-R403268			AT		%MW3267:		WORD;
 
 
 wMBRar_TankEndWork_Mode_Step4							AT %MW3266 : WORD;
 
 (* ###################################################################### *)
-R403270			AT		%MW3269:		WORD;
-R403271			AT		%MW3270:		WORD;
 
 wMB_CleaningPumpSpeed				AT		%MW3269:		WORD;
 wMB_CleaningPumpAcc					AT		%MW3270:		WORD;
 wMB_CleaningPumpDcc					AT		%MW3271:		WORD;
 
 (* ###################################################################### *)
-R403273			AT		%MW3272:		WORD;
 
 wMB_PumpBlowingTime					AT %MW3272 : WORD; 		(* [ 0.01 Bar] *)
 
 (* ###################################################################### *)
-R403274			AT		%MW3273:		WORD;
-R403275			AT		%MW3274:		WORD;
-R403276			AT		%MW3275:		WORD;
 
 wMB_SlideVacumPumpSpeed				AT		%MW3273:		WORD;
 wMB_SlideVacumPumpAcc				AT		%MW3274:		WORD;
 wMB_SlideVacumPumpDcc				AT		%MW3275:		WORD;
 
 (* ###################################################################### *)
-R403277			AT		%MW3276:		WORD;
 
 wMB_timeInLoopNozzleClean		AT		%MW3276:		WORD;
 

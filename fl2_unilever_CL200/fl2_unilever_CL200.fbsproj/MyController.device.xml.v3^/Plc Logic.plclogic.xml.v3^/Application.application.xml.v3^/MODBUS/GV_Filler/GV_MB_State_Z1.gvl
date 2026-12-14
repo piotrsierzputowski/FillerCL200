@@ -16,7 +16,7 @@ VAR_GLOBAL
 (* ######################################################################################### *)	
 (* MODBUS *)
 (* ######################################################################################### *)
-	R40501		AT 		%MW500:WORD;
+	wMB_StateZx1		AT 		%MW500:WORD;	// 40501: capper Zx state 1
 	xMB_PRACA_Zx				 	 	(*AT  %MX500.0*) : BOOL;
 	xMB_InitDrives_Zx				(*AT  %MX500.1*) : BOOL; 	(* Inicjalizacja Axisow *)
 	xMB_START_Zx				 	 	(*AT  %MX500.2*) : BOOL;   	(* 1-wcisniety ,  0-niewcisniety *)
@@ -35,7 +35,7 @@ VAR_GLOBAL
 	xMB_Que_Nak_Sort_Up				(*AT  %MX500.15*) : BOOL;	(* Kolejka nakretek - sortownik  - czujnik gorny *)
 
 (* ######################################################################################### *)
-	R40502 		AT 		%MW501:WORD;
+	wMB_StateZx2 		AT 		%MW501:WORD;	// 40502: capper Zx state 2
 	xMB_AIR_ON						(*AT  %MX501.0*) : BOOL;
 	xMB_FLEX_ON						(*AT	%MX501.1*) : BOOL;
 	xMB_DOOR1_Zx						(*AT  %MX501.2*) : BOOL; 	(* Drzwi przednie Z12 *)
@@ -56,51 +56,40 @@ VAR_GLOBAL
 	xMB_Clr_Line						(*AT  %MX501.15*) : BOOL; 	(*  *)
 
 (* ######################################################################################### *)	
-	R40507 		AT 		%MW506:WORD;
 
-	R40508 		AT 		%MW507:WORD;
 
 (* ######################################################################################### *)	
 (* ######################################################################################### *)	
-	R40512					AT	%MW511:WORD;
 	wCurrentFlushStage		AT 	%MW511:WORD;
 (* ######################################################################################### *)	
-	R40513					AT	%MW512:WORD;
 	diRelayTankSelectedProductLevel 	AT 	%MD512:UDINT;
 	wRelayTankSelectedProductLevel_L			AT	%MW512:WORD;
 	wRelayTankSelectedProductLevel_H			AT	%MW513:WORD;
 (* ######################################################################################### *)	
-	R40515					AT	%MW514:WORD;
 	diProductTransferRelayTank 	AT 	%MD514:UDINT;
 	wProductTransferRelayTank_L			AT	%MW514:WORD;
 	wProductTransferRelayTank_H			AT	%MW515:WORD;
 (* ######################################################################################### *)	
-	R40517					AT	%MW516:WORD;
 	diCurrentCIPStage 	AT 	%MD516:UDINT;
 	wCurrentCIPStage_L			AT	%MW516:WORD;
 	wCurrentCIPStage_H			AT	%MW517:WORD;
 (* ######################################################################################### *)	
-	R40519					AT	%MW518:WORD;
 	diTimeRemainingInCIP 	AT 	%MD518:UDINT;
 	wTimeRemainingInCIP_L			AT	%MW518:WORD;
 	wTimeRemainingInCIP_H			AT	%MW519:WORD;
 (* ######################################################################################### *)	
-	R40521					AT	%MW520:WORD;
 	diCIPDestination 	AT 	%MD520:UDINT;
 	wCIPDestination_L			AT	%MW520:WORD;
 	wCIPDestination_H			AT	%MW521:WORD;
 (* ######################################################################################### *)	
-	R40523					AT	%MW522:WORD;
 	diCIPProcessState 	AT 	%MD522:UDINT;
 	wCIPProcessState_L			AT	%MW522:WORD;
 	wCIPProcessState_H			AT	%MW523:WORD;	
 (* ######################################################################################### *)	
-	R40525					AT	%MW524:WORD;
 	diFlushingProcessState 	AT 	%MD524:UDINT;
 	wFlushingProcessState_L			AT	%MW524:WORD;
 	wFlushingProcessState_H			AT	%MW525:WORD;	
 (* ######################################################################################### *)	
-	R40527					AT	%MW526:WORD;
 	diPiggingProcessState 	AT 	%MD526:UDINT;
 	wPiggingProcessState_L			AT	%MW526:WORD;
 	wPiggingProcessState_H			AT	%MW527:WORD;
@@ -110,44 +99,33 @@ VAR_GLOBAL
 	wAct_Pos_R3			AT	%MW533:WORD;
 	wAct_Pos_R4			AT	%MW534:WORD;
 
-	R40536					AT	%MW535:WORD;
 	diFeedPumpSpeed			AT 	%MD535:UDINT;
 	wFeedPumpSpeed_L			AT	%MW535:WORD;
 	wFeedPumpSpeed_H			AT	%MW536:WORD;	
 (* ######################################################################################### *)	
-	R40538					AT	%MW537:WORD;
 	diPigwWaterSideSelected			AT 	%MD537:UDINT;
 	wPigwWaterSideSelected_L			AT	%MW537:WORD;
 	wPigwWaterSideSelected_H			AT	%MW538:WORD;	
 (* ######################################################################################### *)	
-	R40540					AT	%MW539:WORD;
 	diTimeRemainingFlushing			AT 	%MD539:UDINT;
 	wTimeRemainingFlushing_L			AT	%MW539:WORD;
 	wTimeRemainingFlushing_H			AT	%MW540:WORD;	
 (* ######################################################################################### *)	
-	R40542					AT	%MW541:WORD;
 	diTimeRemainingPigging			AT 	%MD541:UDINT;
 	wTimeRemainingPigging_L			AT	%MW541:WORD;
 	wTimeRemainingPigging_H			AT	%MW542:WORD;
 (* ######################################################################################### *)	
-	R40544					AT	%MW543:WORD;
 	diDischargePressure			AT 	%MD543:UDINT;
 	wDischargePressure_L			AT	%MW543:WORD;
 	wDischargePressure_H			AT	%MW544:WORD;
 (* ######################################################################################### *)	
-	R40546					AT	%MW545:WORD;
 	diFlushDestination			AT 	%MD545:UDINT;
 	wFlushDestination_L			AT	%MW545:WORD;
-	wFlushDestination_H			AT	%MW546:WORD;
 (* ######################################################################################### *)	
-	R40548					AT	%MW547:WORD;
 	diProductCode			AT 	%MD547:UDINT;
 	wProductCode_L			AT	%MW547:WORD;
 	wProductCode_H			AT	%MW548:WORD;
 	
-	R40547 		AT 		%MW546:WORD;
 	wMB_IN1_Zx							AT %MW546 : WORD; 
 (* ######################################################################################### *)
-
-
 END_VAR

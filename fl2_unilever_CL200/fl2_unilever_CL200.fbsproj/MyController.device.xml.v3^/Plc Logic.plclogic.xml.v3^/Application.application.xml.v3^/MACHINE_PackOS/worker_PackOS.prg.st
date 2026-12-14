@@ -130,7 +130,7 @@ END_IF
 
 
 IF xErrCheck THEN
-	exceptionData:= AlarmsFiller_400003 (R41003);
+	exceptionData:= AlarmsFiller_400003 (wMBErr0);
 	distepExeption:= 500;
 ELSE
 	distepExeption:= 20;	
@@ -138,7 +138,7 @@ END_IF
 
 20:
 IF (wMBErr1 <> 0) 				THEN	
-	exceptionData:= AlarmsFiller_400004 (R41004);
+	exceptionData:= AlarmsFiller_400004 (wMBErr1);
 	distepExeption:= 500;		
 ELSE
 	distepExeption:= 30;
@@ -146,7 +146,7 @@ END_IF
 
 30:
 IF (wMBErr2 <> 0) 				THEN	
-	exceptionData:= AlarmsFiller_400005 (R41005);
+	exceptionData:= AlarmsFiller_400005 (wMBErr2);
 	distepExeption:= 500;	
 ELSE
 	distepExeption:= 40;
@@ -154,7 +154,7 @@ END_IF
 
 40:
 IF (wMBErr3 <> 0) 				THEN
-	exceptionData:= AlarmsFiller_400006 (R41006);
+	exceptionData:= AlarmsFiller_400006 (wMBErr3);
 	distepExeption:= 500;
 ELSE	
 	distepExeption:= 50;	
@@ -162,7 +162,7 @@ END_IF
 
 50:
 IF (wMBErr4 <> 0) 				THEN
-	exceptionData:= AlarmsFiller_400007 (R41007);
+	exceptionData:= AlarmsFiller_400007 (wMBErr4);
 	distepExeption:= 500;
 ELSE	
 	distepExeption:= 60;	
@@ -170,7 +170,7 @@ END_IF
 
 60:
 IF (wMBErr5 <> 0) 				THEN
-	exceptionData:= AlarmsFiller_400008 (R41008);
+	exceptionData:= AlarmsFiller_400008 (wMBErr5);
 	distepExeption:= 500;
 ELSE	
 	distepExeption:= 70;	
@@ -178,7 +178,7 @@ END_IF
 
 70:
 IF (wMBErr6 <> 0) 				THEN
-	exceptionData:= AlarmsFiller_400009 (R41009);
+	exceptionData:= AlarmsFiller_400009 (wMBErr6);
 	distepExeption:= 500;
 ELSE	
 	distepExeption:= 80;	
@@ -186,7 +186,7 @@ END_IF
 
 80:
 IF (wMBErr7 <> 0) 				THEN
-	exceptionData:= AlarmsFiller_400010 (R41010);
+	exceptionData:= AlarmsFiller_400010 (wMBErr7);
 	distepExeption:= 500;
 ELSE	
 	distepExeption:= 90;	
@@ -194,7 +194,7 @@ END_IF
 
 90:
 IF (wMBErr8 <> 0) 				THEN
-	exceptionData:= AlarmsFiller_400011 (R41011);
+	exceptionData:= AlarmsFiller_400011 (wMBErr8);
 	distepExeption:= 500;
 ELSE	
 	distepExeption:= 100;	
@@ -202,7 +202,7 @@ END_IF
 
 100:
 IF (wMBErr9 <> 0) 				THEN
-	exceptionData:= AlarmsFiller_400012 (R41012);
+	exceptionData:= AlarmsFiller_400012 (wMBErr9);
 	distepExeption:= 500;
 ELSE	
 	distepExeption:= 110;	
@@ -210,7 +210,7 @@ END_IF
 
 110:
 IF (g_W_Tank_MBErr0 <> 0) 				THEN
-	exceptionData:= AlarmsTank_403003 (R403003);
+	exceptionData:= AlarmsTank_403003 (g_W_Tank_MBErr0);
 	distepExeption:= 500;
 ELSE	
 	distepExeption:= 120;	
@@ -218,7 +218,7 @@ END_IF
 
 120:
 IF (g_W_Tank_MBErr1 <> 0) 				THEN
-	exceptionData:= AlarmsTank_403004 (R403004);
+	exceptionData:= AlarmsTank_403004 (g_W_Tank_MBErr1);
 	distepExeption:= 500;
 ELSE	
 	distepExeption:= 130;	
@@ -226,7 +226,7 @@ END_IF
 
 130:
 IF (g_W_Tank_MBErr2 <> 0) 				THEN
-	exceptionData:= AlarmsTank_403005 (R403005);
+	exceptionData:= AlarmsTank_403005 (g_W_Tank_MBErr2);
 	distepExeption:= 500;
 ELSE	
 	distepExeption:= 140;	
@@ -234,7 +234,7 @@ END_IF
 
 140:
 IF (g_W_Tank_MBErr3 <> 0) 				THEN
-	exceptionData:= AlarmsTank_403006 (R403006);
+	exceptionData:= AlarmsTank_403006 (g_W_Tank_MBErr3);
 	distepExeption:= 500;
 ELSE	
 	distepExeption:= 150;	

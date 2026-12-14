@@ -23,11 +23,11 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
-xMBRun_PushPosOut			:= R40081.10;
-xMBRun_PushPosIn			:= R40081.11;
+xMBRun_PushPosOut			:= wMBRun_Cleaning.10;
+xMBRun_PushPosIn			:= wMBRun_Cleaning.11;
 
-xMBStop_PushPosOut			:= R40082.10;
-xMBStop_PushPosIn			:= R40082.11;
+xMBStop_PushPosOut			:= wMBStop_Cleaning.10;
+xMBStop_PushPosIn			:= wMBStop_Cleaning.11;
 
 (* ################################################################################################################################ *)
 rNozzleHomeSpeed:=	1000;
@@ -136,33 +136,33 @@ distep_ManMovePush:= 0;
 END_CASE
 
 (* ################################################################################################################################ *)
-xMBRun_Go_Step_In			:= R40081.12;
-xMBRun_Go_Step_Out			:= R40081.13;
+xMBRun_Go_Step_In			:= wMBRun_Cleaning.12;
+xMBRun_Go_Step_Out			:= wMBRun_Cleaning.13;
 
-xMBStop_Go_Step_In			:= R40082.12;
-xMBStop_Go_Step_Out			:= R40082.13;
+xMBStop_Go_Step_In			:= wMBStop_Cleaning.12;
+xMBStop_Go_Step_Out			:= wMBStop_Cleaning.13;
 
 (* ###################################################################################################################### *)
 IF xMBRun_Go_Step_In THEN
 	xMBRun_Go_Step_In:= FALSE;
 	xCw_Push:= TRUE;
-	R40081:= R40081 AND ( 2#1110_1111_1111_1111);
+	wMBRun_Cleaning.12 := FALSE;
 END_IF
 IF xMBStop_Go_Step_In THEN
 	xMBStop_Go_Step_In:= FALSE;
 	xCw_Push:= FALSE;
-	R40082:= R40082 AND ( 2#1110_1111_1111_1111);
+	wMBStop_Cleaning.12 := FALSE;
 END_IF
 
 IF xMBRun_Go_Step_Out THEN
 	xMBRun_Go_Step_Out:= FALSE;
 	xCcw_Push:= TRUE;
-	R40081:= R40081 AND ( 2#1101_1111_1111_1111);
+	wMBRun_Cleaning.13 := FALSE;
 END_IF
 IF xMBStop_Go_Step_Out THEN
 	xMBStop_Go_Step_Out:= FALSE;
 	xCcw_Push:= FALSE;
-	R40082:= R40082 AND ( 2#1101_1111_1111_1111);
+	wMBStop_Cleaning.13 := FALSE;
 END_IF
 
 (* ################################################################################################################################ *)

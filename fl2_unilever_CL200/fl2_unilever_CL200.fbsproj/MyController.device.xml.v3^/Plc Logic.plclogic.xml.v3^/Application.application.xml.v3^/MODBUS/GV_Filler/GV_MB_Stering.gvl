@@ -16,9 +16,9 @@ __METADATA__
 __DECLARATION__
 VAR_GLOBAL
 (* MODBUS *)
+
 (* ######################################################################################### *)
-(* ######################################################################################### *)
-	R40050		AT		%MW49:WORD;
+	wMBStr_ClearAck		AT		%MW49:WORD;	// 40050: clear counters / errors, PLC enable, HMI OK
 	xMBStr_Clr_Buf_BAD				 	(*AT  %MX49.0*) : BOOL;		(* Kasowanie bufora zlych opakowan *)
 	xMBStr_Clr_Cnt					 	(*AT  %MX49.1*) : BOOL;		(* Kasowanie licznika dobrych opakowan *)
 	xMBStr_Clr_Cnt_BAD			 	 	(*AT  %MX49.2*) : BOOL;		(* Kasowanie licznika zlych opakowan *)
@@ -36,7 +36,7 @@ VAR_GLOBAL
 	xMBStr_CLR_Cnt_Zakr					(*AT  %MX49.15*) : BOOL;	(* Kasowanie licznika zakrecarki Z1 *)
 
 (* ######################################################################################### *)
-	R40051		AT		%MW50:WORD;
+	wMBStr_Production		AT		%MW50:WORD;	// 40051: start / end production, cancel order, transparent mode
 	
 	xMBStr_StartProduction								: BOOL;
 	xMBStr_EndProd						(*AT  %MW50.8*) : BOOL;
@@ -50,7 +50,7 @@ VAR_GLOBAL
 	xMBStr_ClrTrawersingCycleMax		: BOOL;
 	
 (* ######################################################################################### *)
-	R40052		AT		%MW51:WORD;
+	wMBStr_Misc		AT		%MW51:WORD;	// 40052: pipe emptying after finish, main counter clear, e-stop popup
 	
 	xMBStr_EmptingPipeAfterFinish							: BOOL;
 	xMBStr_NoEmptingPipeAfterFinish							: BOOL;
@@ -59,7 +59,7 @@ VAR_GLOBAL
 	
 	
 (* ######################################################################################### *)
-	R40053		AT		%MW52:WORD;
+	wMBRun_StartReset		AT		%MW52:WORD;	// 40053: start / reset (filler, rotator, global), MC simulation - set
 	xMBRun_START_HMI						: BOOL;
 	xMBRun_RESET_HMI						: BOOL;
 	xMBRun_FormatChange						: BOOL; // 51.12	
@@ -68,13 +68,13 @@ VAR_GLOBAL
 	
 	xMBRun_Rotator_START_HMI				: BOOL;
 	xMBRun_Rotator_RESET_HMI				: BOOL;
-
+	
 	xMBRun_Global_START_HMI					: BOOL;
 	xMBRun_Global_RESET_HMI					: BOOL;
-(* ######################################################################################### *)
+	
 
 (* ######################################################################################### *)
-	R40054		AT		%MW53:WORD;
+	wMBStop_StartReset		AT		%MW53:WORD;	// 40054: start / reset (filler, rotator, global), MC simulation - reset
 	xMBStop_START_HMI						: BOOL;
 	xMBStop_START_LongStop_HMI				: BOOL;
 	xMBStop_FormatChange					: BOOL; // 51.12
@@ -87,10 +87,10 @@ VAR_GLOBAL
 	xMBStop_Global_START_HMI				: BOOL;
 	xMBStop_Global_START_LongStop_HMI		: BOOL;
 	
+	
 (* ######################################################################################### *)
 (* ######################################################################################### *)
-(* ######################################################################################### *)
-	R40055		AT		%MW54:WORD;
+	wMBRun_Manual		AT		%MW54:WORD;	// 40055: manual functions - set
 	xMBRun_MANUAL						(*AT  %MX54.0*) : BOOL;		(* Uruchom tryb reczny *)
 	xMBRun_Odp							(*AT  %MX54.1*) : BOOL;		(* Uruchom odpowietrzanie *)
 	xMBRun_AutoVenting					(*AT  %MX54.2*) : BOOL;		(* Uruchom oproznianie *)
@@ -110,7 +110,7 @@ VAR_GLOBAL
 	xMBRun_INIT					 	 	(*AT  %MX54.15*): BOOL;	(* Uruchom inicjalizacje *)
 
 (* ######################################################################################### *)
-	R40056		AT		%MW55:WORD;
+	wMBStop_Manual		AT		%MW55:WORD;	// 40056: manual functions - reset
 	xMBStop_MANUAL						(*AT  %MX54.0*) : BOOL;		(* Uruchom tryb reczny *)
 	xMBStop_Odp							(*AT  %MX54.1*) : BOOL;		(* Uruchom odpowietrzanie *)
 	xMBStop_AutoVenting					(*AT  %MX54.2*) : BOOL;		(* Uruchom oproznianie *)
@@ -130,14 +130,14 @@ VAR_GLOBAL
 	xMBStop_INIT					 	 	(*AT  %MX54.15*): BOOL;	(* Uruchom inicjalizacje *)
 
 (* ######################################################################################### *)
-	R40057		AT		%MW56:WORD;
+	wMBRun_NozzleAxis		AT		%MW56:WORD;	// 40057: nozzle axis positions, main valve, test dosing - set
 	xMBRun_Wyl_HOME						(*AT  %MX56.0*) : BOOL;		(* Uruchom inicjalizacje wylewek*)
 	xMBRun_Wyl_Poz_MAX		 			(*AT  %MX56.1*) : BOOL;		(* Dojazd wylewek na pozycje MAX *)
 	xMBRun_Wyl_Poz_Posr2					(*AT  %MX56.2*) : BOOL;		(* Dojazd wylewek na pozycje Posr *)
-	xMBRun_Wyl_Poz_Min					(*AT  %MX56.3*) : BOOL;		(* Dojazd wylewek na pozycje MIN *)
+	xMBRun_Wyl_Poz_Min								: BOOL;		(* Dojazd wylewek na pozycje MIN *)
 	xMBRun_NozzleMoveToOutside						: BOOL;
 
-	//xMBRun_Zaw_Ssanie					(*AT  %MX56.5*) : BOOL;		(* Zawor ssanie *)
+
 	//xMBRun_Zaw_Ssanie					(*AT  %MX56.5*) : BOOL;		(* Zawor ssanie *)
 	xMBRun_Zaw_Tloczenie					(*AT  %MX56.6*) : BOOL;		(* Zawor tloczenie *)
 	xMBRun_Zaw_Rozdz						(*AT  %MX56.7*) : BOOL;		(* Zawor rozdzielacz *)
@@ -149,7 +149,7 @@ VAR_GLOBAL
 	xMBRun_CyklDozowStart				(*AT  %MX56.14*) : BOOL;
 
 (* ######################################################################################### *)
-	R40058		AT		%MW57:WORD;
+	wMBStop_NozzleAxis		AT		%MW57:WORD;	// 40058: nozzle axis positions, main valve, test dosing - reset
 	xMBStop_Wyl_HOME						(*AT  %MX56.0*) : BOOL;		(* Uruchom inicjalizacje wylewek*)
 	xMBStop_Wyl_Poz_MAX		 			(*AT  %MX56.1*) : BOOL;		(* Dojazd wylewek na pozycje MAX *)
 	xMBStop_Wyl_Poz_Posr2				(*AT  %MX56.2*) : BOOL;		(* Dojazd wylewek na pozycje Posr *)
@@ -167,7 +167,7 @@ VAR_GLOBAL
 	xMBStop_CyklDozowStart				(*AT  %MX56.14*) : BOOL;
 
 (* ######################################################################################### *)
-	R40059		AT		%MW58:WORD;
+	wMBRun_Disable		AT		%MW58:WORD;	// 40059: dry run disable, door disable - set
 	xMBRun_SilPrzep_HOME					(*AT  %MX58.0*) : BOOL;
 	xMBRun_SilPrzep_CYKL					(*AT  %MX58.1*) : BOOL;
 	xMBRun_Trn_HOME						(*AT  %MX58.2*) : BOOL;
@@ -182,7 +182,7 @@ VAR_GLOBAL
 	xMBRun_DOOR_DIS						(*AT  %MX58.13*) : BOOL;		(* Deaktywacja drzwi *)
 
 (* ######################################################################################### *)
-	R40060		AT		%MW59:WORD;
+	wMBStop_Disable		AT		%MW59:WORD;	// 40060: dry run disable, door disable - reset
 	xMBStop_SilPrzep_HOME				(*AT  %MX58.0*) : BOOL;
 	xMBStop_SilPrzep_CYKL				(*AT  %MX58.1*) : BOOL;
 	xMBStop_Trn_HOME						(*AT  %MX58.2*) : BOOL;
@@ -197,7 +197,7 @@ VAR_GLOBAL
 	xMBStop_DOOR_DIS						(*AT  %MX58.13*) : BOOL;		(* Deaktywacja drzwi *)
 
 (* ######################################################################################### *)
-	R40061		AT		%MW60:WORD;
+	wMBRun_Confirm		AT		%MW60:WORD;	// 40061: popup confirm / skip (UNS, centring, venting, first cycle)
 	xMBRun_ConfirmUNSBlock				(*AT  %MX60.0*) : BOOL;
 	
 	xMBRun_CenterPseDown_Confirm			: BOOL;
@@ -216,11 +216,10 @@ VAR_GLOBAL
 	xMBRun_FirstPush_Skip				(*AT  %MX60.13*) : BOOL;
 
 (* ######################################################################################### *)
-	R40062		AT		%MW61:WORD;
+
 
 (* ######################################################################################### *)
-(* ######################################################################################### *)
-	R40063		AT		%MW62:WORD;
+	wMBRun_NozzleValves		AT		%MW62:WORD;	// 40063: nozzle valves 1-6, DV test cycles - set
 	xMBRun_EZ_Wylewka1					(*AT  %MX62.0*) : BOOL;
 	xMBRun_EZ_Wylewka2					(*AT  %MX62.1*) : BOOL;
 	xMBRun_EZ_Wylewka3					(*AT  %MX62.2*) : BOOL;
@@ -237,7 +236,7 @@ VAR_GLOBAL
 	xMBRun_DV6_CyklTestowy				(*AT  %MX62.11*) : BOOL;
 
 (* ######################################################################################### *)
-	R40064		AT		%MW63:WORD;
+	wMBStop_NozzleValves		AT		%MW63:WORD;	// 40064: nozzle valves 1-6, DV test cycles - reset
 	xMBStop_EZ_Wylewka1					(*AT  %MX63.0*) : BOOL;
 	xMBStop_EZ_Wylewka2					(*AT  %MX63.1*) : BOOL;
 	xMBStop_EZ_Wylewka3					(*AT  %MX63.2*) : BOOL;
@@ -255,30 +254,30 @@ VAR_GLOBAL
 	xMBStop_DV6_CyklTestowy				(*AT  %MX63.11*) : BOOL;
 	
 (* ######################################################################################### *)
-	R40065		AT		%MW64:WORD;
+	wMBStr_PositionerSet1		AT		%MW64:WORD;	// 40065: set position of positioner valve 1-16 (bit = valve)
 	
 	
 	
 (* ######################################################################################### *)
-	R40066		AT		%MW65:WORD;
+	wMBStr_PositionerSet2		AT		%MW65:WORD;	// 40066: set position of positioner valve 17-32 (bit = valve)
 	
 	
 
 (* ######################################################################################### *)
-	R40067		AT		%MW66:WORD;
+	wMBStr_PositionerAll		AT		%MW66:WORD;	// 40067: all positioners: close, open, setpoint
 
 	xMBStop_EZ_SepPrzygrzewanie1			(*AT  %MX66.0*) : BOOL;
 	xMBStop_EZ_SilPrzygrzewanie1			(*AT  %MX66.1*) : BOOL;
-	xMBStop_EZ_CentrPrzygrzewanie1		(*AT  %MX66.2*) : BOOL;
+	xMBStop_EZ_CentrPrzygrzewanie1			(*AT  %MX66.2*) : BOOL;
 	xMBStop_EZ_ProzniaPrzygrzewanie1		(*AT  %MX66.3*) : BOOL;
-	xMBStop_EZ_SilPodPrzygrzewanie1		(*AT  %MX66.4*) : BOOL;
+	xMBStop_EZ_SilPodPrzygrzewanie1			(*AT  %MX66.4*) : BOOL;
 
 	xMBStop_EZ_SepZgrzewanie1				(*AT  %MX66.6*) : BOOL;
 	xMBStop_EZ_SilZgrzewanie1				(*AT  %MX66.7*) : BOOL;
 	xMBClose_BukertAll						(*AT  %MX66.8*) : BOOL;
 	xMBOpen_BukertAll						(*AT  %MX66.9*) : BOOL;
-	xMBStop_EZ_SepZasyp					(*AT  %MX66.10*) : BOOL;
-	xMBStop_StartZasyp					(*AT  %MX66.11*) : BOOL;
+	xMBStop_EZ_SepZasyp						(*AT  %MX66.10*) : BOOL;
+	xMBStop_StartZasyp						(*AT  %MX66.11*) : BOOL;
 	xMBRun_BukertAll_ConfigFl1				(*AT  %MX66.11*) : BOOL;		(* Uruchom POMPE w stanie PAUZA *)
 	xMBRun_BukertAll_TuneFl1				(*AT  %MX66.12*) : BOOL;		(* Uruchom POMPE w stanie PRACA *)
 	xMBRun_BukertAll_ConfigFl2				(*AT  %MX66.13*) : BOOL;
@@ -286,9 +285,9 @@ VAR_GLOBAL
 	xMBRun_BukertAll_Setpoint				(*AT  %MX66.15*) : BOOL;
 	
 
-
 	
-	R40068		AT		%MW67:WORD;
+(* ######################################################################################### *)
+	wMBRun_Valves		AT		%MW67:WORD;	// 40068: dosing / distributor / inlet valves - set
 	xMBRun_EZ_Doz1						(*AT  %MX67.1*) : BOOL;
 	xMBRun_EZ_Doz2						(*AT  %MX67.2*) : BOOL;
 	xMBRun_EZ_Rozdz1						(*AT  %MX67.3*) : BOOL;
@@ -302,7 +301,7 @@ VAR_GLOBAL
 	xMBRun_WylewkiDoMycia				(*AT  %MX67.15*) : BOOL;
 
 (* ######################################################################################### *)
-	R40069		AT		%MW68:WORD;
+	wMBStop_Valves		AT		%MW68:WORD;	// 40069: dosing / distributor / inlet valves - reset
 	xMBStop_EZ_Doz1						(*AT  %MX68.1*) : BOOL;
 	xMBStop_EZ_Doz2						(*AT  %MX68.2*) : BOOL;
 	xMBStop_EZ_Rozdz1					(*AT  %MX68.3*) : BOOL;
@@ -316,7 +315,6 @@ VAR_GLOBAL
 	xMBStop_WylewkiDoMycia				(*AT  %MX68.15*) : BOOL;
 	
 (* ######################################################################################### *)
-	R40070		AT		%MW69:WORD;
 	
 	xMBRun_VacumCleaner					(*AT  %MX69.5*) : BOOL;
 	xMBRun_PackBlow						(*AT  %MX69.6*) : BOOL;
@@ -325,12 +323,10 @@ VAR_GLOBAL
 	xMBRun_DV2_SetImax					(*AT  %MX69.15*) : BOOL;
 	
 (* ######################################################################################### *)
-	R40071		AT		%MW70:WORD;
 	xMBStop_VacumCleaner					(*AT  %MX70.5*) : BOOL;
 	xMBStop_PackBlow						(*AT  %MX70.6*) : BOOL;		
 	
 (* ######################################################################################### *)
-	R40072		AT		%MW71:WORD;
 	
 	xMBRun_DV1_Odpowietrzanie			(*AT  %MX71.8*) : BOOL;
 	xMBRun_DV1_Mycie						(*AT  %MX71.9*) : BOOL;
@@ -343,7 +339,6 @@ VAR_GLOBAL
 	xMBRun_DV2_Homeing					(*AT  %MX71.15*) : BOOL;
 	
 (* ######################################################################################### *)
-	R40073		AT		%MW72:WORD;
 	
 	xMBStop_DV1_Odpowietrzanie			(*AT  %MX72.8*) : BOOL;
 	xMBStop_DV1_Mycie					(*AT  %MX72.9*) : BOOL;
@@ -355,18 +350,17 @@ VAR_GLOBAL
 	xMBStop_DV1_Homeing					(*AT  %MX72.14*) : BOOL;
 	xMBStop_DV2_Homeing					(*AT  %MX72.15*) : BOOL;
 
-	
-	R40074		AT		%MW73:WORD;
+(* ######################################################################################### *)
+	wMBRun_RotatorZero		AT		%MW73:WORD;	// 40074: set zero of rotators - set
 
 	xMBRun_SetZeroRotators				: BOOL;
 	
 (* ######################################################################################### *)
-	R40075		AT		%MW74:WORD;
+	wMBStop_RotatorZero		AT		%MW74:WORD;	// 40075: set zero of rotators - reset
 
 	xMBStop_SetZeroRotators				: BOOL;
 	
 (* ######################################################################################### *)
-	R40076		AT		%MW75:WORD;
 	xMBRun_EZ_SepPrzygrzewanie2			(*AT  %MX75.0*) : BOOL;
 	xMBRun_EZ_SilPrzygrzewanie2			(*AT  %MX75.1*) : BOOL;
 	xMBRun_EZ_CentrPrzygrzewanie2		(*AT  %MX75.2*) : BOOL;
@@ -387,7 +381,6 @@ VAR_GLOBAL
 	
 
 (* ######################################################################################### *)
-	R40077		AT		%MW76:WORD;
 
 	xMBStop_EZ_SepPrzygrzewanie2			(*AT  %MX76.0*) : BOOL;
 	xMBStop_EZ_SilPrzygrzewanie2			(*AT  %MX76.1*) : BOOL;
@@ -409,7 +402,6 @@ VAR_GLOBAL
 	
 	
 (* ######################################################################################### *)
-	R40078		AT		%MW77:WORD;
 	
 	g_b_ST_Platynki_1_Przygrz_TempOK		(*AT  %MX77.0*) : BOOL;
 	g_b_ST_Platynki_1_Zgrz_TempOK			(*AT  %MX77.1*) : BOOL;	
@@ -417,7 +409,7 @@ VAR_GLOBAL
 	g_b_ST_Platynki_2_Zgrz_TempOK			(*AT  %MX77.1*) : BOOL;	
 	
 (* ######################################################################################### *)
-	R40079		AT		%MW78:WORD;
+	wMBRun_StepMove		AT		%MW78:WORD;	// 40079: step move nozzles / centring up / down - set
 	
 	xMBRun_EZ_Sep1_PodWieczk1			(*AT  %MX78.0*) : BOOL;
 	xMBRun_EZ_Sep2_PodWieczk1			(*AT  %MX78.1*) : BOOL;
@@ -439,7 +431,7 @@ VAR_GLOBAL
 
 	
 (* ######################################################################################### *)
-	R40080		AT		%MW79:WORD;
+	wMBStop_StepMove		AT		%MW79:WORD;	// 40080: step move nozzles / centring up / down - reset
 
 	xMBStop_EZ_Sep1_PodWieczk1			(*AT  %MX79.0*) : BOOL;
 	xMBStop_EZ_Sep2_PodWieczk1			(*AT  %MX79.1*) : BOOL;
@@ -459,7 +451,7 @@ VAR_GLOBAL
 	xMBStop_EZ_Rozdz4					(*AT  %MX79.15*) : BOOL;
 	
 (* ######################################################################################### *)
-	R40081		AT		%MW80:WORD;
+	wMBRun_Cleaning		AT		%MW80:WORD;	// 40081: cleaning sequences, oil flush, slow conveyors, push, filler test - set
 	
 	xMBRun_EmptyingTankAutoClean					: BOOL;		// 0
 	xMBRun_ConnectionTankAutoClean					: BOOL;		// 1
@@ -478,7 +470,7 @@ VAR_GLOBAL
 	xMBRun_TestFiller								: BOOL;		//14
 	xMBRun_OpenAllNozzles							: BOOL;		//15
 (* ######################################################################################### *)
-	R40082		AT		%MW81:WORD;
+	wMBStop_Cleaning		AT		%MW81:WORD;	// 40082: cleaning sequences, oil flush, slow conveyors, push, filler test - reset
 	
 	xMBStop_EmptyingTankAutoClean					: BOOL;
 	xMBStop_ConnectionTankAutoClean					: BOOL;
@@ -499,7 +491,7 @@ VAR_GLOBAL
 	
 	
 (* ######################################################################################### *)
-	R40083		AT		%MW82:WORD;
+	wMBStr_SealingCleanValve		AT		%MW82:WORD;	// 40083: nozzle sealing clean valve (bit 2 set, bit 3 reset)
 	
 	xMBRun_DiverterLeft								: BOOL;
 	xMBStop_DiverterLeft							: BOOL;
@@ -521,14 +513,6 @@ VAR_GLOBAL
 
 (* ######################################################################################### *)
 (* ######################################################################################### *)
-	R40092		AT		%MW91:WORD;
-	R40093		AT		%MW92:WORD;
-	R40094		AT		%MW93:WORD;
-	R40095		AT		%MW94:WORD;
-	R40096		AT		%MW95:WORD;
-	R40097		AT		%MW96:WORD;
-	R40098		AT		%MW97:WORD;
-	R40099		AT		%MW98:WORD;
 
 
 

@@ -30,10 +30,10 @@ END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xTank_MBRun_MANUAL:= R403055.0;
+xTank_MBRun_MANUAL:= wMBRun_TankManual.0;
 
 (* ######################################################################################### *)
-xTank_MBStop_MANUAL:= R403056.0;
+xTank_MBStop_MANUAL:= wMBStop_TankManual.0;
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -63,7 +63,7 @@ IF xTank_MBRun_MANUAL THEN
 	xTank_MBRun_MANUAL:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaHMI:= TRUE;
 	xAdjValvePressureControlBuffertank_SteringViaPLC:= FALSE;
-	R403055:= R403055 AND ( 2#1111_1111_1111_1110);
+	wMBRun_TankManual.0 := FALSE;
 END_IF;
 
 (* ###################################### *)
@@ -74,7 +74,7 @@ IF xTank_MBStop_MANUAL THEN
 	xTank_MBStop_MANUAL:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
-	R403056:= R403056 AND ( 2#1111_1111_1111_1110);
+	wMBStop_TankManual.0 := FALSE;
 END_IF;
 
 

@@ -44,7 +44,7 @@ Refr_03(
 	B13:= xTank_MBErr_HMI_No_RDY, 
 	B14:= FALSE, 
 	B15:= xTank_MBErr_Ext_Err, 
-	W=> R403003);
+	W=> g_W_Tank_MBErr0);
 	
 (* ######################################################################################### *)
 (* ##################################################### *)
@@ -66,7 +66,7 @@ Refr_04(
 	B13:= xTank_MBErr_SafteyValveCleaning_C, 
 	B14:= xTank_MBErr_RinsewaterPressureControlBuffertank_O, 
 	B15:= xTank_MBErr_RinsewaterPressureControlBuffertank_C, 
-	W=> R403004);
+	W=> g_W_Tank_MBErr1);
 
 (* ######################################################################################### *)
 (* ##################################################### *)
@@ -88,7 +88,7 @@ Refr_05(
 	B13:= xTank_MBErr_CollectorDrainValve_J1_C, 
 	B14:= xTank_MBErr_ProductFeedingValve_A_O, 
 	B15:= xTank_MBErr_ProductFeedingValve_A_C, 
-	W=> R403005);
+	W=> g_W_Tank_MBErr2);
 	
 
 	
@@ -112,7 +112,7 @@ Refr_06(
 	B13:= xTank_MBErr_RinseValveZ_C, 
 	B14:= FALSE, 
 	B15:= FALSE, 
-	W=> R403006);
+	W=> g_W_Tank_MBErr3);
 
 
 	
@@ -136,7 +136,7 @@ Refr_07(
 	B13:= g_b_Tank_MBErr_Nozzle7_Valve_C, 
 	B14:= g_b_Tank_MBErr_Nozzle8_Valve_O, 
 	B15:= g_b_Tank_MBErr_Nozzle8_Valve_C, 
-	W=> R403007);
+	W=> g_W_Tank_MBErr4);
 
 
 (* ######################################################################################### *)

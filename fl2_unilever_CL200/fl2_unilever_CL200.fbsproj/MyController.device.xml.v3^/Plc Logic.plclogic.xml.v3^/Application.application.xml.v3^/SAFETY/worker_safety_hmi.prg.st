@@ -45,13 +45,13 @@ xTrapLockComplete:= machine.safetyStatus.traplockStatus.0 AND machine.safetyStat
 (* ######################################################################################################################### *)
 
 (* ######################################################################################################################### *)
-xMBStr_ConfirmEstopDoorsPopup		:= R40052.3;
+xMBStr_ConfirmEstopDoorsPopup		:= wMBStr_Misc.3;
 
 IF xMBStr_ConfirmEstopDoorsPopup  THEN
 	xMBStr_ConfirmEstopDoorsPopup:= FALSE;
 	machine.state.hmiSafetyStatus.estopStatus:= 0;
 	machine.state.hmiSafetyStatus.doorsStatus:= 0;
-	R40052:= R40052 AND ( 2#1111_1111_1111_0111);
+	wMBStr_Misc.3 := FALSE;
 END_IF;
 
 (* ######################################################################################################################### *)

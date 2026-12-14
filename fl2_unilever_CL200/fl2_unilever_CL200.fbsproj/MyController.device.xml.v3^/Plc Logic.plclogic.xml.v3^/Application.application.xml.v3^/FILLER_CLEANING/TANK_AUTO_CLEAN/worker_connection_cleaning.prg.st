@@ -19,21 +19,21 @@ END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_ConnectionTankAutoClean	:= R40081.1;
-xMBStop_ConnectionTankAutoClean	:= R40082.1;
+xMBRun_ConnectionTankAutoClean	:= wMBRun_Cleaning.1;
+xMBStop_ConnectionTankAutoClean	:= wMBStop_Cleaning.1;
 
 IF xMBRun_ConnectionTankAutoClean THEN
 	IF NOT(xTank_Zn_PRACA) AND NOT(xMB_AutoCleaning) THEN
 		xMB_ConnectionTankAutoClean := TRUE;
 	END_IF
 	xMBRun_ConnectionTankAutoClean := FALSE;
-	R40081:= R40081 AND ( 2#1111_1111_1111_1101);
+	wMBRun_Cleaning.1 := FALSE;
 END_IF
 
 IF xMBStop_ConnectionTankAutoClean THEN
 	xMB_ConnectionTankAutoClean := FALSE;
 	xMBStop_ConnectionTankAutoClean := FALSE;
-	R40082:= R40082 AND ( 2#1111_1111_1111_1101);
+	wMBStop_Cleaning.1 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)

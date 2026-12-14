@@ -20,21 +20,21 @@ END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_OilFlush	:= R40081.6;
-xMBStop_OilFlush	:= R40082.6;
+xMBRun_OilFlush	:= wMBRun_Cleaning.6;
+xMBStop_OilFlush	:= wMBStop_Cleaning.6;
 
 IF xMBRun_OilFlush THEN
 	IF (NOT xMB_AutoVentingStart) AND (NOT xMB_AutoCleaning) AND (NOT xMB_EmptyingTankAutoClean) AND (NOT ETH_FL2ToFL1_ClnVentActive) AND machine.packML_u2.state.workState.idle THEN
 		xMB_OilFlush:= TRUE;
 	END_IF
 	xMBRun_OilFlush:= FALSE;
-	R40081:= R40081 AND ( 2#1111_1111_1011_1111);
+	wMBRun_Cleaning.6 := FALSE;
 END_IF
 
 IF xMBStop_OilFlush THEN
 	xMB_OilFlush:= FALSE;
 	xMBStop_OilFlush:= FALSE;
-	R40082:= R40082 AND ( 2#1111_1111_1011_1111);
+	wMBStop_Cleaning.6 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
