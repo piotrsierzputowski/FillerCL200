@@ -13,10 +13,8 @@ __METADATA__
 __DECLARATION__
 TYPE PSE_x3_PARAM :
 STRUCT
-	enable					: BOOL;
 	targetPos				: REAL;
 	homePos					: REAL;
-	changeOverPos			: REAL;
 	targetLPos				: REAL;
 	targetMPos				: REAL;
 	targetRPos				: REAL;

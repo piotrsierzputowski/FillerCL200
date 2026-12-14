@@ -206,7 +206,6 @@ END_IF
 
 
 (* ################################################################################################################################ *)
-machine.pseCentrFiller.param.enable			:= machine.safetyStatus.fillerRDY;
 machine.pseCentrFiller.param.margin			:= 1.0;
 machine.pseCentrFiller.param.maxDiff		:= 1.0;
 machine.pseCentrFiller.param.targetPos		:= WORD_TO_REAL (wMB_FillerCentrPosition) /10;;
@@ -217,16 +216,14 @@ machine.pseCentrFiller.param.homePos		:= 79.0;
 
 machine.pseCentrFiller.drive(
 	enable:= TRUE,//machine.safetyStatus.fillerRDY, 
-	Jog_Ccw:= xFillerCentr_Up OR xJogCwFillerCenter, 
-	Jog_Cw:= xFillerCentr_Down OR xJogCcwFillerCenter, 
-	JogL_Ccw:= xFillerCentrL_Up OR xJogCwFillerCenterL, 
-	JogL_Cw:= xFillerCentrL_Down OR xJogCcwFillerCenterL, 
-	JogM_Ccw:= xFillerCentrM_Up OR xJogCwFillerCenterM, 
-	JogM_Cw:= xFillerCentrM_Down OR xJogCcwFillerCenterM, 
-	JogR_Ccw:= xFillerCentrR_Up OR xJogCwFillerCenterR, 
-	JogR_Cw:= xFillerCentrR_Down OR xJogCcwFillerCenterR, 	Move_Execute:= , 
-	Man_Move_Run:= , 
-	Man_Move_Stop:= , 
+	Jog_Up:= xFillerCentr_Up OR xJogCwFillerCenter, 
+	Jog_Down:= xFillerCentr_Down OR xJogCcwFillerCenter, 
+	JogL_Up:= xFillerCentrL_Up OR xJogCwFillerCenterL, 
+	JogL_Down:= xFillerCentrL_Down OR xJogCcwFillerCenterL, 
+	JogM_Up:= xFillerCentrM_Up OR xJogCwFillerCenterM, 
+	JogM_Down:= xFillerCentrM_Down OR xJogCcwFillerCenterM, 
+	JogR_Up:= xFillerCentrR_Up OR xJogCwFillerCenterR, 
+	JogR_Down:= xFillerCentrR_Down OR xJogCcwFillerCenterR,
 	param:= machine.pseCentrFiller.param, 
 	PSE_Adj_CentrL:= machine.pseFillerCentr_L, 
 	PSE_Adj_CentrM:= machine.pseFillerCentr_M, 

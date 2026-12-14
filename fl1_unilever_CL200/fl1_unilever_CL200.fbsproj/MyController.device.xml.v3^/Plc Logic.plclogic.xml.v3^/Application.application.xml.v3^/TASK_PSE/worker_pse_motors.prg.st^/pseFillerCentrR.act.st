@@ -28,8 +28,7 @@ machine.pseFillerCentr_R.param.posMoveLimit				:= 250; //setup according TO mode
 machine.pseFillerCentr_R.InSingleMot.StatusWord			:= iwPSE_FillerCentrR_status_word;
 machine.pseFillerCentr_R.InSingleMot.ActualPosition		:= DWORD_TO_DINT(SHL(WORD_TO_DWORD(iwPSE_FillerCentrR_actual_PosH), 16) OR WORD_TO_DWORD(iwPSE_FillerCentrR_actual_PosL));
 machine.pseFillerCentr_R.ethIP.wActualPosL				:= iwPSE_FillerCentrR_actual_PosL;
-machine.pseFillerCentr_R.ethIP.wActualPosH				:= iwPSE_FillerCentrR_actual_PosH;												
-													
+machine.pseFillerCentr_R.ethIP.wActualPosH				:= iwPSE_FillerCentrR_actual_PosH;																								
 machine.pseFillerCentr_R.InSingleMot.ActualSpeed		:= iwPSE_FillerCentrR_actual_speed;
 machine.pseFillerCentr_R.InSingleMot.ParamIdent			:= iwPSE_FillerCentrR_PKE;
 machine.pseFillerCentr_R.InSingleMot.Index				:= iwPSE_FillerCentrR_IND;
@@ -37,17 +36,18 @@ machine.pseFillerCentr_R.InSingleMot.ParamValue			:= iwPSE_FillerCentrR_PWE_L + 
 
 machine.pseFillerCentr_R.ethIP.wStatusWord				:=  iwPSE_FillerCentrR_status_word;
 
-qwPSE_FilllerCentrR_control_word				:= machine.pseFillerCentr_R.OutSingleMot.ControlWord;
-qwPSE_FilllerCentrR_target_PosL					:= UDINT_TO_WORD(machine.pseFillerCentr_R.OutSingleMot.TargetPosition AND 16#0000FFFF);
-qwPSE_FilllerCentrR_target_PosH					:= DINT_TO_WORD(SHR (machine.pseFillerCentr_R.OutSingleMot.TargetPosition, 16));
-qwPSE_FilllerCentrR_PKE							:= machine.pseFillerCentr_R.OutSingleMot.ParamIdent;
-qwPSE_FilllerCentrR_IND							:= machine.pseFillerCentr_R.OutSingleMot.Index;
-qwPSE_FilllerCentrR_PWE_L						:= DINT_TO_WORD(machine.pseFillerCentr_R.OutSingleMot.ParamValue AND 16#0000FFFF);
-qwPSE_FilllerCentrR_PWE_H						:= DINT_TO_WORD(SHR (machine.pseFillerCentr_R.OutSingleMot.ParamValue, 16));
+qwPSE_FilllerCentrR_control_word						:= machine.pseFillerCentr_R.OutSingleMot.ControlWord;
+qwPSE_FilllerCentrR_target_PosL							:= UDINT_TO_WORD(machine.pseFillerCentr_R.OutSingleMot.TargetPosition AND 16#0000FFFF);
+qwPSE_FilllerCentrR_target_PosH							:= DINT_TO_WORD(SHR (machine.pseFillerCentr_R.OutSingleMot.TargetPosition, 16));
+qwPSE_FilllerCentrR_PKE									:= machine.pseFillerCentr_R.OutSingleMot.ParamIdent;
+qwPSE_FilllerCentrR_IND									:= machine.pseFillerCentr_R.OutSingleMot.Index;
+qwPSE_FilllerCentrR_PWE_L								:= DINT_TO_WORD(machine.pseFillerCentr_R.OutSingleMot.ParamValue AND 16#0000FFFF);
+qwPSE_FilllerCentrR_PWE_H								:= DINT_TO_WORD(SHR (machine.pseFillerCentr_R.OutSingleMot.ParamValue, 16));
 
 
 machine.pseFillerCentr_R.drive(
 	iConnectionID:= 259,	// EtherNet/IP Scanner connection ID (FIL-48)
+	tMoveTimeout:= T#120S,	// = move timeout of FB_PSE_x3
 	enable:= machine.safetyStatus.fillerRDY, 
 	alarm:= machine.state.globalAlarm, 
 	jogCw:= ,//xJogCwFillerCenterR, 

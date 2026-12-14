@@ -16,14 +16,12 @@ METHOD stopMove : BOOL
 VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
+// stop is not an error: back to idle
 state.runing:= FALSE;
 state.done:= FALSE;
-xStartMoveTarget		:= FALSE;
-xStartMoveHome			:= FALSE;
-xStartMoveChangeOver	:= FALSE;
-xIntJog_Cw:= FALSE;
-xIntJog_Cww:= FALSE;
-PSE_Adj_CentrL.drive.stopMove ();
-PSE_Adj_CentrM.drive.stopMove ();
-PSE_Adj_CentrR.drive.stopMove ();
-
+xStartMoveTarget:= FALSE;
+xStartMoveHome:= FALSE;
+distep_PSE325_x3:= 0;
+PSE_Adj_CentrL.drive.stopMove();
+PSE_Adj_CentrM.drive.stopMove();
+PSE_Adj_CentrR.drive.stopMove();

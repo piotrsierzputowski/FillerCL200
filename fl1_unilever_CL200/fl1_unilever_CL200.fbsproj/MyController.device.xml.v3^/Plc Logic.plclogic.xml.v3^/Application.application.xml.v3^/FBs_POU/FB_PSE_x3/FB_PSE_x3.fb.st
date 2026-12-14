@@ -13,23 +13,22 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION_BLOCK FB_PSE_x3
+(* Group of three PSE drives of the centring device (L/M/R): common move to param.targetPos or param.homePos.
+   During a group move the difference of the actual positions must stay below param.maxDiff
+   (checked before start and while moving). Single drives may be moved on their own outside a group move. *)
 VAR_INPUT
 	enable						: BOOL;
-	Jog_Cw						: BOOL;
-	Jog_Ccw						: BOOL;
-	JogL_Cw						: BOOL;
-	JogL_Ccw					: BOOL;
-	JogM_Cw						: BOOL;
-	JogM_Ccw					: BOOL;
-	JogR_Cw						: BOOL;
-	JogR_Ccw					: BOOL;
-	
-	Move_Execute				: BOOL;
-	Man_Move_Run				: BOOL;
-	Man_Move_Stop				: BOOL;
+	Jog_Up						: BOOL;		// all three drives
+	Jog_Down					: BOOL;
+	JogL_Up						: BOOL;
+	JogL_Down					: BOOL;
+	JogM_Up						: BOOL;
+	JogM_Down					: BOOL;
+	JogR_Up						: BOOL;
+	JogR_Down					: BOOL;
 	param						: PSE_x3_PARAM;
 END_VAR
-VAR_IN_OUT	
+VAR_IN_OUT
 	PSE_Adj_CentrL				: PSE_MOTOR;
 	PSE_Adj_CentrM				: PSE_MOTOR;
 	PSE_Adj_CentrR				: PSE_MOTOR;
@@ -38,109 +37,66 @@ VAR_OUTPUT
 	state						: PSE_x3_STATE;
 END_VAR
 VAR
-	distep_PSE325_x3			: DINT:= 0;	
+	distep_PSE325_x3			: DINT:= 0;
 	xStartMoveTarget			: BOOL;
 	xStartMoveHome				: BOOL;
-	xStartMoveChangeOver		: BOOL;
-
-
+	rTargetPos					: REAL;
 	TON_WaitForStartMove		: TON;
 	xStartCentrL				: BOOL;
 	xStartCentrM				: BOOL;
 	xStartCentrR				: BOOL;
-	
 	R_Trig_Jog					: R_TRIG;
-	
-	xIntJog_Cw					: BOOL;
-	xIntJog_Cww					: BOOL;
-	TON_JogMove					: TON;
-	iCntMoveJog					: INT;
 END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################# *)
-state.err:=  state.errStartCentrL OR state.errStartCentrM OR state.errStartCentrR OR state.errDiff OR state.errPowerMissing OR
+state.err:= state.errCentrL OR state.errCentrM OR state.errCentrR OR state.errDiff OR state.errPowerMissing OR
 				PSE_Adj_CentrL.state.error OR PSE_Adj_CentrM.state.error OR PSE_Adj_CentrR.state.error;
-				
-(* ############################################################################################################# *)
-state.actPosL:= REAL_TO_WORD(PSE_Adj_CentrL.state.actualPos_mm);
-state.actPosM:= REAL_TO_WORD(PSE_Adj_CentrM.state.actualPos_mm);
-state.actPosR:= REAL_TO_WORD(PSE_Adj_CentrR.state.actualPos_mm);
+state.distep:= distep_PSE325_x3;
 
+(* ############################################################################################################# *)
 state.actualPosL_mm	:= PSE_Adj_CentrL.state.actualPos_mm;
 state.actualPosM_mm	:= PSE_Adj_CentrM.state.actualPos_mm;
 state.actualPosR_mm	:= PSE_Adj_CentrR.state.actualPos_mm;
-
+state.actPosL:= REAL_TO_WORD(state.actualPosL_mm);
+state.actPosM:= REAL_TO_WORD(state.actualPosM_mm);
+state.actPosR:= REAL_TO_WORD(state.actualPosR_mm);
 state.actualPos_mm:= state.actualPosM_mm;
 
-IF (ABS(PSE_Adj_CentrL.state.actualPos_mm - param.targetPos) < param.margin) AND 
-	 (ABS(PSE_Adj_CentrM.state.actualPos_mm - param.targetPos) < param.margin) AND
-		(ABS(PSE_Adj_CentrR.state.actualPos_mm - param.targetPos) < param.margin) THEN
-	state.onPosition:= TRUE;
-ELSE
-	state.onPosition:= FALSE;
-END_IF
+state.onPosition:= (ABS(state.actualPosL_mm - param.targetPos) < param.margin) AND
+					(ABS(state.actualPosM_mm - param.targetPos) < param.margin) AND
+					(ABS(state.actualPosR_mm - param.targetPos) < param.margin);
 
-IF (ABS(PSE_Adj_CentrL.state.actualPos_mm - param.homePos) < param.margin) AND 
-	 (ABS(PSE_Adj_CentrM.state.actualPos_mm - param.homePos) < param.margin) AND
-		(ABS(PSE_Adj_CentrR.state.actualPos_mm - param.homePos) < param.margin) THEN
-	state.onHomePosition:= TRUE;
-ELSE
-	state.onHomePosition:= FALSE;
-END_IF
+state.onHomePosition:= (ABS(state.actualPosL_mm - param.homePos) < param.margin) AND
+						(ABS(state.actualPosM_mm - param.homePos) < param.margin) AND
+						(ABS(state.actualPosR_mm - param.homePos) < param.margin);
 
-
-state.posDifferenceLM:= ABS(PSE_Adj_CentrL.state.actualPos_mm - PSE_Adj_CentrM.state.actualPos_mm);
-state.posDifferenceLR:= ABS(PSE_Adj_CentrL.state.actualPos_mm - PSE_Adj_CentrR.state.actualPos_mm);
-state.posDifferenceMR:= ABS(PSE_Adj_CentrM.state.actualPos_mm - PSE_Adj_CentrR.state.actualPos_mm);
-
-IF (state.posDifferenceLM > state.posDifferenceLR) THEN
-	IF (state.posDifferenceLM > state.posDifferenceMR) THEN
-		state.posDifference:= state.posDifferenceLM;
-	ELSE
-		IF (state.posDifferenceMR > state.posDifferenceLM) THEN
-			state.posDifference:= state.posDifferenceMR;	
-		ELSE
-			state.posDifference:= state.posDifferenceLM;
-		END_IF
-	END_IF	
-ELSE
-	IF (state.posDifferenceLR > state.posDifferenceMR) THEN
-		state.posDifference:= state.posDifferenceLR;
-	ELSE
-		IF (state.posDifferenceMR > state.posDifferenceLM) THEN
-			state.posDifference:= state.posDifferenceMR;
-		ELSE
-			state.posDifference:= state.posDifferenceLM;
-		END_IF		
-	END_IF
-END_IF
-
+state.posDifferenceLM:= ABS(state.actualPosL_mm - state.actualPosM_mm);
+state.posDifferenceLR:= ABS(state.actualPosL_mm - state.actualPosR_mm);
+state.posDifferenceMR:= ABS(state.actualPosM_mm - state.actualPosR_mm);
+state.posDifference:= MAX(MAX(state.posDifferenceLM, state.posDifferenceLR), state.posDifferenceMR);
 
 (* ############################################################################################################# *)
-R_Trig_Jog(CLK:= (Jog_Cw OR Jog_Ccw) OR (JogL_Cw OR JogL_Ccw) OR (JogM_Cw OR JogM_Ccw) OR (JogR_Cw OR JogR_Ccw), Q=> );
-
+// jog: Up = drive jogCcw, Down = drive jogCw
+R_Trig_Jog(CLK:= Jog_Up OR Jog_Down OR JogL_Up OR JogL_Down OR JogM_Up OR JogM_Down OR JogR_Up OR JogR_Down);
 IF R_Trig_Jog.Q THEN
-	state.errStartCentrL:= FALSE;
-	state.errStartCentrM:= FALSE;	
-	state.errStartCentrR:= FALSE;
+	state.errCentrL:= FALSE;
+	state.errCentrM:= FALSE;
+	state.errCentrR:= FALSE;
 	state.errDiff:= FALSE;
 END_IF
 
-(* ############################################################################################################# *)
-PSE_Adj_CentrL.drive.jogCw	:= JogL_Cw OR Jog_Cw OR xIntJog_Cw;
-PSE_Adj_CentrL.drive.jogCcw	:= JogL_Ccw OR Jog_Ccw OR xIntJog_Cww;
-
-PSE_Adj_CentrM.drive.jogCw	:= JogM_Cw OR Jog_Cw OR xIntJog_Cw;
-PSE_Adj_CentrM.drive.jogCcw	:= JogM_Ccw OR Jog_Ccw OR xIntJog_Cww;
-
-PSE_Adj_CentrR.drive.jogCw	:= JogR_Cw OR Jog_Cw OR xIntJog_Cw;
-PSE_Adj_CentrR.drive.jogCcw	:= JogR_Ccw OR Jog_Ccw OR xIntJog_Cww;
-
+PSE_Adj_CentrL.drive.jogCcw	:= JogL_Up OR Jog_Up;
+PSE_Adj_CentrL.drive.jogCw	:= JogL_Down OR Jog_Down;
+PSE_Adj_CentrM.drive.jogCcw	:= JogM_Up OR Jog_Up;
+PSE_Adj_CentrM.drive.jogCw	:= JogM_Down OR Jog_Down;
+PSE_Adj_CentrR.drive.jogCcw	:= JogR_Up OR Jog_Up;
+PSE_Adj_CentrR.drive.jogCw	:= JogR_Down OR Jog_Down;
 
 (* ############################################################################################################# *)
+// work position: own target of each drive outside a group move, common target during a group move
 IF (NOT state.runing) AND (NOT xStartMoveTarget) THEN
 	PSE_Adj_CentrL.param.workPos 	:= param.targetLPos;
-	PSE_Adj_CentrM.param.workPos 	:= param.targetLPos;
+	PSE_Adj_CentrM.param.workPos 	:= param.targetMPos;
 	PSE_Adj_CentrR.param.workPos	:= param.targetRPos;
 ELSE
 	PSE_Adj_CentrL.param.workPos	:= param.targetPos;
@@ -148,214 +104,133 @@ ELSE
 	PSE_Adj_CentrR.param.workPos	:= param.targetPos;
 END_IF
 
+IF xStartMoveTarget THEN
+	rTargetPos:= param.targetPos;
+ELSE
+	rTargetPos:= param.homePos;
+END_IF
 
 (* ############################################################################################################# *)
-(* ############################################################################################################# *)
-
-(* ################################################# *)
-(* ################################################# *)
 CASE distep_PSE325_x3 OF
 
 (* ################################################# *)
+// wait for a group move command
 0:
-xIntJog_Cw:= FALSE;
-xIntJog_Cww:= FALSE;
-IF (xStartMoveTarget OR xStartMoveHome) THEN
-	IF enable AND (NOT PSE_Adj_CentrL.state.powerMissing) AND (NOT PSE_Adj_CentrM.state.powerMissing) AND (NOT PSE_Adj_CentrR.state.powerMissing) THEN
-		distep_PSE325_x3:= 10;
+IF xStartMoveTarget OR xStartMoveHome THEN
+	IF PSE_Adj_CentrL.state.powerMissing OR PSE_Adj_CentrM.state.powerMissing OR PSE_Adj_CentrR.state.powerMissing THEN
+		state.errPowerMissing:= TRUE;
+		distep_PSE325_x3:= 2000;
+	ELSIF NOT enable THEN
+		distep_PSE325_x3:= 2000;
 	ELSE
-		IF (iCntMoveJog < 3) THEN
-			state.runing:= TRUE;
-			distep_PSE325_x3:= 500;
-		ELSE
-			IF PSE_Adj_CentrL.state.powerMissing OR PSE_Adj_CentrM.state.powerMissing OR PSE_Adj_CentrR.state.powerMissing THEN
-				state.errPowerMissing:= TRUE;
-			END_IF
-			xStartMoveTarget:= FALSE;	
-			xStartMoveHome:= FALSE;
-			distep_PSE325_x3:= 2000;
-		END_IF
-	END_IF	
+		distep_PSE325_x3:= 10;
+	END_IF
 END_IF
 
 (* ################################################# *)
+// already in position? drives aligned?
 10:
 state.runing:= TRUE;
-IF state.onPosition AND xStartMoveTarget THEN
+IF (state.onPosition AND xStartMoveTarget) OR (state.onHomePosition AND xStartMoveHome) THEN
 	distep_PSE325_x3:= 1000;
-ELSIF state.onHomePosition AND xStartMoveHome THEN
-	distep_PSE325_x3:= 1000;
+ELSIF state.posDifference > param.maxDiff THEN
+	state.errDiff:= TRUE;
+	distep_PSE325_x3:= 2000;
 ELSE
 	distep_PSE325_x3:= 20;
 END_IF
 
 (* ################################################# *)
+// clear errors only of drives that have one (clr_Error restarts the drive configuration)
 20:
-TON_WaitForStartMove(IN:= FALSE, PT:= , Q=> , ET=> );
-IF (NOT TON_WaitForStartMove.Q) THEN
-	xStartCentrL:= FALSE;
-	xStartCentrM:= FALSE;
-	xStartCentrR:= FALSE;
-	PSE_Adj_CentrL.drive.clr_Error ();
-	PSE_Adj_CentrM.drive.clr_Error ();
-	PSE_Adj_CentrR.drive.clr_Error();
-	distep_PSE325_x3:= 30;	
-END_IF
+IF PSE_Adj_CentrL.state.error THEN	PSE_Adj_CentrL.drive.clr_Error();	END_IF
+IF PSE_Adj_CentrM.state.error THEN	PSE_Adj_CentrM.drive.clr_Error();	END_IF
+IF PSE_Adj_CentrR.state.error THEN	PSE_Adj_CentrR.drive.clr_Error();	END_IF
+xStartCentrL:= FALSE;
+xStartCentrM:= FALSE;
+xStartCentrR:= FALSE;
+TON_WaitForStartMove(IN:= FALSE);
+distep_PSE325_x3:= 30;
 
 (* ################################################# *)
+// start: command repeated only for drives that have not started yet (a drive may still be resetting / configuring)
 30:
-TON_WaitForStartMove(IN:= TRUE, PT:= T#5S, Q=> , ET=> );
-IF xStartMoveTarget THEN
-	PSE_Adj_CentrL.param.workPos:= param.targetPos;
-	PSE_Adj_CentrR.param.workPos:= param.targetPos;
-	PSE_Adj_CentrR.param.workPos:= param.targetPos;
-	PSE_Adj_CentrL.drive.moveWorkPostion ();
-	PSE_Adj_CentrM.drive.moveWorkPostion ();
-	PSE_Adj_CentrR.drive.moveWorkPostion();
+TON_WaitForStartMove(IN:= TRUE, PT:= T#5S);
+IF PSE_Adj_CentrL.state.moveActive THEN
+	xStartCentrL:= TRUE;
+ELSIF NOT xStartCentrL THEN
+	IF xStartMoveTarget THEN PSE_Adj_CentrL.drive.moveWorkPostion(); ELSE PSE_Adj_CentrL.drive.moveHomePosition(); END_IF
 END_IF
-IF xStartMoveHome THEN
-	PSE_Adj_CentrL.drive.moveHomePosition ();
-	PSE_Adj_CentrM.drive.moveHomePosition ();
-	PSE_Adj_CentrR.drive.moveHomePosition();
+IF PSE_Adj_CentrM.state.moveActive THEN
+	xStartCentrM:= TRUE;
+ELSIF NOT xStartCentrM THEN
+	IF xStartMoveTarget THEN PSE_Adj_CentrM.drive.moveWorkPostion(); ELSE PSE_Adj_CentrM.drive.moveHomePosition(); END_IF
 END_IF
-IF PSE_Adj_CentrL.state.moveActive THEN	xStartCentrL:= TRUE;	END_IF
-IF PSE_Adj_CentrM.state.moveActive THEN	xStartCentrM:= TRUE;	END_IF
-IF PSE_Adj_CentrR.state.moveActive THEN	xStartCentrR:= TRUE;	END_IF
+IF PSE_Adj_CentrR.state.moveActive THEN
+	xStartCentrR:= TRUE;
+ELSIF NOT xStartCentrR THEN
+	IF xStartMoveTarget THEN PSE_Adj_CentrR.drive.moveWorkPostion(); ELSE PSE_Adj_CentrR.drive.moveHomePosition(); END_IF
+END_IF
 
 IF xStartCentrL AND xStartCentrM AND xStartCentrR THEN
-	distep_PSE325_x3:= 40;
-ELSIF (state.posDifference > param.maxDiff) THEN
+	TON_WaitForStartMove(IN:= FALSE);
+	distep_PSE325_x3:= 50;
+ELSIF state.posDifference > param.maxDiff THEN
 	state.errDiff:= TRUE;
 	distep_PSE325_x3:= 2000;
 ELSIF TON_WaitForStartMove.Q THEN
-	IF (NOT xStartCentrL) THEN	state.errStartCentrL:= TRUE; END_IF
-	IF (NOT xStartCentrM) THEN	state.errStartCentrM:= TRUE; END_IF
-	IF (NOT xStartCentrR) THEN	state.errStartCentrR:= TRUE; END_IF
-	distep_PSE325_x3:= 2000;	
+	state.errCentrL:= NOT xStartCentrL;
+	state.errCentrM:= NOT xStartCentrM;
+	state.errCentrR:= NOT xStartCentrR;
+	distep_PSE325_x3:= 2000;
 END_IF
 
 (* ################################################# *)
-40:
-TON_WaitForStartMove(IN:= FALSE, PT:= , Q=> , ET=> );
-IF (NOT TON_WaitForStartMove.Q) THEN
-	distep_PSE325_x3:= 50;	
-END_IF
-
-(* ################################################# *)
+// moving: wait until all three have stopped
 50:
-TON_WaitForStartMove(IN:= TRUE, PT:= T#120S, Q=> , ET=> );
-
-IF xStartMoveTarget THEN
-	PSE_Adj_CentrL.param.workPos:= param.targetPos;
-	PSE_Adj_CentrR.param.workPos:= param.targetPos;
-	PSE_Adj_CentrR.param.workPos:= param.targetPos;
-END_IF
-
+TON_WaitForStartMove(IN:= TRUE, PT:= T#120S);
 IF (NOT PSE_Adj_CentrL.state.moveActive) AND (NOT PSE_Adj_CentrM.state.moveActive) AND (NOT PSE_Adj_CentrR.state.moveActive) THEN
 	distep_PSE325_x3:= 60;
-ELSIF (state.posDifference > param.maxDiff) THEN
+ELSIF state.posDifference > param.maxDiff THEN
 	state.errDiff:= TRUE;
 	distep_PSE325_x3:= 2000;
 ELSIF TON_WaitForStartMove.Q THEN
-	state.errStartCentrL:= TRUE;
-	state.errStartCentrM:= TRUE;
-	state.errStartCentrR:= TRUE;
-	distep_PSE325_x3:= 2000;	
+	state.errCentrL:= PSE_Adj_CentrL.state.moveActive;
+	state.errCentrM:= PSE_Adj_CentrM.state.moveActive;
+	state.errCentrR:= PSE_Adj_CentrR.state.moveActive;
+	distep_PSE325_x3:= 2000;
 END_IF
 
 (* ################################################# *)
+// check position
 60:
-IF state.onPosition AND xStartMoveTarget THEN
-	distep_PSE325_x3:= 1000;	
-ELSIF state.onHomePosition AND xStartMoveHome THEN
-	distep_PSE325_x3:= 1000;	
-ELSE
-	state.errStartCentrL:= TRUE;
-	state.errStartCentrM:= TRUE;
-	state.errStartCentrR:= TRUE;
-	distep_PSE325_x3:= 2000;	
-END_IF
-
-(* ################################################# *)
-(* ################################################# *)
-// Power missing
-500:
-PSE_Adj_CentrL.drive.clr_Error ();
-PSE_Adj_CentrM.drive.clr_Error ();
-PSE_Adj_CentrR.drive.clr_Error();
-clrError ();
-distep_PSE325_x3:= 510;	
-
-(* ################################################# *)
-510:
-clrError ();
-IF state.onPosition AND xStartMoveTarget THEN
-	distep_PSE325_x3:= 1000;	
-ELSIF state.onHomePosition AND xStartMoveHome THEN
+IF (state.onPosition AND xStartMoveTarget) OR (state.onHomePosition AND xStartMoveHome) THEN
 	distep_PSE325_x3:= 1000;
-ELSE 
-	distep_PSE325_x3:= 520;
+ELSE
+	state.errCentrL:= ABS(state.actualPosL_mm - rTargetPos) >= param.margin;
+	state.errCentrM:= ABS(state.actualPosM_mm - rTargetPos) >= param.margin;
+	state.errCentrR:= ABS(state.actualPosR_mm - rTargetPos) >= param.margin;
+	distep_PSE325_x3:= 2000;
 END_IF
 
-(* ################################################# *)
-520:
-clrError ();
-TON_JogMove(IN:= FALSE, PT:= , Q=> , ET=> );
-IF (NOT TON_JogMove.Q) THEN
-	distep_PSE325_x3:= 530;	
-END_IF
-
-(* ################################################# *)
-530:
-clrError ();
-PSE_Adj_CentrL.drive.clr_Error ();
-PSE_Adj_CentrM.drive.clr_Error ();
-PSE_Adj_CentrR.drive.clr_Error();
-xIntJog_Cww:= TRUE;
-TON_JogMove(IN:= TRUE, PT:= T#2S, Q=> , ET=> );
-IF TON_JogMove.Q THEN
-	xIntJog_Cww:= FALSE;
-	distep_PSE325_x3:= 540;		
-END_IF
-
-(* ################################################# *)
-540:
-clrError ();
-xIntJog_Cww:= FALSE;
-iCntMoveJog:= iCntMoveJog + 1;
-distep_PSE325_x3:= 550;	
-
-(* ################################################# *)
-550:
-distep_PSE325_x3:= 0;
-
-(* ################################################# *)
 (* ################################################# *)
 1000:
 state.runing:= FALSE;
 state.done:= TRUE;
 xStartMoveTarget:= FALSE;
 xStartMoveHome:= FALSE;
-xStartMoveChangeOver:= FALSE;
-xIntJog_Cw:= FALSE;
-xIntJog_Cww:= FALSE;
 distep_PSE325_x3:= 0;
 
 (* ################################################# *)
-(* ################################################# *)
+// error: stop the drives (stopMove does nothing on a drive that is not moving)
 2000:
+PSE_Adj_CentrL.drive.stopMove();
+PSE_Adj_CentrM.drive.stopMove();
+PSE_Adj_CentrR.drive.stopMove();
 state.runing:= FALSE;
 state.done:= FALSE;
 xStartMoveTarget:= FALSE;
-xStartMoveTarget:= FALSE;
 xStartMoveHome:= FALSE;
-xStartMoveChangeOver:= FALSE;
-xIntJog_Cw:= FALSE;
-xIntJog_Cww:= FALSE;
 distep_PSE325_x3:= 0;
 
-
 END_CASE
-
-(* ############################################################################################################# *)
-(* ############################################################################################################# *)

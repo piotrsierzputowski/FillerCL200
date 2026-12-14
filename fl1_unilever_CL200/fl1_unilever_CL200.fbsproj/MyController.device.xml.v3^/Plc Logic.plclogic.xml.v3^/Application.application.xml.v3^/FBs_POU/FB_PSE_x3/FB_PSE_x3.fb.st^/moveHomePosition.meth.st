@@ -17,6 +17,5 @@ VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
 state.done:= FALSE;
-xStartMoveChangeOver	:= FALSE;
-xStartMoveTarget		:= FALSE;
-xStartMoveHome			:= TRUE;
+xStartMoveTarget:= FALSE;
+xStartMoveHome:= TRUE;

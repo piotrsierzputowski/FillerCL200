@@ -18,9 +18,4 @@ END_VAR
 __IMPLEMENTATION__
 state.runing:= FALSE;
 state.done:= FALSE;
-xIntJog_Cw:= FALSE;
-xIntJog_Cww:= FALSE;
-iCntMoveJog:= 0;
-PSE_Adj_CentrL.drive.clr_Error();
-PSE_Adj_CentrR.drive.clr_Error();
-clrError ();
+clrError();

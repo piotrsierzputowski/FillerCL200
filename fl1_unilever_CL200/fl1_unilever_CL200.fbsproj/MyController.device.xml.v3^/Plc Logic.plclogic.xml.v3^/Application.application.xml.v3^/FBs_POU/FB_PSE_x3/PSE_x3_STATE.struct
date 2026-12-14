@@ -16,7 +16,6 @@ STRUCT
 	runing			: BOOL;
 	done			: BOOL;
 	
-	actPos			: WORD;
 	actPosL			: WORD;
 	actPosM			: WORD;
 	actPosR			: WORD;
@@ -37,12 +36,9 @@ STRUCT
 	distep			: DINT;
 	
 	err				: BOOL;
-	errCentrL		: BOOL;
+	errCentrL		: BOOL;	// L: not started / move timeout / not in position
 	errCentrM		: BOOL;
 	errCentrR		: BOOL;
-	errStartCentrL	: BOOL;
-	errStartCentrM	: BOOL;
-	errStartCentrR	: BOOL;
 	errPowerMissing	: BOOL;
 	errDiff			: BOOL;
 	

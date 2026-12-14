@@ -16,12 +16,12 @@ METHOD clrError
 VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
-PSE_Adj_CentrL.drive.clr_Error ();
-PSE_Adj_CentrM.drive.clr_Error ();
-PSE_Adj_CentrR.drive.clr_Error ();
-state.errStartCentrL:= FALSE;
-state.errStartCentrM:= FALSE;
-state.errStartCentrR:= FALSE;
+// clear errors only of drives that have one (clr_Error restarts the drive configuration)
+IF PSE_Adj_CentrL.state.error THEN	PSE_Adj_CentrL.drive.clr_Error();	END_IF
+IF PSE_Adj_CentrM.state.error THEN	PSE_Adj_CentrM.drive.clr_Error();	END_IF
+IF PSE_Adj_CentrR.state.error THEN	PSE_Adj_CentrR.drive.clr_Error();	END_IF
+state.errCentrL:= FALSE;
+state.errCentrM:= FALSE;
+state.errCentrR:= FALSE;
 state.errDiff:= FALSE;
 state.errPowerMissing:= FALSE;
-
