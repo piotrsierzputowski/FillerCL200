@@ -15,10 +15,10 @@ __DECLARATION__
 PROGRAM MB_REFRESH_Tank
 VAR
 	R_TRIG_StartKeyPress: R_TRIG;
-	g_DINT_CzasCyklu_StepN_Act: DINT;
-	g_WORD_CzasCyklu_StepN_Act: WORD;
-	g_DINT_CzasCyklu_StepALL_Act: DINT;
-	g_WORD_CzasCyklu_StepALL_Act: WORD;
+	g_DINT_CycleTime_StepN_Act: DINT;
+	g_WORD_CycleTime_StepN_Act: WORD;
+	g_DINT_CycleTime_StepALL_Act: DINT;
+	g_WORD_CycleTime_StepALL_Act: WORD;
 	CIP_Flush	: BOOL;
 END_VAR
 __IMPLEMENTATION__
@@ -41,23 +41,23 @@ xMB_DrainValveBuffertank_O := machine.tankEmptying.state.drain;
 
 
 (* ###################################################################################################################### *)
-xTank_MB_PRACA:= xTank_Zn_PRACA;
+xTank_MB_RUN:= xTank_Flag_RUN;
 (* ###################################################################################################################### *)
 (* START / STOP *)
 IF xTank_MBStr_START OR g_b_StartTankWithMFill THEN
 	g_b_StartTankWithMFill:= FALSE;
-	xTank_Zn_PRACA:= TRUE;
+	xTank_Flag_RUN:= TRUE;
 	xTank_MBStr_START:= FALSE;
 	xMB_TankVolumeMin_EndCycleMode:= FALSE;
 	xMB_TankAirpressureFeedingWaterpump_MaxTime:= FALSE;
-	xZn_MaxTime_Pump_STOP:= FALSE;
+	xFlag_MaxTime_Pump_STOP:= FALSE;
 	
 	IF machine.config.factorySim THEN
 		machine.vJ1_collectorDrainValve.fastStart ();
 		machine.vJ2_collectorDrainValve.fastStart ();
 	END_IF
 	
-	xTank_Zn_MANUAL:= FALSE;
+	xTank_Flag_MANUAL:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
 	
@@ -66,14 +66,14 @@ END_IF
 
 
 IF xTank_MBStr_STOP OR xStopTank THEN
-	xTank_Zn_PRACA:= FALSE;
+	xTank_Flag_RUN:= FALSE;
 	xStopTank:=FALSE;
 	xTANK_Send_MFILL_TankMinLevel:= FALSE;
 	xMB_TankVolumeMin_EndCycleMode:= FALSE;
 	xTank_MBStr_STOP:= FALSE;
 	xMB_TankAirpressureFeedingWaterpump_MaxTime:= FALSE;
-	xZn_MaxTime_Pump_STOP:= FALSE;
-	xTank_Zn_MANUAL:= FALSE;
+	xFlag_MaxTime_Pump_STOP:= FALSE;
+	xTank_Flag_MANUAL:= FALSE;
 	
 	machine.vJ1_collectorDrainValve.fastStop ();
 	machine.vJ2_collectorDrainValve.fastStop ();
@@ -89,7 +89,7 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* Przekroczony czas pracy pompy membranowej *)
-xMB_TankAirpressureFeedingWaterpump_MaxTimeS:= xZn_MaxTime_Pump_STOP;
+xMB_TankAirpressureFeedingWaterpump_MaxTimeS:= xFlag_MaxTime_Pump_STOP;
 
 IF xTank_MBStr_Clr_MaxTimePump THEN
 	xTank_MBStr_Clr_MaxTimePump:= FALSE;
@@ -192,13 +192,13 @@ wMB_Act_NrCycleStep:= wMB_Act_CycleStep;
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-g_DINT_CzasCyklu_StepN_Act:= TIME_TO_DINT (g_TIME_CzasCyklu_StepN_Act);
-g_WORD_CzasCyklu_StepN_Act:= DINT_TO_WORD (g_DINT_CzasCyklu_StepN_Act/1000);
-wMB_TimeToEndActCycle:= g_WORD_CzasCyklu_StepN_Act;
+g_DINT_CycleTime_StepN_Act:= TIME_TO_DINT (g_TIME_CycleTime_StepN_Act);
+g_WORD_CycleTime_StepN_Act:= DINT_TO_WORD (g_DINT_CycleTime_StepN_Act/1000);
+wMB_TimeToEndActCycle:= g_WORD_CycleTime_StepN_Act;
 
-g_DINT_CzasCyklu_StepALL_Act:= TIME_TO_DINT (g_TIME_CzasCyklu_StepAll_Act);
-g_WORD_CzasCyklu_StepALL_Act:= DINT_TO_WORD (g_DINT_CzasCyklu_StepALL_Act/1000);
-wMB_TimeToEndALLCycle:= g_WORD_CzasCyklu_StepALL_Act;
+g_DINT_CycleTime_StepALL_Act:= TIME_TO_DINT (g_TIME_CycleTime_StepAll_Act);
+g_WORD_CycleTime_StepALL_Act:= DINT_TO_WORD (g_DINT_CycleTime_StepALL_Act/1000);
+wMB_TimeToEndALLCycle:= g_WORD_CycleTime_StepALL_Act;
 
 
 

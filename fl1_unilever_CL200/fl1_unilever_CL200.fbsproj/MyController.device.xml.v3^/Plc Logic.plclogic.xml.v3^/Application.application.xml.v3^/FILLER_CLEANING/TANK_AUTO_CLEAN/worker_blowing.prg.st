@@ -23,7 +23,7 @@ xMBRun_BlowingAutoClean		:= wMBRun_Cleaning.4;
 xMBStop_BlowingAutoClean	:= wMBStop_Cleaning.4;
 
 IF xMBRun_BlowingAutoClean THEN
-	IF (NOT xTank_Zn_PRACA) AND NOT(xMB_AutoCleaning) THEN
+	IF (NOT xTank_Flag_RUN) AND NOT(xMB_AutoCleaning) THEN
 		xMB_BlowingAutoClean:= TRUE;
 	END_IF
 	xMBRun_BlowingAutoClean:= FALSE;

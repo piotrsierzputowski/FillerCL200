@@ -80,7 +80,7 @@ worker_stacklight ();
 
 (* ############################################################################################################## *)
 machine.state.emergencyDelayed		:= xMB_PWR OR machine.config.safetySim;
-machine.state.globalAlarm			:= xMBErr_AWARIA OR xTank_MBErr_AWARIA;
+machine.state.globalAlarm			:= xMBErr_FAULT OR xTank_MBErr_FAULT;
 machine.state.alarmStopNextMachine	:= xMBErr_BadPosPaxFeeder OR xMBErr_AxisPaxFeeder OR xMMErr_OverloadPaxFeeder OR xMBErr_OutSensPaxFeeder;
 machine.state.ready					:= machine.state.initializationStatus;
 

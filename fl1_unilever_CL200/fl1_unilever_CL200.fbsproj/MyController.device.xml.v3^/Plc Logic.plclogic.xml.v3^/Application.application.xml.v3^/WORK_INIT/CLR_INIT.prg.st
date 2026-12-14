@@ -27,9 +27,9 @@ xMB_INIT_Stop			:= FALSE;
 xMBRun_INIT				:= FALSE;
 
 
-xMBStop_Odp				:= FALSE;
-xMB_Odp_Stop			:= FALSE;
-xMB_Odp_Start			:= FALSE;
+xMBStop_Vent				:= FALSE;
+xMB_Vent_Stop			:= FALSE;
+xMB_Vent_Start			:= FALSE;
 
 machine.state.initializationStatus:= FALSE;
 machine.state.manualMode:= FALSE;

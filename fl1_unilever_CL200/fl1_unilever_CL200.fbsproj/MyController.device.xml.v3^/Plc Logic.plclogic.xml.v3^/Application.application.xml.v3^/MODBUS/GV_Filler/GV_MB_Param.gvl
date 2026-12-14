@@ -24,7 +24,7 @@ xMBPar_ExtStart_EN			: BOOL;		(* Start zewnetrzny aktywny/ nie aktywny *)
 xMBPar_CycleMode			: BOOL;		(* Sterowanie cyklem  -  Przycisk / AUTO *)
 
 xMBPar_Pump					: BOOL;		(* Sterowanie pompa - normal/  takt *)
-xMBPar_ZamWyl				: BOOL;		(* Sterowanie grzybkami wylewek -  zamk/ otwarte po zadozowaniu *)
+xMBPar_CloseNozzles				: BOOL;		(* Sterowanie grzybkami wylewek -  zamk/ otwarte po zadozowaniu *)
 xMBPar_PumpInit				: BOOL;		(* Inicjalizacja pompy   odpowietrzanie / zadozowanie *)
 
 xMBParam_NozzleSynchro		: BOOL;	(* Synchronizacja wylewek z plynem *)	
@@ -51,19 +51,19 @@ wMB_NozzleMaxPos 				AT %MW111 : WORD;
 wMB_NozzleSpeed_Down			AT %MW112 : WORD;
 wMB_NozzleSpeedMainDose2		AT %MW113 : WORD;
 wMB_NozzleSpeed_Up				AT %MW114 : WORD;
-wMB_SepWE_Start					AT %MW116 : WORD;
+wMB_SepIn_Start					AT %MW116 : WORD;
 wMB_TRN_Speed_SLOW 				AT %MW117 : WORD;
 wMB_TRN_Speed_FAST 				AT %MW118 : WORD;
-wMB_Czas_kolejki_MFILL_ON 		AT %MW119 : WORD;
-wMB_Czas_kolejki_MFILL_OFF		AT %MW120 : WORD;
-wMB_Czas_przep_MFILL_ON 		AT %MW121 : WORD;
-wMB_Czas_przep_MFILL_OFF		AT %MW122 : WORD;
+wMB_QueueTime_MFILL_ON 		AT %MW119 : WORD;
+wMB_QueueTime_MFILL_OFF		AT %MW120 : WORD;
+wMB_GapTime_MFILL_ON 		AT %MW121 : WORD;
+wMB_GapTime_MFILL_OFF		AT %MW122 : WORD;
 wMB_OilFlush_Volume				AT %MW123 : WORD;
 (*
 g_W_Wyl_Acc 								AT %MW124 : WORD;
 g_W_Wyl_Dcc 								AT %MW125 : WORD;
 *)	
-wMB_OpoznienieStartuCentr		AT %MW124 : WORD;
+wMB_CentringStartDelay		AT %MW124 : WORD;
 
 (* ###################################################################### *)
 wMB_Viscosity					AT %MW125 : WORD;
@@ -84,23 +84,23 @@ wMB_HoldOilFlushTime				AT %MW129 : WORD;
 (* ###################################################################### *)
 wMBPar_Options1		AT		%MW149:	WORD;	// 40150: capper, external pump, centring device, pump type, overflow
 
-xMB_Zakr_ON							(*AT  %MX149.0*) : BOOL;
-xMB_ExtPompa_ON						(*AT  %MX149.2*) : BOOL;
-xMB_Centrownik						(*AT  %MX149.7*) : BOOL;
-xMB_PompaStartStop					(*AT  %MX149.9*) : BOOL;
-xMB_TypPompy							(*AT  %MX149.11*) : BOOL;		(* 0- wirowa , 1- krzywkowa *)
-xMB_PrzelewCloseCycle				(*AT  %MX149.12*) : BOOL;
+xMB_Capper_ON							(*AT  %MX149.0*) : BOOL;
+xMB_ExtPump_ON						(*AT  %MX149.2*) : BOOL;
+xMB_CentringDevice						(*AT  %MX149.7*) : BOOL;
+xMB_PumpStartStop					(*AT  %MX149.9*) : BOOL;
+xMB_PumpType							(*AT  %MX149.11*) : BOOL;		(* 0- wirowa , 1- krzywkowa *)
+xMB_OverflowCloseCycle				(*AT  %MX149.12*) : BOOL;
 
 wMB_NozzleSpeedMainDose1			AT %MW150 : WORD;
 wMB_NozzleMiddlePos1					AT %MW151 : WORD;
 
-wMB_OpPodnWylewek					AT %MW152 : WORD;
+wMB_DelayNozzleLift					AT %MW152 : WORD;
 
-g_TIME_OpPodnWylewek				:TIME;
+g_TIME_DelayNozzleLift				:TIME;
 
-wMB_OpStartuCykluSTM				AT	%MW153:	WORD;
-wMB_OpPodnWylewekPrzedCyklem		AT %MW155 : WORD;
-g_TIME_OpPodnWylewekPrzedCyklem				:TIME;
+wMB_DelayCycleStartSTM				AT	%MW153:	WORD;
+wMB_DelayNozzleLiftBeforeCycle		AT %MW155 : WORD;
+g_TIME_DelayNozzleLiftBeforeCycle				:TIME;
 wMB_RefillmaxTimeWork				AT %MW157 : WORD;
 
 
@@ -110,20 +110,20 @@ wMB_RefillmaxTimeWork				AT %MW157 : WORD;
 (* ###################################################################### *)
 (* ###################################################################### *)
 (* Kontrola opakowania w PAX'ie *)
-wMB_StartSepKontr						AT %MW165 : WORD;
-wMB_StopSepKontr						AT %MW166 : WORD;
+wMB_StartCheckSep						AT %MW165 : WORD;
+wMB_StopCheckSep						AT %MW166 : WORD;
 
-g_TIME_StartSepKontr				: TIME;
-g_TIME_StopSepKontr					: TIME;
-g_TIME_CzasWyjsciaSepKontr			: TIME;
+g_TIME_StartCheckSep				: TIME;
+g_TIME_StopCheckSep					: TIME;
+g_TIME_CheckSepOutTime			: TIME;
 
 (* ###################################################################### *)
 (* ###################################################################### *)
 wMBPar_Options2		AT		%MW169:		WORD;	// 40170: main valve start/stop, collector, DV external pump, vacuum, package blow
 
 xMBSt_FillerDemoMode					: BOOL;
-xMBPar_MainZawClose_StartStop_ON			(*AT %MX169.3*) : BOOL;
-xMBPar_KolektorPrawy						(*AT %MX169.4*) : BOOL;
+xMBPar_MainValveClose_StartStop_ON			(*AT %MX169.3*) : BOOL;
+xMBPar_CollectorRight						(*AT %MX169.4*) : BOOL;
 
 xMBPar_DV1_ExtPump_ON					(*AT %MX169.6*) : BOOL;
 xMBPar_DV2_ExtPump_ON					(*AT %MX169.7*) : BOOL;
@@ -135,20 +135,20 @@ xMBPar_PackageBlow_ON					(*AT %MX169.9*) : BOOL;
 (* ###################################################################### *)
 (* ODSYSANIE *)
 wMBPar_Options3		AT		%MW170:		WORD;	// 40171: suction, PAX check, external device, Burkert correction, cleaning by 8, dry run
-xMBPar_Odsysanie_ON				(*AT %MX170.1*) : BOOL;
-xMBPar_KontrOpakPAX				(*AT %MX170.2*) : BOOL;
+xMBPar_Suction_ON				(*AT %MX170.1*) : BOOL;
+xMBPar_CheckPackPAX				(*AT %MX170.2*) : BOOL;
 xMBPar_PumpCzPozMinMaxON		(*AT %MX170.3*) : BOOL;
 xMBPar_ExtDevice_Enable			(*AT %MX170.4*) : BOOL;
 xMBPar_BurkertCorrection_Enable		(*AT %MX170.5*) : BOOL;
 xMBPar_DosingWithOneNozzle		(*AT %MX170.7*) : BOOL;
 xMBPar_PRZYGRZEWANIE_1_ON			(*AT %MX170.8*) : BOOL;
 xMBPar_ZGRZEWANIE_1_ON				(*AT %MX170.9*) : BOOL;
-xMBPar_Suchobieg_Err				(*AT %MX170.10*) : BOOL;
-xMBPar_Suchobieg_Oddzielny		(*AT %MX170.11*) : BOOL;
+xMBPar_DryRun_Err				(*AT %MX170.10*) : BOOL;
+xMBPar_DryRun_Separate		(*AT %MX170.11*) : BOOL;
 (*xMBPar_Suchobieg_CzMin			AT %MX170.11 : BOOL;*)
-xMBPar_OvrStopZakr				(*AT %MX170.13*) : BOOL;
-xMBPar_KontrCentrClose			(*AT %MX170.14*) : BOOL;
-xMBPar_Suchobieg_ON				(*AT %MX170.15*) : BOOL;
+xMBPar_OvrStopCapper				(*AT %MX170.13*) : BOOL;
+xMBPar_CheckCentrClose			(*AT %MX170.14*) : BOOL;
+xMBPar_DryRun_ON				(*AT %MX170.15*) : BOOL;
 xMBPar_NozzleCleaningBy8			(*AT %MX170.6*)	: BOOL;
 
 
@@ -159,11 +159,11 @@ xMBPar_NozzleCleaningBy8			(*AT %MX170.6*)	: BOOL;
 (* ###################################################################### *)
 (* ###################################################################### *)
 
-wMB_CzasKontrSuchobieguON			AT %MW176 : WORD;
-wMB_CzasKontrSuchobieguOFF		AT %MW177 : WORD;
+wMB_DryRunCheckTimeON			AT %MW176 : WORD;
+wMB_DryRunCheckTimeOFF		AT %MW177 : WORD;
 
-g_TIME_CzasKontrSuchobieguON			:TIME;
-g_TIME_CzasKontrSuchobieguOFF			:TIME;
+g_TIME_DryRunCheckTimeON			:TIME;
+g_TIME_DryRunCheckTimeOFF			:TIME;
 
 
 (* ###################################################################### *)
@@ -214,15 +214,15 @@ wMB_Nozzle_Dcc_Down							AT %MW203 : WORD;
 
 (* ########################################################## *)
 
-wMB_CzasCzPozMinOFF			AT %MW204 : WORD;
-wMB_CzasCzPozMinON			AT %MW205 : WORD;
-wMB_CzasCzPozMaxOFF			AT %MW206 : WORD;
-wMB_CzasCzPozMaxON			AT %MW207 : WORD;
+wMB_LevelSensMinOFF			AT %MW204 : WORD;
+wMB_LevelSensMinON			AT %MW205 : WORD;
+wMB_LevelSensMaxOFF			AT %MW206 : WORD;
+wMB_LevelSensMaxON			AT %MW207 : WORD;
 
-g_TIME_CzasCzPozMinON			:TIME;
-g_TIME_CzasCzPozMinOFF			:TIME;
-g_TIME_CzasCzPozMaxON			:TIME;
-g_TIME_CzasCzPozMaxOFF			:TIME;
+g_TIME_LevelSensMinON			:TIME;
+g_TIME_LevelSensMinOFF			:TIME;
+g_TIME_LevelSensMaxON			:TIME;
+g_TIME_LevelSensMaxOFF			:TIME;
 
 (* ########################################################## *)
 
@@ -359,14 +359,14 @@ g_TIME_Sanitization_Time					:TIME;
 
 
 (* ########################################################## *)
-g_TIME_Czas_braku_Opk_Sep_WY_Nal   		:TIME;
-g_TIME_Max_Czas_Poz_Wyl  				:TIME;
+g_TIME_NoPackTime_SepOut_Filler   		:TIME;
+g_TIME_MaxTime_NozzlePos  				:TIME;
 timMaxTimeNozzleCycle 				:TIME;
-g_TIME_Start_Sep_WE						:TIME;
+g_TIME_Start_SepIn						:TIME;
 
 
-g_TIME_OpoznienieStartuCentr			:TIME;
-g_TIME_CzasOczekiwaniaNaStartDoz		:TIME;
+g_TIME_CentringStartDelay			:TIME;
+g_TIME_WaitForDosingStart		:TIME;
 
 
 

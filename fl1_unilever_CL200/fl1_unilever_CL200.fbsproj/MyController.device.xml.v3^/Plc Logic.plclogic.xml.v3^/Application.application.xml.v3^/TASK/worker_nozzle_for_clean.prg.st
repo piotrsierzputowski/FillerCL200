@@ -117,11 +117,11 @@ IF machine.nozzlePosCleaning.state.error THEN
 		IF (NOT xIn_NozzlePresent[31]) THEN xMBErr_Nozzle31_Extended:= TRUE;	END_IF
 		IF (NOT xIn_NozzlePresent[32]) THEN xMBErr_Nozzle32_Extended:= TRUE;	END_IF
 		IF xNozzleBarierOK THEN
-			xMBErr_Bariera:= TRUE;	
+			xMBErr_LightCurtain:= TRUE;	
 		END_IF
 	END_IF
 	IF machine.nozzlePosCleaning.state.err_Tray THEN
-		xMBErr_Rynienka:= TRUE;
+		xMBErr_DripTray:= TRUE;
 	END_IF
 	machine.nozzlePosCleaning.drive.clr_error ();	
 END_IF

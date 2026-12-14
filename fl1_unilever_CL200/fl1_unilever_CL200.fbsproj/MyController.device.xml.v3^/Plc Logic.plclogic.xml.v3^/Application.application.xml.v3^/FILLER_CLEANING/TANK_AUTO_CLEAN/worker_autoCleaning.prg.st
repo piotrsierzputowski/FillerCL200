@@ -97,13 +97,13 @@ CIP_Outputs.CIP_open_drain:=FALSE;
 
 IF xMB_AutoCleaning THEN
 	//??
-	xTank_Zn_PRACA:= FALSE;
+	xTank_Flag_RUN:= FALSE;
 	xTANK_Send_MFILL_TankMinLevel:= FALSE;
 	xMB_TankVolumeMin_EndCycleMode:= FALSE;
 	xTank_MBStr_STOP:= FALSE;
 	xMB_TankAirpressureFeedingWaterpump_MaxTime:= FALSE;
-	xZn_MaxTime_Pump_STOP:= FALSE;
-	xTank_Zn_MANUAL:= FALSE;
+	xFlag_MaxTime_Pump_STOP:= FALSE;
+	xTank_Flag_MANUAL:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
 	machine.vA_MainInletValve.faststop();

@@ -28,7 +28,7 @@ IF (wErr0_SET <>0) THEN
 		xMBErr_Ext_Err:= TRUE;	
 	END_IF
 	IF (wMBErr0 <> 0) THEN
-		xMBErr_AWARIA:= TRUE;
+		xMBErr_FAULT:= TRUE;
 		wMBErr0:= wMBErr0 OR ( 2#0000_0000_0000_0001);
 	END_IF
 	wErr0_SET:= 0;
@@ -39,7 +39,7 @@ END_IF
 IF (wErr1_SET <>0) THEN
 	wMBErr1:= wMBErr1 OR wErr1_SET;
 	IF (wMBErr1 <> 0) THEN		
-		xMBErr_AWARIA:= TRUE;
+		xMBErr_FAULT:= TRUE;
 		wMBErr0:= wMBErr0 OR ( 2#0000_0000_0000_0001);
 	END_IF
 	wErr1_SET:= 0;
@@ -50,7 +50,7 @@ END_IF
 IF (wErr2_SET <>0) THEN
 	wMBErr2:= wMBErr2 OR wErr2_SET;
 	IF (wMBErr2 <> 0) THEN
-		xMBErr_AWARIA:= TRUE;
+		xMBErr_FAULT:= TRUE;
 		wMBErr0:= wMBErr0 OR ( 2#0000_0000_0000_0001);
 	END_IF
 	wErr2_SET:= 0;
@@ -61,7 +61,7 @@ END_IF
 IF (wErr3_SET <>0) THEN
 	wMBErr3:= wMBErr3 OR wErr3_SET;
 	IF (wMBErr3 <> 0) THEN
-		xMBErr_AWARIA:= TRUE;
+		xMBErr_FAULT:= TRUE;
 		wMBErr0:= wMBErr0 OR ( 2#0000_0000_0000_0001);
 	END_IF
 	wErr3_SET:= 0;

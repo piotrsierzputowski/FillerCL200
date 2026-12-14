@@ -21,13 +21,13 @@ VAR_GLOBAL
 		
 (* ###################################################################### *)				
 (* ###################################################################### *)
-	xTank_Zn_MANUAL				: BOOL;
+	xTank_Flag_MANUAL				: BOOL;
 		
-	xTank_Zn_PRACA				: BOOL;
+	xTank_Flag_RUN				: BOOL;
 	
-	xZn_ProductFeedingBuffertank: BOOL;
+	xFlag_ProductFeedingBuffertank: BOOL;
 	
-	xZn_MaxTime_Pump_STOP		: BOOL;
+	xFlag_MaxTime_Pump_STOP		: BOOL;
 	xStopTank					: BOOL;
 	xPressureContinuousRelease 	: BOOL;
 	xNoSignalFromPressureSensor	: BOOL;
@@ -82,8 +82,8 @@ VAR_GLOBAL
 (* ###################################################################### *)
 (* ###################################################################### *)
 
-	g_TIME_CzasCyklu_StepAll_Act	: TIME;
-	g_TIME_CzasCyklu_StepN_Act		: TIME;
+	g_TIME_CycleTime_StepAll_Act	: TIME;
+	g_TIME_CycleTime_StepN_Act		: TIME;
 	
 (* ###################################################################### *)
 (* ###################################################################### *)	

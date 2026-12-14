@@ -23,7 +23,7 @@ xMBRun_ConnectionTankAutoClean	:= wMBRun_Cleaning.1;
 xMBStop_ConnectionTankAutoClean	:= wMBStop_Cleaning.1;
 
 IF xMBRun_ConnectionTankAutoClean THEN
-	IF NOT(xTank_Zn_PRACA) AND NOT(xMB_AutoCleaning) THEN
+	IF NOT(xTank_Flag_RUN) AND NOT(xMB_AutoCleaning) THEN
 		xMB_ConnectionTankAutoClean := TRUE;
 	END_IF
 	xMBRun_ConnectionTankAutoClean := FALSE;

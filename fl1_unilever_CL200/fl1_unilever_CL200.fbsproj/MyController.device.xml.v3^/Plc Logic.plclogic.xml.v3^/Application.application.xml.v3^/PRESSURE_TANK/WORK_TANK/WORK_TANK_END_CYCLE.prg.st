@@ -23,12 +23,12 @@ xMBRun_TankVolumeMin_EndCycleMode:= wMBRun_TankOptions.0;
 xMBStop_TankVolumeMin_EndCycleMode:= wMBStop_TankOptions.0;
 
 (* ##################################################################################### *)
-IF xMBRun_TankVolumeMin_EndCycleMode AND xTank_Zn_PRACA THEN
+IF xMBRun_TankVolumeMin_EndCycleMode AND xTank_Flag_RUN THEN
 	xMBRun_TankVolumeMin_EndCycleMode:= FALSE;
 	xMB_TankVolumeMin_EndCycleMode:= TRUE;
 	iCnt_MaxToStopProd:= WORD_TO_INT (g_W_MaxCycleToStop);
 	wMBRun_TankOptions.0 := FALSE;
-ELSIF xMBRun_TankVolumeMin_EndCycleMode  AND (NOT xTank_Zn_PRACA) THEN
+ELSIF xMBRun_TankVolumeMin_EndCycleMode  AND (NOT xTank_Flag_RUN) THEN
 	xMBRun_TankVolumeMin_EndCycleMode:= FALSE;
 	wMBRun_TankOptions.0 := FALSE;	
 END_IF

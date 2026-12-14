@@ -22,7 +22,7 @@ VAR
 	g_TIME_ActEndCycle: TIME;
 	TON_WaitForStopTrn: TON;
 	TON_WaitForEndDosingCycle: TON;
-	g_b_Zn_AWARIA_Occured: BOOL;
+	g_b_Flag_FAULT_Occured: BOOL;
 
 	timFinishCycle: TIME;
 
@@ -52,7 +52,7 @@ __IMPLEMENTATION__
 (* #################################################################################################################################################### *)
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-xZn_FLEX_WORK:= xOut_FlexStart OR xOut_FlexFastStart;
+xFlag_FLEX_WORK:= xOut_FlexStart OR xOut_FlexFastStart;
 
 (* ############################################################################################################## *)
 WORK_TST_DOZ ();
@@ -75,7 +75,7 @@ END_IF
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 (* ###################################### *)
-IF xMBErr_AWARIA  THEN
+IF xMBErr_FAULT  THEN
 	WORK_ERR();
 END_IF
 
@@ -101,7 +101,7 @@ distep_Work_ALL:= 100;
 100:
 (* Check filler is on ? *)
 IF xMBPar_FillerON  THEN
-	IF xMBPar_DosingON AND xMB_ExtPompa_ON THEN 
+	IF xMBPar_DosingON AND xMB_ExtPump_ON THEN 
 		machine.TankBuffer.drive.runWork ();
 		fillerMachine.dosingModule.drive.runModule ();
 	END_IF
@@ -226,7 +226,7 @@ machine.TankBuffer.drive.stop ();
 
 fillerMachine.dosingModule.drive.stop ();
 fillerMachine.dosingModule.drive.stopModule ();
-g_b_Zn_AWARIA_Occured:= FALSE;
+g_b_Flag_FAULT_Occured:= FALSE;
 distep_Work_ALL:= 610;
 
 (* ################################################ *)
@@ -274,7 +274,7 @@ machine.TankBuffer.drive.stop ();
 
 fillerMachine.dosingModule.drive.stop ();
 fillerMachine.dosingModule.drive.stopModule ();
-g_b_Zn_SuchoBiegDisable:= FALSE;
+g_b_Flag_DryRunDisable:= FALSE;
 WORK_ERR();
 WORK_RST_FIRST();
 distep_Work_ALL:= 2010;
@@ -297,7 +297,7 @@ END_IF
 machine.TankBuffer.drive.stop ();
 fillerMachine.dosingModule.drive.stop ();
 
-g_b_Zn_SuchoBiegDisable:= FALSE;
+g_b_Flag_DryRunDisable:= FALSE;
 (* Blad wylewek - dojazd na pozycje 0 nieudany  *)
 xMBErr_NozzleAxis:= TRUE;
 WORK_ERR();
@@ -311,7 +311,7 @@ distep_Work_ALL:= 2520;
 
 (* ################################################ *)
 2520:
-IF (NOT xMBErr_AWARIA) THEN
+IF (NOT xMBErr_FAULT) THEN
 	distep_Work_ALL:= 0;
 END_IF
 
@@ -326,7 +326,7 @@ machine.TankBuffer.drive.stop ();
 fillerMachine.dosingModule.drive.stop ();
 fillerMachine.dosingModule.drive.stopModule ();
 
-g_b_Zn_SuchoBiegDisable:= FALSE;
+g_b_Flag_DryRunDisable:= FALSE;
 WORK_ERR();
 IF (NOT machine.state.globalAlarm) THEN
 	distep_Work_ALL:= 0;

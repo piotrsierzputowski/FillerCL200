@@ -14,36 +14,36 @@ __METADATA__
 __DECLARATION__
 PROGRAM WORK_PUMP
 VAR
-	g_b_Zn_MediumLevelOK: BOOL;
+	g_b_Flag_MediumLevelOK: BOOL;
 
 	iTankStopRefill1		: INT;
 	iTankStopRefill2		: INT;
 END_VAR
 __IMPLEMENTATION__
 (* ######################################################################################################### *)
-xMBRun_Pompa_PAUZA	:= wMBRun_Manual.4;
-xMBRun_Pompa_PRACA	:= wMBRun_Manual.5;
-xMBStop_Pompa_PAUZA	:= wMBStop_Manual.4;
-xMBStop_Pompa_PRACA	:= wMBStop_Manual.5;
+xMBRun_Pump_PAUSE	:= wMBRun_Manual.4;
+xMBRun_Pump_RUN	:= wMBRun_Manual.5;
+xMBStop_Pump_PAUSE	:= wMBStop_Manual.4;
+xMBStop_Pump_RUN	:= wMBStop_Manual.5;
 
 (* ######################################################################################################### *)
-g_b_Zn_MediumLevelOK:=  machine.TankBuffer.state.tankLowLevel;
+g_b_Flag_MediumLevelOK:=  machine.TankBuffer.state.tankLowLevel;
 
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
-xMB_Pompa_PAUZA:= machine.TankBuffer.state.tankRunPause;
-xMB_Pompa_PRACA:= machine.TankBuffer.state.tankRunWork;
+xMB_Pump_PAUSE:= machine.TankBuffer.state.tankRunPause;
+xMB_Pump_RUN:= machine.TankBuffer.state.tankRunWork;
 
 (* ######################################################################################################### *)
-IF xMBRun_Pompa_PAUZA THEN
-	xMBRun_Pompa_PAUZA:= FALSE;
+IF xMBRun_Pump_PAUSE THEN
+	xMBRun_Pump_PAUSE:= FALSE;
 	machine.TankBuffer.drive.runPause ();
 	machine.tankVolume.drive.runWork ();
 	wMBRun_Manual.4 := FALSE;
 END_IF
 (* ###############################################*)
-IF xMBStop_Pompa_PAUZA THEN
-	xMBStop_Pompa_PAUZA:= FALSE;
+IF xMBStop_Pump_PAUSE THEN
+	xMBStop_Pump_PAUSE:= FALSE;
 	machine.TankBuffer.drive.stop ();
 	machine.tankVolume.drive.stopRefill ();
 	iTankStopRefill1:= iTankStopRefill1 + 1;
@@ -51,16 +51,16 @@ IF xMBStop_Pompa_PAUZA THEN
 END_IF
 
 (* ######################################################################################################### *)
-IF xMBRun_Pompa_PRACA THEN
-	xMBRun_Pompa_PRACA:= FALSE;
+IF xMBRun_Pump_RUN THEN
+	xMBRun_Pump_RUN:= FALSE;
 	machine.TankBuffer.drive.runWork ();
 	machine.tankVolume.drive.runWork ();
 	
 	wMBRun_Manual.5 := FALSE;
 END_IF
 (* ###############################################*)
-IF xMBStop_Pompa_PRACA THEN
-	xMBStop_Pompa_PRACA:= FALSE;
+IF xMBStop_Pump_RUN THEN
+	xMBStop_Pump_RUN:= FALSE;
 	machine.TankBuffer.drive.stop ();
 	machine.tankVolume.drive.stopRefill ();
 	iTankStopRefill2:= iTankStopRefill2 + 1;

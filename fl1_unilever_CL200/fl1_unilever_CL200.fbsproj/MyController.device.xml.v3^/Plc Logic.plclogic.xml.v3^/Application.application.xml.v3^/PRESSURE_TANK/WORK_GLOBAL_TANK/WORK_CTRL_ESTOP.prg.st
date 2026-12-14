@@ -34,7 +34,7 @@ END_IF
 
 (* ################################################# *)
 20:
-xTank_Zn_PRACA:= FALSE;
+xTank_Flag_RUN:= FALSE;
 VALVE_OFF ();
 xMB_TankPressure_OFF:= TRUE;
 machine.tankPressure.drive.stop ();
@@ -43,7 +43,7 @@ distep_Tank_WorkCtrlPWR:= 30;
 
 (* ################################################# *)
 30:
-IF (NOT xTank_MBErr_AWARIA) AND  machine.safetyStatus.fillerRDY THEN
+IF (NOT xTank_MBErr_FAULT) AND  machine.safetyStatus.fillerRDY THEN
 	distep_Tank_WorkCtrlPWR:= 0;
 END_IF
 

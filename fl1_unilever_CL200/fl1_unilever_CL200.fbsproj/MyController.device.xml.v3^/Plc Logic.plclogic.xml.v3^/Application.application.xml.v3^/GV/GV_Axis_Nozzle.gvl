@@ -54,8 +54,8 @@ rDCC_Down_Nozzle		: REAL:=6000;
 
 (* ############################################################ *)
 rNozzle_PosMin			: REAL;
-rNozzle_PosPosr1		: REAL;
-rNozzle_PosPosr2		: REAL;
+rNozzle_PosMid1		: REAL;
+rNozzle_PosMid2		: REAL;
 rNozzle_PosMax			: REAL;
 rNozzle_PosStartDosing	: REAL;
 

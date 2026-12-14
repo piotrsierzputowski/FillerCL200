@@ -17,33 +17,33 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
-xMBRun_CENTR_Poz_Ocz		:= FALSE;
-xMBStop_CENTR_Poz_Ocz	:= FALSE;
-xMB_CENTR_Poz_Ocz		:= FALSE;
+xMBRun_CENTR_Pos_Wait		:= FALSE;
+xMBStop_CENTR_Pos_Wait	:= FALSE;
+xMB_CENTR_Pos_Wait		:= FALSE;
 
-xMBRun_CENTR_Poz_Chw		:= FALSE;
-xMBStop_CENTR_Poz_Chw	:= FALSE;
-xMB_CENTR_Poz_Chw		:= FALSE;
+xMBRun_CENTR_Pos_Grip		:= FALSE;
+xMBStop_CENTR_Pos_Grip	:= FALSE;
+xMB_CENTR_Pos_Grip		:= FALSE;
 
 wMBRun_Disable:= wMBRun_Disable AND ( 2#1111_1111_0011_1111);
 wMBStop_Disable:= wMBStop_Disable AND ( 2#1111_1111_0011_1111);
 
 (* ################################################################################################################################ *)
-xMBRun_Wyl_Poz_Min		:= FALSE;
-xMBStop_Wyl_Poz_Min		:= FALSE;
-xMB_Wyl_Poz_Min			:= FALSE;
+xMBRun_Nozzle_Pos_Min		:= FALSE;
+xMBStop_Nozzle_Pos_Min		:= FALSE;
+xMB_Nozzle_Pos_Min			:= FALSE;
 
-xMBRun_Wyl_Poz_Posr1		:= FALSE;
-xMBStop_Wyl_Poz_Posr1	:= FALSE;
-xMB_Wyl_Poz_Posr1		:= FALSE;
+xMBRun_Nozzle_Pos_Mid1		:= FALSE;
+xMBStop_Nozzle_Pos_Mid1	:= FALSE;
+xMB_Nozzle_Pos_Mid1		:= FALSE;
 
-xMBRun_Wyl_Poz_Posr2		:= FALSE;
-xMBStop_Wyl_Poz_Posr2	:= FALSE;
-xMB_Wyl_Poz_Posr2		:= FALSE;
+xMBRun_Nozzle_Pos_Mid2		:= FALSE;
+xMBStop_Nozzle_Pos_Mid2	:= FALSE;
+xMB_Nozzle_Pos_Mid2		:= FALSE;
 
 xMBRun_Wyl_Poz_Max		:= FALSE;
 xMBStop_Wyl_Poz_Max		:= FALSE;
-xMB_Wyl_Poz_Max			:= FALSE;
+xMB_Nozzle_Pos_Max			:= FALSE;
 
 xNozzle_Man_Cw				:= FALSE;
 xNozzle_Man_Ccw				:= FALSE;

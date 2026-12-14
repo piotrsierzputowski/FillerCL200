@@ -15,7 +15,7 @@ __DECLARATION__
 PROGRAM worker_flow_mfill
 VAR
 	xQueCondition: BOOL;
-	g_b_InA_KARTONIARKA_PRACA: BOOL;
+	g_b_InA_CARTONER_RUN: BOOL;
 	
 END_VAR
 __IMPLEMENTATION__
@@ -23,21 +23,21 @@ __IMPLEMENTATION__
 (* ############################################################################################################## *)
 (* Kolejka opakowan *)
 (* ############################################################################################################## *)
-xMB_Kolejka:= g_b_Zn_KOL_MFILL;
+xMB_Queue:= g_b_Flag_COLL_MFILL;
 (* ########################################################################################## *)
 xQueCondition:= xIn_InputPaxSensor AND xIn_PaxSensor;
 
 machine.fillerQue (
 	sensor:= xQueCondition AND (machine.state.active OR machine.state.transparentMode), 
-	rTimeOn:= (WORD_TO_REAL (wMB_Czas_kolejki_MFILL_ON) / 10) * 2 , 
+	rTimeOn:= (WORD_TO_REAL (wMB_QueueTime_MFILL_ON) / 10) * 2 , 
 	rTimeOff:= 0.1, 
-	out=> g_b_Zn_KOL_MFILL);
+	out=> g_b_Flag_COLL_MFILL);
 	
 	
 machine.fillerShortQue (
 	sensor:= xIn_InputPaxSensor AND (machine.state.active OR machine.state.transparentMode), 
-	rTimeOn:= (WORD_TO_REAL (wMB_Czas_kolejki_MFILL_ON) / 10) / 2, 
-	rTimeOff:= (WORD_TO_REAL (wMB_Czas_kolejki_MFILL_OFF) / 10) / 2, 
+	rTimeOn:= (WORD_TO_REAL (wMB_QueueTime_MFILL_ON) / 10) / 2, 
+	rTimeOff:= (WORD_TO_REAL (wMB_QueueTime_MFILL_OFF) / 10) / 2, 
 	out=> );
 	
 	
@@ -46,13 +46,13 @@ machine.fillerShortQue (
 (* ############################################################################################################## *)	
 (* Przepelnienie dozownika *)
 (* ############################################################################################################## *)
-xMB_Ovr_Nal:= g_b_Zn_OVR_MFILL;
+xMB_Ovr_Nal:= g_b_Flag_OVR_MFILL;
 (* ########################################################################################## *)
 machine.fillerOvr (
 	sensor:= xIn_OvrSensor, 
-	rTimeOn:= WORD_TO_REAL(wMB_Czas_przep_MFILL_ON) / 10, 
-	rTimeOff:= WORD_TO_REAL(wMB_Czas_przep_MFILL_OFF) / 10, 
-	out=> g_b_Zn_OVR_MFILL);
+	rTimeOn:= WORD_TO_REAL(wMB_GapTime_MFILL_ON) / 10, 
+	rTimeOff:= WORD_TO_REAL(wMB_GapTime_MFILL_OFF) / 10, 
+	out=> g_b_Flag_OVR_MFILL);
 
 	
 (* ########################################################################################## *)	
@@ -61,17 +61,17 @@ machine.fillerOvr (
 (* ################################################################################################################## *)
 (* Urzadzenie zewnetrzne *)
 (* ################################################################################################################## *)
-xMB_KartoniarkaWork:= g_b_Zn_EXT_DEVICE_WORK;
+xMB_KartoniarkaWork:= g_b_Flag_EXT_DEVICE_WORK;
 (* ################################################################################################################## *)
 
 IF (NOT xMBPar_ExtDevice_Enable) THEN
-	g_b_Zn_EXT_DEVICE_WORK:= TRUE;	
+	g_b_Flag_EXT_DEVICE_WORK:= TRUE;	
 ELSE
 	machine.fillerOutDevice (
-		sensor:= g_b_InA_KARTONIARKA_PRACA, 
+		sensor:= g_b_InA_CARTONER_RUN, 
 		rTimeOn:= 0.05, 
 		rTimeOff:= 0.1, 
-		out=> g_b_Zn_EXT_DEVICE_WORK);
+		out=> g_b_Flag_EXT_DEVICE_WORK);
 END_IF
 
 

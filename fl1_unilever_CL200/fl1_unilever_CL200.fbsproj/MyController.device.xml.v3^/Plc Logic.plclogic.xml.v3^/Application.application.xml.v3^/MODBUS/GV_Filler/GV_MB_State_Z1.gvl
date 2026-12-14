@@ -17,7 +17,7 @@ VAR_GLOBAL
 (* MODBUS *)
 (* ######################################################################################### *)
 	wMB_StateZx1		AT 		%MW500:WORD;	// 40501: capper Zx state 1
-	xMB_PRACA_Zx				 	 	(*AT  %MX500.0*) : BOOL;
+	xMB_RUN_Zx				 	 	(*AT  %MX500.0*) : BOOL;
 	xMB_InitDrives_Zx				(*AT  %MX500.1*) : BOOL; 	(* Inicjalizacja Axisow *)
 	xMB_START_Zx				 	 	(*AT  %MX500.2*) : BOOL;   	(* 1-wcisniety ,  0-niewcisniety *)
 	xMB_MFill_Active_Zx				(*AT  %MX500.3*) : BOOL; 	(* 1 - Auto,  0- MANUAL *)
@@ -27,11 +27,11 @@ VAR_GLOBAL
 	xMB_Ovr_Z12_OPAK				 	(*AT  %MX500.7*) : BOOL;  	(* Przepelnienie - zakrecarka Z34 *)
 	xMB_Wait_Z12						(*AT  %MX500.8*) : BOOL; 	(* Oczekiwanie na opakowania Z12 *)
 	xMB_Wait_Z34						(*AT  %MX500.9*) : BOOL; 	(* Oczekiwanie na opakowania Z34 *)
-	xMB_Que_Opak_Z12					(*AT  %MX500.10*) : BOOL;	(* Kolejka opakowan Z12 *)
-	xMB_Que_Opak_Z34					(*AT  %MX500.11*) : BOOL;	(* Kolejka opakowan Z34 *)
-	xMB_Oczk_na_Nakr_Z1				(*AT  %MX500.12*) : BOOL;	(* Oczekiwanie na nakretke Z1*)
+	xMB_Que_Pack_Z12					(*AT  %MX500.10*) : BOOL;	(* Kolejka opakowan Z12 *)
+	xMB_Que_Pack_Z34					(*AT  %MX500.11*) : BOOL;	(* Kolejka opakowan Z34 *)
+	xMB_WaitForCap_Z1				(*AT  %MX500.12*) : BOOL;	(* Oczekiwanie na nakretke Z1*)
 	xMB_Que_Nak_Z2					(*AT  %MX500.13*) : BOOL;	(* Kolejka nakretek Z2 *)
-	xMB_Que_Nakr_Sort_Down			(*AT  %MX500.14*) : BOOL;	(* Kolejka nakretek - sortownik  - czujnik dolny *)
+	xMB_Que_Cap_Sorter_Down			(*AT  %MX500.14*) : BOOL;	(* Kolejka nakretek - sortownik  - czujnik dolny *)
 	xMB_Que_Nak_Sort_Up				(*AT  %MX500.15*) : BOOL;	(* Kolejka nakretek - sortownik  - czujnik gorny *)
 
 (* ######################################################################################### *)
@@ -48,7 +48,7 @@ VAR_GLOBAL
 	xMB_Rdy_Z2						(*AT  %MX501.9*) : BOOL; 	(* Z2 - Gotowa *)
 	xMB_Rdy_Z3						(*AT  %MX501.10*) : BOOL; 	(* Z3 - Gotowa *)
 	xMB_Rdy_Z4						(*AT  %MX501.11*) : BOOL; 	(* Z4 - Gotowa *)
-	xMB_Low_Nakr_Sort_Kosz			(*AT  %MX501.12*) : BOOL; 	(* Z1 - Malo zakretek *)
+	xMB_Low_Cap_Sorter_Bin			(*AT  %MX501.12*) : BOOL; 	(* Z1 - Malo zakretek *)
 
 	xMB_Low_Z2						(*AT  %MX501.13*) : BOOL; 	(* Z2 - Malo zakretek *)
 	xMB_Low_Z3						(*AT  %MX501.14*) : BOOL; 	(* Z3 - Malo zakretek *)

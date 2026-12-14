@@ -25,7 +25,7 @@ IF (wErr0_CLR <>0) THEN
 	IF (wErr0_CLR.4) THEN		xMBErr_PumpPositioning:= FALSE;			wErr0_CLR:= wErr0_CLR AND ( 2#1111_1111_1110_1111);	END_IF
 	IF (wErr0_CLR.5) THEN		xMBErr_ExternalPump:= FALSE;			wErr0_CLR:= wErr0_CLR AND ( 2#1111_1111_1101_1111);	END_IF
 	IF (wErr0_CLR.6) THEN		xMBErr_TampTime:= FALSE;				wErr0_CLR:= wErr0_CLR AND ( 2#1111_1111_1011_1111);	END_IF
-	IF (wErr0_CLR.7) THEN		xMBErr_Bariera:= FALSE;					wErr0_CLR:= wErr0_CLR AND ( 2#1111_1111_0111_1111);	END_IF
+	IF (wErr0_CLR.7) THEN		xMBErr_LightCurtain:= FALSE;					wErr0_CLR:= wErr0_CLR AND ( 2#1111_1111_0111_1111);	END_IF
 	IF (wErr0_CLR.8) THEN		xMBErr_FillerDoor:= FALSE;				wErr0_CLR:= wErr0_CLR AND ( 2#1111_1110_1111_1111);	END_IF
 	IF (wErr0_CLR.9) THEN		xMBErr_TankFL1_AirPressure:= FALSE;		wErr0_CLR:= wErr0_CLR AND ( 2#1111_1101_1111_1111);	END_IF
 	IF (wErr0_CLR.10) THEN		xMBErr_AirPressure:= FALSE;				wErr0_CLR:= wErr0_CLR AND ( 2#1111_1011_1111_1111);	END_IF
@@ -41,18 +41,18 @@ END_IF
 (* ######################################################################################################### *)
 IF (wErr1_CLR <>0) THEN
 	IF (wErr1_CLR.0) THEN		xMBErr_Fal_Trn:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1111_1110);	END_IF
-	IF (wErr1_CLR.1) THEN		xMBErr_Rynienka:= FALSE;		wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1111_1101);	END_IF
+	IF (wErr1_CLR.1) THEN		xMBErr_DripTray:= FALSE;		wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1111_1101);	END_IF
 	IF (wErr1_CLR.2) THEN		xMBErr_TankOverfill:= FALSE;		wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1111_1011);	END_IF
 	IF (wErr1_CLR.3) THEN		xMBErr_ModDoz_NOT_Rdy:= FALSE;	wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1111_0111);	END_IF
 	IF (wErr1_CLR.4) THEN		xMBErr_ModDoz_Err:= FALSE;				wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1110_1111);	END_IF
 	IF (wErr1_CLR.5) THEN		xMBErr_PozCentr:= FALSE;				wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1101_1111);	END_IF
 	IF (wErr1_CLR.6) THEN		xMBErr_Centr:= FALSE;					wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1011_1111);	END_IF
-	IF (wErr1_CLR.7) THEN		xMBErr_KolCentrWyl:= FALSE;				wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_0111_1111);	END_IF
-	IF (wErr1_CLR.8) THEN		xMBErr_KolCentrWyl_Pos:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1111_1110_1111_1111);	END_IF
-	IF (wErr1_CLR.9) THEN		xMBErr_Brak_Plynu:= FALSE;				wErr1_CLR:= wErr1_CLR AND ( 2#1111_1101_1111_1111);	END_IF
-	IF (wErr1_CLR.10) THEN		xMBErr_CyklDoz:= FALSE;					wErr1_CLR:= wErr1_CLR AND ( 2#1111_1011_1111_1111);	END_IF
+	IF (wErr1_CLR.7) THEN		xMBErr_CollCentrNozzle:= FALSE;				wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_0111_1111);	END_IF
+	IF (wErr1_CLR.8) THEN		xMBErr_CollCentrNozzle_Pos:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1111_1110_1111_1111);	END_IF
+	IF (wErr1_CLR.9) THEN		xMBErr_NoLiquid:= FALSE;				wErr1_CLR:= wErr1_CLR AND ( 2#1111_1101_1111_1111);	END_IF
+	IF (wErr1_CLR.10) THEN		xMBErr_DosingCycle:= FALSE;					wErr1_CLR:= wErr1_CLR AND ( 2#1111_1011_1111_1111);	END_IF
 	IF (wErr1_CLR.11) THEN		xMBErr_RozlaniePlynu:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1111_0111_1111_1111);	END_IF
-	IF (wErr1_CLR.12) THEN		xMBErr_CentrBariera:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1110_1111_1111_1111);	END_IF
+	IF (wErr1_CLR.12) THEN		xMBErr_CentrLightCurtain:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1110_1111_1111_1111);	END_IF
 	IF (wErr1_CLR.13) THEN		xMBErr_MainAirValveFault:= FALSE;		wErr1_CLR:= wErr1_CLR AND ( 2#1101_1111_1111_1111);	END_IF
 	IF (wErr1_CLR.14) THEN		xMBErr_TankFL1AirValveFault:= FALSE;	wErr1_CLR:= wErr1_CLR AND ( 2#1011_1111_1111_1111);	END_IF
 	IF (wErr1_CLR.15) THEN		xMBErr_TankFL2AirValveFault:= FALSE;	wErr1_CLR:= wErr1_CLR AND ( 2#0111_1111_1111_1111);	END_IF
@@ -72,7 +72,7 @@ IF (wErr2_CLR <>0) THEN
 	IF (wErr2_CLR.6) THEN	xMBErr_RotatorTimeoutError:= FALSE;				wErr2_CLR:= wErr2_CLR AND ( 2#1111_1111_1011_1111);	END_IF
 	IF (wErr2_CLR.7) THEN	xMBErr_RotatorTorqueError:= FALSE;				wErr2_CLR:= wErr2_CLR AND ( 2#1111_1111_0111_1111);	END_IF
 	IF (wErr2_CLR.8) THEN	xMBErr_NoCommCPU:=FALSE;						wErr2_CLR:= wErr2_CLR AND ( 2#1111_1110_1111_1111);	END_IF
-	IF (wErr2_CLR.9) THEN	xMBErr_Brak_Plynu_AutoClean:= FALSE;			wErr2_CLR:= wErr2_CLR AND ( 2#1111_1101_1111_1111);	END_IF
+	IF (wErr2_CLR.9) THEN	xMBErr_NoLiquid_AutoClean:= FALSE;			wErr2_CLR:= wErr2_CLR AND ( 2#1111_1101_1111_1111);	END_IF
 	IF (wErr2_CLR.10) THEN	xMBErr_PaxApproachSensor:= FALSE;				wErr2_CLR:= wErr2_CLR AND ( 2#1111_1011_1111_1111);	END_IF
 	IF (wErr2_CLR.11) THEN	xMBErr_pseFillerCentr_L:= FALSE;				wErr2_CLR:= wErr2_CLR AND ( 2#1111_0111_1111_1111);	END_IF
 	IF (wErr2_CLR.12) THEN	xMBErr_pseFillerCentr_M:= FALSE;				wErr2_CLR:= wErr2_CLR AND ( 2#1110_1111_1111_1111);	END_IF

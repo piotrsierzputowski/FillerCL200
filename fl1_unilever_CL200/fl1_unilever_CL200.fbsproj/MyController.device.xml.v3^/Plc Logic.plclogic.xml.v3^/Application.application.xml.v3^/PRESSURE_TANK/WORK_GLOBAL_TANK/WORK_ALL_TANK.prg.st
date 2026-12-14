@@ -32,15 +32,15 @@ __IMPLEMENTATION__
 CASE distep_Tank_Work_ALL OF
 (* ################################################# *)	
 0:
-IF xTank_Zn_PRACA  OR xTank_Zn_MANUAL THEN
+IF xTank_Flag_RUN  OR xTank_Flag_MANUAL THEN
 	distep_Tank_Work_ALL:= 10;
 END_IF
 
 (* ################################################# *)	
 10:
-IF (NOT xTank_Zn_PRACA) AND (NOT xTank_Zn_MANUAL) THEN
+IF (NOT xTank_Flag_RUN) AND (NOT xTank_Flag_MANUAL) THEN
 	distep_Tank_Work_ALL:= 1000;
-ELSIF xMBErr_AWARIA THEN
+ELSIF xMBErr_FAULT THEN
 	distep_Tank_Work_ALL:= 2000;
 END_IF
 
@@ -52,7 +52,7 @@ distep_Tank_Work_ALL:= 1010;
 
 (* ################################################# *)	
 1010:
-IF (NOT xTank_Zn_PRACA) AND (NOT xTank_MBErr_AWARIA) AND (NOT xTank_Zn_MANUAL) THEN
+IF (NOT xTank_Flag_RUN) AND (NOT xTank_MBErr_FAULT) AND (NOT xTank_Flag_MANUAL) THEN
 	distep_Tank_Work_ALL:= 0;
 END_IF
 
@@ -64,7 +64,7 @@ distep_Tank_Work_ALL:= 2010;
 
 (* ################################################# *)	
 2010:
-IF (NOT xTank_Zn_PRACA) AND (NOT xTank_MBErr_AWARIA) AND (NOT xTank_Zn_MANUAL) THEN
+IF (NOT xTank_Flag_RUN) AND (NOT xTank_MBErr_FAULT) AND (NOT xTank_Flag_MANUAL) THEN
 	distep_Tank_Work_ALL:= 0;
 END_IF
 	

@@ -35,10 +35,10 @@ xOut_RunPermissive	:= (machine.tankVolume.state.outProductFeeding AND machine.vA
 						CIP_Outputs.CIP_Ready;
 (* ###################################################################################################################### *)
 (* COUNT TIME PPHASE ALL *)
-g_b_Opak_Tank_OK:= (((NOT xTANK_Send_MFILL_TankMinLevel) OR g_b_EndProdState) AND xTank_Zn_PRACA) OR 
+g_b_Pack_Tank_OK:= (((NOT xTANK_Send_MFILL_TankMinLevel) OR g_b_EndProdState) AND xTank_Flag_RUN) OR 
 						(NOT xMBPar_FillerON) OR (NOT xMBPar_DosingON);
 
-g_b_Opak_Tank_OK:= TRUE;
+g_b_Pack_Tank_OK:= TRUE;
 
 xZnPressureOutOfTolerance:= rPressureMeasureBuffertank_Bar < (rSetPointPressureMeasureBuffertank - rMB_PressureTolerance) OR  rPressureMeasureBuffertank_Bar > (rSetPointPressureMeasureBuffertank + rMB_PressureTolerance);
 (* ###################################################################################################################### *)
@@ -48,11 +48,11 @@ CASE distep_WorkTankAuto OF
 (* ################################################# *)
 0:
 
-IF xTank_Zn_PRACA AND machine.safetyStatus.fillerRDY THEN
+IF xTank_Flag_RUN AND machine.safetyStatus.fillerRDY THEN
 	wMB_Act_CycleStep:= 0;
 	distep_WorkTankAuto:= 10;
-ELSIF xTank_Zn_PRACA AND (NOT machine.safetyStatus.fillerRDY) THEN
-	xTank_Zn_PRACA:= FALSE;
+ELSIF xTank_Flag_RUN AND (NOT machine.safetyStatus.fillerRDY) THEN
+	xTank_Flag_RUN:= FALSE;
 END_IF
 
 
@@ -93,7 +93,7 @@ distep_WorkTankAuto:= 30;
 
 (* ################################################# *)
 30:
-IF (NOT xTank_Zn_PRACA) THEN
+IF (NOT xTank_Flag_RUN) THEN
 	distep_WorkTankAuto:= 0;	
 END_IF
 
@@ -148,7 +148,7 @@ distep_WorkTankAuto:= 200;
 
 (* ################################################# *)
 200:
-IF xTank_Zn_PRACA THEN
+IF xTank_Flag_RUN THEN
 	distep_WorkTankAuto:= 210;
 ELSE
 	distep_WorkTankAuto:= 8000;
@@ -174,7 +174,7 @@ IF machine.tankVolume.state.tankLowLevel THEN
 	machine.tankPressure.drive.start();
 distep_WorkTankAuto:= 230;
 END_IF
-IF (NOT xTank_Zn_PRACA) THEN
+IF (NOT xTank_Flag_RUN) THEN
 	distep_WorkTankAuto:= 240;
 END_IF
 
@@ -185,13 +185,13 @@ IF machine.tankVolume.state.tankLowLevel THEN
 		machine.tankPressure.drive.start();
 	END_IF	
 END_IF
-IF xTank_Zn_PRACA AND (NOT  machine.tankVolume.state.running) THEN
+IF xTank_Flag_RUN AND (NOT  machine.tankVolume.state.running) THEN
 	machine.tankVolume.drive.runWork ();
 END_IF
 
-IF (NOT xTank_Zn_PRACA) THEN
+IF (NOT xTank_Flag_RUN) THEN
 	distep_WorkTankAuto:= 240;
-ELSIF xMBErr_AWARIA THEN
+ELSIF xMBErr_FAULT THEN
 	distep_WorkTankAuto:= 240;
 ELSIF (NOT machine.safetyStatus.fillerRDY) THEN
 	distep_WorkTankAuto:= 240;
@@ -378,7 +378,7 @@ distep_WorkTankAuto:= 2100;
 
 (* ################################################# *)
 2100:
-IF xTank_Zn_PRACA THEN
+IF xTank_Flag_RUN THEN
 	distep_WorkTankAuto:= 2110;
 ELSE
 	distep_WorkTankAuto:= 8000;
@@ -397,9 +397,9 @@ distep_WorkTankAuto:= 2130;
 
 (* ################################################# *)
 2130:
-IF (NOT xTank_Zn_PRACA) THEN
+IF (NOT xTank_Flag_RUN) THEN
 	distep_WorkTankAuto:= 2140;
-ELSIF xMBErr_AWARIA THEN
+ELSIF xMBErr_FAULT THEN
 	distep_WorkTankAuto:= 2140;
 END_IF
 
@@ -445,12 +445,12 @@ xMB_ConfirmStepWindow:= FALSE;
 CALC_TIME_TO_END.START:= FALSE;
 CALC_TIME_TO_END_ALL.START:= FALSE;
 VALVE_OFF ();
-xTank_Zn_PRACA:= FALSE;
+xTank_Flag_RUN:= FALSE;
 distep_WorkTankAuto:= 8010;
 
 (* ################################################# *)
 8010:
-IF (NOT xTank_Zn_PRACA) AND (NOT xMBErr_AWARIA) THEN
+IF (NOT xTank_Flag_RUN) AND (NOT xMBErr_FAULT) THEN
 	distep_WorkTankAuto:= 0;
 END_IF
 

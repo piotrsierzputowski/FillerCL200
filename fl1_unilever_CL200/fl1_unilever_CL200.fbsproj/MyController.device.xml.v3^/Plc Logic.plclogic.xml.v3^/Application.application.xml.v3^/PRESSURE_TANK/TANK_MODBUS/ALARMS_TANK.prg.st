@@ -57,11 +57,11 @@ IF (g_W_Tank_MBErr4 <> 0) THEN	xOn_Err4:= TRUE;	ELSE	xOn_Err4:= FALSE;	END_IF
 (* Error   *)
 IF xOn_Err0 OR xOn_Err1 OR xOn_Err2 OR xOn_Err3 OR xOn_Err4 THEN
 	g_W_Tank_MBErr0:= g_W_Tank_MBErr0 OR 16#0001;
-	xTank_MBErr_AWARIA:= TRUE;
+	xTank_MBErr_FAULT:= TRUE;
 END_IF 
 IF (NOT xOn_Err0) AND (NOT xOn_Err1) AND (NOT xOn_Err2) AND (NOT xOn_Err3) AND (NOT xOn_Err4) THEN
 	g_W_Tank_MBErr0:= g_W_Tank_MBErr0 AND 16#0000;
-	xTank_MBErr_AWARIA:= FALSE;
+	xTank_MBErr_FAULT:= FALSE;
 END_IF
 
 (* ######################################################################################################### *)

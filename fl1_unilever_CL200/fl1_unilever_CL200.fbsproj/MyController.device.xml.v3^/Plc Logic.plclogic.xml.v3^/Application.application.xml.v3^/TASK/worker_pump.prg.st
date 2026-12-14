@@ -51,11 +51,11 @@ xOut_PumpInput:= machine.inputValve.state.out;
 
 (* ############################################################################################################## *)
 machine.pumpDryControl.param.pumpSafety:= FALSE;
-machine.pumpDryControl.param.pumpError:= xMBPar_Suchobieg_Err;
-machine.pumpDryControl.param.tDrySensorCleanON	:= WORD_TO_REAL (wMB_CzasKontrSuchobieguOFF) / 10;
-machine.pumpDryControl.param.tDrySensorCleanOFF	:= WORD_TO_REAL (wMB_CzasKontrSuchobieguON) / 10;
-machine.pumpDryControl.param.tDrySensorWorkON	:= WORD_TO_REAL (wMB_CzasKontrSuchobieguOFF) / 10;
-machine.pumpDryControl.param.tDrySensorWorkOFF	:= WORD_TO_REAL (wMB_CzasKontrSuchobieguON) / 10;
+machine.pumpDryControl.param.pumpError:= xMBPar_DryRun_Err;
+machine.pumpDryControl.param.tDrySensorCleanON	:= WORD_TO_REAL (wMB_DryRunCheckTimeOFF) / 10;
+machine.pumpDryControl.param.tDrySensorCleanOFF	:= WORD_TO_REAL (wMB_DryRunCheckTimeON) / 10;
+machine.pumpDryControl.param.tDrySensorWorkON	:= WORD_TO_REAL (wMB_DryRunCheckTimeOFF) / 10;
+machine.pumpDryControl.param.tDrySensorWorkOFF	:= WORD_TO_REAL (wMB_DryRunCheckTimeON) / 10;
 
 xIn_DrySensor:= TRUE;
 
@@ -70,21 +70,21 @@ machine.pumpDryControl.drive (
 	state=> machine.pumpDryControl.state);
 
 IF machine.pumpDryControl.state.errNoLiguid THEN
-	xMBErr_Brak_Plynu:= TRUE;
+	xMBErr_NoLiquid:= TRUE;
 	machine.pumpDryControl.drive.clearErr ();		
 END_IF
 	
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 (* TankBuffer *)
-machine.TankBuffer.param.extPumpON		:= xMB_ExtPompa_ON;
+machine.TankBuffer.param.extPumpON		:= xMB_ExtPump_ON;
 machine.TankBuffer.param.maxTimeWork	:= wMB_MaxTimeExtPumpWork;
 machine.TankBuffer.param.workMode		:= xMBPar_PumpCzPozMinMaxON;
 
-machine.TankBuffer.param.timSensDownON	:= wMB_CzasCzPozMinON;
-machine.TankBuffer.param.timSensDownOFF	:= wMB_CzasCzPozMinOFF;
-machine.TankBuffer.param.timSensUpON	:= wMB_CzasCzPozMaxON;
-machine.TankBuffer.param.timSensUpOFF	:= wMB_CzasCzPozMaxOFF;
+machine.TankBuffer.param.timSensDownON	:= wMB_LevelSensMinON;
+machine.TankBuffer.param.timSensDownOFF	:= wMB_LevelSensMinOFF;
+machine.TankBuffer.param.timSensUpON	:= wMB_LevelSensMaxON;
+machine.TankBuffer.param.timSensUpOFF	:= wMB_LevelSensMaxOFF;
 machine.TankBuffer.param.timSensLowON	:= 150;
 machine.TankBuffer.param.timSensLowOFF	:= 150;
 machine.TankBuffer.param.timSensOvrON	:= 10;
@@ -116,7 +116,7 @@ machine.TankBuffer.drive(
 	xOvrSensor:= TRUE, 
 	xValveOpenSens:= xIn_ExtPumpValveOpen, 
 	xValveCloseSens:= TRUE, 
-	xError:= xMBErr_AWARIA, 
+	xError:= xMBErr_FAULT, 
 	param:= machine.TankBuffer.param, 
 	state=> machine.TankBuffer.state);
 

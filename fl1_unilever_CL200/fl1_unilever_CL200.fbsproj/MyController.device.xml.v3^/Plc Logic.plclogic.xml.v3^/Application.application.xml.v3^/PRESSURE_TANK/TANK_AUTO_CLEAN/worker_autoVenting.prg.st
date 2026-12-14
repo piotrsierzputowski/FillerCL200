@@ -123,7 +123,7 @@ distep_AutoVenting:= 20;
 
 (* ################################################# *)
 20:
-IF xTank_Zn_PRACA THEN
+IF xTank_Flag_RUN THEN
 	xStopTank:= TRUE;	
 END_IF
 IF (wPressureMeasureBuffertank_Bar >= 10) AND (NOT xMB_TankPressure_OFF) THEN

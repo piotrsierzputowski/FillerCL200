@@ -45,7 +45,7 @@ wMB_IN1.5:= FALSE;
 wMB_IN1.6:= FALSE;
 wMB_IN1.7:= xIn_CentrCloseSensor;
 
-wMB_IN1.15:= xMB_EZ_Sil_WbWieczk1;
+wMB_IN1.15:= xMB_EZ_Cyl_LidInsert1;
 
 
 (* ######################################################################################################### *)

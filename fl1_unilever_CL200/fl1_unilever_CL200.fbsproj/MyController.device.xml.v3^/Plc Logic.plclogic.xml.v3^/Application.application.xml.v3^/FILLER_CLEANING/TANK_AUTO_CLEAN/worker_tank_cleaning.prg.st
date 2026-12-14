@@ -24,7 +24,7 @@ xMBRun_PressureTankAutoClean	:= wMBRun_Cleaning.2;
 xMBStop_PressureTankAutoClean	:= wMBStop_Cleaning.2;
 
 IF xMBRun_PressureTankAutoClean THEN
-	IF (NOT xTank_Zn_PRACA) AND NOT(xMB_AutoCleaning) THEN
+	IF (NOT xTank_Flag_RUN) AND NOT(xMB_AutoCleaning) THEN
 		xMB_PressureTankAutoClean:= TRUE;
 	END_IF
 	xMBRun_PressureTankAutoClean:= FALSE;

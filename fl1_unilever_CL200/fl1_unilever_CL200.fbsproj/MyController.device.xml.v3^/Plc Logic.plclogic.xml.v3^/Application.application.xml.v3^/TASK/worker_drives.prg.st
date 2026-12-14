@@ -72,12 +72,12 @@ machine.tray(
 (* ############################################################################################################## *)
 (* Center *)
 machine.center.param.initActive		:= FALSE;
-machine.center.param.timStart		:= WORD_TO_REAL (wMB_OpoznienieStartuCentr) /100;
+machine.center.param.timStart		:= WORD_TO_REAL (wMB_CentringStartDelay) /100;
 machine.center.param.timStop		:= 0.0;
 machine.center.param.speed			:= 0.0;
 machine.center.param.maxTimeIn		:= 3.0;
 machine.center.param.maxTimeOut		:= 3.0;
-machine.center.param.ctrl			:= xMBPar_KontrCentrClose;
+machine.center.param.ctrl			:= xMBPar_CheckCentrClose;
 machine.center.sens.disable			:= FALSE;
 machine.center.sens.in				:= FALSE;
 

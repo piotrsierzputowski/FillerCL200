@@ -97,7 +97,7 @@ machine.tankVolume.param.zeroLevel				:= INT_TO_REAL(iTankZeroLevel);
 machine.tankVolume.param.setPressure			:= rSetPointPressureMeasureBuffertank;
 machine.tankVolume.param.setPressureHistHigh	:= rVolumeMeasureBuffertank_Hist_Low; 
 machine.tankVolume.param.setPressureHistLow		:= rVolumeMeasureBuffertank_Hist_High;
-machine.tankVolume.param.extPump				:= xMB_ExtPompa_ON;
+machine.tankVolume.param.extPump				:= xMB_ExtPump_ON;
 
 machine.tankVolume.param.delayPumpOn			:= 1.0;
 machine.tankVolume.param.delayValveOff			:= 1.0;
@@ -107,7 +107,7 @@ machine.tankVolume.drive(
 	volumeMeasureBuffertank:= rVolumeMeasureBuffertank_L,
 	pressureMeasureBuffertank:= rPressureMeasureBuffertank_Bar, 
 	xEndCycleMode:= xMB_TankVolumeMin_EndCycleMode, 
-	xAlarm:= xMBErr_AWARIA OR xTank_MBErr_AWARIA,
+	xAlarm:= xMBErr_FAULT OR xTank_MBErr_FAULT,
 	param:= machine.tankVolume.param,
 	prodFeeding:= machine.vA_MainInletValve,
 	sprayball:= machine.vH_sprayBollsValve, 
@@ -141,7 +141,7 @@ END_IF
 machine.tankEmptying.drive(
 	volumeMeasureBuffertank:= rVolumeMeasureBuffertank_L,
 	rSetPressure:= WORD_TO_REAL (wMB_EmptyingPointPressureMeasureBuffertank)/100,
-	xAlarm:= xMBErr_AWARIA OR xTank_MBErr_AWARIA,
+	xAlarm:= xMBErr_FAULT OR xTank_MBErr_FAULT,
 	iNrNozzlesInMachine:=machine.config.iNozzleNumbers, 
 	draingValveOpen:= CIP_DrainValveOpen,
 	param:= machine.tankEmptying.param, 
@@ -194,7 +194,7 @@ machine.connectionCleaning.drive.StageEnd:=NOT CIP_BypassCleaning_stage;
 machine.connectionCleaning.drive(
 	volumeMeasureBuffertank:= rVolumeMeasureBuffertank_L, 
 	rSetPressure:= WORD_TO_REAL (wMB_EmptyingPointPressureMeasureBuffertank)/100,
-	xAlarm:= xMBErr_AWARIA OR xTank_MBErr_AWARIA,
+	xAlarm:= xMBErr_FAULT OR xTank_MBErr_FAULT,
 	iNrNozzlesInMachine:=machine.config.iNozzleNumbers,
 	param:= machine.connectionCleaning.param, 
 	vA_MainInletValve:= machine.vA_MainInletValve,
@@ -238,7 +238,7 @@ machine.tankCleaning.drive.StageEnd:=NOT CIP_TankCleaning_stage;
 machine.tankCleaning.drive(
 	volumeMeasureBuffertank:= rVolumeMeasureBuffertank_L, 
 	rSetPressure:= WORD_TO_REAL (wMB_EmptyingPointPressureMeasureBuffertank)/100,
-	xAlarm:= xMBErr_AWARIA OR xTank_MBErr_AWARIA,
+	xAlarm:= xMBErr_FAULT OR xTank_MBErr_FAULT,
 	iNrNozzlesInMachine:=machine.config.iNozzleNumbers,
 	param:= machine.tankCleaning.param, 
 	vA_MainInletValve:= machine.vA_MainInletValve,
@@ -287,7 +287,7 @@ machine.nozzlesCleaning.drive.StageEnd:=NOT CIP_NozzlesCleaning_stage;
 machine.nozzlesCleaning.drive(
 	volumeMeasureBuffertank:= rVolumeMeasureBuffertank_L, 
 	rSetPressure:= WORD_TO_REAL (wMB_EmptyingPointPressureMeasureBuffertank)/100,
-	xAlarm:= xMBErr_AWARIA OR xTank_MBErr_AWARIA,
+	xAlarm:= xMBErr_FAULT OR xTank_MBErr_FAULT,
 	iNrNozzlesInMachine:=machine.config.iNozzleNumbers,
 	param:= machine.nozzlesCleaning.param, 
 	vA_MainInletValve:= machine.vA_MainInletValve,
@@ -343,7 +343,7 @@ END_IF
 machine.nozzlesBlowing.drive(
 	volumeMeasureBuffertank:= rVolumeMeasureBuffertank_L, 
 	rSetPressure:= WORD_TO_REAL (wMB_BlowingPointPressureMeasureBuffertank)/100,
-	xAlarm:= xMBErr_AWARIA OR xTank_MBErr_AWARIA,
+	xAlarm:= xMBErr_FAULT OR xTank_MBErr_FAULT,
 	iNrNozzlesInMachine:=machine.config.iNozzleNumbers,
 	param:= machine.nozzlesBlowing.param, 
 	vA_MainInletValve:= machine.vA_MainInletValve,

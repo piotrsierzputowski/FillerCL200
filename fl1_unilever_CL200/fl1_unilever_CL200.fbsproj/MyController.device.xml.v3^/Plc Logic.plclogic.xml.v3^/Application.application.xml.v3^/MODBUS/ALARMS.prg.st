@@ -55,7 +55,7 @@ IF (wMBErr9 <> 0) THEN					xOn_Err9:= TRUE;	ELSE	xOn_Err9:= FALSE;	END_IF
 IF xOn_Err0 OR xOn_Err1 OR xOn_Err2 OR xOn_Err3 OR xOn_Err4 OR
 	xOn_Err5 OR xOn_Err6 OR xOn_Err7 OR xOn_Err8 OR xOn_Err9 OR xOn_Err10 THEN
 	wMBErr0:= wMBErr0 OR 16#0001;
-	xMBErr_AWARIA:= TRUE;
+	xMBErr_FAULT:= TRUE;
 END_IF
 
 (* ######################################################################################################### *)
@@ -68,7 +68,7 @@ END_IF
 IF (NOT xOn_Err0) AND (NOT xOn_Err1) AND (NOT xOn_Err2) AND (NOT xOn_Err3) AND (NOT xOn_Err4) AND 
 	(NOT xOn_Err5) AND (NOT xOn_Err6) AND (NOT xOn_Err7) AND (NOT xOn_Err8) AND (NOT xOn_Err9) AND (NOT xOn_Err10) THEN
 	wMBErr0:= wMBErr0 AND 16#0000;
-	xMBErr_AWARIA:= FALSE;
+	xMBErr_FAULT:= FALSE;
 END_IF
 
 (* ######################################################################################################### *)

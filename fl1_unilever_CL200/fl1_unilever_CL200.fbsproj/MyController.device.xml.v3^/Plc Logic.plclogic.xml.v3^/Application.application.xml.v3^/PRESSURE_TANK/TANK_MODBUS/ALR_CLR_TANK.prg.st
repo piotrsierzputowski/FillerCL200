@@ -23,9 +23,9 @@ __IMPLEMENTATION__
 IF (g_W_Tank_Err0_CLR <>0) THEN
 	IF (g_W_Tank_Err0_CLR.1) THEN		xTank_MBErr_PLC:= FALSE;								g_W_Tank_Err0_CLR:= g_W_Tank_Err0_CLR AND ( 2#1111_1111_1111_1101);		END_IF
 	IF (g_W_Tank_Err0_CLR.2) THEN		xTank_MBErr_TempOvr:= FALSE;							g_W_Tank_Err0_CLR:= g_W_Tank_Err0_CLR AND ( 2#1111_1111_1111_1011);		END_IF
-	IF (g_W_Tank_Err0_CLR.3) THEN		xTank_MBErr_CzasGrzania:= FALSE;						g_W_Tank_Err0_CLR:= g_W_Tank_Err0_CLR AND ( 2#1111_1111_1111_0111);		END_IF
-	IF (g_W_Tank_Err0_CLR.4) THEN		xTank_MBErr_CzasCyklu:= FALSE;							g_W_Tank_Err0_CLR:= g_W_Tank_Err0_CLR AND ( 2#1111_1111_1110_1111);		END_IF
-	IF (g_W_Tank_Err0_CLR.5) THEN		xTank_MBErr_ZbiornikFull:= FALSE;						g_W_Tank_Err0_CLR:= g_W_Tank_Err0_CLR AND ( 2#1111_1111_1101_1111);		END_IF
+	IF (g_W_Tank_Err0_CLR.3) THEN		xTank_MBErr_HeatingTime:= FALSE;						g_W_Tank_Err0_CLR:= g_W_Tank_Err0_CLR AND ( 2#1111_1111_1111_0111);		END_IF
+	IF (g_W_Tank_Err0_CLR.4) THEN		xTank_MBErr_CycleTime:= FALSE;							g_W_Tank_Err0_CLR:= g_W_Tank_Err0_CLR AND ( 2#1111_1111_1110_1111);		END_IF
+	IF (g_W_Tank_Err0_CLR.5) THEN		xTank_MBErr_TankFull:= FALSE;						g_W_Tank_Err0_CLR:= g_W_Tank_Err0_CLR AND ( 2#1111_1111_1101_1111);		END_IF
 	IF (g_W_Tank_Err0_CLR.6) THEN		xTank_MBErr_PressureNoStering:= FALSE;					g_W_Tank_Err0_CLR:= g_W_Tank_Err0_CLR AND ( 2#1111_1111_1011_1111);		END_IF
 	IF (g_W_Tank_Err0_CLR.7) THEN		xTank_MBErr_TimeOut_AirpressurePump:= FALSE;			g_W_Tank_Err0_CLR:= g_W_Tank_Err0_CLR AND ( 2#1111_1111_0111_1111);		END_IF
 	IF (g_W_Tank_Err0_CLR.8) THEN		xTank_MBErr_LeakDetectioMinorPumpAL25MG06:= FALSE;		g_W_Tank_Err0_CLR:= g_W_Tank_Err0_CLR AND ( 2#1111_1110_1111_1111);		END_IF

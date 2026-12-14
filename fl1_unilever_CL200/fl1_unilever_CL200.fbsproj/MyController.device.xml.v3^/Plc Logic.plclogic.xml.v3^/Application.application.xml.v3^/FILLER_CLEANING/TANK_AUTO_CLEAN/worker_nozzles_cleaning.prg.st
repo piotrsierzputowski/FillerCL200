@@ -23,7 +23,7 @@ xMBRun_NozzlesAutoClean		:= wMBRun_Cleaning.3;
 xMBStop_NozzlesAutoClean	:= wMBStop_Cleaning.3;
 
 IF xMBRun_NozzlesAutoClean THEN
-	IF (NOT xTank_Zn_PRACA) AND NOT(xMB_AutoCleaning) THEN
+	IF (NOT xTank_Flag_RUN) AND NOT(xMB_AutoCleaning) THEN
 		xMB_NozzlesAutoClean:= TRUE;
 	END_IF
 	xMBRun_NozzlesAutoClean:= FALSE;
