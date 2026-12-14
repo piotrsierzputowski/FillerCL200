@@ -18,10 +18,10 @@ END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-machine.param.cleaning_param.tankEmpting_timeDrainingByNozzle					:= WORD_TO_REAL(wMB_TankClean_EmptyingNozzleTime);
-machine.param.cleaning_param.tankEmpting_timeDrainingByDrain					:= 30.0;
-machine.param.cleaning_param.tankEmpting_timeAfterEmptying						:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
-machine.param.cleaning_param.tankEmpting_tankEmptyLevel							:= INT_TO_REAL(iTankZeroLevel);
+machine.param.cleaning_param.tankEmptying_timeDrainingByNozzle					:= WORD_TO_REAL(wMB_TankClean_EmptyingNozzleTime);
+machine.param.cleaning_param.tankEmptying_timeDrainingByDrain					:= 30.0;
+machine.param.cleaning_param.tankEmptying_timeAfterEmptying						:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
+machine.param.cleaning_param.tankEmptying_tankEmptyLevel							:= INT_TO_REAL(iTankZeroLevel);
 
 machine.param.cleaning_param.connectionCleaning_timeAfterEmptying				:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
 machine.param.cleaning_param.connectionCleaning_setTankLvlMax					:= wMB_SetPointMAX_CLEAN_VolumeMeasureBuffertank/10;

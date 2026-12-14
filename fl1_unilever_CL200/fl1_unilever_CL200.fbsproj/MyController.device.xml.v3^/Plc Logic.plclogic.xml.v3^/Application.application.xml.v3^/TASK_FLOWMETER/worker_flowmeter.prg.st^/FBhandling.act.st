@@ -42,11 +42,11 @@ FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	
 	fillerMachine.nozzleDosing[idxNozzle].param.initialDose				:= rInitialDose;
 	fillerMachine.nozzleDosing[idxNozzle].param.mainDose				:= rMainDose;
-	fillerMachine.nozzleDosing[idxNozzle].param.nozzleCorection			:= rNozzleCorr[idxNozzle];
+	fillerMachine.nozzleDosing[idxNozzle].param.nozzleCorrection			:= rNozzleCorr[idxNozzle];
 	fillerMachine.nozzleDosing[idxNozzle].param.deficiencyDose			:= wMB_Plc_DeficiencyDose;
 	fillerMachine.nozzleDosing[idxNozzle].param.delayCalcCorrection		:= rDosDelayCalcCorrection;
 	fillerMachine.nozzleDosing[idxNozzle].param.delayCycle				:= rDosDelayCycle;
-	fillerMachine.nozzleDosing[idxNozzle].param.maxTimeCylce			:= WORD_TO_REAL (wMB_Plc_DosMaxTimeCycle) / 100;
+	fillerMachine.nozzleDosing[idxNozzle].param.maxTimeCycle			:= WORD_TO_REAL (wMB_Plc_DosMaxTimeCycle) / 100;
 	fillerMachine.nozzleDosing[idxNozzle].param.leakDetectionLevel		:= 15000;
 	fillerMachine.nozzleDosing[idxNozzle].param.leakDetectionFlow		:= 1500;
 

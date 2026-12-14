@@ -28,8 +28,8 @@ VAR_IN_OUT
 	vF_TankDrainValve		: FB_ACTUATOR;
 	vE_inletDrainValve			: FB_ACTUATOR;
 	vH_sprayBolls			: FB_ACTUATOR;
-	vJ1_colectorDrainValve	: FB_ACTUATOR;
-	vJ2_colectorDrainValve	: FB_ACTUATOR;
+	vJ1_collectorDrainValve	: FB_ACTUATOR;
+	vJ2_collectorDrainValve	: FB_ACTUATOR;
 	vK_cleaningValve		: FB_ACTUATOR;
 	vN_ManifoldValve		: FB_ACTUATOR;
 	vO_ManifoldValve			: FB_ACTUATOR;
@@ -58,7 +58,7 @@ VAR
 	TON_NozzleCloseDelay	: TON;
 	TON_CheckTankEmpty		: TON;
 	
-	timWaitAfterEmpting		: TIME;
+	timWaitAfterEmptying		: TIME;
 	timNozzlesOpen			: TIME;
 	timNozzlesDelayClose	: TIME;
 	timManifoldCleaning		: TIME;
@@ -70,7 +70,7 @@ END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-timWaitAfterEmpting			:= T#5s;
+timWaitAfterEmptying			:= T#5s;
 timNozzlesOpen				:= REAL_TO_TIME (param.timeNozzlesOpen * 1000);
 timNozzlesDelayClose		:= REAL_TO_TIME (param.timeNozzleDelayClose * 1000);
 timManifoldCleaning			:= REAL_TO_TIME (param.timeManifoldCleaning * 1000);

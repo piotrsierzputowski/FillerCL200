@@ -197,10 +197,10 @@ vO_ManifoldValve.fastStop();
 vP_ManifoldValve.fastStop();
 vR_ManifoldValve.fastStop();
 vS_ManifoldValve.fastStop();
-vJ1_colectorDrainValve.fastStart();
-vJ2_colectorDrainValve.fastStart();
+vJ1_collectorDrainValve.fastStart();
+vJ2_collectorDrainValve.fastStart();
 
-IF vO_ManifoldValve.state.inOK AND vP_ManifoldValve.state.inOK AND vR_ManifoldValve.state.inOK AND vS_ManifoldValve.state.inOK AND vJ1_colectorDrainValve.state.outOK AND vJ2_colectorDrainValve.state.outOK THEN
+IF vO_ManifoldValve.state.inOK AND vP_ManifoldValve.state.inOK AND vR_ManifoldValve.state.inOK AND vS_ManifoldValve.state.inOK AND vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.SELECT_NOZZLE_MODE;
 END_IF
 
@@ -467,7 +467,7 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesCleaningStep.WAIT_AFTER_EMPTYING:
-TON_EmptyingTank(IN:=TRUE,pt:=timWaitAfterEmpting);
+TON_EmptyingTank(IN:=TRUE,pt:=timWaitAfterEmptying);
 IF TON_EmptyingTank.Q THEN
 	TON_EmptyingTank(IN:=FALSE);
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.END;
@@ -486,8 +486,8 @@ E_NozzlesCleaningStep.END_CLOSE_VALVES:
 vA_MainInletValve.fastStop ();
 vF_TankDrainValve.fastStop ();
 vH_sprayBolls.fastStop ();
-vJ1_colectorDrainValve.fastStop ();
-vJ2_colectorDrainValve.fastStop ();
+vJ1_collectorDrainValve.fastStop ();
+vJ2_collectorDrainValve.fastStop ();
 vK_cleaningValve.fastStop();
 vN_ManifoldValve.fastStop();
 vO_ManifoldValve.fastStop();
@@ -520,8 +520,8 @@ E_NozzlesCleaningStep.ERROR:
 vA_MainInletValve.fastStop ();
 vF_TankDrainValve.fastStop ();
 vH_sprayBolls.fastStop ();
-vJ1_colectorDrainValve.fastStop ();
-vJ2_colectorDrainValve.fastStop ();
+vJ1_collectorDrainValve.fastStop ();
+vJ2_collectorDrainValve.fastStop ();
 vK_cleaningValve.fastStop();
 vN_ManifoldValve.fastStop();
 vO_ManifoldValve.fastStop();

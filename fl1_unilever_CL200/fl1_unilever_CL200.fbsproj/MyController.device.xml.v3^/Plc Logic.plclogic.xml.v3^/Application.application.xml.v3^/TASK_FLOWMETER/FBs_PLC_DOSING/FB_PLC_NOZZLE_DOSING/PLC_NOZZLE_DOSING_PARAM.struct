@@ -28,11 +28,11 @@ STRUCT
 	initialDose					: REAL;
 	mainDose					: REAL;
 	
-	nozzleCorection				: REAL;
+	nozzleCorrection				: REAL;
 	dosingCorrFactor			: REAL;
 		
 	delayCalcCorrection			: REAL;
-	maxTimeCylce				: REAL;
+	maxTimeCycle				: REAL;
 	
 	leakDetectionLevel			: REAL;
 	leakDetectionFlow			: REAL;

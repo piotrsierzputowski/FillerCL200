@@ -68,8 +68,8 @@ machine.fillerAutoVenting.drive(
 	tankVolume:= machine.tankVolume,
 	tankPressure:= machine.tankPressure, 
 	inputValve:= machine.inputValve,
-	colectorDrainValve1:= machine.vJ1_colectorDrainValve,
-	colectorDrainValve2:= machine.vJ2_colectorDrainValve,
+	collectorDrainValve1:= machine.vJ1_collectorDrainValve,
+	collectorDrainValve2:= machine.vJ2_collectorDrainValve,
 	nozzleCleaning:= machine.nozzlePosCleaning.drive,
 	sealingCleanValve:= machine.sealingCleanValve,
 	waterRinsingValveX:=machine.vX_RinsingCollectorValve,
@@ -259,8 +259,8 @@ machine.vS_ManifoldValve.fastStop();
 machine.vX_RinsingCollectorValve.fastStop();
 machine.vY_RinsingCollectorValve.fastStop();
 machine.vZ_RinsingCollectorValve.fastStop();
-machine.vJ1_colectorDrainValve.fastStop();
-machine.vJ2_colectorDrainValve.fastStop();
+machine.vJ1_collectorDrainValve.fastStop();
+machine.vJ2_collectorDrainValve.fastStop();
 
 xMB_AutoVentingStart:= FALSE;
 machine.fillerAutoVenting.drive.stop ();

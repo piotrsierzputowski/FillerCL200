@@ -101,14 +101,14 @@ wMB_AdjValvePressureControlBuffertank  AT		%MW3066:		WORD;
 wMBRun_BufferValves		AT		%MW3069:WORD;	// 403070: buffer tank valves, rinsing, CIP valve T - set
 xMBRun_ProductFeedingBuffertank				: BOOL;
 xMBRun_DrainValveBuffertank					: BOOL;
-xMBRun_SafteyValveCleaning					: BOOL;
+xMBRun_SafetyValveCleaning					: BOOL;
 xMBRun_RinsewaterPressureControlBuffertank	: BOOL;
 xMBRun_PressureReliefValvePump				: BOOL;
 xMBRun_SanitationSproeibol					: BOOL;
 xMBRun_ProduktPumpMinor						: BOOL;
 xMBRun_ManDrainValveBuffertank				: BOOL;
 xMBRun_SimEndBatch							: BOOL;
-xMBRun_ColectorDrainValve					: BOOL;
+xMBRun_CollectorDrainValve					: BOOL;
 xMBRun_SprayballH11							: BOOL;
 xMBRun_SprayballH12							: BOOL;
 xMBRun_SprayballH13							: BOOL;
@@ -121,14 +121,14 @@ xMBRun_CIPValve_T							: BOOL;				// 15
 wMBStop_BufferValves		AT		%MW3070:WORD;	// 403071: buffer tank valves, rinsing, CIP valve T - reset
 xMBStop_ProductFeedingBuffertank			: BOOL;
 xMBStop_DrainValveBuffertank				: BOOL;
-xMBStop_SafteyValveCleaning					: BOOL;
+xMBStop_SafetyValveCleaning					: BOOL;
 xMBStop_RinsewaterPressureControlBuffertank	: BOOL;
 xMBStop_PressureReliefValvePump				: BOOL;
 xMBStop_SanitationSproeibol					: BOOL;
 xMBStop_ProduktPumpMinor					: BOOL;
 xMBStop_ManDrainValveBuffertank				: BOOL;
 xMBStop_SimEndBatch							: BOOL;
-xMBStop_ColectorDrainValve					: BOOL;
+xMBStop_CollectorDrainValve					: BOOL;
 xMBStop_SprayballH11						: BOOL;
 xMBStop_SprayballH12						: BOOL;
 xMBStop_SprayballH13						: BOOL;

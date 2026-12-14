@@ -84,8 +84,8 @@ STRUCT
 	lamp						: LAMP;
 
 	// #############################################################	
-	preformanceOut				: PERFORMANCE;
-	preformanceFiller			: PERFORMANCE;
+	performanceOut				: PERFORMANCE;
+	performanceFiller			: PERFORMANCE;
 	producesCheck				: FB_CHECK_PERFORMANCE;
 
 	// #############################################################	
@@ -130,8 +130,8 @@ STRUCT
 	vP_ManifoldValve			: FB_ACTUATOR;
 	vR_ManifoldValve			: FB_ACTUATOR;
 	vS_ManifoldValve			: FB_ACTUATOR;
-	vJ1_colectorDrainValve		: FB_ACTUATOR;	
-	vJ2_colectorDrainValve		: FB_ACTUATOR;	
+	vJ1_collectorDrainValve		: FB_ACTUATOR;	
+	vJ2_collectorDrainValve		: FB_ACTUATOR;	
 	vJ_CleaningManifoldValve	: FB_ACTUATOR;
 	vK_cleaningValve			: FB_ACTUATOR;
 	
@@ -151,7 +151,7 @@ STRUCT
 
 	// #############################################################
 	tankVolume					: TANK_VOLUME;
-	tankEmpting					: TANK_EMPTYING;
+	tankEmptying					: TANK_EMPTYING;
 	tankCleaning				: TANK_CLEANING;
 	connectionCleaning			: CLEAN_CONNECTION;
 	nozzlesCleaning				: CLEAN_NOZZLES;

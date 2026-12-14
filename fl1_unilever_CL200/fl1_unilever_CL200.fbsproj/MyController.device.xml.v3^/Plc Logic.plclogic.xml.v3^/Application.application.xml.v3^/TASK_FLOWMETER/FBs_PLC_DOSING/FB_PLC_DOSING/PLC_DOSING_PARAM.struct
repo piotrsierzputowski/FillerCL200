@@ -27,7 +27,7 @@ STRUCT
 	delayOfDoseCalculation		: REAL;
 	firstCycleDoseDeifciency	: REAL;
 	dosingCycleDelay			: REAL;
-	maxTimeCylce				: REAL;
+	maxTimeCycle				: REAL;
 	directionOfSequence			: BOOL;
 	nozzleOpeningDifference		: REAL;
 	doseCalibration				: BOOL;

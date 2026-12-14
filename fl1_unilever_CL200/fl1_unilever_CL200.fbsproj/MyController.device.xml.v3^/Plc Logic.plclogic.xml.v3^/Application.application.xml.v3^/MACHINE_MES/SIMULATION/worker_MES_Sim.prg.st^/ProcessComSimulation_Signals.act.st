@@ -17,7 +17,7 @@ ELSE
 	FillerProcessCom.Status.SideBowlLevelHiHi := TRUE;
 END_IF
 
-FillerProcessCom.Status.SpeedBPM:=REAL_TO_DINT(machine.preformanceFiller.status.tenCycles);
+FillerProcessCom.Status.SpeedBPM:=REAL_TO_DINT(machine.performanceFiller.status.tenCycles);
 
 IF (*machine.tankVolume.state.outProductFeeding AND*) FillerProcessCom.Command.RequestToPig THEN
 	FillerProcessCom.Status.FillerReadyForPig:=TRUE;

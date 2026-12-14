@@ -63,14 +63,14 @@ __IMPLEMENTATION__
 a1:= FALSE;
 
 (* ############################################################################################################## *)
-machine.preformanceFiller.main.timePerf3min:= 180;
-machine.preformanceFiller.main.timePerf5min:= 300;
-machine.preformanceFiller.main.timePerf15min:= 900;
-machine.preformanceFiller.main.timePerf1h:= 3600;
-machine.preformanceFiller.main (state=> performanceFillerCycle);
+machine.performanceFiller.main.timePerf3min:= 180;
+machine.performanceFiller.main.timePerf5min:= 300;
+machine.performanceFiller.main.timePerf15min:= 900;
+machine.performanceFiller.main.timePerf1h:= 3600;
+machine.performanceFiller.main (state=> performanceFillerCycle);
 
-rPerformanceFillerCycle:= machine.preformanceFiller.main.state.oneCycle;
-rPerformanceFillerCycleAvr:= machine.preformanceFiller.main.state.avr_OneCycle;
+rPerformanceFillerCycle:= machine.performanceFiller.main.state.oneCycle;
+rPerformanceFillerCycleAvr:= machine.performanceFiller.main.state.avr_OneCycle;
 
 wFillerPerformance:= REAL_TO_WORD (rPerformanceFillerCycle * 1);
 wFillerPerformanceAvr:= REAL_TO_WORD (rPerformanceFillerCycleAvr * 1);
@@ -111,7 +111,7 @@ IF xMBPar_DosingON THEN
 	
 	IF R_TRIG_FILLER.Q THEN
 		xw:= xw + 1;
-		machine.preformanceFiller.main.trig (machine.config.iNozzleNumbers);
+		machine.performanceFiller.main.trig (machine.config.iNozzleNumbers);
 		machine.producesCheck.trig ();
 		userCounter:= userCounter + machine.config.iNozzleNumbers;	
 		constCounter:= constCounter + machine.config.iNozzleNumbers;
@@ -142,7 +142,7 @@ ELSE
 		IF (NOT machine.state.transparentMode) THEN
 			R_TRIG_FILLER(CLK:= fillerMachine.fillerModule.state.done, Q=> );
 			IF R_TRIG_FILLER.Q THEN
-				machine.preformanceFiller.main.trig (machine.config.iNozzleNumbers);
+				machine.performanceFiller.main.trig (machine.config.iNozzleNumbers);
 				machine.producesCheck.trig ();
 				userCounter:= userCounter + machine.config.iNozzleNumbers;			
 				constCounter:= constCounter + machine.config.iNozzleNumbers;
@@ -152,7 +152,7 @@ ELSE
 		ELSE
 			R_TRIG_FILLER(CLK:= fillerMachine.fillerModule.state.done, Q=> );
 			IF R_TRIG_FILLER.Q THEN
-				machine.preformanceFiller.main.trig (machine.config.iNozzleNumbers);
+				machine.performanceFiller.main.trig (machine.config.iNozzleNumbers);
 				machine.producesCheck.trig ();
 				userCounter:= userCounter + machine.config.iNozzleNumbers;			
 				constCounter:= constCounter + machine.config.iNozzleNumbers;
@@ -185,7 +185,7 @@ fillerMachine.dosingModule.param.externalPump				:= xMB_ExtPompa_ON;
 fillerMachine.dosingModule.param.pumpStartStop				:= xMB_PompaStartStop;
 fillerMachine.dosingModule.param.spillwayCloseCycle			:= xMB_PrzelewCloseCycle;
 fillerMachine.dosingModule.param.spillwayPressureDownEN		:= xSpillwayPressureDownEN;
-fillerMachine.dosingModule.param.maxTimeCylce				:= WORD_TO_REAL(wMB_Plc_DosMaxTimeCycle)/100;
+fillerMachine.dosingModule.param.maxTimeCycle				:= WORD_TO_REAL(wMB_Plc_DosMaxTimeCycle)/100;
 
 	
 fillerMachine.dosingModule.param.firstDose				:= 0.1;
@@ -294,7 +294,7 @@ fillerMachine.fillerModule.drive (
 	TankBuffer:= machine.TankBuffer,
 	tankPressureLevel:= machine.tankVolume,
 	lowlevelIgnore:= xTank_MB_IgnoreLowLevel,
-	cycleCounter:= trawersingCycleCounter,
+	cycleCounter:= traversingCycleCounter,
 	fillingCycleCounter:= machine.state.fillerCycleCounter,
 	fl_ProductOk:= fl_ProductOk, 
 	state=> fillerMachine.fillerModule.state);

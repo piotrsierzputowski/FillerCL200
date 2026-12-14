@@ -186,7 +186,7 @@ E_ManInitStep.WAIT_CLEANING_OFF:
 TON_WaitForCleanOff(IN:= TRUE, PT:= T#20S, Q=> , ET=> );
 
 IF (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_AutoCleaning) AND (NOT xMB_AutoVentingStart) AND
-	(NOT machine.nozzlePosCleaning.state.runing) AND (NOT machine.tankEmpting.state.running) THEN
+	(NOT machine.nozzlePosCleaning.state.runing) AND (NOT machine.tankEmptying.state.running) THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.CLEAR_HMI_REGISTERS;
 ELSIF TON_WaitForCleanOff.Q THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
@@ -875,8 +875,8 @@ E_ManInitStep.TRAY_OUT_CENTR_OPEN:
 machine.center.init();
 machine.center.fastStop ();
 machine.tray.fastStart ();
-IF (trawersingCycleCounter > 1000000) THEN
-	xMB_TrawersingCycleMax:= TRUE;	
+IF (traversingCycleCounter > 1000000) THEN
+	xMB_TraversingCycleMax:= TRUE;	
 END_IF 
 distep_Work_MAN_INIT:= E_ManInitStep.CHECK_PRODUCTION_MODE_2;
 

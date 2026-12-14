@@ -67,7 +67,7 @@ CASE stationPML.distep_Starting OF
 		END_IF
 		
 	1000:
-		machine.preformanceFiller.main.clear ();
+		machine.performanceFiller.main.clear ();
 		IF xMBParam_CleaningParamLatch THEN
 			worker_cip_param ();
 		END_IF

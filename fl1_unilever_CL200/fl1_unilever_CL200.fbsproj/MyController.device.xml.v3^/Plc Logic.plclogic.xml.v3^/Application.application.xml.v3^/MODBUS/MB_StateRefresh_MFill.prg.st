@@ -74,7 +74,7 @@ Refr_002(
 	B08:= ETH_Cap1ToFl.estopStatus AND ETH_Cap1ToFl.guardStatus, 
 	B09:= machine.safetyStatus.fillerRDY AND machine.safetyStatus.multicarrierRDY, 
 	B10:= ETH_PDPToFl_estopStatus AND ETH_PDPToFl_guardStatus, 
-	B11:= xMB_ESTOP_NotRealesed, 
+	B11:= xMB_ESTOP_NotReleased, 
 	B12:= xMB_GUARD_Opened, 
 	B13:= xMB_FormatChange, 
 	B14:= xMB_TransparentMode, 
@@ -335,7 +335,7 @@ Refr_024(
 	B11:= FALSE, 
 	B12:= FALSE, 
 	B13:= FALSE, 
-	B14:= xMB_EmptingPipeAfterFinish, 
+	B14:= xMB_EmptyingPipeAfterFinish, 
 	B15:= xMB_CancelOrder, 
 	W=> wMB_StateValves);
 
@@ -357,14 +357,14 @@ Refr_025(
 	B12:= FALSE, 
 	B13:= FALSE, 
 	B14:= xMB_OutPaxFeederNotEmpty, 
-	B15:= xMB_TrawersingCycleMax, 
+	B15:= xMB_TraversingCycleMax, 
 	W=> wMB_StateDoorsEstop);
 
 	
 (* ############################################################ *)
 (* 40045 *)
 Refr_045(
-	B00:= xMB_EmptyingTankAutoClean OR machine.tankEmpting.state.running, 
+	B00:= xMB_EmptyingTankAutoClean OR machine.tankEmptying.state.running, 
 	B01:= xMB_ConnectionTankAutoClean OR machine.connectionCleaning.state.running, 
 	B02:= xMB_PressureTankAutoClean OR machine.tankCleaning.state.running, 
 	B03:= xMB_NozzlesAutoClean OR machine.nozzlesCleaning.state.running, 

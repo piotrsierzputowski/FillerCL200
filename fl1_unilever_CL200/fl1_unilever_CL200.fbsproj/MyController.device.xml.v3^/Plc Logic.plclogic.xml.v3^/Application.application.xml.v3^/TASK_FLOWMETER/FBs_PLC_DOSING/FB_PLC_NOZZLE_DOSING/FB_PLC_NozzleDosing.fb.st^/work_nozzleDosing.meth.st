@@ -154,7 +154,7 @@ distep_FB_NozzleDosing:= E_NozzleDosingStep.DOSING;
 
 (* ################################################# *)
 E_NozzleDosingStep.DOSING:
-TON_CycleTimeout (IN:= TRUE, PT:= timMaxTimeCylce, Q=> , ET=> );
+TON_CycleTimeout (IN:= TRUE, PT:= timMaxTimeCycle, Q=> , ET=> );
 
 IF HSCSimFlow.CurrentValue = oldHSCSimFlowCurrentValue THEN
 	TON_FlowmeterCountError (IN:= FALSE, PT:= T#500MS, Q=> , ET=> );

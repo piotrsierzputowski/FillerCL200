@@ -16,7 +16,7 @@ PROGRAM POU_Tank_Main
 VAR
 	distep_FeedingTank: DINT := 0;
 	distep_FeedingTank1: DINT := 0;
-	TON_DealyOffValve: TON;
+	TON_DelayOffValve: TON;
 	TOF_ProductFeeding: TOF;
 	
 	F_TRIG_HH_TankLevSensor : F_TRIG;

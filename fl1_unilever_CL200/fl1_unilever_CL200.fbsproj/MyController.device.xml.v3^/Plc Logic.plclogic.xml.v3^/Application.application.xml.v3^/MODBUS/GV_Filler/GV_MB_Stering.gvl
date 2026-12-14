@@ -46,14 +46,14 @@ VAR_GLOBAL
 	xMBStr_CancelOrder										: BOOL;
 	xMBStr_Clr_CPUCommErr									: BOOL;//51.13 
 	
-	xMBStr_SkipTrawersingCycleMax		: BOOL;
-	xMBStr_ClrTrawersingCycleMax		: BOOL;
+	xMBStr_SkipTraversingCycleMax		: BOOL;
+	xMBStr_ClrTraversingCycleMax		: BOOL;
 	
 (* ######################################################################################### *)
 	wMBStr_Misc		AT		%MW51:WORD;	// 40052: pipe emptying after finish, main counter clear, e-stop popup
 	
-	xMBStr_EmptingPipeAfterFinish							: BOOL;
-	xMBStr_NoEmptingPipeAfterFinish							: BOOL;
+	xMBStr_EmptyingPipeAfterFinish							: BOOL;
+	xMBStr_NoEmptyingPipeAfterFinish							: BOOL;
 	xMBStr_ClrMainCounter									: BOOL;
 	xMBStr_ConfirmEstopDoorsPopup							: BOOL;
 	
@@ -206,12 +206,12 @@ VAR_GLOBAL
 	xMBRun_VentingRequest_Confirm			: BOOL;
 	xMBRun_VentingRequest_Skip				: BOOL;
 
-	xMBRun_FirstCylce_Ok				(*AT  %MX60.8*) : BOOL;
-	xMBRun_FirstCylce_Pax				(*AT  %MX60.9*) : BOOL;
-	xMBRun_FirstCylce_Skip				(*AT  %MX60.10*) : BOOL;
-	xMBRun_FirstCylce_OkR				(*AT  %MX60.11*) : BOOL;
-	xMBRun_FirstCylce_PaxR				(*AT  %MX60.12*) : BOOL;
-	xMBRun_FirstCylce_AllPaxR			(*AT  %MX60.13*) : BOOL;
+	xMBRun_FirstCycle_Ok				(*AT  %MX60.8*) : BOOL;
+	xMBRun_FirstCycle_Pax				(*AT  %MX60.9*) : BOOL;
+	xMBRun_FirstCycle_Skip				(*AT  %MX60.10*) : BOOL;
+	xMBRun_FirstCycle_OkR				(*AT  %MX60.11*) : BOOL;
+	xMBRun_FirstCycle_PaxR				(*AT  %MX60.12*) : BOOL;
+	xMBRun_FirstCycle_AllPaxR			(*AT  %MX60.13*) : BOOL;
 	xMBRun_FirstPush_Ok					(*AT  %MX60.11*) : BOOL;
 	xMBRun_FirstPush_Skip				(*AT  %MX60.13*) : BOOL;
 
@@ -274,15 +274,15 @@ VAR_GLOBAL
 
 	xMBStop_EZ_SepZgrzewanie1				(*AT  %MX66.6*) : BOOL;
 	xMBStop_EZ_SilZgrzewanie1				(*AT  %MX66.7*) : BOOL;
-	xMBClose_BukertAll						(*AT  %MX66.8*) : BOOL;
-	xMBOpen_BukertAll						(*AT  %MX66.9*) : BOOL;
+	xMBClose_BurkertAll						(*AT  %MX66.8*) : BOOL;
+	xMBOpen_BurkertAll						(*AT  %MX66.9*) : BOOL;
 	xMBStop_EZ_SepZasyp						(*AT  %MX66.10*) : BOOL;
 	xMBStop_StartZasyp						(*AT  %MX66.11*) : BOOL;
-	xMBRun_BukertAll_ConfigFl1				(*AT  %MX66.11*) : BOOL;		(* Uruchom POMPE w stanie PAUZA *)
-	xMBRun_BukertAll_TuneFl1				(*AT  %MX66.12*) : BOOL;		(* Uruchom POMPE w stanie PRACA *)
-	xMBRun_BukertAll_ConfigFl2				(*AT  %MX66.13*) : BOOL;
-	xMBRun_BukertAll_TuneFl2				(*AT  %MX66.14*) : BOOL;
-	xMBRun_BukertAll_Setpoint				(*AT  %MX66.15*) : BOOL;
+	xMBRun_BurkertAll_ConfigFl1				(*AT  %MX66.11*) : BOOL;		(* Uruchom POMPE w stanie PAUZA *)
+	xMBRun_BurkertAll_TuneFl1				(*AT  %MX66.12*) : BOOL;		(* Uruchom POMPE w stanie PRACA *)
+	xMBRun_BurkertAll_ConfigFl2				(*AT  %MX66.13*) : BOOL;
+	xMBRun_BurkertAll_TuneFl2				(*AT  %MX66.14*) : BOOL;
+	xMBRun_BurkertAll_Setpoint				(*AT  %MX66.15*) : BOOL;
 	
 
 	
@@ -335,8 +335,8 @@ VAR_GLOBAL
 	
 	xMBRun_EZ_Doz3						(*AT  %MX71.12*) : BOOL;
 	xMBRun_EZ_Rozdz3						(*AT  %MX71.13*) : BOOL;
-	xMBRun_DV1_Homeing					(*AT  %MX71.14*) : BOOL;
-	xMBRun_DV2_Homeing					(*AT  %MX71.15*) : BOOL;
+	xMBRun_DV1_Homing					(*AT  %MX71.14*) : BOOL;
+	xMBRun_DV2_Homing					(*AT  %MX71.15*) : BOOL;
 	
 (* ######################################################################################### *)
 	
@@ -347,8 +347,8 @@ VAR_GLOBAL
 	
 	xMBStop_EZ_Doz3						(*AT  %MX72.12*) : BOOL;
 	xMBStop_EZ_Rozdz3					(*AT  %MX72.13*) : BOOL;
-	xMBStop_DV1_Homeing					(*AT  %MX72.14*) : BOOL;
-	xMBStop_DV2_Homeing					(*AT  %MX72.15*) : BOOL;
+	xMBStop_DV1_Homing					(*AT  %MX72.14*) : BOOL;
+	xMBStop_DV2_Homing					(*AT  %MX72.15*) : BOOL;
 
 (* ######################################################################################### *)
 	wMBRun_RotatorZero		AT		%MW73:WORD;	// 40074: set zero of rotators - set

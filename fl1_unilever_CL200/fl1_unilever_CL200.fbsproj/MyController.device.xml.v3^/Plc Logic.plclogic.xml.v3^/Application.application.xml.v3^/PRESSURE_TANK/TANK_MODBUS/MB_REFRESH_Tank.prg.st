@@ -37,7 +37,7 @@ xTank_MBStr_STOP			:= wMBStr_TankClearAck.15;
 (* ###################################################################################################################### *)
 xMB_AirpressureFeedingBuffertank:= xOut_AirpressureFeedingBuffertank;
 xMB_ProductFeedingBuffertank_O := machine.tankVolume.state.outProductFeeding;
-xMB_DrainValveBuffertank_O := machine.tankEmpting.state.drain; 
+xMB_DrainValveBuffertank_O := machine.tankEmptying.state.drain; 
 
 
 (* ###################################################################################################################### *)
@@ -53,8 +53,8 @@ IF xTank_MBStr_START OR g_b_StartTankWithMFill THEN
 	xZn_MaxTime_Pump_STOP:= FALSE;
 	
 	IF machine.config.factorySim THEN
-		machine.vJ1_colectorDrainValve.fastStart ();
-		machine.vJ2_colectorDrainValve.fastStart ();
+		machine.vJ1_collectorDrainValve.fastStart ();
+		machine.vJ2_collectorDrainValve.fastStart ();
 	END_IF
 	
 	xTank_Zn_MANUAL:= FALSE;
@@ -75,8 +75,8 @@ IF xTank_MBStr_STOP OR xStopTank THEN
 	xZn_MaxTime_Pump_STOP:= FALSE;
 	xTank_Zn_MANUAL:= FALSE;
 	
-	machine.vJ1_colectorDrainValve.fastStop ();
-	machine.vJ2_colectorDrainValve.fastStop ();
+	machine.vJ1_collectorDrainValve.fastStop ();
+	machine.vJ2_collectorDrainValve.fastStop ();
 	
 	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;

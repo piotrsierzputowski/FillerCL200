@@ -28,9 +28,9 @@ xMBRun_VentingRequest_Confirm	:= wMBRun_Confirm.4;
 xMBRun_VentingRequest_Skip		:= wMBRun_Confirm.5;
 
 (* ############################################################################################################## *)
-xMBRun_FirstCylce_Ok	:= wMBRun_Confirm.8;
-xMBRun_FirstCylce_Pax	:= wMBRun_Confirm.9;
-xMBRun_FirstCylce_Skip	:= wMBRun_Confirm.10;
+xMBRun_FirstCycle_Ok	:= wMBRun_Confirm.8;
+xMBRun_FirstCycle_Pax	:= wMBRun_Confirm.9;
+xMBRun_FirstCycle_Skip	:= wMBRun_Confirm.10;
 
 xMBRun_FirstPush_Ok		:= wMBRun_Confirm.11;
 xMBRun_FirstPush_Skip	:= wMBRun_Confirm.13;
@@ -78,9 +78,9 @@ ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (N
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;
 	machine.state.doneDosing:= FALSE;	
-	xMBRun_FirstCylce_Ok:= FALSE;
-	xMBRun_FirstCylce_Pax:= FALSE;
-	xMBRun_FirstCylce_Skip:= FALSE;	
+	xMBRun_FirstCycle_Ok:= FALSE;
+	xMBRun_FirstCycle_Pax:= FALSE;
+	xMBRun_FirstCycle_Skip:= FALSE;	
 	xMBRun_VentingRequest_Confirm:= FALSE;
 	xMBRun_VentingRequest_Skip:= FALSE;
 	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1111_1100_1111);
@@ -107,9 +107,9 @@ ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (N
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;
 	machine.state.doneDosing:= FALSE;	
-	xMBRun_FirstCylce_Ok:= FALSE;
-	xMBRun_FirstCylce_Pax:= FALSE;
-	xMBRun_FirstCylce_Skip:= FALSE;	
+	xMBRun_FirstCycle_Ok:= FALSE;
+	xMBRun_FirstCycle_Pax:= FALSE;
+	xMBRun_FirstCycle_Skip:= FALSE;	
 	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
 	distep_WorkDosing:= E_DosingSeqStep.ABORT;	
@@ -119,10 +119,10 @@ END_IF
 (* ########################################### *)
 E_DosingSeqStep.FIRST_CYCLE_WAIT_DECISION:
 (* Oczekiwanie na decyzje *)
-IF xMBRun_FirstCylce_Ok THEN
-	xMBRun_FirstCylce_Ok:= FALSE;
-	xMBRun_FirstCylce_Pax:= FALSE;
-	xMBRun_FirstCylce_Skip:= FALSE;	
+IF xMBRun_FirstCycle_Ok THEN
+	xMBRun_FirstCycle_Ok:= FALSE;
+	xMBRun_FirstCycle_Pax:= FALSE;
+	xMBRun_FirstCycle_Skip:= FALSE;	
 	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
 	IF (NOT machine.state.dosingStarted) THEN
@@ -130,10 +130,10 @@ IF xMBRun_FirstCylce_Ok THEN
 		oldLastCarrier:= ETH_PackMLToFl_LastCarrierNr+1;
 	END_IF
 	distep_WorkDosing:= E_DosingSeqStep.FIRST_CYCLE_OK;
-ELSIF xMBRun_FirstCylce_Skip THEN
-	xMBRun_FirstCylce_Ok:= FALSE;
-	xMBRun_FirstCylce_Pax:= FALSE;
-	xMBRun_FirstCylce_Skip:= FALSE;	
+ELSIF xMBRun_FirstCycle_Skip THEN
+	xMBRun_FirstCycle_Ok:= FALSE;
+	xMBRun_FirstCycle_Pax:= FALSE;
+	xMBRun_FirstCycle_Skip:= FALSE;	
 	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1000_1111_1111);
 	machine.state.pushMoveBackDisable:= FALSE;
 	xMB_FirstCycle:= FALSE;
@@ -143,9 +143,9 @@ ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (N
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;
 	machine.state.doneDosing:= FALSE;	
-	xMBRun_FirstCylce_Ok:= FALSE;
-	xMBRun_FirstCylce_Pax:= FALSE;
-	xMBRun_FirstCylce_Skip:= FALSE;	
+	xMBRun_FirstCycle_Ok:= FALSE;
+	xMBRun_FirstCycle_Pax:= FALSE;
+	xMBRun_FirstCycle_Skip:= FALSE;	
 	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
 	distep_WorkDosing:= E_DosingSeqStep.ABORT;	
@@ -153,9 +153,9 @@ ELSIF (NOT machine.state.readyForFilling) THEN
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;
 	machine.state.doneDosing:= FALSE;	
-	xMBRun_FirstCylce_Ok:= FALSE;
-	xMBRun_FirstCylce_Pax:= FALSE;
-	xMBRun_FirstCylce_Skip:= FALSE;	
+	xMBRun_FirstCycle_Ok:= FALSE;
+	xMBRun_FirstCycle_Pax:= FALSE;
+	xMBRun_FirstCycle_Skip:= FALSE;	
 	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
 	distep_WorkDosing:= E_DosingSeqStep.ABORT;		
@@ -298,9 +298,9 @@ distep_WorkDosing:= E_DosingSeqStep.ABORT_WAIT_ALARM_RESET;
 E_DosingSeqStep.ABORT_WAIT_ALARM_RESET:
 IF (NOT machine.state.globalAlarm) THEN
 	fillerMachine.fillerModule.drive.init ();
-	xMBRun_FirstCylce_Ok:= FALSE;
-	xMBRun_FirstCylce_Pax:= FALSE;
-	xMBRun_FirstCylce_Skip:= FALSE;	
+	xMBRun_FirstCycle_Ok:= FALSE;
+	xMBRun_FirstCycle_Pax:= FALSE;
+	xMBRun_FirstCycle_Skip:= FALSE;	
 	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1000_1111_1111);
 	xMB_FirstCycle:= FALSE;
 	

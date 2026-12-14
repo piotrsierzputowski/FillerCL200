@@ -13,10 +13,10 @@ __METADATA__
 __DECLARATION__
 TYPE CIP_PARAM :
 STRUCT
-	tankEmpting_timeDrainingByNozzle				: REAL;
-	tankEmpting_timeDrainingByDrain					: REAL;
-	tankEmpting_timeAfterEmptying					: REAL;
-	tankEmpting_tankEmptyLevel						: REAL;
+	tankEmptying_timeDrainingByNozzle				: REAL;
+	tankEmptying_timeDrainingByDrain					: REAL;
+	tankEmptying_timeAfterEmptying					: REAL;
+	tankEmptying_tankEmptyLevel						: REAL;
 	
 	connectionCleaning_timeAfterEmptying			: REAL;
 	connectionCleaning_setTankLvlMax				: REAL;

@@ -193,8 +193,8 @@ distep_AutoCleaning:= E_AutoCleaningStep.EMPTYING_START;
 
 (* ################################################# *)
 E_AutoCleaningStep.EMPTYING_START:
-machine.tankEmpting.drive.startEmptying ();
-IF machine.tankEmpting.state.running THEN
+machine.tankEmptying.drive.startEmptying ();
+IF machine.tankEmptying.state.running THEN
 	distep_AutoCleaning:= E_AutoCleaningStep.EMPTYING_WAIT;
 ELSIF (NOT xMB_AutoCleaning) THEN
 	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
@@ -206,7 +206,7 @@ END_IF
 
 (* ################################################# *)
 E_AutoCleaningStep.EMPTYING_WAIT:
-IF machine.tankEmpting.state.done THEN
+IF machine.tankEmptying.state.done THEN
 	distep_AutoCleaning:= E_AutoCleaningStep.EMPTYING_STOP;	
 ELSIF (NOT xMB_AutoCleaning) THEN
 	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
@@ -216,7 +216,7 @@ END_IF
 
 (* ################################################# *)
 E_AutoCleaningStep.EMPTYING_STOP:
-machine.tankEmpting.drive.stop ();
+machine.tankEmptying.drive.stop ();
 distep_AutoCleaning:= E_AutoCleaningStep.CONNECTION_PREPARE;
 
 (* #################################################################### *)
@@ -454,8 +454,8 @@ machine.vO_ManifoldValve.fastStart();
 machine.vP_ManifoldValve.fastStart();
 machine.vR_ManifoldValve.fastStart();
 machine.vS_ManifoldValve.fastStart();
-machine.vJ1_colectorDrainValve.fastStart();
-machine.vJ2_colectorDrainValve.fastStart();
+machine.vJ1_collectorDrainValve.fastStart();
+machine.vJ2_collectorDrainValve.fastStart();
 machine.vA_MainInletValve.fastStart();
 machine.vT_CIPValve.fastStart();
 machine.vH_sprayBollsValve.fastStart();
@@ -491,8 +491,8 @@ machine.vO_ManifoldValve.fastStop();
 machine.vP_ManifoldValve.fastStop();
 machine.vR_ManifoldValve.fastStop();
 machine.vS_ManifoldValve.fastStop();
-machine.vJ1_colectorDrainValve.fastStop();
-machine.vJ2_colectorDrainValve.fastStop();
+machine.vJ1_collectorDrainValve.fastStop();
+machine.vJ2_collectorDrainValve.fastStop();
 machine.vA_MainInletValve.fastStop();
 machine.vT_CIPValve.fastStop();
 machine.vH_sprayBollsValve.fastStop();
@@ -548,8 +548,8 @@ machine.vD_inletDrainValve.faststop();
 machine.vF_TankDrainValve.faststop();
 machine.vH_sprayBollsValve.faststop();
 machine.vI_sprayBollsValve.fastStop();
-machine.vJ1_colectorDrainValve.faststop();
-machine.vJ2_colectorDrainValve.fastStop();
+machine.vJ1_collectorDrainValve.faststop();
+machine.vJ2_collectorDrainValve.fastStop();
 machine.vN_ManifoldValve.fastStop();
 
 machine.vK_cleaningValve.faststop();
@@ -562,7 +562,7 @@ machine.vT_CIPValve.fastStop();
 
 machine.state.lastDraining:= FALSE;
 
-machine.tankEmpting.drive.stop ();
+machine.tankEmptying.drive.stop ();
 machine.connectionCleaning.drive.stop ();
 machine.tankCleaning.drive.stop ();
 machine.nozzlesCleaning.drive.stop ();
@@ -603,8 +603,8 @@ machine.vD_inletDrainValve.faststop();
 machine.vF_TankDrainValve.faststop();
 machine.vH_sprayBollsValve.faststop();
 machine.vI_sprayBollsValve.fastStop();
-machine.vJ1_colectorDrainValve.faststop();
-machine.vJ2_colectorDrainValve.fastStop();
+machine.vJ1_collectorDrainValve.faststop();
+machine.vJ2_collectorDrainValve.fastStop();
 machine.vN_ManifoldValve.fastStop();
 machine.vK_cleaningValve.faststop();
 machine.vT_CIPValve.fastStop();
@@ -616,7 +616,7 @@ machine.vR_ManifoldValve.fastStop();
 machine.vS_ManifoldValve.fastStop();
 machine.vT_CIPValve.fastStop();
 
-machine.tankEmpting.drive.stop ();
+machine.tankEmptying.drive.stop ();
 machine.connectionCleaning.drive.stop ();
 machine.tankCleaning.drive.stop ();
 machine.nozzlesCleaning.drive.stop ();
@@ -638,8 +638,8 @@ END_IF
 (* ################################################# *)
 E_AutoCleaningStep.STOP_WAIT_PRESSURE:
 machine.vF_TankDrainValve.fastStart();
-machine.vJ1_colectorDrainValve.fastStart();
-machine.vJ2_colectorDrainValve.fastStart();
+machine.vJ1_collectorDrainValve.fastStart();
+machine.vJ2_collectorDrainValve.fastStart();
 machine.vN_ManifoldValve.fastStart();
 
 machine.vO_ManifoldValve.fastStart();
@@ -691,8 +691,8 @@ FOR inx:= 1 TO machine.config.iNozzleNumbers DO
 END_FOR
 
 machine.vF_TankDrainValve.fastStop();
-machine.vJ1_colectorDrainValve.fastStop();
-machine.vJ2_colectorDrainValve.fastStop();
+machine.vJ1_collectorDrainValve.fastStop();
+machine.vJ2_collectorDrainValve.fastStop();
 machine.vN_ManifoldValve.fastStop();
 
 machine.vO_ManifoldValve.fastStop();
@@ -749,7 +749,7 @@ machine.vD_tankDirectInput.faststop();
 machine.vD_inletDrainValve.faststop();
 machine.vF_TankDrainValve.faststop();
 machine.vH_sprayBollsValve.faststop();
-machine.vJ1_colectorDrainValve.faststop();
+machine.vJ1_collectorDrainValve.faststop();
 machine.vK_cleaningValve.faststop();
 machine.sealingCleanValve.fastStop();
 
@@ -763,7 +763,7 @@ CIP_Outputs.CIP_ready:=FALSE;
 CIP_Outputs.CIP_open_drain:=FALSE;
 CIP_Outputs.CIP_blow_request:=FALSE;
 
-machine.tankEmpting.drive.stop ();
+machine.tankEmptying.drive.stop ();
 machine.connectionCleaning.drive.stop ();
 machine.tankCleaning.drive.stop ();
 machine.nozzlesCleaning.drive.stop ();

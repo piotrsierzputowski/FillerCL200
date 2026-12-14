@@ -176,7 +176,7 @@ xMB_EstopSwitch1:= FALSE;
 xMB_EstopSwitch2:= FALSE;
 xMB_EstopSwitch3:= FALSE;
 xMB_EstopSwitch4:= FALSE;
-xMB_ESTOP_NotRealesed:= FALSE;
+xMB_ESTOP_NotReleased:= FALSE;
 
 xMB_GUARD_Opened:= FALSE;
 xMB_FrontDoor1:= FALSE;

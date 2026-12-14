@@ -288,7 +288,7 @@ wMBPar_Dosing		AT		%MW263:	WORD;	// 40264: dosing during nozzle move, correction
 
 xMBPar_DosingDuringNozzleMove				(*AT %MX169.3*) : BOOL;
 
-xMBPar_DosingCorectionTankLevel				(*AT %MX169.9*) : BOOL;
+xMBPar_DosingCorrectionTankLevel				(*AT %MX169.9*) : BOOL;
 xMBPar_DosingStopDuringRefill				(*AT %MX169.10*) : BOOL;
 
 (* ########################################################## *)
@@ -907,7 +907,7 @@ xMB_Par_AutoCalcMode						: BOOL;
 
 (* ########################################################## *)
 
-wMB_OuterMushroomLenght						AT %MW930 : WORD;
+wMB_OuterMushroomLength						AT %MW930 : WORD;
 wMB_BottleHigh								AT %MW931 : WORD;
 wMB_BottleWidth								AT %MW932 : WORD;
 wMB_BottleCenterPosition					AT %MW933 : WORD;
