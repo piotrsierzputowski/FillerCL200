@@ -50,7 +50,7 @@ VAR_OUTPUT
 END_VAR
 VAR
 	xStartVenting				: BOOL;
-	distep_FB_AutoVenting		: DINT:= 0;
+	distep_FB_AutoVenting		: E_VentingStep:= E_VentingStep.IDLE;
 	
 	timDelayStartVenting		: TIME;
 	rStartVentingLevel			: REAL;
@@ -105,13 +105,13 @@ timFinalRinse			:= REAL_TO_TIME (param.finalrinse * 1000);
 
 state.step				:= distep_FB_AutoVenting;
 (* ################################################################################################################################ *)
-IF distep_FB_AutoVenting >= 500 AND distep_FB_AutoVenting <= 700 THEN
+IF distep_FB_AutoVenting >= E_VentingStep.TEST_SET_BURKERT AND distep_FB_AutoVenting <= E_VentingStep.RINSE_START THEN
 	state.flushing := TRUE;
 ELSE
 	state.flushing := FALSE;
 END_IF
 (* ######################################################################################################### *)
-IF distep_FB_AutoVenting >= 500 AND distep_FB_AutoVenting < 700 THEN
+IF distep_FB_AutoVenting >= E_VentingStep.TEST_SET_BURKERT AND distep_FB_AutoVenting < E_VentingStep.RINSE_START THEN
 	state.testCyclesRunning := TRUE;
 ELSE
 	state.testCyclesRunning := FALSE;
@@ -123,7 +123,7 @@ END_IF
 CASE distep_FB_AutoVenting OF
 
 (* ################################################# *)
-0:
+E_VentingStep.IDLE:
 state.errNoFlow:=FALSE;
 state.errDosingTime:=FALSE;
 IF xStartVenting  THEN
@@ -131,116 +131,116 @@ IF xStartVenting  THEN
 	state.runing:= TRUE;
 	state.productSum:=0;
 	iCycleCount:= param.cycleRepeat;
-	distep_FB_AutoVenting:= 50;
+	distep_FB_AutoVenting:= E_VentingStep.OPEN_POSITIONER_VALVES;
 END_IF
 
 (* ################################################# *)
-10:
+E_VentingStep.NOZZLE_CLEAN_INIT:
 nozzleCleaning.init ();
-distep_FB_AutoVenting:= 20;
+distep_FB_AutoVenting:= E_VentingStep.NOZZLE_CLEAN_START;
 
 (* ################################################# *)
-20:
+E_VentingStep.NOZZLE_CLEAN_START:
 nozzleCleaning.start ();
-distep_FB_AutoVenting:= 30;
+distep_FB_AutoVenting:= E_VentingStep.NOZZLE_CLEAN_WAIT;
 
 (* ################################################# *)
-30:
+E_VentingStep.NOZZLE_CLEAN_WAIT:
 IF nozzleCleaning.state.done THEN
-	distep_FB_AutoVenting:= 50;
+	distep_FB_AutoVenting:= E_VentingStep.OPEN_POSITIONER_VALVES;
 ELSIF nozzleCleaning.state.error THEN
-	distep_FB_AutoVenting:= 5000;	
+	distep_FB_AutoVenting:= E_VentingStep.ERROR_END;	
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 END_IF
 
 (* ################################################# *)
-50:
+E_VentingStep.OPEN_POSITIONER_VALVES:
 FOR inx:=1 TO MAX_NR_NOZZLES DO
 	positionerValves[inx].openValve();
 END_FOR
 
 tankVolume.drive.runWork ();
 tankPressure.drive.releasePressure();
-distep_FB_AutoVenting:= 60;
+distep_FB_AutoVenting:= E_VentingStep.RELEASE_PRESSURE;
 
 (* ################################################# *)
-60:
+E_VentingStep.RELEASE_PRESSURE:
 tankPressure.drive.releasePressure();
 
 IF tankVolume.state.tankLowLevel THEN // IF low level, do NOT open F valve to drop first phase, wait for minimum level
 	IF tankVolume.state.tankMinLevel THEN
-		distep_FB_AutoVenting:= 70;
+		distep_FB_AutoVenting:= E_VentingStep.PRESSURE_START;
 	END_IF	
 ELSE  // IF NO low level, drop first mixed phase through valve F, then wait for minimum level - go to 80 - NOT ACTIVE NOW
-	distep_FB_AutoVenting:= 80;
+	distep_FB_AutoVenting:= E_VentingStep.PRESSURE_START_DRAIN;
 END_IF
 
 IF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-70:
+E_VentingStep.PRESSURE_START:
 tankPressure.drive.start();
-distep_FB_AutoVenting:= 100;
+distep_FB_AutoVenting:= E_VentingStep.WAIT_PRESSURE_LEVEL;
 
 (* ################################################# *)
-80:
+E_VentingStep.PRESSURE_START_DRAIN:
 tankPressure.drive.start();
-distep_FB_AutoVenting:= 85;
+distep_FB_AutoVenting:= E_VentingStep.DRAIN_FIRST_PHASE_START;
 
 (* ################################################# *)
-85:
+E_VentingStep.DRAIN_FIRST_PHASE_START:
 IF tankVolume.state.tankActlevel > 3.0 THEN
 	vF_TankDrainValve.fastStart();
-	distep_FB_AutoVenting:= 90;	
+	distep_FB_AutoVenting:= E_VentingStep.DRAIN_FIRST_PHASE;	
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-90:
+E_VentingStep.DRAIN_FIRST_PHASE:
 IF NOT vF_TankDrainValve.state.out THEN
 	vF_TankDrainValve.fastStart();
 END_IF
 
 IF tankVolume.state.tankActlevel < 1.0 THEN
 	vF_TankDrainValve.fastStop();
-	distep_FB_AutoVenting:= 100;	
+	distep_FB_AutoVenting:= E_VentingStep.WAIT_PRESSURE_LEVEL;	
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-100:
+E_VentingStep.WAIT_PRESSURE_LEVEL:
 IF tankPressure.state.xPressureValueOk AND tankVolume.state.tankMinLevel AND tankVolume.state.done THEN
-	distep_FB_AutoVenting:= 105;	
+	distep_FB_AutoVenting:= E_VentingStep.WAIT_CIP_PURGE_READY;	
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-105:
+E_VentingStep.WAIT_CIP_PURGE_READY:
 CIP_output.CIP_purge_request:=TRUE;
 IF CIP_input.CIP_Purge_ready THEN
-	distep_FB_AutoVenting:= 110;	
+	distep_FB_AutoVenting:= E_VentingStep.OPEN_DRAIN_VALVES;	
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-110:
+E_VentingStep.OPEN_DRAIN_VALVES:
 colectorDrainValve1.fastStart ();
 colectorDrainValve2.fastStart ();
 inputValve.fastStart ();
@@ -248,11 +248,11 @@ inx:=1;
 TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_NozzleCloseDelay(IN:= FALSE, PT:= , Q=> , ET=> );
 IF colectorDrainValve1.state.outOK AND colectorDrainValve2.state.outOK AND (NOT TON_NozzleOpen.Q) AND (NOT TON_NozzleCloseDelay.Q) THEN
-	distep_FB_AutoVenting:= 120;
+	distep_FB_AutoVenting:= E_VentingStep.SELECT_MODE;
 END_IF
 
 (* ################################################# *)
-120:
+E_VentingStep.SELECT_MODE:
 
 inx:=1;
 IF param.testCyclesOnly THEN
@@ -262,29 +262,29 @@ IF param.testCyclesOnly THEN
 			positionerValves[inx].setPosition();
 		END_FOR	
 		iCycleCount:=5;
-		distep_FB_AutoVenting:= 450;
+		distep_FB_AutoVenting:= E_VentingStep.FIRST_TEST_PREPARE;
 	ELSE
-		distep_FB_AutoVenting:= 700;
+		distep_FB_AutoVenting:= E_VentingStep.RINSE_START;
 	END_IF
 ELSE
 	IF NOT param.ventingByDose THEN
 		IF param.nozzleGroup = 0 THEN
 			nozzlesOrder();
-			distep_FB_AutoVenting:= 220;
+			distep_FB_AutoVenting:= E_VentingStep.BY_ORDER_OPEN;
 		ELSIF param.nozzleGroup = 1 THEN
-			distep_FB_AutoVenting:= 300;
+			distep_FB_AutoVenting:= E_VentingStep.BY_8_NOZZLES_1_8;
 		ELSE
-			distep_FB_AutoVenting:= 360;
+			distep_FB_AutoVenting:= E_VentingStep.ALL_OPEN;
 		END_IF
 	ELSE
 		TON_NozzleOpen(IN:= FALSE);
 		dosingModule.drive.init();
-		distep_FB_AutoVenting:= 250;
+		distep_FB_AutoVenting:= E_VentingStep.MANIFOLD_O_OPEN;
 	END_IF
 END_IF
 
 (* ################################################# *)
-130:
+E_VentingStep.BY_ONE_PREPARE:
 colectorDrainValve1.fastStart ();
 colectorDrainValve2.fastStart ();
 
@@ -307,17 +307,17 @@ IF TON_RinseOn.Q THEN
 	manifoldvalveS.fastStop();
 	
 	IF param.nozzleGroup = 0 THEN
-		distep_FB_AutoVenting:= 200;
+		distep_FB_AutoVenting:= E_VentingStep.BY_ONE_OPEN;
 	ELSIF param.nozzleGroup = 1 THEN
-		distep_FB_AutoVenting:= 300;
+		distep_FB_AutoVenting:= E_VentingStep.BY_8_NOZZLES_1_8;
 	ELSE
-		distep_FB_AutoVenting:= 360;
+		distep_FB_AutoVenting:= E_VentingStep.ALL_OPEN;
 	END_IF
 END_IF
 
 ////////////////////////////////////////////////////////////////////// By one
 (* ################################################# *)
-200:
+E_VentingStep.BY_ONE_OPEN:
 IF tankVolume.state.tankLowLevel AND CIP_input.CIP_Purge_ready THEN
 	nozzles[inx].open:= TRUE;
 	nozzles[inx].close:= FALSE;
@@ -381,23 +381,23 @@ IF TON_NozzleOpen.Q THEN
 	manifoldvalveP.fastStop();
 	manifoldvalveR.fastStop();
 	manifoldvalveS.fastStop();
-	distep_FB_AutoVenting:= 210;
+	distep_FB_AutoVenting:= E_VentingStep.BY_ONE_NEXT;
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 5000;	
+	distep_FB_AutoVenting:= E_VentingStep.ERROR_END;	
 END_IF
 
 (* ################################################# *)
-210:
+E_VentingStep.BY_ONE_NEXT:
 inx:=inx+1;
 IF inx>MAX_NR_NOZZLES THEN
-	distep_FB_AutoVenting:= 400;
+	distep_FB_AutoVenting:= E_VentingStep.DEC_CYCLE_COUNT;
 ELSE
-	distep_FB_AutoVenting:= 200;
+	distep_FB_AutoVenting:= E_VentingStep.BY_ONE_OPEN;
 END_IF	
 
 ////////////////////////////////////////////////////////////////////// By one from inside using array
 (* ################################################# *)
-220:
+E_VentingStep.BY_ORDER_OPEN:
 IF tankVolume.state.tankLowLevel AND CIP_input.CIP_Purge_ready THEN
 	nozzles[Nozzles_order[inx]].open:= TRUE;
 	nozzles[Nozzles_order[inx]].close:= FALSE;
@@ -461,23 +461,23 @@ IF TON_NozzleOpen.Q THEN
 	manifoldvalveP.fastStop();
 	manifoldvalveR.fastStop();
 	manifoldvalveS.fastStop();
-	distep_FB_AutoVenting:= 230;
+	distep_FB_AutoVenting:= E_VentingStep.BY_ORDER_NEXT;
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 5000;	
+	distep_FB_AutoVenting:= E_VentingStep.ERROR_END;	
 END_IF
 
 (* ################################################# *)
-230:
+E_VentingStep.BY_ORDER_NEXT:
 inx:=inx+1;
 IF inx>MAX_NR_NOZZLES THEN
-	distep_FB_AutoVenting:= 400;
+	distep_FB_AutoVenting:= E_VentingStep.DEC_CYCLE_COUNT;
 ELSE
-	distep_FB_AutoVenting:= 220;
+	distep_FB_AutoVenting:= E_VentingStep.BY_ORDER_OPEN;
 END_IF	
 
 /////////////////////////////////////////////////////////// All by dosing
 (* ################################################# *)
-250:
+E_VentingStep.MANIFOLD_O_OPEN:
 colectorDrainValve1.fastStart ();
 colectorDrainValve2.fastStart ();
 
@@ -487,68 +487,68 @@ TON_NozzleOpen(IN:= NOT manifoldvalveO.inEndSensor, PT:=T#200MS);
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:=FALSE);
 	manifoldvalveO.faststop();
-	distep_FB_AutoVenting:= 255;
+	distep_FB_AutoVenting:= E_VentingStep.MANIFOLD_P_OPEN;
 END_IF
 
 IF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-255:
+E_VentingStep.MANIFOLD_P_OPEN:
 manifoldvalveP.fastStart();
 TON_NozzleOpen(IN:= NOT manifoldvalveP.inEndSensor, PT:=T#200MS);
 
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:=FALSE);
 	manifoldvalveP.faststop();
-	distep_FB_AutoVenting:= 260;
+	distep_FB_AutoVenting:= E_VentingStep.MANIFOLD_R_OPEN;
 END_IF
 
 IF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-260:
+E_VentingStep.MANIFOLD_R_OPEN:
 manifoldvalveR.fastStart();
 TON_NozzleOpen(IN:= NOT manifoldvalveR.inEndSensor, PT:=T#200MS);
 
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:=FALSE);
 	manifoldvalveR.faststop();
-	distep_FB_AutoVenting:= 265;
+	distep_FB_AutoVenting:= E_VentingStep.MANIFOLD_S_OPEN;
 END_IF
 
 IF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-265:
+E_VentingStep.MANIFOLD_S_OPEN:
 manifoldvalveS.fastStart();
 TON_NozzleOpen(IN:= NOT manifoldvalveS.inEndSensor, PT:=T#200MS);
 
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:=FALSE);
 	manifoldvalveS.faststop();
-	distep_FB_AutoVenting:= 270;
+	distep_FB_AutoVenting:= E_VentingStep.MANIFOLD_CLOSE;
 END_IF
 
 IF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-270:
+E_VentingStep.MANIFOLD_CLOSE:
 manifoldvalveO.faststop();
 manifoldvalveP.faststop();
 manifoldvalveR.faststop();
@@ -557,43 +557,43 @@ TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_MaxTimeVenting(IN:=FALSE);
 TON_NoFlow(IN:=FALSE);
 dosingModule.drive.init();
-distep_FB_AutoVenting:= 272;
+distep_FB_AutoVenting:= E_VentingStep.HSC_SYNC;
 
 
 
 (* ################################################# *)
-272:
+E_VentingStep.HSC_SYNC:
 FOR inx := 1 TO MAX_NR_NOZZLES DO
 	HSCSimFlow[inx].Sync:= TRUE;	
 END_FOR
 TON_RstHSC(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_RstHSC.Q) THEN
-	distep_FB_AutoVenting:= 274;	
+	distep_FB_AutoVenting:= E_VentingStep.HSC_SYNC_WAIT;	
 END_IF
 
 (* ################################################# *)
-274:
+E_VentingStep.HSC_SYNC_WAIT:
 TON_RstHSC(IN:= TRUE, PT:= T#50MS, Q=> , ET=> );
 IF TON_RstHSC.Q THEN
 	FOR inx := 1 TO MAX_NR_NOZZLES DO
 		HSCSimFlow[inx].Sync:= FALSE;	
 	END_FOR
-	distep_FB_AutoVenting:= 275;
+	distep_FB_AutoVenting:= E_VentingStep.ALL_BY_DOSE_OPEN;
 END_IF
 
 (* ################################################# *)
-275:
+E_VentingStep.ALL_BY_DOSE_OPEN:
 IF tankVolume.state.tankMinLevel THEN
 	FOR inx :=1 TO MAX_NR_NOZZLES DO
 		nozzles[inx].open:= TRUE;
 		nozzles[inx].close:= FALSE;
 	END_FOR
 END_IF
-distep_FB_AutoVenting:= 280;
+distep_FB_AutoVenting:= E_VentingStep.ALL_BY_DOSE_WAIT;
 
 
 (* ################################################# *)
-280:
+E_VentingStep.ALL_BY_DOSE_WAIT:
 IF NOT colectorDrainValve1.state.out THEN 
 	colectorDrainValve1.fastStart ();
 END_IF
@@ -609,8 +609,8 @@ TON_MaxTimeVenting(IN:=CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLev
 IF tankVolume.state.tankLowLevel THEN
 	FOR inx :=1 TO MAX_NR_NOZZLES DO
 		IF HSCSimFlow[inx].CurrentValue < param.ventingDose THEN
-			nozzles[inx].open:= TRUE;
-			nozzles[inx].close:= FALSE;
+		nozzles[inx].open:= TRUE;
+		nozzles[inx].close:= FALSE;
 		END_IF
 	END_FOR
 END_IF
@@ -644,18 +644,18 @@ IF ventingByDosingDone THEN
 	TON_NozzleCloseDelay(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_RinseOff(IN:=FALSE);
 	TON_RinseOn(IN:=FALSE);
-	distep_FB_AutoVenting:= 290;
+	distep_FB_AutoVenting:= E_VentingStep.ALL_BY_DOSE_CLOSE;
 ELSIF TON_MaxTimeVenting.Q THEN
 	state.errDosingTime := TRUE;
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 	
 (* ################################################# *)
-290:
+E_VentingStep.ALL_BY_DOSE_CLOSE:
 TON_NozzleOpen(IN:= TRUE, PT:= T#2S , Q=> , ET=> );
 	
 FOR inx :=1 TO MAX_NR_NOZZLES DO
@@ -669,12 +669,12 @@ manifoldvalveS.fastStop();
 
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
-	distep_FB_AutoVenting:= 400;
+	distep_FB_AutoVenting:= E_VentingStep.DEC_CYCLE_COUNT;
 END_IF	
 
 ///////////////////////////////////////////////////////////////////// By 8
 (* ################################################# *)
-300:
+E_VentingStep.BY_8_NOZZLES_1_8:
 IF tankVolume.state.tankLowLevel THEN
 	FOR inx :=1 TO 8 DO
 		nozzles[inx].open:= TRUE;
@@ -708,15 +708,15 @@ IF TON_NozzleOpen.Q THEN
 	TON_NozzleCloseDelay(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_RinseOff(IN:=FALSE);
 	TON_RinseOn(IN:=FALSE);
-	distep_FB_AutoVenting:= 310;
+	distep_FB_AutoVenting:= E_VentingStep.BY_8_NOZZLES_9_16;
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-310:
+E_VentingStep.BY_8_NOZZLES_9_16:
 FOR inx :=1 TO 8 DO
 	nozzles[inx].open:= FALSE;
 	nozzles[inx].close:= TRUE;
@@ -754,15 +754,15 @@ IF TON_NozzleOpen.Q THEN
 	TON_NozzleCloseDelay(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_RinseOff(IN:=FALSE);
 	TON_RinseOn(IN:=FALSE);
-	distep_FB_AutoVenting:= 320;
+	distep_FB_AutoVenting:= E_VentingStep.BY_8_NOZZLES_17_24;
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-320:
+E_VentingStep.BY_8_NOZZLES_17_24:
 FOR inx :=9 TO 16 DO
 	nozzles[inx].open:= FALSE;
 	nozzles[inx].close:= TRUE;
@@ -800,15 +800,15 @@ IF TON_NozzleOpen.Q THEN
 	TON_NozzleCloseDelay(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_RinseOff(IN:=FALSE);
 	TON_RinseOn(IN:=FALSE);
-	distep_FB_AutoVenting:= 330;
+	distep_FB_AutoVenting:= E_VentingStep.BY_8_NOZZLES_25_32;
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 	
 (* ################################################# *)
-330:
+E_VentingStep.BY_8_NOZZLES_25_32:
 FOR inx :=17 TO 24 DO
 	nozzles[inx].open:= FALSE;
 	nozzles[inx].close:= TRUE;
@@ -846,15 +846,15 @@ IF TON_NozzleOpen.Q THEN
 	TON_NozzleCloseDelay(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_RinseOff(IN:=FALSE);
 	TON_RinseOn(IN:=FALSE);
-	distep_FB_AutoVenting:= 340;
+	distep_FB_AutoVenting:= E_VentingStep.BY_8_CLOSE;
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF;
 	
 (* ################################################# *)
-340:
+E_VentingStep.BY_8_CLOSE:
 
 FOR inx :=25 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= FALSE;
@@ -865,11 +865,11 @@ manifoldvalveP.fastStop();
 manifoldvalveR.fastStop();
 manifoldvalveS.fastStop();
 
-distep_FB_AutoVenting:= 400;
+distep_FB_AutoVenting:= E_VentingStep.DEC_CYCLE_COUNT;
 
 /////////////////////////////////////////////////////////// All
 (* ################################################# *)
-360:
+E_VentingStep.ALL_OPEN:
 IF tankVolume.state.tankLowLevel THEN
 	FOR inx :=1 TO MAX_NR_NOZZLES DO
 		nozzles[inx].open:= TRUE;
@@ -902,15 +902,15 @@ IF TON_NozzleOpen.Q THEN
 	TON_NozzleCloseDelay(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_RinseOff(IN:=FALSE);
 	TON_RinseOn(IN:=FALSE);
-	distep_FB_AutoVenting:= 370;
+	distep_FB_AutoVenting:= E_VentingStep.ALL_CLOSE;
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF;
 	
 (* ################################################# *)
-370:
+E_VentingStep.ALL_CLOSE:
 
 FOR inx :=1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= FALSE;
@@ -921,18 +921,18 @@ manifoldvalveP.fastStop();
 manifoldvalveR.fastStop();
 manifoldvalveS.fastStop();
 
-distep_FB_AutoVenting:= 400;
+distep_FB_AutoVenting:= E_VentingStep.DEC_CYCLE_COUNT;
 (* ################################################# *)
-400: 
+E_VentingStep.DEC_CYCLE_COUNT: 
 IF (iCycleCount > 0) THEN
 	iCycleCount:= iCycleCount - 1;
 END_IF
-distep_FB_AutoVenting:= 410;
+distep_FB_AutoVenting:= E_VentingStep.CHECK_CYCLES;
 
 (* ################################################# *)
-410: 
+E_VentingStep.CHECK_CYCLES: 
 IF iCycleCount > 0 THEN
-	distep_FB_AutoVenting:= 120;
+	distep_FB_AutoVenting:= E_VentingStep.SELECT_MODE;
 ELSE
 	IF param.testCycles > 0 THEN
 		state.firstNozzleTestCycles:=TRUE;
@@ -940,23 +940,23 @@ ELSE
 			positionerValves[inx].setPosition();
 		END_FOR	
 		iCycleCount:=5;
-		distep_FB_AutoVenting:= 450;
+		distep_FB_AutoVenting:= E_VentingStep.FIRST_TEST_PREPARE;
 	ELSE
-		distep_FB_AutoVenting:= 700;
+		distep_FB_AutoVenting:= E_VentingStep.RINSE_START;
 	END_IF
 END_IF
 
 //////////////////////////////////////////////////////////////////////////////Test cycles through nozzle nr 1 to calculate Burkert position
-450:
+E_VentingStep.FIRST_TEST_PREPARE:
 
 FOR inx:=1 TO MAX_NR_NOZZLES DO
 	state.productSum:=state.productSum+HSCSimFlow[inx].CurrentValue/10;
 END_FOR	
 
 dosingModule.drive.init ();
-distep_FB_AutoVenting:= 451;
+distep_FB_AutoVenting:= E_VentingStep.FIRST_TEST_WAIT_DRAIN;
 
-451:
+E_VentingStep.FIRST_TEST_WAIT_DRAIN:
 TON_NozzleOpen(IN:= TRUE, PT:= T#6S);
 
 IF NOT colectorDrainValve1.state.out THEN 
@@ -968,62 +968,62 @@ END_IF
 
 IF TON_NozzleOpen.Q AND CIP_input.CIP_Purge_ready AND  tankVolume.state.tankLowLevel THEN
 	TON_NozzleOpen(IN:=FALSE);
-	distep_FB_AutoVenting:= 455;
+	distep_FB_AutoVenting:= E_VentingStep.FIRST_TEST_RUN_MODULE;
 END_IF
 
 IF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################ *)
-455:
+E_VentingStep.FIRST_TEST_RUN_MODULE:
 dosingModule.drive.runModule ();	
-distep_FB_AutoVenting:= 460;
+distep_FB_AutoVenting:= E_VentingStep.FIRST_TEST_START_DOSING;
 
 IF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ###################################### *)
-460:
+E_VentingStep.FIRST_TEST_START_DOSING:
 dosingModule.drive.start ();
-distep_FB_AutoVenting:= 470;
+distep_FB_AutoVenting:= E_VentingStep.FIRST_TEST_WAIT_DONE;
 
 IF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ###################################### *)
-470:
+E_VentingStep.FIRST_TEST_WAIT_DONE:
 IF dosingModule.state.done THEN
-	distep_FB_AutoVenting:= 480;
+	distep_FB_AutoVenting:= E_VentingStep.FIRST_TEST_DEC_COUNT;
 ELSIF dosingModule.state.error THEN
-	distep_FB_AutoVenting:= 5000;
+	distep_FB_AutoVenting:= E_VentingStep.ERROR_END;
 END_IF
 	
 IF (NOT xStartVenting) THEN
 	dosingModule.drive.stop ();
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
 	dosingModule.drive.stop ();
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-480: 
+E_VentingStep.FIRST_TEST_DEC_COUNT: 
 iCycleCount:= iCycleCount - 1;
-distep_FB_AutoVenting:= 490;
+distep_FB_AutoVenting:= E_VentingStep.FIRST_TEST_CHECK_CYCLES;
 
 (* ################################################# *)
-490: 
+E_VentingStep.FIRST_TEST_CHECK_CYCLES: 
 IF iCycleCount > 0 THEN
-	distep_FB_AutoVenting:= 450;
+	distep_FB_AutoVenting:= E_VentingStep.FIRST_TEST_PREPARE;
 ELSE
 	IF param.testCycles > 0 THEN
 		state.firstNozzleTestCycles:=FALSE;
@@ -1031,15 +1031,15 @@ ELSE
 			correction[inx]:=correction[1]; //przepisanie korekt z wylewki 1 do wszystkich burkertow
 		END_FOR	
 		iCycleCount:=param.testCycles;
-		distep_FB_AutoVenting:= 500;
+		distep_FB_AutoVenting:= E_VentingStep.TEST_SET_BURKERT;
 	ELSE
-		distep_FB_AutoVenting:= 700;
+		distep_FB_AutoVenting:= E_VentingStep.RINSE_START;
 	END_IF
 END_IF
 
 ////////////////////////////////////////////////////////////////////////////// test cycles
 
-500:
+E_VentingStep.TEST_SET_BURKERT:
 FOR inx:=1 TO MAX_NR_NOZZLES DO
 	positionerValves[inx].setPosition(); //ustawienie wszystkich burrkertow na pozycje z korekta obliczona na 1 wylewce
 END_FOR	
@@ -1049,9 +1049,9 @@ FOR inx:=1 TO MAX_NR_NOZZLES DO
 END_FOR	
 
 dosingModule.drive.init ();
-distep_FB_AutoVenting:= 501;
+distep_FB_AutoVenting:= E_VentingStep.TEST_WAIT_DRAIN;
 
-501:
+E_VentingStep.TEST_WAIT_DRAIN:
 TON_NozzleOpen(IN:= TRUE, PT:= T#6S);
 
 IF NOT colectorDrainValve1.state.out THEN 
@@ -1063,73 +1063,73 @@ END_IF
 
 IF TON_NozzleOpen.Q AND CIP_input.CIP_Purge_ready AND  tankVolume.state.tankLowLevel AND (colectorDrainValve1.state.outOK AND colectorDrainValve2.state.outOK) THEN
 	TON_NozzleOpen(IN:=FALSE);
-	distep_FB_AutoVenting:= 505;
+	distep_FB_AutoVenting:= E_VentingStep.TEST_RUN_MODULE;
 END_IF
 
 IF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################ *)
-505:
+E_VentingStep.TEST_RUN_MODULE:
 dosingModule.drive.runModule ();	
-distep_FB_AutoVenting:= 510;
+distep_FB_AutoVenting:= E_VentingStep.TEST_START_DOSING;
 
 IF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ###################################### *)
-510:
+E_VentingStep.TEST_START_DOSING:
 waterRinsingValveY.fastStart();
 waterRinsingValveZ.fastStart();
 
 dosingModule.drive.start ();
-distep_FB_AutoVenting:= 520;
+distep_FB_AutoVenting:= E_VentingStep.TEST_WAIT_DONE;
 
 IF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ###################################### *)
-520:
+E_VentingStep.TEST_WAIT_DONE:
 IF dosingModule.state.done THEN
-	distep_FB_AutoVenting:= 530;
+	distep_FB_AutoVenting:= E_VentingStep.TEST_DEC_COUNT;
 ELSIF dosingModule.state.error THEN
-	distep_FB_AutoVenting:= 5000;
+	distep_FB_AutoVenting:= E_VentingStep.ERROR_END;
 END_IF
 	
 IF (NOT xStartVenting) THEN
 	dosingModule.drive.stop ();
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
 	dosingModule.drive.stop ();
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-530: 
+E_VentingStep.TEST_DEC_COUNT: 
 
 
 	iCycleCount:= iCycleCount - 1;
-distep_FB_AutoVenting:= 540;
+distep_FB_AutoVenting:= E_VentingStep.TEST_CHECK_CYCLES;
 
 (* ################################################# *)
-540: 
+E_VentingStep.TEST_CHECK_CYCLES: 
 IF iCycleCount > 0 THEN //next test cycle
-	distep_FB_AutoVenting:= 500;
+	distep_FB_AutoVenting:= E_VentingStep.TEST_SET_BURKERT;
 ELSIF iCycleCount > -5 AND NOT dosingTimeOk THEN //max 5 additional test cycles to get target dosing time
-	distep_FB_AutoVenting:= 700;
+	distep_FB_AutoVenting:= E_VentingStep.RINSE_START;
 ELSIF iCycleCount > -5 AND dosingTimeOk THEN
-	distep_FB_AutoVenting :=700;
+	distep_FB_AutoVenting :=E_VentingStep.RINSE_START;
 ELSE
-	distep_FB_AutoVenting:= 700;
+	distep_FB_AutoVenting:= E_VentingStep.RINSE_START;
 END_IF
 
 ///////////////////////////////////////////////////////////////////////////////////
@@ -1137,7 +1137,7 @@ END_IF
 
 
 (* ################################################# *)
-700:
+E_VentingStep.RINSE_START:
 waterRinsingValveX.fastStart();
 waterRinsingValveY.fastStart();
 waterRinsingValveZ.fastStart();
@@ -1151,99 +1151,99 @@ IF TON_RinseOn.Q THEN
 	TON_NozzleCloseDelay(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_RinseOff(IN:=FALSE);
 	TON_RinseOn(IN:=FALSE);
-	distep_FB_AutoVenting:= 710;
+	distep_FB_AutoVenting:= E_VentingStep.RINSE_WAIT_VALVES;
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-710:
+E_VentingStep.RINSE_WAIT_VALVES:
 TON_RinseOn(IN:=TRUE,PT:=T#3S);
 IF TON_RinseOn.Q AND waterRinsingValveX.state.inOK AND waterRinsingValveY.state.inOK AND waterRinsingValveZ.state.inOK THEN
 	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_NozzleCloseDelay(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_RinseOff(IN:=FALSE);
 	TON_RinseOn(IN:=FALSE);
-	distep_FB_AutoVenting:= 720;
+	distep_FB_AutoVenting:= E_VentingStep.WAIT_DRAIN_VALVE;
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-720:
+E_VentingStep.WAIT_DRAIN_VALVE:
 IF draingValveOpen THEN
-	distep_FB_AutoVenting:= 730;
+	distep_FB_AutoVenting:= E_VentingStep.DRAIN_TIMER_RESET;
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 (* ################################################# *)
-730:
+E_VentingStep.DRAIN_TIMER_RESET:
 TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_NozzleOpen.Q) THEN
-	distep_FB_AutoVenting:= 740;	
+	distep_FB_AutoVenting:= E_VentingStep.DRAIN_WAIT;	
 END_IF
-740:
+E_VentingStep.DRAIN_WAIT:
 TON_NozzleOpen(IN:= TRUE, PT:= T#10S, Q=> , ET=> );
 IF TON_NozzleOpen.Q THEN
-	distep_FB_AutoVenting:= 800;	
+	distep_FB_AutoVenting:= E_VentingStep.FINISH_PREPARE;	
 ELSIF (NOT draingValveOpen) THEN
-	distep_FB_AutoVenting:= 710;	
+	distep_FB_AutoVenting:= E_VentingStep.RINSE_WAIT_VALVES;	
 ELSIF (NOT xStartVenting) THEN
-	distep_FB_AutoVenting:= 1000;	
+	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
-	distep_FB_AutoVenting:= 1000;
+	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
 
 (* ################################################# *)
 (* ################################################# *)
-800:
+E_VentingStep.FINISH_PREPARE:
 sealingCleanValve.fastStop ();
 TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_NozzleOpen.Q) THEN
-	distep_FB_AutoVenting:= 850;
+	distep_FB_AutoVenting:= E_VentingStep.CLOSE_VALVES;
 END_IF
 
 
 (* ################################################# *)
-810:
+E_VentingStep.NOZZLE_CLEAN_BACK_DELAY:
 TON_NozzleOpen(IN:= TRUE, PT:= T#1S, Q=> , ET=> );
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:= FALSE);
-	distep_FB_AutoVenting:= 820;	
+	distep_FB_AutoVenting:= E_VentingStep.NOZZLE_CLEAN_BACK_INIT;	
 END_IF
 
 (* ################################################# *)
-820:
+E_VentingStep.NOZZLE_CLEAN_BACK_INIT:
 nozzleCleaning.init ();
-distep_FB_AutoVenting:= 830;
+distep_FB_AutoVenting:= E_VentingStep.NOZZLE_CLEAN_BACK;
 
 (* ################################################# *)
-830:
+E_VentingStep.NOZZLE_CLEAN_BACK:
 nozzleCleaning.back ();
-distep_FB_AutoVenting:= 840;
+distep_FB_AutoVenting:= E_VentingStep.NOZZLE_CLEAN_BACK_WAIT;
 
 (* ################################################# *)
-840:
+E_VentingStep.NOZZLE_CLEAN_BACK_WAIT:
 IF nozzleCleaning.state.doneBack THEN
-	distep_FB_AutoVenting:= 850;	
+	distep_FB_AutoVenting:= E_VentingStep.CLOSE_VALVES;	
 ELSIF (NOT xStartVenting) THEN
 	nozzleCleaning.stop ();
-	distep_FB_AutoVenting:= 5000;	
+	distep_FB_AutoVenting:= E_VentingStep.ERROR_END;	
 ELSIF xAlarm THEN
 	nozzleCleaning.stop ();
-	distep_FB_AutoVenting:= 5000;
+	distep_FB_AutoVenting:= E_VentingStep.ERROR_END;
 END_IF
 
 (* ################################################# *)
-850:
+E_VentingStep.CLOSE_VALVES:
 colectorDrainValve1.fastStop ();
 colectorDrainValve2.fastStop ();
 waterRinsingValveX.fastStop();
@@ -1252,11 +1252,11 @@ waterRinsingValveZ.fastStop();
 CIP_output.CIP_purge_request:=FALSE;
 state.runing:= FALSE;
 state.done:= TRUE;
-distep_FB_AutoVenting:= 1000;
+distep_FB_AutoVenting:= E_VentingStep.END;
 
 
 (* ################################################# *)
-1000:
+E_VentingStep.END:
 CIP_output.CIP_purge_request:=FALSE;
 TON_NozzleOpen(IN:= FALSE);
 tankVolume.drive.stop ();
@@ -1274,18 +1274,18 @@ state.firstNozzleTestCycles:=FALSE;
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].close:= TRUE;
 END_FOR
-distep_FB_AutoVenting:= 1010;
+distep_FB_AutoVenting:= E_VentingStep.END_DELAY_1;
 
 (* ################################################# *)
-1010:
+E_VentingStep.END_DELAY_1:
 TON_NozzleOpen(IN:= TRUE, PT:= T#5S, Q=> , ET=> );
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:= FALSE);
-	distep_FB_AutoVenting:= 1020;	
+	distep_FB_AutoVenting:= E_VentingStep.END_STOP_VALVES;	
 END_IF
 
 (* ################################################# *)
-1020:
+E_VentingStep.END_STOP_VALVES:
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
 inputValve.fastStop ();
@@ -1307,18 +1307,18 @@ IF xDosingTimeErr THEN
 END_IF
 xStartVenting:= FALSE;
 state.runing:= FALSE;
-distep_FB_AutoVenting:= 1030;
+distep_FB_AutoVenting:= E_VentingStep.END_DELAY_2;
 
 (* ################################################# *)
-1030:
+E_VentingStep.END_DELAY_2:
 TON_NozzleOpen(IN:= TRUE, PT:= T#10S, Q=> , ET=> );
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:= FALSE);
-	distep_FB_AutoVenting:= 1040;	
+	distep_FB_AutoVenting:= E_VentingStep.END_DONE;	
 END_IF
 
 (* ################################################# *)
-1040:
+E_VentingStep.END_DONE:
 sealingCleanValve.fastStop ();
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
@@ -1343,11 +1343,11 @@ IF xDosingTimeErr THEN
 END_IF
 xStartVenting:= FALSE;
 state.runing:= FALSE;
-distep_FB_AutoVenting:= 0;
+distep_FB_AutoVenting:= E_VentingStep.IDLE;
 
 (* ################################################# *)
 (* ################################################# *)
-5000:
+E_VentingStep.ERROR_END:
 CIP_output.CIP_purge_request:=FALSE;
 TON_NozzleOpen(IN:= FALSE);
 tankVolume.drive.stop ();
@@ -1364,18 +1364,18 @@ vF_TankDrainValve.fastStop();
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].close:= TRUE;
 END_FOR
-distep_FB_AutoVenting:= 5010;
+distep_FB_AutoVenting:= E_VentingStep.ERROR_END_DELAY_1;
 
 (* ################################################# *)
-5010:
+E_VentingStep.ERROR_END_DELAY_1:
 TON_NozzleOpen(IN:= TRUE, PT:= T#5S, Q=> , ET=> );
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:= FALSE);
-	distep_FB_AutoVenting:= 5020;	
+	distep_FB_AutoVenting:= E_VentingStep.ERROR_END_STOP_VALVES;	
 END_IF
 
 (* ################################################# *)
-5020:
+E_VentingStep.ERROR_END_STOP_VALVES:
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
 inputValve.fastStop ();
@@ -1397,18 +1397,18 @@ IF xDosingTimeErr THEN
 END_IF
 xStartVenting:= FALSE;
 state.runing:= FALSE;
-distep_FB_AutoVenting:= 5030;
+distep_FB_AutoVenting:= E_VentingStep.ERROR_END_DELAY_2;
 
 (* ################################################# *)
-5030:
+E_VentingStep.ERROR_END_DELAY_2:
 TON_NozzleOpen(IN:= TRUE, PT:= T#10S, Q=> , ET=> );
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:= FALSE);
-	distep_FB_AutoVenting:= 5040;	
+	distep_FB_AutoVenting:= E_VentingStep.ERROR_END_DONE;	
 END_IF
 
 (* ################################################# *)
-5040:
+E_VentingStep.ERROR_END_DONE:
 sealingCleanValve.fastStop ();
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
@@ -1434,7 +1434,7 @@ END_IF
 xStartVenting:= FALSE;
 state.runing:= FALSE;
 state.firstNozzleTestCycles:=FALSE;
-distep_FB_AutoVenting:= 0;
+distep_FB_AutoVenting:= E_VentingStep.IDLE;
 
 
 END_CASE

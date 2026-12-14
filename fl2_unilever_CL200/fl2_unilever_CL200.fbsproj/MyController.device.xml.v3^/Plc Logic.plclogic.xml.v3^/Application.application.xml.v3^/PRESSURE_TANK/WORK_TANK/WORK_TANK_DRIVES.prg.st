@@ -25,6 +25,7 @@ VAR
 	rCompletingVolume		: REAL;
 	rPiggingLevelNeed		: REAL;
 	
+	
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
@@ -77,10 +78,8 @@ machine.productFeedingValve(
 	state=> );
 	
 	
-
-
 (* ###################################################################################################################### *)
-(* ############################################# *)
+(* ###################################################################################################################### *)
 CASE distep_InletValveStering  OF
 	
 (* ############################################# *)
@@ -198,6 +197,7 @@ IF (machine.state.pigLevel > (rSetPointMIN_VolumeMeasureBuffertank-5)) THEN
 	machine.state.pigLevel:= rSetPointMIN_VolumeMeasureBuffertank-5;
 END_IF
 
+
 IF (NOT machine.state.pigStart) THEN
 	machine.tankVolume.param.setPoingLowLevel		:= rSetPointMIN_STOP_VolumeMeasureBuffertank;
 ELSE
@@ -218,7 +218,6 @@ machine.tankVolume.param.delayPumpOn			:= 1.0;
 machine.tankVolume.param.delayValveOff			:= 1.0;
 
 machine.tankVolume.param.valveA_prod_mode		:= machine.lineConfig.valveA_prod_mode;
-
 machine.tankVolume.drive(
 	volumeMeasureBuffertank:= rVolumeMeasureBuffertank_L,
 	pressureMeasureBuffertank:= rPressureMeasureBuffertank_Bar, 
@@ -234,7 +233,6 @@ IF machine.tankVolume.state.errHighHigh THEN
 	xMBErr_TankOverfill:= TRUE;
 	machine.tankVolume.drive.clearError ();
 END_IF
-
 	
 
 (* ###################################################################################################################### *)
@@ -283,7 +281,7 @@ machine.tankEmpting.drive(
 	
 (* ###################################################################################################################### *)
 IF NOT CIP_Inputs.CIP_Purge_ready AND
-	((machine.fillerAutoVenting.state.step >= 105 AND machine.fillerAutoVenting.state.step <= 700) OR
+	((machine.fillerAutoVenting.state.step >= E_VentingStep.WAIT_CIP_PURGE_READY AND machine.fillerAutoVenting.state.step <= E_VentingStep.RINSE_START) OR
 	 (machine.tankEmpting.state.distep >= 5 AND machine.tankEmpting.state.distep <= 340)) THEN
 	xMB_LineControlPurgeNotReady := TRUE;
 ELSE
@@ -421,7 +419,7 @@ machine.nozzlesCleaning.drive(
 	vS_ManifoldValve:= machine.vS_ManifoldValve,
 	vK_cleaningValve:= machine.vK_cleaningValve,
 	tankPressure:= machine.tankPressure,
-	tankVolume := machine.tankVolume,
+	tankVolume:=machine.tankVolume,
 	nozzles:= fillerMachine.nozzles,  
 	CIP_input:=CIP_Inputs,
 	CIP_output:=CIP_Outputs,
@@ -476,15 +474,14 @@ machine.nozzlesBlowing.drive(
 	vS_ManifoldValve:= machine.vS_ManifoldValve,
 	vK_cleaningValve:= machine.vK_cleaningValve,
 	tankPressure:= machine.tankPressure,
-	nozzles:= fillerMachine.nozzles, 
+	nozzles:= fillerMachine.nozzles,  
 	CIP_input:=CIP_Inputs,
 	CIP_output:=CIP_Outputs,
 	state=> machine.nozzlesBlowing.state);
 	
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
+(* ##################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
-

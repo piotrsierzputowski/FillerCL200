@@ -50,7 +50,7 @@ distep_DRV_Init				: DINT:= 0;
 
 (* ###############################################*)
 (* Tryb pracy manualnej *)
-distep_Work_MAN_INIT		: DINT:= 0;			(* Inicjalizacja maszyny *)
+distep_Work_MAN_INIT		: E_ManInitStep:= E_ManInitStep.IDLE;			(* Inicjalizacja maszyny *)
 
 (* ###############################################*)
 (* Tryb pracy automatycznej *)

@@ -1,0 +1,91 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "b6c1d0a2-3f4e-4a51-9d27-18e4f0c6a105",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+TYPE E_VentingStep :
+(
+	IDLE                    := 0,     // wait for start
+	NOZZLE_CLEAN_INIT       := 10,    // nozzle cleaning device init (no transition leads here)
+	NOZZLE_CLEAN_START      := 20,    // start nozzle cleaning device
+	NOZZLE_CLEAN_WAIT       := 30,    // wait for nozzle cleaning device
+	OPEN_POSITIONER_VALVES  := 50,    // open all Burkert valves, run tank
+	RELEASE_PRESSURE        := 60,    // release pressure, check tank low level
+	PRESSURE_START          := 70,    // start pressure (low level)
+	PRESSURE_START_DRAIN    := 80,    // start pressure (no low level)
+	DRAIN_FIRST_PHASE_START := 85,    // open valve F when level > 3
+	DRAIN_FIRST_PHASE       := 90,    // drain first mixed phase through valve F until level < 1
+	WAIT_PRESSURE_LEVEL     := 100,   // wait for pressure and minimum level
+	WAIT_CIP_PURGE_READY    := 105,   // request purge, wait for CIP purge ready
+	OPEN_DRAIN_VALVES       := 110,   // open collector drain valves and input valve
+	SELECT_MODE             := 120,   // select venting mode
+	BY_ONE_PREPARE          := 130,   // one by one: prepare (no transition leads here)
+	BY_ONE_OPEN             := 200,   // one by one: open nozzle
+	BY_ONE_NEXT             := 210,   // one by one: next nozzle
+	BY_ORDER_OPEN           := 220,   // one by one in order: open nozzle
+	BY_ORDER_NEXT           := 230,   // one by one in order: next nozzle
+	MANIFOLD_O_OPEN         := 250,   // all by dosing: open manifold valve O
+	MANIFOLD_P_OPEN         := 255,   // open manifold valve P
+	MANIFOLD_R_OPEN         := 260,   // open manifold valve R
+	MANIFOLD_S_OPEN         := 265,   // open manifold valve S
+	MANIFOLD_CLOSE          := 270,   // close manifold valves
+	HSC_SYNC                := 272,   // reset flow counters
+	HSC_SYNC_WAIT           := 274,   // wait for counter reset (50 ms)
+	ALL_BY_DOSE_OPEN        := 275,   // open all nozzles
+	ALL_BY_DOSE_WAIT        := 280,   // wait for dose
+	ALL_BY_DOSE_CLOSE       := 290,   // close all nozzles
+	BY_8_NOZZLES_1_8        := 300,   // by 8: nozzles 1-8
+	BY_8_NOZZLES_9_16       := 310,   // by 8: nozzles 9-16
+	BY_8_NOZZLES_17_24      := 320,   // by 8: nozzles 17-24
+	BY_8_NOZZLES_25_32      := 330,   // by 8: nozzles 25-32
+	BY_8_CLOSE              := 340,   // by 8: close last group
+	ALL_OPEN                := 360,   // all at once: open
+	ALL_CLOSE               := 370,   // all at once: close
+	DEC_CYCLE_COUNT         := 400,   // decrement cycle counter
+	CHECK_CYCLES            := 410,   // next cycle or test cycles
+	FIRST_TEST_PREPARE      := 450,   // first nozzle test cycles: sum product, init dosing
+	FIRST_TEST_WAIT_DRAIN   := 451,   // wait for drain valves (6 s)
+	FIRST_TEST_RUN_MODULE   := 455,   // run dosing module
+	FIRST_TEST_START_DOSING := 460,   // start dosing
+	FIRST_TEST_WAIT_DONE    := 470,   // wait for dosing done
+	FIRST_TEST_DEC_COUNT    := 480,   // decrement test cycle counter
+	FIRST_TEST_CHECK_CYCLES := 490,   // next test cycle or all-nozzle test
+	TEST_SET_BURKERT        := 500,   // test cycles: set all Burkert positions with correction
+	TEST_WAIT_DRAIN         := 501,   // wait for drain valves (6 s)
+	TEST_RUN_MODULE         := 505,   // run dosing module
+	TEST_START_DOSING       := 510,   // start dosing with rinsing valves
+	TEST_WAIT_DONE          := 520,   // wait for dosing done
+	TEST_DEC_COUNT          := 530,   // decrement test cycle counter
+	TEST_CHECK_CYCLES       := 540,   // next test cycle (max 5 extra to reach target dosing time)
+	RINSE_START             := 700,   // open rinsing valves X, Y, Z
+	RINSE_WAIT_VALVES       := 710,   // wait for rinsing valves (3 s)
+	WAIT_DRAIN_VALVE        := 720,   // wait for drain valve open
+	DRAIN_TIMER_RESET       := 730,   // reset drain timer
+	DRAIN_WAIT              := 740,   // drain (10 s)
+	FINISH_PREPARE          := 800,   // stop sealing clean valve
+	NOZZLE_CLEAN_BACK_DELAY := 810,   // delay before cleaning device back (no transition leads here)
+	NOZZLE_CLEAN_BACK_INIT  := 820,   // cleaning device init
+	NOZZLE_CLEAN_BACK       := 830,   // cleaning device back
+	NOZZLE_CLEAN_BACK_WAIT  := 840,   // wait for cleaning device back
+	CLOSE_VALVES            := 850,   // close drain and rinsing valves
+	END                     := 1000,  // end or stop: stop tank, drop purge request
+	END_DELAY_1             := 1010,  // delay 5 s
+	END_STOP_VALVES         := 1020,  // stop valves
+	END_DELAY_2             := 1030,  // delay 10 s
+	END_DONE                := 1040,  // close all valves, back to IDLE
+	ERROR_END               := 5000,  // error: stop tank, drop purge request
+	ERROR_END_DELAY_1       := 5010,  // delay 5 s
+	ERROR_END_STOP_VALVES   := 5020,  // stop valves
+	ERROR_END_DELAY_2       := 5030,  // delay 10 s
+	ERROR_END_DONE          := 5040   // close all valves, back to IDLE
+) DINT;
+END_TYPE
