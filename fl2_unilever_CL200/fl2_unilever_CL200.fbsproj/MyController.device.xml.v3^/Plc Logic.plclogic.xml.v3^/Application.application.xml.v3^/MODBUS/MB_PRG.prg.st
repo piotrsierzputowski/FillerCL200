@@ -37,11 +37,11 @@ xOut_MainSavetyValve:= xIn_PowerOn;
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMB_DOOR_DIS:= g_b_Zn_Drzwi_DIS;
+xMB_DOOR_DIS:= g_b_Flag_Door_DIS;
 
-xMB_DOOR1:= g_b_Zn_Drzwi_DIS OR (xIn_CS40_FronDoorL AND xIn_CS40_FronDoorR);
-xMB_DOOR2:= g_b_Zn_Drzwi_DIS OR (xIn_CS40_PlatineDoor);
-xMB_DOOR1_Zx:= g_b_Zn_Drzwi_DIS OR (xIn_CS40_RearDoorL);
+xMB_DOOR1:= g_b_Flag_Door_DIS OR (xIn_CS40_FronDoorL AND xIn_CS40_FronDoorR);
+xMB_DOOR2:= g_b_Flag_Door_DIS OR (xIn_CS40_PlatineDoor);
+xMB_DOOR1_Zx:= g_b_Flag_Door_DIS OR (xIn_CS40_RearDoorL);
 xMB_DOOR2_Zx:= TRUE;
 xMB_DOOR3_Zx:= TRUE;
 xMB_DOOR4_Zx:= TRUE;
@@ -50,10 +50,10 @@ xMB_DOOR6_Zx:= TRUE;
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMB_OpWait:= (NOT xMB_Kolejka);
+xMB_OpWait:= (NOT xMB_Queue);
 
-xMB_PRACA:= machine.state.active OR machine.packML_u2.state.workState.execute OR ETH_FL2ToFL1_State.workState.execute;
-xMB_PRACA_Zx:= machine.state.active;
+xMB_RUN:= machine.state.active OR machine.packML_u2.state.workState.execute OR ETH_FL2ToFL1_State.workState.execute;
+xMB_RUN_Zx:= machine.state.active;
 
 xMB_AIR_ON:= TRUE;
 xMB_FLEX_ON:= TRUE;

@@ -91,7 +91,7 @@ END_IF
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-xMB_Odp_Stop:= TRUE;
+xMB_Vent_Stop:= TRUE;
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
@@ -162,7 +162,7 @@ fillerMachine.fillerModule.drive.init ();
 
 machine.sealingCleanValve.fastStop();
 machine.state.endProductionTankCancel:= FALSE;
-xMB_Odp_Stop:= TRUE;
+xMB_Vent_Stop:= TRUE;
 machine.cmd.init:= FALSE;
 iInitRun:= iInitRun + 1;
 distep_Work_MAN_INIT:= E_ManInitStep.RESET_AXES_ERRORS;
@@ -227,7 +227,7 @@ E_ManInitStep.CHECK_TRAY:
 IF machine.tray.state.inOK OR xIn_TrayInSens OR (NOT machine.config.trayCheckEn) THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.N1_HOMING_SELECT;
 ELSIF machine.tray.state.inErr AND machine.config.trayCheckEn THEN
-	xMBErr_Rynienka:= TRUE;
+	xMBErr_DripTray:= TRUE;
 	machine.tray.init ();
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 END_IF
@@ -387,7 +387,7 @@ E_ManInitStep.N1_MOVE_HOME_POS:
 IF machine.tray.state.inOK OR xIn_TrayInSens OR (NOT machine.config.trayCheckEn) THEN
 	machine.MovePos_Nozzle.drive.startMove ();
 ELSE
-	xMBErr_Rynienka:= TRUE;
+	xMBErr_DripTray:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 END_IF
 IF machine.MovePos_Nozzle.state.done THEN
@@ -398,7 +398,7 @@ ELSIF machine.MovePos_Nozzle.state.error THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 ELSIF (NOT machine.tray.state.inOK) AND (NOT xIn_TrayInSens) THEN
 	machine.MovePos_Nozzle.drive.stopMove ();
-	xMBErr_Rynienka:= TRUE;
+	xMBErr_DripTray:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 ELSIF machine.state.globalAlarm THEN
 	machine.MovePos_Nozzle.drive.stopMove ();
@@ -930,7 +930,7 @@ ELSIF machine.MovePos_Nozzle.state.error THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 ELSIF (NOT machine.tray.state.inOK) AND (NOT xIn_TrayInSens) THEN
 	machine.MovePos_Nozzle.drive.stopMove ();
-	xMBErr_Rynienka:= TRUE;
+	xMBErr_DripTray:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 ELSIF machine.state.globalAlarm THEN
 	machine.MovePos_Nozzle.drive.stopMove ();
@@ -949,7 +949,7 @@ E_ManInitStep.CHECK_TRAY_2:
 IF machine.tray.state.inOK OR xIn_TrayInSens THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_TIMER_RESET;
 ELSE
-	xMBErr_Rynienka:= TRUE;
+	xMBErr_DripTray:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 END_IF
 
@@ -1140,7 +1140,7 @@ distep_Work_MAN_INIT:= E_ManInitStep.ABORT_WAIT_RESET;
 
 (* ###################################### *)
 E_ManInitStep.ABORT_WAIT_RESET:
-IF (NOT xMBErr_AWARIA) THEN
+IF (NOT xMBErr_FAULT) THEN
 	machine.MovePos_Nozzle.drive.init ();
 	machine.cmd.init:= FALSE;
 	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;

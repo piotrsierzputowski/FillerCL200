@@ -20,7 +20,7 @@ VAR
 	MC_SetPosition		: PLCO.MC_SetPosition;
 	xMotionsSeqStarted	: BOOL;
 	TON_TestForAWR_OFF	: TON;
-	TON_WaitForStopAWRPauza	: TON;
+	TON_WaitForStopAWRPause	: TON;
 	TON_WaitForDrvRestart	: TON;
 END_VAR
 
@@ -142,16 +142,16 @@ distep_DRV_Init := 2020;
 
 (* ################################################# *)
 2020:
-TON_WaitForStopAWRPauza  (IN:= TRUE , PT:= T#100ms , Q=> , ET=> );
-IF TON_WaitForStopAWRPauza.Q THEN
-	TON_WaitForStopAWRPauza  (IN:= FALSE);
+TON_WaitForStopAWRPause  (IN:= TRUE , PT:= T#100ms , Q=> , ET=> );
+IF TON_WaitForStopAWRPause.Q THEN
+	TON_WaitForStopAWRPause  (IN:= FALSE);
 	distep_DRV_Init := 2030;
 END_IF
 
 (* ###################################################################### *)
 2030:
-TON_WaitForStopAWRPauza  (IN:= FALSE);
-IF (NOT TON_WaitForStopAWRPauza.Q) THEN
+TON_WaitForStopAWRPause  (IN:= FALSE);
+IF (NOT TON_WaitForStopAWRPause.Q) THEN
 	distep_DRV_Init := 2040;
 END_IF
 

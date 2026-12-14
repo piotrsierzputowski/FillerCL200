@@ -16,7 +16,7 @@ VAR_GLOBAL
 	
 (* ######################################################################################### *)
 	wMB_StateMachine		AT 		%MW0:WORD;	// 40001: machine state: work, start, stop, doors, power, queue
-	xMB_PRACA					 	 	(*AT  %MX0.0*) : BOOL;
+	xMB_RUN					 	 	(*AT  %MX0.0*) : BOOL;
 	xMB_Z7_Active						(*AT  %MX0.1*) : BOOL;		(* 1 - zakrecarka aktywna , 0 - nie aktywna *)
 	xMB_START					 	 	(*AT  %MX0.2*) : BOOL;   		(* 1-wcisniety ,  0-niewcisniety *)
 	xMB_DOOR1							(*AT  %MX0.3*) : BOOL;   		(* Stan otwarcia drzwi *)
@@ -25,10 +25,10 @@ VAR_GLOBAL
 	xMB_Tank_Empty						(*AT  %MX0.6*) : BOOL;   		(* Stan zbiornika buforowego *)
 	xMB_Pump_Empty						(*AT  %MX0.6*) : BOOL;   		(* Stan  - pompa nie zalana  *)
 	xMB_Ovr_Nal							(*AT  %MX0.7*) : BOOL;    	(*Nalewarka*)
-	xMB_Ovr_Zakr							(*AT  %MX0.8*) : BOOL;    	(*Zakrecarka*)
+	xMB_Ovr_Capper							(*AT  %MX0.8*) : BOOL;    	(*Zakrecarka*)
 	xMB_OpWait							(*AT  %MX0.9*) : BOOL; 		(*Oczekiwanie na opakowania*)
-	xMB_Kolejka						 	(*AT  %MX0.10*) : BOOL;		(* Kolejka opakowan *)
-	xMB_Max_Czas_Pompy_Zewn	 			(*AT  %MX0.11*) : BOOL;		(* Maksymalny czas pracy pompy zewnetrznej *)
+	xMB_Queue						 	(*AT  %MX0.10*) : BOOL;		(* Kolejka opakowan *)
+	xMB_MaxTime_ExtPump	 			(*AT  %MX0.11*) : BOOL;		(* Maksymalny czas pracy pompy zewnetrznej *)
 	xMB_STOP								(*AT  %MX0.12*) : BOOL; 		(* Trwa zatrzymywanie *)
 	xMB_ExtStart_EN						(*AT  %MX0.13*) : BOOL; 		(* Zezwolenie na zewnetrzny START *)
 	xMB_NozzleColision						(*AT  %MX0.14*) : BOOL; 		(* Kolizja wylewek z centrownikiem/ rynienka *)
@@ -54,59 +54,59 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 	wMB_StateManual1 		AT 		%MW7:WORD;	// 40008: manual functions: manual, venting, separators, conveyor, init
 	xMB_MANUAL					 	 	(*AT  %MX7.0*) : BOOL;
-	xMB_Odp_Start					 	(*AT  %MX7.1*) : BOOL;
-	xMB_Odp_Stop					 	 	(*AT  %MX7.2*) : BOOL;
+	xMB_Vent_Start					 	(*AT  %MX7.1*) : BOOL;
+	xMB_Vent_Stop					 	 	(*AT  %MX7.2*) : BOOL;
 	xMB_AutoVentingStart					(*AT  %MX54.2*) : BOOL;		(* Uruchom oproznianie *)
 	xMB_AutoVentingStop					(*AT  %MX54.2*) : BOOL;		(* Uruchom oproznianie *)
-	xMB_SepWeNal	     		 	 	    (*AT  %MX7.5*) : BOOL; (*Separator przy nalewarce*)
-	xMB_Pompa_PAUZA					 	(*AT  %MX7.6*) : BOOL;
-	xMB_Pompa_PRACA					 	(*AT  %MX7.7*) : BOOL;
-	xMB_SepWyNal				 	 	 	(*AT  %MX7.8 *): BOOL; (*Separator przy nalewarce*)
+	xMB_SepInFiller	     		 	 	    (*AT  %MX7.5*) : BOOL; (*Separator przy nalewarce*)
+	xMB_Pump_PAUSE					 	(*AT  %MX7.6*) : BOOL;
+	xMB_Pump_RUN					 	(*AT  %MX7.7*) : BOOL;
+	xMB_SepOutFiller				 	 	 	(*AT  %MX7.8 *): BOOL; (*Separator przy nalewarce*)
 	xMB_TRN								(*AT  %MX7.9*) : BOOL;
-	xMB_Wyl_GD_EN						(*AT  %MX7.10*) : BOOL;
+	xMB_Nozzle_GD_EN						(*AT  %MX7.10*) : BOOL;
 	xMB_Centr_GD_EN					 	(*AT  %MX7.11*) : BOOL;
-	xMB_SepWyNal_2			 	 	 	(*AT  %MX7.8 *): BOOL; (*Separator przy nalewarce*)
+	xMB_SepOutFiller_2			 	 	 	(*AT  %MX7.8 *): BOOL; (*Separator przy nalewarce*)
 	xMB_Ryn					 	 		(*AT  %MX7.13*) : BOOL;
 	xMB_INIT_Start					 	(*AT  %MX7.14*) : BOOL;
 	xMB_INIT_Stop					 	(*AT  %MX7.15*) : BOOL;
 
 (* ######################################################################################### *)
 	wMB_StateManual2 		AT 		%MW8:WORD;	// 40009: nozzle positions, main valves, drive reset
-	xMB_Wyl_Home_Start				 	(*AT  %MX8.0*) : BOOL;
-	xMB_Wyl_Home_Stop				 	(*AT  %MX8.1*) : BOOL;
-	xMB_Wyl_Poz_Max				 	 	(*AT  %MX8.2*) : BOOL;
-	xMB_Wyl_Poz_Posr2				 	(*AT  %MX8.3*) : BOOL;
-	xMB_Wyl_Poz_Min				 	 	(*AT  %MX8.4*) : BOOL;
+	xMB_Nozzle_Home_Start				 	(*AT  %MX8.0*) : BOOL;
+	xMB_Nozzle_Home_Stop				 	(*AT  %MX8.1*) : BOOL;
+	xMB_Nozzle_Pos_Max				 	 	(*AT  %MX8.2*) : BOOL;
+	xMB_Nozzle_Pos_Mid2				 	(*AT  %MX8.3*) : BOOL;
+	xMB_Nozzle_Pos_Min				 	 	(*AT  %MX8.4*) : BOOL;
 	xMB_Centr						 	(*AT  %MX8.5*) : BOOL;
-	xMB_Azot						 		(*AT  %MX8.6*) : BOOL;
-	xMB_Rozdz							(*AT  %MX8.7*) : BOOL;
-	xMB_Zaw_Ssanie					 	(*AT  %MX8.8*) : BOOL;			(*  Zawor ssanie *)
-	xMB_Zaw_Tloczenie					(*AT  %MX8.9*) : BOOL;			(*  Zawor tloczenie *)
-	xMB_MZ_Sil_Glowicy					(*AT  %MX8.10*) : BOOL;
+	xMB_Nitrogen						 		(*AT  %MX8.6*) : BOOL;
+	xMB_Diverter							(*AT  %MX8.7*) : BOOL;
+	xMB_Valve_Suction					 	(*AT  %MX8.8*) : BOOL;			(*  Zawor ssanie *)
+	xMB_Valve_Delivery					(*AT  %MX8.9*) : BOOL;			(*  Zawor tloczenie *)
+	xMB_MZ_CylHead					(*AT  %MX8.10*) : BOOL;
 	xMB_RESET_NAP			 	 	 	(*AT  %MX8.11*) : BOOL:= FALSE;
-	xMB_CzSep_ON							(*AT  %MX8.12*) : BOOL;
-	xMB_MainZawor1						(*AT  %MX8.13*) : BOOL;
-	xMB_Wyl_Poz_Posr1				 	(*AT  %MX8.14*) : BOOL;
-	xMB_MainZawor2						(*AT  %MX8.15*) : BOOL;
+	xMB_SepSens_ON							(*AT  %MX8.12*) : BOOL;
+	xMB_MainValve1						(*AT  %MX8.13*) : BOOL;
+	xMB_Nozzle_Pos_Mid1				 	(*AT  %MX8.14*) : BOOL;
+	xMB_MainValve2						(*AT  %MX8.15*) : BOOL;
 
 (* ######################################################################################### *)
 	wMB_StateManual3 		AT 		%MW9:WORD;	// 40010: homing, conveyor, cleaning, centring, door disable, pump 1
-	xMB_SilPrzep_Home_Start				(*AT  %MX9.0*) : BOOL;
-	xMB_SilPrzep_Home_Stop				(*AT  %MX9.1*) : BOOL;
-	xMB_SilPrzep_Cykl					(*AT  %MX9.2*) : BOOL;
+	xMB_PusherCyl_Home_Start				(*AT  %MX9.0*) : BOOL;
+	xMB_PusherCyl_Home_Stop				(*AT  %MX9.1*) : BOOL;
+	xMB_PusherCyl_Cycle					(*AT  %MX9.2*) : BOOL;
 	xMB_Trn_Home_Start					(*AT  %MX9.3*) : BOOL;
 	xMB_Trn_Home_Stop					(*AT  %MX9.4*) : BOOL;
-	xMB_Trn_Cykl							(*AT  %MX9.5*) : BOOL;
+	xMB_Trn_Cycle							(*AT  %MX9.5*) : BOOL;
 	xMB_Trn_Fast							(*AT  %MX9.6*) : BOOL;
 	xMB_Cleaning							(*AT  %MX9.7*) : BOOL;
-	xMB_Mieszadlo						(*AT  %MX9.8*) : BOOL;
+	xMB_Mixer						(*AT  %MX9.8*) : BOOL;
 	xMB_CENTR_Home_Start					(*AT  %MX9.9*) : BOOL;
 	xMB_CENTR_Home_Stop					(*AT  %MX9.10*) : BOOL;
-	xMB_CENTR_Poz_Ocz					(*AT  %MX9.11*) : BOOL;
-	xMB_CENTR_Poz_Chw					(*AT  %MX9.12*) : BOOL;
+	xMB_CENTR_Pos_Wait					(*AT  %MX9.11*) : BOOL;
+	xMB_CENTR_Pos_Grip					(*AT  %MX9.12*) : BOOL;
 	xMB_DOOR_DIS							(*AT  %MX9.13*) : BOOL;			(* Deaktyeacja drzwi *)
-	xMB_Pompa_1_PAUZA					(*AT  %MX9.14*) : BOOL;
-	xMB_Pompa_1_PRACA					(*AT  %MX9.15*) : BOOL;
+	xMB_Pump_1_PAUSE					(*AT  %MX9.14*) : BOOL;
+	xMB_Pump_1_RUN					(*AT  %MX9.15*) : BOOL;
 
 (* ######################################################################################### *)
 (* ######################################################################################### *)
@@ -118,14 +118,14 @@ VAR_GLOBAL
 
 (* ######################################################################################### *)
 	wMB_StateOptions 		AT 		%MW13:WORD;	// 40014: suction, external device, rotator zero, dry run block, filler test
-	xMB_Odsysanie_EZ1				(*AT  %MX13.0*) : BOOL;
-	xMB_Odsysanie_EZ2				(*AT  %MX13.1*) : BOOL;
-	xMB_Odsysanie_EZ3				(*AT  %MX13.2*) : BOOL;
+	xMB_Suction_EZ1				(*AT  %MX13.0*) : BOOL;
+	xMB_Suction_EZ2				(*AT  %MX13.1*) : BOOL;
+	xMB_Suction_EZ3				(*AT  %MX13.2*) : BOOL;
 	xMB_KartoniarkaWork				(*AT  %MX13.3*) : BOOL;
 	xMB_ExtDeviceWork				(*AT  %MX13.3*) : BOOL;
 	xMBSt_RotatorsSetingZero						: BOOL;
 
-	xMB_BlokadaSuchoBieguState		(*AT  %MX13.11*) : BOOL;
+	xMB_DryRunBlockState		(*AT  %MX13.11*) : BOOL;
 	xMB_STAT_PRZERWA_PAX				(*AT  %MX13.12*) : BOOL;
 	//xMB_CyklTestDozownika_EN			(*AT  %MX13.13*) : BOOL;
 	xMB_AutoFillerTest				(*AT  %MX13.13*) : BOOL;
@@ -149,18 +149,18 @@ VAR_GLOBAL
 
 (* ######################################################################################### *)
 	wMB_StateNozzleValves 		AT 		%MW15:WORD;	// 40016: nozzle valves 1-6, DV test / venting cycles, sanitization
-	xMB_EZ_Wylewka1						(*AT  %MX15.0*) : BOOL;
-	xMB_EZ_Wylewka2						(*AT  %MX15.1*) : BOOL;
-	xMB_EZ_Wylewka3						(*AT  %MX15.2*) : BOOL;
-	xMB_EZ_Wylewka4						(*AT  %MX15.3*) : BOOL;
-	xMB_EZ_Wylewka5						(*AT  %MX15.4*) : BOOL;
-	xMB_EZ_Wylewka6						(*AT  %MX15.5*) : BOOL;
-	xMB_DV1_CyklTestowy					(*AT  %MX15.6*) : BOOL;
-	xMB_DV2_CyklTestowy					(*AT  %MX15.7*) : BOOL;
-	xMB_DV1_OdpowCykl					(*AT  %MX15.8*) : BOOL;
-	xMB_DV2_OdpowCykl					(*AT  %MX15.9*) : BOOL;
-	xMB_DV5_CyklTestowy					(*AT  %MX15.10*) : BOOL;
-	xMB_DV6_CyklTestowy					(*AT  %MX15.11*) : BOOL;
+	xMB_EZ_Nozzle1						(*AT  %MX15.0*) : BOOL;
+	xMB_EZ_Nozzle2						(*AT  %MX15.1*) : BOOL;
+	xMB_EZ_Nozzle3						(*AT  %MX15.2*) : BOOL;
+	xMB_EZ_Nozzle4						(*AT  %MX15.3*) : BOOL;
+	xMB_EZ_Nozzle5						(*AT  %MX15.4*) : BOOL;
+	xMB_EZ_Nozzle6						(*AT  %MX15.5*) : BOOL;
+	xMB_DV1_TestCycle					(*AT  %MX15.6*) : BOOL;
+	xMB_DV2_TestCycle					(*AT  %MX15.7*) : BOOL;
+	xMB_DV1_VentCycle					(*AT  %MX15.8*) : BOOL;
+	xMB_DV2_VentCycle					(*AT  %MX15.9*) : BOOL;
+	xMB_DV5_TestCycle					(*AT  %MX15.10*) : BOOL;
+	xMB_DV6_TestCycle					(*AT  %MX15.11*) : BOOL;
 	xMB_CleanOnWork						(*AT  %MX15.12*) : BOOL;
 	xMB_Sanityzacja						(*AT  %MX15.13*) : BOOL;
 
@@ -169,21 +169,21 @@ VAR_GLOBAL
 	wMB_StateDV1					AT	%MW16:WORD;	// 40017: vacuum cleaner, DV1 venting / washing / homing
 	//g_D_CNT_Zakr	 		AT 	%MD16:UDINT;			(* Licznik - zakrecarka *)
 	xMB_VacumCleaner						(*AT  %MX16.1*) : BOOL;
-	xMB_DV1_Odp_Start				 	(*AT  %MX16.5*) : BOOL;
-	xMB_DV1_Odp_Stop					 	(*AT  %MX16.6*) : BOOL;
-	xMB_DV1_Mycie						(*AT  %MX16.7*) : BOOL;
+	xMB_DV1_Vent_Start				 	(*AT  %MX16.5*) : BOOL;
+	xMB_DV1_Vent_Stop					 	(*AT  %MX16.6*) : BOOL;
+	xMB_DV1_Cleaning						(*AT  %MX16.7*) : BOOL;
 	
 	
 	xMB_Homing_Run_DV1					(*AT  %MX16.10*) : BOOL;
 	xMB_Homing_End_DV1					(*AT  %MX16.11*) : BOOL;
 	
-	xMB_DV2_Odp_Start				 	(*AT  %MX16.15*) : BOOL;
+	xMB_DV2_Vent_Start				 	(*AT  %MX16.15*) : BOOL;
 
 	
 (* ######################################################################################### *)
 	wMB_StateDV2					AT	%MW17:WORD;	// 40018: DV2 venting / washing / homing, package blow
-	xMB_DV2_Odp_Stop					 	(*AT  %MX17.0*) : BOOL;
-	xMB_DV2_Mycie						(*AT  %MX17.1*) : BOOL;
+	xMB_DV2_Vent_Stop					 	(*AT  %MX17.0*) : BOOL;
+	xMB_DV2_Cleaning						(*AT  %MX17.1*) : BOOL;
 
 	xMB_PackBlow							(*AT  %MX17.3*) : BOOL;
 	xMB_Homing_Run_DV2					(*AT  %MX17.4*) : BOOL;
@@ -192,21 +192,21 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 	wMB_StateSealing 		AT 		%MW18:WORD;	// 40019: heating / sealing valves, pump 2, end of tank
 	
-	xMB_EZ_SepPrzygrzewanie1			(*AT  %MX18.0*) : BOOL;
-	xMB_EZ_SilPrzygrzewanie1			(*AT  %MX18.1*) : BOOL;
-	xMB_EZ_CentrPrzygrzewanie1		(*AT  %MX18.2*) : BOOL;
-	xMB_EZ_ProzniaPrzygrzewanie1		(*AT  %MX18.3*) : BOOL;
-	xMB_EZ_SilPodPrzygrzewanie1		(*AT  %MX18.4*) : BOOL;
+	xMB_EZ_SepPreheat1			(*AT  %MX18.0*) : BOOL;
+	xMB_EZ_CylPreheat1			(*AT  %MX18.1*) : BOOL;
+	xMB_EZ_CentrPreheat1		(*AT  %MX18.2*) : BOOL;
+	xMB_EZ_VacuumPreheat1		(*AT  %MX18.3*) : BOOL;
+	xMB_EZ_CylLiftPreheat1		(*AT  %MX18.4*) : BOOL;
 
-	xMB_EZ_SepZgrzewanie1				(*AT  %MX18.6*) : BOOL;
-	xMB_EZ_SilZgrzewanie1				(*AT  %MX18.7*) : BOOL;
-	xMB_Pompa_2_PAUZA				(*AT  %MX7.8*) : BOOL;
-	xMB_Pompa_2_PRACA				(*AT  %MX7.9*) : BOOL;
+	xMB_EZ_SepSealing1				(*AT  %MX18.6*) : BOOL;
+	xMB_EZ_CylSealing1				(*AT  %MX18.7*) : BOOL;
+	xMB_Pump_2_PAUSE				(*AT  %MX7.8*) : BOOL;
+	xMB_Pump_2_RUN				(*AT  %MX7.9*) : BOOL;
 
-	xMB_EZ_SepZasyp					(*AT  %MX18.10*) : BOOL;
-	xMB_StartZasyp					(*AT  %MX18.11*) : BOOL;
+	xMB_EZ_SepFeed					(*AT  %MX18.10*) : BOOL;
+	xMB_StartFeed					(*AT  %MX18.11*) : BOOL;
 	xMB_EndTank						(*AT  %MX18.13*) : BOOL;
-	xMB_Err_Max_CzasZark_Z5			(*AT  %MX18.15*) : BOOL;	
+	xMB_Err_MaxCapperTime_Z5			(*AT  %MX18.15*) : BOOL;	
 	
 (* ######################################################################################### *)
 	
@@ -230,13 +230,13 @@ VAR_GLOBAL
 	wMB_StateValves					AT	%MW23:WORD;	// 40024: dosing / distributor / inlet valves, MC simulation, cancel order
 	xMB_EZ_Doz1						(*AT  %MX23.0*) : BOOL;
 	xMB_EZ_Doz2						(*AT  %MX23.1*) : BOOL;
-	xMB_EZ_Rozdz1					(*AT  %MX23.2*) : BOOL;
-	xMB_EZ_Rozdz2					(*AT  %MX23.3*) : BOOL;
+	xMB_EZ_Diverter1					(*AT  %MX23.2*) : BOOL;
+	xMB_EZ_Diverter2					(*AT  %MX23.3*) : BOOL;
 	
-	xMB_EZ_ZaworIN_1					(*AT  %MX23.4*) : BOOL;
-	xMB_EZ_ZaworIN_2					(*AT  %MX23.5*) : BOOL;
-	xMB_EZ_WylewkiDoMycia			(*AT  %MX23.6*) : BOOL;
-	xMB_EZ_PrzelewR					(*AT  %MX23.7*) : BOOL;
+	xMB_EZ_ValveIN_1					(*AT  %MX23.4*) : BOOL;
+	xMB_EZ_ValveIN_2					(*AT  %MX23.5*) : BOOL;
+	xMB_EZ_NozzlesToCleaning			(*AT  %MX23.6*) : BOOL;
+	xMB_EZ_OverflowR					(*AT  %MX23.7*) : BOOL;
 
 	xMB_EmptyingPipeAfterFinish			: BOOL;
 	xMB_CancelOrder						: BOOL;
@@ -332,7 +332,7 @@ VAR_GLOBAL
 	
 (* ######################################################################################### *)
 	
-	xMB_EZ_Sil_WbWieczk1				(*AT  %MX18.15*) : BOOL;
+	xMB_EZ_Cyl_LidInsert1				(*AT  %MX18.15*) : BOOL;
 
 	//wMB_IN0 							AT %MW45 : WORD;  (*PLC*)
 	//wMB_IN1							AT %MW46 : WORD;  (*STB_IN1*)

@@ -47,13 +47,13 @@ xMBStr_START_Rcv				:= wMBStr_ClearAck.3;
 xMBStr_PLC_EN					:= wMBStr_ClearAck.4;
 xMBStr_PLC_DIS					:= wMBStr_ClearAck.5;
 xMBStr_HMI_OK					:= wMBStr_ClearAck.6;
-xMBStr_Clr_ZakrOFF_Info			:= wMBStr_ClearAck.7;
+xMBStr_Clr_CapperOFF_Info			:= wMBStr_ClearAck.7;
 xMBStr_Clr_Err_Z5				:= wMBStr_ClearAck.9;
 xMBStr_ClrEndOfLiquid			:= wMBStr_ClearAck.10;
-xMBStr_CLR_MAX_CzasPompy		:= wMBStr_ClearAck.11;
+xMBStr_CLR_MAX_PumpTime		:= wMBStr_ClearAck.11;
 xMBStr_CLR_QUE					:= wMBStr_ClearAck.12;
-xMBStr_CLR_Kolizja				:= wMBStr_ClearAck.14;
-xMBStr_CLR_Cnt_Zakr				:= wMBStr_ClearAck.15;
+xMBStr_CLR_Collision				:= wMBStr_ClearAck.14;
+xMBStr_CLR_Cnt_Capper				:= wMBStr_ClearAck.15;
 
 
 (* ###################################################################################################################### *)
@@ -189,14 +189,14 @@ TON_FiltrPressStartMFill (IN:= xIn_KeyStart, PT:= T#100MS, Q=> , ET=> );
 
 (* ###################################################################################################################### *)
 xMB_Z7_Active:= ETH_Cap1ToFl.ready;
-xMB_MFill_Active_Zx:= g_b_Zn_PRACA_EN;
+xMB_MFill_Active_Zx:= g_b_Flag_RUN_EN;
 
 (* ###################################################################################################################### *)
 (* ###################################### *)
 (* Ustawianie znacznika PRACA Enable *)
 IF xMBStr_PLC_EN  THEN
 	xMBStr_PLC_EN:= FALSE;
-	g_b_Zn_PRACA_EN:= TRUE;
+	g_b_Flag_RUN_EN:= TRUE;
 	wMBStr_ClearAck.4 := FALSE;
 END_IF;
 
@@ -204,7 +204,7 @@ END_IF;
 (* Kasowanie znacznika PRACA Enable *)
 IF xMBStr_PLC_DIS  THEN
 	xMBStr_PLC_DIS:= FALSE;
-	g_b_Zn_PRACA_EN:= FALSE;
+	g_b_Flag_RUN_EN:= FALSE;
 	wMBStr_ClearAck.5 := FALSE;
 END_IF;
 
@@ -238,9 +238,9 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################### *)
 (* Kasowanie okna MAX CZAS PRACY POMPY *)
-IF xMBStr_CLR_MAX_CzasPompy THEN
-	xMBStr_CLR_MAX_CzasPompy:= FALSE;
-	xMB_Max_Czas_Pompy_Zewn:= FALSE;
+IF xMBStr_CLR_MAX_PumpTime THEN
+	xMBStr_CLR_MAX_PumpTime:= FALSE;
+	xMB_MaxTime_ExtPump:= FALSE;
 	wMBStr_ClearAck.10 := FALSE;
 END_IF
 
@@ -251,34 +251,34 @@ xMBRun_DOOR_DIS:= wMBRun_Disable.13;
 xMBStop_DOOR_DIS:= wMBStop_Disable.13;
 
 (* ############################################################################# *)
-xMB_DOOR_DIS:= g_b_Zn_Drzwi_DIS;
+xMB_DOOR_DIS:= g_b_Flag_Door_DIS;
 (* ###################################### *)
 (* Aktywacja / deaktywacja drzwi *)
 IF xMBRun_DOOR_DIS THEN
 	xMBRun_DOOR_DIS:= FALSE;
-	g_b_Zn_Drzwi_DIS:= TRUE;
+	g_b_Flag_Door_DIS:= TRUE;
 	TON_DoorClose_Dis(IN:= FALSE, PT:= , Q=> , ET=> );
 	wMBRun_Disable.13 := FALSE;
 END_IF
 IF xMBStop_DOOR_DIS THEN
 	xMBStop_DOOR_DIS:= FALSE;
-	g_b_Zn_Drzwi_DIS:= FALSE;
+	g_b_Flag_Door_DIS:= FALSE;
 	TON_DoorClose_Dis(IN:= FALSE, PT:= , Q=> , ET=> );
 	wMBStop_Disable.13 := FALSE;
 END_IF
 
 g_b_CloseAllDoor:= xIn_CS40_FronDoorL AND xIn_CS40_FronDoorR;
 
-TON_DoorClose_Dis(IN:= g_b_Zn_Drzwi_DIS AND g_b_CloseAllDoor, PT:= T#15S, Q=> , ET=> );
+TON_DoorClose_Dis(IN:= g_b_Flag_Door_DIS AND g_b_CloseAllDoor, PT:= T#15S, Q=> , ET=> );
 IF TON_DoorClose_Dis.Q THEN
-	g_b_Zn_Drzwi_DIS:= FALSE;
+	g_b_Flag_Door_DIS:= FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################### *)
-IF xMBStr_CLR_Kolizja THEN
-	xMBStr_CLR_Kolizja:= FALSE;
+IF xMBStr_CLR_Collision THEN
+	xMBStr_CLR_Collision:= FALSE;
 	xMB_NozzleColision:= FALSE;
 	wMBStr_ClearAck.14 := FALSE;
 END_IF

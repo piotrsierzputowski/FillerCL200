@@ -39,7 +39,7 @@ __IMPLEMENTATION__
 (* ############################################################ *)
 (* 40501 *)
 Refr_501(
-	B00:= xMB_PRACA, 
+	B00:= xMB_RUN, 
 	B01:= xMB_InitDrives_Zx, 
 	B02:= xMB_START_Zx, 
 	B03:= xMB_MFill_Active_Zx, 
@@ -49,11 +49,11 @@ Refr_501(
 	B07:= xMB_Ovr_Z12_OPAK, 
 	B08:= xMB_Wait_Z12, 
 	B09:= xMB_Wait_Z34, 
-	B10:= xMB_Que_Opak_Z12, 
-	B11:= xMB_Que_Opak_Z34, 
-	B12:= xMB_Oczk_na_Nakr_Z1, 
+	B10:= xMB_Que_Pack_Z12, 
+	B11:= xMB_Que_Pack_Z34, 
+	B12:= xMB_WaitForCap_Z1, 
 	B13:= xMB_Que_Nak_Z2, 
-	B14:= xMB_Que_Nakr_Sort_Down, 
+	B14:= xMB_Que_Cap_Sorter_Down, 
 	B15:= xMB_Que_Nak_Sort_Up, 
 	W=> wMB_StateZx1);
 
@@ -72,7 +72,7 @@ Refr_502(
 	B09:= xMB_Rdy_Z2, 
 	B10:= xMB_Rdy_Z3, 
 	B11:= xMB_Rdy_Z4, 
-	B12:= xMB_Low_Nakr_Sort_Kosz, 
+	B12:= xMB_Low_Cap_Sorter_Bin, 
 	B13:= xMB_Low_Z2, 
 	B14:= xMB_Low_Z3, 
 	B15:= xMB_Clr_Line, 

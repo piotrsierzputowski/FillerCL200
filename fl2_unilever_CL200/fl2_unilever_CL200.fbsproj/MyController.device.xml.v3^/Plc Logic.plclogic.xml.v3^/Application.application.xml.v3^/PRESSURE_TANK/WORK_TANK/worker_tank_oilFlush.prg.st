@@ -225,7 +225,7 @@ machine.oilFlushing.drive(
 	tankVolume:=machine.tankVolume,
 	sealingCleanValve:=machine.sealingCleanValve,
 	dosingModule:=fillerMachine.dosingModule,
-	xAlarm:= xMBErr_AWARIA OR xTank_MBErr_AWARIA,
+	xAlarm:= xMBErr_FAULT OR xTank_MBErr_FAULT,
 	param:= machine.oilFlushing.param, 
 	vT_CIPValve:=machine.vT_CIPValve,
 	vH_Sprayball:= machine.vH_sprayBollsValve,

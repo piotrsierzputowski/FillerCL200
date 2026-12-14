@@ -16,14 +16,14 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 	wMBErr0 								AT  %MW1002 : WORD;	// 41003
 
-	xMBErr_AWARIA						(*AT %MX2.0*) : BOOL;		(* Awaria globalna *)
+	xMBErr_FAULT						(*AT %MX2.0*) : BOOL;		(* Awaria globalna *)
 	xMBErr_PLC   						(*AT %MX2.1*) : BOOL;		(* Brak komunikacji z PLC *)
 	xMBErr_NozzleAxis						(*AT %MX2.2*) : BOOL;		(* Blad napedu wylewek podczas pracy *)
 	xMBErr_NozzlePositioning					(*AT %MX2.3*) : BOOL;		(* Blad napedu wylewek podczas poozycjonowania - przekroczony czas pozycjonowania *)
 	xMBErr_PumpPositioning						(*AT %MX2.4*) : BOOL;		(* Blad napedu pompy - przekroczony czas pozycjonowania *)
 	xMBErr_ExternalPump					(*AT %MX2.5*) : BOOL;		(* Blad - przekroczony maksymalny czas pracy pompy zewnetrznej *)
 	xMBErr_TampTime					(*AT %MX2.6*) : BOOL;		(* Blad - przekroczony maksymalny czas tloczenia - POMPA *)
-	xMBErr_Bariera						(*AT %MX2.7*) : BOOL;		(* Blad - przerwanie bariery swietlnej *)
+	xMBErr_LightCurtain						(*AT %MX2.7*) : BOOL;		(* Blad - przerwanie bariery swietlnej *)
 	xMBErr_FillerDoor					(*AT %MX2.8*) : BOOL;		(* Otwarte drzwi przednie podczas pracy *)
 	//xMBErr_FillerUpCover					(*AT %MX2.9*) : BOOL;		(* Otwarte drzwi tylnie podczas pracy *)
 	xMBErr_TankFL1_AirPressure						: BOOL;
@@ -38,19 +38,19 @@ VAR_GLOBAL
 	wMBErr1 								AT  %MW1003 : WORD;	// 41004
 
 	xMBErr_Fal_Trn						(*AT  %MX3.0*) : BOOL;		(* Blad komunikacji z falownikiem transportera *)
-	xMBErr_Rynienka						(*AT  %MX3.1*) : BOOL;		(* Blad rynienki *)
+	xMBErr_DripTray						(*AT  %MX3.1*) : BOOL;		(* Blad rynienki *)
 	xMBErr_TankOverfill					(*AT  %MX3.2*) : BOOL;		(* Przelanie zbiornika buforowego *)
 	xMBErr_ModDoz_NOT_Rdy				(*AT  %MX3.3*) : BOOL;		(* Modul dozujacy nie gotowy *)
 	xMBErr_ModDoz_Err					(*AT  %MX3.4*) : BOOL;		(* Modul dozujacy - awaria *)
 	xMBErr_PozCentr						(*AT %MX3.5*) : BOOL;		(* Blad napedu wylewek podczas poozycjonowania - przekroczony czas pozycjonowania *)
 	xMBErr_Centr							(*AT %MX3.6*) : BOOL;		(* Blad napedu wylewek podczas pracy *)
-	xMBErr_KolCentrWyl					(*AT %MX3.7*) : BOOL;		(* Blad kolizja podczas pracy  *)
-	xMBErr_KolCentrWyl_Pos				(*AT %MX3.8*) : BOOL;		(* Blad kolizja podczas ustawiania  *)
-	xMBErr_Brak_Plynu					(*AT %MX3.9*) : BOOL;		(* Aktywny czujnik sucho biegu w czasie pracy - brak plynu *)
-	xMBErr_CyklDoz						(*AT  %MX3.10*) : BOOL;		(* Error  cyklu dozowania *)		(* @@@ !!!! *)
+	xMBErr_CollCentrNozzle					(*AT %MX3.7*) : BOOL;		(* Blad kolizja podczas pracy  *)
+	xMBErr_CollCentrNozzle_Pos				(*AT %MX3.8*) : BOOL;		(* Blad kolizja podczas ustawiania  *)
+	xMBErr_NoLiquid					(*AT %MX3.9*) : BOOL;		(* Aktywny czujnik sucho biegu w czasie pracy - brak plynu *)
+	xMBErr_DosingCycle						(*AT  %MX3.10*) : BOOL;		(* Error  cyklu dozowania *)		(* @@@ !!!! *)
 	xMBErr_PaxApproachSensor				: BOOL;
 	xMBErr_RozlaniePlynu					(*AT  %MX3.11*) : BOOL;		(* Rozlanie plynu  - zagrozenie wybuchem *)
-	xMBErr_CentrBariera					(*AT  %MX3.12*) : BOOL;
+	xMBErr_CentrLightCurtain					(*AT  %MX3.12*) : BOOL;
 	xMBErr_MainAirValveFault				: BOOL;
 	xMBErr_TankFL1AirValveFault				: BOOL;
 	xMBErr_TankFL2AirValveFault				: BOOL;
@@ -69,7 +69,7 @@ VAR_GLOBAL
 	xMBErr_RotatorTimeoutError						: BOOL;	
 	xMBErr_RotatorTorqueError						: BOOL;
 	xMBErr_NoCommCPU								: BOOL;
-	xMBErr_Brak_Plynu_AutoClean						: BOOL;	
+	xMBErr_NoLiquid_AutoClean						: BOOL;	
 	xMBErr_pseFillerCentr_L					 		: BOOL;	
 	xMBErr_pseFillerCentr_M					 		: BOOL;	
 	xMBErr_pseFillerCentr_R					 		: BOOL;	

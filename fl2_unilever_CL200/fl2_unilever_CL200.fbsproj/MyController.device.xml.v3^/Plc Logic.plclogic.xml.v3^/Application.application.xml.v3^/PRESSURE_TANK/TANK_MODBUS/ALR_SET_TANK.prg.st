@@ -28,7 +28,7 @@ IF (g_W_Tank_Err0_SET <>0) THEN
 		xTank_MBErr_Ext_Err:= TRUE;
 	END_IF
 	IF (g_W_Tank_MBErr0 <> 0) THEN
-		xTank_MBErr_AWARIA:= TRUE;
+		xTank_MBErr_FAULT:= TRUE;
 		g_W_Tank_MBErr0:= g_W_Tank_MBErr0 OR ( 2#0000_0000_0000_0001);
 	END_IF
 	g_W_Tank_Err0_SET:= 0;
@@ -40,7 +40,7 @@ END_IF
 IF (g_W_Tank_Err1_SET <>0) THEN
 	g_W_Tank_MBErr1:= g_W_Tank_MBErr1 OR g_W_Tank_Err1_SET;
 	IF (g_W_Tank_MBErr1 <> 0) THEN
-		xTank_MBErr_AWARIA:= TRUE;
+		xTank_MBErr_FAULT:= TRUE;
 		g_W_Tank_MBErr0:= g_W_Tank_MBErr0 OR ( 2#0000_0000_0000_0001);
 	END_IF
 	g_W_Tank_Err1_SET:= 0;
@@ -51,7 +51,7 @@ END_IF
 IF (g_W_Tank_Err2_SET <>0) THEN
 	g_W_Tank_MBErr2:= g_W_Tank_MBErr2 OR g_W_Tank_Err2_SET;
 	IF (g_W_Tank_MBErr2 <> 0) THEN
-		xTank_MBErr_AWARIA:= TRUE;
+		xTank_MBErr_FAULT:= TRUE;
 		g_W_Tank_MBErr0:= g_W_Tank_MBErr0 OR ( 2#0000_0000_0000_0001);
 	END_IF
 	g_W_Tank_Err2_SET:= 0;
@@ -62,7 +62,7 @@ END_IF
 IF (g_W_Tank_Err3_SET <>0) THEN
 	g_W_Tank_MBErr3:= g_W_Tank_MBErr3 OR g_W_Tank_Err3_SET;
 	IF (g_W_Tank_MBErr3 <> 0) THEN
-		xTank_MBErr_AWARIA:= TRUE;
+		xTank_MBErr_FAULT:= TRUE;
 		g_W_Tank_MBErr0:= g_W_Tank_MBErr0 OR ( 2#0000_0000_0000_0001);
 	END_IF
 	g_W_Tank_Err3_SET:= 0;
@@ -73,7 +73,7 @@ END_IF
 IF (g_W_Tank_Err4_SET <>0) THEN
 	g_W_Tank_MBErr4:= g_W_Tank_MBErr4 OR g_W_Tank_Err4_SET;
 	IF (g_W_Tank_MBErr4 <> 0) THEN
-		xTank_MBErr_AWARIA:= TRUE;
+		xTank_MBErr_FAULT:= TRUE;
 		g_W_Tank_MBErr0:= g_W_Tank_MBErr0 OR ( 2#0000_0000_0000_0001);
 	END_IF
 	g_W_Tank_Err4_SET:= 0;

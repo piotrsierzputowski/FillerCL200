@@ -28,12 +28,12 @@ __IMPLEMENTATION__
 
 (* 403003 *)
 Refr_03(
-	B00:= xTank_MBErr_AWARIA, 
+	B00:= xTank_MBErr_FAULT, 
 	B01:= xTank_MBErr_PLC, 
 	B02:= xTank_MBErr_TempOvr, 
-	B03:= xTank_MBErr_CzasGrzania, 
-	B04:= xTank_MBErr_CzasCyklu, 
-	B05:= xTank_MBErr_ZbiornikFull, 
+	B03:= xTank_MBErr_HeatingTime, 
+	B04:= xTank_MBErr_CycleTime, 
+	B05:= xTank_MBErr_TankFull, 
 	B06:= xTank_MBErr_PressureNoStering, 
 	B07:= xTank_MBErr_TimeOut_AirpressurePump, 
 	B08:= xTank_MBErr_LeakDetectioMinorPumpAL25MG06, 

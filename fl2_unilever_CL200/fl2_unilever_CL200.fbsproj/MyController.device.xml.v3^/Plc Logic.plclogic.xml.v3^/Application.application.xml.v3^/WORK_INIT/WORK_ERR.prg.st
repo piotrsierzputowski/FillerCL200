@@ -47,10 +47,10 @@ xMBStop_Cleaning		:= FALSE;
 xMB_Cleaning			:= FALSE;
 xZnCleaning				:= FALSE;
 machine.inputValve.fastStop ();
-xMBRun_Odp				:= FALSE;
-xMBStop_Odp				:= FALSE;
-xMB_Odp_Start			:= FALSE;
-xMB_Odp_Stop			:= FALSE;
+xMBRun_Vent				:= FALSE;
+xMBStop_Vent				:= FALSE;
+xMB_Vent_Start			:= FALSE;
+xMB_Vent_Stop			:= FALSE;
 xZnVenting				:= FALSE;
 
 (* ############################################################################################################## *)

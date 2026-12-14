@@ -19,17 +19,17 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
-xMBRun_Wyl_Poz_Min:= wMBRun_NozzleAxis.3;
-xMBRun_Wyl_Poz_MAX:= wMBRun_NozzleAxis.1;
-xMBRun_Wyl_Poz_Posr1:= wMBRun_NozzleAxis.12;
-xMBRun_Wyl_Poz_Posr2:= wMBRun_NozzleAxis.2;
-xMBRun_Wyl_HOME:= wMBRun_NozzleAxis.0;
+xMBRun_Nozzle_Pos_Min:= wMBRun_NozzleAxis.3;
+xMBRun_Nozzle_Pos_MAX:= wMBRun_NozzleAxis.1;
+xMBRun_Nozzle_Pos_Mid1:= wMBRun_NozzleAxis.12;
+xMBRun_Nozzle_Pos_Mid2:= wMBRun_NozzleAxis.2;
+xMBRun_Nozzle_HOME:= wMBRun_NozzleAxis.0;
 
-xMBStop_Wyl_Poz_Min:= wMBStop_NozzleAxis.3;
-xMBStop_Wyl_Poz_MAX:= wMBStop_NozzleAxis.1;
-xMBStop_Wyl_Poz_Posr1:= wMBStop_NozzleAxis.12;
-xMBStop_Wyl_Poz_Posr2:= wMBStop_NozzleAxis.2;
-xMBStop_Wyl_HOME:= wMBStop_NozzleAxis.0;
+xMBStop_Nozzle_Pos_Min:= wMBStop_NozzleAxis.3;
+xMBStop_Nozzle_Pos_MAX:= wMBStop_NozzleAxis.1;
+xMBStop_Nozzle_Pos_Mid1:= wMBStop_NozzleAxis.12;
+xMBStop_Nozzle_Pos_Mid2:= wMBStop_NozzleAxis.2;
+xMBStop_Nozzle_HOME:= wMBStop_NozzleAxis.0;
 
 
 xMBRun_NozzleMoveToOutside	:= wMBRun_NozzleAxis.5;
@@ -43,32 +43,32 @@ CASE distep_ManMoveNozzles OF
 
 (* ################### *)
 0:
-IF (NOT machine.state.active) AND machine.state.initializationStatus AND xMBRun_Wyl_Poz_MAX THEN
+IF (NOT machine.state.active) AND machine.state.initializationStatus AND xMBRun_Nozzle_Pos_MAX THEN
 	CLR_MAN_GO_POS ();
-	xMB_Wyl_Poz_Max:= TRUE;
+	xMB_Nozzle_Pos_Max:= TRUE;
 	machine.MovePos_Nozzle.param.speed:=  500;
 	machine.MovePos_Nozzle.param.target:= WORD_TO_REAL (wMB_NozzleMaxPos);
 	distep_ManMoveNozzles:= 10;
-ELSIF (NOT machine.state.active) AND machine.state.initializationStatus AND xMBRun_Wyl_Poz_Min THEN
+ELSIF (NOT machine.state.active) AND machine.state.initializationStatus AND xMBRun_Nozzle_Pos_Min THEN
 	CLR_MAN_GO_POS ();	
-	xMB_Wyl_Poz_Min:= TRUE;
+	xMB_Nozzle_Pos_Min:= TRUE;
 	machine.MovePos_Nozzle.param.speed:=  500;
 	machine.MovePos_Nozzle.param.target:= WORD_TO_REAL (wMB_NozzleMinPos);
 	distep_ManMoveNozzles:= 10;
-ELSIF (NOT machine.state.active) AND machine.state.initializationStatus AND xMBRun_Wyl_Poz_Posr1 THEN
+ELSIF (NOT machine.state.active) AND machine.state.initializationStatus AND xMBRun_Nozzle_Pos_Mid1 THEN
 	CLR_MAN_GO_POS ();	
-	xMB_Wyl_Poz_Posr1:= TRUE;
+	xMB_Nozzle_Pos_Mid1:= TRUE;
 	machine.MovePos_Nozzle.param.speed:=  500;
 	machine.MovePos_Nozzle.param.target:= WORD_TO_REAL (wMB_NozzleMiddlePos1);
 	distep_ManMoveNozzles:= 10;
-ELSIF (NOT machine.state.active) AND machine.state.initializationStatus AND xMBRun_Wyl_Poz_Posr2 THEN
+ELSIF (NOT machine.state.active) AND machine.state.initializationStatus AND xMBRun_Nozzle_Pos_Mid2 THEN
 	CLR_MAN_GO_POS ();	
-	xMB_Wyl_Poz_Posr2:= TRUE;
+	xMB_Nozzle_Pos_Mid2:= TRUE;
 	machine.MovePos_Nozzle.param.speed:=  500;
 	machine.MovePos_Nozzle.param.target:= WORD_TO_REAL (wMB_NozzleMiddlePos2);
 	distep_ManMoveNozzles:= 10;
 ELSIF machine.state.active OR (NOT machine.state.initializationStatus) THEN
-	IF xMBRun_Wyl_Poz_MAX OR xMBRun_Wyl_Poz_Min OR xMBRun_Wyl_Poz_Posr1 OR xMBRun_Wyl_Poz_Posr2 THEN
+	IF xMBRun_Nozzle_Pos_MAX OR xMBRun_Nozzle_Pos_Min OR xMBRun_Nozzle_Pos_Mid1 OR xMBRun_Nozzle_Pos_Mid2 THEN
 		distep_ManMoveNozzles:= 1000;	
 	END_IF
 END_IF
@@ -114,7 +114,7 @@ ELSE
 		IF (NOT xIn_NozzlePresent[31]) THEN xMBErr_Nozzle31_Extended:= TRUE; END_IF
 		IF (NOT xIn_NozzlePresent[32]) THEN xMBErr_Nozzle32_Extended:= TRUE; END_IF
 		IF xNozzleBarierOK THEN
-			xMBErr_Bariera:= TRUE;	
+			xMBErr_LightCurtain:= TRUE;	
 		END_IF
 	END_IF	
 	distep_ManMoveNozzles:= 1000;	
@@ -179,10 +179,10 @@ ELSIF (NOT xNozzleBarierOK) THEN
 	IF (NOT xIn_NozzlePresent[31]) THEN xMBErr_Nozzle31_Extended:= TRUE;	END_IF
 	IF (NOT xIn_NozzlePresent[32]) THEN xMBErr_Nozzle32_Extended:= TRUE;	END_IF
 IF xNozzleBarierOK THEN
-		xMBErr_Bariera:= TRUE;	
+		xMBErr_LightCurtain:= TRUE;	
 	END_IF
 	distep_ManMoveNozzles:= 1000;
-ELSIF xMBStop_Wyl_Poz_MAX OR xMBStop_Wyl_Poz_Min OR xMBStop_Wyl_Poz_Posr1 OR xMBStop_Wyl_Poz_Posr2 THEN
+ELSIF xMBStop_Nozzle_Pos_MAX OR xMBStop_Nozzle_Pos_Min OR xMBStop_Nozzle_Pos_Mid1 OR xMBStop_Nozzle_Pos_Mid2 THEN
 	machine.MovePos_Nozzle.drive.stopMove ();
 	machine.MovePos_Nozzle.drive.init ();
 	distep_ManMoveNozzles:= 1000;

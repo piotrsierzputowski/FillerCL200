@@ -15,7 +15,7 @@ __DECLARATION__
 PROGRAM WORK_CTRL_LEVEL
 VAR
 	TON_WaitForPLCStart: TON;
-	g_b_Zn_CTRL: BOOL:= FALSE;
+	g_b_Flag_CTRL: BOOL:= FALSE;
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
@@ -24,7 +24,7 @@ rHIGH_HIGH_Level_VolumeMeasureBuffertank:= 6500.0;
 (* ###################################################################################################################### *)
 TON_WaitForPLCStart(IN:= TRUE, PT:= T#120S, Q=> , ET=> );
 IF TON_WaitForPLCStart.Q THEN
-	g_b_Zn_CTRL:= TRUE;	
+	g_b_Flag_CTRL:= TRUE;	
 END_IF
 
 
@@ -37,15 +37,15 @@ CASE distep_Tank_WorkCtrlLEVEL OF
 0:
 IF (NOT xIn_HIGH_MAX_LEVEL) OR ((rVolumeMeasureBuffertank_L > rHIGH_HIGH_Level_VolumeMeasureBuffertank) AND
 		(rHIGH_HIGH_Level_VolumeMeasureBuffertank > 0))	 THEN
-	IF g_b_Zn_CTRL THEN
+	IF g_b_Flag_CTRL THEN
 		distep_Tank_WorkCtrlLEVEL:= 10;
 	END_IF
 END_IF
 
 (* ################################################# *)
 10:
-xTank_MBErr_ZbiornikFull:= TRUE;
-xTank_Zn_PRACA:= FALSE;
+xTank_MBErr_TankFull:= TRUE;
+xTank_Flag_RUN:= FALSE;
 VALVE_OFF ();
 distep_Tank_WorkCtrlLEVEL:= 20;
 
@@ -57,7 +57,7 @@ distep_Tank_WorkCtrlLEVEL:= 30;
 30:
 xOut_AirpressureFeedingBuffertank:= FALSE;
 machine.tankVolume.drive.closeInputValve ();
-IF (NOT xTank_MBErr_AWARIA) AND xIn_HIGH_MAX_LEVEL THEN
+IF (NOT xTank_MBErr_FAULT) AND xIn_HIGH_MAX_LEVEL THEN
 	distep_Tank_WorkCtrlLEVEL:= 0;
 END_IF
 

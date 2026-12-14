@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM MAN_WORK_TANK
 VAR
-	g_b_Zn_EN_MAN_WORKS: BOOL;
+	g_b_Flag_EN_MAN_WORKS: BOOL;
 	Obr_aa: INT;
 	TON_WaitForReadChecker: TON;
 	TON_StartTrigCheckerMan: TON;
@@ -40,7 +40,7 @@ xTank_MBStop_MANUAL:= wMBStop_TankManual.0;
 (* ###################################################################################################################### *)
 (* ###################################### *)
 xTank_MB_MANUAL:= machine.state.manualMode;
-IF xTank_Zn_MANUAL  THEN
+IF xTank_Flag_MANUAL  THEN
 	IF (NOT xMB_NozzlesAutoClean) AND (NOT xMB_TankPressure_OFF) AND (NOT xMB_PressureTankAutoClean) AND (NOT xMB_EmptyingTankAutoClean) THEN
 		xAdjValvePressureControlBuffertank_SteringViaHMI:= TRUE;
 		xAdjValvePressureControlBuffertank_SteringViaPLC:= FALSE;
@@ -56,7 +56,7 @@ END_IF
 
 IF xTank_MBRun_MANUAL THEN
 	xTank_MB_MANUAL:= TRUE;
-	xTank_Zn_MANUAL:= TRUE;
+	xTank_Flag_MANUAL:= TRUE;
 	xTank_MBRun_MANUAL:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaHMI:= TRUE;
 	xAdjValvePressureControlBuffertank_SteringViaPLC:= FALSE;
@@ -67,7 +67,7 @@ END_IF;
 (*Kasowanie trybu MANUAL*)
 IF xTank_MBStop_MANUAL THEN
 	xTank_MB_MANUAL:= FALSE;
-	xTank_Zn_MANUAL:= FALSE;
+	xTank_Flag_MANUAL:= FALSE;
 	xTank_MBStop_MANUAL:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
@@ -76,7 +76,7 @@ END_IF;
 
 
 (* ###################################################################################################################### *)
-g_b_Zn_EN_MAN_WORKS:=  (NOT xTank_Zn_PRACA);
+g_b_Flag_EN_MAN_WORKS:=  (NOT xTank_Flag_RUN);
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

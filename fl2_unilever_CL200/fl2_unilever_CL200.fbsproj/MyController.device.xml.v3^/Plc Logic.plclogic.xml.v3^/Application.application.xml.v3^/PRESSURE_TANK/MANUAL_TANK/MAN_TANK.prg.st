@@ -21,7 +21,7 @@ __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 xMBRun_TankPressure_OFF:= wMBRun_TankOptions.2;
 (* ##################################################################################### *)
-IF xMBRun_TankPressure_OFF AND (NOT xTank_Zn_PRACA) THEN
+IF xMBRun_TankPressure_OFF AND (NOT xTank_Flag_RUN) THEN
 	xMB_TankPressure_OFF:= TRUE;
 	machine.tankPressure.drive.stop ();
 	machine.tankPressure.drive.releasePressure();
@@ -31,7 +31,7 @@ IF xMBRun_TankPressure_OFF AND (NOT xTank_Zn_PRACA) THEN
 	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
 	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
 	wMBRun_TankOptions.2 := FALSE;
-ELSIF xMBRun_TankPressure_OFF AND (xTank_Zn_PRACA) THEN
+ELSIF xMBRun_TankPressure_OFF AND (xTank_Flag_RUN) THEN
 	wMBRun_TankOptions.2 := FALSE;
 END_IF
 
@@ -87,10 +87,10 @@ xMBRun_ProductFeedingBuffertank:= wMBRun_BufferValves.0;
 xMBStop_ProductFeedingBuffertank:= wMBStop_BufferValves.0;
 (* ##################################################################################### *)
 (* Napelnianie zbiornika w trybie recznym *)
-IF xMBRun_ProductFeedingBuffertank AND (NOT xTank_Zn_PRACA) THEN
+IF xMBRun_ProductFeedingBuffertank AND (NOT xTank_Flag_RUN) THEN
 	machine.tankVolume.drive.openInputValve ();
 	wMBRun_BufferValves.0 := FALSE;
-ELSIF xMBRun_ProductFeedingBuffertank AND xTank_Zn_PRACA THEN
+ELSIF xMBRun_ProductFeedingBuffertank AND xTank_Flag_RUN THEN
 	wMBRun_BufferValves.0 := FALSE;
 END_IF
 IF xMBStop_ProductFeedingBuffertank THEN

@@ -25,15 +25,15 @@ VAR_GLOBAL
 	xMBStr_START_Rcv					 	(*AT  %MX49.3*) : BOOL;		(* Odebrano wcisniecie START *)
 	xMBStr_PLC_EN					 	(*AT  %MX49.4*) : BOOL;		(* Ustaw sterownik PLC Enable *)
 	xMBStr_PLC_DIS					 	(*AT  %MX49.5*) : BOOL;		(* Skasuj sterownik PLC Enable *)
-	xMBStr_Clr_ZakrOFF_Info			 	(*AT  %MX49.7*) : BOOL;		(* Skasuj okno - zakrecarka wylaczona *)
+	xMBStr_Clr_CapperOFF_Info			 	(*AT  %MX49.7*) : BOOL;		(* Skasuj okno - zakrecarka wylaczona *)
 	xMBStr_HMI_OK					 	(*AT  %MX49.6*) : BOOL;		(* Komunikacja poprawna *)
 	xMBStr_ProductCodeAcknowledged		(*AT  %MX49.8*) : BOOL;
 	xMBStr_Clr_Err_Z5					(*AT  %MX49.9*) : BOOL;
 	xMBStr_ClrEndOfLiquid				(*AT  %MX49.10*) : BOOL;
-	xMBStr_CLR_MAX_CzasPompy				(*AT   %MX49.11*): BOOL;	(* Kasowanie okna *)
+	xMBStr_CLR_MAX_PumpTime				(*AT   %MX49.11*): BOOL;	(* Kasowanie okna *)
 	xMBStr_CLR_QUE						(*AT   %MX49.12*): BOOL;	(* Kasowanie kolejki *)
-	xMBStr_CLR_Kolizja					(*AT   %MX49.14*): BOOL;	(* Kasowanie kolizji *)
-	xMBStr_CLR_Cnt_Zakr					(*AT  %MX49.15*) : BOOL;	(* Kasowanie licznika zakrecarki Z1 *)
+	xMBStr_CLR_Collision					(*AT   %MX49.14*): BOOL;	(* Kasowanie kolizji *)
+	xMBStr_CLR_Cnt_Capper					(*AT  %MX49.15*) : BOOL;	(* Kasowanie licznika zakrecarki Z1 *)
 
 (* ######################################################################################### *)
 	wMBStr_Production		AT		%MW50:WORD;	// 40051: start / end production, cancel order, transparent mode
@@ -92,12 +92,12 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 	wMBRun_Manual		AT		%MW54:WORD;	// 40055: manual functions - set
 	xMBRun_MANUAL						(*AT  %MX54.0*) : BOOL;		(* Uruchom tryb reczny *)
-	xMBRun_Odp							(*AT  %MX54.1*) : BOOL;		(* Uruchom odpowietrzanie *)
+	xMBRun_Vent							(*AT  %MX54.1*) : BOOL;		(* Uruchom odpowietrzanie *)
 	xMBRun_AutoVenting					(*AT  %MX54.2*) : BOOL;		(* Uruchom oproznianie *)
-	xMBRun_SepSpr						(*AT  %MX54.3*) : BOOL;		(* Uruchom oproznianie *)
-	xMBRun_Pompa_PAUZA					(*AT  %MX54.4*) : BOOL;		(* Uruchom POMPE w stanie PAUZA *)
-	xMBRun_Pompa_PRACA					(*AT  %MX54.5*) : BOOL;		(* Uruchom POMPE w stanie PRACA *)
-	xMBRun_Sep_WY				 		(*AT  %MX54.6*): BOOL;		(* Uruchom separator wyjsciowy *)
+	xMBRun_SepCheck						(*AT  %MX54.3*) : BOOL;		(* Uruchom oproznianie *)
+	xMBRun_Pump_PAUSE					(*AT  %MX54.4*) : BOOL;		(* Uruchom POMPE w stanie PAUZA *)
+	xMBRun_Pump_RUN					(*AT  %MX54.5*) : BOOL;		(* Uruchom POMPE w stanie PRACA *)
+	xMBRun_SepOut				 		(*AT  %MX54.6*): BOOL;		(* Uruchom separator wyjsciowy *)
 	xMBRun_TRN					 		(*AT  %MX54.7*) : BOOL;		(* Uruchom transporter *)
 	xMBRun_WYL_GD_EN						(*AT  %MX54.8*) : BOOL;		(* Uruchom reczny ruch wylewek *)
 	xMBRun_CENTR_GD_EN					(*AT  %MX54.9*) : BOOL;		(* Uruchom reczny ruch centrownika *)
@@ -110,12 +110,12 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 	wMBStop_Manual		AT		%MW55:WORD;	// 40056: manual functions - reset
 	xMBStop_MANUAL						(*AT  %MX54.0*) : BOOL;		(* Uruchom tryb reczny *)
-	xMBStop_Odp							(*AT  %MX54.1*) : BOOL;		(* Uruchom odpowietrzanie *)
+	xMBStop_Vent							(*AT  %MX54.1*) : BOOL;		(* Uruchom odpowietrzanie *)
 	xMBStop_AutoVenting					(*AT  %MX54.2*) : BOOL;		(* Uruchom oproznianie *)
-	xMBStop_SepSpr						(*AT  %MX54.3*) : BOOL;		(* Uruchom oproznianie *)
-	xMBStop_Pompa_PAUZA					(*AT  %MX54.4*) : BOOL;		(* Uruchom POMPE w stanie PAUZA *)
-	xMBStop_Pompa_PRACA					(*AT  %MX54.5*) : BOOL;		(* Uruchom POMPE w stanie PRACA *)
-	xMBStop_Sep_WY				 		(*AT  %MX54.6*): BOOL;		(* Uruchom separator wyjsciowy *)
+	xMBStop_SepCheck						(*AT  %MX54.3*) : BOOL;		(* Uruchom oproznianie *)
+	xMBStop_Pump_PAUSE					(*AT  %MX54.4*) : BOOL;		(* Uruchom POMPE w stanie PAUZA *)
+	xMBStop_Pump_RUN					(*AT  %MX54.5*) : BOOL;		(* Uruchom POMPE w stanie PRACA *)
+	xMBStop_SepOut				 		(*AT  %MX54.6*): BOOL;		(* Uruchom separator wyjsciowy *)
 	xMBStop_TRN					 		(*AT  %MX54.7*) : BOOL;		(* Uruchom transporter *)
 	xMBStop_WYL_GD_EN					(*AT  %MX54.8*) : BOOL;		(* Uruchom reczny ruch wylewek *)
 	xMBStop_CENTR_GD_EN					(*AT  %MX54.9*) : BOOL;		(* Uruchom reczny ruch centrownika *)
@@ -127,36 +127,36 @@ VAR_GLOBAL
 
 (* ######################################################################################### *)
 	wMBRun_NozzleAxis		AT		%MW56:WORD;	// 40057: nozzle axis positions, main valve, test dosing - set
-	xMBRun_Wyl_HOME						(*AT  %MX56.0*) : BOOL;		(* Uruchom inicjalizacje wylewek*)
-	xMBRun_Wyl_Poz_MAX		 			(*AT  %MX56.1*) : BOOL;		(* Dojazd wylewek na pozycje MAX *)
-	xMBRun_Wyl_Poz_Posr2					(*AT  %MX56.2*) : BOOL;		(* Dojazd wylewek na pozycje Posr *)
-	xMBRun_Wyl_Poz_Min								: BOOL;		(* Dojazd wylewek na pozycje MIN *)
+	xMBRun_Nozzle_HOME						(*AT  %MX56.0*) : BOOL;		(* Uruchom inicjalizacje wylewek*)
+	xMBRun_Nozzle_Pos_MAX		 			(*AT  %MX56.1*) : BOOL;		(* Dojazd wylewek na pozycje MAX *)
+	xMBRun_Nozzle_Pos_Mid2					(*AT  %MX56.2*) : BOOL;		(* Dojazd wylewek na pozycje Posr *)
+	xMBRun_Nozzle_Pos_Min								: BOOL;		(* Dojazd wylewek na pozycje MIN *)
 	xMBRun_NozzleMoveToOutside						: BOOL;
 
 
 	//xMBRun_Zaw_Ssanie					(*AT  %MX56.5*) : BOOL;		(* Zawor ssanie *)
 	xMBRun_RESET_NAP			 			(*AT  %MX56.8*) : BOOL;		(* Reset napedow *)
 
-	xMBRun_MainZawor						(*AT  %MX56.11*) : BOOL;	(* Silownik glowicy zakrecajacej *)
-	xMBRun_Wyl_Poz_Posr1					(*AT  %MX56.12*) : BOOL;		(* Dojazd wylewek na pozycje Posr2 *)
-	xMBRun_TrybPracyTestDozow			(*AT  %MX56.13*) : BOOL;
-	xMBRun_CyklDozowStart				(*AT  %MX56.14*) : BOOL;
+	xMBRun_MainValve						(*AT  %MX56.11*) : BOOL;	(* Silownik glowicy zakrecajacej *)
+	xMBRun_Nozzle_Pos_Mid1					(*AT  %MX56.12*) : BOOL;		(* Dojazd wylewek na pozycje Posr2 *)
+	xMBRun_DosingTestMode			(*AT  %MX56.13*) : BOOL;
+	xMBRun_DosingCycleStart				(*AT  %MX56.14*) : BOOL;
 
 (* ######################################################################################### *)
 	wMBStop_NozzleAxis		AT		%MW57:WORD;	// 40058: nozzle axis positions, main valve, test dosing - reset
-	xMBStop_Wyl_HOME						(*AT  %MX56.0*) : BOOL;		(* Uruchom inicjalizacje wylewek*)
-	xMBStop_Wyl_Poz_MAX		 			(*AT  %MX56.1*) : BOOL;		(* Dojazd wylewek na pozycje MAX *)
-	xMBStop_Wyl_Poz_Posr2				(*AT  %MX56.2*) : BOOL;		(* Dojazd wylewek na pozycje Posr *)
-	xMBStop_Wyl_Poz_Min					(*AT  %MX56.3*) : BOOL;		(* Dojazd wylewek na pozycje MIN *)
+	xMBStop_Nozzle_HOME						(*AT  %MX56.0*) : BOOL;		(* Uruchom inicjalizacje wylewek*)
+	xMBStop_Nozzle_Pos_MAX		 			(*AT  %MX56.1*) : BOOL;		(* Dojazd wylewek na pozycje MAX *)
+	xMBStop_Nozzle_Pos_Mid2				(*AT  %MX56.2*) : BOOL;		(* Dojazd wylewek na pozycje Posr *)
+	xMBStop_Nozzle_Pos_Min					(*AT  %MX56.3*) : BOOL;		(* Dojazd wylewek na pozycje MIN *)
 	xMBStop_NozzleMoveToOutside							: BOOL;
 
 	//xMBStop_Zaw_Ssanie					(*AT  %MX56.5*) : BOOL;		(* Zawor ssanie *)
 	xMBStop_RESET_NAP			 		(*AT  %MX56.8*) : BOOL;		(* Reset napedow *)
 
-	xMBStop_MainZawor					(*AT  %MX56.11*) : BOOL;	(* Silownik glowicy zakrecajacej *)
-	xMBStop_Wyl_Poz_Posr1				(*AT  %MX56.12*) : BOOL;		(* Dojazd wylewek na pozycje Posr2 *)
-	xMBStop_TrybPracyTestDozow			(*AT  %MX56.13*) : BOOL;
-	xMBStop_CyklDozowStart				(*AT  %MX56.14*) : BOOL;
+	xMBStop_MainValve					(*AT  %MX56.11*) : BOOL;	(* Silownik glowicy zakrecajacej *)
+	xMBStop_Nozzle_Pos_Mid1				(*AT  %MX56.12*) : BOOL;		(* Dojazd wylewek na pozycje Posr2 *)
+	xMBStop_DosingTestMode			(*AT  %MX56.13*) : BOOL;
+	xMBStop_DosingCycleStart				(*AT  %MX56.14*) : BOOL;
 
 (* ######################################################################################### *)
 	wMBRun_Disable		AT		%MW58:WORD;	// 40059: dry run disable, door disable - set
@@ -164,10 +164,10 @@ VAR_GLOBAL
 	xMBRun_Trn_CYKL						(*AT  %MX58.3*) : BOOL;
 	xMBRun_Trn_FAST						(*AT  %MX58.4*) : BOOL;
 	xMBRun_CENTR_HOME					(*AT  %MX58.5*) : BOOL;		(* Uruchom inicjalizacje centrownikow *)
-	xMBRun_CENTR_Poz_Ocz	 				(*AT  %MX58.6*) : BOOL;		(* Dojazd centrownikow na pozycje oczekiwania *)
-	xMBRun_CENTR_Poz_Chw					(*AT  %MX58.7*) : BOOL;		(* Dojazd centrownikow na pozycje chwytania *)
+	xMBRun_CENTR_Pos_Wait	 				(*AT  %MX58.6*) : BOOL;		(* Dojazd centrownikow na pozycje oczekiwania *)
+	xMBRun_CENTR_Pos_Grip					(*AT  %MX58.7*) : BOOL;		(* Dojazd centrownikow na pozycje chwytania *)
 
-	xMBRun_Disable_SuchoBieg				(*AT  %MX58.9*) : BOOL;		(* Blokada kontroli suchobiegu - oproznianie zbiornika *)
+	xMBRun_Disable_DryRun				(*AT  %MX58.9*) : BOOL;		(* Blokada kontroli suchobiegu - oproznianie zbiornika *)
 	xMBRun_DOOR_DIS						(*AT  %MX58.13*) : BOOL;		(* Deaktywacja drzwi *)
 
 (* ######################################################################################### *)
@@ -176,10 +176,10 @@ VAR_GLOBAL
 	xMBStop_Trn_CYKL						(*AT  %MX58.3*) : BOOL;
 	xMBStop_Trn_FAST						(*AT  %MX58.4*) : BOOL;
 	xMBStop_CENTR_HOME					(*AT  %MX58.5*) : BOOL;		(* Uruchom inicjalizacje centrownikow *)
-	xMBStop_CENTR_Poz_Ocz	 			(*AT  %MX58.6*) : BOOL;		(* Dojazd centrownikow na pozycje oczekiwania *)
-	xMBStop_CENTR_Poz_Chw				(*AT  %MX58.7*) : BOOL;		(* Dojazd centrownikow na pozycje chwytania *)
+	xMBStop_CENTR_Pos_Wait	 			(*AT  %MX58.6*) : BOOL;		(* Dojazd centrownikow na pozycje oczekiwania *)
+	xMBStop_CENTR_Pos_Grip				(*AT  %MX58.7*) : BOOL;		(* Dojazd centrownikow na pozycje chwytania *)
 	
-	xMBStop_Disable_SuchoBieg			(*AT  %MX58.9*) : BOOL;		(* Blokada kontroli suchobiegu - oproznianie zbiornika *)
+	xMBStop_Disable_DryRun			(*AT  %MX58.9*) : BOOL;		(* Blokada kontroli suchobiegu - oproznianie zbiornika *)
 	xMBStop_DOOR_DIS						(*AT  %MX58.13*) : BOOL;		(* Deaktywacja drzwi *)
 
 (* ######################################################################################### *)

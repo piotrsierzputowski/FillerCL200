@@ -35,7 +35,7 @@ __IMPLEMENTATION__
 
 (* 40001 *)
 Refr_001(
-	B00:= xTank_MB_PRACA, 
+	B00:= xTank_MB_RUN, 
 	B01:= FALSE, 
 	B02:= xTank_MB_START, 
 	B03:= xTank_MB_AUTO_MAN, 

@@ -181,9 +181,9 @@ rTotalDoseMax:= wMB_Plc_TotalDoseMax_L + wMB_Plc_TotalDoseMax_H * 16#FFFF;
 
 (* ############################################################################################################## *)
 fillerMachine.dosingModule.param.dosingON					:= xMBPar_DosingON;
-fillerMachine.dosingModule.param.externalPump				:= xMB_ExtPompa_ON;
-fillerMachine.dosingModule.param.pumpStartStop			:= xMB_PompaStartStop;
-fillerMachine.dosingModule.param.spillwayCloseCycle		:= xMB_PrzelewCloseCycle;
+fillerMachine.dosingModule.param.externalPump				:= xMB_ExtPump_ON;
+fillerMachine.dosingModule.param.pumpStartStop			:= xMB_PumpStartStop;
+fillerMachine.dosingModule.param.spillwayCloseCycle		:= xMB_OverflowCloseCycle;
 fillerMachine.dosingModule.param.spillwayPressureDownEN	:= xSpillwayPressureDownEN;
 fillerMachine.dosingModule.param.maxTimeCycle				:= WORD_TO_REAL(wMB_Plc_DosMaxTimeCycle)/100;
 
@@ -216,16 +216,16 @@ fillerMachine.dosingModule.drive(
 	
 IF fillerMachine.dosingModule.state.error THEN
 	IF fillerMachine.dosingModule.state.err_DosingCycle THEN
-		xMBErr_CyklDoz:= TRUE;	
+		xMBErr_DosingCycle:= TRUE;	
 	END_IF
 	IF fillerMachine.dosingModule.state.err_DosingModule THEN
 		xMBErr_ModDoz_NOT_Rdy:= TRUE;
 	END_IF
 	IF fillerMachine.dosingModule.state.err_DryState THEN
-		xMBErr_Brak_Plynu:= TRUE;
+		xMBErr_NoLiquid:= TRUE;
 	END_IF
 	IF fillerMachine.dosingModule.state.err_Tray THEN
-		xMBErr_Rynienka:= TRUE;
+		xMBErr_DripTray:= TRUE;
 	END_IF
 	fillerMachine.dosingModule.drive.clr_error ();
 	machine.state.startDosing:= FALSE;
@@ -236,21 +236,21 @@ END_IF
 fillerMachine.fillerModule.param.fillerON							:= xMBPar_FillerON;
 
 fillerMachine.fillerModule.param.dosingON							:= xMBPar_DosingON;.
-fillerMachine.fillerModule.param.pumpStartStop					:= xMB_PompaStartStop;
-fillerMachine.fillerModule.param.spillwayCloseCycle				:= xMB_PrzelewCloseCycle;
+fillerMachine.fillerModule.param.pumpStartStop					:= xMB_PumpStartStop;
+fillerMachine.fillerModule.param.spillwayCloseCycle				:= xMB_OverflowCloseCycle;
 fillerMachine.fillerModule.param.spillwayPressureDownEN			:= xSpillwayPressureDownEN;
-fillerMachine.fillerModule.param.externalPump						:= xMB_ExtPompa_ON;
+fillerMachine.fillerModule.param.externalPump						:= xMB_ExtPump_ON;
 
-fillerMachine.fillerModule.param.centrON							:= xMB_Centrownik;
-fillerMachine.fillerModule.param.centrCtrlCloseON					:= xMBPar_KontrCentrClose;
+fillerMachine.fillerModule.param.centrON							:= xMB_CentringDevice;
+fillerMachine.fillerModule.param.centrCtrlCloseON					:= xMBPar_CheckCentrClose;
 fillerMachine.fillerModule.param.centrDelayOFF					:= TRUE;
 fillerMachine.fillerModule.param.flowmetersON						:= TRUE;
 fillerMachine.fillerModule.param.nozzlesCount						:= WORD_TO_INT (wMB_NozzleCount);
 
 fillerMachine.fillerModule.param.delayCentrDown					:= 0.0;
 fillerMachine.fillerModule.param.delayNozzlesDown					:= WORD_TO_REAL (wMB_Op_WYL_CENTR)/ 10;
-fillerMachine.fillerModule.param.delayNozzlesUpAfterFirstDose		:= WORD_TO_REAL (wMB_OpPodnWylewekPrzedCyklem)/ 100;
-fillerMachine.fillerModule.param.delayNozzlesUpAfterDosin			:= WORD_TO_REAL (wMB_OpPodnWylewek)/ 100;
+fillerMachine.fillerModule.param.delayNozzlesUpAfterFirstDose		:= WORD_TO_REAL (wMB_DelayNozzleLiftBeforeCycle)/ 100;
+fillerMachine.fillerModule.param.delayNozzlesUpAfterDosin			:= WORD_TO_REAL (wMB_DelayNozzleLift)/ 100;
 
 
 
@@ -335,23 +335,23 @@ IF fillerMachine.fillerModule.state.error THEN
 		IF (NOT xIn_NozzlePresent[31]) THEN xMBErr_Nozzle31_Extended:= TRUE;	END_IF
 		IF (NOT xIn_NozzlePresent[32]) THEN xMBErr_Nozzle32_Extended:= TRUE;	END_IF
 		IF xNozzleBarierOK THEN
-			xMBErr_Bariera:= TRUE;	
+			xMBErr_LightCurtain:= TRUE;	
 		END_IF
 	END_IF
 	IF fillerMachine.fillerModule.state.err_CentrClose THEN
-		xMBErr_CentrBariera:= TRUE;
+		xMBErr_CentrLightCurtain:= TRUE;
 	END_IF
 	IF fillerMachine.fillerModule.state.err_DosingCycle THEN
-		xMBErr_CyklDoz:= TRUE;
+		xMBErr_DosingCycle:= TRUE;
 	END_IF
 	IF fillerMachine.fillerModule.state.err_DosingModule THEN
 		xMBErr_ModDoz_NOT_Rdy:= TRUE;
 	END_IF
 	IF fillerMachine.fillerModule.state.err_DryState THEN
-		xMBErr_Brak_Plynu:= TRUE;
+		xMBErr_NoLiquid:= TRUE;
 	END_IF
 	IF fillerMachine.fillerModule.state.err_Tray THEN
-		xMBErr_Rynienka:= TRUE;
+		xMBErr_DripTray:= TRUE;
 	END_IF
 	fillerMachine.fillerModule.drive.clr_error ();	
 END_IF

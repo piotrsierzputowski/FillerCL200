@@ -25,63 +25,63 @@ __IMPLEMENTATION__
 (* ################################################################################################################## *)
 (* ################################################################################################################## *)
 (* ################################################ *)
-CASE distep_WorkTrybTestowyDozow OF
+CASE distep_WorkDosingTestMode OF
 
 (* ################################################ *)
 0:
 IF  xMBPar_FillerON AND 
 	(machine.state.manualMode OR (NOT machine.state.active)) AND xMB_FillerTestCycleRunning THEN
-	distep_WorkTrybTestowyDozow:= 100;
+	distep_WorkDosingTestMode:= 100;
 ELSIF xMB_FillerTestCycleRunning AND (machine.state.active OR (NOT machine.state.initializationStatus) OR (NOT xMBPar_FillerON)) THEN
-	distep_WorkTrybTestowyDozow:= 10;
+	distep_WorkDosingTestMode:= 10;
 END_IF
 
 (* ################################################ *)
 10:
 xMB_FillerTestCycleRunning:= FALSE;
-distep_WorkTrybTestowyDozow:= 0;
+distep_WorkDosingTestMode:= 0;
 
 (* ################################################ *)
 100:
 fillerMachine.dosingModule.drive.init ();
 IF xMBPar_DosingON  THEN
  	fillerMachine.dosingModule.drive.runModule ();
-	IF xMB_ExtPompa_ON THEN
+	IF xMB_ExtPump_ON THEN
 		machine.TankBuffer.drive.runWork ();	
 	END_IF
 END_IF
 machine.tray.fastStop ();
-distep_WorkTrybTestowyDozow:= 105;
+distep_WorkDosingTestMode:= 105;
 
 (* ################################################ *)
 105:
 IF xMBPar_DosingON  THEN
 	fillerMachine.dosingModule.drive.runModule ();	
 END_IF
-distep_WorkTrybTestowyDozow:= 110;
+distep_WorkDosingTestMode:= 110;
 
 (* ###################################### *)
 110:
 fillerMachine.dosingModule.drive.start ();
-distep_WorkTrybTestowyDozow:= 120;
+distep_WorkDosingTestMode:= 120;
 
 (* ###################################### *)
 120:
 IF fillerMachine.dosingModule.state.done THEN
-	distep_WorkTrybTestowyDozow:= 130;
+	distep_WorkDosingTestMode:= 130;
 ELSIF fillerMachine.dosingModule.state.error THEN
-	distep_WorkTrybTestowyDozow:= 2000;	
+	distep_WorkDosingTestMode:= 2000;	
 ELSIF (NOT xMB_FillerTestCycleRunning) THEN
 	fillerMachine.dosingModule.drive.stop ();
-	distep_WorkTrybTestowyDozow:= 1000;
-ELSIF xMBErr_AWARIA THEN
+	distep_WorkDosingTestMode:= 1000;
+ELSIF xMBErr_FAULT THEN
 	fillerMachine.dosingModule.drive.stop ();
-	distep_WorkTrybTestowyDozow:= 1000;
+	distep_WorkDosingTestMode:= 1000;
 END_IF
 
 (* ###################################### *)
 130:
-distep_WorkTrybTestowyDozow:= 1000;
+distep_WorkDosingTestMode:= 1000;
 
 
 (* ################################################################################################################## *)
@@ -89,12 +89,12 @@ distep_WorkTrybTestowyDozow:= 1000;
 1000:
 (* Koniec dozowania *)
 xMB_FillerTestCycleRunning:= FALSE;
-IF xMB_PompaStartStop THEN
+IF xMB_PumpStartStop THEN
 	fillerMachine.dosingModule.drive.stop ();
 	fillerMachine.dosingModule.drive.init ();	
 END_IF
 machine.TankBuffer.drive.stop ();
-distep_WorkTrybTestowyDozow:= 0;
+distep_WorkDosingTestMode:= 0;
 
 
 (* ################################################################################################################## *)
@@ -111,25 +111,25 @@ IF fillerMachine.dosingModule.state.err_DosingModule THEN
 END_IF
 IF fillerMachine.dosingModule.state.err_DryState THEN
 	aww:= 30;	
-	xMBErr_Brak_Plynu:= TRUE;
+	xMBErr_NoLiquid:= TRUE;
 END_IF
 IF fillerMachine.dosingModule.state.err_Tray THEN
-	xMBErr_Rynienka:= TRUE;
+	xMBErr_DripTray:= TRUE;
 END_IF
 
 fillerMachine.dosingModule.drive.stop ();
 fillerMachine.dosingModule.drive.stopModule ();
 xMB_FillerTestCycleRunning:= FALSE;
 machine.TankBuffer.drive.stop ();
-distep_WorkTrybTestowyDozow:= 2010;
+distep_WorkDosingTestMode:= 2010;
 
 (* ###################################### *)
 2010:
 xMB_FillerTestCycleRunning:= FALSE;
-IF (NOT xMBErr_AWARIA)  THEN
+IF (NOT xMBErr_FAULT)  THEN
 	fillerMachine.dosingModule.drive.init ();
 	fillerMachine.dosingModule.drive.stopModule ();
-	distep_WorkTrybTestowyDozow:= 0;
+	distep_WorkDosingTestMode:= 0;
 END_IF
 
 

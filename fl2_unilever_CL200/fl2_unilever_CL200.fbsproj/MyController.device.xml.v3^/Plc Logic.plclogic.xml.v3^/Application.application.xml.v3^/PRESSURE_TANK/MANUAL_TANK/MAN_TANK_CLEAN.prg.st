@@ -27,15 +27,15 @@ __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* Napelnianie zbiornika w trybie recznym *)
-IF xMBRun_ProductFeedingBuffertank AND (NOT xTank_Zn_PRACA) THEN
-	xZn_ProductFeedingBuffertank:= TRUE;
+IF xMBRun_ProductFeedingBuffertank AND (NOT xTank_Flag_RUN) THEN
+	xFlag_ProductFeedingBuffertank:= TRUE;
 	g_W_ValveMode:= 30;
 	wMBRun_BufferValves.0 := FALSE;
-ELSIF xMBRun_ProductFeedingBuffertank AND xTank_Zn_PRACA THEN
+ELSIF xMBRun_ProductFeedingBuffertank AND xTank_Flag_RUN THEN
 	wMBRun_BufferValves.0 := FALSE;
 END_IF
 IF xMBStop_ProductFeedingBuffertank THEN
-	xZn_ProductFeedingBuffertank:= FALSE;
+	xFlag_ProductFeedingBuffertank:= FALSE;
 	wMBStop_BufferValves.0 := FALSE;
 END_IF
 
@@ -47,7 +47,7 @@ CASE distep_ManTank_ProductFeeding OF
 
 (* ###################################### *)
 0:
-IF xZn_ProductFeedingBuffertank THEN
+IF xFlag_ProductFeedingBuffertank THEN
 	distep_ManTank_ProductFeeding:= 10;	
 END_IF
 
@@ -67,7 +67,7 @@ rSetPointPLC_AdjValvePressureControlBuffertank:= INT_TO_REAL (iMax_AdjValvePress
 IF (wPressureMeasureBuffertank_Bar < 10) THEN
 	rSetPointPLC_AdjValvePressureControlBuffertank:= 0;
 	distep_ManTank_ProductFeeding:= 30;
-ELSIF (NOT xZn_ProductFeedingBuffertank) THEN
+ELSIF (NOT xFlag_ProductFeedingBuffertank) THEN
 	rSetPointPLC_AdjValvePressureControlBuffertank:= 0;
 	distep_ManTank_ProductFeeding:= 0;
 END_IF
@@ -113,7 +113,7 @@ END_IF
 230:
 IF (rVolumeMeasureBuffertank_L > rSetPointMAX_CLEAN_VolumeMeasureBuffertank_Target)  THEN
 	distep_ManTank_ProductFeeding:= 240;
-ELSIF (NOT xZn_ProductFeedingBuffertank) THEN
+ELSIF (NOT xFlag_ProductFeedingBuffertank) THEN
 	distep_ManTank_ProductFeeding:= 240;
 ELSIF (wPressureMeasureBuffertank_Bar > 100) THEN
 	distep_ManTank_ProductFeeding:= 240;
@@ -123,7 +123,7 @@ END_IF
 240:
 machine.tankVolume.drive.closeInputValve ();
 machine.vK_cleaningValve.fastStop ();
-xZn_ProductFeedingBuffertank:= FALSE;
+xFlag_ProductFeedingBuffertank:= FALSE;
 distep_ManTank_ProductFeeding:= 0;
 
 

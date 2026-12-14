@@ -34,7 +34,7 @@ g_b_EndProdState			: BOOL;
 iCnt_ToStopProd				: INT;
 iCnt_MaxToStopProd			: INT;
 
-g_b_Opak_Tank_OK			: BOOL;
+g_b_Pack_Tank_OK			: BOOL;
 
 g_W_MaxCycleToStop			: WORD;
 (* ########################################################################################################## *)
@@ -59,7 +59,7 @@ distep_Work_ALL				: DINT:= 0;
 distep_DRV_Reset			: DINT:= 0;
 distep_DRV_Stop				: DINT:= 0;
 
-distep_WorkTrybTestowyDozow	: DINT:= 0;
+distep_WorkDosingTestMode	: DINT:= 0;
 
 
 (* ########################################################################################################## *)
@@ -77,17 +77,17 @@ xNozzleBarierOK				: BOOL;
 xZnCleaning				: BOOL:= FALSE;
 xZnVenting		: BOOL:= FALSE;
 	
-g_b_Zn_CENTR_EN				: BOOL;
-g_b_Zn_WYL_GD_EN			: BOOL:= FALSE;
+g_b_Flag_CENTR_EN				: BOOL;
+g_b_Flag_NOZZLE_GD_EN			: BOOL:= FALSE;
 
-g_b_Zn_PRACA_EN				: BOOL;
-xZn_FLEX_WORK				: BOOL;
+g_b_Flag_RUN_EN				: BOOL;
+xFlag_FLEX_WORK				: BOOL;
 
-g_b_Zn_OVR_MFILL			: BOOL;
-g_b_Zn_KOL_MFILL			: BOOL;
-g_b_Zn_Drzwi_DIS			: BOOL:= FALSE;
-g_b_Zn_EXT_DEVICE_WORK		: BOOL;
-g_b_Zn_SuchoBiegDisable		: BOOL;
+g_b_Flag_OVR_MFILL			: BOOL;
+g_b_Flag_COLL_MFILL			: BOOL;
+g_b_Flag_Door_DIS			: BOOL:= FALSE;
+g_b_Flag_EXT_DEVICE_WORK		: BOOL;
+g_b_Flag_DryRunDisable		: BOOL;
 
 g_W_Wydajnosc				: WORD;
 

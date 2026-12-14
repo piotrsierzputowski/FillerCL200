@@ -91,10 +91,10 @@ xIn_NozzlePresent					: ARRAY[1..32] OF BOOL;
         
                         	
 xIn_VericalDrive_PositionZeroSenosr		: BOOL;	
-xIn_VericalDrive_VerticalBrake1			: BOOL;	
-xIn_VericalDrive_VerticalBrake2			: BOOL;	
-xIn_VericalDrive_VerticalBrake3			: BOOL;	
-xIn_VericalDrive_VerticalBrake4			: BOOL;	
+xIn_VerticalDrive_VerticalBrake1			: BOOL;	
+xIn_VerticalDrive_VerticalBrake2			: BOOL;	
+xIn_VerticalDrive_VerticalBrake3			: BOOL;	
+xIn_VerticalDrive_VerticalBrake4			: BOOL;	
                                 	
 xIn_HorizontalDrive_PositionZeroSenosr	: BOOL;	
 xIn_HorizontalDrive_VerticalBrake1		: BOOL;	
