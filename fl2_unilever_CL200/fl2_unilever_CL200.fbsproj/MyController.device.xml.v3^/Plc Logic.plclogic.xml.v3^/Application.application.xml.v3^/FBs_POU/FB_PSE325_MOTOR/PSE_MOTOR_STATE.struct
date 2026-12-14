@@ -27,6 +27,7 @@ STRUCT
 	AfterHoming				: BOOL;
 	DirectionSetupDone		: BOOL;
 	powerMissing			: BOOL;
+	comm_ok					: BOOL;
 	
 	statusData				: WORD;
 	cmd						: PseCmd_Type;
