@@ -40,8 +40,6 @@ END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
 
-IO_BC_Device.IOStatusControl.ConfiguredOutputsActive:= TRUE;
-//IO_BC_Device
 a:= Ethernet_2_Status.Status;
 
 
@@ -50,18 +48,6 @@ stepVelXY1MAN	:= 100;
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-
-iTorqueRotoator1 	:= iuDRV_R1_ActTorque;
-iCurrentRotator1	:= iuDRV_R1_ActCurrent;
-
-iTorqueRotoator2 	:= iuDRV_R2_ActTorque;
-iCurrentRotator2	:= iuDRV_R2_ActCurrent;
-
-iTorqueRotoator3 	:= iuDRV_R3_ActTorque;
-iCurrentRotator3	:= iuDRV_R3_ActCurrent;
-
-iTorqueRotoator4 	:= iuDRV_R4_ActTorque;
-iCurrentRotator4	:= iuDRV_R4_ActCurrent;
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)

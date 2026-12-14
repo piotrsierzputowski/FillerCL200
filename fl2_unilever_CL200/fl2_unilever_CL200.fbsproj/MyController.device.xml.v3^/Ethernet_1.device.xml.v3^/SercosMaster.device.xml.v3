@@ -915,11 +915,6 @@ __V3_CONTENT__
               <List Name="Modules" Type="System.Collections.ArrayList">
                 <Single Type="System.Guid">453f2052-c250-4d34-837b-451ae0dfc0d6</Single>
                 <Single Type="System.Guid">91b1a0d2-2433-407c-8067-bcc738b59772</Single>
-                <Single Type="System.Guid">8e096d85-8fb4-4996-a700-19639a4cfa43</Single>
-                <Single Type="System.Guid">8b678481-16d5-4649-bc4c-6814f6d3e74d</Single>
-                <Single Type="System.Guid">e2d821ff-9b28-408d-a8ac-7e0c1ead21bf</Single>
-                <Single Type="System.Guid">0890bb51-45d5-4997-b57f-4a70ca79ea89</Single>
-                <Single Type="System.Guid">48f53f0a-6db6-40ec-bc73-704adacaedc4</Single>
               </List>
               <Single Name="MaxDevices" Type="int">245</Single>
               <Single Name="SupportPlaceholderObjects" Type="bool">False</Single>

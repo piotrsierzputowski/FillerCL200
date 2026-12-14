@@ -40,10 +40,6 @@ END_IF
 
 (* ###################################################################### *)
 10:
-Rotator1_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
-Rotator2_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
-Rotator3_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
-Rotator4_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
 P1_Axis.Axis.SetAxisTypeLinearWithLimits(i_lrNegativeDirectionLimit:= -10.0, i_lrPositiveDirectionLimit:= 9000.0);
 machine.axis_N1_PwrON.drive.init();
 machine.axis_P1_PwrON.drive.init();
@@ -82,11 +78,7 @@ END_IF
 (* Sprawdzenie bledow napedow *)
 IF xIn_PowerON AND (NOT xOut_Reset_STO) THEN
 	IF (N1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR
-		(P1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR
-			(Rotator1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR 
-				(Rotator2_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR 
-					(Rotator3_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR
-						(Rotator4_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) THEN
+		(P1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) THEN
 		distep_DRV_Init := 520;
 	ELSE
 		distep_DRV_Init := 500;
