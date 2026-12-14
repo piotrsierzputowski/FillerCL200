@@ -22,7 +22,6 @@ VAR_INPUT
 	param						: NOZZLE_POS_CLEAN_PARAM;
 END_VAR
 VAR_IN_OUT
-	movePos_C1					: MOVE_POS;
 	movePos_P1					: MOVE_POS;
 	movePos_Nozzle				: MOVE_POS;
 	tray						: FB_ACTUATOR;
@@ -124,7 +123,7 @@ IF MovePos_P1.state.done THEN
 	MovePos_P1.drive.init ();
 	distep_FB_NozzleClean:= 130;
 ELSIF MovePos_P1.state.error THEN
-	state.err_AxisC:= TRUE;
+	state.err_AxisP1:= TRUE;
 	distep_FB_NozzleClean:= 5000;
 ELSIF (NOT tray.state.inOK) AND (NOT trayInSensor) THEN
 	MovePos_P1.drive.stopMove ();
@@ -241,7 +240,7 @@ IF MovePos_P1.state.done THEN
 	MovePos_P1.drive.init ();
 	distep_FB_NozzleClean:= 340;
 ELSIF MovePos_P1.state.error THEN
-	state.err_AxisC:= TRUE;
+	state.err_AxisP1:= TRUE;
 	distep_FB_NozzleClean:= 5000;
 ELSIF (NOT tray.state.inOK) AND (NOT trayInSensor) THEN
 	MovePos_P1.drive.stopMove ();

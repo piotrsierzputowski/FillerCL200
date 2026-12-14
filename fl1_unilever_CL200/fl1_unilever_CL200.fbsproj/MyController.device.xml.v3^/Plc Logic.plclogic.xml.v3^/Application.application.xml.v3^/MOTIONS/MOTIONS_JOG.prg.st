@@ -23,10 +23,6 @@ machine.Jog_N1.autorisation:= (NOT machine.state.nozzleSealingCleanValve);
 machine.Jog_N1 (b_Cw:= xNozzle_Man_Cw, b_Ccw:= xNozzle_Man_Ccw, lr_Vel:= rNozzle_SpeedManual/4,	
 				lr_Acc:= rACC_Up_Nozzle, lr_Dcc:= rDCC_Up_Nozzle, en_limit:= FALSE, ifAxisDevice:= N1_Axis);
 
-machine.Jog_C1.autorisation:= TRUE;
-machine.Jog_C1 (b_Cw:= xCw_Centr, b_Ccw:= xCcw_Centr, lr_Vel:= rNozzle_SpeedManual/4,	
-				lr_Acc:= rACC_Up_C12, lr_Dcc:= rDCC_Up_C12, en_limit:= TRUE, ifAxisDevice:= C1_Axis);
-
 machine.Jog_P1.autorisation:= TRUE;
 machine.Jog_P1 (b_Cw:= xCw_Push, b_Ccw:= xCcw_Push, lr_Vel:= rNozzle_SpeedManual/4,	
 				lr_Acc:= 10000, lr_Dcc:= 100000, en_limit:= TRUE, ifAxisDevice:= P1_Axis);

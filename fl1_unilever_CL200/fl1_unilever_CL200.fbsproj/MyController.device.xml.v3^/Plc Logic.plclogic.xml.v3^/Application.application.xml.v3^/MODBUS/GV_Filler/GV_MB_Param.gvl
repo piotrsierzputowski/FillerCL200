@@ -384,19 +384,11 @@ R40222		AT		%MW221:	WORD;
 R40223		AT		%MW222:	WORD;
 
 
-wMB_CENTR_Poz_Oczekiwania			AT %MW209 : WORD;			(* Oczekiwanie na opakowania *)
-wMB_CENTR_Poz_Chwytania				AT %MW210 : WORD;			(* Chwytanie opakowan *)
 wMB_Op_WYL_CENTR_mm					AT %MW211 : WORD;			(* Opoznienie wylewek do centrowników  w mm *)
 wMB_Op_WYL_CENTR						AT %MW212 : WORD;			(* Opoznienie wylewek do centrowników  w s *)
 wMB_Op_Powrotu_CENTR					AT %MW213 : WORD;			(* Opoznienie powrotu centrowników *)
 
-wMB_CENTR_Acc_Up 					AT %MW214 : WORD;
-wMB_CENTR_Dcc_Up 					AT %MW215 : WORD;
-wMB_CENTR_Acc_Down 					AT %MW216 : WORD;
-wMB_CENTR_Dcc_Down					AT %MW217 : WORD;
 
-wMB_CENTR_Speed_Opuszczanie			AT %MW218 : WORD;
-wMB_CENTR_Speed_Podnoszenie			AT %MW219 : WORD;
 
 wMB_DIST_MECH_WYL_CENTR				AT %MW220 : WORD;
 wMB_MIN_SAFETY_DIST_WYL_CENTR		AT %MW221 : WORD;

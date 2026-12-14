@@ -18,7 +18,6 @@ STRUCT
 	burkertEn			: BOOL;
 
 	iNozzleNumbers		: INT;
-	axisC1En			: BOOL;
 	axisN1En			: BOOL;
 	axisP1En			: BOOL;
 	axisF1En			: BOOL;

@@ -287,7 +287,6 @@ VAR_GLOBAL
 	g_W_Act_Pos_TRN		AT	%MW29:WORD;
 	g_W_Act_Pos_WYL		AT	%MW30:WORD;
 	g_W_Act_Pos_POMPA	AT	%MW31:WORD;
-	g_W_Act_Pos_CENTR	AT	%MW32:WORD;
 
 (* ######################################################################################### *)
 	R40034  				      AT	%MW33:WORD;

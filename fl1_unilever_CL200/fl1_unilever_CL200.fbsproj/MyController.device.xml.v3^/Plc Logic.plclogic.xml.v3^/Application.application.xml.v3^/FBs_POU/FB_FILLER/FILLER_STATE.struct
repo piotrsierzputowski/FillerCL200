@@ -25,7 +25,6 @@ STRUCT
 	
 	
 	error			: BOOL;
-	err_AxisC		: BOOL;
 	err_AxisNozzle	: BOOL;
 	err_CentrClose	: BOOL;
 	err_Tray		: BOOL;
@@ -35,7 +34,6 @@ STRUCT
 	err_DryState	: BOOL;
 	
 
-	actPosC			: REAL;
 	actVelC			: REAL;
 	actPosNozzle	: REAL;
 	actVelNozzle	: REAL;

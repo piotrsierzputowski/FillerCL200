@@ -67,9 +67,7 @@ TYPE E_ManInitStep :
 	N1_MOVE_HOME_POS_2_INIT  := 1500,  // N1 to home position: init
 	N1_MOVE_HOME_POS_2       := 1510,  // N1 to home position
 	N1_AT_HOME_POS_2         := 1520,  // N1 at home position
-	C1_MOVE_WAIT_INIT        := 1600,  // C1 to wait position: init
-	C1_MOVE_WAIT             := 1610,  // C1 to wait position
-	C1_AT_WAIT               := 1620,  // C1 at wait position
+	CHECK_TRAY_2             := 1600,  // check tray in position (replaces C1 axis steps, FIL-44)
 	PASS_1700                := 1700,  // pass-through
 	P1_MOVE_FILLING_2_INIT   := 1710,  // P1 to filling position: init (no transition leads here)
 	P1_MOVE_FILLING_2        := 1720,  // P1 to filling position

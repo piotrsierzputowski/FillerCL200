@@ -32,7 +32,6 @@ CASE distep_CheckConnection OF
 0:
 IF (P1_Axis.SercosDiagnostics.ConnectionState =  S3M.ET_SlaveCommunicationState.NoCommunication) OR 
 	( N1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoCommunication) OR 
-		(C1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoCommunication) OR
 		(Rotator1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoCommunication) OR 
 			(Rotator2_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoCommunication) OR 
 				(Rotator3_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoCommunication) OR 
@@ -40,7 +39,6 @@ IF (P1_Axis.SercosDiagnostics.ConnectionState =  S3M.ET_SlaveCommunicationState.
 	distep_CheckConnection:= 10;
 ELSIF (P1_Axis.SercosDiagnostics.ConnectionState =  S3M.ET_SlaveCommunicationState.NoData) OR 	
 	( N1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoData) OR 
-		(C1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoData) OR
 		(Rotator1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoData) OR 
 			(Rotator2_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoData) OR 
 				(Rotator3_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoData) OR 
@@ -84,14 +82,6 @@ machine.axis_N1_PwrON.drive(
 	ifAxisDevice:= N1_Axis, 
 	state=> machine.axis_N1_PwrON.state);
 
-(* ###################################################################################################################### *)
-machine.axis_C1_PwrON.drive(
-	enable:= machine.safetyStatus.estopComplete AND machine.safetyStatus.fillerRDY, 
-	connectionState:= C1_Axis.SercosDiagnostics.ConnectionState, 
-	param:= machine.axis_C1_PwrON.param, 
-	ifAxisDevice:= C1_Axis, 
-	state=> machine.axis_C1_PwrON.state);
-	
 (* ###################################################################################################################### *)
 rotatorMachine.axis_R1_PwrON.drive(
 	enable:= machine.safetyStatus.estopComplete AND machine.safetyStatus.multicarrierRDY, 

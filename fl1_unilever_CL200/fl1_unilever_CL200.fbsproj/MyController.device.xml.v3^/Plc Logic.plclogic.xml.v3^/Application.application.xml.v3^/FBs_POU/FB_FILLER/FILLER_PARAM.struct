@@ -34,15 +34,11 @@ STRUCT
 	
 	
 	
-	CentrPos_Wait	 			: REAL;
-	CentrPos_Dosing		 		: REAL;
 	NozzlesPos_Wait				: REAL;
 	NozzlesPos_StartDosing		: REAL;
 	NozzlesPos_InCycle1			: REAL;
 	NozzlesPos_InCycle2			: REAL;
 	
-	CentrDownSpeed				: REAL;
-	CentrUpSpeed				: REAL;
 	
 	NozzlesDownSpeed			: REAL;
 	NozzlesUpSpeedInCycle1		: REAL;

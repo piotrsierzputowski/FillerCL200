@@ -84,7 +84,6 @@ machine.config.burkertEn				:= TRUE;
 machine.config.iNozzleNumbers			:= 32;
 machine.config.axisF1En					:= FALSE;
 machine.config.axisP1En					:= TRUE;
-machine.config.axisC1En					:= FALSE;
 machine.config.axisN1En					:= TRUE;
 machine.config.axisMB1En				:= FALSE;
 machine.config.axisMB2En				:= FALSE;

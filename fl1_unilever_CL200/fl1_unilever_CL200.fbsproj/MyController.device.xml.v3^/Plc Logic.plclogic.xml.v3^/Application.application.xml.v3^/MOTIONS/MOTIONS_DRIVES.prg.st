@@ -18,12 +18,10 @@ END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################################### *)
 (* ############################################################################################################################### *)
-deltaC1:= ABS(machine.MovePos_C1.state.actPos - WORD_TO_REAL (wMB_CENTR_Poz_Oczekiwania));
 deltaY:= ABS(machine.MovePos_Nozzle.state.actPos - WORD_TO_REAL (wMB_NozzleMinPos));
 
 
-IF ((machine.MovePos_C1.state.actPos <= WORD_TO_REAL (wMB_CENTR_Poz_Oczekiwania)) OR deltaC1 < 50) AND 
-		((machine.MovePos_Nozzle.state.actPos <= WORD_TO_REAL (wMB_NozzleMinPos)) OR deltaY < 50) THEN
+IF ((machine.MovePos_Nozzle.state.actPos <= WORD_TO_REAL (wMB_NozzleMinPos)) OR deltaY < 50) THEN
 	machine.centerNozzleSafetyPos:= TRUE;
 ELSE
 	machine.centerNozzleSafetyPos:= FALSE;		
@@ -31,24 +29,6 @@ END_IF
 
 
 (* ############################################################################################################################### *)
-(* ############################################################################################################################### *)
-machine.MovePos_C1.param.enable			:= machine.config.axisC1En;
-machine.MovePos_C1.param.accDown		:= rACC_Down_C12;
-machine.MovePos_C1.param.dccDown		:= rDCC_Down_C12;
-machine.MovePos_C1.param.accUp			:= rACC_Up_C12;
-machine.MovePos_C1.param.dccUp			:= rDCC_Up_C12;
-machine.MovePos_C1.param.maxTimeMove	:= 15.0;
-
-machine.MovePos_C1.drive (
-	enable:= machine.state.emergencyDelayed, 
-	safety:= TRUE, 
-	safetyCtrlDown:= FALSE, 
-	safetyCtrlUp:= FALSE, 
-	autorisation:= TRUE,
-	param:= machine.MovePos_C1.param, 
-	ifAxisDevice:= C1_Axis, 
-	state=> machine.MovePos_C1.state);	
-	
 (* ############################################################################################################################### *)
 machine.MovePos_Nozzle.param.enable			:= machine.config.axisN1En;
 machine.MovePos_Nozzle.param.accDown		:= rACC_Down_Nozzle;

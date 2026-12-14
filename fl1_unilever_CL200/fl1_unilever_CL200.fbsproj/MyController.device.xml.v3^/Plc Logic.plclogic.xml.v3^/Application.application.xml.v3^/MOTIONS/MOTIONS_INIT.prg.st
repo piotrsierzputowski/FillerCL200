@@ -54,7 +54,6 @@ Rotator4_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
 P1_Axis.Axis.SetAxisTypeLinearWithLimits(i_lrNegativeDirectionLimit:= -10.0, i_lrPositiveDirectionLimit:= 9000.0);
 machine.axis_N1_PwrON.drive.init();
 machine.axis_P1_PwrON.drive.init();
-machine.axis_C1_PwrON.drive.init();
 rotatorMachine.axis_R1_PwrON.drive.init();
 rotatorMachine.axis_R2_PwrON.drive.init();
 rotatorMachine.axis_R3_PwrON.drive.init();
@@ -233,7 +232,6 @@ distep_DRV_Init := 5000;
 xMB_InitDrives_Zx:= TRUE;
 machine.axis_N1_PwrON.drive.init();
 machine.axis_P1_PwrON.drive.init();
-machine.axis_C1_PwrON.drive.init();
 rotatorMachine.axis_R1_PwrON.drive.init();
 rotatorMachine.axis_R2_PwrON.drive.init();
 rotatorMachine.axis_R3_PwrON.drive.init();
