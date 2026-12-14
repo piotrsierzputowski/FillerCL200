@@ -28,11 +28,6 @@ worker_PackOS ();
 (* ###################################################################################################################### *)
 //# PackTag
 CASE machine.lineConfig.MES OF
-	JEFFERSON_CITY:
-	MONTERREY:
-	BYDGOSZCZ:
-	JONESBORO:
-		worker_MES_JB();
 	SIMULATION:
 		worker_MES_Sim();
 END_CASE
