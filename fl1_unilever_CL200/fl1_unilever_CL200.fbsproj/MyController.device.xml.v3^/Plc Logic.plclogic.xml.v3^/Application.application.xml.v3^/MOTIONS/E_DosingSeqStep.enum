@@ -1,0 +1,34 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "b6c1d0a2-3f4e-4a51-9d27-18e4f0c6a102",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+TYPE E_DosingSeqStep :
+(
+	IDLE                      := 0,     // wait for machine active, init filler module
+	WAIT_START_DOSING         := 10,    // wait for startDosing
+	WAIT_VENTING_DONE         := 20,    // wait for venting request confirmation (no transition leads here)
+	CHECK_FIRST_CYCLE         := 30,    // first cycle after start?
+	FIRST_CYCLE_WAIT_READY    := 40,    // first cycle: wait for startDosing and readyForFilling
+	FIRST_CYCLE_WAIT_DECISION := 50,    // first cycle: wait for HMI decision (OK / skip)
+	FIRST_CYCLE_OK            := 60,    // pass-through
+	START_FILLER              := 230,   // new carriers: start filler module
+	WAIT_FILLER_RUNNING       := 240,   // wait for filler module running
+	WAIT_FILLER_DONE          := 250,   // wait for filler module done
+	SET_PACKAGE_DATA          := 260,   // set package flags (filled / not filled)
+	DOSING_DONE               := 270,   // set doneDosing
+	DOSING_DONE_END           := 280,   // back to WAIT_START_DOSING
+	ABORT                     := 500,   // abort: init filler module
+	ABORT_MARK_PACKAGES       := 510,   // mark all packages as not filled
+	ABORT_WAIT_ALARM_RESET    := 520    // wait for alarm reset, back to IDLE
+) DINT;
+END_TYPE

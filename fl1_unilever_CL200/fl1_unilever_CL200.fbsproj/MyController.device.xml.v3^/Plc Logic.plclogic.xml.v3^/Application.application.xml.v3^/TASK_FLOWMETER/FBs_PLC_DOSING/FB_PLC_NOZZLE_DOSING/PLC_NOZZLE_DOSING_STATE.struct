@@ -41,7 +41,7 @@ STRUCT
 	err_FlowmeterCount	: BOOL;
 	err_LeakDetection	: BOOL;
 	
-	distep_FB_Dosing	: DINT;
+	distep_FB_Dosing	: E_NozzleDosingStep;
 	
 	dosingStat			: ARRAY [1..10] OF NOZZLE_STAT;
 	inxStat				: INT:= 1;

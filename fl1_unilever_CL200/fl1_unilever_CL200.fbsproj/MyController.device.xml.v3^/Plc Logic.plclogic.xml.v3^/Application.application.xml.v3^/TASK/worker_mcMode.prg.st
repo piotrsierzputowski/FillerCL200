@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_mcMode
 VAR
-	distep_Work_mcMode	: DINT:= 0;
+	distep_Work_mcMode	: E_McModeStep:= E_McModeStep.IDLE;
 	jx : INT;
 	
 	fbTimerStarved					: TON;
@@ -30,18 +30,18 @@ CASE distep_Work_mcMode OF
 	
 	
 (* ########################################### *)
-0:
+E_McModeStep.IDLE:
 IF  machine.state.active AND (NOT machine.state.globalAlarm) AND (NOT xMBSt_FillerDemoMode) AND machine.packML_u2.state.workMode.auto THEN
 	IF machine.state.pickPlaceMCInterface THEN
-		distep_Work_mcMode:= 10;
+		distep_Work_mcMode:= E_McModeStep.WAIT_READY_FOR_FILLING;
 	ELSE
-		distep_Work_mcMode:= 500;
+		distep_Work_mcMode:= E_McModeStep.END_FILLING;
 	END_IF
 END_IF
 
 
 (* ########################################### *)
-10:
+E_McModeStep.WAIT_READY_FOR_FILLING:
 IF (NOT machine.state.readyForFilling) AND machine.center.state.out THEN
 	machine.center.fastStop ();	
 END_IF
@@ -71,7 +71,7 @@ IF machine.state.readyForFilling THEN
 		machine.state.starvedTime:= machine.state.starvedTime + TIME_TO_REAL (fbTimerStarved.ET);
 		xEnStarved:= FALSE;
 	END_IF
-	distep_Work_mcMode:= 40;
+	distep_Work_mcMode:= E_McModeStep.START_DOSING;
 ELSIF machine.state.globalAlarm OR xMBSt_FillerDemoMode THEN
 	IF xEnBlocked THEN
 		machine.state.blockedTime:= machine.state.blockedTime + TIME_TO_REAL (fbTimerBlocked.ET);
@@ -81,30 +81,30 @@ ELSIF machine.state.globalAlarm OR xMBSt_FillerDemoMode THEN
 		machine.state.starvedTime:= machine.state.starvedTime + TIME_TO_REAL (fbTimerStarved.ET);
 		xEnStarved:= FALSE;
 	END_IF
-	distep_Work_mcMode:= 5000;
+	distep_Work_mcMode:= E_McModeStep.STOP;
 ELSIF NOT machine.packML_u2.state.workMode.auto THEN
-	distep_Work_mcMode:= 5000;
+	distep_Work_mcMode:= E_McModeStep.STOP;
 END_IF
 
 (* ########################################### *)
-20:
-distep_Work_mcMode:= 40;
+E_McModeStep.PASS_20:
+distep_Work_mcMode:= E_McModeStep.START_DOSING;
 
 (* ########################################### *)
-40:
+E_McModeStep.START_DOSING:
 machine.state.runningDosing:= FALSE;	
 machine.state.doneDosing:= FALSE;
 machine.state.startDosing:= TRUE;
-distep_Work_mcMode:= 50;
+distep_Work_mcMode:= E_McModeStep.RESET_STARVED_TIMER;
 
 (* ########################################### *)
-50:
+E_McModeStep.RESET_STARVED_TIMER:
 machine.state.runningDosing:= FALSE;
 fbTimerStarved(IN:= FALSE, PT:= T#500S, Q=> , ET=> );
-distep_Work_mcMode:= 60;
+distep_Work_mcMode:= E_McModeStep.WAIT_DOSING_DONE;
 
 (* ########################################### *)
-60:
+E_McModeStep.WAIT_DOSING_DONE:
 fbTimerStarved(IN:= xEnStarved, PT:= T#500S, Q=> , ET=> );
 
 IF machine.state.readyForFilling THEN
@@ -119,23 +119,23 @@ IF machine.state.doneDosing THEN
 		machine.state.starvedTime:= machine.state.starvedTime + TIME_TO_REAL (fbTimerStarved.ET);
 		xEnStarved:= FALSE;
 	END_IF
-	distep_Work_mcMode:= 70;
+	distep_Work_mcMode:= E_McModeStep.SET_PRODUCT_OK;
 ELSIF (NOT machine.state.active) THEN
 	IF xEnStarved THEN
 		machine.state.starvedTime:= machine.state.starvedTime + TIME_TO_REAL (fbTimerStarved.ET);
 		xEnStarved:= FALSE;
 	END_IF
-	distep_Work_mcMode:= 5000; 	
+	distep_Work_mcMode:= E_McModeStep.STOP; 	
 ELSIF machine.state.globalAlarm OR xMBSt_FillerDemoMode THEN
 	IF xEnStarved THEN
 		machine.state.starvedTime:= machine.state.starvedTime + TIME_TO_REAL (fbTimerStarved.ET);
 		xEnStarved:= FALSE;
 	END_IF
-	distep_Work_mcMode:= 5000; 	
+	distep_Work_mcMode:= E_McModeStep.STOP; 	
 END_IF
 
 (* ########################################### *)
-70:
+E_McModeStep.SET_PRODUCT_OK:
 FOR jx:= 1 TO 32 DO
 	IF fl_ProductOk[jx] THEN
 		machine.state.fillerToMC_SDI_Out.ProductOk[jx]:= EN_ProductOk.OK;
@@ -143,11 +143,11 @@ FOR jx:= 1 TO 32 DO
 		machine.state.fillerToMC_SDI_Out.ProductOk[jx]:= EN_ProductOk.NOT_OK;
 	END_IF
 END_FOR
-distep_Work_mcMode:= 500;
+distep_Work_mcMode:= E_McModeStep.END_FILLING;
 
 (* ################################################################### *)
 (* ########################################### *)
-500:
+E_McModeStep.END_FILLING:
 IF machine.state.pickPlaceMCInterface THEN
 	machine.state.startFilling:= FALSE;
 	machine.state.endFilling:= TRUE;
@@ -155,15 +155,15 @@ ELSE
 	machine.state.startFilling:= FALSE;
 	machine.state.endFilling:= FALSE;
 END_IF
-distep_Work_mcMode:= 0;	
+distep_Work_mcMode:= E_McModeStep.IDLE;	
 
 
 (* ##################################################################################### *)
 (* ########################################### *)
-5000:
+E_McModeStep.STOP:
 xMBSt_FillerDemoMode:= FALSE;
 machine.MovePos_Nozzle.drive.init ();
-distep_Work_mcMode:= 0;
+distep_Work_mcMode:= E_McModeStep.IDLE;
 
 
 END_CASE

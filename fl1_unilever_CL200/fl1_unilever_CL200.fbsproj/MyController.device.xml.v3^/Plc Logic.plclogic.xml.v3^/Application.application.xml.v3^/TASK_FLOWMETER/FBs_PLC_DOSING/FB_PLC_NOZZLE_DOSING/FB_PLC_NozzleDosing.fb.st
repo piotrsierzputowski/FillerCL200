@@ -32,7 +32,7 @@ VAR_OUTPUT
 	state						: PLC_NOZZLE_DOSING_STATE;
 END_VAR
 VAR
-	distep_FB_NozzleDosing		: DINT:= 0;
+	distep_FB_NozzleDosing		: E_NozzleDosingStep:= E_NozzleDosingStep.IDLE;
 	
 	xFirstDose					: BOOL:= TRUE;
 	

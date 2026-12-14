@@ -1,0 +1,71 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "b6c1d0a2-3f4e-4a51-9d27-18e4f0c6a101",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+TYPE E_FillerStep :
+(
+	IDLE                          := 0,     // wait for start command
+	CHECK_START_POS               := 10,    // check C1 and N1 are in wait position, otherwise go to HOME_*
+	PREPARE                       := 20,    // pass-through
+	CHECK_DOSING_COND             := 30,    // check tank level, pressure and container before dosing
+	START_DOSING_MODULE           := 40,    // run dosing module (pump)
+	CYCLE_START                   := 50,    // set inCycle
+	CENTR_DOWN_INIT               := 100,   // reset centring timers, choose delay
+	CENTR_DOWN_DELAY              := 110,   // delay before centring device goes down
+	C1_MOVE_DOSING_POS            := 120,   // move C1 to dosing position
+	C1_WAIT_DOSING_POS            := 130,   // wait for C1 at dosing position
+	CENTR_CLOSE                   := 140,   // close centring device (skipped when centring is off)
+	CENTR_CLOSE_WAIT_OUT          := 150,   // wait for centring output
+	CENTR_CHECK_CLOSED            := 160,   // check centring closed (10 s timeout, no-bottle count)
+	CENTR_CLOSE_DEBOUNCE          := 162,   // centring close sensor debounce (150 ms)
+	NOZZLES_DOWN_DELAY_CHECK      := 170,   // choose delay before nozzles go down
+	NOZZLES_DOWN_DELAY            := 200,   // delay before nozzles go down
+	NOZZLES_MOVE_DOWN             := 300,   // move N1 down to start dosing position
+	NOZZLES_WAIT_DOWN             := 310,   // wait for N1 at start dosing position
+	DOSING_START                  := 320,   // start dosing
+	DOSING_WAIT_MIN_DOSE          := 330,   // wait for minimum dose, end of dosing or error
+	NOZZLES_UP_DELAY_FIRST_DOSE   := 340,   // delay before nozzles go up after first dose
+	NOZZLES_UP_1                  := 400,   // nozzles up during dosing, speed 1
+	NOZZLES_UP_1_WAIT             := 410,   // wait: end of dosing, error or position reached
+	NOZZLES_UP_2                  := 500,   // nozzles up during dosing, speed 2
+	NOZZLES_UP_2_WAIT             := 510,   // wait: end of dosing, error or position reached
+	WAIT_DOSING_END               := 600,   // nozzles at NozzlesPos_InCycle2, wait for end of dosing
+	DOSING_END_NOZZLES_MOVING     := 900,   // dosing done while nozzles are moving
+	DOSING_END_NOZZLES_STOPPED    := 1000,  // dosing done with nozzles stopped
+	NOZZLES_UP_DELAY_CHECK        := 1010,  // choose delay before nozzles go up after dosing
+	NOZZLES_MOVE_WAIT_POS         := 1020,  // move N1 to wait position
+	NOZZLES_UP_DELAY_AFTER_DOSING := 1030,  // delay before nozzles go up after dosing
+	NOZZLES_WAIT_WAIT_POS         := 1040,  // wait for N1 at wait position
+	CENTR_OPEN                    := 1050,  // open centring device
+	CENTR_WAIT_OPEN               := 1100,  // wait for centring device open
+	C1_MOVE_WAIT_POS              := 1110,  // move C1 to wait position
+	C1_WAIT_WAIT_POS              := 1120,  // wait for C1 at wait position
+	NOZZLES_FINAL_WAIT_POS        := 1130,  // N1 to wait position after cycle
+	CHECK_NO_DOSING               := 1140,  // cycle without dosing?
+	NO_DOSING_DELAY_RESET         := 1150,  // reset no-dosing delay timer
+	NO_DOSING_DELAY               := 1160,  // no-dosing delay (3 s)
+	RELEASE_TRAY                  := 1200,  // check positions, release tray
+	TRAY_RELEASED                 := 1220,  // pass-through
+	CYCLE_DONE                    := 2000,  // cycle finished
+	CYCLE_DONE_END                := 2010,  // back to IDLE
+	STOP                          := 5000,  // stop: deactivate modules
+	STOP_END                      := 5010,  // back to IDLE
+	DOSING_ERROR                  := 6000,  // dosing error: stop axes
+	DOSING_ERROR_END              := 6010,  // go to STOP
+	HOME_C1_MOVE                  := 8000,  // move C1 to wait position before start (half speed)
+	HOME_C1_WAIT                  := 8010,  // wait for C1 at wait position
+	HOME_NOZZLES_MOVE             := 8020,  // move N1 to wait position before start (half speed)
+	HOME_NOZZLES_WAIT             := 8030,  // wait for N1 at wait position
+	HOME_DONE                     := 8040   // go to PREPARE
+) DINT;
+END_TYPE

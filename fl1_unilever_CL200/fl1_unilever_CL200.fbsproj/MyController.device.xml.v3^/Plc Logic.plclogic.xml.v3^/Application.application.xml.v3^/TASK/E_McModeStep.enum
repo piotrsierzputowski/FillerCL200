@@ -1,0 +1,27 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "b6c1d0a2-3f4e-4a51-9d27-18e4f0c6a103",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+TYPE E_McModeStep :
+(
+	IDLE                   := 0,     // wait for machine active in auto mode
+	WAIT_READY_FOR_FILLING := 10,    // wait for readyForFilling, count blocked/starved time
+	PASS_20                := 20,    // pass-through (no transition leads here)
+	START_DOSING           := 40,    // set startDosing
+	RESET_STARVED_TIMER    := 50,    // reset starved timer
+	WAIT_DOSING_DONE       := 60,    // wait for doneDosing
+	SET_PRODUCT_OK         := 70,    // send ProductOk per nozzle to MC12
+	END_FILLING            := 500,   // set endFilling, back to IDLE
+	STOP                   := 5000   // stop (alarm, demo mode or not auto)
+) DINT;
+END_TYPE
