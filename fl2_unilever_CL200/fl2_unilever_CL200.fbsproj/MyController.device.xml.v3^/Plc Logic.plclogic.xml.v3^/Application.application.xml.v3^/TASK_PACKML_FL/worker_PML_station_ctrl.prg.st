@@ -225,7 +225,4 @@ CASE distep_StationCtrl OF
 			distep_StationCtrl := 0;
 		END_IF			
 			
-	1100:
-		
-
 END_CASE

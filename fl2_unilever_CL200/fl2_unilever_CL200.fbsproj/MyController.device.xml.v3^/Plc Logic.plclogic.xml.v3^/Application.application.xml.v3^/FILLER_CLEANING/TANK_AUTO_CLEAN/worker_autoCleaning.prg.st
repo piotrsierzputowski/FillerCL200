@@ -84,7 +84,6 @@ END_IF
 
 IF distep_AutoCleaning = 0 OR distep_AutoCleaning = 60 OR distep_AutoCleaning = 504 OR distep_AutoCleaning = 505 OR distep_AutoCleaning = 600 OR distep_AutoCleaning = 605 THEN
 	CIP_Outputs.CIP_ready_next_stage:=TRUE;
-ELSE
 END_IF
 (* ################################################# *)
 (* ################################################# *)
@@ -176,7 +175,6 @@ ELSIF FillerProcessCom.Command.RequestToFlush AND (FillerProcessCom.Command.Time
 	END_IF
 ELSIF CIP_Inputs.CIP_End THEN
 	distep_AutoCleaning:= 510;
-ELSE
 END_IF
 
 IF (NOT xMB_AutoCleaning) THEN

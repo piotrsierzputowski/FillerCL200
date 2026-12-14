@@ -143,7 +143,6 @@ END_IF
 (* Zatrzymanie awaryjne w czasie pracy *)
 IF (NOT xIn_Estop_OK) THEN
 	xMBErr_EMRG_STOP:= TRUE;
-ELSIF xIn_Estop_OK AND (NOT xIn_Guard_OK) THEN
 END_IF
 distep_DRV_Init := 2000;
 
