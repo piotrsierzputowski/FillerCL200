@@ -89,7 +89,6 @@ xMB_AutoCleaning			:= FALSE;
 xMB_NozzlesAutoVenting		:= FALSE;
 machine.sealingCleanValve.fastStop ();
 
-machine.productFeedingValve.fastStop ();
 machine.vK_cleaningValve.fastStop ();
 machine.vH_sprayBollsValve.fastStop	();
 machine.vF_TankDrainValve.fastStop ();
@@ -137,7 +136,6 @@ xMB_BlowingAutoClean		:= FALSE;
 xMB_AutoCleaning			:= FALSE;
 xMB_NozzlesAutoVenting		:= FALSE;
 
-machine.productFeedingValve.fastStop ();
 machine.vK_cleaningValve.fastStop ();
 
 machine.vH_sprayBollsValve.fastStop	();

@@ -56,6 +56,7 @@ VAR
 	timDelayValveOff			: TIME;
 	
 	xRunPause					: BOOL;
+	xFeedRequest				: BOOL;	// zadanie produktu (poziom / reczne napelnianie) -> state.outProductFeeding
 	currentStep					: DINT;
 	
 END_VAR
@@ -71,6 +72,7 @@ IF (xTankRunRefillInLoop OR xTankRunClean OR xTankRunVenting OR xTankRunRinsing 
 	IF xRunPause THEN
 		sprayball.fastStop ();
 		prodFeeding.fastStop ();
+		xFeedRequest:= FALSE;
 		distep_FB_TankVolume:= 2000;
 	END_IF
 END_IF
@@ -137,7 +139,7 @@ END_IF
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
 state.outSprayBall		:= sprayball.state.out OR sprayball2.state.out;
-state.outProductFeeding	:= prodFeeding.state.out;
+state.outProductFeeding	:= xFeedRequest;
 
 state.distep_FB_TankVolume:= distep_FB_TankVolume;
 (* ################################################################################################################################ *)

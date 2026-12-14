@@ -115,7 +115,6 @@ STRUCT
 	// #############################################################
 	tankPressure				: TANK_PRESSURE;
 	
-	productFeedingValve			: FB_ACTUATOR;
 	
 	// #############################################################
 	vA_MainInletValve			: FB_ACTUATOR;

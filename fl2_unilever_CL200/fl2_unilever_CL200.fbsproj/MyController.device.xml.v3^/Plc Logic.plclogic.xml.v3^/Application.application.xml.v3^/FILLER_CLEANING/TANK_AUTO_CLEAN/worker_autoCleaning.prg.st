@@ -542,7 +542,6 @@ xMB_RefillingTank			:= FALSE;
 machine.sealingCleanValve.fastStop ();
 
 xCleaningProcedureDone:= TRUE;
-machine.productFeedingValve.fastStop ();
 machine.vA_MainInletValve.faststop();
 machine.vD_inletDrainValve.faststop();
 machine.vF_TankDrainValve.faststop();
@@ -598,7 +597,6 @@ xMB_ConnectionTankAutoClean	:= FALSE;
 xMB_RefillingTank			:= FALSE;
 
 
-machine.productFeedingValve.fastStop ();
 machine.vA_MainInletValve.faststop();
 machine.vD_inletDrainValve.faststop();
 machine.vF_TankDrainValve.faststop();
@@ -745,8 +743,6 @@ xMB_AutoCleaning			:= FALSE;
 xMB_ConnectionTankAutoClean	:= FALSE;
 xMB_RefillingTank			:= FALSE;
 
-machine.productFeedingValve.fastStop ();
-machine.productFeedingValve.fastStop ();
 machine.vA_MainInletValve.faststop();
 machine.vD_tankDirectInput.faststop();	
 machine.vD_inletDrainValve.faststop();

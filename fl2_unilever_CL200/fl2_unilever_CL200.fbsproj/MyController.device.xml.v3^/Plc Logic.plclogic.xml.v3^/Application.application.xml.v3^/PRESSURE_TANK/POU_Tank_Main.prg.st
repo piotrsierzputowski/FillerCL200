@@ -17,8 +17,7 @@ VAR
 	distep_FeedingTank: DINT := 0;
 	distep_FeedingTank1: DINT := 0;
 	TON_DealyOffValve: TON;
-	distep_FeedingTank2: DINT := 0;
-	TON_DealyOffValve1: TON;
+	TOF_ProductFeeding: TOF;
 	
 	F_TRIG_HH_TankLevSensor : F_TRIG;
 END_VAR
@@ -55,38 +54,9 @@ END_IF
 
 
 (* ###################################################################################################################### *)
-CASE  distep_FeedingTank2 OF
-	
-0:
-IF machine.productFeedingValve.state.out THEN
-	xOut_ProductFeedingBuffertank:= TRUE;
-	distep_FeedingTank2:= 10;
-END_IF
-
-10:
-IF (machine.productFeedingValve.state.out) AND ((NOT xOut_ProductFeedingBuffertank)) THEN
-	xOut_ProductFeedingBuffertank:= TRUE;
-END_IF
-
-IF (NOT machine.productFeedingValve.state.out)  THEN
-	distep_FeedingTank2:= 20;	
-END_IF
-
-
-20:
-TON_DealyOffValve1(IN:= FALSE, PT:= , Q=> , ET=> );
-IF (NOT TON_DealyOffValve1.Q) THEN
-	distep_FeedingTank2:= 30;	
-END_IF
-
-30:
-TON_DealyOffValve1(IN:= TRUE, PT:= T#1S, Q=> , ET=> );
-IF TON_DealyOffValve1.Q THEN	
-	xOut_ProductFeedingBuffertank:= FALSE;
-	distep_FeedingTank2:= 0;
-END_IF
-
-END_CASE
+(* Zadanie produktu z FB_TANK_VOLUME z 1 s opoznieniem wylaczenia *)
+TOF_ProductFeeding(IN:= machine.tankVolume.state.outProductFeeding, PT:= T#1S);
+xOut_ProductFeedingBuffertank:= TOF_ProductFeeding.Q;
 (* ###################################################################################################################### *)
 
 

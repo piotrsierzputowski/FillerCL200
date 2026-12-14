@@ -21,5 +21,6 @@ xTankRunClean			:= FALSE;
 xTankRunRefillInLoop	:= FALSE;
 xTankRunVenting			:= FALSE;
 xTankRunRinsing			:= FALSE;
+xFeedRequest			:= FALSE;
 state.outProductFeeding	:= FALSE;
 prodFeeding.fastStop ();

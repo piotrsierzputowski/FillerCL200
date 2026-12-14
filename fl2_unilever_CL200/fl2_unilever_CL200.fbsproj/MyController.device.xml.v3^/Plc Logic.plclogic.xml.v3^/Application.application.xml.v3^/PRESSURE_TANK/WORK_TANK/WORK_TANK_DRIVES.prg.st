@@ -15,8 +15,6 @@ __DECLARATION__
 PROGRAM WORK_TANK_DRIVES
 VAR
 
-	xTankProdRefill			: BOOL;
-	F_TRIG_ProdRefill		: F_TRIG;
 	distep_SafetyHandle		: DINT := 0;
 	
 	iCycleDuringCompleting	: INT;
@@ -57,45 +55,6 @@ END_IF
 END_CASE
 
 
-
-
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
-machine.productFeedingValve.param.initActive			:= FALSE;
-machine.productFeedingValve.param.ctrl					:= FALSE;
-machine.productFeedingValve.param.timStart				:= 0.0;
-machine.productFeedingValve.param.timStop				:= 0.0;
-
-machine.productFeedingValve.param.speed					:= 0.0;
-machine.productFeedingValve.sens.disable				:= FALSE;
-machine.productFeedingValve.sens.in						:= FALSE;
-
-machine.productFeedingValve(
-	sens:= machine.productFeedingValve.sens, 
-	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
-	inEndSensor:= TRUE, 
-	outEndSensor:= TRUE, 
-	param:= machine.productFeedingValve.param, 
-	state=> );
-	
-	
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
-(* Zawor A w produkcji: otwarty, gdy FB_TANK_VOLUME dopuszcza produkt (1 s opoznienia zamkniecia w POU_Tank_Main) *)
-xTankProdRefill:= machine.tankVolume.state.tankRunWork AND machine.state.emergencyDelayed AND (NOT machine.state.globalAlarm) AND
-	NOT (xMB_EmptyingTankAutoClean OR xMB_PressureTankAutoClean OR xMB_NozzlesAutoClean OR xMB_BlowingAutoClean OR
-		 xMB_AutoCleaning OR xMB_ConnectionTankAutoClean OR xMB_OilFlush);
-F_TRIG_ProdRefill(CLK:= xTankProdRefill);
-
-IF xTankProdRefill THEN
-	IF xOut_ProductFeedingBuffertank THEN
-		machine.vA_MainInletValve.fastStart();
-	ELSE
-		machine.vA_MainInletValve.fastStop();
-	END_IF
-ELSIF F_TRIG_ProdRefill.Q THEN
-	machine.vA_MainInletValve.fastStop();
-END_IF
 
 
 (* ###################################################################################################################### *)
@@ -150,7 +109,7 @@ machine.tankVolume.drive(
 	xEndCycleMode:= xMB_TankVolumeMin_EndCycleMode, 
 	xAlarm:= xMBErr_AWARIA OR xTank_MBErr_AWARIA,
 	param:= machine.tankVolume.param,
-	prodFeeding:= machine.productFeedingValve,
+	prodFeeding:= machine.vA_MainInletValve,
 	sprayball:= machine.vH_sprayBollsValve, 
 	sprayball2:= machine.vI_sprayBollsValve, 
 	state=> machine.tankVolume.state);
