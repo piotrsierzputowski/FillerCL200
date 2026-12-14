@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_connection_cleaning
 VAR
-	distep_ConnectonTankAutoClean : DINT:= 0;
+	distep_ConnectonTankAutoClean : E_ConnectionWorkerStep:= E_ConnectionWorkerStep.IDLE;
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
@@ -42,110 +42,110 @@ END_IF
 CASE distep_ConnectonTankAutoClean OF
 
 (* ################################################# *)
-0:
+E_ConnectionWorkerStep.IDLE:
 IF xMB_ConnectionTankAutoClean THEN
 	xStopTank:= TRUE;
 	xMB_TankPressure_OFF:= FALSE;
-	distep_ConnectonTankAutoClean:= 10;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.PASS_10;
 END_IF
 
 (* ################################################# *)
-10:
-distep_ConnectonTankAutoClean:= 20;
+E_ConnectionWorkerStep.PASS_10:
+distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.PASS_20;
 
 (* ################################################# *)
-20:
-distep_ConnectonTankAutoClean:= 30;
+E_ConnectionWorkerStep.PASS_20:
+distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.CHECK_START;
 
 (* ################################################# *)
-30:
-	distep_ConnectonTankAutoClean:= 100;
+E_ConnectionWorkerStep.CHECK_START:
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.CLEAN_START;
 IF (NOT xMB_ConnectionTankAutoClean) THEN
-	distep_ConnectonTankAutoClean:= 1000;	
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;	
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_ConnectonTankAutoClean:= 1000;	
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;	
 ELSIF machine.state.globalAlarm THEN
- 	distep_ConnectonTankAutoClean:= 1000;	
+ 	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-100:
+E_ConnectionWorkerStep.CLEAN_START:
 machine.connectionCleaning.drive.startClean ();
 IF machine.connectionCleaning.state.running THEN
-	distep_ConnectonTankAutoClean:= 110;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.CLEAN_WAIT;
 ELSIF (NOT xMB_ConnectionTankAutoClean) THEN
-	distep_ConnectonTankAutoClean:= 1000;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_ConnectonTankAutoClean:= 1000;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;
 ELSIF machine.state.globalAlarm THEN
- 	distep_ConnectonTankAutoClean:= 1000;	
+ 	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-110:
+E_ConnectionWorkerStep.CLEAN_WAIT:
 IF machine.connectionCleaning.state.done THEN
-	distep_ConnectonTankAutoClean:= 120;	
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.CLEAN_STOP;	
 ELSIF (NOT xMB_ConnectionTankAutoClean) THEN
-	distep_ConnectonTankAutoClean:= 1000;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_ConnectonTankAutoClean:= 1000;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;
 ELSIF machine.state.globalAlarm THEN
-	distep_ConnectonTankAutoClean:= 1000;	
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-120:
+E_ConnectionWorkerStep.CLEAN_STOP:
 machine.connectionCleaning.drive.stop();
-distep_ConnectonTankAutoClean:= 300;
+distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.CHECK_TIME_REMAINING;
 
 (* #################################################################### *)
-300:
+E_ConnectionWorkerStep.CHECK_TIME_REMAINING:
 
 IF FillerProcessCom.Command.TimeRemainingFlushing = 0 OR FillerProcessCom.Command.TimeRemainingInCIP = 0 THEN
-	distep_ConnectonTankAutoClean:= 301;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.CHECK_CIP_END;
 ELSIF (NOT xMB_ConnectionTankAutoClean) THEN
-	distep_ConnectonTankAutoClean:= 1000;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_ConnectonTankAutoClean:= 1000;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;
 ELSIF machine.state.globalAlarm THEN
-	distep_ConnectonTankAutoClean:= 1000;	
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-301:
+E_ConnectionWorkerStep.CHECK_CIP_END:
 IF CIP_Inputs.CIP_End THEN 
-	distep_ConnectonTankAutoClean:= 310;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.PASS_310;
 ELSIF (FillerProcessCom.Command.TimeRemainingFlushing > 0 OR FillerProcessCom.Command.TimeRemainingInCIP > 0) AND  CIP_Inputs.CIP_running THEN
-	distep_ConnectonTankAutoClean:= 100;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.CLEAN_START;
 ELSIF (NOT xMB_ConnectionTankAutoClean) THEN
-	distep_ConnectonTankAutoClean:= 1000;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_ConnectonTankAutoClean:= 1000;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;
 ELSIF machine.state.globalAlarm THEN
-	distep_ConnectonTankAutoClean:= 1000;	
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-310:
-distep_ConnectonTankAutoClean:= 320;
+E_ConnectionWorkerStep.PASS_310:
+distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.CHECK_INIT;
 
 (* ################################################# *)
-320:
-	distep_ConnectonTankAutoClean:= 330;	
+E_ConnectionWorkerStep.CHECK_INIT:
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.PASS_330;	
 IF machine.state.globalAlarm THEN
-	distep_ConnectonTankAutoClean:= 1000;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;
 ELSIF machine.state.initializationRunning THEN
-	distep_ConnectonTankAutoClean:= 1000;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;
 ELSIF (NOT machine.state.initializationStatus) THEN
-	distep_ConnectonTankAutoClean:= 1000;
+	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;
 END_IF
 
 (* ################################################# *)
-330:
-distep_ConnectonTankAutoClean:= 1000;
+E_ConnectionWorkerStep.PASS_330:
+distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;
 
 (* ################################################# *)
-1000:
+E_ConnectionWorkerStep.END:
 CIP_Outputs.CIP_ready:=FALSE;
 CIP_Outputs.CIP_open_drain:=FALSE;
 
@@ -159,7 +159,7 @@ rSetPointPLC_AdjValvePressureControlBuffertank:= INT_TO_REAL (iMin_AdjValvePress
 machine.nozzlePosCleaning.drive.stop();
 
 machine.connectionCleaning.drive.stop();
-distep_ConnectonTankAutoClean:= 0;
+distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.IDLE;
 
 END_CASE
 

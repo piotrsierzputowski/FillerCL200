@@ -1,0 +1,60 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "4377daab-ed2c-5359-93ae-74188cfdd8a5",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+TYPE E_NozzlesBlowingStep :
+(
+	IDLE                   := 0,     // wait for start
+	WAIT_CIP_BLOW_READY    := 5,     // blow request, wait for CIP route and blow ready
+	RESET_TIMERS           := 10,    // reset timers
+	SET_PRESSURE           := 20,    // start pressure or release it
+	WAIT_PRESSURE_OK       := 30,    // wait for pressure OK
+	TANK_BLOW_OPEN_DRAIN   := 100,   // tank blowing: open F
+	TANK_BLOW_TIMER_RESET  := 110,   // reset timer
+	TANK_BLOW_OPEN         := 120,   // F open time
+	TANK_BLOW_CLOSE_DRAIN  := 130,   // close F
+	TANK_BLOW_CLOSED       := 140,   // F closed time
+	TANK_BLOW_NEXT_CYCLE   := 150,   // next tank blow cycle
+	MANIFOLD_WAIT_PRESSURE := 160,   // wait for pressure OK
+	MANIFOLD_OPEN          := 200,   // open N and manifold valve O / P / R / S of the current cycle
+	MANIFOLD_TIMER_RESET   := 210,   // reset timer
+	MANIFOLD_BLOW          := 220,   // manifold blowing
+	MANIFOLD_CLOSE         := 230,   // close O, P, R, S
+	MANIFOLD_NEXT          := 240,   // next manifold valve
+	NOZZLES_WAIT_PRESSURE  := 250,   // wait for pressure OK
+	NOZZLES_OPEN_COLLECTOR := 300,   // open collector drain valves J1, J2
+	NOZZLE_OPEN            := 310,   // open nozzle
+	NOZZLE_NEXT            := 320,   // close previous nozzle, next nozzle
+	NOZZLE_NEXT_CYCLE      := 330,   // next nozzle blow cycle
+	CLOSE_INLET_VALVE      := 340,   // close A
+	EMPTY_OPEN_NOZZLES     := 350,   // open all nozzles
+	WAIT_TANK_EMPTY        := 360,   // wait for empty tank
+	WAIT_AFTER_EMPTYING    := 370,   // wait after emptying
+	RELEASE_PRESSURE       := 400,   // release pressure, close nozzles
+	RELEASE_WAIT           := 410,   // wait 5 s
+	PASS_420               := 420,   // pass-through
+	FINAL_WAIT             := 430,   // wait 15 s
+	END_SET_BURKERT        := 1000,  // end: set Burkert positions
+	PASS_1100              := 1100,  // pass-through
+	END_CLOSE_NOZZLES      := 1200,  // close nozzles
+	END_TIMER_RESET        := 1210,  // reset timer
+	END_WAIT               := 1220,  // wait 5 s
+	END_CLOSE_VALVES       := 1230,  // close collector valves and nozzles
+	END_DONE               := 1240,  // done, back to IDLE
+	PAUSE_RELEASE_PRESSURE := 2000,  // pause (CIP blow ready lost): release pressure
+	PAUSE_WAIT_BLOW_READY  := 2010,  // wait for CIP blow ready
+	PAUSE_SET_PRESSURE     := 2020,  // start pressure or release it
+	PAUSE_WAIT_PRESSURE    := 2030,  // wait for pressure OK, back to the paused step
+	ERROR                  := 5000   // error, go to END_SET_BURKERT
+) DINT;
+END_TYPE

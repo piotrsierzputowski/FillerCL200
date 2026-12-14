@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_tank_cleaning
 VAR
-	distep_TankAutoCleaning			: DINT:= 0;
+	distep_TankAutoCleaning			: E_TankCleaningWorkerStep:= E_TankCleaningWorkerStep.IDLE;
 	
 END_VAR
 __IMPLEMENTATION__
@@ -43,118 +43,118 @@ END_IF
 CASE distep_TankAutoCleaning OF
 
 (* ################################################# *)
-0:
+E_TankCleaningWorkerStep.IDLE:
 IF xMB_PressureTankAutoClean THEN
 	xStopTank:= TRUE;
-	distep_TankAutoCleaning:= 10;	
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.PASS_10;	
 END_IF
 
 (* ################################################# *)
-10:
-distep_TankAutoCleaning:= 20;
+E_TankCleaningWorkerStep.PASS_10:
+distep_TankAutoCleaning:= E_TankCleaningWorkerStep.PASS_20;
 
 (* ################################################# *)
-20:
-distep_TankAutoCleaning:= 30;
+E_TankCleaningWorkerStep.PASS_20:
+distep_TankAutoCleaning:= E_TankCleaningWorkerStep.CHECK_START;
 
 (* ################################################# *)
-30:
-	distep_TankAutoCleaning:= 100;
+E_TankCleaningWorkerStep.CHECK_START:
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.CLEAN_START;
 IF (NOT xMB_PressureTankAutoClean) THEN
-	distep_TankAutoCleaning:= 1000;	
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;	
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_TankAutoCleaning:= 1000;	
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;	
 ELSIF machine.state.globalAlarm THEN
- 	distep_TankAutoCleaning:= 1000;	
+ 	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-100:
+E_TankCleaningWorkerStep.CLEAN_START:
 machine.tankCleaning.drive.startClean();
 IF machine.tankCleaning.state.running THEN
-	distep_TankAutoCleaning:= 110;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.CLEAN_WAIT;
 ELSIF (NOT xMB_PressureTankAutoClean) THEN
-	distep_TankAutoCleaning:= 1000;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_TankAutoCleaning:= 1000;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;
 ELSIF machine.state.globalAlarm THEN
- 	distep_TankAutoCleaning:= 1000;	
+ 	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-110:
+E_TankCleaningWorkerStep.CLEAN_WAIT:
 IF machine.tankCleaning.state.done THEN
-	distep_TankAutoCleaning:= 120;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.CLEAN_STOP;
 ELSIF (NOT xMB_PressureTankAutoClean) THEN
-	distep_TankAutoCleaning:= 1000;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_TankAutoCleaning:= 1000;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;
 ELSIF machine.state.globalAlarm THEN
- 	distep_TankAutoCleaning:= 1000;	
+ 	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-120:
+E_TankCleaningWorkerStep.CLEAN_STOP:
 machine.tankCleaning.drive.stop();
-distep_TankAutoCleaning:= 300;
+distep_TankAutoCleaning:= E_TankCleaningWorkerStep.CHECK_TIME_REMAINING;
 
 (* #################################################################### *)
-300:
+E_TankCleaningWorkerStep.CHECK_TIME_REMAINING:
 
 IF FillerProcessCom.Command.TimeRemainingFlushing = 0 OR FillerProcessCom.Command.TimeRemainingInCIP = 0 THEN
-	distep_TankAutoCleaning:= 301;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.CHECK_CIP_END;
 ELSIF (NOT xMB_ConnectionTankAutoClean) THEN
-	distep_TankAutoCleaning:= 1000;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_TankAutoCleaning:= 1000;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;
 ELSIF machine.state.globalAlarm THEN
-	distep_TankAutoCleaning:= 1000;	
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;	
 END_IF
 
 (* ################################################# *)
-301:
+E_TankCleaningWorkerStep.CHECK_CIP_END:
 IF CIP_Inputs.CIP_End THEN 
-	distep_TankAutoCleaning:= 305;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.SEALING_VALVE_CLOSE;
 ELSIF (FillerProcessCom.Command.TimeRemainingFlushing > 0 OR FillerProcessCom.Command.TimeRemainingInCIP > 0) AND  CIP_Inputs.CIP_running THEN
-	distep_TankAutoCleaning:= 100;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.CLEAN_START;
 ELSIF (NOT xMB_ConnectionTankAutoClean) THEN
-	distep_TankAutoCleaning:= 1000;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_TankAutoCleaning:= 1000;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;
 ELSIF machine.state.globalAlarm THEN
-	distep_TankAutoCleaning:= 1000;	
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;	
 END_IF
 
 
 (* ################################################# *)
-305:
+E_TankCleaningWorkerStep.SEALING_VALVE_CLOSE:
 machine.sealingCleanValve.fastStop ();
 IF machine.sealingCleanValve.state.inOK THEN
-	distep_TankAutoCleaning:= 310;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.PASS_310;
 END_IF
 
 (* ################################################# *)
-310:
-distep_TankAutoCleaning:= 320;
+E_TankCleaningWorkerStep.PASS_310:
+distep_TankAutoCleaning:= E_TankCleaningWorkerStep.CHECK_INIT;
 
 (* ################################################# *)
-320:
-	distep_TankAutoCleaning:= 330;	
+E_TankCleaningWorkerStep.CHECK_INIT:
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.PASS_330;	
 IF machine.state.globalAlarm THEN
-	distep_TankAutoCleaning:= 1000;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;
 ELSIF machine.state.initializationRunning THEN
-	distep_TankAutoCleaning:= 1000;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;
 ELSIF (NOT machine.state.initializationStatus) THEN
-	distep_TankAutoCleaning:= 1000;
+	distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;
 END_IF
 
 (* ################################################# *)
-330:
+E_TankCleaningWorkerStep.PASS_330:
 
-distep_TankAutoCleaning:= 1000;
+distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;
 
 (* ################################################# *)
-1000:
+E_TankCleaningWorkerStep.END:
 CIP_Outputs.CIP_ready:=FALSE;
 CIP_Outputs.CIP_open_drain:=FALSE;
 
@@ -167,7 +167,7 @@ xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
 rSetPointPLC_AdjValvePressureControlBuffertank:= INT_TO_REAL (iMin_AdjValvePressureControlBuffertank);
 
 machine.tankCleaning.drive.stop ();
-distep_TankAutoCleaning:= 0;
+distep_TankAutoCleaning:= E_TankCleaningWorkerStep.IDLE;
 
 END_CASE
 

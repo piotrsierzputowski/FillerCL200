@@ -44,7 +44,7 @@ VAR_OUTPUT
 	state					: CLEAN_CONNECTION_STATE;	
 END_VAR
 VAR
-	distep_FB_ConnectionClean	: DINT:= 0;
+	distep_FB_ConnectionClean	: E_ConnectionCleaningStep:= E_ConnectionCleaningStep.IDLE;
 	
 	xStartConnectionClean	: BOOL;
 	xCheckTankEmpty			: BOOL;

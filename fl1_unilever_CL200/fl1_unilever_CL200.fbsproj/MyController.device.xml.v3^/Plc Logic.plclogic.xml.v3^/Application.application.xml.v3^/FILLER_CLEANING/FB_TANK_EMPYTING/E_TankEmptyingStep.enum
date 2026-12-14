@@ -1,0 +1,51 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "fcabfbdb-c849-5677-88fe-9ea5a89574c9",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+TYPE E_TankEmptyingStep :
+(
+	IDLE                    := 0,     // wait for start
+	WAIT_CIP_PURGE_READY    := 5,     // CIP return pump and purge request, wait for route and purge ready
+	WAIT_PRESSURE_LOW       := 10,    // wait for tank pressure < 10
+	SET_PRESSURE            := 20,    // start pressure or release it
+	WAIT_PRESSURE_OK        := 30,    // wait for pressure OK
+	SELECT_DRAIN_MODE       := 60,    // select drain / tank / nozzle draining (no transition leads here)
+	OPEN_DRAIN_VALVES       := 100,   // close N, open A and F
+	DRAIN_TIMER_RESET       := 110,   // reset drain timer
+	DRAIN_SET_PRESSURE      := 120,   // start pressure for draining
+	DRAIN_BY_DRAIN          := 130,   // drain through valve F
+	CLOSE_INLET_VALVE       := 200,   // close A
+	EMPTY_TIMER_RESET       := 210,   // reset emptying timer
+	EMPTY_TIMER_RESET_2     := 220,   // reset emptying timer
+	EMPTY_TANK              := 230,   // wait for empty tank
+	NOZZLE_TIMER_RESET      := 300,   // reset nozzle draining timer
+	OPEN_MANIFOLD_VALVES    := 310,   // close F, open manifold valves
+	OPEN_NOZZLES            := 320,   // open all nozzles
+	DRAIN_BY_NOZZLES        := 330,   // drain through nozzles
+	PASS_340                := 340,   // pass-through
+	STOP_PRESSURE           := 500,   // stop and release pressure
+	WAIT_PRESSURE_RELEASED  := 510,   // wait for tank pressure < 10
+	MANIFOLD_TIMER_RESET    := 520,   // reset timer
+	WAIT_DRAIN_VALVE_OPEN   := 530,   // wait for CIP drain valve (30 s)
+	CIP_OFF                 := 540,   // CIP supply, return pump and purge request off
+	WAIT_DRAIN_VALVE_OPEN_2 := 550,   // wait for CIP drain valve (30 s)
+	TIMER_RESET_2           := 560,   // reset timer
+	WAIT_DRAIN_VALVE_CLOSED := 570,   // wait for CIP drain valve closed (30 s)
+	END_STOP_VALVES         := 1000,  // end or stop: stop valves
+	END_CLOSE_NOZZLES       := 1010,  // close nozzles
+	END_CIP_OFF             := 1020,  // CIP supply, return pump and purge request off
+	END_WAIT_DRAIN_VALVE    := 1030,  // wait for CIP drain valve (30 s)
+	END_DONE                := 1040,  // done, back to IDLE
+	ERROR                   := 5000   // error, go to END_STOP_VALVES
+) DINT;
+END_TYPE

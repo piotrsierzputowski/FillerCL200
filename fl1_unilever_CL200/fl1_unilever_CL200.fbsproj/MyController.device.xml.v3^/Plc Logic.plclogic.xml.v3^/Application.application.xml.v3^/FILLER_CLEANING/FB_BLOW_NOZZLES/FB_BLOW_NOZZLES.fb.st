@@ -43,8 +43,8 @@ VAR_OUTPUT
 	state					: BLOW_NOZZLES_STATE;	
 END_VAR
 VAR
-	distep_FB_NozzlesBlowing	: DINT:= 0;
-	distep_prev_step		: DINT;
+	distep_FB_NozzlesBlowing	: E_NozzlesBlowingStep:= E_NozzlesBlowingStep.IDLE;
+	distep_prev_step		: E_NozzlesBlowingStep;
 	
 	xStartNozzlesBlowing	: BOOL;
 	xCheckTankEmpty			: BOOL;

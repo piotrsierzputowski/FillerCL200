@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_autoCleaning
 VAR
-	distep_AutoCleaning			: DINT:= 0;	
+	distep_AutoCleaning			: E_AutoCleaningStep:= E_AutoCleaningStep.IDLE;	
 	TON_NozzleOpenDelay			: TON;
 	TON_NozzleCloseDelay		: TON;
 	TON_EndBlowingTime			: TON;
@@ -47,11 +47,11 @@ IF xMBStop_AutoCleaning THEN
 	xMB_NozzlesAutoVenting:= FALSE;
 	xMB_AutoCleaning:= FALSE;
 	xMBStop_AutoCleaning:= FALSE;
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 	R40082:= R40082 AND ( 2#1111_1111_1101_1111);
 END_IF
 
-IF distep_AutoCleaning = 600 THEN
+IF distep_AutoCleaning = E_AutoCleaningStep.DRAIN_OPEN_ALL THEN
 	xMB_DrainAutoClean:= TRUE;
 ELSE
 	xMB_DrainAutoClean:=FALSE;
@@ -67,10 +67,10 @@ END_FOR
 (* ###################################################################################################################### *)
 
 IF xMB_AutoCleaning AND 
-	(distep_AutoCleaning > 50) AND
-	(distep_AutoCleaning < 2000) AND
+	(distep_AutoCleaning > E_AutoCleaningStep.CHECK_CLEANING_POS) AND
+	(distep_AutoCleaning < E_AutoCleaningStep.FINISH_RESET) AND
 	(NOT machine.state.nozzleOnCleaningPos) THEN
-	distep_AutoCleaning:= 3000;		
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;		
 END_IF
 
 
@@ -82,7 +82,7 @@ ELSE
 	xMB_PressureNotOk := FALSE;
 END_IF
 
-IF distep_AutoCleaning = 0 OR distep_AutoCleaning = 60 OR distep_AutoCleaning = 504 OR distep_AutoCleaning = 505 OR distep_AutoCleaning = 600 OR distep_AutoCleaning = 605 THEN
+IF distep_AutoCleaning = E_AutoCleaningStep.IDLE OR distep_AutoCleaning = E_AutoCleaningStep.SELECT_STAGE OR distep_AutoCleaning = E_AutoCleaningStep.CHECK_TIME_REMAINING OR distep_AutoCleaning = E_AutoCleaningStep.CHECK_PROCESS_STATE OR distep_AutoCleaning = E_AutoCleaningStep.DRAIN_OPEN_ALL OR distep_AutoCleaning = E_AutoCleaningStep.DRAIN_CLOSE_ALL THEN
 	CIP_Outputs.CIP_ready_next_stage:=TRUE;
 END_IF
 (* ################################################# *)
@@ -91,7 +91,7 @@ CASE distep_AutoCleaning OF
 
 (* ####################################################################################### *)
 (* ################################################# *)
-0:
+E_AutoCleaningStep.IDLE:
 CIP_Outputs.CIP_ready:=FALSE;
 CIP_Outputs.CIP_open_drain:=FALSE;
 
@@ -114,338 +114,338 @@ IF xMB_AutoCleaning THEN
 	machine.tankPressure.drive.stop ();
 	machine.tankPressure.drive.releasePressure();
 	xCleaningProcedureDone:= FALSE;
-	distep_AutoCleaning:= 10;	
+	distep_AutoCleaning:= E_AutoCleaningStep.NOZZLE_CLEAN_INIT;	
 END_IF
 
 (* ################################################# *)
-10:
+E_AutoCleaningStep.NOZZLE_CLEAN_INIT:
 machine.nozzlePosCleaning.drive.init ();
-distep_AutoCleaning:= 20;
+distep_AutoCleaning:= E_AutoCleaningStep.NOZZLE_CLEAN_START;
 
 (* ################################################# *)
-20:
+E_AutoCleaningStep.NOZZLE_CLEAN_START:
 machine.nozzlePosCleaning.drive.start ();
-distep_AutoCleaning:= 30;
+distep_AutoCleaning:= E_AutoCleaningStep.NOZZLE_CLEAN_WAIT;
 
 (* ################################################# *)
-30:
+E_AutoCleaningStep.NOZZLE_CLEAN_WAIT:
 IF machine.nozzlePosCleaning.state.done THEN
-	distep_AutoCleaning:= 50;
+	distep_AutoCleaning:= E_AutoCleaningStep.CHECK_CLEANING_POS;
 ELSIF machine.nozzlePosCleaning.state.error THEN
-	distep_AutoCleaning:= 5000;	
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;	
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;	
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;	
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 ELSIF machine.state.globalAlarm THEN
- 	distep_AutoCleaning:= 5000;	
+ 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-50:
+E_AutoCleaningStep.CHECK_CLEANING_POS:
 IF machine.state.nozzleOnCleaningPos THEN
 	CIP_Outputs.CIP_ready := TRUE;
-	distep_AutoCleaning:= 60;
+	distep_AutoCleaning:= E_AutoCleaningStep.SELECT_STAGE;
 ELSE
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 END_IF
 
 (* ################################################# *)
-60:
+E_AutoCleaningStep.SELECT_STAGE:
 IF FillerProcessCom.Command.RequestToCIP AND FillerProcessCom.Command.TimeRemainingInCIP >0 THEN
 	IF CIP_BypassCleaning_stage THEN
-		distep_AutoCleaning := 200;
+		distep_AutoCleaning := E_AutoCleaningStep.CONNECTION_PREPARE;
 	ELSIF CIP_TankCleaning_stage THEN 
-		distep_AutoCleaning:= 300;
+		distep_AutoCleaning:= E_AutoCleaningStep.TANK_PREPARE;
 	ELSIF CIP_NozzlesCleaning_stage THEN 
-		distep_AutoCleaning:= 400;
+		distep_AutoCleaning:= E_AutoCleaningStep.NOZZLES_PREPARE;
 	ELSIF CIP_Drain_Stage THEN
-		distep_AutoCleaning:= 600;
+		distep_AutoCleaning:= E_AutoCleaningStep.DRAIN_OPEN_ALL;
 	END_IF
 			
 ELSIF FillerProcessCom.Command.RequestToFlush AND (FillerProcessCom.Command.TimeRemainingFlushing) >0 THEN
 	IF CIP_BypassCleaning_stage THEN
-		distep_AutoCleaning := 200;
+		distep_AutoCleaning := E_AutoCleaningStep.CONNECTION_PREPARE;
 	ELSIF CIP_TankCleaning_stage THEN 
-		distep_AutoCleaning:= 300;
+		distep_AutoCleaning:= E_AutoCleaningStep.TANK_PREPARE;
 	ELSIF CIP_NozzlesCleaning_stage THEN 
-		distep_AutoCleaning:= 400;
+		distep_AutoCleaning:= E_AutoCleaningStep.NOZZLES_PREPARE;
 	ELSIF CIP_Drain_Stage THEN
-		distep_AutoCleaning:= 600;
+		distep_AutoCleaning:= E_AutoCleaningStep.DRAIN_OPEN_ALL;
 	END_IF
 ELSIF CIP_Inputs.CIP_End THEN
-	distep_AutoCleaning:= 510;
+	distep_AutoCleaning:= E_AutoCleaningStep.BLOWING_START;
 END_IF
 
 IF (NOT xMB_AutoCleaning) THEN
-		distep_AutoCleaning:= 3000;
+		distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 	ELSIF (NOT machine.state.emergencyDelayed) THEN
-		distep_AutoCleaning:= 5000;
+		distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 	ELSIF machine.state.globalAlarm THEN
-		distep_AutoCleaning:= 5000;	
+		distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* #################################################################### *)
 (* ################################################# *)
-100:
+E_AutoCleaningStep.EMPTYING_PREPARE:
  //Opróżnianie zbiornika
-distep_AutoCleaning:= 110;
+distep_AutoCleaning:= E_AutoCleaningStep.EMPTYING_START;
 
 (* ################################################# *)
-110:
+E_AutoCleaningStep.EMPTYING_START:
 machine.tankEmpting.drive.startEmptying ();
 IF machine.tankEmpting.state.running THEN
-	distep_AutoCleaning:= 120;
+	distep_AutoCleaning:= E_AutoCleaningStep.EMPTYING_WAIT;
 ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 ELSIF machine.state.globalAlarm THEN
- 	distep_AutoCleaning:= 5000;	
+ 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-120:
+E_AutoCleaningStep.EMPTYING_WAIT:
 IF machine.tankEmpting.state.done THEN
-	distep_AutoCleaning:= 130;	
+	distep_AutoCleaning:= E_AutoCleaningStep.EMPTYING_STOP;	
 ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;	
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-130:
+E_AutoCleaningStep.EMPTYING_STOP:
 machine.tankEmpting.drive.stop ();
-distep_AutoCleaning:= 200;
+distep_AutoCleaning:= E_AutoCleaningStep.CONNECTION_PREPARE;
 
 (* #################################################################### *)
 (* ################################################# *)
-200:
+E_AutoCleaningStep.CONNECTION_PREPARE:
 // Mycie przyłącza zasilania zbiornika
-distep_AutoCleaning:= 210;
+distep_AutoCleaning:= E_AutoCleaningStep.CONNECTION_START;
 
 (* ################################################# *)
-210:
+E_AutoCleaningStep.CONNECTION_START:
 machine.connectionCleaning.drive.startClean ();
 IF machine.connectionCleaning.state.running THEN
-	distep_AutoCleaning:= 220;
+	distep_AutoCleaning:= E_AutoCleaningStep.CONNECTION_WAIT;
 ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 ELSIF machine.state.globalAlarm THEN
- 	distep_AutoCleaning:= 5000;	
+ 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-220:
+E_AutoCleaningStep.CONNECTION_WAIT:
 IF machine.connectionCleaning.state.done THEN
-	distep_AutoCleaning:= 230;	
+	distep_AutoCleaning:= E_AutoCleaningStep.CONNECTION_STOP;	
 ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;	
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-230:
+E_AutoCleaningStep.CONNECTION_STOP:
 machine.connectionCleaning.drive.stop ();
-distep_AutoCleaning:= 60;
+distep_AutoCleaning:= E_AutoCleaningStep.SELECT_STAGE;
 
 (* #################################################################### *)
 (* ################################################# *)
-300:
+E_AutoCleaningStep.TANK_PREPARE:
 // Mycie zbiornika 
-distep_AutoCleaning:= 310;
+distep_AutoCleaning:= E_AutoCleaningStep.TANK_START;
 
 (* ################################################# *)
-310:
+E_AutoCleaningStep.TANK_START:
 machine.tankCleaning.drive.startClean();
 IF machine.tankCleaning.state.running THEN
-	distep_AutoCleaning:= 320;
+	distep_AutoCleaning:= E_AutoCleaningStep.TANK_WAIT;
 ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 ELSIF machine.state.globalAlarm THEN
- 	distep_AutoCleaning:= 5000;	
+ 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-320:
+E_AutoCleaningStep.TANK_WAIT:
 IF machine.tankCleaning.state.done THEN
-	distep_AutoCleaning:= 330;	
+	distep_AutoCleaning:= E_AutoCleaningStep.TANK_STOP;	
 ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;	
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 ELSIF machine.state.globalAlarm THEN
- 	distep_AutoCleaning:= 5000;	
+ 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-330:
+E_AutoCleaningStep.TANK_STOP:
 machine.tankCleaning.drive.stop();
-distep_AutoCleaning:= 60;
+distep_AutoCleaning:= E_AutoCleaningStep.SELECT_STAGE;
 
 (* #################################################################### *)
 (* ################################################# *)
-400:// Mycie wylewek
-distep_AutoCleaning:= 410;
+E_AutoCleaningStep.NOZZLES_PREPARE:// Mycie wylewek
+distep_AutoCleaning:= E_AutoCleaningStep.NOZZLES_START;
 
 (* ################################################# *)
-410:
+E_AutoCleaningStep.NOZZLES_START:
 machine.nozzlesCleaning.drive.startClean();
 IF machine.nozzlesCleaning.state.running THEN
-	distep_AutoCleaning:= 420;
+	distep_AutoCleaning:= E_AutoCleaningStep.NOZZLES_WAIT;
 ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 ELSIF machine.state.globalAlarm THEN
- 	distep_AutoCleaning:= 5000;	
+ 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-420:
+E_AutoCleaningStep.NOZZLES_WAIT:
 IF machine.nozzlesCleaning.state.done THEN
-	distep_AutoCleaning:= 430;	
+	distep_AutoCleaning:= E_AutoCleaningStep.NOZZLES_STOP;	
 ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;	
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 ELSIF machine.state.globalAlarm THEN
- 	distep_AutoCleaning:= 5000;	
+ 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-430:
+E_AutoCleaningStep.NOZZLES_STOP:
 machine.nozzlesCleaning.drive.stop();
-distep_AutoCleaning:= 60;
+distep_AutoCleaning:= E_AutoCleaningStep.SELECT_STAGE;
 
 (* #################################################################### *)
-500:
+E_AutoCleaningStep.WAIT_TIME_END:
 
 IF FillerProcessCom.Command.TimeRemainingFlushing = 0 OR FillerProcessCom.Command.TimeRemainingInCIP = 0 THEN
 	TON_WaitForEndDrain(IN:=FALSE);
-	distep_AutoCleaning:= 503;
+	distep_AutoCleaning:= E_AutoCleaningStep.COMM_DELAY;
 ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 ELSIF machine.state.globalAlarm THEN
-	distep_AutoCleaning:= 5000;	
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* #################################################################### *)
-503:
+E_AutoCleaningStep.COMM_DELAY:
 //delay for communication rrefresh
 TON_WaitForEndDrain(IN:=TRUE,PT:=T#1200MS);
 IF TON_WaitForEndDrain.Q THEN
 	TON_WaitForEndDrain(IN:=FALSE);
-	distep_AutoCleaning:= 504;
+	distep_AutoCleaning:= E_AutoCleaningStep.CHECK_TIME_REMAINING;
 ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;	
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 ELSIF machine.state.globalAlarm THEN
- 	distep_AutoCleaning:= 5000;	
+ 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* #################################################################### *)
-504:
+E_AutoCleaningStep.CHECK_TIME_REMAINING:
 
 IF FillerProcessCom.Command.TimeRemainingFlushing > 1 OR FillerProcessCom.Command.TimeRemainingInCIP > 1 THEN
 	TON_WaitForEndDrain(IN:=FALSE);
-	distep_AutoCleaning:= 505;
+	distep_AutoCleaning:= E_AutoCleaningStep.CHECK_PROCESS_STATE;
 ELSIF FillerProcessCom.Command.CurrentFlushStage=5 OR FillerProcessCom.Command.CurrentCIPStage = FillerProcess_CIP_STAGE.END_PROCESS THEN //Flush Air blow
 
-	distep_AutoCleaning:= 510;
+	distep_AutoCleaning:= E_AutoCleaningStep.BLOWING_START;
 ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 ELSIF machine.state.globalAlarm THEN
-	distep_AutoCleaning:= 5000;
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 END_IF
 
 (* ################################################# *)
-505:
+E_AutoCleaningStep.CHECK_PROCESS_STATE:
 
 IF (FillerProcessCom.Command.CIPProcessState <> 4 AND FillerProcessCom.Command.FlushingProcessState <> 4) AND
 	(FillerProcessCom.Command.CIPProcessState <> 9 AND FillerProcessCom.Command.FlushingProcessState <> 9) AND
 	(FillerProcessCom.Command.CIPProcessState <> 10 AND FillerProcessCom.Command.FlushingProcessState <> 10) THEN //Flush or CIP Stopped
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 	CIP_Outputs.CIP_ready:=FALSE;
 	CIP_Outputs.CIP_open_drain:=FALSE;
 ELSIF FillerProcessCom.Command.CurrentFlushStage = 5 
 		OR FillerProcessCom.Command.CurrentCIPStage = FillerProcess_CIP_STAGE.END_PROCESS THEN //Flush Air blow
 
-	distep_AutoCleaning:= 510;
+	distep_AutoCleaning:= E_AutoCleaningStep.BLOWING_START;
 	CIP_Outputs.CIP_open_drain:=FALSE;
 ELSIF FillerProcessCom.Command.CurrentFlushStage = 2 
 		OR FillerProcessCom.Command.CurrentFlushStage = 4  
 		OR FillerProcessCom.Command.CurrentCIPStage = FillerProcess_CIP_STAGE.DRAIN THEN //Draning stages
 			CIP_Outputs.CIP_open_drain:=TRUE;
 			CIP_Outputs.CIP_blow_request:=FALSE;
-	distep_AutoCleaning:= 600;
+	distep_AutoCleaning:= E_AutoCleaningStep.DRAIN_OPEN_ALL;
 ELSIF FillerProcessCom.Command.CurrentFlushStage = 1 
 		OR FillerProcessCom.Command.CurrentFlushStage = 3  
 		OR (FillerProcessCom.Command.CurrentCIPStage >= FillerProcess_CIP_STAGE.AIR_BLOW AND FillerProcessCom.Command.CurrentCIPStage <= FillerProcess_CIP_STAGE.SANITIZE) THEN //Draning stages
-			distep_AutoCleaning:= 60;
+			distep_AutoCleaning:= E_AutoCleaningStep.SELECT_STAGE;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;	
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 ELSIF machine.state.globalAlarm THEN
- 	distep_AutoCleaning:= 5000;	
+ 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 
 (* ################################################# *)
-510: //BLOWING
+E_AutoCleaningStep.BLOWING_START: //BLOWING
 machine.nozzlesBlowing.drive.startBlowing();
 IF machine.nozzlesBlowing.state.running THEN
-	distep_AutoCleaning:= 520;
+	distep_AutoCleaning:= E_AutoCleaningStep.BLOWING_WAIT;
 ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 ELSIF machine.state.globalAlarm THEN
- 	distep_AutoCleaning:= 5000;	
+ 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-520:
+E_AutoCleaningStep.BLOWING_WAIT:
 IF machine.nozzlesBlowing.state.done THEN
-	distep_AutoCleaning:= 530;	
+	distep_AutoCleaning:= E_AutoCleaningStep.BLOWING_STOP;	
 ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;	
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 ELSIF machine.state.globalAlarm THEN
- 	distep_AutoCleaning:= 5000;	
+ 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-530:
+E_AutoCleaningStep.BLOWING_STOP:
 machine.nozzlesBlowing.drive.stop();
 (*IF (FillerProcessCom.Command.CIPProcessState <> 4 AND FillerProcessCom.Command.FlushingProcessState <> 4) AND
 	(FillerProcessCom.Command.CIPProcessState <> 9 AND FillerProcessCom.Command.FlushingProcessState <> 9) AND
 	(FillerProcessCom.Command.CIPProcessState <> 10 AND FillerProcessCom.Command.FlushingProcessState <> 10)*)
 	(*(FillerProcessCom.Command.CIPProcessState = 1 AND FillerProcessCom.Command.FlushingProcessState = 1) THEN*)
 //	(FillerProcessCom.Command.CIPProcessState = 1) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 
 IF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 ELSIF machine.state.globalAlarm THEN
-	distep_AutoCleaning:= 5000;	
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* #################################################################### *)
-600:
+E_AutoCleaningStep.DRAIN_OPEN_ALL:
 CIP_Outputs.CIP_ready:=TRUE;
 machine.vF_TankDrainValve.fastStart();
 machine.vD_inletDrainValve.fastStart();
@@ -466,25 +466,25 @@ FOR inx:= 1 TO machine.config.iNozzleNumbers DO
 END_FOR
 
 IF NOT CIP_Drain_Stage THEN
-		distep_AutoCleaning:= 605;
+		distep_AutoCleaning:= E_AutoCleaningStep.DRAIN_CLOSE_ALL;
 (*ELSIF FillerProcessCom.Command.CurrentFlushStage=1 
 		OR FillerProcessCom.Command.CurrentFlushStage=3 
 		OR FillerProcessCom.Command.CurrentFlushStage=5 
 		OR FillerProcessCom.Command.CurrentCIPStage = 7 
 		OR (FillerProcessCom.Command.CurrentCIPStage >= 1 AND FillerProcessCom.Command.CurrentCIPStage <= 5) THEN//CIP_Inputs.CIP_End THEN //Flush Air blow
-	distep_AutoCleaning:= 605;
+	distep_AutoCleaning:= E_AutoCleaningStep.DRAIN_CLOSE_ALL;
 	//CIP_Outputs.CIP_ready:=FALSE;
 	CIP_Outputs.CIP_open_drain:=FALSE;*)
 ELSIF (NOT xMB_AutoCleaning) THEN
-			distep_AutoCleaning:= 3000;
+			distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 ELSIF machine.state.globalAlarm THEN
-	distep_AutoCleaning:= 5000;	
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* #################################################################### *)
-605:
+E_AutoCleaningStep.DRAIN_CLOSE_ALL:
 machine.vF_TankDrainValve.fastStop();
 machine.vN_ManifoldValve.fastStop();
 machine.vO_ManifoldValve.fastStop();
@@ -505,18 +505,18 @@ END_FOR
 (*IF (FillerProcessCom.Command.CIPProcessState <> 4 AND FillerProcessCom.Command.FlushingProcessState <> 4) AND
 	(FillerProcessCom.Command.CIPProcessState <> 9 AND FillerProcessCom.Command.FlushingProcessState <> 9) AND
 	(FillerProcessCom.Command.CIPProcessState <> 10 AND FillerProcessCom.Command.FlushingProcessState <> 10) THEN //Flush or CIP Stopped
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 	CIP_Outputs.CIP_ready:=FALSE;
 	CIP_Outputs.CIP_open_drain:=FALSE; 
 ELS*)
 IF NOT CIP_Drain_Stage THEN
-		distep_AutoCleaning:= 60;
+		distep_AutoCleaning:= E_AutoCleaningStep.SELECT_STAGE;
 ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= 3000;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 ELSIF machine.state.globalAlarm THEN
-	distep_AutoCleaning:= 5000;	
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* ################################################# *)
@@ -524,7 +524,7 @@ END_IF
 ///ToDo clean up everything under
 
 (* #################################################################### *)
-2000:
+E_AutoCleaningStep.FINISH_RESET:
 machine.tankPressure.drive.stop();
 machine.tankPressure.drive.releasePressure();
 
@@ -575,12 +575,12 @@ END_FOR
 
 xMB_In_DS_CipActive := FALSE;
 
-distep_AutoCleaning:= 0;
+distep_AutoCleaning:= E_AutoCleaningStep.IDLE;
 
 (* #################################################################### *)
 (* #################################################################### *)
 (* ################################################# *)
-3000:
+E_AutoCleaningStep.STOP:
 machine.tankPressure.drive.stop();
 machine.tankPressure.drive.releasePressure();
 
@@ -626,17 +626,17 @@ FOR inx:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.nozzles[inx].open:= FALSE;
 	fillerMachine.nozzles[inx].close:= TRUE;	
 END_FOR
-distep_AutoCleaning:= 3010;
+distep_AutoCleaning:= E_AutoCleaningStep.STOP_TIMER_RESET;
 
 (* ################################################# *)
-3010:
+E_AutoCleaningStep.STOP_TIMER_RESET:
 TON_WaitForPressureOff (IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_WaitForPressureOff.Q) THEN
-	distep_AutoCleaning:= 3020;
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP_WAIT_PRESSURE;
 END_IF
 
 (* ################################################# *)
-3020:
+E_AutoCleaningStep.STOP_WAIT_PRESSURE:
 machine.vF_TankDrainValve.fastStart();
 machine.vJ1_colectorDrainValve.fastStart();
 machine.vJ2_colectorDrainValve.fastStart();
@@ -649,28 +649,28 @@ machine.vS_ManifoldValve.fastStart();
 
 TON_WaitForPressureOff (IN:= TRUE, PT:= T#5S, Q=> , ET=> );
 IF TON_WaitForPressureOff.Q THEN
-	distep_AutoCleaning:= 3030;	
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP_SEALING_VALVE;	
 END_IF
 
 (* ################################################# *)
-3030:
+E_AutoCleaningStep.STOP_SEALING_VALVE:
 machine.sealingCleanValve.fastStop ();
-distep_AutoCleaning:= 3040;	
+distep_AutoCleaning:= E_AutoCleaningStep.STOP_CLOSE_NOZZLES;	
 
 
 (* ################################################# *)
-3040:
+E_AutoCleaningStep.STOP_CLOSE_NOZZLES:
 FOR inx:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.nozzles[inx].open:= FALSE;
 	fillerMachine.nozzles[inx].close:= TRUE;	
 END_FOR
 TON_NozzleCloseDelay(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_NozzleCloseDelay.Q) THEN
-	distep_AutoCleaning:= 3050;	
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP_WAIT_NOZZLES;	
 END_IF
 
 (* ################################################# *)
-3050:
+E_AutoCleaningStep.STOP_WAIT_NOZZLES:
 FOR inx:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.nozzles[inx].open:= FALSE;
 	fillerMachine.nozzles[inx].close:= TRUE;	
@@ -678,13 +678,13 @@ END_FOR
 
 TON_NozzleOpenDelay(IN:= TRUE, PT:= T#2S, Q=> , ET=> );
 IF TON_NozzleOpenDelay.Q THEN
-	distep_AutoCleaning:= 3060;
+	distep_AutoCleaning:= E_AutoCleaningStep.NOZZLE_CLEAN_BACK_INIT;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= 5000;	
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
 (* ################################################# *)
-3060:
+E_AutoCleaningStep.NOZZLE_CLEAN_BACK_INIT:
 FOR inx:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.nozzles[inx].open:= FALSE;
 	fillerMachine.nozzles[inx].close:= TRUE;	
@@ -701,36 +701,36 @@ machine.vR_ManifoldValve.fastStop();
 machine.vS_ManifoldValve.fastStop();
 
 machine.nozzlePosCleaning.drive.init ();
-distep_AutoCleaning:= 3070;
+distep_AutoCleaning:= E_AutoCleaningStep.NOZZLE_CLEAN_BACK;
 
 (* ################################################# *)
-3070:
+E_AutoCleaningStep.NOZZLE_CLEAN_BACK:
 machine.nozzlePosCleaning.drive.back ();
-distep_AutoCleaning:= 3080;
+distep_AutoCleaning:= E_AutoCleaningStep.NOZZLE_CLEAN_BACK_WAIT;
 
 (* ################################################# *)
-3080:
+E_AutoCleaningStep.NOZZLE_CLEAN_BACK_WAIT:
 IF machine.nozzlePosCleaning.state.doneBack THEN
-	distep_AutoCleaning:= 3090;	
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP_DONE;	
 ELSIF machine.state.globalAlarm THEN
 	machine.nozzlePosCleaning.drive.stop ();
-	distep_AutoCleaning:= 5000;
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 ELSIF machine.state.initializationRunning THEN
 	machine.nozzlePosCleaning.drive.stop ();
-	distep_AutoCleaning:= 5000;
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 ELSIF (NOT machine.state.initializationStatus) THEN
 	machine.nozzlePosCleaning.drive.stop ();
-	distep_AutoCleaning:= 5000;
+	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 END_IF
 
 (* ################################################# *)
-3090:
-distep_AutoCleaning:= 0;
+E_AutoCleaningStep.STOP_DONE:
+distep_AutoCleaning:= E_AutoCleaningStep.IDLE;
 
 
 
 (* ################################################# *)
-5000:
+E_AutoCleaningStep.ERROR:
 FOR inx:= 1 TO 32 DO
 	fillerMachine.nozzles[inx].open:= FALSE;
 	fillerMachine.nozzles[inx].close:= TRUE;	
@@ -773,7 +773,7 @@ FOR inx:= 1 TO 32 DO
 	fillerMachine.nozzles[inx].open:= FALSE;
 	fillerMachine.nozzles[inx].close:= TRUE;	
 END_FOR
-distep_AutoCleaning:= 0;
+distep_AutoCleaning:= E_AutoCleaningStep.IDLE;
 
 
 END_CASE

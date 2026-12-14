@@ -1,0 +1,49 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "72ac5237-b151-5356-a5b7-679578b5a08f",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+TYPE E_NozzlesCleaningStep :
+(
+	IDLE                       := 0,     // wait for start
+	WAIT_CIP_READY             := 5,     // set drain / blow request, wait for CIP route and ready
+	WAIT_PRESSURE_LOW          := 10,    // wait for tank pressure < 10
+	RESET_TIMERS               := 20,    // reset timers
+	SET_PRESSURE               := 30,    // start pressure or release it
+	CHECK_START                := 40,    // start still active?
+	PASS_100                   := 100,   // pass-through
+	OPEN_INLET_VALVE           := 110,   // open A, N at minimum level
+	CIP_SUPPLY_OFF             := 120,   // CIP supply off, wait for CIP running (no transition leads here)
+	OPEN_MANIFOLD_VALVES       := 200,   // open N, O, P, R, S (no transition leads here)
+	MANIFOLD_TIMER_RESET       := 210,   // reset timer (no transition leads here)
+	CLEAN_MANIFOLD             := 220,   // manifold cleaning (no transition leads here)
+	CLOSE_MANIFOLD_VALVES      := 230,   // close O, P, R, S
+	SELECT_NOZZLE_MODE         := 300,   // select nozzle cleaning mode (one by one, all, by 8) or stage end
+	BY_ONE_OPEN                := 310,   // one by one: open nozzle
+	BY_ONE_NEXT                := 320,   // one by one: close previous nozzle, next nozzle
+	ALL_OPEN                   := 350,   // all nozzles at once
+	BY_8_OPEN                  := 410,   // by 8: open group
+	BY_8_CLOSE_ALL             := 415,   // by 8: close all nozzles
+	BY_8_CLOSE_DELAY           := 420,   // by 8: close delay, next cycle or stage end
+	NEXT_CLEAN_CYCLE           := 430,   // next cleaning cycle or stage end
+	STAGE_END_OPEN_INLET_DRAIN := 435,   // blow request, open D (1 s)
+	CLOSE_INLET_VALVE          := 440,   // close A, CIP supply off
+	EMPTY_OPEN_NOZZLES         := 450,   // open all nozzles
+	WAIT_TANK_EMPTY            := 460,   // wait for empty tank
+	WAIT_AFTER_EMPTYING        := 470,   // wait after emptying
+	END                        := 1000,  // end or stop: done
+	END_CLOSE_VALVES           := 1010,  // close valves
+	END_CLOSE_NOZZLES          := 1020,  // close nozzles
+	END_DONE                   := 1030,  // back to IDLE
+	ERROR                      := 5000   // error: close valves, go to END_CLOSE_VALVES
+) DINT;
+END_TYPE

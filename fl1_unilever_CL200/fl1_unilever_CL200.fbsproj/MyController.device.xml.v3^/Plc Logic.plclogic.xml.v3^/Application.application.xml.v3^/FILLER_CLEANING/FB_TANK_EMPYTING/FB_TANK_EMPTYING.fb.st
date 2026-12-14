@@ -47,7 +47,7 @@ VAR_OUTPUT
 	state					: TANK_EMPTYING_STATE;	
 END_VAR
 VAR
-	distep_FB_TankEmptying	: DINT:= 0;
+	distep_FB_TankEmptying	: E_TankEmptyingStep:= E_TankEmptyingStep.IDLE;
 	
 	xTankStartEmptying		: BOOL;
 	xCheckTankEmpty			: BOOL;

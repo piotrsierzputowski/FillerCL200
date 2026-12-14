@@ -46,7 +46,7 @@ VAR_OUTPUT
 	state					: CLEAN_NOZZLES_STATE;	
 END_VAR
 VAR
-	distep_FB_NozzlesCleaning	: DINT:= 0;
+	distep_FB_NozzlesCleaning	: E_NozzlesCleaningStep:= E_NozzlesCleaningStep.IDLE;
 	
 	xStartNozzlesCleaning	: BOOL;
 	xCheckTankEmpty			: BOOL;

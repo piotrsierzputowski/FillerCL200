@@ -1,0 +1,31 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "f1b422a3-8be9-52af-9bed-f8178a4d1797",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+{attribute 'qualified_only'}
+TYPE E_ConnectionWorkerStep :
+(
+	IDLE                 := 0,     // wait for command
+	PASS_10              := 10,    // pass-through
+	PASS_20              := 20,    // pass-through
+	CHECK_START          := 30,    // command still active?
+	CLEAN_START          := 100,   // start cleaning FB
+	CLEAN_WAIT           := 110,   // wait for cleaning FB
+	CLEAN_STOP           := 120,   // stop cleaning FB
+	CHECK_TIME_REMAINING := 300,   // CIP / flushing time remaining?
+	CHECK_CIP_END        := 301,   // CIP end or next round
+	PASS_310             := 310,   // pass-through
+	CHECK_INIT           := 320,   // alarm or init?
+	PASS_330             := 330,   // pass-through
+	END                  := 1000   // end: clear command, back to IDLE
+) DINT;
+END_TYPE
