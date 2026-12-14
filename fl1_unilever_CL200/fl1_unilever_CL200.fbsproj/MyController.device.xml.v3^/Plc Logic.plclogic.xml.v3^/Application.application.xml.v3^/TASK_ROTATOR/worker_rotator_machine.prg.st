@@ -25,11 +25,7 @@ rotatorMachine.state.alarmStopNextMachine	:= xMBErr_RotatorGlobal;
 rotatorMachine.state.ready					:= rotatorMachine.state.initializationStatus;
 
 (* ############################################################################################################## *)
-IF (wMB_InputConv1Speed > 0) THEN
-	rotatorMachine.conveyorSpeed		:= WORD_TO_REAL(wMB_InputConv1Speed) /10;	
-ELSE
-	rotatorMachine.conveyorSpeed		:= WORD_TO_REAL(130);
-END_IF
+rotatorMachine.conveyorSpeed		:= 130.0;	// input conveyor speed [m/min], fixed (no HMI register)
 rotatorMachine.conveyorSpeed_m_s	:= machine.conveyorSpeed / 60.0;
 
 
