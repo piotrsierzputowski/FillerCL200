@@ -35,19 +35,3 @@ THEN
 END_IF 
 
 //############## Can node reset ############## 
-(*
-fbNMT_ATV320
-(
-	NETWORK:= UINT_TO_USINT(i_uiNetworkID), 
-	ENABLE:= xCanNodeReset, 
-	TIMEOUT:= 1000, 
-	CONFIRM=> , 
-	ERROR=> , 
-	DEVICE:= UINT_TO_USINT (i_uiNodeID), 
-	STATE:= CIA405.TRANSITION_STATE.RESET_NODE
-); 
-
-IF fbNMT_ATV320.ENABLE THEN
-	xCanNodeReset := FALSE;
-END_IF;
-*)

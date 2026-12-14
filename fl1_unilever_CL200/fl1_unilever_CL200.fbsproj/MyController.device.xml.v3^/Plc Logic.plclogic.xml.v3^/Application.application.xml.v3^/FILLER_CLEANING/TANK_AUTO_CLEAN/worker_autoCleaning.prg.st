@@ -359,7 +359,7 @@ END_IF
 IF FillerProcessCom.Command.TimeRemainingFlushing > 1 OR FillerProcessCom.Command.TimeRemainingInCIP > 1 THEN
 	TON_WaitForEndDrain(IN:=FALSE);
 	distep_AutoCleaning:= 505;
-ELSIF FillerProcessCom.Command.CurrentFlushStage=5 OR FillerProcessCom.Command.CurrentCIPStage = FillerProcess_CIP_STAGE.END_PROCESS THEN
+ELSIF FillerProcessCom.Command.CurrentFlushStage=5 OR FillerProcessCom.Command.CurrentCIPStage = FillerProcess_CIP_STAGE.END_PROCESS THEN //Flush Air blow
 
 	distep_AutoCleaning:= 510;
 ELSIF (NOT xMB_AutoCleaning) THEN
@@ -380,7 +380,7 @@ IF (FillerProcessCom.Command.CIPProcessState <> 4 AND FillerProcessCom.Command.F
 	CIP_Outputs.CIP_ready:=FALSE;
 	CIP_Outputs.CIP_open_drain:=FALSE;
 ELSIF FillerProcessCom.Command.CurrentFlushStage = 5 
-		OR FillerProcessCom.Command.CurrentCIPStage = FillerProcess_CIP_STAGE.END_PROCESS THEN
+		OR FillerProcessCom.Command.CurrentCIPStage = FillerProcess_CIP_STAGE.END_PROCESS THEN //Flush Air blow
 
 	distep_AutoCleaning:= 510;
 	CIP_Outputs.CIP_open_drain:=FALSE;

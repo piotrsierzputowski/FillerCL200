@@ -17,19 +17,13 @@ __IMPLEMENTATION__
 machine.pseFillerCentr_M.param.homePos					:= 79;
 // Calculated work pos include user offset
 
-(*IF (NOT machine.pseCentrFiller.state.runing) THEN
-	machine.pseFillerCentr_M.param.workPos				:= WORD_TO_REAL (wMB_FillerCentrMPosition) /10;
-ELSE
-	machine.pseFillerCentr_M.param.workPos				:= WORD_TO_REAL (wMB_FillerCentrPosition) /10;	
-END_IF*)
-
 machine.pseFillerCentr_M.param.speedManual				:= 500;
 machine.pseFillerCentr_M.param.speedAuto				:= 500;
 machine.pseFillerCentr_M.param.ratioRotations			:= 1000;
 machine.pseFillerCentr_M.param.ratioMillimeters			:= 4026;
 machine.pseFillerCentr_M.param.direction				:= FALSE;
 machine.pseFillerCentr_M.param.negMoveLimit				:= 0; //setup according TO mode (work, homing) AND machine LIMIT;
-machine.pseFillerCentr_M.param.posMoveLimit				:= 250; //180; //setup according TO mode (work, homing) AND machine LIMIT;
+machine.pseFillerCentr_M.param.posMoveLimit				:= 250; //setup according TO mode (work, homing) AND machine LIMIT;
 
 machine.pseFillerCentr_M.InSingleMot.StatusWord			:= iwPSE_FillerCentrM_status_word;
 machine.pseFillerCentr_M.InSingleMot.ActualPosition		:= DWORD_TO_DINT(SHL(WORD_TO_DWORD(iwPSE_FillerCentrM_actual_PosH), 16) OR WORD_TO_DWORD(iwPSE_FillerCentrM_actual_PosL));		

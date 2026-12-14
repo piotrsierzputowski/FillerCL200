@@ -44,7 +44,6 @@ sAuxString := Concat('A;',INT_TO_STRING(i_iDynamicTextNumber));
 sAuxString := Concat(sAuxString,';');
 sAuxString := Concat(sAuxString,i_sDriveName);
 sAuxString := Concat(sAuxString, ' - ');
-//sAuxString := Concat(i_sDriveName, ' - ');
 
 fbTON_EStopFilter(IN:= NOT q_stState.emergencyStop AND q_stState.can_OK AND (xCmdRunFwd OR xCmdRunRev),
 			PT := T#200MS);
@@ -53,39 +52,25 @@ fbTON_PwrFilter(in := NOT q_stState.pwrStatus AND q_stState.can_OK, PT := T#200M
 
 IF fbTON_EStopFilter.Q THEN
 	sAuxString := Concat(sAuxString, 'STATE - STO [Safe Torque Off] - Safety Torque off / Quick stop (cleared with automatic restart) '); 
-	//q_wErrorID := 1000; 
 	q_xAlarm := TRUE;
 END_IF
 IF q_stState.errTorque AND q_stState.can_OK THEN 
 	sAuxString := Concat(sAuxString, 'STATE - Max user set torque exceeded. Check for blockage (cleared with automatic restart) ');
-	//q_wErrorID := 1001;
 	q_xAlarm := TRUE;
 END_IF
-//IF NOT q_stState.pwrStatus AND q_stState.can_OK  THEN 
 IF fbTON_PwrFilter.Q THEN 
 	sAuxString := Concat(sAuxString, 'STATE - No main supply power (cleared with automatic restart) ');
-	//q_wErrorID := 1002;
 	q_xAlarm := TRUE;
 END_IF
 IF fbControlATV.q_xAlrm AND q_stState.can_OK AND NOT xAuxCanErrorPresent THEN
 	q_wErrorID := UINT_TO_WORD(stConvLastFault.rValue);
 	q_xAlarm := TRUE;
 END_IF
-//IF fbCanErrorDetection.Q  THEN
 IF NOT q_stState.can_OK THEN
 	q_wErrorID := 34;
 	q_xAlarm := TRUE;
 	xAuxCanErrorPresent := TRUE;
 END_IF
-
-//IF q_xAlarm AND xAuxReset THEN 
-(*
-IF xAuxReset THEN 
-	q_xAlarm := FALSE;
-	xAuxCanErrorPresent := FALSE;
-	q_wErrorID := 0;
-END_IF
-*)	
 
 
 CASE q_wErrorID OF 
@@ -161,5 +146,4 @@ END_CASE
 
 q_sErrorString := Concat(sAuxString, q_sErrorString);
 q_sErrorString := Concat(q_sErrorString,' ;');
-//q_stState.error := q_wErrorID <>0;
 q_stState.error := q_xAlarm;

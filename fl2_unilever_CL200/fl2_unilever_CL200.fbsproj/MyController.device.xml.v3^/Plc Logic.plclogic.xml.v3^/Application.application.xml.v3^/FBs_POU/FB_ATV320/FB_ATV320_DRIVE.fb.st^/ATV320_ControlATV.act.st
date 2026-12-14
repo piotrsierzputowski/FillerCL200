@@ -35,31 +35,7 @@ IF NOT xB_Dir THEN
 	wSpeedRef_rpm := - wSpeedRef_rpm;
 END_IF
 //############## Read nominal motor speed ##############
-(*
-fbReadSDO_NSP(
-	NETWORK:= UINT_TO_USINT(i_uiNetworkID), 
-	ENABLE:= q_stState.can_OK, 
-	TIMEOUT:= , 
-	CONFIRM=> , 
-	ERROR=> , 
-	DEVICE:= UINT_TO_USINT (i_uiNodeID), 
-	CHANNEL:= , 
-	INDEX:= 16#2042, 
-	SUBINDEX:= 16#5,
-	DATA:= ADR(arrayReadNomMotSpeed), 
-	DATALENGTH:= uiDataSize, 
-	ERRORINFO=> );
-
-stConvNomMotSpeed.abValue := arrayReadNomMotSpeed;
-*)
 //############## Conversion from Hz to rpm ##############
-(*
-IF q_stState.can_OK THEN
-	wSpeedRef_rpm := stConvNomMotSpeed.rValue * wSpeedRef_Hz / 50;
-ELSE
-	wSpeedRef_rpm := 0;
-END_IF
-*)
 //############## Choose direction ############## 
 IF (NOT xMethCmdFwd) AND (NOT xMethCmdRev) THEN
 	xB_Dir:= i_stSter.dir;

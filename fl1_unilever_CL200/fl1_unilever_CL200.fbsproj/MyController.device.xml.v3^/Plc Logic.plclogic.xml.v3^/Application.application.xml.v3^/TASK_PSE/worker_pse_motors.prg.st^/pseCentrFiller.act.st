@@ -19,9 +19,7 @@ IF R_TRIG_MoveExt.Q THEN
 	machine.pseCentrFiller.drive.clrError ();
 END_IF
 
-IF ETH_FL2ToFL1_CentrPSE_MoveWork AND (NOT machine.pseCentrFiller.state.onPosition) (*AND (NOT machine.pseCentrFiller.state.runing)*) THEN
-	//machine.pseCentrFiller.drive.init ();
-	//machine.pseCentrFiller.drive.clrError ();
+IF ETH_FL2ToFL1_CentrPSE_MoveWork AND (NOT machine.pseCentrFiller.state.onPosition)  THEN
 	xMBErr_pseFillerCentr_MissingPwr:= FALSE;
 	machine.pseCentrFiller.drive.moveWorkPostion ();
 END_IF
@@ -36,9 +34,7 @@ IF R_TRIG_MoveHomeExt.Q THEN
 END_IF
 
 
-IF ETH_FL2ToFL1_CentrPSE_MoveHome AND (NOT machine.pseCentrFiller.state.onHomePosition) (*AND (NOT machine.pseCentrFiller.state.runing)*) THEN
-	//machine.pseCentrFiller.drive.init ();
-	//machine.pseCentrFiller.drive.clrError ();
+IF ETH_FL2ToFL1_CentrPSE_MoveHome AND (NOT machine.pseCentrFiller.state.onHomePosition)  THEN
 	xMBErr_pseFillerCentr_MissingPwr:= FALSE;
 	machine.pseCentrFiller.drive.moveHomePosition ();
 END_IF
@@ -195,7 +191,6 @@ xMBStop_MoveCleaningPos_FillerCentr		:= R40493.8;
 
 IF  xMBRun_MoveCleaningPos_FillerCentr AND (NOT xMBRun_Go_Step_FillerCentr_Up) AND (NOT xMBRun_Go_Step_FillerCentr_Down) THEN
 	xMBRun_MoveCleaningPos_FillerCentr:= FALSE;
-	//machine.pseCentrFiller.drive.moveWorkPostion ();
 	R40492:= R40492 AND ( 2#1111_1110_1111_1111);
 ELSIF xMBRun_MoveCleaningPos_FillerCentr AND (xMBRun_Go_Step_FillerCentr_Up OR xMBRun_Go_Step_FillerCentr_Down) THEN
 	xMBRun_MoveCleaningPos_FillerCentr:= FALSE;
@@ -299,6 +294,5 @@ IF machine.pseCentrFiller.state.err THEN
 	machine.pseCentrFiller.drive.clrError ();
 END_IF
 
-//IF machine.pseCentrFiller.state.posDifference	
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)

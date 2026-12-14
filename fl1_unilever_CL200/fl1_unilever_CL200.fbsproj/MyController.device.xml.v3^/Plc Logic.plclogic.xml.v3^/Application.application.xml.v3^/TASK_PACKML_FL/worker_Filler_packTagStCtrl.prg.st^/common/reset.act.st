@@ -15,7 +15,6 @@ IF NOT machine.packTagStCtrl[STATION_FILLER].drive.cmd.reset THEN
 	packTag.stations[STATION_FILLER].sts.done.reset := FALSE;
 	packTag.stations[STATION_FILLER].sts.error.reset := FALSE;
 END_IF
-//R_TRIG_resetCmd(CLK:= packTag.stations[STATION_FILLER].cmd.reset OR packtag.stationMaster.cmd.reset, Q=> );
 TP_resetCmd(IN:= packTag.stations[STATION_FILLER].cmd.reset OR packtag.stationMaster.cmd.reset, PT:= T#500MS, Q=> , ET=> );
 IF (NOT packTag.stations[STATION_FILLER].cmd.reset) AND (NOT TP_resetCmd.Q) THEN
 	tpTrig_resetCmd:= FALSE;	
@@ -27,7 +26,6 @@ IF xResetHMI OR (TP_resetCmd.Q AND (NOT tpTrig_resetCmd)) THEN
 	IF TP_resetCmd.Q THEN
 		tpTrig_resetCmd:= TRUE;
 	END_IF
-	//IF machine.airPressure.xAirPressureOK THEN
 		IF machine.safetyStatus.estopComplete AND machine.safetyStatus.fillerRDY THEN
 			IF machine.packML_u2.state.workState.aborted THEN
 				xResetFromAborted := TRUE;
@@ -37,9 +35,6 @@ IF xResetHMI OR (TP_resetCmd.Q AND (NOT tpTrig_resetCmd)) THEN
 				machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Reset);
 			END_IF
 		END_IF
-	//ELSE
-	//	xMBErr_AirPressure:= TRUE;
-	//END_IF
 	IF (NOT machine.safetyStatus.doorsComplete) OR (NOT machine.safetyStatus.estopComplete) OR (NOT machine.state.traplockStatus)
 		OR (NOT machine.airPressure.xAirPressureOK) THEN
 		machine.state.hmiReset:= TRUE;	
@@ -51,7 +46,7 @@ IF packTag.stations[STATION_FILLER].cmd.reset AND NOT xResetFromAborted AND mach
 ELSIF packTag.stations[STATION_FILLER].cmd.reset AND xResetFromAborted AND machine.packML_u2.state.workState.stopped THEN
 	packTag.stations[STATION_FILLER].sts.done.reset := TRUE;
 	packTag.stations[STATION_FILLER].sts.error.reset := FALSE;
-ELSIF packTag.stations[STATION_FILLER].cmd.reset (*AND NOT xResetFromAborted*) AND
+ELSIF packTag.stations[STATION_FILLER].cmd.reset  AND
 	(machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.aborting) THEN
 	packTag.stations[STATION_FILLER].sts.done.reset := FALSE;
 	packTag.stations[STATION_FILLER].sts.error.reset := TRUE;

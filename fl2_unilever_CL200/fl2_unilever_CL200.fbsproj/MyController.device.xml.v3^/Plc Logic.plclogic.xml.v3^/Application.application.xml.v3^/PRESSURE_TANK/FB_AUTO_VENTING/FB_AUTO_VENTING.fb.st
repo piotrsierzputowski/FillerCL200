@@ -168,11 +168,11 @@ distep_FB_AutoVenting:= 60;
 60:
 tankPressure.drive.releasePressure();
 
-IF tankVolume.state.tankLowLevel THEN
+IF tankVolume.state.tankLowLevel THEN // IF low level, do NOT open F valve to drop first phase, wait for minimum level
 	IF tankVolume.state.tankMinLevel THEN
 		distep_FB_AutoVenting:= 70;
 	END_IF	
-ELSE
+ELSE  // IF NO low level, drop first mixed phase through valve F, then wait for minimum level - go to 80 - NOT ACTIVE NOW
 	distep_FB_AutoVenting:= 80;
 END_IF
 

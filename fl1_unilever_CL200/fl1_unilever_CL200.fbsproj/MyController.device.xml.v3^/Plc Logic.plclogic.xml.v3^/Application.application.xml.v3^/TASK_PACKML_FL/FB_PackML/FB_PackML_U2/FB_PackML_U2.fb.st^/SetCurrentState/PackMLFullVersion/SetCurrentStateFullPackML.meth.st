@@ -16,6 +16,7 @@ METHOD SetCurrentStateFullPackML
 VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
+(* If no state is requested, set requested state to current state *)
 IF packMLStatus.StateRequested = PackML.ET_States.Undefined THEN
 	packMLStatus.StateRequested	:= packMLStatus.StateCurrent;
 END_IF

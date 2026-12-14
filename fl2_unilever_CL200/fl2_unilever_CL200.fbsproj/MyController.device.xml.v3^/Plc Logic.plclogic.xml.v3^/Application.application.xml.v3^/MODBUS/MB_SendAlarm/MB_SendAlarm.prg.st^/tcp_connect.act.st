@@ -21,8 +21,6 @@ IF HMI_OK AND HMI_push THEN
 			HMI.Send(ADR(HMI_data), HMI_dataLen);
 			G_Alarm_Array[idx].toSend:=FALSE;
 		END_IF
-		//HMI_dataStr:='';
-		//HMI_data := String_TO_ArrayOfByte(HMI_dataStr, TRUE);
 	END_FOR	
 
 END_IF

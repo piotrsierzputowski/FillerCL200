@@ -34,53 +34,6 @@ xMBParam_TestCyclesOnlyVenting:=R40416.3;
 CIP_DrainValveOpen := TRUE;
 (* ########################################################################### *)
 
-(*xMBStr_ProductCodeAcknowledged:=R40050.8;
-
-IF FillerProcessCom.Command.ConfirmationCodeRequest THEN
-	xMB_ProductCodeAck:=TRUE;//visibility for HMI popup = TRUE
-ELSE
-	xMB_ProductCodeAck:=FALSE;
-	FillerProcessCom.Status.ConfirmationCodeRequestAcknowledged := FALSE;
-END_IF
-
-IF xMBStr_ProductCodeAcknowledged THEN //popup accept
-	xMB_ProductCodeAck:=FALSE; //visibility fot HMI popup = FALSE
-	FillerProcessCom.Status.ConfirmationCodeRequestAcknowledged := TRUE;
-	xMBStr_ProductCodeAcknowledged:=FALSE;
-	R40050:= R40050 AND ( 2#1111_1110_1111_1111);
-END_IF
-
-(* ############################################################################ *)
-xMBParam_Venting_Way1:=R40416.0;
-xMBParam_Venting_Way2:=R40416.1;
-xMBParam_Venting_Drain:=R40416.2;
-
-IF FillerProcessCom.Status.RequestToPurgeToTote THEN
-	IF wMB_DrainWay=0 THEN//xMBParam_Venting_Way1 THEN
-		FillerProcessCom.Status.VentingWay1:=TRUE;
-		FillerProcessCom.Status.VentingWay2:=FALSE;
-		FillerProcessCom.Status.VentingDrain:=FALSE;
-	ELSIF wMB_DrainWay=1 THEN//xMBParam_Venting_Way2 THEN
-		FillerProcessCom.Status.VentingWay1:=FALSE;
-		FillerProcessCom.Status.VentingWay2:=TRUE;
-		FillerProcessCom.Status.VentingDrain:=FALSE;
-	ELSIF wMB_DrainWay=2 THEN//xMBParam_Venting_Drain THEN
-		FillerProcessCom.Status.VentingWay1:=FALSE;
-		FillerProcessCom.Status.VentingWay2:=FALSE;
-		FillerProcessCom.Status.VentingDrain:=TRUE;
-	END_IF
-	
-	IF machine.fillerAutoVenting.state.flushing THEN
-		FillerProcessCom.Status.VentingWay1:=FALSE;
-		FillerProcessCom.Status.VentingWay2:=FALSE;
-		FillerProcessCom.Status.VentingDrain:=TRUE;
-	END_IF
-ELSE
-	FillerProcessCom.Status.VentingWay1:=FALSE;
-	FillerProcessCom.Status.VentingWay2:=FALSE;
-	FillerProcessCom.Status.VentingDrain:=FALSE;
-END_IF*)
-
 (* ###################################################################################################################### *)
 FillerProcessCom.Command.CIPDestination := 1;
 IF FillerProcessCom.Command.CIPDestination = 1 OR FillerProcessCom.Command.FlushDestination = 1 THEN
@@ -175,7 +128,7 @@ CASE stepStage OF
 		TON_SimCleaningDelay(IN:=TRUE, PT:=T#2S);
 		IF TON_SimCleaningDelay.Q THEN
 			TON_SimCleaningDelay(IN:=FALSE);
-			stepStage := 110;//60;
+			stepStage := 110;
 		END_IF
 		IF (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.stopped) THEN
 			TON_SimCleaningDelay(In:=FALSE);
@@ -311,18 +264,8 @@ CIP_Inputs.CIP_running:= TRUE;(*(FillerProcessCom.Command.CIPInProgress AND Fill
 CIP_Inputs.CIP_Return_pump_running:=TRUE; //CIP_TKR_TO_FLL_1.RT_CIP_RETURN_PUMP_RUNNING
 CIP_Inputs.CIP_Route_ok:=TRUE; //CIP_TKR_TO_FLL_1.RT_ROUTE_OK
 CIP_Inputs.CIP_State := FillerProcessCom.Command.CIPProcessState;
-(*
-IF FillerProcessCom.Command.CIPInProgress AND FillerProcessCom.Command.TotalCIPStageTime > 0 THEN
-	CIP_Inputs.CIP_total_time:=FillerProcessCom.Command.TotalCIPStageTime;
-	CIP_Inputs.CIP_remaining_time_stage:=FillerProcessCom.Command.TimeRemainingInCIP;//FillerProcessCom.Command.TotalCIPStageTime-FillerProcessCom.Command.TimeRemainingInCIP;
-ELSIF FillerProcessCom.Command.FlushInProgress AND FillerProcessCom.Command.TotalFlushStageTime > 0 THEN
-	CIP_Inputs.CIP_total_time:=FillerProcessCom.Command.TotalFlushStageTime;
-	CIP_Inputs.CIP_remaining_time_stage:=FillerProcessCom.Command.TotalFlushStageTime-FillerProcessCom.Command.TimeRemainingFlushing;
-ELSE*)
 	CIP_Inputs.CIP_total_time:=FillerProcessCom.Command.TotalCIPStageTime;
 	CIP_Inputs.CIP_remaining_time_stage:=FillerProcessCom.Command.TimeRemainingInCIP;
-(*END_IF
-*)
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -338,7 +281,7 @@ FillerProcessCom.Status.RunPermissive := (machine.tankVolume.state.outProductFee
 
 FillerProcessCom.Status.TankLevel := REAL_TO_DINT(machine.tankVolume.state.tankActlevel);
 
-FillerProcessCom.Status.ProductionSetpoint:=REAL_TO_DINT(rSetPointMIN_VolumeMeasureBuffertank)*100;//REAL_TO_DINT((rSetPointMIN_VolumeMeasureBuffertank+rSetPointMAX_VolumeMeasureBuffertank)*100/2);
+FillerProcessCom.Status.ProductionSetpoint:=REAL_TO_DINT(rSetPointMIN_VolumeMeasureBuffertank)*100;
 (* ###################################################################################################################### *)
 
 FillerProcessCom.Status.InletDrainValveOpen:=machine.vD_inletDrainValve.state.outOK;
@@ -361,8 +304,3 @@ FillerProcessCom.Status.CIPValveOpen:=machine.vT_CIPValve.state.outOK;
 FillerProcessCom.Status.CIPValveClosed:=machine.vT_CIPValve.state.inOK;
 FillerProcessCom.Status.CIPValveFaulted:=machine.vT_CIPValve.state.inErr OR machine.vT_CIPValve.state.outErr ;
 
-//CIP_FLL_1_TO_TKR.FM_CIP_REQUEST:=CIP_Outputs.CIP_request;
-//CIP_FLL_1_TO_TKR.FM_RETURN_COMMAND:=CIP_Outputs.CIP_return_pump_cmd;
-//CIP_FLL_1_TO_TKR.FM_SUPPLY_COMMAND:=CIP_Outputs.CIP_supply;
-//CIP_FLL_1_TO_TKR.FM_RETURN_SPEED:=CIP_Outputs.CIP_return_pump_speed;
-//CIP_FLL_1_TO_TKR.FM_SUPPLY_SPEED:=CIP_Outputs.CIP_pump_speed

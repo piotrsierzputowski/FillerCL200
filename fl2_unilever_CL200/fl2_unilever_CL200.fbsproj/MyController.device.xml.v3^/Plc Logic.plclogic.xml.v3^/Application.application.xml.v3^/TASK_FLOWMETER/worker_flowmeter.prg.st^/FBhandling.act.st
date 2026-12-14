@@ -46,7 +46,7 @@ FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.nozzleDosing[idxNozzle].param.deficiencyDose			:= wMB_Plc_DeficiencyDose;
 	fillerMachine.nozzleDosing[idxNozzle].param.delayCalcCorrection		:= rDosDelayCalcCorrection;
 	fillerMachine.nozzleDosing[idxNozzle].param.delayCycle				:= rDosDelayCycle;
-	fillerMachine.nozzleDosing[idxNozzle].param.maxTimeCylce			:= WORD_TO_REAL (wMB_Plc_DosMaxTimeCycle) / 100; //rDosMaxTimeCycle;
+	fillerMachine.nozzleDosing[idxNozzle].param.maxTimeCylce			:= WORD_TO_REAL (wMB_Plc_DosMaxTimeCycle) / 100;
 	fillerMachine.nozzleDosing[idxNozzle].param.leakDetectionLevel		:= 15000;
 	fillerMachine.nozzleDosing[idxNozzle].param.leakDetectionFlow		:= 1500;
 
@@ -64,12 +64,8 @@ FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	param:= fillerMachine.nozzleDosing[idxNozzle].param, 
 	HSCSimFlow:= fillerMachine.HSCSimFlow[idxNozzle], 
 	nozzleValve:= xOut_Nozzle[idxNozzle], 
-	//vBurkPos:= machine.vBurkPos[idxNozzle], 
 	state=> fillerMachine.nozzleDosing[idxNozzle].state);
 
-	(*for idxStat:=1 to 10 do
-	machine.state.dosingStat[idxStat,idxNozzle]:= fillerMachine.nozzleDosing[idxNozzle].state.dosingStat[idxStat];
-	END_FOR*)
 END_FOR
 
 (* ###################################################################################################################### *)

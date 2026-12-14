@@ -94,7 +94,7 @@ stConvTHR.abValue := arrayReadTHR ;
 q_stState.THR := stConvTHR.rValue; 
 
 IF fbTP_RWSDO_Interval.Q THEN
-	diStep_ReadWriteSDO:= 40;	//100;
+	diStep_ReadWriteSDO:= 40;
 END_IF
 
 //############## Read ACC ##############

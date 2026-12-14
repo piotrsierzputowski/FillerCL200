@@ -20,8 +20,6 @@ IF (NOT ETH_FL1ToFL2_Cmd.abortCmd) THEN
 	ETH_FL2ToFL1_Ack.abortError:= FALSE;
 END_IF
 
-//R_TRIG_abortCmd(CLK:= packTag.stations[STATION_FILLER].cmd.abort OR packtag.stationMaster.cmd.abort OR ETH_FL1ToFL2_Cmd.abortCmd, Q=> );
-
 TP_abortCmd(IN:= packTag.stations[STATION_FILLER].cmd.abort OR packtag.stationMaster.cmd.abort OR ETH_FL1ToFL2_Cmd.abortCmd, PT:= T#500MS, Q=> , ET=> );
 IF (NOT packTag.stations[STATION_FILLER].cmd.abort) AND (NOT TP_abortCmd.Q) THEN
 	tpTrig_abortCmd:= FALSE;	
@@ -35,16 +33,10 @@ END_IF
 IF machine.state.globalAlarm THEN
 	xAbortTrig:= TRUE;
 END_IF
-(*IF (NOT machine.state.emergencyDelayed) THEN
-	IF (NOT machine.packML_u2.state.workState.aborted) AND (NOT machine.packML_u2.state.workState.aborting) AND
-		(NOT machine.packML_u2.state.workState.stopped) THEN
-		xAbortTrig:= TRUE;	
-	END_IF
-END_IF*)
 
 
 
-IF xAbortHMI (*OR (R_TRIG_abortCmd.Q)*) OR xAbortTrig OR (TP_abortCmd.Q AND (NOT tpTrig_abortCmd)) THEN
+IF xAbortHMI  OR xAbortTrig OR (TP_abortCmd.Q AND (NOT tpTrig_abortCmd)) THEN
 	xAbortHMI := FALSE;
 	xAbortTrig:= FALSE;
 	IF TP_abortCmd.Q THEN

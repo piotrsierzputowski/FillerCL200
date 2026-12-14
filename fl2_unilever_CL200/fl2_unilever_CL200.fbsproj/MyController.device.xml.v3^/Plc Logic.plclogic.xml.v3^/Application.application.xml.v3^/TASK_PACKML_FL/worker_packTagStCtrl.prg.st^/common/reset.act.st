@@ -20,7 +20,6 @@ IF (NOT ETH_FL1ToFL2_Cmd.resetCmd) THEN
 	ETH_FL2ToFL1_Ack.resetError:= FALSE;
 END_IF
 
-//R_TRIG_resetCmd(CLK:= packTag.stations[STATION_FILLER].cmd.reset OR packtag.stationMaster.cmd.reset OR ETH_FL1ToFL2_Cmd.resetCmd, Q=> );
 TP_resetCmd(IN:= packTag.stations[STATION_FILLER].cmd.reset OR packtag.stationMaster.cmd.reset, PT:= T#500MS, Q=> , ET=> );
 IF (NOT packTag.stations[STATION_FILLER].cmd.reset) AND (NOT TP_resetCmd.Q) THEN
 	tpTrig_resetCmd:= FALSE;	
@@ -34,7 +33,6 @@ IF xResetHMI OR (TP_resetCmd.Q AND (NOT tpTrig_resetCmd)) THEN
 	END_IF
 	iCntReset:= iCntReset + 1;
 
-	//IF machine.airPressure.xAirPressureOK THEN
 		IF machine.safetyStatus.estopComplete AND machine.safetyStatus.fillerRDY THEN
 			IF machine.packML_u2.state.workState.aborted THEN
 				xResetFromAborted := TRUE;
@@ -44,9 +42,6 @@ IF xResetHMI OR (TP_resetCmd.Q AND (NOT tpTrig_resetCmd)) THEN
 				machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Reset);
 			END_IF
 		END_IF
-	//ELSE
-	//	xMBErr_AirPressure:= TRUE;
-	//END_IF
 	IF (NOT machine.safetyStatus.doorsComplete) OR (NOT machine.safetyStatus.estopComplete) OR (NOT machine.state.traplockStatus)
 		OR (NOT machine.airPressure.xAirPressureOK) THEN
 		machine.state.hmiReset:= TRUE;	
@@ -70,7 +65,7 @@ IF  ETH_FL1ToFL2_Cmd.resetCmd AND NOT xResetFromAborted AND machine.packML_u2.st
 ELSIF  ETH_FL1ToFL2_Cmd.resetCmd AND xResetFromAborted AND machine.packML_u2.state.workState.stopped THEN
 	ETH_FL2ToFL1_Ack.resetDone := TRUE;
 	ETH_FL2ToFL1_Ack.resetError := FALSE;
-ELSIF  ETH_FL1ToFL2_Cmd.resetCmd AND (*NOT xResetFromAborted AND*)
+ELSIF  ETH_FL1ToFL2_Cmd.resetCmd AND 
 	(machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.aborting) THEN
 	ETH_FL2ToFL1_Ack.resetDone := FALSE;
 	ETH_FL2ToFL1_Ack.resetError := TRUE;

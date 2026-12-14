@@ -13,15 +13,6 @@ __METADATA__
 __IMPLEMENTATION__
 IF rotatorMachine.rotator_packML_u2.state.workState.stopped OR rotatorMachine.rotator_packML_u2.state.workState.aborted OR 
 	rotatorMachine.rotator_packML_u2.state.workState.undefined OR rotatorMachine.rotator_packML_u2.state.workState.idle THEN
-	(*IF machine.state.manualMode THEN 
-		IF machine.rotator_packML_u2.state.workMode.auto 
-		OR machine.rotator_packML_u2.state.workMode.undefined THEN 
-		machine.rotator_packML_u2.drive.changeWorkMode(select := PackML.ET_Modes.Manual); END_IF
-	ELSE
-		IF machine.rotator_packML_u2.state.workMode.manual 
-		OR machine.rotator_packML_u2.state.workMode.undefined THEN 
-		machine.rotator_packML_u2.drive.changeWorkMode(select := PackML.ET_Modes.Producing); END_IF
-	END_IF*)
 	IF (NOT rotatorMachine.rotator_packML_u2.state.workMode.auto ) THEN
 		rotatorMachine.rotator_packML_u2.drive.changeWorkMode(select := PackML.ET_Modes.Producing); 	
 	END_IF

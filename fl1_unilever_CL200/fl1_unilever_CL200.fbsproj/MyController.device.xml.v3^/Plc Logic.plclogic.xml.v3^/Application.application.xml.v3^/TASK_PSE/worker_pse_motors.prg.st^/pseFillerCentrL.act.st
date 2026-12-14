@@ -16,11 +16,6 @@ __IMPLEMENTATION__
 // Setup adjMotor parameters
 machine.pseFillerCentr_L.param.homePos					:= 79;
 // Calculated work pos include user offset
-(*IF (NOT machine.pseCentrFiller.state.runing) THEN
-	machine.pseFillerCentr_L.param.workPos				:= WORD_TO_REAL (wMB_FillerCentrLPosition) /10;
-ELSE
-	machine.pseFillerCentr_L.param.workPos				:= WORD_TO_REAL (wMB_FillerCentrPosition) /10;	
-END_IF*)
 
 machine.pseFillerCentr_L.param.speedManual				:= 500;
 machine.pseFillerCentr_L.param.speedAuto				:= 500;
@@ -28,7 +23,7 @@ machine.pseFillerCentr_L.param.ratioRotations			:= 1000;
 machine.pseFillerCentr_L.param.ratioMillimeters			:= 4026;
 machine.pseFillerCentr_L.param.direction				:= FALSE;
 machine.pseFillerCentr_L.param.negMoveLimit				:= 0; //setup according TO mode (work, homing) AND machine LIMIT;
-machine.pseFillerCentr_L.param.posMoveLimit				:= 250; //180; //setup according TO mode (work, homing) AND machine LIMIT;
+machine.pseFillerCentr_L.param.posMoveLimit				:= 250; //setup according TO mode (work, homing) AND machine LIMIT;
 
 machine.pseFillerCentr_L.InSingleMot.StatusWord			:= iwPSE_FillerCentrL_status_word;
 machine.pseFillerCentr_L.InSingleMot.ActualPosition		:= DWORD_TO_DINT(SHL(WORD_TO_DWORD(iwPSE_FillerCentrL_actual_PosH), 16) OR WORD_TO_DWORD(iwPSE_FillerCentrL_actual_PosL));

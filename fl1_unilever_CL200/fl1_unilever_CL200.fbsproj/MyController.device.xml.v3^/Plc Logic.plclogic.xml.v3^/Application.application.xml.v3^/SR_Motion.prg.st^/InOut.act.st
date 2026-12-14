@@ -28,7 +28,6 @@ xIn_Tank1ValveConfirm2			:= iwModule_5_IW0.11;			//816
 xIn_MainValveAirPressureSensor	:= iwModule_5_IW0.12;			//817
 xIn_TankFL2AirPressure			:= iwModule_5_IW0.13;			//818
 xIn_TankFL1AirPressure			:= iwModule_5_IW0.14;			//819
-//xIn_DrainValveAirPressureSensor	:= iwModule_5_IW0.15;		//820
 
 (* ################################################################################################################################ *)
 (* TM3DQ16TK_1 *)
@@ -38,18 +37,6 @@ qwModule_6_QW0.2				:= xOut_ES13_ResetLamp;			//707
 qwModule_6_QW0.3				:= xOut_ES13_UnlockLamp;		//708
 qwModule_6_QW0.4				:= xOut_ES14_ResetLamp;			//709
 qwModule_6_QW0.5				:= xOut_ES14_UnlockLamp;		//710
-//qwModule_6_QW0.6				:= 								//711
-//qwModule_6_QW0.7				:= 								//712
-(*
-qwModule_6_QW0.8				:= xOut_FL1_LampGreen;//xOut_A_MainInletValve;//xOut_FL1_LampGreen;			//713
-qwModule_6_QW0.9				:= xOut_FL1_LampWhite;			//714	
-qwModule_6_QW0.10				:= xOut_FL1_LampRed;			//715
-qwModule_6_QW0.11				:= xOut_FL1_LampBlue;			//716
-qwModule_6_QW0.12				:= xOut_FL2_LampGreen;			//717
-qwModule_6_QW0.13				:= xOut_FL2_LampWhite;			//718
-qwModule_6_QW0.14				:= xOut_FL2_LampRed;			//719
-qwModule_6_QW0.15				:= xOut_FL2_LampBlue;			//720
-*)
 qwModule_6_QW0.8				:= machine.stacklight.lightZone1.green;//xOut_A_MainInletValve;//xOut_FL1_LampGreen;			//713
 qwModule_6_QW0.9				:= machine.stacklight.lightZone1.white;			//714	
 qwModule_6_QW0.10				:= machine.stacklight.lightZone1.red;			//715
@@ -66,13 +53,9 @@ qwModule_6_QW0.15				:= machine.stacklight.lightZone2.blue;			//720
 (* TM3AI4G_2 *)
 iIn_PressureMeasureBuffertank				:= iiModule_9_IW0;		//
 iIn_VolumeMeasureBuffertank					:= iiModule_9_IW1;		//
-// 											:= iiModule_9_IW2;		//
-// 											:= iiModule_9_IW3;		//
 (* ################################################################################################################################ *)
 (* TM3AQ4G *)
-//qiModule_13_QW0				:= iOut_AdjValvePressureControlBuffertankNO;		//*)
 qiModule_10_QW0				:= iAdjValvePressureControl;		//
-//qiModule_10_QW0				:= 32767;
 
 
 (* ################################################################################################################################ *)
@@ -94,25 +77,10 @@ qiModule_10_QW0				:= iAdjValvePressureControl;		//
 (* TM3DI16G_1 *)
 xIn_NozzleBreakFL1AirPressure	:= iwModule_11_IW0.0;			//1805
 xIn_NozzleBreakFL2AirPressure	:= iwModule_11_IW0.1;			//1806
-//								:= iwModule_11_IW0.2;			//1811
-//								:= iwModule_11_IW0.3;			//1812
 xIn_H_SprayballValveClose		:= iwModule_11_IW0.4;			//1813
 xIn_H_SprayballValveOpen		:= iwModule_11_IW0.5;			//1814
 xIn_I_SprayballValveClose		:= iwModule_11_IW0.6;			//1815
 xIn_I_SprayballValveOpen		:= iwModule_11_IW0.7;			//1816
-(*
-//								:= iwModule_11_IW0.8;			//1817
-//								:= iwModule_11_IW0.9;			//1818
-//								:= iwModule_11_IW0.10;			//1819
-//								:= iwModule_11_IW0.11;			//1820
-//								:= iwModule_11_IW0.12;			//1821
-//								:= iwModule_11_IW0.13;			//1822
-xIn_MainValveAirPressureSensor	:= iwModule_11_IW0.14;			//1823
-xIn_DrainValveAirPressureSensor	:= iwModule_11_IW0.15;			//1824
-
-
-(* ################################################################################################################################ *)
-(* TM3DQ16TK_1 *)*)
 
 qwModule_12_QW0.0:=xOut_ExternalPump;
 qwModule_12_QW0.1:=FALSE;

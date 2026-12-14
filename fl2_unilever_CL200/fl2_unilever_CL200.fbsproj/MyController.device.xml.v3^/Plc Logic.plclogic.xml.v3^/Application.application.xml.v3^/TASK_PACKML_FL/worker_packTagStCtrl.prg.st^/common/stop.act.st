@@ -28,7 +28,6 @@ IF (NOT machine.packML_u2.state.workState.stopped) AND (NOT machine.packML_u2.st
 	xTrapLockStop:= TRUE;		
 END_IF
 
-//R_TRIG_stopCmd(CLK:= packTag.stations[STATION_FILLER].cmd.stop OR packtag.stationMaster.cmd.stop, Q=> );
 TP_stopCmd(IN:= packTag.stations[STATION_FILLER].cmd.stop OR packtag.stationMaster.cmd.stop, PT:= T#500MS, Q=> , ET=> );
 IF (NOT packTag.stations[STATION_FILLER].cmd.stop) AND (NOT TP_stopCmd.Q) THEN
 	tpTrig_stopCmd:= FALSE;	

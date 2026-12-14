@@ -103,12 +103,6 @@ IF R46451.6 OR xIn_KeyReset 							THEN	R46451.6 := FALSE;	R46403.6 := FALSE;		E
 
 IF  fillerMachine.nozzleDosing[16].state.err_FlowmeterCount 	THEN	R46403.7 := TRUE;	END_IF
 IF R46451.7 OR xIn_KeyReset 							THEN	R46451.7 := FALSE;	R46403.7 := FALSE;		END_IF
-(*
-IF  fillerMachine.nozzleDosing[17].state.err_FlowmeterCount 	THEN	R46403.8 := TRUE;	END_IF
-IF R46451.8 OR xIn_KeyReset 							THEN	R46451.8 := FALSE;	R46403.8 := FALSE;		END_IF
-
-IF  fillerMachine.nozzleDosing[18].state.err_FlowmeterCount 	THEN	R46403.9 := TRUE;	END_IF
-IF R46451.9 OR xIn_KeyReset 							THEN	R46451.9 := FALSE;	R46403.9 := FALSE;		END_IF *)
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -161,12 +155,6 @@ IF R46451.12 OR xIn_KeyReset 							THEN	R46451.12 := FALSE;	R46403.12 := FALSE;
 
 IF  fillerMachine.nozzleDosing[16].state.err_DosingCycle 		THEN	R46403.13 := TRUE;	END_IF
 IF R46451.13 OR xIn_KeyReset 							THEN	R46451.13 := FALSE;	R46403.13 := FALSE;		END_IF
-(*
-IF  fillerMachine.nozzleDosing[17].state.err_DosingCycle 		THEN	R46403.14 := TRUE;	END_IF
-IF R46451.14 OR xIn_KeyReset 							THEN	R46451.14 := FALSE;	R46403.14 := FALSE;		END_IF
-
-IF  fillerMachine.nozzleDosing[18].state.err_DosingCycle 		THEN	R46403.15 := TRUE;	END_IF
-IF R46451.15 OR xIn_KeyReset 							THEN	R46451.15 := FALSE;	R46403.15 := FALSE;		END_IF *)
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -219,12 +207,6 @@ IF R46453.8 OR xIn_KeyReset 							THEN	R46453.8 := FALSE;	R46404.8 := FALSE;		E
 
 IF  fillerMachine.nozzleDosing[16].state.err_CalcCorrection 	THEN	R46404.9 := TRUE;	END_IF
 IF R46453.9 OR xIn_KeyReset 							THEN	R46453.9 := FALSE;	R46404.9 := FALSE;		END_IF
-(*
-IF  fillerMachine.nozzleDosing[17].state.err_CalcCorrection 	THEN	R46404.10 := TRUE;	END_IF
-IF R46453.10 OR xIn_KeyReset 							THEN	R46453.10 := FALSE;	R46404.10 := FALSE;		END_IF
-
-IF  fillerMachine.nozzleDosing[18].state.err_CalcCorrection 	THEN	R46404.11 := TRUE;	END_IF
-IF R46453.11 OR xIn_KeyReset 							THEN	R46453.11 := FALSE;	R46404.11 := FALSE;		END_IF *)
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

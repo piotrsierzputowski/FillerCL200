@@ -63,8 +63,8 @@ rotatorMachine.pseRotatorCamera.param.speedAuto					:= 500;
 rotatorMachine.pseRotatorCamera.param.ratioRotations			:= 1000;
 rotatorMachine.pseRotatorCamera.param.ratioMillimeters			:= 4026;
 rotatorMachine.pseRotatorCamera.param.direction					:= TRUE;
-rotatorMachine.pseRotatorCamera.param.negMoveLimit				:= -1000;
-rotatorMachine.pseRotatorCamera.param.posMoveLimit				:= 1000;
+rotatorMachine.pseRotatorCamera.param.negMoveLimit				:= -1000; //setup according TO mode (work, homing) AND machine LIMIT;
+rotatorMachine.pseRotatorCamera.param.posMoveLimit				:= 1000; //setup according TO mode (work, homing) AND machine LIMIT;
 
 rotatorMachine.pseRotatorCamera.InSingleMot.StatusWord			:= iwPSE_RotatorAdj_status_word;
 rotatorMachine.pseRotatorCamera.InSingleMot.ActualPosition		:= DWORD_TO_DINT(SHL(WORD_TO_DWORD(iwPSE_RotatorAdj_actual_PosH), 16) OR WORD_TO_DWORD(iwPSE_RotatorAdj_actual_PosL));

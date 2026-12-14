@@ -11,7 +11,6 @@ __METADATA__
   }
 }
 __IMPLEMENTATION__
-//g_xSercos3SimulatedMode;
 
 // Inicjalizajca komunikacji napedow Sercos3
 IF NOT xInitSercos3Done AND NOT g_xSercos3SimulatedMode THEN

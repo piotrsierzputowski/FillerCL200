@@ -20,7 +20,6 @@ F_TRIG_stopTL(CLK:= machine.safetyStatus.traplockStatus.3 AND machine.safetyStat
 
 xTraplockOff:= (NOT machine.safetyStatus.traplockStatus.3) OR (NOT machine.safetyStatus.traplockStatus.2);
 TON_TraplockOff (IN:= xTraplockOff, PT:= T#200MS, Q=> , ET=> );
-//R_TRIG_stopCmd(CLK:= packTag.stations[STATION_FILLER].cmd.stop OR packtag.stationMaster.cmd.stop, Q=> );
 
 IF (NOT machine.packML_u2.state.workState.stopped) AND (NOT machine.packML_u2.state.workState.stopping) AND
 	(NOT machine.packML_u2.state.workState.aborted) AND (NOT machine.packML_u2.state.workState.idle) AND
@@ -29,7 +28,6 @@ IF (NOT machine.packML_u2.state.workState.stopped) AND (NOT machine.packML_u2.st
 END_IF
 
 
-//R_TRIG_stopCmd(CLK:= packTag.stations[STATION_FILLER].cmd.stop OR packtag.stationMaster.cmd.stop, Q=> );
 TP_stopCmd(IN:= packTag.stations[STATION_FILLER].cmd.stop OR packtag.stationMaster.cmd.stop, PT:= T#500MS, Q=> , ET=> );
 IF (NOT packTag.stations[STATION_FILLER].cmd.stop) AND (NOT TP_stopCmd.Q) THEN
 	tpTrig_stopCmd:= FALSE;	

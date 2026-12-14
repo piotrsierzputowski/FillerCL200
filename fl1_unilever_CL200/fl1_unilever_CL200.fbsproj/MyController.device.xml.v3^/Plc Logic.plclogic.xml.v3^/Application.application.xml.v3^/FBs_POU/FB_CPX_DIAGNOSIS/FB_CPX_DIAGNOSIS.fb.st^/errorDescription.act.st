@@ -124,10 +124,7 @@ FOR i := 1 TO (i_iNumberOfModules) DO
 		
 		sErrorString := Concat(sErrorString,sAuxString[i]);
 		sErrorString := Concat(sErrorString,'. ');
-		//q_stState.error := TRUE;
-		//sAuxString[i] := Concat(q_sErrorString,sAuxString[i]);	
 	END_IF
-	//q_sErrorString := sAuxString[i];
 END_FOR
 
 q_sErrorString := Concat(sErrorString, ' ');

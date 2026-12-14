@@ -15,7 +15,6 @@ IF NOT packTag.stations[STATION_ROTATOR].cmd.start THEN
 	packTag.stations[STATION_ROTATOR].sts.done.start := FALSE;
 	packTag.stations[STATION_ROTATOR].sts.error.start := FALSE;
 END_IF
-//R_TRIG_startCmd(CLK:= packTag.stations[STATION_ROTATOR].cmd.start OR packtag.stationMaster.cmd.start, Q=> );
 TP_startCmd(IN:= packTag.stations[STATION_ROTATOR].cmd.start OR packtag.stationMaster.cmd.start, PT:= T#500MS, Q=> , ET=> );
 IF (NOT packTag.stations[STATION_ROTATOR].cmd.start) AND (NOT TP_startCmd.Q) THEN
 	tpTrig_startCmd:= FALSE;	

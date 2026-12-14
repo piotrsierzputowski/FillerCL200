@@ -13,7 +13,6 @@ __METADATA__
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-//wMB_Plc_CycleDelay				:= R46102;
 wMB_Plc_DosDelayCycle			:= R46102;
 
 wMB_Plc_TotalDoseL				:= R46107;
@@ -80,8 +79,6 @@ rTotalDose := wMB_Plc_TotalDoseL + wMB_Plc_TotalDoseH*16#FFFF;
 FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	rNozzleCorr[idxNozzle] := INT_TO_REAL(WORD_TO_INT(wMB_Plc_NozzleCorr[idxNozzle]));
 END_FOR
-//rInitialDose := WORD_TO_REAL(wMB_Plc_InitialDose)/10000;
-//rMainDose := WORD_TO_REAL(wMB_Plc_MainDose)/10000;
 rInitialDose := WORD_TO_REAL(wMB_Plc_InitialDose)/rTotalDose;
 rMainDose := WORD_TO_REAL(wMB_Plc_MainDose)/rTotalDose;
 
@@ -105,10 +102,6 @@ END_IF
 FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.nozzleDosing[idxNozzle].drive.clr_correction();
 END_FOR
-(*machine.CorrectPositions.ClearCorrection();
-FOR inx:= 1 TO MAX_NR_NOZZLES DO
-	machine.vBurkPos[inx].setPosition();	
-END_FOR*)
 distep_checkDoseChange:= 500;
 
 

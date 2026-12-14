@@ -21,8 +21,6 @@ F_TRIG_stopTL(CLK:= machine.safetyStatus.traplockStatus.0 AND machine.safetyStat
 							machine.safetyStatus.traplockStatus.4 AND machine.safetyStatus.traplockStatus.5 , Q=> );
 
 
-//R_TRIG_stopCmd(CLK:= packTag.stations[STATION_ROTATOR].cmd.stop OR packtag.stationMaster.cmd.stop, Q=> );
-
 TP_stopCmd(IN:= packTag.stations[STATION_ROTATOR].cmd.stop OR packtag.stationMaster.cmd.stop, PT:= T#500MS, Q=> , ET=> );
 IF (NOT packTag.stations[STATION_ROTATOR].cmd.stop) AND (NOT TP_stopCmd.Q) THEN
 	tpTrig_stopCmd:= FALSE;	

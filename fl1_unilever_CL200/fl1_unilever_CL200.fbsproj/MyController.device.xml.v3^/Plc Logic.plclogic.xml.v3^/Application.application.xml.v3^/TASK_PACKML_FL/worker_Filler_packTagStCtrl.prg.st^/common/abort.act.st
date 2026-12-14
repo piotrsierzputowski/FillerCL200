@@ -15,7 +15,6 @@ IF NOT packTag.stations[STATION_FILLER].cmd.abort THEN
 	packTag.stations[STATION_FILLER].sts.done.abort := FALSE;
 	packTag.stations[STATION_FILLER].sts.error.abort := FALSE;
 END_IF
-//R_TRIG_abortCmd(CLK:= packTag.stations[STATION_FILLER].cmd.abort OR packtag.stationMaster.cmd.abort, Q=> );
 
 TP_abortCmd(IN:= packTag.stations[STATION_FILLER].cmd.abort OR packtag.stationMaster.cmd.abort, PT:= T#500MS, Q=> , ET=> );
 IF (NOT packTag.stations[STATION_FILLER].cmd.abort) AND (NOT TP_abortCmd.Q) THEN

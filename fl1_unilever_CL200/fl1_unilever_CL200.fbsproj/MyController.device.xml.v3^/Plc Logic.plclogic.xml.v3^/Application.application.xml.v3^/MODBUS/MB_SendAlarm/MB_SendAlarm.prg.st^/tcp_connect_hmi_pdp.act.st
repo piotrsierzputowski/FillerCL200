@@ -21,8 +21,6 @@ IF HMI_OK_PDP AND HMI_push THEN
 			HMI_PDP.Send(ADR(HMI_data_PDP), HMI_dataLen_PDP);
 			G_Alarm_Array[idx].toSend:=FALSE;
 		END_IF
-		//HMI_dataStr:='';
-		//HMI_data := String_TO_ArrayOfByte(HMI_dataStr, TRUE);
 	END_FOR	
 
 END_IF

@@ -20,16 +20,10 @@ IF (NOT ETH_FL1ToFL2_Cmd.abortCmd) THEN
 	ETH_FL2ToFL1_Ack.abortError:= FALSE;
 END_IF
 
-//R_TRIG_abortCmd(CLK:= packTag.stations[STATION_ROTATOR].cmd.abort OR packtag.stationMaster.cmd.abort, Q=> );
 TP_abortCmd(IN:= packTag.stations[STATION_ROTATOR].cmd.abort OR packtag.stationMaster.cmd.abort, PT:= T#500MS, Q=> , ET=> );
 IF (NOT packTag.stations[STATION_ROTATOR].cmd.abort) AND (NOT TP_abortCmd.Q) THEN
 	tpTrig_abortCmd:= FALSE;	
 END_IF
-
-(*IF rotatorMachine.state.globalAlarm  AND 
-	(NOT rotatorMachine.rotator_packML_u2.state.workState.aborted) AND (NOT rotatorMachine.rotator_packML_u2.state.workState.aborting) THEN
-	xAbortTrig:= TRUE;	
-END_IF*)
 
 
 IF xAbortHMI OR xAbortTrig OR (TP_abortCmd.Q AND (NOT tpTrig_abortCmd)) THEN
