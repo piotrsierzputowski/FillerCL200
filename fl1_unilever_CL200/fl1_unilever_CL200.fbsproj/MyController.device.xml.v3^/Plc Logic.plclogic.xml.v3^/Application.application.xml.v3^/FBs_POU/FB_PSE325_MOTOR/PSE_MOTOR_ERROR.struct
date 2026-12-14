@@ -24,5 +24,6 @@ STRUCT
 	NegativeRangeLimit 		: BOOL;
 	InvalidRatio 			: BOOL;
 	HomeFailed				: BOOL;
+	CommunicationError		: BOOL;
 END_STRUCT
 END_TYPE

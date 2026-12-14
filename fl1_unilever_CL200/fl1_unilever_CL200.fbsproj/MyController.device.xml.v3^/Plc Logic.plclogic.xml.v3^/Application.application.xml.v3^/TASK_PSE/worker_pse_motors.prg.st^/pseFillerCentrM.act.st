@@ -46,6 +46,7 @@ qwPSE_FilllerCentrM_PWE_H								:= DINT_TO_WORD(SHR (machine.pseFillerCentr_M.O
 
 
 machine.pseFillerCentr_M.drive(
+	iConnectionID:= 258,	// EtherNet/IP Scanner connection ID (FIL-48)
 	enable:= machine.safetyStatus.fillerRDY, 
 	alarm:= machine.state.globalAlarm, 
 	jogCw:= ,//xJogCwFillerCenterM, 

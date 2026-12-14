@@ -1,0 +1,37 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "e02d4789-c4b9-47fd-bab0-1adf88842b26",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {
+      "_3S.CoDeSys.LanguageModelManager.BuildProperty": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Single xml:space=\"preserve\" Type=\"{24568a24-c491-472c-a21f-ee5d33859fab}\" Method=\"IArchivable\"><Single Name=\"MemoryReserveForOnlineChange\" Type=\"int\">0</Single><Single Name=\"ExcludeFromBuild\" Type=\"bool\">False</Single><Single Name=\"External\" Type=\"bool\">False</Single><Single Name=\"EnableSystemCall\" Type=\"bool\">False</Single><Single Name=\"CompilerDefines\" Type=\"string\"></Single><Single Name=\"LinkAlways\" Type=\"bool\">False</Single><Array Name=\"Undefines\" Type=\"string\" /></Single>"
+    },
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE E_PSE325_State :
+(
+	IDLE := 0,
+	CFG_POS_LIM := 5,
+	CFG_NEG_LIM := 6,
+	MOVE_START := 10,
+	MOVE_WAIT_START := 11,
+	MOVE_WAIT_DONE := 12,
+	STOPPING := 15,
+	ZERO_WRITE := 20,
+	ZERO_POS_LIM := 21,
+	ZERO_NEG_LIM := 22,
+	ZERO_SAVE := 23,
+	ZERO_SAVE_POLL := 24,
+	RESET_ACK := 30,
+	RESET_CHECK := 31,
+	RESET_REBOOT := 32,
+	RESET_WAIT := 33,
+	JOG := 40,
+	FAULT := 99
+);
+END_TYPE

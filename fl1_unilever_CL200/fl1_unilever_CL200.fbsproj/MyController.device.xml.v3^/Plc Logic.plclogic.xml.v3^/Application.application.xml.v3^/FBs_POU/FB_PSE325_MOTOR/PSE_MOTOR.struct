@@ -15,7 +15,7 @@ TYPE PSE_MOTOR :
 STRUCT
 	state : PSE_MOTOR_STATE;
 	param : PSE_MOTOR_PARAM;
-	drive : FB_PSE_MOTOR;
+	drive : FB_PSE325_MOTOR;
 	ethIP : singlePSEethIpData_Type;
 	
 	InSingleMot					: PSE_InternalInputDrivePse_Type;

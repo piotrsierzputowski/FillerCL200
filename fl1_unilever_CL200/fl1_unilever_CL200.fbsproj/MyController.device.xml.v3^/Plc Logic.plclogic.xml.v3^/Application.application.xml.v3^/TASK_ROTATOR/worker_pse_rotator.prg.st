@@ -87,6 +87,7 @@ qwPSE_RotatorAdj_PWE_L									:= DINT_TO_WORD(rotatorMachine.pseRotatorCamera.O
 qwPSE_RotatorAdj_PWE_H									:= DINT_TO_WORD(SHR (rotatorMachine.pseRotatorCamera.OutSingleMot.ParamValue, 16));
 
 rotatorMachine.pseRotatorCamera.drive(
+	iConnectionID:= 262,	// EtherNet/IP Scanner connection ID (FIL-48)
 	enable:= ETH_PDPToFl1_safetyStatus.bottleSorterRDY AND ETH_PDPToFl1_safetyStatus.multicarrierRDY, //machine.state.emergencyDelayed, 
 	alarm:= machine.state.globalAlarm, 
 	jogCw:= xJogCcwRotatorAdj, 
