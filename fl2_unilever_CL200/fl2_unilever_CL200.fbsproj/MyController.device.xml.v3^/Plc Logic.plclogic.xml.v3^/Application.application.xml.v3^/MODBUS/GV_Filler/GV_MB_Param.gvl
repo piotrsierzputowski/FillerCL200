@@ -74,6 +74,7 @@ wMB_Viscosity					AT %MW125 : WORD;
 
 wMB_Filler1_Mode				AT %MW126 : WORD;
 wMB_Filler2_Mode				AT %MW127 : WORD;
+wMB_NozzleDosingTriggerPos		AT %MW128 : WORD;		(* FIL-06: N1 position during lowering at which dosing starts, 0 = off (start at the bottom) *)
 
 (* ###################################################################### *)
 

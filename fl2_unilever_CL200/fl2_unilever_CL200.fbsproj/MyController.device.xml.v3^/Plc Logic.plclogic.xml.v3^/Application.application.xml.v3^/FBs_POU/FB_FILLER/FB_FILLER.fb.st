@@ -79,6 +79,7 @@ VAR
 	TON_CheckDisingTime					: TON;
 	
 	xNozzlesPreDown						: BOOL;			// FIL-05: N1 pre-move started while the centring device closes
+	xDosingStartedEarly					: BOOL;			// FIL-06: dosing started during lowering at NozzlesPos_DosingTrigger
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################# *)
@@ -222,6 +223,7 @@ distep_FB_Filler:= E_FillerStep.CENTR_DOWN_INIT;
 E_FillerStep.CENTR_DOWN_INIT:
 // centring devices down 
 xNozzlesPreDown:= FALSE;
+xDosingStartedEarly:= FALSE;
 TON_DelayCentrDown (IN:= FALSE, PT:= , Q=> , ET=> );
 TON_CheckCentrClose (IN:= FALSE, PT:= , Q=> , ET=> );
 TON_KeepCheckCentrClose (IN:= FALSE, PT:= , Q=> , ET=> );
@@ -378,7 +380,16 @@ END_IF
 
 (* ################################################# *)
 E_FillerStep.NOZZLES_WAIT_DOWN:
-// TODO FIL-06: start dosing from an N1 position threshold (actPos > NozzlesPos_StartDosing - 300) instead of waiting for done - commented-out version in Git history (commit 2ea15ed).
+// FIL-06: start dosing during lowering once N1 passes NozzlesPos_DosingTrigger (off when DosingTrigger <= Wait).
+// N1 keeps moving; DOSING_START at the bottom then does not start dosing again.
+IF (param.NozzlesPos_DosingTrigger > param.NozzlesPos_Wait) AND (NOT xDosingStartedEarly) AND (NOT movePos_Nozzle.state.done) AND
+	(movePos_Nozzle.state.actPos >= param.NozzlesPos_DosingTrigger)
+THEN
+	dosingModule.drive.start ();
+	fillingCycleCounter:= fillingCycleCounter + 1;
+	xDosingStartedEarly:= TRUE;
+END_IF
+
 IF movePos_Nozzle.state.done AND xNozzlesPreDown AND (NOT CHECK_POSITION(movePos_Nozzle.state.actPos, param.NozzlesPos_StartDosing, 10, FALSE)) THEN
 	// FIL-05: the pre-move ended before the new target was taken over - start the move to NozzlesPos_StartDosing again
 	movePos_Nozzle.drive.startMove ();
@@ -405,11 +416,17 @@ E_FillerStep.DOSING_START:
 state.nozzleOnDownPos	:= TRUE;
 TON_WaitForStartDosing(IN:= FALSE, PT:= , Q=> , ET=> );
 movePos_Nozzle.drive.init ();
-dosingModule.drive.start ();
-fillingCycleCounter:= fillingCycleCounter + 1;
-IF dosingModule.state.runing THEN
+IF xDosingStartedEarly THEN
+	// FIL-06: dosing already started during lowering - do not restart it (start() would reset its state)
 	state.dosingRun			:= TRUE;
 	distep_FB_Filler:= E_FillerStep.DOSING_WAIT_MIN_DOSE;
+ELSE
+	dosingModule.drive.start ();
+	fillingCycleCounter:= fillingCycleCounter + 1;
+	IF dosingModule.state.runing THEN
+		state.dosingRun			:= TRUE;
+		distep_FB_Filler:= E_FillerStep.DOSING_WAIT_MIN_DOSE;
+	END_IF
 END_IF
 
 (* ################################################# *)
@@ -736,6 +753,7 @@ distep_FB_Filler:= E_FillerStep.IDLE;
 E_FillerStep.STOP:
 state.nozzleOnDownPos	:= FALSE;
 xNozzlesPreDown:= FALSE;
+xDosingStartedEarly:= FALSE;
 lowlevelIgnore:= FALSE;
 state.done:= FALSE;
 state.doneCycle:= FALSE;
