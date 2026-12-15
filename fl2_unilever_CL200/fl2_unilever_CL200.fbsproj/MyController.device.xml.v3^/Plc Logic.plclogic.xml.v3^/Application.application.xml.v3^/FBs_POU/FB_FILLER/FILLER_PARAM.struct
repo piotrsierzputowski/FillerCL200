@@ -36,6 +36,7 @@ STRUCT
 	
 	NozzlesPos_Wait				: REAL;
 	NozzlesPos_StartDosing		: REAL;
+	NozzlesPos_SafeDown			: REAL;		// FIL-05: lowest N1 position allowed before the centring device is confirmed closed; <= NozzlesPos_Wait = off
 	NozzlesPos_InCycle1			: REAL;
 	NozzlesPos_InCycle2			: REAL;
 	

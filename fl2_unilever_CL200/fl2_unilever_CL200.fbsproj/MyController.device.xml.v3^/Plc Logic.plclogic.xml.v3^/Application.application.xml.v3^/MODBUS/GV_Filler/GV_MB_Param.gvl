@@ -51,6 +51,7 @@ wMB_NozzleMaxPos 				AT %MW111 : WORD;
 wMB_NozzleSpeed_Down			AT %MW112 : WORD;
 wMB_NozzleSpeedMainDose2		AT %MW113 : WORD;
 wMB_NozzleSpeed_Up				AT %MW114 : WORD;
+wMB_NozzleSafeDownPos			AT %MW115 : WORD;		(* FIL-05: lowest N1 position before the centring device is closed, 0 = off *)
 wMB_SepIn_Start					AT %MW116 : WORD;
 wMB_TRN_Speed_SLOW 				AT %MW117 : WORD;
 wMB_TRN_Speed_FAST 				AT %MW118 : WORD;
