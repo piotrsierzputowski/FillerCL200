@@ -24,6 +24,7 @@ TYPE E_FillerStep :
 	CENTR_DOWN_DELAY              := 110,   // delay before centring device goes down
 	CHECK_BARRIER_DOWN            := 120,   // check nozzle barrier before centring device
 	CENTR_CLOSE                   := 140,   // close centring device (skipped when centring is off)
+	NOZZLES_PRE_DOWN              := 145,   // FIL-05: start N1 down to NozzlesPos_SafeDown while the centring device closes
 	CENTR_CLOSE_WAIT_OUT          := 150,   // wait for centring output
 	CENTR_CHECK_CLOSED            := 160,   // check centring closed (10 s timeout, no-bottle count)
 	CENTR_CLOSE_DEBOUNCE          := 162,   // centring close sensor debounce (150 ms)

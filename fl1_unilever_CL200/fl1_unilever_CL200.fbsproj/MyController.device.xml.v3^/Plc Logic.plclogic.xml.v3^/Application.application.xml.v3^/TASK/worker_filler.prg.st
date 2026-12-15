@@ -239,7 +239,7 @@ END_IF
 (* ############################################################################################################## *)
 fillerMachine.fillerModule.param.fillerON							:= xMBPar_FillerON;
 
-fillerMachine.fillerModule.param.dosingON							:= xMBPar_DosingON;.
+fillerMachine.fillerModule.param.dosingON							:= xMBPar_DosingON;
 fillerMachine.fillerModule.param.pumpStartStop						:= xMB_PumpStartStop;
 fillerMachine.fillerModule.param.spillwayCloseCycle					:= xMB_OverflowCloseCycle;
 fillerMachine.fillerModule.param.spillwayPressureDownEN				:= xSpillwayPressureDownEN;
@@ -260,6 +260,7 @@ fillerMachine.fillerModule.param.delayNozzlesUpAfterDosin			:= WORD_TO_REAL (wMB
 
 fillerMachine.fillerModule.param.NozzlesPos_Wait					:= WORD_TO_REAL (wMB_NozzleMinPos);
 fillerMachine.fillerModule.param.NozzlesPos_StartDosing				:= WORD_TO_REAL (wMB_NozzleMaxPos);
+fillerMachine.fillerModule.param.NozzlesPos_SafeDown					:= WORD_TO_REAL (wMB_NozzleSafeDownPos);
 fillerMachine.fillerModule.param.NozzlesPos_InCycle1				:= WORD_TO_REAL (wMB_NozzleMiddlePos1);
 fillerMachine.fillerModule.param.NozzlesPos_InCycle2				:= WORD_TO_REAL (wMB_NozzleMiddlePos2);
 fillerMachine.fillerModule.param.NozzlesDownSpeed					:= WORD_TO_REAL (wMB_NozzleSpeed_Down);

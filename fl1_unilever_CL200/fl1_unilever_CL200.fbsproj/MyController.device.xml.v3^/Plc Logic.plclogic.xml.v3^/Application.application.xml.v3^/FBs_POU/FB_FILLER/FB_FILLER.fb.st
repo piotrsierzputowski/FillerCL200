@@ -77,6 +77,9 @@ VAR
 	
 	distep_CheckDosingTime				: DINT:= 0;
 	TON_CheckDisingTime					: TON;
+	
+	xNozzlesPreDown						: BOOL;			// FIL-05: N1 pre-move started while the centring device closes
+	distep_AfterPreDown					: E_FillerStep;	// FIL-05: step to continue with after NOZZLES_PRE_DOWN
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################# *)
@@ -103,6 +106,27 @@ IF (NOT initStatus) AND (distep_FB_Filler <> E_FillerStep.IDLE) AND (distep_FB_F
 END_IF
 
 state.distep_FB_Filler:= distep_FB_Filler;
+
+(* ################################################################################################################# *)
+// FIL-05: supervise the N1 pre-move while the cycle waits for the centring device
+IF xNozzlesPreDown AND ((distep_FB_Filler = E_FillerStep.CENTR_CLOSE_WAIT_OUT) OR (distep_FB_Filler = E_FillerStep.CENTR_CHECK_CLOSED) OR
+	(distep_FB_Filler = E_FillerStep.CENTR_CLOSE_DEBOUNCE) OR (distep_FB_Filler = E_FillerStep.NOZZLES_DOWN_DELAY_CHECK) OR
+	(distep_FB_Filler = E_FillerStep.NOZZLES_DOWN_DELAY))
+THEN
+	IF movePos_Nozzle.state.error THEN
+		movePos_Nozzle.drive.init ();
+		state.err_AxisNozzle:= TRUE;
+		distep_FB_Filler:= E_FillerStep.STOP;
+	ELSIF (NOT tray.state.inOK) AND (NOT trayInSensor) THEN
+		movePos_Nozzle.drive.stopMove ();
+		state.err_Tray:= TRUE;
+		distep_FB_Filler:= E_FillerStep.STOP;
+	ELSIF (NOT barrierSensor) THEN
+		movePos_Nozzle.drive.stopMove ();
+		state.err_Barrier:= TRUE;
+		distep_FB_Filler:= E_FillerStep.STOP;
+	END_IF
+END_IF
 
 (* ################################################################################################################# *)
 state.readyForFilling:= (((tankPressureLevel.state.tankLowLevel OR lowlevelIgnore) AND pressureOK AND containerOK AND (NOT liquidRefilling)) OR (NOT param.dosingON));
@@ -194,6 +218,7 @@ distep_FB_Filler:= E_FillerStep.CENTR_DOWN_INIT;
 (* ################################################# *)
 E_FillerStep.CENTR_DOWN_INIT:
 // centring devices down 
+xNozzlesPreDown:= FALSE;
 TON_DelayCentrDown (IN:= FALSE, PT:= , Q=> , ET=> );
 TON_CheckCentrClose (IN:= FALSE, PT:= , Q=> , ET=> );
 TON_KeepCheckCentrClose (IN:= FALSE, PT:= , Q=> , ET=> );
@@ -232,11 +257,23 @@ IF (NOT param.centrON) THEN
 ELSE
 	IF (center.param.timStart = 0) THEN
 		center.fastStart ();
-		distep_FB_Filler:= E_FillerStep.CENTR_CHECK_CLOSED;
+		distep_AfterPreDown:= E_FillerStep.CENTR_CHECK_CLOSED;
 	ELSE
-		distep_FB_Filler:= E_FillerStep.CENTR_CLOSE_WAIT_OUT;	
+		distep_AfterPreDown:= E_FillerStep.CENTR_CLOSE_WAIT_OUT;
 	END_IF
+	distep_FB_Filler:= E_FillerStep.NOZZLES_PRE_DOWN;
 END_IF
+
+(* ################################################# *)
+E_FillerStep.NOZZLES_PRE_DOWN:
+// FIL-05: N1 goes down to NozzlesPos_SafeDown while the centring device closes (off when SafeDown <= Wait)
+IF (param.NozzlesPos_SafeDown > param.NozzlesPos_Wait) AND (tray.state.inOK OR trayInSensor) AND barrierSensor THEN
+	movePos_Nozzle.param.target:= MIN (param.NozzlesPos_SafeDown, param.NozzlesPos_StartDosing);
+	movePos_Nozzle.param.speed:=  param.NozzlesDownSpeed;
+	movePos_Nozzle.drive.startMove ();
+	xNozzlesPreDown:= TRUE;
+END_IF
+distep_FB_Filler:= distep_AfterPreDown;
 
 (* ################################################# *)
 E_FillerStep.CENTR_CLOSE_WAIT_OUT:
@@ -258,8 +295,12 @@ IF TON_CheckCentrClose.Q THEN
 			state.noBottle:= TRUE;
 		END_IF
 		state.noDosing:= TRUE;	
+		xNozzlesPreDown:= FALSE;
 		distep_FB_Filler:= E_FillerStep.DOSING_END_NOZZLES_MOVING;
 	ELSE
+		IF xNozzlesPreDown THEN
+			movePos_Nozzle.drive.stopMove ();
+		END_IF
 		state.err_CentrClose:= TRUE;
 		distep_FB_Filler:= E_FillerStep.STOP;	
 	END_IF
@@ -306,16 +347,27 @@ movePos_Nozzle.param.target:= param.NozzlesPos_StartDosing;
 movePos_Nozzle.param.speed:=  param.NozzlesDownSpeed;
 machine.tray.fastStop();
 IF (tray.state.inOK OR trayInSensor) AND barrierSensor THEN
-	movePos_Nozzle.drive.startMove ();
+	IF xNozzlesPreDown AND movePos_Nozzle.state.runing THEN
+		// FIL-05: N1 still on the way to NozzlesPos_SafeDown - take over the new target without stopping
+		movePos_Nozzle.drive.contMove (0.0);
+	ELSE
+		movePos_Nozzle.drive.startMove ();
+	END_IF
 	IF (NOT movePos_Nozzle.state.done) THEN
 		cycleCounter:= cycleCounter + 1;
 		state.noDosing:= FALSE;
 		distep_FB_Filler:= E_FillerStep.NOZZLES_WAIT_DOWN;	
 	END_IF
 ELSIF tray.state.inErr THEN
+	IF xNozzlesPreDown THEN
+		movePos_Nozzle.drive.stopMove ();
+	END_IF
 	state.err_Tray:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
 ELSIF (NOT barrierSensor) THEN
+	IF xNozzlesPreDown THEN
+		movePos_Nozzle.drive.stopMove ();
+	END_IF
 	state.err_Barrier:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
 END_IF
@@ -324,7 +376,11 @@ END_IF
 (* ################################################# *)
 E_FillerStep.NOZZLES_WAIT_DOWN:
 // TODO FIL-06: start dosing from an N1 position threshold (actPos > NozzlesPos_StartDosing - 300) instead of waiting for done - commented-out version in Git history (commit 2ea15ed).
-IF movePos_Nozzle.state.done THEN
+IF movePos_Nozzle.state.done AND xNozzlesPreDown AND (NOT CHECK_POSITION(movePos_Nozzle.state.actPos, param.NozzlesPos_StartDosing, 10, FALSE)) THEN
+	// FIL-05: the pre-move ended before the new target was taken over - start the move to NozzlesPos_StartDosing again
+	movePos_Nozzle.drive.startMove ();
+ELSIF movePos_Nozzle.state.done THEN
+	xNozzlesPreDown:= FALSE;
 	distep_FB_Filler:= E_FillerStep.DOSING_START;
 ELSIF movePos_Nozzle.state.error THEN
 	movePos_Nozzle.drive.init ();
@@ -676,6 +732,7 @@ distep_FB_Filler:= E_FillerStep.IDLE;
 (* ################################################# *)
 E_FillerStep.STOP:
 state.nozzleOnDownPos	:= FALSE;
+xNozzlesPreDown:= FALSE;
 lowlevelIgnore:= FALSE;
 state.done:= FALSE;
 state.doneCycle:= FALSE;
