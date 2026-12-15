@@ -79,7 +79,6 @@ VAR
 	TON_CheckDisingTime					: TON;
 	
 	xNozzlesPreDown						: BOOL;			// FIL-05: N1 pre-move started while the centring device closes
-	distep_AfterPreDown					: E_FillerStep;	// FIL-05: step to continue with after NOZZLES_PRE_DOWN
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################# *)
@@ -109,13 +108,17 @@ state.distep_FB_Filler:= distep_FB_Filler;
 
 (* ################################################################################################################# *)
 // FIL-05: supervise the N1 pre-move while the cycle waits for the centring device
-IF xNozzlesPreDown AND ((distep_FB_Filler = E_FillerStep.CENTR_CLOSE_WAIT_OUT) OR (distep_FB_Filler = E_FillerStep.CENTR_CHECK_CLOSED) OR
+IF xNozzlesPreDown AND ((distep_FB_Filler = E_FillerStep.CENTR_CHECK_CLOSED) OR
 	(distep_FB_Filler = E_FillerStep.CENTR_CLOSE_DEBOUNCE) OR (distep_FB_Filler = E_FillerStep.NOZZLES_DOWN_DELAY_CHECK) OR
 	(distep_FB_Filler = E_FillerStep.NOZZLES_DOWN_DELAY))
 THEN
 	IF movePos_Nozzle.state.error THEN
 		movePos_Nozzle.drive.init ();
 		state.err_AxisNozzle:= TRUE;
+		distep_FB_Filler:= E_FillerStep.STOP;
+	ELSIF (NOT center.state.out) THEN
+		movePos_Nozzle.drive.stopMove ();
+		state.err_CentrClose:= TRUE;
 		distep_FB_Filler:= E_FillerStep.STOP;
 	ELSIF (NOT tray.state.inOK) AND (NOT trayInSensor) THEN
 		movePos_Nozzle.drive.stopMove ();
@@ -257,23 +260,23 @@ IF (NOT param.centrON) THEN
 ELSE
 	IF (center.param.timStart = 0) THEN
 		center.fastStart ();
-		distep_AfterPreDown:= E_FillerStep.CENTR_CHECK_CLOSED;
+		distep_FB_Filler:= E_FillerStep.NOZZLES_PRE_DOWN;
 	ELSE
-		distep_AfterPreDown:= E_FillerStep.CENTR_CLOSE_WAIT_OUT;
+		distep_FB_Filler:= E_FillerStep.CENTR_CLOSE_WAIT_OUT;	
 	END_IF
-	distep_FB_Filler:= E_FillerStep.NOZZLES_PRE_DOWN;
 END_IF
 
 (* ################################################# *)
 E_FillerStep.NOZZLES_PRE_DOWN:
-// FIL-05: N1 goes down to NozzlesPos_SafeDown while the centring device closes (off when SafeDown <= Wait)
-IF (param.NozzlesPos_SafeDown > param.NozzlesPos_Wait) AND (tray.state.inOK OR trayInSensor) AND barrierSensor THEN
+// FIL-05: N1 goes down to NozzlesPos_SafeDown while the centring device closes (off when SafeDown <= Wait).
+// Entered only after the centring close command is active (center.state.out).
+IF (param.NozzlesPos_SafeDown > param.NozzlesPos_Wait) AND center.state.out AND (tray.state.inOK OR trayInSensor) AND barrierSensor THEN
 	movePos_Nozzle.param.target:= MIN (param.NozzlesPos_SafeDown, param.NozzlesPos_StartDosing);
 	movePos_Nozzle.param.speed:=  param.NozzlesDownSpeed;
 	movePos_Nozzle.drive.startMove ();
 	xNozzlesPreDown:= TRUE;
 END_IF
-distep_FB_Filler:= distep_AfterPreDown;
+distep_FB_Filler:= E_FillerStep.CENTR_CHECK_CLOSED;
 
 (* ################################################# *)
 E_FillerStep.CENTR_CLOSE_WAIT_OUT:
@@ -281,7 +284,7 @@ center.start ();
 TON_CheckCentrClose(IN:= FALSE, PT:= T#3S, Q=> , ET=> );
 IF center.state.out THEN
 	IF (NOT TON_CheckCentrClose.Q) THEN
-		distep_FB_Filler:= E_FillerStep.CENTR_CHECK_CLOSED;	
+		distep_FB_Filler:= E_FillerStep.NOZZLES_PRE_DOWN;	
 	END_IF
 END_IF
 
