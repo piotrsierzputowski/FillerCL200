@@ -5025,7 +5025,7 @@ High Speed Counter , 200 kHz , 2 Channels Main , HSC Modulo , Free Large , One S
           </List>
           <Null Name="RequiredTasks" />
           <Single Name="NeedsBusCycle" Type="bool">True</Single>
-          <Single Name="BusCycleTask" Type="string"></Single>
+          <Single Name="BusCycleTask" Type="string">Fastest</Single>
           <Single Name="IoApp" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
           <Single Name="IoAppSet" Type="bool">False</Single>
           <Array Name="PositionIds" Type="long">8xAAAAAAAAD0EAAAAAAAAPUQAAAAAAAA</Array>
@@ -5045,7 +5045,7 @@ High Speed Counter , 200 kHz , 2 Channels Main , HSC Modulo , Free Large , One S
           <Single Name="UpdateIOsInStop" Type="bool">False</Single>
           <Single Name="StopResetBehaviourSetting" Type="{f333ad6d-dc68-4baa-a3a3-20be74eb2e18}">KeepCurrentValues</Single>
           <Single Name="StopResetBehaviourUserProgram" Type="string"></Single>
-          <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+          <Single Name="BusCycleTaskGuid" Type="System.Guid">5535dd8c-6df0-45e2-84a5-b65aa43de263</Single>
           <Single Name="PlcAlwaysMapping" Type="bool">False</Single>
           <Single Name="PlCAlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
         </Single>
