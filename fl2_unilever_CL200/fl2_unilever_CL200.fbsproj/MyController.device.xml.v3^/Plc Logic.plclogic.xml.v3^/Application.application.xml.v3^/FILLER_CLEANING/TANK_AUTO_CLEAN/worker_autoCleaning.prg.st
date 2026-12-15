@@ -41,14 +41,12 @@ xMBRun_AutoCleaning				:= wMBRun_Cleaning.5;
 xMBStop_AutoCleaning			:= wMBStop_Cleaning.5;
 
 IF xMBRun_AutoCleaning THEN
-	xMB_NozzlesAutoVenting:= FALSE;
 	xMB_AutoCleaning:= TRUE;
 	xMBRun_AutoCleaning:= FALSE;
 	wMBRun_Cleaning.5 := FALSE;
 END_IF
 
 IF xMBStop_AutoCleaning THEN
-	xMB_NozzlesAutoVenting:= FALSE;
 	xMB_AutoCleaning:= FALSE;
 	xMBStop_AutoCleaning:= FALSE;
 	distep_AutoCleaning:= E_AutoCleaningStep.STOP;

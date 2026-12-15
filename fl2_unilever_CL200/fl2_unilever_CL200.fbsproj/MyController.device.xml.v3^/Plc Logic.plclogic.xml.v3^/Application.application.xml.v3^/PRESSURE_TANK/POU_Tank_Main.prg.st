@@ -93,8 +93,6 @@ worker_autoCleaning ();
 
 worker_tank_oilFlush();
 
-worker_nozzles_venting ();
-
 worker_autoVenting ();
 
 worker_tank_pressure ();

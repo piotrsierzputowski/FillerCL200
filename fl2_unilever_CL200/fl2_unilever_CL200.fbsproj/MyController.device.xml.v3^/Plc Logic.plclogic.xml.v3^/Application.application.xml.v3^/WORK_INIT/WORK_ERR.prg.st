@@ -16,7 +16,7 @@ PROGRAM WORK_ERR
 (*
 	Purpose     : Stops machine operation after an error: clears outputs, active/manual modes, initialization, cleaning and venting flags.
 	Called from : DRV_RESET, DRV_STOP_ALL, FB_Init_Sercos_PLC, MOTIONS_INIT, MOTIONS_MAIN_MFILL, SR_Main, WORK_ALL,
-	              WORK_ALL_TANK, WORK_TANK_AUTO, WORK_TST_DOSING, worker_nozzles_venting, worker_packTagStCtrl
+	              WORK_ALL_TANK, WORK_TANK_AUTO, WORK_TST_DOSING, worker_packTagStCtrl
 *)
 VAR
 END_VAR

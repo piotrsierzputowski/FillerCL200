@@ -21,8 +21,8 @@ PROGRAM AlarmAutoClear
 	              WORK_TST_DOSING, work_ethIP_mc_in, work_ethIP_mc_out, worker_Filler_PackML_U2, worker_MES_Sim,
 	              worker_PML_station_ctrl, worker_PackOS, worker_alrArray, worker_autoVenting, worker_ethip_params,
 	              worker_festo_in, worker_festo_out, worker_filler, worker_flowmeter, worker_machine,
-	              worker_modbusMaster, worker_nozzle_for_clean, worker_nozzles_venting, worker_packTagStCtrl,
-	              worker_positioner_valves, worker_production, worker_safety_hmi, worker_tank_oilFlush
+	              worker_modbusMaster, worker_nozzle_for_clean, worker_packTagStCtrl, worker_positioner_valves,
+	              worker_production, worker_safety_hmi, worker_tank_oilFlush
 *)
 VAR
 END_VAR

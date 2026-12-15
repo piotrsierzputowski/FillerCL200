@@ -15,8 +15,7 @@ __DECLARATION__
 PROGRAM WORK_RST_FIRST
 (*
 	Purpose     : Resets work output, manual init and automatic sequence steps, clears manual mode and stops the buffer tank pump.
-	Called from : DRV_RESET, DRV_STOP_ALL, MOTIONS_INIT, WORK_ALL, WORK_ALL_TANK, WORK_TANK_AUTO, WORK_TST_DOSING,
-	              worker_nozzles_venting
+	Called from : DRV_RESET, DRV_STOP_ALL, MOTIONS_INIT, WORK_ALL, WORK_ALL_TANK, WORK_TANK_AUTO, WORK_TST_DOSING
 *)
 VAR
 END_VAR
