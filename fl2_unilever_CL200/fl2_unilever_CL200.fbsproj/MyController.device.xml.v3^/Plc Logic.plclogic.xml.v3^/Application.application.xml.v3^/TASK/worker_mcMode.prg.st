@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_mcMode
+(*
+	Purpose     : Multicarrier filling handshake sequence: waits for ready-for-filling, starts dosing, waits done, sets product OK and logs starved/blocked time.
+	Called from : worker_drives
+*)
 VAR
 	distep_Work_mcMode	: E_McModeStep:= E_McModeStep.IDLE;
 	jx : INT;

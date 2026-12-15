@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM WORK_ETH_CHG
+(*
+	Purpose     : Publishes filler status, watchdog and push/centring PSE data on Ethernet to capper, MC, PDP and the other filler.
+	Task        : ETH_CHG (cyclic)
+*)
 VAR
 	BLINK_FillerToCapper: BLINK;
 	xWatchdog: BOOL;

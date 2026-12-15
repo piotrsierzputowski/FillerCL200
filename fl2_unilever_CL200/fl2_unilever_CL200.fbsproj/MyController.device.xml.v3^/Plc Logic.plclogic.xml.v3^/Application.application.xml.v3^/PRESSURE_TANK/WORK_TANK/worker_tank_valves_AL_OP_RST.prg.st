@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_tank_valves_AL_OP_RST
+(*
+	Purpose     : Controls main tank inlet valve A and water pump air feed with end-sensor monitoring, raising open/close alarms.
+	Called from : POU_Tank_Main
+*)
 VAR
 	R_TRIG_InletValve1O: R_TRIG;
 	R_TRIG_InletValve1C: R_TRIG;

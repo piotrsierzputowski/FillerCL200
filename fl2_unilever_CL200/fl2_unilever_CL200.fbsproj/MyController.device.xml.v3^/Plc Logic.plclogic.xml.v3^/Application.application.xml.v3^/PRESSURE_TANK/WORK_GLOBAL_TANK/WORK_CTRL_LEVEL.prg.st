@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM WORK_CTRL_LEVEL
+(*
+	Purpose     : Monitors buffer tank high-high level/volume after startup delay; stops the tank, closes valves and raises tank-full alarm.
+	Called from : POU_Tank_Manual
+*)
 VAR
 	TON_WaitForPLCStart: TON;
 	g_b_Flag_CTRL: BOOL:= FALSE;

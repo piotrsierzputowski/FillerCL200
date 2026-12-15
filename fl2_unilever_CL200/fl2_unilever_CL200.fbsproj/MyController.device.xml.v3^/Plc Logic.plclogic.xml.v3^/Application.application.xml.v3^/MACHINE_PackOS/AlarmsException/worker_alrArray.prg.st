@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_alrArray
+(*
+	Purpose     : Fills the alarm array with filler and buffer tank alarm texts and sets active flags from Modbus error words.
+	Called from : worker_PackOS
+*)
 VAR
 	inx : INT;
 END_VAR

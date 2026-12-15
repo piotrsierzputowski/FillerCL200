@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM WORK_PUMP
+(*
+	Purpose     : Handles HMI commands to run, pause or stop buffer tank refilling (product pump).
+	Called from : POU_Main
+*)
 VAR
 	g_b_Flag_MediumLevelOK: BOOL;
 

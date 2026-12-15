@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_flowmeter
+(*
+	Purpose     : Handles per-nozzle flowmeter dosing: nozzle open/close, counter reset, correction, parameters, manual mode, errors and statistics.
+	Task        : Fastest (cyclic)
+*)
 VAR
 	R_TRIG_StartDosing: R_TRIG;
 	

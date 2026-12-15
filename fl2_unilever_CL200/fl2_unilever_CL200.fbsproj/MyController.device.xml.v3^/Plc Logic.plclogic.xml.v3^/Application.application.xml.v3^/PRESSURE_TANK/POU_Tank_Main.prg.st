@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM POU_Tank_Main
+(*
+	Purpose     : Main buffer tank program: HH level alarm, product feeding output and calls of all tank valve, cleaning and venting workers.
+	Called from : POU_Main
+*)
 VAR
 	distep_FeedingTank: DINT := 0;
 	distep_FeedingTank1: DINT := 0;

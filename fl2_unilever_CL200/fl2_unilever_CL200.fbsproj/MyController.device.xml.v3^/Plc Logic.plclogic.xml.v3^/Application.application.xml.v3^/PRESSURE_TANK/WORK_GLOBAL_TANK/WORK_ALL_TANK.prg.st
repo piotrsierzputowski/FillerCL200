@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM WORK_ALL_TANK
+(*
+	Purpose     : Tank supervisor sequence: switches all tank valves off when tank run/manual mode ends or a fault occurs.
+	Called from : POU_Tank_Manual
+*)
 VAR
 	distep_WorkPumpTest: DINT:= 0;
 	a1: BOOL;

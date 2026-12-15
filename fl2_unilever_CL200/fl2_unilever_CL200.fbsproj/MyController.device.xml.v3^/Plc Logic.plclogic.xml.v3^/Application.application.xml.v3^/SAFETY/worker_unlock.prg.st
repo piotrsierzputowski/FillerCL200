@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_unlock
+(*
+	Purpose     : Copies line PackML states and controls the filler door lock based on e-stop, reset and PackML states.
+	Called from : worker_machine
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

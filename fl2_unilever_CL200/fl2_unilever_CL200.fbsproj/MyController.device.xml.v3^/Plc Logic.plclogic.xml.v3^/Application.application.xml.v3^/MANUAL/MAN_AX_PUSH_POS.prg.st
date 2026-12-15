@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MAN_AX_PUSH_POS
+(*
+	Purpose     : Manually moves the push servo P1 between wait and filling positions on HMI command, after lifting nozzles to safety.
+	Called from : MAN_WORK
+*)
 VAR
 	distep_ManMovePush 	: DINT:= 0;
 	iCntMoveP1:  INT;

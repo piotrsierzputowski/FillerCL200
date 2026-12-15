@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_PARAM_MFill
+(*
+	Purpose     : Converts HMI Modbus filler parameter words into option bits, nozzle positions/speeds/ramps, push servo ramps and timing values.
+	Called from : POU_Slow
+*)
 VAR
 	g_REAL_TrnPackSpeed: REAL;
 

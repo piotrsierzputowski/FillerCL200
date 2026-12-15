@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_StateTank
+(*
+	Purpose     : Scales buffer tank pressure, temperature and analog level for HMI, raises over-temperature alarm and publishes level-switch states.
+	Called from : POU_Tank_Slow
+*)
 VAR
 	g_W_Act_TankLevelNoScaling: WORD;
 	rActTemp: REAL;

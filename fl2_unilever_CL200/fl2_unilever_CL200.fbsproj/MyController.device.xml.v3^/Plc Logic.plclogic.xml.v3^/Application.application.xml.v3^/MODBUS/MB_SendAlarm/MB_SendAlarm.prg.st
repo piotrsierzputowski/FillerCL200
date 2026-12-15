@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_SendAlarm
+(*
+	Purpose     : Builds the active alarm array and sends alarm texts over TCP to the HMI and PDP panels.
+	Called from : POU_Slow
+*)
 VAR_INPUT
 	enable			: BOOL;
 END_VAR

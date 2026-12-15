@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTIONS_DRIVES
+(*
+	Purpose     : Parameterises and runs the nozzle lift axis, push axis P1 and nozzle management blocks, raising axis alarms.
+	Called from : MOTIONS_MAIN
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

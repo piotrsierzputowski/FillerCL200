@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_cip_param
+(*
+	Purpose     : Copies HMI cleaning settings (emptying, sprayball, nozzle cleaning, blowing times) into cleaning parameters.
+	Called from : worker_PML_station_ctrl
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

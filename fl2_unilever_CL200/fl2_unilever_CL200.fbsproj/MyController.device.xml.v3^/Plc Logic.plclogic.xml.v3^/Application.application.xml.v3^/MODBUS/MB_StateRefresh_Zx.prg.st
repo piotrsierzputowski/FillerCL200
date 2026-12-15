@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_StateRefresh_Zx
+(*
+	Purpose     : Packs machine zone status bits (run, init, doors, ready, queues, air) into Modbus status words 40501+ for the HMI.
+	Called from : POU_Slow
+*)
 VAR
 	Refr_001: BIT_AS_WORD;
 	Refr_010: BIT_AS_WORD;

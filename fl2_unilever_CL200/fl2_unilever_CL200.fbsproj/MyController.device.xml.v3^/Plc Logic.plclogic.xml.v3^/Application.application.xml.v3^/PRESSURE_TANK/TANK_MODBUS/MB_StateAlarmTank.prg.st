@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_StateAlarmTank
+(*
+	Purpose     : Packs buffer tank alarm flags into Modbus alarm words 403003 onward for the HMI.
+	Called from : POU_Tank_Slow
+*)
 VAR
 	Refr_03: BIT_AS_WORD;
 	Refr_04: BIT_AS_WORD;

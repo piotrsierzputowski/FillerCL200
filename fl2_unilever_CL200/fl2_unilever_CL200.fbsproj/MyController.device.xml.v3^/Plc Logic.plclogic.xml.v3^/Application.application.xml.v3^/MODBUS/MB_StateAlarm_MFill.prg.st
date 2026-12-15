@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_StateAlarm_MFill
+(*
+	Purpose     : Packs filler alarm flags into Modbus alarm words 41003-41012 for the HMI.
+	Called from : POU_Slow
+*)
 VAR
 	Refr_1003: BIT_AS_WORD;
 	Refr_1004: BIT_AS_WORD;

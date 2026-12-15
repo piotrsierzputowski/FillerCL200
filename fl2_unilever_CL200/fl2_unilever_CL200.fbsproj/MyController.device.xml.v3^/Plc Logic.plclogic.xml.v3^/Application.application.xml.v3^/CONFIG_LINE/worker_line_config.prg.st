@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_line_config
+(*
+	Purpose     : Sets line configuration: simulation flags, IP addresses of line PLCs/HMI, valve modes, motor names and CPX settings.
+	Called from : worker_machine
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

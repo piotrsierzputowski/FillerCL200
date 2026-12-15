@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_safety_hmi
+(*
+	Purpose     : Builds e-stop, door and traplock status words and popup sequence for the HMI after safety events.
+	Called from : worker_machine
+*)
 VAR
 	distep_hmiSafetyStat: DINT := 0;
 	TON_WaitForSafety: TON;

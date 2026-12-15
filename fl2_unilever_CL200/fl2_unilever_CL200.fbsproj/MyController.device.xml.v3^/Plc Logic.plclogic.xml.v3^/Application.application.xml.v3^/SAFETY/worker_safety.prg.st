@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_safety
+(*
+	Purpose     : Decodes PDP safety status (E-stops, main air valves, unlock keys, traplocks) and drives ES12-ES14 reset/unlock key lamps.
+	Called from : worker_machine
+*)
 VAR
 	wEstopStatus1		: WORD;
 	wEstopStatus2		: WORD;

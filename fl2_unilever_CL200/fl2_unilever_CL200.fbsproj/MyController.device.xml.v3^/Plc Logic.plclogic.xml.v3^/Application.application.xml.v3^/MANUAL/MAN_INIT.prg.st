@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MAN_INIT
+(*
+	Purpose     : Runs the machine initialization sequence: resets axes, homes nozzle N1 and push P1 axes, homes centring PSE, positions Burkert valves.
+	Called from : POU_Main
+*)
 VAR
 	TON_WaitForRynWys: TON;
 	

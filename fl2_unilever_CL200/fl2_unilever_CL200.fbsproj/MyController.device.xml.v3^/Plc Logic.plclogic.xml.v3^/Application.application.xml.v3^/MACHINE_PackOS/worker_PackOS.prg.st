@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_PackOS
+(*
+	Purpose     : Fills PackOS machine descriptor and PackTags (counters, speed, state, interlocks, alarms) for the filler.
+	Called from : POU_Medium
+*)
 VAR
 
 	xInitPackOS	: BOOL;

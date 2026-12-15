@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_REFRESH
+(*
+	Purpose     : Decodes HMI Modbus command/acknowledge bits and computes filler hold-up, door and production status flags.
+	Called from : POU_Slow
+*)
 VAR
 	R_TRIG_1: R_TRIG;
 	R_TRIG_2: R_TRIG;

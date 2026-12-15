@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_production
+(*
+	Purpose     : Manages production start and pigging end-of-batch: monitors pig request, tank level vs pig level and raises completing request.
+	Called from : POU_Main
+*)
 VAR
 	R_TRIG_StartProduction			: R_TRIG;
 	distep_CheckStartProduction		: DINT:= 0;

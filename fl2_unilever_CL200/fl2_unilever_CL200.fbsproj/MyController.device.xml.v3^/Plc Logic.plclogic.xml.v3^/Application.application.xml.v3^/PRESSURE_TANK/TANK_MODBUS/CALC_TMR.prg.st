@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM CALC_TMR
+(*
+	Purpose     : Converts HMI h/min/s parameters into TIME values for buffer tank air-pressure feeding and tank phase step timers.
+	Called from : POU_Tank_Slow
+*)
 VAR
 	g_DINT_MaxTimeWork_AirpressureFeedingWaterpump_AL25AP02: DINT;
 	g_DINT_MaxTimeWork_AirpressureFeedingBuffertank_AL25AA06: DINT;

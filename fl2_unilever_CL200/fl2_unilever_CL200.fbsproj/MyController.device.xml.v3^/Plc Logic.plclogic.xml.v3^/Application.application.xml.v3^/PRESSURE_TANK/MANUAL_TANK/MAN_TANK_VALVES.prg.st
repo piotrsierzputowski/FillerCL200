@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MAN_TANK_VALVES
+(*
+	Purpose     : Opens/closes buffer tank valves (inlet A, manifold N/O, spray ball I/H, drain D/F, etc.) from HMI manual commands and reports states.
+	Called from : POU_Tank_Manual
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

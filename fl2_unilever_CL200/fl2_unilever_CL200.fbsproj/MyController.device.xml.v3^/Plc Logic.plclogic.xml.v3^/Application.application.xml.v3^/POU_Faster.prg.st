@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM POU_Faster
+(*
+	Purpose     : Fast task body: updates the pax cycle count and calls the filler and nozzle-cleaning workers.
+	Task        : Faster (cyclic)
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

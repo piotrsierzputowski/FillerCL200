@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM ALR_CLR_FILL
+(*
+	Purpose     : Clears individual filler alarm flags and their bits when the HMI writes the corresponding alarm-clear request words.
+	Called from : ALARMS
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

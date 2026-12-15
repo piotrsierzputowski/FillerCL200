@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION CHECK_POSITION : BOOL
+(*
+	Purpose     : Checks whether an axis actual position is within a margin of the target, handling rotary axis wrap-around.
+	Called from : FB_NOZZLE_POS_CLEAN, WORK_ALL, worker_nozzle_for_clean
+	Returns     : BOOL
+	Inputs      : g_R_Act_POS, g_R_Target_POS, rMargin_POS, g_b_Type
+*)
 VAR_INPUT
 	g_R_Act_POS: REAL;
 	g_R_Target_POS: REAL;

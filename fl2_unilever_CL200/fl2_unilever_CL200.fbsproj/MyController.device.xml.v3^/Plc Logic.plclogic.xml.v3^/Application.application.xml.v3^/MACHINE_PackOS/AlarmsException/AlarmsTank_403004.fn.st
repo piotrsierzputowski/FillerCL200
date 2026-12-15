@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION AlarmsTank_403004 : alrData
+(*
+	Purpose     : Maps bits of Modbus alarm word 403004 to pressure-tank alarm texts and IDs 216-231 (mostly placeholders, bit 7 rinse valve Y).
+	Called from : worker_PackOS
+	Returns     : alrData
+	Inputs      : wExceptionCode
+*)
 VAR_INPUT
 	wExceptionCode	: WORD;
 END_VAR

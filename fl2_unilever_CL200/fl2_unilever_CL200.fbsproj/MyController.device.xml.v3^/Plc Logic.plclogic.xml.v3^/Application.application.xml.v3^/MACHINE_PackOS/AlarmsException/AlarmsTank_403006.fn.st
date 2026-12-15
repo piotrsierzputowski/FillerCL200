@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION AlarmsTank_403006 : alrData
+(*
+	Purpose     : Maps bits of buffer tank alarm word 403006 to PackML exception text and ID (inlet, drain, manifold, sprayball valve errors).
+	Called from : worker_PackOS
+	Returns     : alrData
+	Inputs      : wExceptionCode
+*)
 VAR_INPUT
 	wExceptionCode	: WORD;
 END_VAR

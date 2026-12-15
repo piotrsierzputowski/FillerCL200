@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_positioner_valves
+(*
+	Purpose     : Controls Burkert nozzle positioner valves: setpoints, close-all on safety loss, positions and error mapping.
+	Called from : MAN_INIT, POU_Tank_Main
+*)
 VAR
 	xAllBurkertPosOk		: BOOL;
 	

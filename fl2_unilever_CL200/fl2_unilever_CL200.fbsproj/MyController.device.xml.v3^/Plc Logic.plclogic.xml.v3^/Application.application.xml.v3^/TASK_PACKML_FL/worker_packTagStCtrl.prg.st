@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_packTagStCtrl
+(*
+	Purpose     : Coordinates line-wide reset/start/stop/abort/finish production commands across PackML stations via pack tags.
+	Called from : worker_Filler_PackML_U2
+*)
 VAR
 	xResetFromAborted : BOOL;
 	packTag : PACKTAG_STATION_STRUCT;

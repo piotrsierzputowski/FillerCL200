@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_autoCleaning
+(*
+	Purpose     : Runs the automatic CIP cleaning sequence of buffer tank and nozzles on HMI command, with CIP handshake signals.
+	Called from : POU_Tank_Main
+*)
 VAR
 	distep_AutoCleaning			: E_AutoCleaningStep:= E_AutoCleaningStep.IDLE;	
 	TON_NozzleOpenDelay			: TON;

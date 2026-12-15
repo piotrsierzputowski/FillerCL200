@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_PRG
+(*
+	Purpose     : Computes power-on, door, run and stop status bits for the HMI Modbus interface from E-stop, guard and machine states.
+	Called from : POU_Slow
+*)
 VAR
 	TON_PwrON: TON;
 	

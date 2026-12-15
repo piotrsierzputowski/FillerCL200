@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM CALC_TIME_TO_END
+(*
+	Purpose     : Measures elapsed cycle time with a timer and returns the remaining time to the end of the set cycle time (clamped at zero).
+	Called from : WORK_TANK_AUTO
+*)
 VAR
 	g_REAL_CycleTimeInit: REAL;
 	g_REAL_ActCycleTime: REAL;

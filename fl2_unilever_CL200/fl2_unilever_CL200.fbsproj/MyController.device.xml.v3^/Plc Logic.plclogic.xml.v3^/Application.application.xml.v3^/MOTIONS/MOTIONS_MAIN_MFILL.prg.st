@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTIONS_MAIN_MFILL
+(*
+	Purpose     : Handles nozzle axis N1 power, reset, stop and motion function blocks and drive current/torque monitoring.
+	Called from : MOTIONS_MAIN
+*)
 VAR
 
 	

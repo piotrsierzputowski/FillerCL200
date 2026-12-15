@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MAN_TANK_CLEAN
+(*
+	Purpose     : Manual buffer tank product feeding sequence: relieves pressure, opens inlet or cleaning valve, stops at target volume or overpressure.
+	Called from : POU_Tank_Main
+*)
 VAR
 	
 	distep_ManTank_ProductFeeding: DINT:= 0;

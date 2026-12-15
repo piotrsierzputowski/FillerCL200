@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM ALR_CLR_TANK
+(*
+	Purpose     : Clears individual buffer tank alarm flags (valves, nozzles, sensors, E-stop) on HMI per-bit clear requests and resets the request bits.
+	Called from : ALARMS_TANK
+*)
 VAR
 	RTEMP1: WORD;
 	RTEMP1a: WORD;

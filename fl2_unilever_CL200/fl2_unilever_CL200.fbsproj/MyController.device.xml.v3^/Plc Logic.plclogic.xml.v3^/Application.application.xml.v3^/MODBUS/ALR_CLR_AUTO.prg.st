@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM ALR_CLR_AUTO
+(*
+	Purpose     : Clears all filler alarm flags and Modbus error words on HMI clear-error request or reset key edge.
+	Called from : ALARMS
+*)
 VAR
 	a_Z2: INT;
 	a_MFill: INT;

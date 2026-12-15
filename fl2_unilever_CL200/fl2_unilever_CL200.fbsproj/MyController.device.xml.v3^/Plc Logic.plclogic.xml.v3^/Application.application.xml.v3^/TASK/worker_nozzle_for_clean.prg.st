@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_nozzle_for_clean
+(*
+	Purpose     : Controls nozzle sealing clean valve and nozzle cleaning position block, mapping nozzle cleaning alarms.
+	Called from : POU_Faster
+*)
 VAR
 	TOF_NozzleSealingCleanValve	: TOF;
 END_VAR

@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_cip_ds
+(*
+	Purpose     : Controls the external product/CIP pump output from tank feeding demand, CIP cleaning and oil flush states.
+	Called from : POU_Main
+*)
 VAR
 	xCIPCleaningState: BOOL;
 END_VAR

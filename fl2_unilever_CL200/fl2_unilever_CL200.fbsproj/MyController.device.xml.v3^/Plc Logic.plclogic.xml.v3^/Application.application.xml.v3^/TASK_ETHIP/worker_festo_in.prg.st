@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_festo_in
+(*
+	Purpose     : Maps Festo CPX inputs to centring, drip tray, nozzle presence/barrier and tank/manifold valve open/close sensors (bypass if Festo disabled).
+	Called from : worker_festo_io
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

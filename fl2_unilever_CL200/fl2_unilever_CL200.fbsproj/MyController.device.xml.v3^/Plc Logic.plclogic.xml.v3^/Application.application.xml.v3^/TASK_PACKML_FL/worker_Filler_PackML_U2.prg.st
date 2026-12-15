@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_Filler_PackML_U2
+(*
+	Purpose     : Runs the filler PackML state machine: config, mode selection, station control and full/simple state control with FL2 state merge.
+	Called from : POU_Main
+*)
 VAR
 	R_TRIG_UnitModeChangeRequest : R_TRIG;
 	R_TRIG_CmdChangeRequest : R_TRIG;	

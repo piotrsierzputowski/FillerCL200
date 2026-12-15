@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTIONS_MAIN_P1
+(*
+	Purpose     : Controls centring device axis P1 (reset, stop, move, home, set position) and flags nozzle cleaning/filling positions.
+	Called from : MOTIONS_MAIN
+*)
 VAR
 	TON_RST_P1		: TON;
 	TON_STOP_P1		: TON;

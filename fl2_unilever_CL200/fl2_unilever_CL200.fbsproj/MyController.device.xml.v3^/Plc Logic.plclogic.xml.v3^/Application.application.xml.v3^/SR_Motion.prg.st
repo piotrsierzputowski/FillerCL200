@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM SR_Motion
+(*
+	Purpose     : Copies rotator current/torque limits and actuals, maps physical or E3D emulated I/O, then calls the main motion program.
+	Called from : SR_Main
+*)
 VAR
 	
 	iActTrq: INT;

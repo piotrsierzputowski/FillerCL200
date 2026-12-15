@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM ALR_SET
+(*
+	Purpose     : Latches pending error words into Modbus alarm registers wMBErr0-3 and sets the global fault flag.
+	Called from : ALARMS
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

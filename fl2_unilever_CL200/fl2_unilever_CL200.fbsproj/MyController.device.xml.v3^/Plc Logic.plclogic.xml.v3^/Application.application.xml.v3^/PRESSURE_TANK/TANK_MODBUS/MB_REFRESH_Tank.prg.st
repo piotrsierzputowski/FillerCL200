@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_REFRESH_Tank
+(*
+	Purpose     : Handles buffer tank HMI commands (start/stop, counters, pump max time), pressure control valve setpoint source and tank status words to HMI/FL.
+	Called from : POU_Tank_Slow
+*)
 VAR
 	R_TRIG_StartKeyPress: R_TRIG;
 	g_DINT_CycleTime_StepN_Act: DINT;

@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM POU_Fast
+(*
+	Purpose     : Fast-task entry point; calls the filler-to-MC (multicarrier) interface worker.
+	Task        : Fast (cyclic)
+*)
 VAR
 	BlinkEchange: BLINK;
 

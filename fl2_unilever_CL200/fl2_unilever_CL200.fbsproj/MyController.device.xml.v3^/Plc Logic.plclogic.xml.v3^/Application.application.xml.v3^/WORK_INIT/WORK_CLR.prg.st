@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM WORK_CLR
+(*
+	Purpose     : Resets filler work outputs and active/manual state, stops the inlet valve and clears initialisation.
+	Called from : MOTIONS_INIT, WORK_TANK_AUTO, worker_nozzles_venting
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

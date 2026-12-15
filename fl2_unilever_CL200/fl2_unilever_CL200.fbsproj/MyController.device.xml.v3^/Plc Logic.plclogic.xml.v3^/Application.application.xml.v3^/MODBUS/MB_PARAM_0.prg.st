@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_PARAM_0
+(*
+	Purpose     : Empty placeholder; no logic.
+	Called from : POU_Slow
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

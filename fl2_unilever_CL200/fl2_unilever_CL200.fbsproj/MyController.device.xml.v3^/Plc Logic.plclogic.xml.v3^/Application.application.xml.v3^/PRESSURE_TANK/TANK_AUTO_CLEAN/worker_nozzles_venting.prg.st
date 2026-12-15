@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_nozzles_venting
+(*
+	Purpose     : Runs nozzle auto-venting: moves nozzles to cleaning position, triggers nozzle auto-clean, then returns and resets cleaning valves.
+	Called from : POU_Tank_Main
+*)
 VAR
 	distep_AutoVenting			: DINT:= 0;	
 END_VAR

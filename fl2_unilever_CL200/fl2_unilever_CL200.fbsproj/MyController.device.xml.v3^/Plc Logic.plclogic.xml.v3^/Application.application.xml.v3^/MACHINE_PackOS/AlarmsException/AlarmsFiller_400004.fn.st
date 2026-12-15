@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION AlarmsFiller_400004 : alrData
+(*
+	Purpose     : Maps bits of filler alarm word 400004 to PackML exception text and ID (alarms 16-31, e.g. tank overflow, centring).
+	Called from : worker_PackOS
+	Returns     : alrData
+	Inputs      : wExceptionCode
+*)
 VAR_INPUT
 	wExceptionCode	: WORD;
 END_VAR

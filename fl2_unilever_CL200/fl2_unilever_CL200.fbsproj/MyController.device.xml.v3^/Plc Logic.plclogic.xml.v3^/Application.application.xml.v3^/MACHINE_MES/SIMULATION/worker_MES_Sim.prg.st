@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_MES_Sim
+(*
+	Purpose     : Simulates MES/process communication signals (tank level, speed, pigging, product ready, CIP destinations and valve settings).
+	Called from : POU_Medium, worker_line_config
+*)
 VAR
 	stepStage :INT;
 	TON_SimCleaning :TON;

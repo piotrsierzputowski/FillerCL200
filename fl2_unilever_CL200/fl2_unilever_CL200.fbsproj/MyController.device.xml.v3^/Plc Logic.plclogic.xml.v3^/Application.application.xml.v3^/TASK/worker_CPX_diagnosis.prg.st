@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_CPX_diagnosis
+(*
+	Purpose     : Runs Modbus diagnostics of the three Festo CPX valve terminals and raises CPX communication alarms.
+	Called from : POU_Slow
+*)
 VAR
 	IP_Address		: TCP_ADDR;
 	IP_Add			: ARRAY [0..3] OF BYTE;

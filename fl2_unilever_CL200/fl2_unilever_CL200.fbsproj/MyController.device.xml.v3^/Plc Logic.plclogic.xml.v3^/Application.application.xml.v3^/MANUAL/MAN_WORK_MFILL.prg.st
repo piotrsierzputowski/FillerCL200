@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MAN_WORK_MFILL
+(*
+	Purpose     : Handles filler manual mode: exit cleanup, dosing test, separators, drip tray, centring, inlet valve, cleaning, venting, conveyor.
+	Called from : MAN_WORK
+*)
 VAR
 	g_b_Flag_EN_MAN_WORKS: BOOL;
 	g_b_DripTrayMove_EN: BOOL;

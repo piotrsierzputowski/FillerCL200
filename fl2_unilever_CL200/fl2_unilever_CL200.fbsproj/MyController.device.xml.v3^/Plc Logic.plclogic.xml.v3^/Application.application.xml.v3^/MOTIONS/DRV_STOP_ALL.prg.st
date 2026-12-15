@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM DRV_STOP_ALL
+(*
+	Purpose     : Step sequence that stops nozzle drive N1, resets N1/P1 drives if not at standstill, and reports DONE/ERR.
+	Called from : MOTIONS_MAIN
+*)
 VAR
 END_VAR
 VAR_INPUT

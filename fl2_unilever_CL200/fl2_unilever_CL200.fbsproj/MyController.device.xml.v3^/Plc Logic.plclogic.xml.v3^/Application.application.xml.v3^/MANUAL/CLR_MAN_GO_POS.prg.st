@@ -13,6 +13,15 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM CLR_MAN_GO_POS
+(*
+	Purpose     : Resets all HMI manual positioning commands for centring device, nozzle axis and push axis, and clears related Modbus run/stop bits.
+	Called from : FB_ACTUATOR, FB_POS_VALVE, MAN_AX_NOZZLES, MAN_AX_PUSH_POS, MAN_INIT, MAN_TEST_FILLER,
+	              MAN_WORK_MFILL, MB_REFRESH_Tank, MB_SendAlarm, MB_StateTank, MOTIONS_DRIVES, MOTIONS_INIT, WORK_ALL,
+	              WORK_ALL_TANK, WORK_TANK_AUTO, WORK_TST_DOSING, worker_MES_Sim, worker_PML_station_ctrl,
+	              worker_PackOS, worker_autoVenting, worker_flowmeter, worker_mc_filler, worker_nozzle_for_clean,
+	              worker_nozzles_venting, worker_packTagStCtrl, worker_positioner_valves, worker_tank_emptying,
+	              worker_tank_oilFlush
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

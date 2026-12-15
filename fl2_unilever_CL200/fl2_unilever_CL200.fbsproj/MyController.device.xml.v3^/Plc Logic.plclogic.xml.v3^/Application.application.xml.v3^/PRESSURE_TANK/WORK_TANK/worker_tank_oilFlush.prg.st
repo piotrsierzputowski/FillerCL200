@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_tank_oilFlush
+(*
+	Purpose     : Sequences the oil flush: nozzle cleaning position, blowing, oil flushing with CIP and return, with abort on alarm.
+	Called from : POU_Tank_Main
+*)
 VAR
 	distep_oilFlushing	: DINT:= 0;
 	stoptankDelay					: TON;

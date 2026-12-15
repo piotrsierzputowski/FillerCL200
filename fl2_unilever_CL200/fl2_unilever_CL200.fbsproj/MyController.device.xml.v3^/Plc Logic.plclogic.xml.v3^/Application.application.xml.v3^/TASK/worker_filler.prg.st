@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_filler
+(*
+	Purpose     : Calculates filler performance and cycle time, counts filled products and updates production counters.
+	Called from : POU_Faster
+*)
 VAR
 	TON_SpillwayDown				: TON;
 	

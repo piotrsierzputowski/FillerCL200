@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM WORK_TST_DOSING
+(*
+	Purpose     : Runs a dosing test cycle from HMI, optionally with buffer tank pump, and sets dosing, no-liquid and drip tray errors on failure.
+	Called from : WORK_ALL
+*)
 VAR
 	TON_WaitForEZ_IN_ON: TON;
 	TON_WaitForFlowMeterSTART: TON;

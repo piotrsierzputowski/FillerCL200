@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM POU_Tank_Slow
+(*
+	Purpose     : Slow task for the pressure tank: calls tank Modbus parameter, refresh, state/alarm programs, tank alarms and timers.
+	Called from : POU_Slow
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

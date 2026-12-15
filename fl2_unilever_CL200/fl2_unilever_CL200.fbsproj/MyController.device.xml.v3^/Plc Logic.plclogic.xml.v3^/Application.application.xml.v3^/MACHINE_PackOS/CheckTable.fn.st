@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION CheckTable : BOOL
+(*
+	Purpose     : Returns TRUE if any entry of the PackML material interlock table is FALSE.
+	Called from : simModePackML, worker_PackOS
+	Returns     : BOOL
+	Inputs      : Table
+*)
 VAR_INPUT
 	Table : ARRAY[0..MAX_INTERLOCK_NUM_1] OF BOOL;
 END_VAR

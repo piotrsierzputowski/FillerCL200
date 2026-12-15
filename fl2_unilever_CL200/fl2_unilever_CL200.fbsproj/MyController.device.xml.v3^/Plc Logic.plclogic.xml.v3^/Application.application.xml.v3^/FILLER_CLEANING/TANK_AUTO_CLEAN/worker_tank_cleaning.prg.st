@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_tank_cleaning
+(*
+	Purpose     : Starts/stops automatic pressure tank cleaning from HMI and sequences the tank cleaning FB with abort on e-stop or alarm.
+	Called from : POU_Tank_Main
+*)
 VAR
 	distep_TankAutoCleaning			: E_TankCleaningWorkerStep:= E_TankCleaningWorkerStep.IDLE;
 	

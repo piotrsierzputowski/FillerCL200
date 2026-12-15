@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION AlarmsFiller_400005 : alrData
+(*
+	Purpose     : Maps bits of filler alarm word 400005 (vacuum pumps, CPX, rotator, PSE centring) to PackOS alarm text and ID.
+	Called from : worker_PackOS
+	Returns     : alrData
+	Inputs      : wExceptionCode
+*)
 VAR_INPUT
 	wExceptionCode	: WORD;
 END_VAR

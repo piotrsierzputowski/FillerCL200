@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_blowing
+(*
+	Purpose     : Runs the nozzle blowing auto-clean sequence: moves nozzles to cleaning position, blows, closes sealing valve and moves back.
+	Called from : POU_Tank_Main
+*)
 VAR
 	distep_NozzleBlowing		: E_BlowingWorkerStep:= E_BlowingWorkerStep.IDLE;
 END_VAR

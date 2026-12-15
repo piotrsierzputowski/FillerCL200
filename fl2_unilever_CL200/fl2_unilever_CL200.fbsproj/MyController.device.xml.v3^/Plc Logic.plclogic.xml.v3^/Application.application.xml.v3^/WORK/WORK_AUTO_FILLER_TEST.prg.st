@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM WORK_AUTO_FILLER_TEST
+(*
+	Purpose     : Runs a single test cycle of the filler module from HMI when the machine is initialized and not in automatic production.
+	Called from : WORK_ALL
+*)
 VAR
 	distep_WorkAutoFillerTest: DINT:= 0;
 END_VAR

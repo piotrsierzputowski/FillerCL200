@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_flow_mfill
+(*
+	Purpose     : Evaluates filler infeed queue, outfeed overflow and external device running signals with on/off delay filters.
+	Called from : worker_drives
+*)
 VAR
 	xQueCondition: BOOL;
 	g_b_InA_CARTONER_RUN: BOOL;

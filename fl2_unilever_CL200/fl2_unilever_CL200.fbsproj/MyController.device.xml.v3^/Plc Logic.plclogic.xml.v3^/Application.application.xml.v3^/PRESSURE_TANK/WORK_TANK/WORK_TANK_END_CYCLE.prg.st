@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM WORK_TANK_END_CYCLE
+(*
+	Purpose     : Handles tank end-of-batch mode: detects minimum tank volume, counts remaining dosing cycles and stops production.
+	Called from : POU_Tank_Main
+*)
 VAR
 	R_TRIG_MinLevel: R_TRIG;
 	

@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION AlarmsTank_403005 : alrData
+(*
+	Purpose     : Maps tank alarm word 403005 bits to alarm text and ID for open/close errors of tank valves F, T, O, P, R, S, J1 and A.
+	Called from : worker_PackOS
+	Returns     : alrData
+	Inputs      : wExceptionCode
+*)
 VAR_INPUT
 	wExceptionCode	: WORD;
 END_VAR

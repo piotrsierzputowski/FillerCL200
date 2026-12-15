@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_festo_io
+(*
+	Purpose     : Calls Festo CPX input/output mapping and counts CPX EtherNet/IP status faults.
+	Called from : worker_flowmeter
+*)
 VAR
 	RTRIG_cpx : R_TRIG;
 	

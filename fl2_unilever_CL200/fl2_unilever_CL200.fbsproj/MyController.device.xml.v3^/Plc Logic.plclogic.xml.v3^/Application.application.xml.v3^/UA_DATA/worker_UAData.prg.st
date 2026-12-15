@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_UAData
+(*
+	Purpose     : Publishes filler identity, project version and heartbeat counter/bit for OPC UA.
+	Called from : POU_Slow
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_ethip_params
+(*
+	Purpose     : Writes configuration and tuning parameters to Burkert nozzle positioner valves of FL1/FL2 over EtherNet/IP.
+	Called from : POU_Tank_Main
+*)
 VAR
 	NumberOfValves	: INT := 32;
 	IPArr			: ARRAY [1..4] OF BYTE;
