@@ -118,7 +118,7 @@ Refr_009(
 	B08:= xMB_Valve_Suction, 
 	B09:= xMB_Valve_Delivery, 
 	B10:= xMB_MZ_CylHead, 
-	B11:= xMB_RESET_NAP, 
+	B11:= xMB_RESET_DRIVES, 
 	B12:= xMB_SepSens_ON, 
 	B13:= xMB_MainValve1, 
 	B14:= xMB_Nozzle_Pos_Mid1, 
