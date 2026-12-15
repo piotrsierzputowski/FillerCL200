@@ -81,6 +81,7 @@ wMB_NozzleDosingTriggerPos		AT %MW128 : WORD;		(* FIL-06: N1 position during low
 (* ###################################################################### *)
 (* DV1 *)	
 wMB_HoldOilFlushTime				AT %MW129 : WORD;
+wMB_NozzleReleaseCarrierPos		AT %MW130 : WORD;		(* FIL-08: N1 position going up above which the carrier may be released, 0 = off (release at Wait) *)
 
 
 (* ###################################################################### *)
