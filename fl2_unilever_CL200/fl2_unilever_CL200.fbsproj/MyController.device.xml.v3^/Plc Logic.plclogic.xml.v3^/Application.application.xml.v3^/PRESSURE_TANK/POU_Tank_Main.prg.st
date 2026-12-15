@@ -54,7 +54,7 @@ END_IF
 
 
 (* ###################################################################################################################### *)
-(* Zadanie produktu z FB_TANK_VOLUME z 1 s opoznieniem wylaczenia *)
+(* Product request from FB_TANK_VOLUME with 1 s switch-off delay *)
 TOF_ProductFeeding(IN:= machine.tankVolume.state.outProductFeeding, PT:= T#1S);
 xOut_ProductFeedingBuffertank:= TOF_ProductFeeding.Q;
 (* ###################################################################################################################### *)

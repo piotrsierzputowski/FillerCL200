@@ -17,18 +17,18 @@ xMBParam_WorkWithoutMES : BOOL;
 
 (* ############################################### *)
 wMBPar_Filler		AT		%MW99:		WORD;	// 40100: filler, nozzle, tray, cycle, pump, dosing, leak options
-xMBPar_FillerON				: BOOL;		(* Nalewarka ON/OFF *)
-xMBPar_NozzleMode			: BOOL;		(* Tryb pracy wylewek - ruchome / nie ruchome *)
-xMBPar_TrayMode				: BOOL;		(* Tryb pracy rynienki - bez  chowania / z chowaniem *)
-xMBPar_ExtStart_EN			: BOOL;		(* Start zewnetrzny aktywny/ nie aktywny *)
-xMBPar_CycleMode			: BOOL;		(* Sterowanie cyklem  -  Przycisk / AUTO *)
+xMBPar_FillerON				: BOOL;		(* Filler ON/OFF *)
+xMBPar_NozzleMode			: BOOL;		(* Nozzle mode - moving / fixed *)
+xMBPar_TrayMode				: BOOL;		(* Drip tray mode - without retracting / with retracting *)
+xMBPar_ExtStart_EN			: BOOL;		(* External start active / not active *)
+xMBPar_CycleMode			: BOOL;		(* Cycle control  -  button / AUTO *)
 
-xMBPar_Pump					: BOOL;		(* Sterowanie pompa - normal/  takt *)
-xMBPar_CloseNozzles				: BOOL;		(* Sterowanie grzybkami wylewek -  zamk/ otwarte po zadozowaniu *)
-xMBPar_PumpInit				: BOOL;		(* Inicjalizacja pompy   odpowietrzanie / zadozowanie *)
+xMBPar_Pump					: BOOL;		(* Pump control - normal / cycle *)
+xMBPar_CloseNozzles				: BOOL;		(* Nozzle shut-off control -  closed / open after dosing *)
+xMBPar_PumpInit				: BOOL;		(* Pump initialisation   venting / dosing *)
 
-xMBParam_NozzleSynchro		: BOOL;	(* Synchronizacja wylewek z plynem *)	
-xMBPar_DosingON				: BOOL;	(* Dozowanie ON/OFF *)
+xMBParam_NozzleSynchro		: BOOL;	(* Nozzle synchronisation with liquid *)	
+xMBPar_DosingON				: BOOL;	(* Dosing ON/OFF *)
 xMBPar_LeakErrON			: BOOL;
 xMBPar_LeakDetection		: BOOL;
 
@@ -36,8 +36,8 @@ xMBPar_LeakDetection		: BOOL;
 
 (* ###################################################################### *)
 
-wMB_TimeCheckPackageIn			AT	%MW100:	WORD;		(*Czas sprawdzania opakowania*)
-wMB_TimeCheckPackageFCIn		AT	%MW101:	WORD;		(*Czas sprawdzania opakowania - pierwszy cykl*)
+wMB_TimeCheckPackageIn			AT	%MW100:	WORD;		(*Package check time*)
+wMB_TimeCheckPackageFCIn		AT	%MW101:	WORD;		(*Package check time - first cycle*)
 wMB_StartOutSeparator			AT	%MW102:	WORD;
 wMB_TimeNoPackageOutSep			AT	%MW103:	WORD;
 wMB_CountPackageOut				AT	%MW104:	WORD;
@@ -88,7 +88,7 @@ xMB_Capper_ON							(*AT  %MX149.0*) : BOOL;
 xMB_ExtPump_ON						(*AT  %MX149.2*) : BOOL;
 xMB_CentringDevice						(*AT  %MX149.7*) : BOOL;
 xMB_PumpStartStop					(*AT  %MX149.9*) : BOOL;
-xMB_PumpType							(*AT  %MX149.11*) : BOOL;		(* 0- wirowa , 1- krzywkowa *)
+xMB_PumpType							(*AT  %MX149.11*) : BOOL;		(* 0- centrifugal , 1- lobe *)
 xMB_OverflowCloseCycle				(*AT  %MX149.12*) : BOOL;
 
 wMB_NozzleSpeedMainDose1			AT %MW150 : WORD;
@@ -109,7 +109,7 @@ wMB_RefillmaxTimeWork				AT %MW157 : WORD;
 
 (* ###################################################################### *)
 (* ###################################################################### *)
-(* Kontrola opakowania w PAX'ie *)
+(* Package check in the PAX *)
 wMB_StartCheckSep						AT %MW165 : WORD;
 wMB_StopCheckSep						AT %MW166 : WORD;
 
@@ -169,12 +169,12 @@ g_TIME_DryRunCheckTimeOFF			:TIME;
 (* ###################################################################### *)
 (* ###################################################################### *)
 
-(*	Rodzaj nalewarki
-	0-Na siłowniku pneumatycznym
-	1-Na pompach pneumatycznych
-	2-Na przepływomierzach duże pojemności
-	3-Na przepływomierzach małe pojemności
-	4-Na serwo 
+(*	Filler type
+	0-Pneumatic cylinder
+	1-Pneumatic pumps
+	2-Flowmeters, large volumes
+	3-Flowmeters, small volumes
+	4-Servo
 *)
 //wMB_TRN_Speed_Home 						AT %MW186 : WORD;
 xMB_CageConveyorSpeed						AT %MW187 : WORD;
@@ -225,8 +225,8 @@ g_TIME_LevelSensMaxOFF			:TIME;
 (* ########################################################## *)
 
 
-wMB_Delay_NOZZLE_CENTR_mm					AT %MW211 : WORD;			(* Opoznienie wylewek do centrowników  w mm *)
-wMB_Delay_NOZZLE_CENTR						AT %MW212 : WORD;			(* Opoznienie wylewek do centrowników  w s *)
+wMB_Delay_NOZZLE_CENTR_mm					AT %MW211 : WORD;			(* Nozzle delay relative to centring devices in mm *)
+wMB_Delay_NOZZLE_CENTR						AT %MW212 : WORD;			(* Nozzle delay relative to centring devices in s *)
 
 
 
@@ -330,10 +330,10 @@ wMB_CntNozzleCycleClean					AT %MW353 : WORD;
 wMB_PumpSpeed_DosingLow				AT %MW354 : WORD;
 wMB_PumpSpeed_DosingHigh				AT %MW355 : WORD;
 wMB_PumpSpeed_DosingPause			AT %MW356 : WORD;
-wMB_PumpSpeed1_CleanOn				AT %MW357 : WORD;		(* Pompa srubowa *)
+wMB_PumpSpeed1_CleanOn				AT %MW357 : WORD;		(* Screw pump *)
 wMB_PumpAcc							AT %MW358 : WORD;
 wMB_PumpDcc							AT %MW359 : WORD;
-wMB_PumpSpeed2_CleanOn				AT %MW360 : WORD;		(* Pompa wirowa *)
+wMB_PumpSpeed2_CleanOn				AT %MW360 : WORD;		(* Centrifugal pump *)
 
 
 (* ########################################################## *)

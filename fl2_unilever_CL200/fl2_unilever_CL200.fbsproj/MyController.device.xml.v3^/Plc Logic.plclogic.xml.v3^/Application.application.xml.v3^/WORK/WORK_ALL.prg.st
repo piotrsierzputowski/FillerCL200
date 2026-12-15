@@ -240,7 +240,7 @@ distep_Work_ALL:= 0;
 (* ######################################################################################################## *)
 (* ######################################################################################################## *)
 (* ################################################ *)
-(* Praca bez nalewania *)
+(* Run without filling *)
 1000:
 xOut_FlexStart:= TRUE;
 xOut_FlexFastStart:= FALSE;
@@ -298,7 +298,7 @@ machine.TankBuffer.drive.stop ();
 fillerMachine.dosingModule.drive.stop ();
 
 g_b_Flag_DryRunDisable:= FALSE;
-(* Blad wylewek - dojazd na pozycje 0 nieudany  *)
+(* Nozzle error - move to position 0 failed  *)
 xMBErr_NozzleAxis:= TRUE;
 WORK_ERR();
 distep_Work_ALL:= 2510;

@@ -63,7 +63,7 @@ distep_DRV_Init := 500;
 (* ###################################################################################### *)
 (* ###################################################################### *)
 500:
-(* KONTROLA ZASILANIA *)
+(* POWER CHECK *)
 TON_TestForAWR_OFF(IN:= FALSE);
 IF machine.state.active AND (NOT xIn_PowerON) THEN
 	distep_DRV_Init := 1000;
@@ -75,7 +75,7 @@ END_IF
 
 (* ################################################# *)
 510:
-(* Sprawdzenie bledow napedow *)
+(* Drive error check *)
 IF xIn_PowerON AND (NOT xOut_Reset_STO) THEN
 	IF (N1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR
 		(P1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) THEN
@@ -118,7 +118,7 @@ END_IF
 (* ###################################################################################### *)
 (* ################################################# *)
 1000:
-(* Zatrzymanie awaryjne w czasie pracy *)
+(* Emergency stop during operation *)
 IF (NOT xIn_Estop_OK) THEN
 	xMBErr_EMRG_STOP:= TRUE;
 END_IF
@@ -128,15 +128,15 @@ distep_DRV_Init := 2000;
 (* ###################################################################################### *)
 (* ################################################# *)
 2000:
-(* Zatrzymanie awaryjne w stanie pauza *)
-(* Wylaczenie zasilania w stanie PAUZA lub  blad napedu  *)
+(* Emergency stop in pause state *)
+(* Power off in PAUSE state or drive error  *)
 WORK_ERR ();
 CLR_INIT ();
 distep_DRV_Init := 2010;
 
 (* ################################################# *)
 2010:
-(* Inicjalizacja maszyny - praca jak po pierwszym wlaczeniu *)
+(* Machine initialisation - runs as after first power-on *)
 WORK_RST_FIRST ();
 distep_DRV_Init := 2020;
 
@@ -207,7 +207,7 @@ distep_DRV_Init := 5000;
 
 (* ################################################# *)
 5000:
-(* Restart napedow *)
+(* Drive restart *)
 xMB_InitDrives_Zx:= TRUE;
 machine.axis_N1_PwrON.drive.init();
 machine.axis_P1_PwrON.drive.init();

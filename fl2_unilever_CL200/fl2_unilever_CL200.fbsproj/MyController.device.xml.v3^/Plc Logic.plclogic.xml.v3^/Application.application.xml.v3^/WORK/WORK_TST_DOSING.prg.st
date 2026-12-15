@@ -86,7 +86,7 @@ distep_WorkDosingTestMode:= 1000;
 (* ################################################################################################################## *)
 (* ###################################### *)
 1000:
-(* Koniec dozowania *)
+(* End of dosing *)
 xMB_FillerTestCycleRunning:= FALSE;
 IF xMB_PumpStartStop THEN
 	fillerMachine.dosingModule.drive.stop ();
@@ -99,7 +99,7 @@ distep_WorkDosingTestMode:= 0;
 (* ################################################################################################################## *)
 (* ###################################### *)
 2000:
-(* Error  dozowania *)
+(* Dosing error *)
 IF fillerMachine.dosingModule.state.err_DosingCycle THEN
 	aww:= 10;
 	xMBErr_ModDoz_Err:= TRUE;

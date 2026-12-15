@@ -85,7 +85,7 @@ END_IF
 (* ###################################################################################################################### *)
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
-(* Suchobieg w pracy *)
+(* Dry run in operation *)
 TON_Work_DrySens_ON (IN:= xDrySensor OR NOT(xWorkState), PT:= timDrySensWorkON, Q=> , ET=> );
 IF TON_Work_DrySens_ON.Q THEN
 	state.dryStateWorkMode:= FALSE;
@@ -98,7 +98,7 @@ END_IF
 (* ###################################################################################################################### *)
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
-(* Suchobieg - mycie , pauza *)
+(* Dry run - cleaning, pause *)
 xPumpRunClean:= xPumpFlowNC OR xPumpFlowWC;
 
 TON_Clean_DrySens_ON (IN:= xDrySensor , PT:= timDrySensCleanON, Q=> , ET=> );
@@ -113,7 +113,7 @@ END_IF
 (* ###################################################################################################################### *)
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
-(* Kontrola suchobiegu  w myciu / odpowietrzaniu *)
+(* Dry run check in cleaning / venting *)
 IF xCleanState THEN
 	IF param.pumpError OR param.pumpSafety THEN
 		IF (xPumpFlowNC OR xPumpFlowWC) AND state.dryStateCleanMode AND (NOT state.errNoLiguid) THEN
@@ -124,7 +124,7 @@ END_IF
 
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
-(* Suchobieg w trybie cyklu próbnego *)
+(* Dry run in test cycle mode *)
 TON_Test_DrySens_ON (IN:= xDrySensor , PT:= timDrySensWorkON, Q=> , ET=> );
 IF TON_Test_DrySens_ON.Q THEN
 	state.dryState:= FALSE;
@@ -169,7 +169,7 @@ ELSE
 END_IF
 
 (* ######################################################################################################### *)
-(* Kasowanie okna Koniec plynu *)
+(* Clear the 'end of liquid' window *)
 TON_ClrCtrlEndOfLiquid (IN:= state.endOfLiguid AND (NOT xWorkState), PT:= T#5S, Q=> , ET=> );
 IF TON_ClrCtrlEndOfLiquid.Q THEN
 	state.endOfLiguid:= FALSE;

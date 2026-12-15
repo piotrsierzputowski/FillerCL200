@@ -86,7 +86,7 @@ END_IF
 xMBRun_ProductFeedingBuffertank:= wMBRun_BufferValves.0;
 xMBStop_ProductFeedingBuffertank:= wMBStop_BufferValves.0;
 (* ##################################################################################### *)
-(* Napelnianie zbiornika w trybie recznym *)
+(* Tank filling in manual mode *)
 IF xMBRun_ProductFeedingBuffertank AND (NOT xTank_Flag_RUN) THEN
 	machine.tankVolume.drive.openInputValve ();
 	wMBRun_BufferValves.0 := FALSE;

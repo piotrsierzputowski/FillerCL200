@@ -162,7 +162,7 @@ END_IF
 currentStep:= distep_FB_TankVolume;
 state.externalRefillPump:= FALSE;
 sprayball.fastStop ();
-// valveA_prod_mode: 1 - zawor A start/stop wg histerezy, 0 - zawor A otwarty przez cala produkcje
+// valveA_prod_mode: 1 - valve A start/stop by hysteresis, 0 - valve A open during the whole production
 IF param.valveA_prod_mode THEN
 	prodFeeding.fastStop ();
 END_IF

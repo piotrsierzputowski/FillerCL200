@@ -41,7 +41,7 @@ distep_Auto:= 0;
 (* ########################################################################### *)
 (* ################################################# *)
 1000:
-(* Dolewanie na czujnik MAX *)
+(* Refilling up to MAX sensor *)
 IF  xTankRunAuto AND (NOT state.xUpLevel) THEN
 	IF param.extPumpON THEN
 		xOutPump:= TRUE;
@@ -73,7 +73,7 @@ distep_Auto:= 1000;
 (* ########################################################################### *)
 (* ################################################# *)
 2000:
-(* Dolewanie na czujnik MIN - MAX *)
+(* Refilling between MIN and MAX sensors *)
 IF  xTankRunAuto AND (NOT state.xDownLevel) AND (NOT state.xUpLevel) THEN
 	IF param.extPumpON THEN
 		xOutPump:= TRUE;

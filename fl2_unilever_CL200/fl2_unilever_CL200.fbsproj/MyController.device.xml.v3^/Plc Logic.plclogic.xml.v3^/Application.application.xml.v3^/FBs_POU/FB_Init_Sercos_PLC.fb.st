@@ -32,10 +32,10 @@ VAR
 	xRTrig1: BOOL;
 END_VAR
 __IMPLEMENTATION__
-// Inicjalizacja napedow serwo na Sercosie3
+// Initialisation of the servo drives on Sercos III
 
 
-// Wywolania cykliczne poza sekwencja case-ow
+// Cyclic calls outside the CASE sequence
 
 q_etSercos_State := SercosMaster.SercosPhaseChanger.ActualState ;
 
@@ -58,13 +58,13 @@ END_IF
 
 
 
-// Sekwencja inicjalizacji
+// Initialisation sequence
 CASE diInitSercos3State OF
 	// -----------------------
 	0: // Wait for init
 		;
 	
-	1: // Start init, Sercos w stan/faze NRT (non-real-time communication) w celu ustawienia parametrow
+	1: // Start init, Sercos to NRT phase (non-real-time communication) to set parameters
 		SercosMaster.SercosPhaseChanger.DesiredPhase := etSercosPhaseSet;
 		xInitSercos3Done := FALSE;
 		xInitSercos3Error := FALSE;
@@ -73,13 +73,13 @@ CASE diInitSercos3State OF
 			diInitSercos3State := 10;
 		END_IF
 	// -----------------------	
-	10: // Konfiguracja osi
-		// skalowanie
-		// typ osi: liniowa bez software-owych limitow
-		// typ osi: liniowa z software-owymi limitami
+	10: // Axis configuration
+		// scaling
+		// axis type: linear without software limits
+		// axis type: linear with software limits
 		diInitSercos3State := 20;
 	// -----------------------		
-	20: // Sercos w tryb operacyjny (faza 4) 
+	20: // Sercos to operational mode (phase 4) 
 		SercosMaster.SercosPhaseChanger.DesiredPhase := etSercosPhaseSet;	
 		etSercosPhaseSet := S3M.ET_SercosPhase.Phase4;
 		IF SercosMaster.SercosPhaseChanger.ActualState = S3M.ET_SercosState.Phase4 THEN
@@ -88,10 +88,10 @@ CASE diInitSercos3State OF
 			diInitSercos3State := 2000;
 		END_IF
 	// -----------------------		
-	100: // Init wykonany z sukcesem  
+	100: // Init finished successfully  
 		xInitSercos3Done := TRUE;
 	// -----------------------		
-	2000: // Init wykonany z bledem  
+	2000: // Init finished with error  
 		xInitSercos3Done := FALSE;
 		xInitSercos3Error := TRUE;
 		etSercosPhaseSet := S3M.ET_SercosPhase.NRT;

@@ -16,10 +16,10 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 g_W_Tank_MBErr0 								AT  %MW3002 : WORD;	// 403003
 
-xTank_MBErr_FAULT							: BOOL;		(* Awaria globalna *)
-xTank_MBErr_PLC   							: BOOL;		(* Brak komunikacji z PLC *)
-xTank_MBErr_TempOvr							: BOOL;		(* Przekroczona temperatura w zbiorniku *)
-xTank_MBErr_HeatingTime						: BOOL;		(* Przekroczony czas grzania *)
+xTank_MBErr_FAULT							: BOOL;		(* Global fault *)
+xTank_MBErr_PLC   							: BOOL;		(* No communication with PLC *)
+xTank_MBErr_TempOvr							: BOOL;		(* Tank temperature exceeded *)
+xTank_MBErr_HeatingTime						: BOOL;		(* Heating time exceeded *)
 xTank_MBErr_CycleTime						: BOOL;	
 xTank_MBErr_TankFull					: BOOL;
 xTank_MBErr_PressureNoControl				: BOOL;

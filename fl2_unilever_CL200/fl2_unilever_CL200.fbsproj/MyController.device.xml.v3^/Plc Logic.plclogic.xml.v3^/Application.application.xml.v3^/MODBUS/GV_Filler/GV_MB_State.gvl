@@ -17,22 +17,22 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 	wMB_StateMachine		AT 		%MW0:WORD;	// 40001: machine state: work, start, stop, doors, power, queue
 	xMB_RUN					 	 	(*AT  %MX0.0*) : BOOL;
-	xMB_Z7_Active						(*AT  %MX0.1*) : BOOL;		(* 1 - zakrecarka aktywna , 0 - nie aktywna *)
-	xMB_START					 	 	(*AT  %MX0.2*) : BOOL;   		(* 1-wcisniety ,  0-niewcisniety *)
-	xMB_DOOR1							(*AT  %MX0.3*) : BOOL;   		(* Stan otwarcia drzwi *)
-	xMB_DOOR2							(*AT  %MX0.4*) : BOOL;   		(* Stan otwarcia drzwi *)
+	xMB_Z7_Active						(*AT  %MX0.1*) : BOOL;		(* 1 - capper active , 0 - not active *)
+	xMB_START					 	 	(*AT  %MX0.2*) : BOOL;   		(* 1-pressed ,  0-not pressed *)
+	xMB_DOOR1							(*AT  %MX0.3*) : BOOL;   		(* Door open state *)
+	xMB_DOOR2							(*AT  %MX0.4*) : BOOL;   		(* Door open state *)
 	xMB_PWR					 			(*AT  %MX0.5*) : BOOL;
-	xMB_Tank_Empty						(*AT  %MX0.6*) : BOOL;   		(* Stan zbiornika buforowego *)
-	xMB_Pump_Empty						(*AT  %MX0.6*) : BOOL;   		(* Stan  - pompa nie zalana  *)
+	xMB_Tank_Empty						(*AT  %MX0.6*) : BOOL;   		(* Buffer tank state *)
+	xMB_Pump_Empty						(*AT  %MX0.6*) : BOOL;   		(* State  - pump not primed  *)
 	xMB_Ovr_Nal							(*AT  %MX0.7*) : BOOL;    	(*Nalewarka*)
-	xMB_Ovr_Capper							(*AT  %MX0.8*) : BOOL;    	(*Zakrecarka*)
-	xMB_OpWait							(*AT  %MX0.9*) : BOOL; 		(*Oczekiwanie na opakowania*)
-	xMB_Queue						 	(*AT  %MX0.10*) : BOOL;		(* Kolejka opakowan *)
-	xMB_MaxTime_ExtPump	 			(*AT  %MX0.11*) : BOOL;		(* Maksymalny czas pracy pompy zewnetrznej *)
-	xMB_STOP								(*AT  %MX0.12*) : BOOL; 		(* Trwa zatrzymywanie *)
-	xMB_ExtStart_EN						(*AT  %MX0.13*) : BOOL; 		(* Zezwolenie na zewnetrzny START *)
-	xMB_NozzleColision						(*AT  %MX0.14*) : BOOL; 		(* Kolizja wylewek z centrownikiem/ rynienka *)
-	xMB_InitDrives						(*AT  %MX0.15*) : BOOL; 		(* Inicjalizacja napedow *)
+	xMB_Ovr_Capper							(*AT  %MX0.8*) : BOOL;    	(*Capper*)
+	xMB_OpWait							(*AT  %MX0.9*) : BOOL; 		(*Waiting for packages*)
+	xMB_Queue						 	(*AT  %MX0.10*) : BOOL;		(* Package queue *)
+	xMB_MaxTime_ExtPump	 			(*AT  %MX0.11*) : BOOL;		(* Max. running time of external pump *)
+	xMB_STOP								(*AT  %MX0.12*) : BOOL; 		(* Stopping in progress *)
+	xMB_ExtStart_EN						(*AT  %MX0.13*) : BOOL; 		(* External START enabled *)
+	xMB_NozzleColision						(*AT  %MX0.14*) : BOOL; 		(* Nozzle collision with centring device / drip tray *)
+	xMB_InitDrives						(*AT  %MX0.15*) : BOOL; 		(* Drive initialisation *)
 
 (* ######################################################################################### *)
 	wMB_StateSafety 		AT 		%MW1:WORD;	// 40002: pressure, CPU comm, e-stop, guards, format change
@@ -56,16 +56,16 @@ VAR_GLOBAL
 	xMB_MANUAL					 	 	(*AT  %MX7.0*) : BOOL;
 	xMB_Vent_Start					 	(*AT  %MX7.1*) : BOOL;
 	xMB_Vent_Stop					 	 	(*AT  %MX7.2*) : BOOL;
-	xMB_AutoVentingStart					(*AT  %MX54.2*) : BOOL;		(* Uruchom oproznianie *)
-	xMB_AutoVentingStop					(*AT  %MX54.2*) : BOOL;		(* Uruchom oproznianie *)
-	xMB_SepInFiller	     		 	 	    (*AT  %MX7.5*) : BOOL; (*Separator przy nalewarce*)
+	xMB_AutoVentingStart					(*AT  %MX54.2*) : BOOL;		(* Start emptying *)
+	xMB_AutoVentingStop					(*AT  %MX54.2*) : BOOL;		(* Start emptying *)
+	xMB_SepInFiller	     		 	 	    (*AT  %MX7.5*) : BOOL; (*Separator at the filler*)
 	xMB_Pump_PAUSE					 	(*AT  %MX7.6*) : BOOL;
 	xMB_Pump_RUN					 	(*AT  %MX7.7*) : BOOL;
-	xMB_SepOutFiller				 	 	 	(*AT  %MX7.8 *): BOOL; (*Separator przy nalewarce*)
+	xMB_SepOutFiller				 	 	 	(*AT  %MX7.8 *): BOOL; (*Separator at the filler*)
 	xMB_TRN								(*AT  %MX7.9*) : BOOL;
 	xMB_Nozzle_GD_EN						(*AT  %MX7.10*) : BOOL;
 	xMB_Centr_GD_EN					 	(*AT  %MX7.11*) : BOOL;
-	xMB_SepOutFiller_2			 	 	 	(*AT  %MX7.8 *): BOOL; (*Separator przy nalewarce*)
+	xMB_SepOutFiller_2			 	 	 	(*AT  %MX7.8 *): BOOL; (*Separator at the filler*)
 	xMB_Ryn					 	 		(*AT  %MX7.13*) : BOOL;
 	xMB_INIT_Start					 	(*AT  %MX7.14*) : BOOL;
 	xMB_INIT_Stop					 	(*AT  %MX7.15*) : BOOL;
@@ -80,8 +80,8 @@ VAR_GLOBAL
 	xMB_Centr						 	(*AT  %MX8.5*) : BOOL;
 	xMB_Nitrogen						 		(*AT  %MX8.6*) : BOOL;
 	xMB_Diverter							(*AT  %MX8.7*) : BOOL;
-	xMB_Valve_Suction					 	(*AT  %MX8.8*) : BOOL;			(*  Zawor ssanie *)
-	xMB_Valve_Delivery					(*AT  %MX8.9*) : BOOL;			(*  Zawor tloczenie *)
+	xMB_Valve_Suction					 	(*AT  %MX8.8*) : BOOL;			(*  Suction valve *)
+	xMB_Valve_Delivery					(*AT  %MX8.9*) : BOOL;			(*  Delivery valve *)
 	xMB_MZ_CylHead					(*AT  %MX8.10*) : BOOL;
 	xMB_RESET_DRIVES			 	 	 	(*AT  %MX8.11*) : BOOL:= FALSE;
 	xMB_SepSens_ON							(*AT  %MX8.12*) : BOOL;
@@ -104,7 +104,7 @@ VAR_GLOBAL
 	xMB_CENTR_Home_Stop					(*AT  %MX9.10*) : BOOL;
 	xMB_CENTR_Pos_Wait					(*AT  %MX9.11*) : BOOL;
 	xMB_CENTR_Pos_Grip					(*AT  %MX9.12*) : BOOL;
-	xMB_DOOR_DIS							(*AT  %MX9.13*) : BOOL;			(* Deaktyeacja drzwi *)
+	xMB_DOOR_DIS							(*AT  %MX9.13*) : BOOL;			(* Door deactivation *)
 	xMB_Pump_1_PAUSE					(*AT  %MX9.14*) : BOOL;
 	xMB_Pump_1_RUN					(*AT  %MX9.15*) : BOOL;
 
@@ -167,7 +167,7 @@ VAR_GLOBAL
 	
 (* ######################################################################################### *)
 	wMB_StateDV1					AT	%MW16:WORD;	// 40017: vacuum cleaner, DV1 venting / washing / homing
-	//g_D_CNT_Zakr	 		AT 	%MD16:UDINT;			(* Licznik - zakrecarka *)
+	//g_D_CNT_Zakr	 		AT 	%MD16:UDINT;			(* Counter - capper *)
 	xMB_VacumCleaner						(*AT  %MX16.1*) : BOOL;
 	xMB_DV1_Vent_Start				 	(*AT  %MX16.5*) : BOOL;
 	xMB_DV1_Vent_Stop					 	(*AT  %MX16.6*) : BOOL;

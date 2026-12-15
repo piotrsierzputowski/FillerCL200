@@ -352,7 +352,7 @@ END_CASE
 (* ###################################################################################################################### *)	
 simPackML(
 	Enable:= TRUE, 
-	StartCmd:= fillerMachine.fillerModule.state.done, 					//  trigger cyklu 
+	StartCmd:= fillerMachine.fillerModule.state.done, 					//  cycle trigger 
 	OperatorConditions:= (NOT xMB_FirstCycle),										// machine.state.emergencyDelayed,   caps refill 
 	ProductsDoneInOneCycle:= 8, 
 	PackTagIn:= MachinePackTag, 

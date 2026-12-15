@@ -83,7 +83,7 @@ END_IF
 
 Comm_delay(IN:= NOT WriteEthip.i_xExecute, PT:=T#200MS);
 
-//Kolejka zapisu parametrów
+//Parameter write queue
 
 IPArr:=FL_CPX_1_RemoteAdapter.IpAddress;
 IPAddress.A:=IPArr[1];
@@ -611,7 +611,7 @@ CASE comm_step OF
 END_CASE
 
 (* ########################################################################### *)
-//Zapis danych parametrów
+//Parameter data write
 
 WriteEthip(
 			i_adTargetIp:= IPaddress, 
@@ -625,7 +625,7 @@ WriteEthip(
 
 
 (* ########################################################################### *)
-//Obsługa błedu zapisu
+//Write error handling
 IF WriteEthip.q_xError THEN
 	errorstep:=comm_step;
 	errorDevice:=idx;

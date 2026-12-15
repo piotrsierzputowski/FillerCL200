@@ -118,7 +118,7 @@ END_IF
 
 (* ########################################### *)
 E_DosingSeqStep.FIRST_CYCLE_WAIT_DECISION:
-(* Oczekiwanie na decyzje *)
+(* Waiting for decision *)
 IF xMBRun_FirstCycle_Ok THEN
 	xMBRun_FirstCycle_Ok:= FALSE;
 	xMBRun_FirstCycle_Pax:= FALSE;

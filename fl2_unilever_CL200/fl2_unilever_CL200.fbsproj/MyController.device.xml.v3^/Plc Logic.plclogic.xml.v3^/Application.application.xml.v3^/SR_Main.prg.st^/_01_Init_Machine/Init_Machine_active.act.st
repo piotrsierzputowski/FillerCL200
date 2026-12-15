@@ -12,7 +12,7 @@ __METADATA__
 }
 __IMPLEMENTATION__
 
-// Inicjalizajca komunikacji napedow Sercos3
+// Initialisation of Sercos III drive communication
 IF NOT xInitSercos3Done AND NOT g_xSercos3SimulatedMode THEN
 	Init_Sercos3();
 END_IF

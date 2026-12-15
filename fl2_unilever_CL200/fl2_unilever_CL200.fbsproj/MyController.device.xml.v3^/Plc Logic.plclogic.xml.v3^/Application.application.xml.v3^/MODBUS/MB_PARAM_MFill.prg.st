@@ -153,8 +153,8 @@ g_REAL_TrnPackSpeed:= WORD_TO_REAL (wMB_TRN_Speed_SLOW );
 
 (* ###################################################################### *)
 (* ###################################################################### *)
-(* Separator WE i WY *)
-(* Wyliczenie czasu wysuniecia sepratora w zaleznosci od predkosci transportera *)
+(* Separator IN and OUT *)
+(* Calculation of the separator extension time depending on conveyor speed *)
 g_REAL_TRN_SPEED_m_s:= g_REAL_TrnPackSpeed/60.0;
 IF (g_REAL_TRN_SPEED_m_s>0) THEN
 	g_REAL_TIME_START_CHECK_SEP:=  (WORD_TO_REAL(wMB_StartCheckSep)) / g_REAL_TRN_SPEED_m_s;
@@ -173,7 +173,7 @@ g_TIME_StopCheckSep:= WORD_TO_TIME (wMB_StopCheckSep*10);
 
 (* ###################################################################### *)
 (* ###################################################################### *)
-(* Wyliczenie czasu wyjazdu opakowan *)
+(* Calculation of the package exit time *)
 g_REAL_ExitLength:= 1700;
 g_REAL_TrnPackSpeed_PackExit:= WORD_TO_REAL (wMB_TRN_Speed_SLOW );
 g_REAL_TrnPackSpeed_PackExit_m_s:= g_REAL_TrnPackSpeed_PackExit/600.0;
