@@ -69,9 +69,9 @@ distep_DRV_Init := 500;
 500: // Power check: power lost while active->1000, idle->2000, else 510
 (* POWER CHECK *)
 TON_TestForAWR_OFF(IN:= FALSE);
-IF machine.state.active AND (NOT xIn_PowerON) THEN
+IF machine.state.active AND (NOT machine.io.in.PowerOn) THEN
 	distep_DRV_Init := 1000;
-ELSIF (NOT machine.state.active) AND (NOT xIn_PowerON) THEN
+ELSIF (NOT machine.state.active) AND (NOT machine.io.in.PowerOn) THEN
 	distep_DRV_Init := 2000;
 ELSE
 	distep_DRV_Init := 510;
@@ -80,7 +80,7 @@ END_IF
 (* ################################################# *)
 510: // If any axis in ErrorStop go to 520, otherwise back to 500
 (* Drive error check *)
-IF xIn_PowerON AND (NOT machine.io.out.Reset_STO) THEN
+IF machine.io.in.PowerOn AND (NOT machine.io.out.Reset_STO) THEN
 	IF (N1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR
 		(P1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) THEN
 		distep_DRV_Init := 520;
@@ -105,13 +105,13 @@ TON_TestForAWR_OFF(IN:= TRUE , PT:= T#100ms , Q=> , ET=> );
 IF TON_TestForAWR_OFF.Q THEN
 	TON_TestForAWR_OFF(IN:= FALSE);
 	distep_DRV_Init := 540;
-ELSIF (NOT xIn_PowerON) THEN
+ELSIF (NOT machine.io.in.PowerOn) THEN
 	distep_DRV_Init := 2000;
 END_IF
 
 (* ################################################# *)
 540: // If power lost or STO reset active go to 1000, otherwise back to 500
-IF (NOT xIn_PowerON) OR machine.io.out.Reset_STO THEN
+IF (NOT machine.io.in.PowerOn) OR machine.io.out.Reset_STO THEN
 	distep_DRV_Init := 1000;
 ELSE
 	distep_DRV_Init := 500;
@@ -161,7 +161,7 @@ END_IF
 
 (* ###################################################################### *)
 2040: // Wait for drive power ON and STO reset released, go to 2050
-IF xIn_PowerON AND (NOT machine.io.out.Reset_STO) THEN
+IF machine.io.in.PowerOn AND (NOT machine.io.out.Reset_STO) THEN
 	distep_DRV_Init := 2050;
 END_IF
 
