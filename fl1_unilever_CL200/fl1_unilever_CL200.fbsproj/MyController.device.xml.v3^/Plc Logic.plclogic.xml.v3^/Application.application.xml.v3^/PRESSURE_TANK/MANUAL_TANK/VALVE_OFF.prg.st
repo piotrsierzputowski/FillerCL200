@@ -39,7 +39,7 @@ __IMPLEMENTATION__
 (* DM72F0 *)
 (* ###################################################################################################################### *)
 (* DM72F1 *)
-xOut_AirpressureFeedingBuffertank:= FALSE;
+machine.io.out.AirpressureFeedingBuffertank:= FALSE;
 machine.tankPressure.drive.manualPressureFeedOff();
 (* ###################################################################################################################### *)
 (* DO12TE *)
@@ -47,7 +47,7 @@ machine.tankVolume.drive.closeInputValve ();
 machine.vF_TankDrainValve.fastStop ();
 machine.vK_cleaningValve.fastStop ();
 machine.vH_sprayBollsValve.fastStop ();
-xOut_AirpressureFeedingWaterpump:= FALSE;
+machine.io.out.AirpressureFeedingWaterpump:= FALSE;
 
 machine.vN_ManifoldValve.fastStop();
 machine.vA_MainInletValve.fastStop();

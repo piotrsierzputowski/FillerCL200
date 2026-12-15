@@ -33,7 +33,7 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
-R_TRIG_ErrRst(CLK:= xIn_KeyReset, Q=> );
+R_TRIG_ErrRst(CLK:= machine.io.in.KeyReset, Q=> );
 
 (* ###################################################################################################################### *)
 IF R_TRIG_ErrRst.Q OR rotatorMachine.rotator_packML_u2.state.workState.clearing OR rotatorMachine.rotator_packML_u2.state.workState.resetting THEN

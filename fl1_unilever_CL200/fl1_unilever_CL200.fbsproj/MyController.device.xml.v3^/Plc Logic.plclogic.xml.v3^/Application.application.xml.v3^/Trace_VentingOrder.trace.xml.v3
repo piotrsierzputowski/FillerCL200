@@ -61,7 +61,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xIn_O_Manifold_1_8_DrainValveClose</Single>
+          <Single Name="VariableName" Type="string">machine.io.in.O_Manifold_1_8_DrainValveClose</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-16744448</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -133,7 +133,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xIn_P_Manifold_9_16_DrainValveClose</Single>
+          <Single Name="VariableName" Type="string">machine.io.in.P_Manifold_9_16_DrainValveClose</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-8355712</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -205,7 +205,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xIn_R_Manifold_17_24_DrainValveClose</Single>
+          <Single Name="VariableName" Type="string">machine.io.in.R_Manifold_17_24_DrainValveClose</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-40121</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -277,7 +277,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xIn_S_Manifold_25_32_DrainValveClose</Single>
+          <Single Name="VariableName" Type="string">machine.io.in.S_Manifold_25_32_DrainValveClose</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-8586240</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -817,7 +817,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">xOut_Nozzle[31]</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.Nozzle[31]</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-16711681</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -853,7 +853,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">xOut_Nozzle[17]</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.Nozzle[17]</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-10496</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -889,7 +889,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">xOut_Nozzle[16]</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.Nozzle[16]</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-8355840</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -925,7 +925,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">xOut_Nozzle[9]</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.Nozzle[9]</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-16728065</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -961,7 +961,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">xOut_Nozzle[8]</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.Nozzle[8]</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-38476</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -997,7 +997,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">xOut_Nozzle[1]</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.Nozzle[1]</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-1146130</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -1033,7 +1033,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xOut_J1_CollectorDrainValve</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.J1_CollectorDrainValve</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-4343957</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -1069,7 +1069,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xIn_J1_CollectorDrainValveClose</Single>
+          <Single Name="VariableName" Type="string">machine.io.in.J1_CollectorDrainValveClose</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-16713062</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -1105,7 +1105,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xIn_J1_CollectorDrainValveOpen</Single>
+          <Single Name="VariableName" Type="string">machine.io.in.J1_CollectorDrainValveOpen</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-1015680</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -1141,7 +1141,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xOut_J2_CollectorDrainValve</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.J2_CollectorDrainValve</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-14883073</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -1177,7 +1177,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xIn_J2_CollectorDrainValveClose</Single>
+          <Single Name="VariableName" Type="string">machine.io.in.J2_CollectorDrainValveClose</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-51969</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -1213,7 +1213,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xIn_J2_CollectorDrainValveOpen</Single>
+          <Single Name="VariableName" Type="string">machine.io.in.J2_CollectorDrainValveOpen</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-46522</Single>
           <Single Name="GraphName" Type="string"></Single>

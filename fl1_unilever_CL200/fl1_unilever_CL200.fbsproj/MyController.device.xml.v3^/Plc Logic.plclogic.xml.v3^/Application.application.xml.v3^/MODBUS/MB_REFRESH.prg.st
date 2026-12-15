@@ -185,7 +185,7 @@ END_IF;
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-TON_FilterPressStartMFill (IN:= xIn_KeyStart, PT:= T#100MS, Q=> , ET=> );
+TON_FilterPressStartMFill (IN:= machine.io.in.KeyStart, PT:= T#100MS, Q=> , ET=> );
 
 (* ###################################################################################################################### *)
 xMB_Z7_Active:= ETH_Cap1ToFl.ready;
@@ -210,7 +210,7 @@ END_IF;
 
 (* ###################################################################################################################### *)
 (* ###################################### *)
-TON_FilterForPressKeyStartMFill (IN:= xIn_KeyStart, PT:= T#100ms, Q=> , ET=> );
+TON_FilterForPressKeyStartMFill (IN:= machine.io.in.KeyStart, PT:= T#100ms, Q=> , ET=> );
 (* Set flag START key pressed - doser*)
 R_TRIG_1(CLK:= (TON_FilterForPressKeyStartMFill.Q  ) , Q=> );
 IF R_TRIG_1.Q THEN
@@ -267,7 +267,7 @@ IF xMBStop_DOOR_DIS THEN
 	wMBStop_Disable.13 := FALSE;
 END_IF
 
-g_b_CloseAllDoor:= xIn_CS40_FronDoorL AND xIn_CS40_FronDoorR;
+g_b_CloseAllDoor:= machine.io.in.CS40_FronDoorL AND machine.io.in.CS40_FronDoorR;
 
 TON_DoorClose_Dis(IN:= g_b_Flag_Door_DIS AND g_b_CloseAllDoor, PT:= T#15S, Q=> , ET=> );
 IF TON_DoorClose_Dis.Q THEN

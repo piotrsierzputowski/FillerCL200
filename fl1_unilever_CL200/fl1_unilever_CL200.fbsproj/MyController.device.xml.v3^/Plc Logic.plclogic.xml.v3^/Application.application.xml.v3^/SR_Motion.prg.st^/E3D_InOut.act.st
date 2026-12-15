@@ -13,10 +13,10 @@ __METADATA__
 __IMPLEMENTATION__
 ;
 
-xIn_NozzlePresent:= GVL_E3D.xIn_NozzlePresent;
+machine.io.in.NozzlePresent:= GVL_E3D.xIn_NozzlePresent;
 
-iIn_PressureMeasureBuffertank		:= GVL_E3D.iIn_PressureMeasureBuffertank;
-iIn_VolumeMeasureBuffertank			:= GVL_E3D.iIn_VolumeMeasureBuffertank;
+machine.io.in.PressureMeasureBuffertank		:= GVL_E3D.iIn_PressureMeasureBuffertank;
+machine.io.in.VolumeMeasureBuffertank			:= GVL_E3D.iIn_VolumeMeasureBuffertank;
 
 
-GVL_E3D.iOut_PressureMeasureBuffertank:= iOut_PressureMeasureBuffertank;
+GVL_E3D.iOut_PressureMeasureBuffertank:= machine.io.out.PressureMeasureBuffertank;

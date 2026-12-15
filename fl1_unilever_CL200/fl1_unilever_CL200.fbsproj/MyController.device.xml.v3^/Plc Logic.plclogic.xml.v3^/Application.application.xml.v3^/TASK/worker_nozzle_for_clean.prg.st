@@ -40,9 +40,9 @@ machine.sealingCleanValve (
 	param:= machine.sealingCleanValve.param, 
 	state=> );
 
-xOut_NozzleSealingCleanValve		:= machine.sealingCleanValve.state.out;
+machine.io.out.NozzleSealingCleanValve		:= machine.sealingCleanValve.state.out;
 
-TOF_NozzleSealingCleanValve(IN:= xOut_NozzleSealingCleanValve, PT:= T#2S, Q=> machine.state.nozzleSealingCleanValve, ET=> );
+TOF_NozzleSealingCleanValve(IN:= machine.io.out.NozzleSealingCleanValve, PT:= T#2S, Q=> machine.state.nozzleSealingCleanValve, ET=> );
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 IF 	CHECK_POSITION(machine.movePos_Nozzle.state.actPos, machine.nozzlePosCleaning.param.NozzlesPos_Clean, 20, FALSE) THEN
@@ -68,7 +68,7 @@ machine.nozzlePosCleaning.param.NozzlesP1Pos_Norm	:= wMB_ServoPush_PosWait;
 machine.nozzlePosCleaning.drive(
 	enable:= machine.state.emergencyDelayed, 
 	extError:= machine.state.globalAlarm, 
-	trayInSensor:= xIn_TrayInSens, 
+	trayInSensor:= machine.io.in.TrayInSens, 
 	barrierSensor:= xNozzleBarrierOK, 
 	initStatus:= machine.state.initializationStatus, 
 	param:= machine.nozzlePosCleaning.param, 
@@ -88,38 +88,38 @@ IF machine.nozzlePosCleaning.state.error THEN
 		xMBErr_NozzleAxis:= TRUE;
 	END_IF
 	IF machine.nozzlePosCleaning.state.err_Barrier THEN
-		IF (NOT xIn_NozzlePresent[1]) THEN xMBErr_Nozzle01_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[2]) THEN xMBErr_Nozzle02_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[3]) THEN xMBErr_Nozzle03_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[4]) THEN xMBErr_Nozzle04_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[5]) THEN xMBErr_Nozzle05_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[6]) THEN xMBErr_Nozzle06_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[7]) THEN xMBErr_Nozzle07_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[8]) THEN xMBErr_Nozzle08_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[9]) THEN xMBErr_Nozzle09_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[10]) THEN xMBErr_Nozzle10_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[11]) THEN xMBErr_Nozzle11_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[12]) THEN xMBErr_Nozzle12_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[13]) THEN xMBErr_Nozzle13_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[14]) THEN xMBErr_Nozzle14_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[15]) THEN xMBErr_Nozzle15_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[16]) THEN xMBErr_Nozzle16_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[17]) THEN xMBErr_Nozzle17_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[18]) THEN xMBErr_Nozzle18_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[19]) THEN xMBErr_Nozzle19_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[20]) THEN xMBErr_Nozzle20_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[21]) THEN xMBErr_Nozzle21_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[22]) THEN xMBErr_Nozzle22_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[23]) THEN xMBErr_Nozzle23_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[24]) THEN xMBErr_Nozzle24_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[25]) THEN xMBErr_Nozzle25_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[26]) THEN xMBErr_Nozzle26_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[27]) THEN xMBErr_Nozzle27_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[28]) THEN xMBErr_Nozzle28_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[29]) THEN xMBErr_Nozzle29_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[30]) THEN xMBErr_Nozzle30_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[31]) THEN xMBErr_Nozzle31_Extended:= TRUE;	END_IF
-		IF (NOT xIn_NozzlePresent[32]) THEN xMBErr_Nozzle32_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[1]) THEN xMBErr_Nozzle01_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[2]) THEN xMBErr_Nozzle02_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[3]) THEN xMBErr_Nozzle03_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[4]) THEN xMBErr_Nozzle04_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[5]) THEN xMBErr_Nozzle05_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[6]) THEN xMBErr_Nozzle06_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[7]) THEN xMBErr_Nozzle07_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[8]) THEN xMBErr_Nozzle08_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[9]) THEN xMBErr_Nozzle09_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[10]) THEN xMBErr_Nozzle10_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[11]) THEN xMBErr_Nozzle11_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[12]) THEN xMBErr_Nozzle12_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[13]) THEN xMBErr_Nozzle13_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[14]) THEN xMBErr_Nozzle14_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[15]) THEN xMBErr_Nozzle15_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[16]) THEN xMBErr_Nozzle16_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[17]) THEN xMBErr_Nozzle17_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[18]) THEN xMBErr_Nozzle18_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[19]) THEN xMBErr_Nozzle19_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[20]) THEN xMBErr_Nozzle20_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[21]) THEN xMBErr_Nozzle21_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[22]) THEN xMBErr_Nozzle22_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[23]) THEN xMBErr_Nozzle23_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[24]) THEN xMBErr_Nozzle24_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[25]) THEN xMBErr_Nozzle25_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[26]) THEN xMBErr_Nozzle26_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[27]) THEN xMBErr_Nozzle27_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[28]) THEN xMBErr_Nozzle28_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[29]) THEN xMBErr_Nozzle29_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[30]) THEN xMBErr_Nozzle30_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[31]) THEN xMBErr_Nozzle31_Extended:= TRUE;	END_IF
+		IF (NOT machine.io.in.NozzlePresent[32]) THEN xMBErr_Nozzle32_Extended:= TRUE;	END_IF
 		IF xNozzleBarrierOK THEN
 			xMBErr_LightCurtain:= TRUE;	
 		END_IF

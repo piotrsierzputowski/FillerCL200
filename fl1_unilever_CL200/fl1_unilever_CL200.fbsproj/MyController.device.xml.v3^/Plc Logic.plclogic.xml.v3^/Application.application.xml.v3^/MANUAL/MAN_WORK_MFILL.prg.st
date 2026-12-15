@@ -76,9 +76,9 @@ IF g_b_Flag_MAN_Exit    THEN
 	
 
 	CLR_INIT ();
-	xOut_FlexStart:= FALSE;
-	xOut_FlexFastStart:= FALSE;
-	xOut_InputSep:= TRUE;
+	machine.io.out.FlexStart:= FALSE;
+	machine.io.out.FlexFastStart:= FALSE;
+	machine.io.out.InputSep:= TRUE;
 	
 	xTank_Flag_MANUAL:= FALSE;
 	xMB_SimEndBatch:= FALSE;
@@ -214,16 +214,16 @@ END_IF;
 xMBRun_SepOut:= wMBRun_Manual.6;
 xMBStop_SepOut:= wMBStop_Manual.6;
 (* ###################################### *)
-xMB_SepOutFiller:= xOut_OutputtSep;
+xMB_SepOutFiller:= machine.io.out.OutputtSep;
 (* ###################################### *)
 (* Outlet separator - filler *)
 IF ( g_b_Flag_EN_MAN_WORKS AND xMBRun_SepOut )THEN
 	xMBRun_SepOut:= FALSE;
-	xOut_OutputtSep:= TRUE;
+	machine.io.out.OutputtSep:= TRUE;
 	wMBRun_Manual.6 := FALSE;
 END_IF;
 IF ( g_b_Flag_EN1_MAN_WORKS AND xMBStop_SepOut) THEN
-	xOut_OutputtSep:= FALSE;
+	machine.io.out.OutputtSep:= FALSE;
 	xMBStop_SepOut:= FALSE;
 	wMBStop_Manual.6 := FALSE;
 END_IF;
@@ -234,16 +234,16 @@ xMBRun_SepCheck:= wMBRun_Manual.3;
 xMBStop_SepCheck:= wMBStop_Manual.3;
 (* ###################################### *)
 (* Check separator / inlet separator*)
-xMB_SepInFiller:= xOut_InputSep;
+xMB_SepInFiller:= machine.io.out.InputSep;
 IF ( g_b_Flag_EN_MAN_WORKS AND xMBRun_SepCheck )THEN
 	xMBRun_SepCheck:= FALSE;
-	xOut_InputSep:= TRUE;
+	machine.io.out.InputSep:= TRUE;
 	wMBRun_Manual.3 := FALSE;
 END_IF;
 IF ( g_b_Flag_EN1_MAN_WORKS AND xMBStop_SepCheck) THEN
 	xMBRun_SepCheck:= FALSE;
 	xMBStop_SepCheck:= FALSE;
-	xOut_InputSep:= FALSE;
+	machine.io.out.InputSep:= FALSE;
 	wMBStop_Manual.3 := FALSE;
 END_IF;
 
@@ -334,46 +334,46 @@ IF  g_b_Flag_EN_MAN_WORKS AND xMBStop_CENTR_GD_EN THEN
 END_IF
 
 
-IF xOut_CentrEN AND xOut_CentrDIR AND (NOT xNozzleBarrierOK)  AND (NOT xMBErr_LightCurtain) THEN
+IF machine.io.out.CentrEN AND machine.io.out.CentrDIR AND (NOT xNozzleBarrierOK)  AND (NOT xMBErr_LightCurtain) THEN
 	g_b_Flag_CENTR_EN:= FALSE;
 	xMB_Centr_GD_EN:=FALSE;
 	xMBStop_CENTR_GD_EN:= FALSE;
-	xOut_CentrEN:= FALSE;
+	machine.io.out.CentrEN:= FALSE;
 	wMBRun_Manual.9 := FALSE;
 	wMBStop_Manual.9 := FALSE;
 	(* Light curtain error *)
-	IF (NOT xIn_NozzlePresent[1]) THEN xMBErr_Nozzle01_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[2]) THEN xMBErr_Nozzle02_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[3]) THEN xMBErr_Nozzle03_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[4]) THEN xMBErr_Nozzle04_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[5]) THEN xMBErr_Nozzle05_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[6]) THEN xMBErr_Nozzle06_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[7]) THEN xMBErr_Nozzle07_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[8]) THEN xMBErr_Nozzle08_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[9]) THEN xMBErr_Nozzle09_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[10]) THEN xMBErr_Nozzle10_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[11]) THEN xMBErr_Nozzle11_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[12]) THEN xMBErr_Nozzle12_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[13]) THEN xMBErr_Nozzle13_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[14]) THEN xMBErr_Nozzle14_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[15]) THEN xMBErr_Nozzle15_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[16]) THEN xMBErr_Nozzle16_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[17]) THEN xMBErr_Nozzle17_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[18]) THEN xMBErr_Nozzle18_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[19]) THEN xMBErr_Nozzle19_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[20]) THEN xMBErr_Nozzle20_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[21]) THEN xMBErr_Nozzle21_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[22]) THEN xMBErr_Nozzle22_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[23]) THEN xMBErr_Nozzle23_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[24]) THEN xMBErr_Nozzle24_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[25]) THEN xMBErr_Nozzle25_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[26]) THEN xMBErr_Nozzle26_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[27]) THEN xMBErr_Nozzle27_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[28]) THEN xMBErr_Nozzle28_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[29]) THEN xMBErr_Nozzle29_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[30]) THEN xMBErr_Nozzle30_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[31]) THEN xMBErr_Nozzle31_Extended:= TRUE;	END_IF
-	IF (NOT xIn_NozzlePresent[32]) THEN xMBErr_Nozzle32_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[1]) THEN xMBErr_Nozzle01_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[2]) THEN xMBErr_Nozzle02_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[3]) THEN xMBErr_Nozzle03_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[4]) THEN xMBErr_Nozzle04_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[5]) THEN xMBErr_Nozzle05_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[6]) THEN xMBErr_Nozzle06_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[7]) THEN xMBErr_Nozzle07_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[8]) THEN xMBErr_Nozzle08_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[9]) THEN xMBErr_Nozzle09_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[10]) THEN xMBErr_Nozzle10_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[11]) THEN xMBErr_Nozzle11_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[12]) THEN xMBErr_Nozzle12_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[13]) THEN xMBErr_Nozzle13_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[14]) THEN xMBErr_Nozzle14_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[15]) THEN xMBErr_Nozzle15_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[16]) THEN xMBErr_Nozzle16_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[17]) THEN xMBErr_Nozzle17_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[18]) THEN xMBErr_Nozzle18_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[19]) THEN xMBErr_Nozzle19_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[20]) THEN xMBErr_Nozzle20_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[21]) THEN xMBErr_Nozzle21_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[22]) THEN xMBErr_Nozzle22_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[23]) THEN xMBErr_Nozzle23_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[24]) THEN xMBErr_Nozzle24_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[25]) THEN xMBErr_Nozzle25_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[26]) THEN xMBErr_Nozzle26_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[27]) THEN xMBErr_Nozzle27_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[28]) THEN xMBErr_Nozzle28_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[29]) THEN xMBErr_Nozzle29_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[30]) THEN xMBErr_Nozzle30_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[31]) THEN xMBErr_Nozzle31_Extended:= TRUE;	END_IF
+	IF (NOT machine.io.in.NozzlePresent[32]) THEN xMBErr_Nozzle32_Extended:= TRUE;	END_IF
 	IF xNozzleBarrierOK THEN
 		xMBErr_LightCurtain:= TRUE;	
 	END_IF
@@ -513,21 +513,21 @@ END_IF
 xMBRun_TRN:= wMBRun_Manual.7;
 xMBStop_TRN:= wMBStop_Manual.7;
 (* ###################################### *)
-xMB_TRN:= xOut_FlexStart;
+xMB_TRN:= machine.io.out.FlexStart;
 (* ###################################### *)
 (* FLEXLINK conveyor *)
 IF ( (NOT machine.state.active) AND xMBRun_TRN) THEN
 	xMBRun_TRN:= FALSE;
-	xOut_FlexStart:= TRUE;
-	xOut_FlexFastStart:= FALSE;
+	machine.io.out.FlexStart:= TRUE;
+	machine.io.out.FlexFastStart:= FALSE;
 	xTestPaxFeeder:= TRUE;
 	wMBRun_Manual.7 := FALSE;
 END_IF;
 
 IF ((NOT machine.state.active)  AND xMBStop_TRN) THEN
 	xMBStop_TRN:= FALSE;
-	xOut_FlexStart:= FALSE;
-	xOut_FlexFastStart:= FALSE;
+	machine.io.out.FlexStart:= FALSE;
+	machine.io.out.FlexFastStart:= FALSE;
 	xTestPaxFeeder:= FALSE;
 	
 	wMBStop_Manual.7 := FALSE;
@@ -540,22 +540,22 @@ xMBRun_SlowConveyorsAll				:= wMBRun_Cleaning.7;
 xMBStop_SlowConveyorsAll			:= wMBStop_Cleaning.7;
 
 (* ###################################### *)
-xMB_SlowConveyorsAll:= xOut_FlexStart AND machine.state.convSlowModeForCleaning;
+xMB_SlowConveyorsAll:= machine.io.out.FlexStart AND machine.state.convSlowModeForCleaning;
 
 (* ###################################### *)
 (* FLEXLINK conveyor *)
 IF ( (NOT machine.state.active) AND xMBRun_SlowConveyorsAll) THEN
 	xMBRun_SlowConveyorsAll:= FALSE;
-	xOut_FlexStart:= TRUE;
-	xOut_FlexFastStart:= FALSE;
+	machine.io.out.FlexStart:= TRUE;
+	machine.io.out.FlexFastStart:= FALSE;
 	machine.state.convSlowModeForCleaning:= TRUE;
 	wMBRun_Cleaning.7 := FALSE;
 END_IF;
 
 IF ((NOT machine.state.active)  AND xMBStop_SlowConveyorsAll) THEN
 	xMBStop_SlowConveyorsAll:= FALSE;
-	xOut_FlexStart:= FALSE;
-	xOut_FlexFastStart:= FALSE;
+	machine.io.out.FlexStart:= FALSE;
+	machine.io.out.FlexFastStart:= FALSE;
 	machine.state.convSlowModeForCleaning:= FALSE;
 	wMBStop_Cleaning.7 := FALSE;
 END_IF
@@ -582,7 +582,7 @@ END_IF;
 (* Nozzle sealing valves *)
 xMBRun_NozzleSealingCleanValve	:= wMBStr_SealingCleanValve.2;
 xMBStop_NozzleSealingCleanValve	:= wMBStr_SealingCleanValve.3;
-xMB_EZ_NozzleSealingCleanValve:= xOut_NozzleSealingCleanValve;
+xMB_EZ_NozzleSealingCleanValve:= machine.io.out.NozzleSealingCleanValve;
 IF (g_b_Flag_EN_MAN_WORKS AND  xMBRun_NozzleSealingCleanValve ) THEN
 	xMBRun_NozzleSealingCleanValve:=FALSE;
 	machine.sealingCleanValve.fastStart();

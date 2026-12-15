@@ -47,12 +47,12 @@ machine.state.fillerPSE_safetyOK		:= wEstopStatus2.15;
 		
 
 (* ################################################################################## *)
-ETH_FL1ToPDP_KeyResetES12		:= xIn_KeyResetES12;
-ETH_FL1ToPDP_KeyUnlockCoverES12	:= xIn_KeyUnlockCoverES12;
-ETH_FL1ToPDP_KeyResetES13		:= xIn_KeyResetES13;
-ETH_FL1ToPDP_KeyUnlockCoverES13	:= xIn_KeyUnlockCoverES13;
-ETH_FL1ToPDP_KeyResetES14		:= xIn_KeyResetES14;
-ETH_FL1ToPDP_KeyUnlockCoverES14	:= xIn_KeyUnlockCoverES14;
+ETH_FL1ToPDP_KeyResetES12		:= machine.io.in.KeyResetES12;
+ETH_FL1ToPDP_KeyUnlockCoverES12	:= machine.io.in.KeyUnlockCoverES12;
+ETH_FL1ToPDP_KeyResetES13		:= machine.io.in.KeyResetES13;
+ETH_FL1ToPDP_KeyUnlockCoverES13	:= machine.io.in.KeyUnlockCoverES13;
+ETH_FL1ToPDP_KeyResetES14		:= machine.io.in.KeyResetES14;
+ETH_FL1ToPDP_KeyUnlockCoverES14	:= machine.io.in.KeyUnlockCoverES14;
 
 a0:= machine.safetyStatus.estopStatus.0;
 a8:= machine.safetyStatus.estopStatus.8;
@@ -61,29 +61,29 @@ a16:= machine.safetyStatus.estopStatus.16;
 a31:= machine.safetyStatus.estopStatus.31;
 
 
-xIn_KeyUnlockCoverES01:= machine.safetyStatus.stopStatus.0;
-xIn_KeyUnlockCoverES02:= machine.safetyStatus.stopStatus.1;
-xIn_KeyUnlockCoverES03:= machine.safetyStatus.stopStatus.2;
-xIn_KeyUnlockCoverES04:= machine.safetyStatus.stopStatus.3;
-xIn_KeyUnlockCoverES05:= machine.safetyStatus.stopStatus.4;
-xIn_KeyUnlockCoverES06:= machine.safetyStatus.stopStatus.5;
-xIn_KeyUnlockCoverES07:= machine.safetyStatus.stopStatus.6;
-xIn_KeyUnlockCoverES08:= machine.safetyStatus.stopStatus.7;
-xIn_KeyUnlockCoverES09:= machine.safetyStatus.stopStatus.8;
-xIn_KeyUnlockCoverES10:= machine.safetyStatus.stopStatus.9;
-xIn_KeyUnlockCoverES11:= machine.safetyStatus.stopStatus.10;
+machine.io.in.KeyUnlockCoverES01:= machine.safetyStatus.stopStatus.0;
+machine.io.in.KeyUnlockCoverES02:= machine.safetyStatus.stopStatus.1;
+machine.io.in.KeyUnlockCoverES03:= machine.safetyStatus.stopStatus.2;
+machine.io.in.KeyUnlockCoverES04:= machine.safetyStatus.stopStatus.3;
+machine.io.in.KeyUnlockCoverES05:= machine.safetyStatus.stopStatus.4;
+machine.io.in.KeyUnlockCoverES06:= machine.safetyStatus.stopStatus.5;
+machine.io.in.KeyUnlockCoverES07:= machine.safetyStatus.stopStatus.6;
+machine.io.in.KeyUnlockCoverES08:= machine.safetyStatus.stopStatus.7;
+machine.io.in.KeyUnlockCoverES09:= machine.safetyStatus.stopStatus.8;
+machine.io.in.KeyUnlockCoverES10:= machine.safetyStatus.stopStatus.9;
+machine.io.in.KeyUnlockCoverES11:= machine.safetyStatus.stopStatus.10;
 
-xIn_KeyUnlockCoverES15:= machine.safetyStatus.stopStatus.14;
-xIn_KeyUnlockCoverES16:= machine.safetyStatus.stopStatus.15;
-xIn_KeyUnlockCoverES17:= machine.safetyStatus.stopStatus.16;
+machine.io.in.KeyUnlockCoverES15:= machine.safetyStatus.stopStatus.14;
+machine.io.in.KeyUnlockCoverES16:= machine.safetyStatus.stopStatus.15;
+machine.io.in.KeyUnlockCoverES17:= machine.safetyStatus.stopStatus.16;
 
-xStopButton:= xIn_KeyUnlockCoverES02 OR xIn_KeyUnlockCoverES03 OR xIn_KeyUnlockCoverES12 OR xIn_KeyUnlockCoverES13 OR xIn_KeyUnlockCoverES14;
+xStopButton:= machine.io.in.KeyUnlockCoverES02 OR machine.io.in.KeyUnlockCoverES03 OR machine.io.in.KeyUnlockCoverES12 OR machine.io.in.KeyUnlockCoverES13 OR machine.io.in.KeyUnlockCoverES14;
 
 
-xStopRotatorButton:= xIn_KeyUnlockCoverES01 OR xIn_KeyUnlockCoverES02 OR xIn_KeyUnlockCoverES04 OR  
-						xIn_KeyUnlockCoverES05 OR xIn_KeyUnlockCoverES06 OR xIn_KeyUnlockCoverES07 OR
-							xIn_KeyUnlockCoverES08 OR xIn_KeyUnlockCoverES11 OR xIn_KeyUnlockCoverES12 OR xIn_KeyUnlockCoverES14 OR
-								xIn_KeyUnlockCoverES17;
+xStopRotatorButton:= machine.io.in.KeyUnlockCoverES01 OR machine.io.in.KeyUnlockCoverES02 OR machine.io.in.KeyUnlockCoverES04 OR  
+						machine.io.in.KeyUnlockCoverES05 OR machine.io.in.KeyUnlockCoverES06 OR machine.io.in.KeyUnlockCoverES07 OR
+							machine.io.in.KeyUnlockCoverES08 OR machine.io.in.KeyUnlockCoverES11 OR machine.io.in.KeyUnlockCoverES12 OR machine.io.in.KeyUnlockCoverES14 OR
+								machine.io.in.KeyUnlockCoverES17;
 
 (* ######################################################################################################################### *)
 machine.state.traplockStatus			:= machine.safetyStatus.traplockStatus.0 AND machine.safetyStatus.traplockStatus.1 AND
@@ -106,8 +106,8 @@ machine.es12_keysLamp(
 						machine.FL2packMLState.held OR machine.FL2packMLState.suspended, 
 	xEstopOK:= machine.safetyStatus.estopComplete AND machine.state.fillerPSE_safetyOK, 
 	xGuardOK:= machine.safetyStatus.fillerRDY AND machine.state.fillerPSE_safetyOK AND machine.state.traplockStatus,
-	xOut_ResetLed=> xOut_ES12_ResetLamp, 
-	xOut_StopLed=> xOut_ES12_UnlockLamp);
+	xOut_ResetLed=> machine.io.out.ES12_ResetLamp, 
+	xOut_StopLed=> machine.io.out.ES12_UnlockLamp);
 	
 (* ################################################################################## *)
 machine.es13_keysLamp(
@@ -123,8 +123,8 @@ machine.es13_keysLamp(
 						machine.FL2packMLState.held OR machine.FL2packMLState.suspended, 
 	xEstopOK:= machine.safetyStatus.estopComplete, 
 	xGuardOK:= machine.safetyStatus.fillerRDY AND machine.state.fillerPSE_safetyOK AND machine.state.traplockStatus,
-	xOut_ResetLed=> xOut_ES13_ResetLamp, 
-	xOut_StopLed=> xOut_ES13_UnlockLamp);
+	xOut_ResetLed=> machine.io.out.ES13_ResetLamp, 
+	xOut_StopLed=> machine.io.out.ES13_UnlockLamp);
 	
 (* ################################################################################## *)
 machine.es14_keysLamp(
@@ -140,8 +140,8 @@ machine.es14_keysLamp(
 						machine.FL2packMLState.held OR machine.FL2packMLState.suspended, 
 	xEstopOK:= machine.safetyStatus.estopComplete, 
 	xGuardOK:= machine.safetyStatus.fillerRDY AND machine.state.fillerPSE_safetyOK AND machine.state.traplockStatus,
-	xOut_ResetLed=> xOut_ES14_ResetLamp, 
-	xOut_StopLed=> xOut_ES14_UnlockLamp);
+	xOut_ResetLed=> machine.io.out.ES14_ResetLamp, 
+	xOut_StopLed=> machine.io.out.ES14_UnlockLamp);
 	
 (* ################################################################################## *)
 (* ################################################################################## *)

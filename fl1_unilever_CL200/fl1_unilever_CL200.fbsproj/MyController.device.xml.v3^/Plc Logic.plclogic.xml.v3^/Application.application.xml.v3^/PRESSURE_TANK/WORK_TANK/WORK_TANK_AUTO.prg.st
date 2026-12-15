@@ -35,7 +35,7 @@ xMBParam_CleaningParamLatch := wMBPar_Tank.4;
 
 
 iTankLevelAnalogComm := REAL_TO_INT(machine.tankVolume.state.tankActlevel/100*32767);
-xOut_RunPermissive	:= (machine.tankVolume.state.outProductFeeding AND machine.vA_MainInletValve.state.outOK) OR
+machine.io.out.RunPermissive	:= (machine.tankVolume.state.outProductFeeding AND machine.vA_MainInletValve.state.outOK) OR
 						CIP_Outputs.CIP_Ready;
 (* ###################################################################################################################### *)
 (* COUNT TIME PPHASE ALL *)

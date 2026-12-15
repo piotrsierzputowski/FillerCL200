@@ -32,11 +32,11 @@ END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
 IF machine.param.fl2_production THEN
-	xOut_CentringDevice:= ETH_FL2ToFL1_Center;
-	xOut_Tray:= ETH_FL2ToFL1_Tray;
+	machine.io.out.CentringDevice:= ETH_FL2ToFL1_Center;
+	machine.io.out.Tray:= ETH_FL2ToFL1_Tray;
 ELSE
-	xOut_CentringDevice:= machine.center.state.out;
-	xOut_Tray:= machine.tray.state.out;
+	machine.io.out.CentringDevice:= machine.center.state.out;
+	machine.io.out.Tray:= machine.tray.state.out;
 END_IF
 
 
@@ -67,7 +67,7 @@ machine.tray.sens.in			:= FALSE;
 machine.tray(
 		sens:= machine.tray.sens, 
 		active:= machine.state.active OR  machine.state.startDosing,
-		inEndSensor:= xIn_TrayInSens,	
+		inEndSensor:= machine.io.in.TrayInSens,	
 		outEndSensor:= TRUE, 
 		param:= machine.tray.param, 
 		state=> );
@@ -88,8 +88,8 @@ machine.center.sens.in				:= FALSE;
 machine.center(
 		sens:= machine.center.sens, 
 		active:= machine.state.active OR  machine.state.startDosing, 
-		inEndSensor:= xIn_CentrOpenSensor,	
-		outEndSensor:= xIn_CentrCloseSensor, 
+		inEndSensor:= machine.io.in.CentrOpenSensor,	
+		outEndSensor:= machine.io.in.CentrCloseSensor, 
 		param:= machine.center.param, 
 		state=> );
 

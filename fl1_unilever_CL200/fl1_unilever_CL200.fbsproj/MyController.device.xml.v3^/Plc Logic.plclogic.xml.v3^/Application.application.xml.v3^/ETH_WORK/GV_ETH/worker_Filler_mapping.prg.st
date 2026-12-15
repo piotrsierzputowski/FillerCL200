@@ -26,5 +26,5 @@ ETH_PDPToFl_guardStatus:=ETH_PDPToFl1.guardStatus;
 ETH_PDPToFl_SafetyOff:=ETH_PDPToFl1_SafetyOff;
 fl_production:=machine.param.fl1_production;
 mainAirValve_tank:=machine.state.mainAirValve_tank1;
-MainValveAirPressureSensor:=xIn_MainValveAirPressureSensor;
+MainValveAirPressureSensor:=machine.io.in.MainValveAirPressureSensor;
 ETH_PDPToFl_HH_TankLevSensor:=ETH_PDPToFl1_HH_TankLevSensor;

@@ -67,8 +67,8 @@ machine.xMainAirValve			:= ETH_PDPToFl1_safetyStatus.estopStatus.23;
 machine.xTankFL1AirValveCheck	:= ETH_PDPToFl1_safetyStatus.estopStatus.24;
 machine.xTankFL2AirValveCheck	:= ETH_PDPToFl1_safetyStatus.estopStatus.25;
 
-xIn_Estop_OK:= machine.safetyStatus.estopComplete OR machine.config.safetySim;
-xIn_Guard_OK:= (machine.safetyStatus.fillerRDY) OR machine.config.safetySim;
+machine.io.in.Estop_OK:= machine.safetyStatus.estopComplete OR machine.config.safetySim;
+machine.io.in.Guard_OK:= (machine.safetyStatus.fillerRDY) OR machine.config.safetySim;
 
 worker_safety ();
 worker_safety_hmi ();
@@ -113,7 +113,7 @@ END_IF
 (* ############################################################################################################## *)
 /// Auto alarm reset 
 IF machine.state.emergencyDelayed AND machine.state.globalAlarm THEN
-	R_TRIG_AutoAlrRst(CLK:= xIn_KeyReset, Q=> );
+	R_TRIG_AutoAlrRst(CLK:= machine.io.in.KeyReset, Q=> );
 	IF R_TRIG_AutoAlrRst.Q THEN
 		AlarmAutoClear ();	
 	END_IF
@@ -122,14 +122,14 @@ END_IF
 (* ############################################################################################################## *)
 /// Auto init 
 IF machine.state.emergencyDelayed AND (NOT machine.state.initializationStatus) AND (NOT machine.cmd.init) THEN
-	R_TRIG_RstAutoInit(CLK:= xIn_KeyReset, Q=> );
+	R_TRIG_RstAutoInit(CLK:= machine.io.in.KeyReset, Q=> );
 	IF R_TRIG_RstAutoInit.Q THEN
 		xRstPressTrig:= TRUE;
 	END_IF
-	IF (NOT xIn_KeyReset) THEN
+	IF (NOT machine.io.in.KeyReset) THEN
 		xRstPressTrig:= FALSE;	
 	END_IF
-	TON_RstAutoInit(IN:= xIn_KeyReset, PT:= T#2S, Q=> , ET=> );
+	TON_RstAutoInit(IN:= machine.io.in.KeyReset, PT:= T#2S, Q=> , ET=> );
 	IF TON_RstAutoInit.Q AND xRstPressTrig THEN
 		machine.cmd.init:= TRUE; 	
 	END_IF
@@ -147,29 +147,29 @@ machine.utilSafety(
 	xExMode:= FALSE,
 	xUnlockStopMode:= TRUE,
 	xLockHighSignal:= FALSE, 
-	xReset:= xIn_KeyReset OR ETH_Cap1ToFl.keyReset, 
-	xEstopOK:= xIn_Estop_OK, 
-	xGuardOK:= xIn_Guard_OK, 
+	xReset:= machine.io.in.KeyReset OR ETH_Cap1ToFl.keyReset, 
+	xEstopOK:= machine.io.in.Estop_OK, 
+	xGuardOK:= machine.io.in.Guard_OK, 
 	xSafetyExOK:= TRUE, 
 	xExternalEstop1:= ETH_Cap1ToFl.estopStatus,
 	xExternalEstop2:= TRUE, 
 	xExternalEstop3:= TRUE, 
 	xExternalEstop4:= TRUE, 
-	xUnlock:= xIn_UnlockDoor, 
+	xUnlock:= machine.io.in.UnlockDoor, 
 	xActive:= machine.state.active,
 	xPressureOK:= machine.airPressure.xAirPressureOK,
-	xOutReset=> xOut_SafetyReset, 
-	xOutResetEx=> xOut_SafetyExReset, 
-	xOutLedRst=> xOut_SafetyLED, 
-	xOutSafetyDown=> xOut_ExtEstop, 
-	xOutUnlock=> xOut_Latch,
+	xOutReset=> machine.io.out.SafetyReset, 
+	xOutResetEx=> machine.io.out.SafetyExReset, 
+	xOutLedRst=> machine.io.out.SafetyLED, 
+	xOutSafetyDown=> machine.io.out.ExtEstop, 
+	xOutUnlock=> machine.io.out.Latch,
 	xOutStopPulse=> xGlobalSTOP,
 	xOutStoping=> , 
-	xOutRstValve=> xOut_ResetSafetyValve);	
+	xOutRstValve=> machine.io.out.ResetSafetyValve);	
 	
 
-IF xIn_Estop_OK AND xIn_Guard_OK AND (NOT machine.airPressure.xAirPressureOK) THEN
-	R_TRIG_RstSafetyValve(CLK:= xIn_KeyReset , Q=> );
+IF machine.io.in.Estop_OK AND machine.io.in.Guard_OK AND (NOT machine.airPressure.xAirPressureOK) THEN
+	R_TRIG_RstSafetyValve(CLK:= machine.io.in.KeyReset , Q=> );
 	IF R_TRIG_RstSafetyValve.Q THEN
 		machine.utilSafety.resetValve ();	
 	END_IF
@@ -191,15 +191,15 @@ xMB_RearDoor2:= FALSE;
 xMB_RearDoor3:= FALSE;	
 
 (* ############################################################################################################## *)
-ETH_FL1ToFL2_xIn_MainValveAirPressureSensor		:= xIn_MainValveAirPressureSensor;
-ETH_FL1ToFL2_xIn_TankFL1AirPressure				:= xIn_TankFL1AirPressure;
-ETH_FL1ToFL2_xIn_TankFL2AirPressure				:= xIn_TankFL2AirPressure;
+ETH_FL1ToFL2_xIn_MainValveAirPressureSensor		:= machine.io.in.MainValveAirPressureSensor;
+ETH_FL1ToFL2_xIn_TankFL1AirPressure				:= machine.io.in.TankFL1AirPressure;
+ETH_FL1ToFL2_xIn_TankFL2AirPressure				:= machine.io.in.TankFL2AirPressure;
 
 (* ############################################################################################################## *)
 machine.airPressure(
 	digitalMode:= TRUE,
-	xAirSensor:= xIn_MainValveAirPressureSensor OR (NOT machine.config.airCheckEn) OR (NOT machine.safetyStatus.fillerRDY) OR (NOT machine.state.mainAirValve_fl),
-	wAirPressureAn:= iAn_Pressure, 
+	xAirSensor:= machine.io.in.MainValveAirPressureSensor OR (NOT machine.config.airCheckEn) OR (NOT machine.safetyStatus.fillerRDY) OR (NOT machine.state.mainAirValve_fl),
+	wAirPressureAn:= machine.io.in.Pressure, 
 	wPressureMin:= wMB_AirPressureMin, 
 	wPressuerMax:= wMB_AirPressureMax,
 	xMainValve:= machine.safetyStatus.fillerRDY AND machine.state.mainAirValve_fl,
@@ -220,8 +220,8 @@ machine.mainAirValveCheck(
 	safetyStatus:= machine.state.mainAirValve_fl, 
 	valveV1:=machine.state.mainAirValve_fl, 
 	valveV2:= machine.state.mainAirValve_fl, 
-	sensorS1:= xIn_MainValveConfirm1, 
-	sensorS2:= xIn_MainValveConfirm2, 
+	sensorS1:= machine.io.in.MainValveConfirm1, 
+	sensorS2:= machine.io.in.MainValveConfirm2, 
 	mainValveOK=> , 
 	mainValveErr=> );
 
@@ -237,8 +237,8 @@ END_IF
 (* ############################################################################################################## *)
 machine.tankFL1_airPressure(
 	digitalMode:= TRUE,
-	xAirSensor:= xIn_TankFL1AirPressure OR (NOT machine.config.airCheckEn),
-	wAirPressureAn:= iAn_Pressure, 
+	xAirSensor:= machine.io.in.TankFL1AirPressure OR (NOT machine.config.airCheckEn),
+	wAirPressureAn:= machine.io.in.Pressure, 
 	wPressureMin:= wMB_AirPressureMin, 
 	wPressuerMax:= wMB_AirPressureMax,
 	xMainValve:= machine.safetyStatus.fillerRDY AND machine.state.mainAirValve_fl,
@@ -248,7 +248,7 @@ machine.tankFL1_airPressure(
 	xAirError=> );
 	
 IF (machine.state.active OR machine.state.initializationRunning) AND machine.tankFL1_airPressure.xAirError AND (NOT machine.state.globalAlarm) THEN
-	IF  xIn_Estop_OK AND xIn_Guard_OK THEN
+	IF  machine.io.in.Estop_OK AND machine.io.in.Guard_OK THEN
 		xMBErr_TankFL1_AirPressure:= TRUE;	
 	END_IF
 	machine.tankFL1_airPressure.clrError ();
@@ -259,8 +259,8 @@ machine.tankFL1AirValveCheck(
 	safetyStatus:= machine.state.mainAirValve_tank1, 
 	valveV1:= machine.state.mainAirValve_tank1, 
 	valveV2:= machine.state.mainAirValve_tank1, 
-	sensorS1:= xIn_Tank1ValveConfirm1, 
-	sensorS2:= xIn_Tank1ValveConfirm2, 
+	sensorS1:= machine.io.in.Tank1ValveConfirm1, 
+	sensorS2:= machine.io.in.Tank1ValveConfirm2, 
 	mainValveOK=> , 
 	mainValveErr=> );
 
@@ -276,8 +276,8 @@ END_IF
 (* ############################################################################################################## *)
 machine.tankFL2_airPressure(
 	digitalMode:= TRUE,
-	xAirSensor:= xIn_TankFL2AirPressure OR (NOT machine.config.airCheckEn),
-	wAirPressureAn:= iAn_Pressure, 
+	xAirSensor:= machine.io.in.TankFL2AirPressure OR (NOT machine.config.airCheckEn),
+	wAirPressureAn:= machine.io.in.Pressure, 
 	wPressureMin:= wMB_AirPressureMin, 
 	wPressuerMax:= wMB_AirPressureMax,
 	xMainValve:= machine.safetyStatus.fillerRDY AND machine.state.mainAirValve_fl,
@@ -287,7 +287,7 @@ machine.tankFL2_airPressure(
 	xAirError=> );
 	
 IF (machine.state.active OR machine.state.initializationRunning) AND machine.tankFL2_airPressure.xAirError AND (NOT machine.state.globalAlarm) THEN
-	IF  xIn_Estop_OK AND xIn_Guard_OK THEN
+	IF  machine.io.in.Estop_OK AND machine.io.in.Guard_OK THEN
 		xMBErr_TankFL2_AirPressure:= TRUE;	
 	END_IF
 	machine.tankFL2_airPressure.clrError ();
@@ -299,8 +299,8 @@ machine.tankFL2AirValveCheck(
 	safetyStatus:= machine.state.mainAirValve_tank2, 
 	valveV1:=  machine.state.mainAirValve_tank2, 
 	valveV2:= machine.state.mainAirValve_tank2, 
-	sensorS1:= xIn_Tank2ValveConfirm1, 
-	sensorS2:= xIn_Tank2ValveConfirm2, 
+	sensorS1:= machine.io.in.Tank2ValveConfirm1, 
+	sensorS2:= machine.io.in.Tank2ValveConfirm2, 
 	mainValveOK=> , 
 	mainValveErr=> );
 
@@ -315,18 +315,18 @@ END_IF
 (* ######################################################################################################################### *)
 machine.nozzleBreakFL1_airPressure(
 	digitalMode:= TRUE,
-	xAirSensor:= xIn_NozzleBreakFL1AirPressure OR (NOT machine.config.airCheckEn),
-	wAirPressureAn:= iAn_Pressure, 
+	xAirSensor:= machine.io.in.NozzleBreakFL1AirPressure OR (NOT machine.config.airCheckEn),
+	wAirPressureAn:= machine.io.in.Pressure, 
 	wPressureMin:= wMB_AirPressureMin, 
 	wPressuerMax:= wMB_AirPressureMax,
-	xMainValve:= xIn_Estop_OK AND xIn_Guard_OK,
+	xMainValve:= machine.io.in.Estop_OK AND machine.io.in.Guard_OK,
 	xRun:=  TRUE, 
 	wAirPressure=> ,
 	xAirPressureOK=> , 
 	xAirError=> );
 	
 IF (machine.state.active OR machine.state.initializationRunning) AND machine.nozzleBreakFL1_airPressure.xAirError AND (NOT machine.state.globalAlarm) THEN
-	IF  xIn_Estop_OK AND xIn_Guard_OK THEN
+	IF  machine.io.in.Estop_OK AND machine.io.in.Guard_OK THEN
 		xMBErr_BreakValveAirPressureFL1:= TRUE;	
 	END_IF
 	machine.nozzleBreakFL1_airPressure.clrError ();
@@ -336,18 +336,18 @@ END_IF
 (* ######################################################################################################################### *)
 machine.nozzleBreakFL2_airPressure(
 	digitalMode:= TRUE,
-	xAirSensor:= xIn_NozzleBreakFL2AirPressure OR (NOT machine.config.airCheckEn),
-	wAirPressureAn:= iAn_Pressure, 
+	xAirSensor:= machine.io.in.NozzleBreakFL2AirPressure OR (NOT machine.config.airCheckEn),
+	wAirPressureAn:= machine.io.in.Pressure, 
 	wPressureMin:= wMB_AirPressureMin, 
 	wPressuerMax:= wMB_AirPressureMax,
-	xMainValve:= xIn_Estop_OK AND xIn_Guard_OK,
+	xMainValve:= machine.io.in.Estop_OK AND machine.io.in.Guard_OK,
 	xRun:=  TRUE, 
 	wAirPressure=> ,
 	xAirPressureOK=> , 
 	xAirError=> );
 	
 IF (machine.state.active OR machine.state.initializationRunning) AND machine.nozzleBreakFL2_airPressure.xAirError AND (NOT machine.state.globalAlarm) THEN
-	IF  xIn_Estop_OK AND xIn_Guard_OK THEN
+	IF  machine.io.in.Estop_OK AND machine.io.in.Guard_OK THEN
 		xMBErr_BreakValveAirPressureFL2:= TRUE;	
 	END_IF
 	machine.nozzleBreakFL2_airPressure.clrError ();
@@ -393,15 +393,15 @@ END_CASE
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-xOut_FL1_LampGreen		:= xOut_LampGreen;
-xOut_FL1_LampWhite		:= xOut_LampWhite;
-xOut_FL1_LampRed		:= xOut_LampRed;
-xOut_FL1_LampBlue		:= xOut_LampBlue;
+machine.io.out.FL1_LampGreen		:= machine.io.out.LampGreen;
+machine.io.out.FL1_LampWhite		:= machine.io.out.LampWhite;
+machine.io.out.FL1_LampRed		:= machine.io.out.LampRed;
+machine.io.out.FL1_LampBlue		:= machine.io.out.LampBlue;
 
-xOut_FL2_LampGreen		:= xOut_LampGreen;
-xOut_FL2_LampWhite		:= xOut_LampWhite;
-xOut_FL2_LampRed		:= xOut_LampRed;
-xOut_FL2_LampBlue		:= xOut_LampBlue;
+machine.io.out.FL2_LampGreen		:= machine.io.out.LampGreen;
+machine.io.out.FL2_LampWhite		:= machine.io.out.LampWhite;
+machine.io.out.FL2_LampRed		:= machine.io.out.LampRed;
+machine.io.out.FL2_LampBlue		:= machine.io.out.LampBlue;
 
 
 xGlobalActive:= machine.state.active OR  ETH_FL2ToFL1.active;
@@ -418,14 +418,14 @@ const:= xGlobalActive  AND (NOT xGlobalAlarm) AND (NOT xMB_FirstCycle) AND (NOT 
 			(machine.tankVolume.state.tankLowLevel OR (NOT xMBPar_DosingON)) AND machine.state.containerOK,
 timOn:= 0.3, 
 timOff:= 0.6, 
-out=> xOut_LampGreen);
+out=> machine.io.out.LampGreen);
 
 machine.lamp.blue(
 blink:= xGlobalActive  AND (NOT xGlobalAlarm) AND (machine.state.containerEmpty OR (NOT machine.state.containerOK)), 
 const:= FALSE, 
 timOn:= 0.3, 
 timOff:= 0.6, 
-out=> xOut_LampBlue);
+out=> machine.io.out.LampBlue);
 
 
 
@@ -434,14 +434,14 @@ blink:= xGlobalAlarm,
 const:= FALSE, 
 timOn:= 0.3, 
 timOff:= 0.6, 
-out=> xOut_LampRed);
+out=> machine.io.out.LampRed);
 
 machine.lamp.white(
 blink:= FALSE,
 const:= (NOT xGlobalActive) AND (NOT xGlobalAlarm),
 timOn:= 0.3, 
 timOff:= 0.6, 
-out=> xOut_LampWhite);
+out=> machine.io.out.LampWhite);
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 

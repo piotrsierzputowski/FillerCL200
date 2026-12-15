@@ -71,8 +71,8 @@ END_IF
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
 
-xLevelSensorPowerON_1	:= ibModule_9_IBStatusIW1>0 ;
-TON_LevelSensorSignalMiss(IN:=(xLevelSensorPowerON_1),PT:= T#10S, Q=> , ET=> );
+machine.io.in.xLevelSensorPowerON_1	:= ibModule_9_IBStatusIW1>0 ;
+TON_LevelSensorSignalMiss(IN:=(machine.io.in.xLevelSensorPowerON_1),PT:= T#10S, Q=> , ET=> );
 IF TON_LevelSensorSignalMiss.Q OR LevelSensorError THEN
 	xTank_MBErr_TankLevelSensorOFF:= TRUE;
 	 LevelSensorError := FALSE;
@@ -87,7 +87,7 @@ ConditionsActive := machine.tankVolume.state.outProductFeeding
 // Start monitoring on rising edge of the conditions
 IF (ConditionsActive OR TimeoutTimer.Q) AND NOT Monitoring THEN
     Monitoring := TRUE;   
-    LastLevel := iIn_VolumeMeasureBuffertank;
+    LastLevel := machine.io.in.VolumeMeasureBuffertank;
     LevelChanged := FALSE;
     TimeoutTimer(IN := FALSE);
 END_IF;
@@ -95,9 +95,9 @@ END_IF;
 // Continuous monitoring
 IF Monitoring AND NOT TimeoutTimer.Q THEN
     // Check for change >0.5%
-    IF ABS(iIn_VolumeMeasureBuffertank - LastLevel) > 100 THEN
+    IF ABS(machine.io.in.VolumeMeasureBuffertank - LastLevel) > 100 THEN
         LevelChanged := TRUE;
-        LastLevel := iIn_VolumeMeasureBuffertank;  // Update reference
+        LastLevel := machine.io.in.VolumeMeasureBuffertank;  // Update reference
     END_IF;
     
     // Start timer when conditions active

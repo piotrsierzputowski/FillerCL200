@@ -45,12 +45,12 @@ machine.vH_sprayBollsValve.sens.in					:= FALSE;
 machine.vH_sprayBollsValve(
 	sens:= machine.vH_sprayBollsValve.sens, 
 	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
-	inEndSensor:= xIn_H_SprayballValveClose,
-	outEndSensor:= xIn_H_SprayballValveOpen, 
+	inEndSensor:= machine.io.in.H_SprayballValveClose,
+	outEndSensor:= machine.io.in.H_SprayballValveOpen, 
 	param:= machine.vH_sprayBollsValve.param, 
 	state=> );
 	
-xOut_H_SprayballValve:= machine.vH_sprayBollsValve.state.out;
+machine.io.out.H_SprayballValve:= machine.vH_sprayBollsValve.state.out;
 
 IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
 	R_TRIG_SprayballValveH_O(CLK:= machine.vH_sprayBollsValve.state.outErr, Q=> );	IF R_TRIG_SprayballValveH_O.Q THEN	xTank_MBErr_CollectorDrainValve_H_O:= TRUE;	END_IF
@@ -73,12 +73,12 @@ machine.vI_sprayBollsValve.sens.in					:= FALSE;
 machine.vI_sprayBollsValve(
 	sens:= machine.vI_sprayBollsValve.sens, 
 	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
-	inEndSensor:= xIn_I_SprayballValveClose,
-	outEndSensor:= xIn_I_SprayballValveOpen, 
+	inEndSensor:= machine.io.in.I_SprayballValveClose,
+	outEndSensor:= machine.io.in.I_SprayballValveOpen, 
 	param:= machine.vI_sprayBollsValve.param, 
 	state=> );
 	
-xOut_I_SprayballValve:= machine.vI_sprayBollsValve.state.out;
+machine.io.out.I_SprayballValve:= machine.vI_sprayBollsValve.state.out;
 
 IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
 	R_TRIG_SprayballValveI_O(CLK:= machine.vI_sprayBollsValve.state.outErr, Q=> );	IF R_TRIG_SprayballValveI_O.Q THEN	xTank_MBErr_CollectorDrainValve_I_O:= TRUE;	END_IF
@@ -101,12 +101,12 @@ machine.vT_CIPValve.sens.in						:= FALSE;
 machine.vT_CIPValve(
 	sens:= machine.vT_CIPValve.sens, 
 	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
-	inEndSensor:= xIn_T_CIP_ValveClose OR (NOT machine.config.enableValveT),
-	outEndSensor:= xIn_T_CIP_ValveOpen OR (NOT machine.config.enableValveT), 
+	inEndSensor:= machine.io.in.T_CIP_ValveClose OR (NOT machine.config.enableValveT),
+	outEndSensor:= machine.io.in.T_CIP_ValveOpen OR (NOT machine.config.enableValveT), 
 	param:= machine.vT_CIPValve.param, 
 	state=> );
 	
-xOut_T_CIP_Valve:= machine.vT_CIPValve.state.out;
+machine.io.out.T_CIP_Valve:= machine.vT_CIPValve.state.out;
 
 IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
 	R_TRIG_CIPValveO(CLK:= machine.vT_CIPValve.state.outErr, Q=> );	IF R_TRIG_CIPValveO.Q THEN	xTank_MBErr_CIPValve_T_O:= TRUE;	END_IF

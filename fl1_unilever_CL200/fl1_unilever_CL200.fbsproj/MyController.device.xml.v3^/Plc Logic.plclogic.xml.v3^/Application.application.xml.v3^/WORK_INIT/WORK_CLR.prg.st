@@ -21,10 +21,10 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
-xOut_FlexStart			:= FALSE;
-xOut_FlexFastStart		:= FALSE;
+machine.io.out.FlexStart			:= FALSE;
+machine.io.out.FlexFastStart		:= FALSE;
 
-xOut_Work				:= FALSE;
+machine.io.out.Work				:= FALSE;
 machine.state.active	:= FALSE;
 
 

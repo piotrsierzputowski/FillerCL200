@@ -56,7 +56,7 @@ __IMPLEMENTATION__
 (* #################################################################################################################################################### *)
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-xFlag_FLEX_WORK:= xOut_FlexStart OR xOut_FlexFastStart;
+xFlag_FLEX_WORK:= machine.io.out.FlexStart OR machine.io.out.FlexFastStart;
 
 (* ############################################################################################################## *)
 WORK_TST_DOSING ();
@@ -64,12 +64,12 @@ WORK_AUTO_FILLER_TEST ();
 (* ############################################################################################################## *)
 
 (* ############################################################################################################## *)
-g_b_Door_Close:= xIn_CS40_FronDoorL AND xIn_CS40_FronDoorR AND xIn_CS40_RearDoorL AND 
-					xIn_CS40_PlatineDoor;
+g_b_Door_Close:= machine.io.in.CS40_FronDoorL AND machine.io.in.CS40_FronDoorR AND machine.io.in.CS40_RearDoorL AND 
+					machine.io.in.CS40_PlatineDoor;
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-IF (NOT machine.state.active) AND (NOT xOut_FlexStart) AND machine.state.stoping THEN
+IF (NOT machine.state.active) AND (NOT machine.io.out.FlexStart) AND machine.state.stoping THEN
 	machine.state.stoping:= FALSE;
 END_IF
 
@@ -222,9 +222,9 @@ END_IF
 (* ################################################ *)
 600: // Stop flex outputs, buffer tank and dosing module, go to 610
 TON_WaitForEndDosingCycle (IN:=FALSE , PT:= , Q=> , ET=> );
-xOut_FlexStart:= FALSE;
-xOut_FlexFastStart:= FALSE;
-xOut_Work:= FALSE;
+machine.io.out.FlexStart:= FALSE;
+machine.io.out.FlexFastStart:= FALSE;
+machine.io.out.Work:= FALSE;
 
 machine.TankBuffer.drive.stop ();
 
@@ -246,18 +246,18 @@ distep_Work_ALL:= 0;
 (* ################################################ *)
 (* Run without filling *)
 1000: // Run without filling: set flex start and work outputs, go to 1010
-xOut_FlexStart:= TRUE;
-xOut_FlexFastStart:= FALSE;
-xOut_Work:= TRUE;
+machine.io.out.FlexStart:= TRUE;
+machine.io.out.FlexFastStart:= FALSE;
+machine.io.out.Work:= TRUE;
 
 distep_Work_ALL:= 1010;
 
 (* ################################################ *)
 1010: // Wait for stop -> 600; not ready, E-stop or alarm -> 2000
 IF machine.state.stoping OR ((NOT machine.state.active) AND (NOT machine.state.transparentMode)) THEN
-		xOut_FlexStart:= FALSE;
-		xOut_FlexFastStart:= FALSE;
-		xOut_Work:= FALSE;
+		machine.io.out.FlexStart:= FALSE;
+		machine.io.out.FlexFastStart:= FALSE;
+		machine.io.out.Work:= FALSE;
 		distep_Work_ALL:= 600;
 ELSIF (NOT machine.safetyStatus.fillerRDY) THEN
 	distep_Work_ALL:= 2000;

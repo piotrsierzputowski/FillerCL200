@@ -34,20 +34,20 @@ machine.OUTpackMLState	:= ETH_PackMLToFl_OUTpackMLState;
 (* ################################################################################## *)
 (* ################################################################################## *)
 IF (NOT machine.safetyStatus.estopComplete) THEN
-	xOut_DoorLock:= TRUE;
+	machine.io.out.DoorLock:= TRUE;
 END_IF
 IF machine.safetyStatus.globalReset THEN
-	xOut_DoorLock:= FALSE;
+	machine.io.out.DoorLock:= FALSE;
 END_IF
 
 IF (machine.packML_u2.state.workState.stopped OR machine.packML_u2.state.workState.aborted) AND 
 	(machine.MCpackMLState.stopped OR machine.MCpackMLState.aborted) THEN
-	xOut_DoorLock:= TRUE;
+	machine.io.out.DoorLock:= TRUE;
 END_IF
 
 IF (machine.packML_u2.state.workState.idle OR machine.packML_u2.state.workState.starting OR machine.packML_u2.state.workState.execute) OR
 	(machine.MCpackMLState.idle OR machine.MCpackMLState.starting OR machine.MCpackMLState.execute) THEN
-	xOut_DoorLock:= FALSE;
+	machine.io.out.DoorLock:= FALSE;
 END_IF
 
 
