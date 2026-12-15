@@ -104,7 +104,6 @@ VAR_GLOBAL
 	xMBRun_RYN					 		(*AT  %MX54.11*) : BOOL;	(* Rynienka wysun *)
 	xMBRun_Cleaning					 		(*AT  %MX54.12*) : BOOL;	(* Uruchom mycie *)
 	xMBRun_CENTR					 		(*AT  %MX54.13*) : BOOL;	(* Uruchom centrownik *)
-	xMBRun_AZOT				 	 		(*AT  %MX54.14*) : BOOL;	(* Otworz zawor azotu *)
 	xMBRun_INIT					 	 	(*AT  %MX54.15*): BOOL;	(* Uruchom inicjalizacje *)
 
 (* ######################################################################################### *)
@@ -122,7 +121,6 @@ VAR_GLOBAL
 	xMBStop_RYN					 		(*AT  %MX54.11*) : BOOL;	(* Rynienka wysun *)
 	xMBStop_Cleaning					 	(*AT  %MX54.12*) : BOOL;	(* Uruchom mycie *)
 	xMBStop_CENTR					 	(*AT  %MX54.13*) : BOOL;	(* Uruchom centrownik *)
-	xMBStop_AZOT				 	 		(*AT  %MX54.14*) : BOOL;	(* Otworz zawor azotu *)
 	xMBStop_INIT					 	 	(*AT  %MX54.15*): BOOL;	(* Uruchom inicjalizacje *)
 
 (* ######################################################################################### *)
@@ -135,7 +133,6 @@ VAR_GLOBAL
 
 
 	//xMBRun_Zaw_Ssanie					(*AT  %MX56.5*) : BOOL;		(* Zawor ssanie *)
-	xMBRun_RESET_NAP			 			(*AT  %MX56.8*) : BOOL;		(* Reset napedow *)
 
 	xMBRun_MainValve						(*AT  %MX56.11*) : BOOL;	(* Silownik glowicy zakrecajacej *)
 	xMBRun_Nozzle_Pos_Mid1					(*AT  %MX56.12*) : BOOL;		(* Dojazd wylewek na pozycje Posr2 *)
@@ -151,7 +148,6 @@ VAR_GLOBAL
 	xMBStop_NozzleMoveToOutside							: BOOL;
 
 	//xMBStop_Zaw_Ssanie					(*AT  %MX56.5*) : BOOL;		(* Zawor ssanie *)
-	xMBStop_RESET_NAP			 		(*AT  %MX56.8*) : BOOL;		(* Reset napedow *)
 
 	xMBStop_MainValve					(*AT  %MX56.11*) : BOOL;	(* Silownik glowicy zakrecajacej *)
 	xMBStop_Nozzle_Pos_Mid1				(*AT  %MX56.12*) : BOOL;		(* Dojazd wylewek na pozycje Posr2 *)
@@ -161,7 +157,6 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 	wMBRun_Disable		AT		%MW58:WORD;	// 40059: dry run disable, door disable - set
 	xMBRun_Trn_HOME						(*AT  %MX58.2*) : BOOL;
-	xMBRun_Trn_CYKL						(*AT  %MX58.3*) : BOOL;
 	xMBRun_Trn_FAST						(*AT  %MX58.4*) : BOOL;
 	xMBRun_CENTR_HOME					(*AT  %MX58.5*) : BOOL;		(* Uruchom inicjalizacje centrownikow *)
 	xMBRun_CENTR_Pos_Wait	 				(*AT  %MX58.6*) : BOOL;		(* Dojazd centrownikow na pozycje oczekiwania *)
@@ -173,7 +168,6 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 	wMBStop_Disable		AT		%MW59:WORD;	// 40060: dry run disable, door disable - reset
 	xMBStop_Trn_HOME						(*AT  %MX58.2*) : BOOL;
-	xMBStop_Trn_CYKL						(*AT  %MX58.3*) : BOOL;
 	xMBStop_Trn_FAST						(*AT  %MX58.4*) : BOOL;
 	xMBStop_CENTR_HOME					(*AT  %MX58.5*) : BOOL;		(* Uruchom inicjalizacje centrownikow *)
 	xMBStop_CENTR_Pos_Wait	 			(*AT  %MX58.6*) : BOOL;		(* Dojazd centrownikow na pozycje oczekiwania *)
@@ -241,7 +235,6 @@ VAR_GLOBAL
 	xMBRun_EZ_Doz2						(*AT  %MX67.2*) : BOOL;
 
 	xMBRun_CleanOnWork					(*AT  %MX67.13*) : BOOL;
-	xMBRun_Sanityzacja					(*AT  %MX67.14*) : BOOL;
 
 (* ######################################################################################### *)
 	wMBStop_Valves		AT		%MW68:WORD;	// 40069: dosing / distributor / inlet valves - reset
@@ -249,7 +242,6 @@ VAR_GLOBAL
 	xMBStop_EZ_Doz2						(*AT  %MX68.2*) : BOOL;
 
 	xMBStop_CleanOnWork					(*AT  %MX68.13*) : BOOL;
-	xMBStop_Sanityzacja					(*AT  %MX68.14*) : BOOL;
 	
 (* ######################################################################################### *)
 	
@@ -288,13 +280,11 @@ VAR_GLOBAL
 	
 (* ######################################################################################### *)
 	
-	xMBRun_PodWieczekCycle1				(*AT  %MX75.13*) : BOOL;
 	
 
 (* ######################################################################################### *)
 
 	
-	xMBStop_PodWieczekCycle1				(*AT  %MX75.13*) : BOOL;
 	
 	
 (* ######################################################################################### *)

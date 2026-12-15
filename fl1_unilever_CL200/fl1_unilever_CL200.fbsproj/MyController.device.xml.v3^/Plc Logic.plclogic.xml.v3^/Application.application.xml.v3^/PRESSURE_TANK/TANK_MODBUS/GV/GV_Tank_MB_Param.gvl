@@ -71,8 +71,6 @@ wMB_PressureValueForCleaning					AT %MW3121 : WORD; 		(* 0.01 Bar *)
 (* ###################################################################### *)
 
 wMB_TimeForEmpty								AT %MW3122 : WORD; 										
-wMB_TimeON_SanitationSproeibol_S				AT %MW3123 : WORD; 		(* [s] *)
-wMB_TimeOFF_SanitationSproeibol_S				AT %MW3124 : WORD; 		(* [s] *)
 wMB_SetPointHighMAX_VolumeMeasureBuffertank		AT %MW3125 : WORD; 		(* [ 0.1 L] *)
 wMB_DrainWay			AT		%MW3126:		WORD;
 
