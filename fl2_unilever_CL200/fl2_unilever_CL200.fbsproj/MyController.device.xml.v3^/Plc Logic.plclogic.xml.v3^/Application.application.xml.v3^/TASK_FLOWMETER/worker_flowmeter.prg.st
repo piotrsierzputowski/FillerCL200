@@ -56,7 +56,7 @@ __IMPLEMENTATION__
 worker_festo_io ();
 
 FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
-	fillerMachine.nozzles[idxNozzle].opened:= xOut_Nozzle[idxNozzle];
+	fillerMachine.nozzles[idxNozzle].opened:= machine.io.out.Nozzle[idxNozzle];
 	
 	IF fillerMachine.nozzles[idxNozzle].open THEN
 		fillerMachine.nozzleDosing[idxNozzle].drive.openNozzle(FALSE);

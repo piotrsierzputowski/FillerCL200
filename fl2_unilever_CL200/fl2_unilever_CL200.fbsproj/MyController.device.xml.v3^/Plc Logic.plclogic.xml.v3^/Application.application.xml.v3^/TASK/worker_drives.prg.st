@@ -54,12 +54,12 @@ machine.tray.sens.in			:= FALSE;
 machine.tray(
 		sens:= machine.tray.sens, 
 		active:= machine.state.active OR  machine.state.startDosing,
-		inEndSensor:= xIn_TrayInSens OR (NOT machine.config.trayCheckEn),	
+		inEndSensor:= machine.io.in.TrayInSens OR (NOT machine.config.trayCheckEn),	
 		outEndSensor:= TRUE, 
 		param:= machine.tray.param, 
 		state=> );
 		
-xOut_Tray:= machine.tray.state.out;
+machine.io.out.Tray:= machine.tray.state.out;
 
 (* ############################################################################################################## *)
 (* Center *)
@@ -76,12 +76,12 @@ machine.center.sens.in				:= FALSE;
 machine.center(
 		sens:= machine.center.sens, 
 		active:= machine.state.active OR  machine.state.startDosing, 
-		inEndSensor:= xIn_CentrOpenSensor OR (NOT machine.param.fl2_production),	
-		outEndSensor:= TRUE,//xIn_CentrCloseSensor, 
+		inEndSensor:= machine.io.in.CentrOpenSensor OR (NOT machine.param.fl2_production),	
+		outEndSensor:= TRUE,//machine.io.in.CentrCloseSensor, 
 		param:= machine.center.param, 
 		state=> );
 
-xOut_CentringDevice:= machine.center.state.out;
+machine.io.out.CentringDevice:= machine.center.state.out;
 
 IF machine.center.state.inErr THEN
 	xMBErr_CenterDeviceOpenSensor:= TRUE;

@@ -50,9 +50,9 @@ xSafetyOff:= NOT (machine.safetyStatus.fillerRDY AND machine.airPressure.xAirPre
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 IF machine.vA_MainInletValve.state.out AND machine.tankVolume.state.outProductFeeding AND (NOT machine.state.manualMode) THEN
-	xOut_AirpressureFeedingWaterpump:= TRUE;
+	machine.io.out.AirpressureFeedingWaterpump:= TRUE;
 ELSE
-	xOut_AirpressureFeedingWaterpump:= FALSE;
+	machine.io.out.AirpressureFeedingWaterpump:= FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
@@ -71,12 +71,12 @@ machine.vA_MainInletValve.sens.in					:= FALSE;
 machine.vA_MainInletValve(
 	sens:= machine.vA_MainInletValve.sens, 
 	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
-	inEndSensor:= xIn_A_MainInletValveClose OR xSafetyOff, 
-	outEndSensor:= xIn_A_MainInletValveOpen OR xSafetyOff,
+	inEndSensor:= machine.io.in.A_MainInletValveClose OR xSafetyOff, 
+	outEndSensor:= machine.io.in.A_MainInletValveOpen OR xSafetyOff,
 	param:= machine.vA_MainInletValve.param, 
 	state=> );
 	
-xOut_A_MainInletValve:= machine.vA_MainInletValve.state.out;
+machine.io.out.A_MainInletValve:= machine.vA_MainInletValve.state.out;
 
 IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
 	R_TRIG_InletValve1O(CLK:= machine.vA_MainInletValve.state.outErr, Q=> );	IF R_TRIG_InletValve1O.Q THEN	xTank_MBErr_ProductFeedingValve_A_O:= TRUE;	END_IF

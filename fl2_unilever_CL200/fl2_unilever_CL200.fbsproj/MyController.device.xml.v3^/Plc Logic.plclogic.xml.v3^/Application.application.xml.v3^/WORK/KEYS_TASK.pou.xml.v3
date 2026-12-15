@@ -88,7 +88,7 @@ __V3_CONTENT__
               <List2 Name="InputItems">
                 <Single Type="{9de7f100-1b87-424c-a62e-45b0cfc85ed2}" Method="IArchivable">
                   <Single Name="Operand" Type="{c9b2f165-48a2-4a45-8326-3952d8a3d708}" Method="IArchivable">
-                    <Single Name="Operand" Type="string">xIn_NozzleBarrier</Single>
+                    <Single Name="Operand" Type="string">machine.io.in.NozzleBarrier</Single>
                     <Single Name="Type" Type="string">BOOL</Single>
                     <Single Name="Comment" Type="string"></Single>
                     <Single Name="SymbolComment" Type="string"></Single>
@@ -228,7 +228,7 @@ __V3_CONTENT__
               <List2 Name="InputItems">
                 <Single Type="{9de7f100-1b87-424c-a62e-45b0cfc85ed2}" Method="IArchivable">
                   <Single Name="Operand" Type="{c9b2f165-48a2-4a45-8326-3952d8a3d708}" Method="IArchivable">
-                    <Single Name="Operand" Type="string">xIn_NozzleBarrier</Single>
+                    <Single Name="Operand" Type="string">machine.io.in.NozzleBarrier</Single>
                     <Single Name="Type" Type="string">BOOL</Single>
                     <Single Name="Comment" Type="string"></Single>
                     <Single Name="SymbolComment" Type="string"></Single>
@@ -347,7 +347,7 @@ __V3_CONTENT__
               <List2 Name="InputItems">
                 <Single Type="{9de7f100-1b87-424c-a62e-45b0cfc85ed2}" Method="IArchivable">
                   <Single Name="Operand" Type="{c9b2f165-48a2-4a45-8326-3952d8a3d708}" Method="IArchivable">
-                    <Single Name="Operand" Type="string">xIn_NozzleBarrier</Single>
+                    <Single Name="Operand" Type="string">machine.io.in.NozzleBarrier</Single>
                     <Single Name="Type" Type="string">BOOL</Single>
                     <Single Name="Comment" Type="string"></Single>
                     <Single Name="SymbolComment" Type="string"></Single>

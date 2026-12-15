@@ -42,8 +42,8 @@ __IMPLEMENTATION__
 (* ######################################################################################### *)
 (* ######################################################################################### *)
 (* ######################################################################################### *)
-IF (iIn_PressureMeasureBuffertank>0) THEN
-	rPressureMeasureBuffertank_mA:= INT_TO_REAL (iIn_PressureMeasureBuffertank);
+IF (machine.io.in.PressureMeasureBuffertank>0) THEN
+	rPressureMeasureBuffertank_mA:= INT_TO_REAL (machine.io.in.PressureMeasureBuffertank);
 ELSE
 	rPressureMeasureBuffertank_mA:= 0;	
 END_IF
@@ -53,7 +53,7 @@ wPressureMeasureBuffertank_Bar:= REAL_TO_WORD (rPressureMeasureBuffertank_Bar);
 wMB_PressureMeasureBuffertank:=  wPressureMeasureBuffertank_Bar;
 
 (* ######################################################################################### *)	
-rActTemp:= ((0.0032 * iiIn_TemperatureMeasureBuffertank) - 7.982);	
+rActTemp:= ((0.0032 * machine.io.in.TemperatureMeasureBuffertank) - 7.982);	
 TON_rActTemp(IN:=rActTemp>=50, PT:=T#5S,  Q=>, ET=>);// Tank temperature check 
 R_Trig_TempErr(CLK:= TON_rActTemp.Q, Q=> );
 
@@ -77,7 +77,7 @@ wMB_TemperatureMeasureBuffertank := wTemperatureMeasureBuffertank;
 (*Analog Level Sensor*)
 
 fillerMachine.analogLevelSensor(
-	levelAnalogSignal:=iOut_VolumeMeasureBuffertank,
+	levelAnalogSignal:=machine.io.out.VolumeMeasureBuffertank,
 	lowLevelValue:=WORD_TO_REAL(wMB_SetPointMIN_VolumeMeasureBuffertank)/10,
 	highLevelValue:=WORD_TO_REAL(wMB_SetPointMAX_VolumeMeasureBuffertank)/10,
 	linearization_a:= 0.0187,
@@ -94,10 +94,10 @@ fillerMachine.analogLevelSensor(
 
 
 rVolumeMeasureBuffertank_L:= fillerMachine.analogLevelSensor.levelValue;
-wMB_analogValueVolumeMeasure:=  INT_TO_WORD (iOut_VolumeMeasureBuffertank);
+wMB_analogValueVolumeMeasure:=  INT_TO_WORD (machine.io.out.VolumeMeasureBuffertank);
 wVolumeMeasureBuffertank_L:= REAL_TO_WORD (rVolumeMeasureBuffertank_L*10);
 wMB_VolumeMeasureBuffertank:= wVolumeMeasureBuffertank_L;
-g_W_Act_TankLevelNoScaling:= INT_TO_WORD (iIn_VolumeMeasureBuffertank);
+g_W_Act_TankLevelNoScaling:= INT_TO_WORD (machine.io.in.VolumeMeasureBuffertank);
 
 
 (* ############################################################################################################## *)
@@ -106,22 +106,22 @@ g_W_Act_TankLevelNoScaling:= INT_TO_WORD (iIn_VolumeMeasureBuffertank);
 
 (* ######################################################################################### *)
 (*y = -3E-05x2 + 0,5374x - 8E-12*)
-iOut_VolumeMeasureBuffertank:= iIn_VolumeMeasureBuffertank;
+machine.io.out.VolumeMeasureBuffertank:= machine.io.in.VolumeMeasureBuffertank;
 
 
 
 
 (* ######################################################################################### *)
 (* ######################################################################################### *)
-xMB_AirpressureFeedingWaterpump:= xOut_AirpressureFeedingWaterpump;
-xMB_AirpressureFeedingBuffertank:= xOut_AirpressureFeedingBuffertank;
+xMB_AirpressureFeedingWaterpump:= machine.io.out.AirpressureFeedingWaterpump;
+xMB_AirpressureFeedingBuffertank:= machine.io.out.AirpressureFeedingBuffertank;
 
 (* ######################################################################################### *)
 (* ######################################################################################### *)
 
 
 (* ######################################################################################### *)
-xMB_HIGH_MAX_LEVEL:= xIn_HIGH_MAX_LEVEL;
+xMB_HIGH_MAX_LEVEL:= machine.io.in.HIGH_MAX_LEVEL;
 
 (* ######################################################################################### *)
 

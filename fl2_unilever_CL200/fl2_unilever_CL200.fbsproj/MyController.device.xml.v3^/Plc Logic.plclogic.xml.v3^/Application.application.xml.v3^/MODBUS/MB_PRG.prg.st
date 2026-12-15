@@ -24,28 +24,28 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
-xIn_PowerOn:= xIn_Estop_OK AND xIn_Guard_OK;
+machine.io.in.PowerOn:= machine.io.in.Estop_OK AND machine.io.in.Guard_OK;
 
-xMB_PWR:= xIn_PowerOn;
-TON_PwrON(IN:= xIn_PowerOn, PT:= T#2S, Q=> xMB_PWR, ET=> );
+xMB_PWR:= machine.io.in.PowerOn;
+TON_PwrON(IN:= machine.io.in.PowerOn, PT:= T#2S, Q=> xMB_PWR, ET=> );
 xMB_PWR_Zx:= xMB_PWR;
 
 (* ###################################################################################################################### *)
-xIn_CS40_FronDoorL:= TRUE;
-xIn_CS40_FronDoorR:= TRUE;
-xIn_CS40_RearDoorL:= TRUE;
-xIn_CS40_PlatineDoor:= TRUE;
+machine.io.in.CS40_FronDoorL:= TRUE;
+machine.io.in.CS40_FronDoorR:= TRUE;
+machine.io.in.CS40_RearDoorL:= TRUE;
+machine.io.in.CS40_PlatineDoor:= TRUE;
 
 (* ###################################################################################################################### *)
-xOut_MainSavetyValve:= xIn_PowerOn;
+machine.io.out.MainSavetyValve:= machine.io.in.PowerOn;
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 xMB_DOOR_DIS:= g_b_Flag_Door_DIS;
 
-xMB_DOOR1:= g_b_Flag_Door_DIS OR (xIn_CS40_FronDoorL AND xIn_CS40_FronDoorR);
-xMB_DOOR2:= g_b_Flag_Door_DIS OR (xIn_CS40_PlatineDoor);
-xMB_DOOR1_Zx:= g_b_Flag_Door_DIS OR (xIn_CS40_RearDoorL);
+xMB_DOOR1:= g_b_Flag_Door_DIS OR (machine.io.in.CS40_FronDoorL AND machine.io.in.CS40_FronDoorR);
+xMB_DOOR2:= g_b_Flag_Door_DIS OR (machine.io.in.CS40_PlatineDoor);
+xMB_DOOR1_Zx:= g_b_Flag_Door_DIS OR (machine.io.in.CS40_RearDoorL);
 xMB_DOOR2_Zx:= TRUE;
 xMB_DOOR3_Zx:= TRUE;
 xMB_DOOR4_Zx:= TRUE;

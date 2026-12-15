@@ -39,7 +39,7 @@ xTank_MBStr_START			:= wMBStr_TankClearAck.14;
 xTank_MBStr_STOP			:= wMBStr_TankClearAck.15;
 
 (* ###################################################################################################################### *)
-xMB_AirpressureFeedingBuffertank:= xOut_AirpressureFeedingBuffertank;
+xMB_AirpressureFeedingBuffertank:= machine.io.out.AirpressureFeedingBuffertank;
 xMB_ProductFeedingBuffertank_O := machine.tankVolume.state.outProductFeeding;
 xMB_DrainValveBuffertank_O := machine.tankEmptying.state.drain; 
 
@@ -108,22 +108,22 @@ END_IF
 
 IF xAdjValvePressureControlBuffertank_ControlEN THEN
 	IF xAdjValvePressureControlBuffertank_ControlViaHMI AND (NOT xAdjValvePressureControlBuffertank_ControlViaPLC) THEN
-		iOut_AdjValvePressureControlBuffertank:= iSetPintHMI_AdjValvePressureControlBuffertank;
+		machine.io.out.AdjValvePressureControlBuffertank:= iSetPintHMI_AdjValvePressureControlBuffertank;
 	ELSIF (NOT xAdjValvePressureControlBuffertank_ControlViaHMI) AND xAdjValvePressureControlBuffertank_ControlViaPLC THEN
-		iOut_AdjValvePressureControlBuffertank:= iSetPintPLC_AdjValvePressureControlBuffertank;
+		machine.io.out.AdjValvePressureControlBuffertank:= iSetPintPLC_AdjValvePressureControlBuffertank;
 	ELSE
-		iOut_AdjValvePressureControlBuffertank:= 0;
+		machine.io.out.AdjValvePressureControlBuffertank:= 0;
 	END_IF
 ELSE
-	iOut_AdjValvePressureControlBuffertank:= 0;
+	machine.io.out.AdjValvePressureControlBuffertank:= 0;
 END_IF
 
-IF (iOut_AdjValvePressureControlBuffertank > 15000) THEN
+IF (machine.io.out.AdjValvePressureControlBuffertank > 15000) THEN
 	xMB_AdjValvePressureControlBuffertank:= TRUE;
 ELSE
 	xMB_AdjValvePressureControlBuffertank:= FALSE;
 END_IF
-iOut_AdjValvePressureControlBuffertankNO:= iOut_AdjValvePressureControlBuffertank;//32767 - iOut_AdjValvePressureControlBuffertank; //iSliderValve;//
+machine.io.out.AdjValvePressureControlBuffertankNO:= machine.io.out.AdjValvePressureControlBuffertank;//32767 - machine.io.out.AdjValvePressureControlBuffertank; //iSliderValve;//
 										   
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

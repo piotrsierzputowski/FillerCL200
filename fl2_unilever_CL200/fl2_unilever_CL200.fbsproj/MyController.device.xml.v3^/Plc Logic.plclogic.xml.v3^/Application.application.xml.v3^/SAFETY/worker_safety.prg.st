@@ -36,23 +36,23 @@ machine.state.mainAirValve_outfeeed		:= wEstopStatus2.12;
 machine.state.mainAirValve_cdp			:= wEstopStatus2.13;
 machine.state.mainAirValve_bunkerCdp	:= wEstopStatus2.14;
 
-xIn_KeyUnlockCoverES01:= machine.safetyStatus.stopStatus.0;
-xIn_KeyUnlockCoverES02:= machine.safetyStatus.stopStatus.1;
-xIn_KeyUnlockCoverES03:= machine.safetyStatus.stopStatus.2;
-xIn_KeyUnlockCoverES04:= machine.safetyStatus.stopStatus.3;
-xIn_KeyUnlockCoverES05:= machine.safetyStatus.stopStatus.4;
-xIn_KeyUnlockCoverES06:= machine.safetyStatus.stopStatus.5;
-xIn_KeyUnlockCoverES07:= machine.safetyStatus.stopStatus.6;
-xIn_KeyUnlockCoverES08:= machine.safetyStatus.stopStatus.7;
-xIn_KeyUnlockCoverES09:= machine.safetyStatus.stopStatus.8;
-xIn_KeyUnlockCoverES10:= machine.safetyStatus.stopStatus.9;
-xIn_KeyUnlockCoverES11:= machine.safetyStatus.stopStatus.10;
-xIn_KeyUnlockCoverES12:= machine.safetyStatus.stopStatus.11;
-xIn_KeyUnlockCoverES13:= machine.safetyStatus.stopStatus.12;
-xIn_KeyUnlockCoverES14:= machine.safetyStatus.stopStatus.13;
+machine.io.in.KeyUnlockCoverES01:= machine.safetyStatus.stopStatus.0;
+machine.io.in.KeyUnlockCoverES02:= machine.safetyStatus.stopStatus.1;
+machine.io.in.KeyUnlockCoverES03:= machine.safetyStatus.stopStatus.2;
+machine.io.in.KeyUnlockCoverES04:= machine.safetyStatus.stopStatus.3;
+machine.io.in.KeyUnlockCoverES05:= machine.safetyStatus.stopStatus.4;
+machine.io.in.KeyUnlockCoverES06:= machine.safetyStatus.stopStatus.5;
+machine.io.in.KeyUnlockCoverES07:= machine.safetyStatus.stopStatus.6;
+machine.io.in.KeyUnlockCoverES08:= machine.safetyStatus.stopStatus.7;
+machine.io.in.KeyUnlockCoverES09:= machine.safetyStatus.stopStatus.8;
+machine.io.in.KeyUnlockCoverES10:= machine.safetyStatus.stopStatus.9;
+machine.io.in.KeyUnlockCoverES11:= machine.safetyStatus.stopStatus.10;
+machine.io.in.KeyUnlockCoverES12:= machine.safetyStatus.stopStatus.11;
+machine.io.in.KeyUnlockCoverES13:= machine.safetyStatus.stopStatus.12;
+machine.io.in.KeyUnlockCoverES14:= machine.safetyStatus.stopStatus.13;
 
 
-xStopButton:= xIn_KeyUnlockCoverES02 OR xIn_KeyUnlockCoverES03 OR xIn_KeyUnlockCoverES12 OR xIn_KeyUnlockCoverES13 OR xIn_KeyUnlockCoverES14;
+xStopButton:= machine.io.in.KeyUnlockCoverES02 OR machine.io.in.KeyUnlockCoverES03 OR machine.io.in.KeyUnlockCoverES12 OR machine.io.in.KeyUnlockCoverES13 OR machine.io.in.KeyUnlockCoverES14;
 
 (* ######################################################################################################################### *)
 machine.state.traplockStatus			:= machine.safetyStatus.traplockStatus.0 AND machine.safetyStatus.traplockStatus.1 AND
@@ -66,36 +66,36 @@ machine.es12_keysLamp(
 	es_Active:= machine.safetyStatus.estopStatus.12, 
 	stoping:= machine.packML_u2.state.workState.stopping OR machine.MCpackMLState.stopping, 
 	unlockReq:= , 
-	unlocked:= xOut_DoorLock,
+	unlocked:= machine.io.out.DoorLock,
 	active:= machine.state.active, 
 	xEstopOK:= machine.safetyStatus.estopComplete, 
 	xGuardOK:= machine.safetyStatus.fillerRDY AND machine.state.traplockStatus, 
-	xOut_ResetLed=> xOut_ES12_ResetLamp, 
-	xOut_StopLed=> xOut_ES12_UnlockLamp);
+	xOut_ResetLed=> machine.io.out.ES12_ResetLamp, 
+	xOut_StopLed=> machine.io.out.ES12_UnlockLamp);
 	
 (* ################################################################################## *)
 machine.es13_keysLamp(
 	es_Active:= machine.safetyStatus.estopStatus.13, 
 	stoping:= machine.packML_u2.state.workState.stopping OR machine.MCpackMLState.stopping, 
 	unlockReq:= , 
-	unlocked:= xOut_DoorLock,
+	unlocked:= machine.io.out.DoorLock,
 	active:= machine.state.active, 
 	xEstopOK:= machine.safetyStatus.estopComplete, 
 	xGuardOK:= machine.safetyStatus.fillerRDY AND machine.state.traplockStatus,
-	xOut_ResetLed=> xOut_ES13_ResetLamp, 
-	xOut_StopLed=> xOut_ES13_UnlockLamp);
+	xOut_ResetLed=> machine.io.out.ES13_ResetLamp, 
+	xOut_StopLed=> machine.io.out.ES13_UnlockLamp);
 	
 (* ################################################################################## *)
 machine.es14_keysLamp(
 	es_Active:= machine.safetyStatus.estopStatus.14, 
 	stoping:= machine.packML_u2.state.workState.stopping OR machine.MCpackMLState.stopping, 
 	unlockReq:= , 
-	unlocked:= xOut_DoorLock,
+	unlocked:= machine.io.out.DoorLock,
 	active:= machine.state.active, 
 	xEstopOK:= machine.safetyStatus.estopComplete, 
 	xGuardOK:= machine.safetyStatus.fillerRDY AND machine.state.traplockStatus,
-	xOut_ResetLed=> xOut_ES14_ResetLamp, 
-	xOut_StopLed=> xOut_ES14_UnlockLamp);
+	xOut_ResetLed=> machine.io.out.ES14_ResetLamp, 
+	xOut_StopLed=> machine.io.out.ES14_UnlockLamp);
 	
 (* ################################################################################## *)
 (* ################################################################################## *)

@@ -1,0 +1,119 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "0f6f535a-76ab-4986-a067-f770aae6a653",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+(* FIL-24: machine outputs. Written by the logic as machine.io.out.<name>, copied to the hardware
+   only by the I/O mapping (SR_Motion.InOut, E3D_InOut, worker_festo_out). *)
+TYPE IO_OUT :
+STRUCT
+	(* Digital Outputs  *)
+	CentringDevice								: BOOL;
+	Tray										: BOOL;
+
+	(* TM3DQ16TK_1 *)
+	ES12_ResetLamp								: BOOL;
+	ES12_UnlockLamp								: BOOL;
+	ES13_ResetLamp								: BOOL;
+	ES13_UnlockLamp								: BOOL;
+	ES14_ResetLamp								: BOOL;
+	ES14_UnlockLamp								: BOOL;
+	FL1_LampGreen								: BOOL;
+	FL1_LampWhite								: BOOL;
+	FL1_LampRed									: BOOL;
+	FL1_LampBlue								: BOOL;
+	FL2_LampGreen								: BOOL;
+	FL2_LampWhite								: BOOL;
+	FL2_LampRed									: BOOL;
+	FL2_LampBlue								: BOOL;
+	RunPermissive								: BOOL;
+	A_MainInletValve							: BOOL; // 1705
+	D_TankDirectInput							: BOOL; // 1706
+	F_TankDrainValve							: BOOL; // 1707
+	H_SprayballValve							: BOOL; // 1708
+	I_SprayballValve							: BOOL;
+	J1_CollectorDrainValve						: BOOL; // 1709
+	K_cleaningValve								: BOOL; // 1710
+	R_ColdWaterCleaningValve					: BOOL; // 1711
+	S_MixedWaterCleaningValve					: BOOL; // 1712
+	I_TankDrainValve							: BOOL; // 1713
+	D_InletDrainValve							: BOOL; // 1714
+	DrainPneumaticPump							: BOOL; // 1716
+	RefillPneumaticPump							: BOOL; // 1718
+	T_CIP_Valve									: BOOL;
+	N_ManifoldValve								: BOOL;
+	O_Manifold_1_8_DrainValve					: BOOL;
+	P_Manifold_9_16_DrainValve					: BOOL;
+	R_Manifold_17_24_DrainValve					: BOOL;
+	S_Manifold_25_32_DrainValve					: BOOL;
+	J2_CollectorDrainValve						: BOOL;
+	J_CleaningManifoldValve						: BOOL;
+	X_RinsingValve								: BOOL;
+	Y_RinsingValve								: BOOL;
+	Z_RinsingValve								: BOOL;
+
+	(* TM3XHSC202 *)
+	Nozzle										: ARRAY[1..32] OF BOOL;
+
+	(* TM5C12D8T *)
+	MainSavetyValve								: BOOL;
+	SafetyLED									: BOOL;
+
+	(* TM5SDO12T_1 *)
+	LampGreen									: BOOL;
+	LampWhite									: BOOL;
+	LampRed										: BOOL;
+	LampBlue									: BOOL;
+
+	(* TM5SDO12T_2 *)
+	AirpressureFeedingWaterpump					: BOOL; // 725
+	AirpressureFeedingBuffertank				: BOOL; // 726
+	SafetyReset									: BOOL; // 728
+	SafetyExReset								: BOOL; // 729
+	ExtEstop									: BOOL; // 730
+	NozzleSealingCleanValve						: BOOL; // 736
+
+	(* TM5SAO4L_11 *)
+	PressureMeasureBuffertank					: INT;
+	VolumeMeasureBuffertank						: INT;
+	AdjValvePressureControlBuffertank			: INT;
+	AdjValvePressureControlBuffertankNO			: INT;
+
+	(* TM3DI16G_1 *)
+	DoorLock									: BOOL;
+
+	(* TM3DQ16TK *)
+	InputSep									: BOOL;
+	OutputtSep									: BOOL;
+	ResetSafetyValve							: BOOL;
+	Reset_STO									: BOOL;
+	Latch										: BOOL;
+	Work										: BOOL;
+	FlexStart									: BOOL;
+	FlexFastStart								: BOOL;
+
+	(* TM5SDO12T 1 *)
+	ProductFeedingBuffertank					: BOOL;
+	O_CleaningInLoopValve1						: BOOL;
+	P_CleaningInLoopValve2						: BOOL;
+
+	(* TM5SDO12T 2 *)
+	L_ProductFeedingContainer					: BOOL; // 755
+
+	(* TM5SDI12D 4 *)
+	CentrEN										: BOOL;
+	CentrDIR									: BOOL;
+	PumpInput									: BOOL;
+	ExtPump_Valve								: BOOL;
+	ExternalPump								: BOOL;
+	RefillingPump								: BOOL;
+END_STRUCT
+END_TYPE

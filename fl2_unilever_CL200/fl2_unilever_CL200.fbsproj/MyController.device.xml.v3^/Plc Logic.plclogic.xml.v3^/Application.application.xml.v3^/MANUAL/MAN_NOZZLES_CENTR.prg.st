@@ -48,12 +48,12 @@ IF xMBStop_Go_Step_NozzlesUp THEN
 	wMBStop_StepMove.10 := FALSE;
 END_IF
 
-IF xMBRun_Go_Step_NozzlesDown AND xIn_TrayInSens THEN
+IF xMBRun_Go_Step_NozzlesDown AND machine.io.in.TrayInSens THEN
 	xMBRun_Go_Step_NozzlesDown:= FALSE;
 	xMB_NozzleColision:= FALSE;
 	xNozzle_Man_Ccw:= TRUE;
 	wMBRun_StepMove.11 := FALSE;
-ELSIF xMBRun_Go_Step_NozzlesDown AND (NOT xIn_TrayInSens) AND (NOT xMB_NozzleColision) THEN
+ELSIF xMBRun_Go_Step_NozzlesDown AND (NOT machine.io.in.TrayInSens) AND (NOT xMB_NozzleColision) THEN
 	xMBRun_Go_Step_NozzlesDown:= FALSE;
 	xNozzle_Man_Ccw:= FALSE;
 	xMB_NozzleColision:= TRUE;

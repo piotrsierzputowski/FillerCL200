@@ -80,7 +80,7 @@ END_IF
 (* ################################################# *)
 510: // If any axis in ErrorStop go to 520, otherwise back to 500
 (* Drive error check *)
-IF xIn_PowerON AND (NOT xOut_Reset_STO) THEN
+IF xIn_PowerON AND (NOT machine.io.out.Reset_STO) THEN
 	IF (N1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR
 		(P1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) THEN
 		distep_DRV_Init := 520;
@@ -94,7 +94,7 @@ END_IF
 
 (* ################################################# *)
 520: // Set E-stop error if E-stop not OK while active, go to 530
-IF machine.state.active AND (NOT xIn_Estop_OK) THEN
+IF machine.state.active AND (NOT machine.io.in.Estop_OK) THEN
 	xMBErr_EMRG_STOP:= TRUE;	
 END_IF
 distep_DRV_Init := 530;
@@ -111,7 +111,7 @@ END_IF
 
 (* ################################################# *)
 540: // If power lost or STO reset active go to 1000, otherwise back to 500
-IF (NOT xIn_PowerON) OR xOut_Reset_STO THEN
+IF (NOT xIn_PowerON) OR machine.io.out.Reset_STO THEN
 	distep_DRV_Init := 1000;
 ELSE
 	distep_DRV_Init := 500;
@@ -123,7 +123,7 @@ END_IF
 (* ################################################# *)
 1000: // E-stop during operation: set E-stop error if active, go to 2000
 (* Emergency stop during operation *)
-IF (NOT xIn_Estop_OK) THEN
+IF (NOT machine.io.in.Estop_OK) THEN
 	xMBErr_EMRG_STOP:= TRUE;
 END_IF
 distep_DRV_Init := 2000;
@@ -161,7 +161,7 @@ END_IF
 
 (* ###################################################################### *)
 2040: // Wait for drive power ON and STO reset released, go to 2050
-IF xIn_PowerON AND (NOT xOut_Reset_STO) THEN
+IF xIn_PowerON AND (NOT machine.io.out.Reset_STO) THEN
 	distep_DRV_Init := 2050;
 END_IF
 

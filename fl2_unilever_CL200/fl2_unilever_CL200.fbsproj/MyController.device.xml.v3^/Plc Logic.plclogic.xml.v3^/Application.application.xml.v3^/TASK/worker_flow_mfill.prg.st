@@ -29,7 +29,7 @@ __IMPLEMENTATION__
 (* ############################################################################################################## *)
 xMB_Queue:= g_b_Flag_COLL_MFILL;
 (* ########################################################################################## *)
-xQueCondition:= xIn_InputPaxSensor AND xIn_PaxSensor;
+xQueCondition:= machine.io.in.InputPaxSensor AND machine.io.in.PaxSensor;
 
 machine.fillerQue (
 	sensor:= xQueCondition AND (machine.state.active OR machine.state.transparentMode), 
@@ -39,7 +39,7 @@ machine.fillerQue (
 	
 	
 machine.fillerShortQue (
-	sensor:= xIn_InputPaxSensor AND (machine.state.active OR machine.state.transparentMode), 
+	sensor:= machine.io.in.InputPaxSensor AND (machine.state.active OR machine.state.transparentMode), 
 	rTimeOn:= (WORD_TO_REAL (wMB_QueueTime_MFILL_ON) / 10) / 2, 
 	rTimeOff:= (WORD_TO_REAL (wMB_QueueTime_MFILL_OFF) / 10) / 2, 
 	out=> );
@@ -53,7 +53,7 @@ machine.fillerShortQue (
 xMB_Ovr_Nal:= g_b_Flag_OVR_MFILL;
 (* ########################################################################################## *)
 machine.fillerOvr (
-	sensor:= xIn_OvrSensor, 
+	sensor:= machine.io.in.OvrSensor, 
 	rTimeOn:= WORD_TO_REAL(wMB_GapTime_MFILL_ON) / 10, 
 	rTimeOff:= WORD_TO_REAL(wMB_GapTime_MFILL_OFF) / 10, 
 	out=> g_b_Flag_OVR_MFILL);

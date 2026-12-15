@@ -25,9 +25,9 @@ END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-xIn_InputValveOpen			:= TRUE;
-xIn_InputValveClose			:= TRUE;
-xIn_ExtPumpValveClose		:= TRUE;
+machine.io.in.InputValveOpen			:= TRUE;
+machine.io.in.InputValveClose			:= TRUE;
+machine.io.in.ExtPumpValveClose		:= TRUE;
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
@@ -48,7 +48,7 @@ machine.inputValve(
 	param:= machine.inputValve.param, 
 	state=> );		
 
-xOut_PumpInput:= machine.inputValve.state.out;
+machine.io.out.PumpInput:= machine.inputValve.state.out;
 
 (* ############################################################################################################## *)
 
@@ -61,10 +61,10 @@ machine.pumpDryControl.param.tDrySensorCleanOFF	:= WORD_TO_REAL (wMB_DryRunCheck
 machine.pumpDryControl.param.tDrySensorWorkON	:= WORD_TO_REAL (wMB_DryRunCheckTimeOFF) / 10;
 machine.pumpDryControl.param.tDrySensorWorkOFF	:= WORD_TO_REAL (wMB_DryRunCheckTimeON) / 10;
 
-xIn_DrySensor:= TRUE;
+machine.io.in.DrySensor:= TRUE;
 
 machine.pumpDryControl.drive (
-	xDrySensor:= xIn_DrySensor, 
+	xDrySensor:= machine.io.in.DrySensor, 
 	xWorkState:= machine.state.active, 
 	xCleanState:= xZnCleaning OR xZnVenting, 
 	xDosingModeON:= xMBPar_DosingON, 
@@ -118,14 +118,14 @@ machine.TankBuffer.drive(
 	xDownSensor:= ( xTank_MinlevelSens), 
 	xUpSensor:=  ( xTank_MaxlevelSens), 
 	xOvrSensor:= TRUE, 
-	xValveOpenSens:= xIn_ExtPumpValveOpen, 
+	xValveOpenSens:= machine.io.in.ExtPumpValveOpen, 
 	xValveCloseSens:= TRUE, 
 	xError:= xMBErr_FAULT, 
 	param:= machine.TankBuffer.param, 
 	state=> machine.TankBuffer.state);
 
 	
-xOut_ExtPump_Valve:= machine.TankBuffer.state.outValvePump;
+machine.io.out.ExtPump_Valve:= machine.TankBuffer.state.outValvePump;
 	
 IF machine.TankBuffer.state.errMaxTimePump THEN
 	machine.TankBuffer.drive.clearError ();	

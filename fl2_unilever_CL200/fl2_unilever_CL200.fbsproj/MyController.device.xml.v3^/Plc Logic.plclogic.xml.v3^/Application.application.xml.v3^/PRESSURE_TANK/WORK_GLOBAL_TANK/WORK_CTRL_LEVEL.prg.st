@@ -33,13 +33,13 @@ END_IF
 
 
 (* ###################################################################################################################### *)
-xIn_HIGH_MAX_LEVEL:= TRUE;
+machine.io.in.HIGH_MAX_LEVEL:= TRUE;
 
 (* ###################################################################################################################### *)
 CASE distep_Tank_WorkCtrlLEVEL OF
 (* ################################################# *)
 0:
-IF (NOT xIn_HIGH_MAX_LEVEL) OR ((rVolumeMeasureBuffertank_L > rHIGH_HIGH_Level_VolumeMeasureBuffertank) AND
+IF (NOT machine.io.in.HIGH_MAX_LEVEL) OR ((rVolumeMeasureBuffertank_L > rHIGH_HIGH_Level_VolumeMeasureBuffertank) AND
 		(rHIGH_HIGH_Level_VolumeMeasureBuffertank > 0))	 THEN
 	IF g_b_Flag_CTRL THEN
 		distep_Tank_WorkCtrlLEVEL:= 10;
@@ -59,9 +59,9 @@ distep_Tank_WorkCtrlLEVEL:= 30;
 
 (* ################################################# *)
 30:
-xOut_AirpressureFeedingBuffertank:= FALSE;
+machine.io.out.AirpressureFeedingBuffertank:= FALSE;
 machine.tankVolume.drive.closeInputValve ();
-IF (NOT xTank_MBErr_FAULT) AND xIn_HIGH_MAX_LEVEL THEN
+IF (NOT xTank_MBErr_FAULT) AND machine.io.in.HIGH_MAX_LEVEL THEN
 	distep_Tank_WorkCtrlLEVEL:= 0;
 END_IF
 

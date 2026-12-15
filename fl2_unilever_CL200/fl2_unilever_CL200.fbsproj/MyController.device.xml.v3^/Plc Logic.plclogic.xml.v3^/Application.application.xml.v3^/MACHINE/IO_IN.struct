@@ -1,0 +1,170 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "1f36947e-73db-49e4-83fa-9a3c4c5a0806",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+(* FIL-24: machine inputs (hardware and signals from PDP, FL1/FL2, HMI). Written only by the I/O mapping,
+   read by the logic as machine.io.in.<name>. Section comments: I/O module of the signal. *)
+TYPE IO_IN :
+STRUCT
+	(* Digital Inputs  *)
+	CentrCloseSensor							: BOOL;
+	CentrOpenSensor								: BOOL;
+	CentrOpenSensor1							: BOOL;
+	InputPaxSensor								: BOOL;
+	PaxSensor									: BOOL;
+
+	(* TM3DI16G_1 *)
+	UnlockDoor									: BOOL;
+	KeyReset									: BOOL;
+	KeyResetES12								: BOOL;
+	KeyUnlockCoverES12							: BOOL;
+	KeyResetES13								: BOOL;
+	KeyUnlockCoverES13							: BOOL;
+	KeyResetES14								: BOOL;
+	KeyUnlockCoverES14							: BOOL;
+	MainValveConfirm1							: BOOL;
+	MainValveConfirm2							: BOOL;
+	Tank2ValveConfirm1							: BOOL;
+	Tank2ValveConfirm2							: BOOL;
+	Tank1ValveConfirm1							: BOOL;
+	Tank1ValveConfirm2							: BOOL;
+	MainValveAirPressureSensor					: BOOL;
+	TankFL2AirPressure							: BOOL;
+	TankFL1AirPressure							: BOOL;
+	NozzleBreakFL1AirPressure					: BOOL;
+	NozzleBreakFL2AirPressure					: BOOL;
+
+	(* TM5C12D8T *)
+	NozzleBarrier								: BOOL;
+	NozzleBarrierAll							: BOOL;
+	NozzleBarrier1								: BOOL;
+	NozzleBarrier2								: BOOL;
+	NozzleBarrier3								: BOOL;
+	NozzleBarrier4								: BOOL;
+	TrayInSens									: BOOL;
+	TrayOpen1									: BOOL;
+	TrayOpen2									: BOOL;
+	TrayOpen3									: BOOL;
+	TrayOpen4									: BOOL;
+	TrayOpen5									: BOOL;
+	TrayOpen6									: BOOL;
+	CentrOpenSensor2							: BOOL;
+	KeyUnlockCoverES01							: BOOL;
+	KeyUnlockCoverES02							: BOOL;
+	KeyUnlockCoverES03							: BOOL;
+	KeyUnlockCoverES04							: BOOL;
+	KeyUnlockCoverES05							: BOOL;
+	KeyUnlockCoverES06							: BOOL;
+	KeyUnlockCoverES07							: BOOL;
+	KeyUnlockCoverES08							: BOOL;
+	KeyUnlockCoverES09							: BOOL;
+	KeyUnlockCoverES10							: BOOL;
+	KeyUnlockCoverES11							: BOOL;
+	KeyUnlockCoverES15							: BOOL;
+	KeyUnlockCoverES16							: BOOL;
+	KeyUnlockCoverES17							: BOOL;
+
+	(* TM5SDI12D 1 *)
+	NozzlePresent								: ARRAY[1..32] OF BOOL;
+
+	(* TM5SDI12D 2 *)
+	CentrOpenSensor3							: BOOL;
+
+	(* TM5SAI4L 1 *)
+	Pressure									: INT;
+	PressureMeasureBuffertank					: INT;
+	VolumeMeasureBuffertank						: INT;
+	TemperatureMeasureBuffertank				: INT;
+
+	(* TM3DI16G_1 *)
+	A_MainInletValveOpen						: BOOL;
+	D_InletDrainValveOpen						: BOOL;
+	F_TankDrainValveOpen						: BOOL;
+	H_SprayballValveOpen						: BOOL;
+	I_SprayballValveOpen						: BOOL;
+	T_CIP_ValveOpen								: BOOL;
+	X_Rinse_ValveOpen							: BOOL;
+	Y_Rinse_ValveOpen							: BOOL;
+	Z_Rinse_ValveOpen							: BOOL;
+	N_ManifoldValveOpen							: BOOL;
+	O_Manifold_1_8_DrainValveOpen				: BOOL;
+	P_Manifold_9_16_DrainValveOpen				: BOOL;
+	R_Manifold_17_24_DrainValveOpen				: BOOL;
+	S_Manifold_25_32_DrainValveOpen				: BOOL;
+	J1_CollectorDrainValveOpen					: BOOL;
+	J2_CollectorDrainValveOpen					: BOOL;
+	J_CleaningManifoldValveOpen					: BOOL;
+	A_MainInletValveClose						: BOOL;
+	D_InletDrainValveClose						: BOOL;
+	F_TankDrainValveClose						: BOOL;
+	H_SprayballValveClose						: BOOL;
+	I_SprayballValveClose						: BOOL;
+	T_CIP_ValveClose							: BOOL;
+	X_Rinse_ValveClose							: BOOL;
+	Y_Rinse_ValveClose							: BOOL;
+	Z_Rinse_ValveClose							: BOOL;
+	N_ManifoldValveClose						: BOOL;
+	O_Manifold_1_8_DrainValveClose				: BOOL;
+	P_Manifold_9_16_DrainValveClose				: BOOL;
+	R_Manifold_17_24_DrainValveClose			: BOOL;
+	S_Manifold_25_32_DrainValveClose			: BOOL;
+	J1_CollectorDrainValveClose					: BOOL;
+	J2_CollectorDrainValveClose					: BOOL;
+	J_CleaningManifoldValveClose				: BOOL;
+	PowerOn										: BOOL;
+	Estop_OK									: BOOL;
+	Guard_OK									: BOOL;
+
+	(* TM3DI16K *)
+	OvrSensor									: BOOL;
+	TankMinSens									: BOOL;
+	TankMaxSens									: BOOL;
+
+	(* TM5SDI12D 2 *)
+	FrontDoor1									: BOOL;
+	FrontDoor2									: BOOL;
+	FrontDoor3									: BOOL;
+	RearDoor1									: BOOL;
+	RearDoor2									: BOOL;
+	RearDoor3									: BOOL;
+	EstopSwitch1								: BOOL;
+	EstopSwitch2								: BOOL;
+
+	(* TM5SDI12D 3 *)
+	EstopSwitch3								: BOOL;
+	EstopSwitch4								: BOOL;
+	CleaningPumpDrySensor						: BOOL;
+
+	(* TM5SDI12D 4 *)
+	KeyStart									: BOOL;
+	KeyStop										: BOOL;
+	KeyStop_EXT									: BOOL;
+	PaxOvrSens									: BOOL;
+	SepBbeltSens								: BOOL;
+	TankOverflowSens							: BOOL;
+	LastPackageSens								: BOOL;
+	DosingSepSens								: BOOL;
+	CS40_FronDoorL								: BOOL;
+	CS40_FronDoorR								: BOOL;
+	CS40_RearDoorL								: BOOL;
+	CS40_PlatineDoor							: BOOL;
+	HIGH_MAX_LEVEL								: BOOL;
+	ExtPumpValveOpen							: BOOL;
+	InputValveOpen								: BOOL;
+	InputValveClose								: BOOL;
+	ExtPumpValveClose							: BOOL;
+	DrySensor									: BOOL;
+
+	//status bits
+	xLevelSensorPowerON_1						: BOOL;
+END_STRUCT
+END_TYPE

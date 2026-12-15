@@ -31,7 +31,7 @@ ETH_FLToMC_SDI_Out.Done[0]	:= machine.filler_data_station.StationOut.Done[0];
 ETH_FLToMC_SDI_Out.Done[1]	:= machine.filler_data_station.StationOut.Done[1];
 ETH_FLToMC_SDI_Out.Done[2]	:= machine.filler_data_station.StationOut.Done[2];
 
-ETH_FLToMC_SDI_Out.xSafeToMoveCarriers:= xIn_CentrOpenSensor AND xNozzleSafetyPos;
+ETH_FLToMC_SDI_Out.xSafeToMoveCarriers:= machine.io.in.CentrOpenSensor AND xNozzleSafetyPos;
 
 IF fl_production THEN
 	IF N1_Axis.Axis.lrPosition <= (fillerMachine.fillerModule.param.NozzlesPos_Wait + 10) OR 

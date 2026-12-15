@@ -104,16 +104,16 @@ END_IF
 (* ###################################################################################################################### *)
 xMBRun_FF_AirpressureFeedingBuffertank:= wMBRun_TankOptions.5;
 
-xMB_FF_AirpressureFeedingBuffertank:= xOut_AirpressureFeedingBuffertank;
+xMB_FF_AirpressureFeedingBuffertank:= machine.io.out.AirpressureFeedingBuffertank;
 (* ##################################################################################### *)
 IF xMBRun_FF_AirpressureFeedingBuffertank AND xMB_FF_AirpressureFeedingBuffertank THEN
 	xMBRun_FF_AirpressureFeedingBuffertank:= FALSE;
-	xOut_AirpressureFeedingBuffertank:= FALSE;
+	machine.io.out.AirpressureFeedingBuffertank:= FALSE;
 	wMBRun_TankOptions.5 := FALSE;
 END_IF
 IF xMBRun_FF_AirpressureFeedingBuffertank AND (NOT xMB_FF_AirpressureFeedingBuffertank) THEN
 	xMBRun_FF_AirpressureFeedingBuffertank:= FALSE;
-	xOut_AirpressureFeedingBuffertank:= TRUE;
+	machine.io.out.AirpressureFeedingBuffertank:= TRUE;
 	wMBRun_TankOptions.5 := FALSE;
 END_IF
 
@@ -123,11 +123,11 @@ xMBRun_AirpressureFeedingWaterpump:= wMBRun_TankManual.1;
 xMBStop_AirpressureFeedingWaterpump:= wMBStop_TankManual.1;
 (* ##################################################################################### *)
 IF xMBRun_AirpressureFeedingWaterpump THEN
-	xOut_AirpressureFeedingWaterpump:= TRUE;
+	machine.io.out.AirpressureFeedingWaterpump:= TRUE;
 	wMBRun_TankManual.1 := FALSE;
 END_IF
 IF xMBStop_AirpressureFeedingWaterpump THEN
-	xOut_AirpressureFeedingWaterpump:= FALSE;
+	machine.io.out.AirpressureFeedingWaterpump:= FALSE;
 	wMBStop_TankManual.1 := FALSE;
 END_IF
 
@@ -137,12 +137,12 @@ xMBRun_AirpressureFeedingBuffertank:= wMBRun_TankManual.5;
 xMBStop_AirpressureFeedingBuffertank:= wMBStop_TankManual.5;
 (* ##################################################################################### *)
 IF xMBRun_AirpressureFeedingBuffertank THEN
-	xOut_AirpressureFeedingBuffertank:= TRUE;
+	machine.io.out.AirpressureFeedingBuffertank:= TRUE;
 	xMan_AirpressureFeedingBuffertank:=TRUE;
 	wMBRun_TankManual.5 := FALSE;
 END_IF
 IF xMBStop_AirpressureFeedingBuffertank THEN
-	xOut_AirpressureFeedingBuffertank:= FALSE;
+	machine.io.out.AirpressureFeedingBuffertank:= FALSE;
 	xMan_AirpressureFeedingBuffertank:=FALSE;
 	wMBStop_TankManual.5 := FALSE;
 END_IF
@@ -266,16 +266,16 @@ END_IF
 xMBRun_RefillPumpValve		:= wMBRun_TankAuxValves.1;
 xMBStop_RefillPumpValve		:= wMBStop_TankAuxValves.1;
 
-xMB_RefillPumpValve:= xOut_RefillingPump;
+xMB_RefillPumpValve:= machine.io.out.RefillingPump;
 (* ##################################################################################### *)
 IF xMBRun_RefillPumpValve THEN
 	xMBRun_RefillPumpValve:= FALSE;
-	xOut_RefillingPump:= TRUE;
+	machine.io.out.RefillingPump:= TRUE;
 	wMBRun_TankAuxValves.1 := FALSE;
 END_IF
 IF xMBStop_RefillPumpValve THEN
 	xMBStop_RefillPumpValve:= FALSE;
-	xOut_RefillingPump:= FALSE;
+	machine.io.out.RefillingPump:= FALSE;
 	wMBStop_TankAuxValves.1 := FALSE;
 END_IF
 

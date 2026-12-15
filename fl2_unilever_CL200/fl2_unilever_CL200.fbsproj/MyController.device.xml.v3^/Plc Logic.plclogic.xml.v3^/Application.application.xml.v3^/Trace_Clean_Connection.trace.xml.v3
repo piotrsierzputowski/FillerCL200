@@ -133,7 +133,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xOut_D_TankDirectInput</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.D_TankDirectInput</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-16744448</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -241,7 +241,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xOut_J1_CollectorDrainValve</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.J1_CollectorDrainValve</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-7876885</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -349,7 +349,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xOut_L_ProductFeedingContainer</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.L_ProductFeedingContainer</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-8586240</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -385,7 +385,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xOut_O_CleaningInLoopValve1</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.O_CleaningInLoopValve1</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-16711681</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -421,7 +421,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xOut_P_CleaningInLoopValve2</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.P_CleaningInLoopValve2</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-10496</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -457,7 +457,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xOut_R_ColdWaterCleaningValve</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.R_ColdWaterCleaningValve</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-1146130</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -493,7 +493,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">GV_IN_OUT.xOut_S_MixedWaterCleaningValve</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.S_MixedWaterCleaningValve</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-65281</Single>
           <Single Name="GraphName" Type="string"></Single>

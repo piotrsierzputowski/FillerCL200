@@ -118,20 +118,20 @@ END_IF
 CASE distep_Work_MAN_INIT OF
 (* ###################################### *)
 E_ManInitStep.IDLE:
-IF ((xMBRun_INIT OR machine.cmd.init) AND (NOT machine.state.initializationStatus) AND xIn_PowerOn) THEN
+IF ((xMBRun_INIT OR machine.cmd.init) AND (NOT machine.state.initializationStatus) AND machine.io.in.PowerOn) THEN
 	xMBRun_INIT:= FALSE;
 	wMBRun_Manual.15 := FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.CLEAR;
-ELSIF machine.cmd.init AND xIn_PowerOn THEN
+ELSIF machine.cmd.init AND machine.io.in.PowerOn THEN
 	wMBRun_Manual.15 := FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.CLEAR;	
 END_IF
-IF (xMBRun_INIT OR machine.cmd.init) AND (NOT machine.state.initializationStatus) AND (NOT xIn_PowerOn) THEN
+IF (xMBRun_INIT OR machine.cmd.init) AND (NOT machine.state.initializationStatus) AND (NOT machine.io.in.PowerOn) THEN
 	xMBRun_INIT:= FALSE;
 	CLR_INIT ();
 	machine.state.manualMode:= FALSE;
-	xOut_FlexStart:= FALSE;
-	xOut_FlexFastStart:= FALSE;
+	machine.io.out.FlexStart:= FALSE;
+	machine.io.out.FlexFastStart:= FALSE;
 	machine.cmd.init:= FALSE;
 	wMBRun_Manual.15 := FALSE;
 END_IF
@@ -139,8 +139,8 @@ END_IF
 IF xMBStop_INIT THEN
 	xMBStop_INIT:= FALSE;
 	CLR_INIT ();
-	xOut_FlexStart:= FALSE;
-	xOut_FlexFastStart:= FALSE;
+	machine.io.out.FlexStart:= FALSE;
+	machine.io.out.FlexFastStart:= FALSE;
 	machine.cmd.init:= FALSE;
 	wMBStop_Manual.15 := FALSE;
 END_IF
@@ -151,8 +151,8 @@ E_ManInitStep.CLEAR:
 CLR_INIT ();
 machine.sealingCleanValve.fastStop();
 machine.state.manualMode:= FALSE;
-xOut_FlexStart:= FALSE;
-xOut_FlexFastStart:= FALSE;
+machine.io.out.FlexStart:= FALSE;
+machine.io.out.FlexFastStart:= FALSE;
 
 machine.state.capper_CycleStart:= FALSE;
 machine.state.capper_CycleEnd:= FALSE;
@@ -228,7 +228,7 @@ distep_Work_MAN_INIT:= E_ManInitStep.CHECK_TRAY;
 
 (* ###################################### *)
 E_ManInitStep.CHECK_TRAY:
-IF machine.tray.state.inOK OR xIn_TrayInSens OR (NOT machine.config.trayCheckEn) THEN
+IF machine.tray.state.inOK OR machine.io.in.TrayInSens OR (NOT machine.config.trayCheckEn) THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.N1_HOMING_SELECT;
 ELSIF machine.tray.state.inErr AND machine.config.trayCheckEn THEN
 	xMBErr_DripTray:= TRUE;
@@ -388,7 +388,7 @@ distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_HOME_POS;
 
 (* ###################################### *)
 E_ManInitStep.N1_MOVE_HOME_POS:
-IF machine.tray.state.inOK OR xIn_TrayInSens OR (NOT machine.config.trayCheckEn) THEN
+IF machine.tray.state.inOK OR machine.io.in.TrayInSens OR (NOT machine.config.trayCheckEn) THEN
 	machine.MovePos_Nozzle.drive.startMove ();
 ELSE
 	xMBErr_DripTray:= TRUE;
@@ -400,7 +400,7 @@ IF machine.MovePos_Nozzle.state.done THEN
 ELSIF machine.MovePos_Nozzle.state.error THEN
 	xMBErr_NozzlePositioning:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF (NOT machine.tray.state.inOK) AND (NOT xIn_TrayInSens) THEN
+ELSIF (NOT machine.tray.state.inOK) AND (NOT machine.io.in.TrayInSens) THEN
 	machine.MovePos_Nozzle.drive.stopMove ();
 	xMBErr_DripTray:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
@@ -932,7 +932,7 @@ IF machine.MovePos_Nozzle.state.done THEN
 ELSIF machine.MovePos_Nozzle.state.error THEN
 	xMBErr_NozzlePositioning:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF (NOT machine.tray.state.inOK) AND (NOT xIn_TrayInSens) THEN
+ELSIF (NOT machine.tray.state.inOK) AND (NOT machine.io.in.TrayInSens) THEN
 	machine.MovePos_Nozzle.drive.stopMove ();
 	xMBErr_DripTray:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
@@ -950,7 +950,7 @@ distep_Work_MAN_INIT:= E_ManInitStep.CHECK_TRAY_2;
 (* ############################################################################################################## *)
 (* ###################################### *)
 E_ManInitStep.CHECK_TRAY_2:
-IF machine.tray.state.inOK OR xIn_TrayInSens THEN
+IF machine.tray.state.inOK OR machine.io.in.TrayInSens THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_TIMER_RESET;
 ELSE
 	xMBErr_DripTray:= TRUE;

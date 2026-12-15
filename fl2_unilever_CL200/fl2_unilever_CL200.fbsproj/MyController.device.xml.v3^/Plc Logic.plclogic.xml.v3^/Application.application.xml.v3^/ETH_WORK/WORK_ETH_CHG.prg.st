@@ -46,8 +46,8 @@ ETH_FLToCap1.initializationRunning				:= machine.state.initializationRunning;
 ETH_FLToCap1.initializationStatus					:= machine.state.initializationStatus;
 ETH_FLToCap1.globalAlarm							:= machine.state.globalAlarm;
 ETH_FLToCap1.alarmStopNextMachine					:= machine.state.alarmStopNextMachine;
-ETH_FLToCap1.estopStatus							:= xIn_Estop_OK;
-ETH_FLToCap1.guardStatus							:= xIn_Guard_OK;
+ETH_FLToCap1.estopStatus							:= machine.io.in.Estop_OK;
+ETH_FLToCap1.guardStatus							:= machine.io.in.Guard_OK;
 
 ETH_FLToCap1.stoping								:= machine.state.stoping;
 ETH_FLToCap1.clearing								:= machine.state.clearing;
@@ -55,9 +55,9 @@ ETH_FLToCap1.finishProduction						:= machine.state.finishProduction;
 ETH_FLToCap1.transparentMode						:= machine.state.transparentMode;
 
 
-ETH_FLToCap1.keyReset								:= xIn_KeyReset;
-ETH_FLToCap1.keyStart								:= xIn_KeyStart;
-ETH_FLToCap1.keyStop								:= xIn_KeyStop;
+ETH_FLToCap1.keyReset								:= machine.io.in.KeyReset;
+ETH_FLToCap1.keyStart								:= machine.io.in.KeyStart;
+ETH_FLToCap1.keyStop								:= machine.io.in.KeyStop;
 
 ETH_FLToCap1.recepNr								:= 1;
 
@@ -107,17 +107,17 @@ ETH_FLToPDP.active									:= machine.state.active;
 ETH_FLToPDP.initializationRunning					:= machine.state.initializationRunning;
 ETH_FLToPDP.initializationStatus					:= machine.state.initializationStatus;
 ETH_FLToPDP.globalAlarm								:= machine.state.globalAlarm;
-ETH_FLToPDP.estopStatus								:= xIn_Estop_OK;
-ETH_FLToPDP.guardStatus								:= xIn_Guard_OK;
+ETH_FLToPDP.estopStatus								:= machine.io.in.Estop_OK;
+ETH_FLToPDP.guardStatus								:= machine.io.in.Guard_OK;
 
 ETH_FLToPDP.stoping									:= machine.state.stoping;
 ETH_FLToPDP.clearing								:= machine.state.clearing;
 ETH_FLToPDP.finishProduction						:= machine.state.finishProduction;
 ETH_FLToPDP.transparentMode							:= machine.state.transparentMode;
 
-ETH_FLToPDP.keyReset								:= xIn_KeyReset;
-ETH_FLToPDP.keyStart								:= xIn_KeyStart;
-ETH_FLToPDP.keyStop									:= xIn_KeyStop;
+ETH_FLToPDP.keyReset								:= machine.io.in.KeyReset;
+ETH_FLToPDP.keyStart								:= machine.io.in.KeyStart;
+ETH_FLToPDP.keyStop									:= machine.io.in.KeyStop;
 
 ETH_FLToPDP.recepNr									:= 1;
 
@@ -129,13 +129,13 @@ ETH_FL2ToFL1_wFillerPerformance := g_W_Performance_ALL;
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
 IF (NOT machine.param.fl2_production) THEN
-	xIn_TrayInSens			:= TRUE;
+	machine.io.in.TrayInSens			:= TRUE;
 ELSE
-	xIn_TrayInSens			:= ETH_FL1ToFL2_TrayInOk;	
+	machine.io.in.TrayInSens			:= ETH_FL1ToFL2_TrayInOk;	
 END_IF
 
-xIn_CentrOpenSensor		:= ETH_FL1ToFL2_CentrOpenSens;;
-xIn_CentrCloseSensor	:= ETH_FL1ToFL2_CentrCloseSens;
+machine.io.in.CentrOpenSensor		:= ETH_FL1ToFL2_CentrOpenSens;;
+machine.io.in.CentrCloseSensor	:= ETH_FL1ToFL2_CentrCloseSens;
 
 
 worker_Filler_mapping();

@@ -53,8 +53,8 @@ config ();
 machine.safetyStatus:= ETH_PDPToFl2_safetyStatus;
 machine.safetyStatus.estopStatus:= ETH_PDPToFl2_safetyStatus.estopStatus;
 
-xIn_Estop_OK:= machine.safetyStatus.estopComplete OR machine.config.safetySim;
-xIn_Guard_OK:= (machine.safetyStatus.fillerRDY ) OR machine.config.safetySim;
+machine.io.in.Estop_OK:= machine.safetyStatus.estopComplete OR machine.config.safetySim;
+machine.io.in.Guard_OK:= (machine.safetyStatus.fillerRDY ) OR machine.config.safetySim;
 
 worker_safety ();
 worker_safety_hmi ();
@@ -99,7 +99,7 @@ END_IF
 (* ############################################################################################################## *)
 /// Auto alarm reset 
 IF machine.state.emergencyDelayed AND machine.state.globalAlarm THEN
-	R_TRIG_AutoAlrRst(CLK:= xIn_KeyReset, Q=> );
+	R_TRIG_AutoAlrRst(CLK:= machine.io.in.KeyReset, Q=> );
 	IF R_TRIG_AutoAlrRst.Q THEN
 		AlarmAutoClear ();	
 	END_IF
@@ -108,14 +108,14 @@ END_IF
 (* ############################################################################################################## *)
 /// Auto init 
 IF machine.state.emergencyDelayed AND (NOT machine.state.initializationStatus) AND (NOT machine.cmd.init) THEN
-	R_TRIG_RstAutoInit(CLK:= xIn_KeyReset, Q=> );
+	R_TRIG_RstAutoInit(CLK:= machine.io.in.KeyReset, Q=> );
 	IF R_TRIG_RstAutoInit.Q THEN
 		xRstPressTrig:= TRUE;
 	END_IF
-	IF (NOT xIn_KeyReset) THEN
+	IF (NOT machine.io.in.KeyReset) THEN
 		xRstPressTrig:= FALSE;	
 	END_IF
-	TON_RstAutoInit(IN:= xIn_KeyReset, PT:= T#2S, Q=> , ET=> );
+	TON_RstAutoInit(IN:= machine.io.in.KeyReset, PT:= T#2S, Q=> , ET=> );
 	IF TON_RstAutoInit.Q AND xRstPressTrig THEN
 		machine.cmd.init:= TRUE; 	
 	END_IF
@@ -133,43 +133,43 @@ machine.utilSafety(
 	xExMode:= FALSE,
 	xUnlockStopMode:= TRUE,
 	xLockHighSignal:= FALSE, 
-	xReset:= xIn_KeyReset OR ETH_Cap1ToFl.keyReset, 
-	xEstopOK:= xIn_Estop_OK, 
-	xGuardOK:= xIn_Guard_OK, 
+	xReset:= machine.io.in.KeyReset OR ETH_Cap1ToFl.keyReset, 
+	xEstopOK:= machine.io.in.Estop_OK, 
+	xGuardOK:= machine.io.in.Guard_OK, 
 	xSafetyExOK:= TRUE, 
 	xExternalEstop1:= ETH_Cap1ToFl.estopStatus,
 	xExternalEstop2:= TRUE, 
 	xExternalEstop3:= TRUE, 
 	xExternalEstop4:= TRUE, 
-	xUnlock:= xIn_UnlockDoor, 
+	xUnlock:= machine.io.in.UnlockDoor, 
 	xActive:= machine.state.active,
 	xPressureOK:= machine.airPressure.xAirPressureOK,
-	xOutReset=> xOut_SafetyReset, 
-	xOutResetEx=> xOut_SafetyExReset, 
-	xOutLedRst=> xOut_SafetyLED, 
-	xOutSafetyDown=> xOut_ExtEstop, 
-	xOutUnlock=> xOut_Latch,
+	xOutReset=> machine.io.out.SafetyReset, 
+	xOutResetEx=> machine.io.out.SafetyExReset, 
+	xOutLedRst=> machine.io.out.SafetyLED, 
+	xOutSafetyDown=> machine.io.out.ExtEstop, 
+	xOutUnlock=> machine.io.out.Latch,
 	xOutStopPulse=> xGlobalSTOP,
 	xOutStoping=> , 
-	xOutRstValve=> xOut_ResetSafetyValve);	
+	xOutRstValve=> machine.io.out.ResetSafetyValve);	
 	
 
-IF xIn_Estop_OK AND xIn_Guard_OK AND (NOT machine.airPressure.xAirPressureOK) THEN
-	R_TRIG_RstSafetyValve(CLK:= xIn_KeyReset , Q=> );
+IF machine.io.in.Estop_OK AND machine.io.in.Guard_OK AND (NOT machine.airPressure.xAirPressureOK) THEN
+	R_TRIG_RstSafetyValve(CLK:= machine.io.in.KeyReset , Q=> );
 	IF R_TRIG_RstSafetyValve.Q THEN
 		machine.utilSafety.resetValve ();	
 	END_IF
 END_IF	
 	
 
-IF xIn_KeyReset AND (NOT xIn_Estop_OK) THEN
+IF machine.io.in.KeyReset AND (NOT machine.io.in.Estop_OK) THEN
 	xMB_InitDrives:= FALSE;
-	IF xIn_EstopSwitch1 THEN		xMB_EstopSwitch1:= TRUE;	ELSE	xMB_EstopSwitch1:= FALSE;	END_IF
-	IF xIn_EstopSwitch2 THEN		xMB_EstopSwitch2:= TRUE;	ELSE	xMB_EstopSwitch2:= FALSE;	END_IF
-	IF xIn_EstopSwitch3 THEN		xMB_EstopSwitch3:= TRUE; 	ELSE	xMB_EstopSwitch3:= FALSE;	END_IF
-	IF xIn_EstopSwitch4 THEN		xMB_EstopSwitch4:= TRUE;	ELSE	xMB_EstopSwitch4:= FALSE;	END_IF
+	IF machine.io.in.EstopSwitch1 THEN		xMB_EstopSwitch1:= TRUE;	ELSE	xMB_EstopSwitch1:= FALSE;	END_IF
+	IF machine.io.in.EstopSwitch2 THEN		xMB_EstopSwitch2:= TRUE;	ELSE	xMB_EstopSwitch2:= FALSE;	END_IF
+	IF machine.io.in.EstopSwitch3 THEN		xMB_EstopSwitch3:= TRUE; 	ELSE	xMB_EstopSwitch3:= FALSE;	END_IF
+	IF machine.io.in.EstopSwitch4 THEN		xMB_EstopSwitch4:= TRUE;	ELSE	xMB_EstopSwitch4:= FALSE;	END_IF
 END_IF
-IF xIn_Estop_OK THEN
+IF machine.io.in.Estop_OK THEN
 	xMB_ESTOP_NotReleased:= FALSE;
 	xMB_EstopSwitch1:= FALSE;
 	xMB_EstopSwitch2:= FALSE;
@@ -177,17 +177,17 @@ IF xIn_Estop_OK THEN
 	xMB_EstopSwitch4:= FALSE;
 END_IF	
 
-IF xIn_KeyReset AND xIn_Estop_OK AND (NOT xIn_Guard_OK) THEN
+IF machine.io.in.KeyReset AND machine.io.in.Estop_OK AND (NOT machine.io.in.Guard_OK) THEN
 	xMB_InitDrives:= FALSE;
-	IF xIn_FrontDoor1 	THEN 	xMB_FrontDoor1:= TRUE; 		ELSE 	xMB_FrontDoor1:= FALSE; 	END_IF
-	IF xIn_FrontDoor2 	THEN 	xMB_FrontDoor2:= TRUE;		ELSE 	xMB_FrontDoor2:= FALSE; 	END_IF
-	IF xIn_FrontDoor3	THEN 	xMB_FrontDoor3:= TRUE;		ELSE 	xMB_FrontDoor3:= FALSE; 	END_IF
-	IF xIn_RearDoor1 	THEN 	xMB_RearDoor1:= TRUE;		ELSE 	xMB_RearDoor1:= FALSE; 		END_IF
-	IF xIn_RearDoor2 	THEN 	xMB_RearDoor2:= TRUE;		ELSE 	xMB_RearDoor2:= FALSE; 		END_IF
-	IF xIn_RearDoor3 	THEN 	xMB_RearDoor3:= TRUE;		ELSE 	xMB_RearDoor3:= FALSE; 		END_IF
+	IF machine.io.in.FrontDoor1 	THEN 	xMB_FrontDoor1:= TRUE; 		ELSE 	xMB_FrontDoor1:= FALSE; 	END_IF
+	IF machine.io.in.FrontDoor2 	THEN 	xMB_FrontDoor2:= TRUE;		ELSE 	xMB_FrontDoor2:= FALSE; 	END_IF
+	IF machine.io.in.FrontDoor3	THEN 	xMB_FrontDoor3:= TRUE;		ELSE 	xMB_FrontDoor3:= FALSE; 	END_IF
+	IF machine.io.in.RearDoor1 	THEN 	xMB_RearDoor1:= TRUE;		ELSE 	xMB_RearDoor1:= FALSE; 		END_IF
+	IF machine.io.in.RearDoor2 	THEN 	xMB_RearDoor2:= TRUE;		ELSE 	xMB_RearDoor2:= FALSE; 		END_IF
+	IF machine.io.in.RearDoor3 	THEN 	xMB_RearDoor3:= TRUE;		ELSE 	xMB_RearDoor3:= FALSE; 		END_IF
 END_IF
 
-IF xIn_Guard_OK THEN
+IF machine.io.in.Guard_OK THEN
 	xMB_GUARD_Opened:= FALSE;
 	xMB_FrontDoor1:= FALSE;
 	xMB_FrontDoor2:= FALSE;
@@ -201,15 +201,15 @@ END_IF
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-xIn_MainValveAirPressureSensor:= ETH_FL1ToFL2_xIn_MainValveAirPressureSensor;
+machine.io.in.MainValveAirPressureSensor:= ETH_FL1ToFL2_xIn_MainValveAirPressureSensor;
 
 machine.airPressure(
 	digitalMode:= TRUE,
-	xAirSensor:= xIn_MainValveAirPressureSensor OR (NOT machine.config.airCheckEn),
-	wAirPressureAn:= iAn_Pressure, 
+	xAirSensor:= machine.io.in.MainValveAirPressureSensor OR (NOT machine.config.airCheckEn),
+	wAirPressureAn:= machine.io.in.Pressure, 
 	wPressureMin:= wMB_AirPressureMin, 
 	wPressuerMax:= wMB_AirPressureMax,
-	xMainValve:= xIn_Estop_OK AND xIn_Guard_OK,
+	xMainValve:= machine.io.in.Estop_OK AND machine.io.in.Guard_OK,
 	xRun:=  TRUE, 
 	wAirPressure=> wMB_AirPressure,
 	xAirPressureOK=> xAirOK, 
@@ -273,14 +273,14 @@ END_CASE
 					(machine.tankVolume.state.tankLowLevel OR (NOT xMBPar_DosingON)) AND machine.state.containerOK,
 		timOn:= 0.3, 
 		timOff:= 0.6, 
-		out=> xOut_LampGreen);
+		out=> machine.io.out.LampGreen);
 	
 	machine.lamp.blue(
 		blink:= machine.state.active  AND (NOT machine.state.globalAlarm) AND (machine.state.containerEmpty OR (NOT machine.state.containerOK)), 
 		const:= FALSE, 
 		timOn:= 0.3, 
 		timOff:= 0.6, 
-		out=> xOut_LampBlue);
+		out=> machine.io.out.LampBlue);
 	
 		
 		
@@ -289,14 +289,14 @@ END_CASE
 		const:= FALSE, 
 		timOn:= 0.3, 
 		timOff:= 0.6, 
-		out=> xOut_LampRed);
+		out=> machine.io.out.LampRed);
 		
 	machine.lamp.white(
 		blink:= FALSE,
 		const:= (NOT machine.state.active) AND (NOT machine.state.globalAlarm),
 		timOn:= 0.3, 
 		timOff:= 0.6, 
-		out=> xOut_LampWhite);
+		out=> machine.io.out.LampWhite);
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 
