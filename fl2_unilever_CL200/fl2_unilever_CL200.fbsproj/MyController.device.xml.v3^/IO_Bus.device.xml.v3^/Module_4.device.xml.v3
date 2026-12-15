@@ -4954,7 +4954,7 @@ High Speed Counter , 200 kHz , 2 Channels Main , HSC Modulo , Free Large , One S
               <Single Name="ParentId" Type="int">-1</Single>
               <Single Name="SectionId" Type="int">0</Single>
               <Null Name="SubSections" />
-              <Null Name="CustomItems" />
+              <List Name="CustomItems" Type="{7d23305a-7bb9-46e6-b58b-01ea5694add1}" />
             </Single>
             <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
               <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
@@ -4966,7 +4966,7 @@ High Speed Counter , 200 kHz , 2 Channels Main , HSC Modulo , Free Large , One S
               <Single Name="ParentId" Type="int">-1</Single>
               <Single Name="SectionId" Type="int">1</Single>
               <Null Name="SubSections" />
-              <Null Name="CustomItems" />
+              <List Name="CustomItems" Type="{7d23305a-7bb9-46e6-b58b-01ea5694add1}" />
             </Single>
             <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
               <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
@@ -4978,7 +4978,7 @@ High Speed Counter , 200 kHz , 2 Channels Main , HSC Modulo , Free Large , One S
               <Single Name="ParentId" Type="int">-1</Single>
               <Single Name="SectionId" Type="int">2</Single>
               <Null Name="SubSections" />
-              <Null Name="CustomItems" />
+              <List Name="CustomItems" Type="{7d23305a-7bb9-46e6-b58b-01ea5694add1}" />
             </Single>
             <Single Type="{33f58abf-62ae-4277-a80b-74c57ea00c50}" Method="IArchivable">
               <Single Name="Name" Type="{35cf7b1a-a4cd-490b-8ebe-385e61fcc6d9}" Method="IArchivable">
@@ -4990,7 +4990,7 @@ High Speed Counter , 200 kHz , 2 Channels Main , HSC Modulo , Free Large , One S
               <Single Name="ParentId" Type="int">-1</Single>
               <Single Name="SectionId" Type="int">3</Single>
               <Null Name="SubSections" />
-              <Null Name="CustomItems" />
+              <List Name="CustomItems" Type="{7d23305a-7bb9-46e6-b58b-01ea5694add1}" />
             </Single>
           </List2>
           <Single Name="InitOnOnlineChange" Type="bool">False</Single>
@@ -5063,7 +5063,7 @@ High Speed Counter , 200 kHz , 2 Channels Main , HSC Modulo , Free Large , One S
           </List>
           <Null Name="RequiredTasks" />
           <Single Name="NeedsBusCycle" Type="bool">True</Single>
-          <Single Name="BusCycleTask" Type="string"></Single>
+          <Single Name="BusCycleTask" Type="string">Fastest</Single>
           <Single Name="IoApp" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
           <Single Name="IoAppSet" Type="bool">False</Single>
           <Array Name="PositionIds" Type="long">BBAAAAAAAAAFEAAAAAAAAAYQAAAAAAAA</Array>
@@ -5083,7 +5083,7 @@ High Speed Counter , 200 kHz , 2 Channels Main , HSC Modulo , Free Large , One S
           <Single Name="UpdateIOsInStop" Type="bool">False</Single>
           <Single Name="StopResetBehaviourSetting" Type="{f333ad6d-dc68-4baa-a3a3-20be74eb2e18}">KeepCurrentValues</Single>
           <Single Name="StopResetBehaviourUserProgram" Type="string"></Single>
-          <Single Name="BusCycleTaskGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+          <Single Name="BusCycleTaskGuid" Type="System.Guid">5535dd8c-6df0-45e2-84a5-b65aa43de263</Single>
           <Single Name="PlcAlwaysMapping" Type="bool">False</Single>
           <Single Name="PlCAlwaysMappingMode" Type="{9d1b24fb-5845-4978-8458-564ca7830fec}">OnlyIfUnused</Single>
         </Single>
