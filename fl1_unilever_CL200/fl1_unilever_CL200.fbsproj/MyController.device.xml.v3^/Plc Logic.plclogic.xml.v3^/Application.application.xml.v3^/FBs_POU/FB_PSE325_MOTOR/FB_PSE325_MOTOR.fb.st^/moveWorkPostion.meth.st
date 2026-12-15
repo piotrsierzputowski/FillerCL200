@@ -16,5 +16,5 @@ __METADATA__
 __DECLARATION__
 METHOD moveWorkPostion
 __IMPLEMENTATION__
-(* jazda do param.workPos (nazwa metody jak w oryginale) *)
+(* move to param.workPos (method name as in the original) *)
 StartMove(rPos := param.workPos);

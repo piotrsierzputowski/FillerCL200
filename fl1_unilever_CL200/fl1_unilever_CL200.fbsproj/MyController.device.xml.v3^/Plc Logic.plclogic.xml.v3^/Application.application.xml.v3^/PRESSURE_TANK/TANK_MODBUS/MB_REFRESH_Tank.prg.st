@@ -88,7 +88,7 @@ END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(* Przekroczony czas pracy pompy membranowej *)
+(* Diaphragm pump running time exceeded *)
 xMB_TankAirpressureFeedingWaterpump_MaxTimeS:= xFlag_MaxTime_Pump_STOP;
 
 IF xTank_MBStr_Clr_MaxTimePump THEN
@@ -127,7 +127,7 @@ iOut_AdjValvePressureControlBuffertankNO:= iOut_AdjValvePressureControlBuffertan
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(* Kasowanie okna potwierdzania next step  *)
+(* Clear window 'confirm next step'  *)
 xMBStop_ConfirmStepWindow:= wMBStop_TankOptions.15;
 
 IF xMBStop_ConfirmStepWindow THEN

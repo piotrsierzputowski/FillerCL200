@@ -50,14 +50,14 @@ wMB_PressureMeasureBuffertank:=  wPressureMeasureBuffertank_Bar;
 
 (* ######################################################################################### *)	
 rActTemp:= ((0.0032 * iiIn_TemperatureMeasureBuffertank) - 7.982);	
-TON_rActTemp(IN:=rActTemp>=50, PT:=T#5S,  Q=>, ET=>);// Sprawdzanie temperatury zbiornika 
+TON_rActTemp(IN:=rActTemp>=50, PT:=T#5S,  Q=>, ET=>);// Tank temperature check 
 R_Trig_TempErr(CLK:= TON_rActTemp.Q, Q=> );
 
 IF R_Trig_TempErr.Q THEN
 	xTank_MBErr_TempOvr:= TRUE;
 END_IF
 IF xTank_MBErr_TempOvr THEN
-	TON_rActTemp(IN:=FALSE, PT:=T#5S,  Q=>, ET=>);// Sprawdzanie temperatury zbiornika 	
+	TON_rActTemp(IN:=FALSE, PT:=T#5S,  Q=>, ET=>);// Tank temperature check 	
 END_IF
 
 wTemperatureMeasureBuffertank := REAL_TO_WORD(rActTemp*10);

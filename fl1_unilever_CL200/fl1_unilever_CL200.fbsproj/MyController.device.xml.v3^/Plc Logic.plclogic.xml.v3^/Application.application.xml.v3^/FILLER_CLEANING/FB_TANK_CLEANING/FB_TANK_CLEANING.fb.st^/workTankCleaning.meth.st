@@ -403,7 +403,7 @@ vH_sprayBolls.fastStop();
 vI_sprayBolls.fastStop();
 vK_cleaningValve.fastStop ();
 vT_CIPValve.fastStop();
-distep_FB_TankCleaning:= E_TankCleaningStep.SET_PRESSURE;//proba wydmuchania kondensatu 530;//505; skip emptying tank because next step is nozzle cleaning
+distep_FB_TankCleaning:= E_TankCleaningStep.SET_PRESSURE;//attempt to blow out condensate 530;//505; skip emptying tank because next step is nozzle cleaning
 
 (* ################################################# *)
 E_TankCleaningStep.SET_PRESSURE:

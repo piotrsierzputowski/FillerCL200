@@ -78,7 +78,7 @@ FL_Out3.2:=	xOut_S_Manifold_25_32_DrainValve;					//
 FL_Out3.3:=	xOut_J1_CollectorDrainValve;						// 
 FL_Out3.4:=	xOut_J2_CollectorDrainValve;						// 
 FL_Out3.5:=	xOut_NozzleSealingCleanValve;						// 
-FL_Out3.6:=	TRUE;//hamulec poziomy								//
+FL_Out3.6:=	TRUE;//horizontal brake								//
 FL_Out3.7:=	xOut_X_RinsingValve;								// 	
 FL_Out3.8:=	xOut_Y_RinsingValve;								// 	
 FL_Out3.9:=	xOut_Z_RinsingValve;								// 		
@@ -109,7 +109,7 @@ FL_Out5.9 := xOut_Nozzle[8];
 FL_Out5.10 := xOut_Nozzle[24];
 FL_Out5.11 := xOut_Nozzle[7];
 (* ############################################################################################################## *)
-//  JK  UWAGA ZAMIANA 
+//  JK  NOTE: SWAPPED 
 FL_Out6.0 := xOut_Nozzle[9];
 FL_Out6.1 := xOut_Nozzle[25];
 FL_Out6.2 := xOut_Nozzle[10];

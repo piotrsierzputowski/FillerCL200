@@ -16,7 +16,7 @@ __METADATA__
 __DECLARATION__
 METHOD setDirection
 __IMPLEMENTATION__
-(* Kierunek param.direction dziala programowo od razu (znak skalowania);
-   metoda wymusza ponowne wyslanie limitow 36/38 w nowym ukladzie.
-   state.DirectionSetupDone = TRUE po zakonczeniu. *)
+(* Direction param.direction works in software immediately (scaling sign);
+   the method forces resending limits 36/38 in the new orientation.
+   state.DirectionSetupDone = TRUE when finished. *)
 bConfigDone := FALSE;

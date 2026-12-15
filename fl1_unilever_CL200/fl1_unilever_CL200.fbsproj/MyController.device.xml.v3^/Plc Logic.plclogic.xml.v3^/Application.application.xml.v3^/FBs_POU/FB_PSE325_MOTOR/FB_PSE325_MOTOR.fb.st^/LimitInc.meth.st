@@ -23,7 +23,7 @@ VAR
 	diB: DINT;
 END_VAR
 __IMPLEMENTATION__
-(* limity w inkrementach - przy odwroconym kierunku gorny/dolny sie zamieniaja *)
+(* limits in increments - with reversed direction upper/lower are swapped *)
 diA := ToInc(param.posMoveLimit);
 diB := ToInc(param.negMoveLimit);
 IF bUpper THEN

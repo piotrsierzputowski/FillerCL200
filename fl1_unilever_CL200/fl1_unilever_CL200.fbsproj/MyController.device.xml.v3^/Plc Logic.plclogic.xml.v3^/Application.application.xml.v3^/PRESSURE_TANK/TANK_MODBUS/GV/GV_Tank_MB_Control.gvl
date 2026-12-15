@@ -37,7 +37,7 @@ xTank_MBStr_STOP				: BOOL;
 
 (* ######################################################################################### *)
 wMBRun_TankManual		AT		%MW3054:WORD;	// 403055: tank manual functions, pumps - set
-(*xMBRun_MANUAL					AT  %MX54.0 : BOOL;		(* Uruchom tryb reczny *)*)
+(*xMBRun_MANUAL					AT  %MX54.0 : BOOL;		(* Start manual mode *)*)
 xTank_MBRun_MANUAL					: BOOL;
 
 xMBRun_AirpressureFeedingWaterpump	: BOOL;

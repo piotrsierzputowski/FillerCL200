@@ -16,7 +16,7 @@ __METADATA__
 __DECLARATION__
 METHOD handle_statusWord
 __IMPLEMENTATION__
-(* dekodowanie slowa statusowego Par. 8 (rozdz. 3.9.4) i pozycji *)
+(* decoding status word Par. 8 (chapter 3.9.4) and position *)
 bStsReached    := (statusWord AND SW_REACHED)     <> 0;
 bStsDrag       := (statusWord AND SW_DRAG)        <> 0;
 bStsMotorPwr   := (statusWord AND SW_MOTOR_PWR)   <> 0;
@@ -44,8 +44,8 @@ IF bStsMotorPwr THEN
     bPwrMissLatched := FALSE;
 END_IF
 
-(* jog z wejsc (jogCcw = w strone wiekszych mm, jak w oryginale),
-   0,5 mm przed limitem programowym jazda jest zatrzymywana *)
+(* jog from inputs (jogCcw = towards larger mm, as in the original),
+   movement is stopped 0.5 mm before the software limit *)
 bJogPos := jogCcw AND NOT jogCw
            AND (NOT bLimitsActive OR (state.actualPos_mm < param.posMoveLimit - 0.5));
 bJogNeg := jogCw AND NOT jogCcw

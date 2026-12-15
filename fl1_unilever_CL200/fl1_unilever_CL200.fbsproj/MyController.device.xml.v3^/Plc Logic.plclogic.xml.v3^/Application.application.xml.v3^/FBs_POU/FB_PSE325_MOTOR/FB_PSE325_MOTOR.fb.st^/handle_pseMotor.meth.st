@@ -16,8 +16,8 @@ __METADATA__
 __DECLARATION__
 METHOD handle_pseMotor
 __IMPLEMENTATION__
-(* ---------- kontrole globalne ---------- *)
-(* utrata komunikacji po starcie *)
+(* ---------- global checks ---------- *)
+(* communication lost after start *)
 IF bStartupDone AND NOT state.comm_ok THEN
     bConfigDone := FALSE;
     IF eStep <> E_PSE325_State.FAULT AND eStep <> E_PSE325_State.RESET_REBOOT AND eStep <> E_PSE325_State.RESET_WAIT THEN
@@ -28,7 +28,7 @@ IF bStartupDone AND NOT state.comm_ok THEN
     END_IF
 END_IF
 
-(* bledne przelozenie *)
+(* invalid ratio *)
 IF NOT bRatioOk AND eStep <> E_PSE325_State.FAULT THEN
     bParExec := FALSE;
     iPending := 0;
@@ -36,7 +36,7 @@ IF NOT bRatioOk AND eStep <> E_PSE325_State.FAULT THEN
     eStep    := E_PSE325_State.FAULT;
 END_IF
 
-(* zdjecie enable: zatrzymanie ruchu, przerwanie konfiguracji / bazowania *)
+(* enable removed: stop movement, abort configuration / homing *)
 IF NOT enable THEN
     iPending := 0;
     CASE eStep OF
@@ -50,7 +50,7 @@ IF NOT enable THEN
     END_CASE
 END_IF
 
-(* ---------- timery: reset przy kazdej zmianie kroku ---------- *)
+(* ---------- timers: reset on every step change ---------- *)
 bWaitState := (eStep <> E_PSE325_State.IDLE) AND (eStep <> E_PSE325_State.FAULT);
 fbTimeout(IN := bWaitState AND (eStep = eStepPrev), PT := tMoveTimeout);
 fbParTmo (IN := bWaitState AND (eStep = eStepPrev), PT := tParTimeout);
@@ -58,7 +58,7 @@ fbSettle (IN := bWaitState AND (eStep = eStepPrev), PT := tSettle);
 fbLong   (IN := bWaitState AND (eStep = eStepPrev), PT := tRebootTime);
 eStepPrev := eStep;
 
-(* ---------- maszyna stanow ---------- *)
+(* ---------- state machine ---------- *)
 CASE eStep OF
 
 E_PSE325_State.IDLE:
@@ -68,7 +68,7 @@ E_PSE325_State.IDLE:
     bJogActiveNeg := FALSE;
     IF enable AND NOT alarm AND state.comm_ok AND NOT bStsRunning AND NOT bStsError THEN
         IF NOT bConfigDone OR bParamChanged THEN
-            (* konfiguracja limitow ma pierwszenstwo *)
+            (* limit configuration has priority *)
             IF bLimitsDefined AND NOT bLimitsValid THEN
                 iPending := 0;
                 eErrorId := E_PSE325_Error.PARAM_INVALID;
@@ -103,7 +103,7 @@ E_PSE325_State.IDLE:
         eErrorId := E_PSE325_Error.NOT_READY;
     END_IF
 
-(* ---------- konfiguracja: limity Par. 36 / 38 ---------- *)
+(* ---------- configuration: limits Par. 36 / 38 ---------- *)
 E_PSE325_State.CFG_POS_LIM:
     IF ParStep(MODIFY_PARAM_DWORD, UPPER_LIMIT_36, LimitInc(TRUE)) = 1 THEN
         eStep := E_PSE325_State.CFG_NEG_LIM;
@@ -116,7 +116,7 @@ E_PSE325_State.CFG_NEG_LIM:
         eStep       := E_PSE325_State.IDLE;
     END_IF
 
-(* ---------- pozycjonowanie (rozdz. 3.8.1) ---------- *)
+(* ---------- positioning (chapter 3.8.1) ---------- *)
 E_PSE325_State.MOVE_START:
     diTargetOut := diTarget;
     wCtrl := CW_RELEASE OR CW_TRANSFER;            (* 0x14 *)
@@ -132,7 +132,7 @@ E_PSE325_State.MOVE_WAIT_START:
         IF CheckRunErrors() THEN
             ;
         ELSIF bStsReached AND (ABS(diActualPos - diTarget) <= diPosTol) THEN
-            wCtrl := 0;                            (* juz w pozycji *)
+            wCtrl := 0;                            (* already in position *)
             eStep := E_PSE325_State.IDLE;
         ELSIF fbTimeout.Q THEN
             wCtrl    := 0;
@@ -154,7 +154,7 @@ E_PSE325_State.MOVE_WAIT_DONE:
     END_IF
 
 E_PSE325_State.STOPPING:
-    wCtrl := 0;                                    (* zdjecie release = stop *)
+    wCtrl := 0;                                    (* release removed = stop *)
     IF fbSettle.Q AND NOT bStsRunning THEN
         eStep := E_PSE325_State.IDLE;
     ELSIF fbTimeout.Q THEN
@@ -162,7 +162,7 @@ E_PSE325_State.STOPPING:
         eStep    := E_PSE325_State.FAULT;
     END_IF
 
-(* ---------- jazda reczna z wejsc jogCw / jogCcw ---------- *)
+(* ---------- manual move from inputs jogCw / jogCcw ---------- *)
 E_PSE325_State.JOG:
     IF enable AND bJogPos THEN
         wCtrl := CW_RELEASE OR wJogPlus;
@@ -184,7 +184,7 @@ E_PSE325_State.JOG:
         CheckRunErrors();
     END_IF
 
-(* ---------- homeSetup: Par. 10 := 0, limity, EEPROM ---------- *)
+(* ---------- homeSetup: Par. 10 := 0, limits, EEPROM ---------- *)
 E_PSE325_State.ZERO_WRITE:
     wCtrl := 0;
     IF ParStep(MODIFY_PARAM_DWORD, ACTUAL_VALUE_10, 0) = 1 THEN
@@ -199,7 +199,7 @@ E_PSE325_State.ZERO_WRITE:
     END_IF
 
 E_PSE325_State.ZERO_POS_LIM:
-    (* naped przesunal limity razem z zerem - wpisz je ponownie *)
+    (* the drive shifted the limits together with zero - write them again *)
     IF ParStep(MODIFY_PARAM_DWORD, UPPER_LIMIT_36, LimitInc(TRUE)) = 1 THEN
         eStep := E_PSE325_State.ZERO_NEG_LIM;
     END_IF
@@ -222,17 +222,17 @@ E_PSE325_State.ZERO_SAVE:
     END_IF
 
 E_PSE325_State.ZERO_SAVE_POLL:
-    (* Par. 113 czytany az zwroci 0 - zapis trwa do 200 ms *)
+    (* Par. 113 read until it returns 0 - storing takes up to 200 ms *)
     iRes := ParStep(REQ_PARAM, DELIVERY_STATE_113, 0);
     IF iRes = 1 AND ((fbPar.diResult AND 16#FFFF) = 0) THEN
         state.AfterHoming := TRUE;
         eStep := E_PSE325_State.IDLE;
     END_IF
 
-(* ---------- kasowanie bledow ---------- *)
+(* ---------- clearing errors ---------- *)
 E_PSE325_State.RESET_ACK:
     bParExec := FALSE;
-    wCtrl    := CW_ERR_ACK;                        (* zbocze bitu 14 *)
+    wCtrl    := CW_ERR_ACK;                        (* edge of bit 14 *)
     IF fbSettle.Q THEN
         wCtrl := 0;
         eStep := E_PSE325_State.RESET_CHECK;
@@ -242,12 +242,12 @@ E_PSE325_State.RESET_CHECK:
     wCtrl := 0;
     IF fbSettle.Q THEN
         IF bStsError THEN
-            eStep := E_PSE325_State.RESET_REBOOT;              (* bit 9 kasuje tylko restart *)
+            eStep := E_PSE325_State.RESET_REBOOT;              (* bit 9 is cleared only by restart *)
         ELSIF bStsTemp THEN
             eErrorId := E_PSE325_Error.TEMPERATURE;
             eStep    := E_PSE325_State.FAULT;
         ELSE
-            (* pozostale bity naped kasuje tez kolejnym rozkazem ruchu *)
+            (* other bits are also cleared by the drive on the next move command *)
             eErrorId := E_PSE325_Error.NO_ERROR;
             eStep    := E_PSE325_State.IDLE;
         END_IF
@@ -258,7 +258,7 @@ E_PSE325_State.RESET_REBOOT:
     IF NOT bParExec THEN
         eParAK   := MODIFY_PARAM_WORD;
         eParPNU  := DELIVERY_STATE_113;
-        diParVal := -6;                            (* restart napedu *)
+        diParVal := -6;                            (* drive restart *)
         bParExec := TRUE;
     ELSIF fbPar.bError THEN
         bParExec     := FALSE;
@@ -276,7 +276,7 @@ E_PSE325_State.RESET_WAIT:
     bParExec := FALSE;
     IF state.comm_ok AND fbSettle.Q AND NOT bStsError AND (statusWord <> 0) THEN
         eErrorId    := E_PSE325_Error.NO_ERROR;
-        bConfigDone := FALSE;                      (* niezapisane parametry przepadly *)
+        bConfigDone := FALSE;                      (* unsaved parameters are lost *)
         eStep       := E_PSE325_State.IDLE;
     ELSIF fbLong.Q THEN
         eErrorId := E_PSE325_Error.TIMEOUT_RESET;
@@ -290,7 +290,7 @@ E_PSE325_State.FAULT:
 
 END_CASE
 
-(* ---------- interfejs parametrow -> output ---------- *)
+(* ---------- parameter interface -> output ---------- *)
 fbPar(bExecute   := bParExec,
       eAK        := eParAK,
       ePNU       := eParPNU,

@@ -37,7 +37,7 @@ machine.state.overflowStopPumps34:= FALSE;
 
 
 (* ############################################################################################################## *)
-//praca gdy filler pracuje
+//runs when the filler runs
 IF (((machine.state.active OR machine.MCpackMLState.execute OR machine.MCpackMLState.starting OR machine.MCpackMLState.completing OR
 		rotatorMachine.rotator_packML_u2.state.workState.execute OR rotatorMachine.rotator_packML_u2.state.workState.starting) AND machine.param.rotator1On) OR 
 		xTestReject) AND (NOT machine.state.overflowStopPumps12) THEN //machine.rotatorModule.state.runing THEN

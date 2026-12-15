@@ -188,7 +188,7 @@ END_IF
 (* #################################################################### *)
 (* ################################################# *)
 E_AutoCleaningStep.EMPTYING_PREPARE:
- //Opróżnianie zbiornika
+ //Tank emptying
 distep_AutoCleaning:= E_AutoCleaningStep.EMPTYING_START;
 
 (* ################################################# *)
@@ -222,7 +222,7 @@ distep_AutoCleaning:= E_AutoCleaningStep.CONNECTION_PREPARE;
 (* #################################################################### *)
 (* ################################################# *)
 E_AutoCleaningStep.CONNECTION_PREPARE:
-// Mycie przyłącza zasilania zbiornika
+// Cleaning of the tank supply connection
 distep_AutoCleaning:= E_AutoCleaningStep.CONNECTION_START;
 
 (* ################################################# *)
@@ -256,7 +256,7 @@ distep_AutoCleaning:= E_AutoCleaningStep.SELECT_STAGE;
 (* #################################################################### *)
 (* ################################################# *)
 E_AutoCleaningStep.TANK_PREPARE:
-// Mycie zbiornika 
+// Tank cleaning 
 distep_AutoCleaning:= E_AutoCleaningStep.TANK_START;
 
 (* ################################################# *)
@@ -291,7 +291,7 @@ distep_AutoCleaning:= E_AutoCleaningStep.SELECT_STAGE;
 
 (* #################################################################### *)
 (* ################################################# *)
-E_AutoCleaningStep.NOZZLES_PREPARE:// Mycie wylewek
+E_AutoCleaningStep.NOZZLES_PREPARE:// Nozzle cleaning
 distep_AutoCleaning:= E_AutoCleaningStep.NOZZLES_START;
 
 (* ################################################# *)

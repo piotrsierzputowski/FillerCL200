@@ -16,5 +16,5 @@ __METADATA__
 __DECLARATION__
 METHOD moveHomePosition
 __IMPLEMENTATION__
-(* jazda do param.homePos *)
+(* move to param.homePos *)
 StartMove(rPos := param.homePos);

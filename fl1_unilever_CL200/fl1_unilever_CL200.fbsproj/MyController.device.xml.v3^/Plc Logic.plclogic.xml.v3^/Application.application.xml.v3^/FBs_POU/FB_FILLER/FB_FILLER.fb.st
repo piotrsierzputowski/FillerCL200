@@ -193,7 +193,7 @@ distep_FB_Filler:= E_FillerStep.CENTR_DOWN_INIT;
 (* #################################################################################### *)
 (* ################################################# *)
 E_FillerStep.CENTR_DOWN_INIT:
-// zjazd centrownikow 
+// centring devices down 
 TON_DelayCentrDown (IN:= FALSE, PT:= , Q=> , ET=> );
 TON_CheckCentrClose (IN:= FALSE, PT:= , Q=> , ET=> );
 TON_KeepCheckCentrClose (IN:= FALSE, PT:= , Q=> , ET=> );
@@ -301,7 +301,7 @@ END_IF
 (* #################################################################################### *)
 (* ################################################# *)
 E_FillerStep.NOZZLES_MOVE_DOWN:
-// zjazd wylewek
+// nozzles down
 movePos_Nozzle.param.target:= param.NozzlesPos_StartDosing;
 movePos_Nozzle.param.speed:=  param.NozzlesDownSpeed;
 machine.tray.fastStop();
@@ -323,7 +323,7 @@ END_IF
 
 (* ################################################# *)
 E_FillerStep.NOZZLES_WAIT_DOWN:
-// TODO FIL-06: start dozowania od progu pozycji N1 (actPos > NozzlesPos_StartDosing - 300) zamiast czekania na done - wersja zakomentowana w historii Git (commit 2ea15ed).
+// TODO FIL-06: start dosing from an N1 position threshold (actPos > NozzlesPos_StartDosing - 300) instead of waiting for done - commented-out version in Git history (commit 2ea15ed).
 IF movePos_Nozzle.state.done THEN
 	distep_FB_Filler:= E_FillerStep.DOSING_START;
 ELSIF movePos_Nozzle.state.error THEN
@@ -398,10 +398,10 @@ ELSIF dosingModule.state.error THEN
 	state.err_DosingCycle:= TRUE;
 	distep_FB_Filler:= E_FillerStep.DOSING_ERROR;
 ELSIF movePos_Nozzle.state.actPos <= param.NozzlesPos_InCycle1 THEN
-	// wylewki odn pos NozzlesPos_InCycle1 - zmiana predkosci
+	// nozzles past pos NozzlesPos_InCycle1 - speed change
 	distep_FB_Filler:= E_FillerStep.NOZZLES_UP_2;
 ELSIF movePos_Nozzle.state.done THEN
-	// wylewki odn pos NozzlesPos_InCycle2 
+	// nozzles past pos NozzlesPos_InCycle2 
 	distep_FB_Filler:= E_FillerStep.WAIT_DOSING_END;
 ELSIF movePos_Nozzle.state.error THEN
 	movePos_Nozzle.drive.init ();
@@ -713,7 +713,7 @@ distep_FB_Filler:= E_FillerStep.STOP;
 (* #################################################################################### *)
 (* ################################################# *)
 E_FillerStep.HOME_NOZZLES_MOVE:
-// zjazd wylewek
+// nozzles down
 movePos_Nozzle.param.target:= param.NozzlesPos_Wait;
 movePos_Nozzle.param.speed:=  param.NozzlesDownSpeed/2;
 IF barrierSensor THEN

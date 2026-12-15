@@ -21,7 +21,7 @@ VAR_INPUT
 	diVal: DINT;
 END_VAR
 __IMPLEMENTATION__
-(* jeden krok operacji na parametrze: 0 = w toku, 1 = gotowe, -1 = blad *)
+(* one step of a parameter operation: 0 = in progress, 1 = done, -1 = error *)
 ParStep := 0;
 IF NOT bParExec THEN
     eParAK   := eAK;

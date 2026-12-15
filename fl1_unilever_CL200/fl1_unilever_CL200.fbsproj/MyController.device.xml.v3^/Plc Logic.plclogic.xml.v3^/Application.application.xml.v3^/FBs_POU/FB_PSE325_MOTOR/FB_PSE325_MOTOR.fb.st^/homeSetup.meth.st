@@ -16,8 +16,8 @@ __METADATA__
 __DECLARATION__
 METHOD homeSetup
 __IMPLEMENTATION__
-(* ustawienie aktualnej pozycji jako 0 (Par. 10), ponowny zapis limitow,
-   zapis do EEPROM; po sukcesie state.AfterHoming = TRUE *)
+(* set the actual position as 0 (Par. 10), write the limits again,
+   store in EEPROM; on success state.AfterHoming = TRUE *)
 IF bLimitsDefined AND NOT bLimitsValid THEN
     eErrorId := E_PSE325_Error.PARAM_INVALID;
     eStep    := E_PSE325_State.FAULT;
@@ -37,7 +37,7 @@ E_PSE325_State.IDLE:
         eErrorId := E_PSE325_Error.NOT_READY;
     END_IF
 E_PSE325_State.CFG_POS_LIM, E_PSE325_State.CFG_NEG_LIM:
-    iPending := 2;                         (* wykona sie po konfiguracji *)
+    iPending := 2;                         (* executed after configuration *)
 ELSE
     eErrorId := E_PSE325_Error.NOT_READY;
 END_CASE

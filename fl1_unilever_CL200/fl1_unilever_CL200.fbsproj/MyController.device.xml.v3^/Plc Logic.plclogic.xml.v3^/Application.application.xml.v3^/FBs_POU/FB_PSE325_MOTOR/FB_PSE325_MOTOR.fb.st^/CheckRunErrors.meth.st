@@ -16,7 +16,7 @@ __METADATA__
 __DECLARATION__
 METHOD CheckRunErrors : BOOL
 __IMPLEMENTATION__
-(* bity bledow podczas ruchu -> FAULT *)
+(* error bits during move -> FAULT *)
 CheckRunErrors := TRUE;
 IF bStsError THEN
     eErrorId := E_PSE325_Error.DRIVE_INTERNAL;

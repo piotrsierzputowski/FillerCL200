@@ -49,11 +49,11 @@ g_W_PAX_CYCLE_COUNT			: WORD;
 distep_DRV_Init				: DINT:= 0;
 
 (* ###############################################*)
-(* Tryb pracy manualnej *)
-distep_Work_MAN_INIT		: E_ManInitStep:= E_ManInitStep.IDLE;			(* Inicjalizacja maszyny *)
+(* Manual mode *)
+distep_Work_MAN_INIT		: E_ManInitStep:= E_ManInitStep.IDLE;			(* Machine initialisation *)
 
 (* ###############################################*)
-(* Tryb pracy automatycznej *)
+(* Automatic mode *)
 distep_Work_ALL				: DINT:= 0;
 
 distep_DRV_Reset			: DINT:= 0;

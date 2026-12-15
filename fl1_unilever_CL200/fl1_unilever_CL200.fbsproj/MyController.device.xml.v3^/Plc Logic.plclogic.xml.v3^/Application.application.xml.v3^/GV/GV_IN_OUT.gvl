@@ -24,7 +24,7 @@ xOn_CentrOpenSensor1	: BOOL;
 xIn_InputPaxSensor		: BOOL;
 xIn_PaxSensor			: BOOL;
 
-(* Digital Outpuys  *)	
+(* Digital Outputs  *)	
 xOut_CentringDevice		: BOOL;
 xOut_Tray				: BOOL;
 
@@ -402,7 +402,7 @@ xOut_ExternalPump						: BOOL;
 xOut_ManualDrainValve					: BOOL;
 xOut_RefillingPump						: BOOL;
 
-//bity statusowe
+//status bits
 xLevelSensorPowerON_1						: BOOL;
 xPressureSensorPowerON_1					: BOOL;
 

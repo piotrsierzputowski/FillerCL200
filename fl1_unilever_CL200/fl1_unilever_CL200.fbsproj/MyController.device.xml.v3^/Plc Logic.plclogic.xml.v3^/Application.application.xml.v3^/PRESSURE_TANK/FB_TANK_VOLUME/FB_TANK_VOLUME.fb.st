@@ -56,7 +56,7 @@ VAR
 	timDelayValveOff			: TIME;
 	
 	xRunPause					: BOOL;
-	xFeedRequest				: BOOL;	// zadanie produktu (poziom / reczne napelnianie) -> state.outProductFeeding
+	xFeedRequest				: BOOL;	// product request (level / manual filling) -> state.outProductFeeding
 	currentStep					: DINT;
 	
 END_VAR

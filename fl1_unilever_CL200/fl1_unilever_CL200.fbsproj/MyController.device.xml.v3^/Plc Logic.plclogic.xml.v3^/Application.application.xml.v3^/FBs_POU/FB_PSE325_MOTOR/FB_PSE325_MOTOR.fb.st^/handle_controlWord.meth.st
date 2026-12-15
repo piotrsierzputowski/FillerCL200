@@ -16,7 +16,7 @@ __METADATA__
 __DECLARATION__
 METHOD handle_controlWord
 __IMPLEMENTATION__
-(* slowo sterujace i pozycja zadana -> naped, oraz struktura state *)
+(* control word and setpoint position -> drive, and the state structure *)
 controlWord           := wCtrl;
 output.ControlWord    := WORD_TO_UINT(wCtrl);
 output.TargetPosition := diTargetOut;
@@ -35,7 +35,7 @@ state.inHomePosition     := ABS(state.actualPos_mm - param.homePos) < 0.25;
 state.DirectionSetupDone := bConfigDone AND NOT bParamChanged;
 state.error              := bFault;
 
-(* errorType: biezace bity statusu + zatrzasnieta przyczyna bledu *)
+(* errorType: current status bits + latched error reason *)
 state.errorType.DragError            := bStsDrag;
 state.errorType.TemperatureExceeded  := bStsTemp OR (bFault AND eErrorId = E_PSE325_Error.TEMPERATURE);
 state.errorType.GeneralError         := bStsError OR (bFault AND eErrorId = E_PSE325_Error.DRIVE_INTERNAL);
@@ -51,7 +51,7 @@ state.errorType.InvalidRatio         := NOT bRatioOk;
 state.errorType.HomeFailed           := bHomeFailed;
 state.errorType.CommunicationError   := bFault AND (eErrorId = E_PSE325_Error.NO_CONNECTION);
 
-(* cmd: podglad aktualnie wykonywanego rozkazu *)
+(* cmd: view of the command being executed *)
 cmd.Home            := (eStep = E_PSE325_State.ZERO_WRITE) OR (eStep = E_PSE325_State.ZERO_POS_LIM) OR (eStep = E_PSE325_State.ZERO_NEG_LIM);
 cmd.ServiceHome     := FALSE;
 cmd.Stop            := (eStep = E_PSE325_State.STOPPING);

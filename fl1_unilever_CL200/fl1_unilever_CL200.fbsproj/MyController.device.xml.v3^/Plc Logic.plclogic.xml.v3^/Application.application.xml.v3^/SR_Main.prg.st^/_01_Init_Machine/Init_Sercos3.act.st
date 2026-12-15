@@ -11,11 +11,11 @@ __METADATA__
   }
 }
 __IMPLEMENTATION__
-// Inicjalizacja napedow serwo na Sercosie3
+// Initialisation of the servo drives on Sercos III
 
-// Wywolania cykliczne poza sekwencja case-ow
+// Cyclic calls outside the CASE sequence
 
-// Sekwencja inicjalizacji
+// Initialisation sequence
 CASE diInitSercos3State OF
 	// -----------------------
 	0: // Start init, Sercos to phase NRT (non-real-time communication, -1) to set nodes parameters

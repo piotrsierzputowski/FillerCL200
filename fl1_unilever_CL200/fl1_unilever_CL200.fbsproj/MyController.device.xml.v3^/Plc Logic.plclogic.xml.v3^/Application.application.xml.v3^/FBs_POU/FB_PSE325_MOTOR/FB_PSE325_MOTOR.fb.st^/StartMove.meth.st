@@ -20,9 +20,9 @@ VAR_INPUT
 	rPos: REAL;
 END_VAR
 __IMPLEMENTATION__
-(* wspolny start ruchu dla moveWorkPostion / moveHomePosition *)
+(* common move start for moveWorkPostion / moveHomePosition *)
 IF bStartupDone AND NOT state.comm_ok THEN
-    eErrorId := E_PSE325_Error.NO_CONNECTION;          (* jak w oryginale: rozkaz bez komunikacji = blad *)
+    eErrorId := E_PSE325_Error.NO_CONNECTION;          (* as in the original: command without communication = error *)
     eStep    := E_PSE325_State.FAULT;
     RETURN;
 END_IF
@@ -34,7 +34,7 @@ END_IF
 CASE eStep OF
 E_PSE325_State.MOVE_START, E_PSE325_State.MOVE_WAIT_START, E_PSE325_State.MOVE_WAIT_DONE, E_PSE325_State.STOPPING:
     IF enable THEN
-        diTarget := ToInc(rPos);           (* zmiana celu w locie *)
+        diTarget := ToInc(rPos);           (* target change on the fly *)
         eErrorId := E_PSE325_Error.NO_ERROR;
         eStep    := E_PSE325_State.MOVE_START;
     ELSE
@@ -47,7 +47,7 @@ E_PSE325_State.IDLE:
         eErrorId := E_PSE325_Error.NO_ERROR;
         eStep    := E_PSE325_State.MOVE_START;
     ELSIF bReadyCore THEN
-        iPending    := 1;                  (* najpierw konfiguracja *)
+        iPending    := 1;                  (* configuration first *)
         rPendingPos := rPos;
     ELSE
         IF NOT bStsMotorPwr THEN

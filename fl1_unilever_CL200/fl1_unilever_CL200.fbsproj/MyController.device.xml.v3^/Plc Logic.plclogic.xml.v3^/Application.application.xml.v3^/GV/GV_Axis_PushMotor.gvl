@@ -13,7 +13,7 @@ __METADATA__
 __DECLARATION__
 VAR_GLOBAL
 (* ############################################################ *)	
-(*  Os F1 - caps feeder *)
+(*  Axis F1 - caps feeder *)
 (* ############################################################ *)
 MC_STOP_P1				: PLCO.MC_Stop;
 MC_Halt_P1				: PLCO.MC_Halt;

@@ -128,7 +128,7 @@ xOut_FlexFastStart:= FALSE;
 machine.state.capper_CycleStart:= FALSE;
 machine.state.capper_CycleEnd:= FALSE;
 
-(* Sprawdzenie czy pompy odpowietrzone *)
+(* Check whether the pumps are vented *)
 machine.state.initializationRunning:= TRUE;
 machine.state.convSlowModeForCleaning:= FALSE;
 machine.state.startDosing:= FALSE;
@@ -1001,7 +1001,7 @@ distep_Work_MAN_INIT:= E_ManInitStep.INIT_DONE;
 (* ###################################### *)
 (* ###################################### *)
 E_ManInitStep.INIT_DONE:
-(* Rynienka wysunieta, pompy odpowietrzone, wylewki w gornej pozycji, centrowniki w górnej pozycji  -  Inicjalizacja OK *)
+(* Drip tray extended, pumps vented, nozzles in upper position, centring devices in upper position  -  Initialisation OK *)
 xMB_INIT_Start:= FALSE;
 machine.state.firstCycle:= TRUE;
 machine.state.stoping:= FALSE;

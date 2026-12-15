@@ -24,38 +24,38 @@ VAR_INPUT
 	iConnectionID: UINT;
 	i_sDriveName: STRING(INT#255);
 	i_iDynamicTextNumber: INT;
-	///dojazd bez petli - jak w oryginale (CW 0x54)
+	///positioning without loop - as in the original (CW 0x54)
 	bNoLoop: BOOL := TRUE;
-	///wpisuj pos/negMoveLimit do napedu (Par. 36/38)
+	///write pos/negMoveLimit to the drive (Par. 36/38)
 	bWriteLimits: BOOL := TRUE;
-	///homeSetup zapisuje parametry do EEPROM (Par. 113)
+	///homeSetup stores parameters in EEPROM (Par. 113)
 	bSaveHome: BOOL := TRUE;
-	///tolerancja osiagniecia pozycji [inc]
+	///position-reached tolerance [inc]
 	diPosTol: DINT := 10;
-	///maks. czas ruchu
+	///max. move time
 	tMoveTimeout: TIME := T#240S;
-	///maks. czas operacji na parametrze
+	///max. time of a parameter operation
 	tParTimeout: TIME := T#5S;
-	///min. czas reakcji napedu (> RPI)
+	///min. drive reaction time (> RPI)
 	tSettle: TIME := T#200MS;
-	///czas na restart napedu (Par. 113 = -6)
+	///time for drive restart (Par. 113 = -6)
 	tRebootTime: TIME := T#15S;
-	///opoznienie kontroli komunikacji po starcie
+	///communication check delay after start
 	tStartupDelay: TIME := T#30S;
 END_VAR
 VAR_OUTPUT
 	state: PSE_MOTOR_STATE;
-	///gotowy na rozkaz
+	///ready for command
 	xReady: BOOL;
-	///krok maszyny stanow
+	///state machine step
 	eStep: E_PSE325_State;
-	///przyczyna bledu / odrzucenia
+	///error / rejection reason
 	eErrorId: E_PSE325_Error;
-	///kod bledu interfejsu parametrow
+	///parameter interface error code
 	uiParErrCode: UINT;
-	///parametr, ktorego dotyczy blad
+	///parameter the error refers to
 	uiErrPNU: UINT;
-	///biezace ostrzezenie
+	///current warning
 	sWarningText: STRING(INT#255);
 END_VAR
 VAR_IN_OUT
@@ -73,16 +73,16 @@ VAR
 	firstRun: BOOL := TRUE;
 	TON_FirstRun: TON;
 	bStartupDone: BOOL;
-	///podglad aktywnego rozkazu -> state.cmd
+	///view of the active command -> state.cmd
 	cmd: PseCmd_Type;
 	bRatioOk: BOOL;
-	///inkrementy na mm (ze znakiem kierunku)
+	///increments per mm (with direction sign)
 	rIncPerMm: REAL := 1.0;
 	bLimitsDefined: BOOL;
 	bLimitsValid: BOOL;
-	///limity aktywne dopiero po bazowaniu
+	///limits active only after homing
 	bLimitsActive: BOOL;
-	///kopia wyslanej konfiguracji
+	///copy of the sent configuration
 	stParSent: PSE_MOTOR_PARAM;
 	bParamChanged: BOOL;
 	bConfigDone: BOOL;
@@ -90,10 +90,10 @@ VAR
 	diActualPos: DINT;
 	diTarget: DINT;
 	diTargetOut: DINT;
-	///1 = ruch, 2 = homeSetup (czeka na konfiguracje)
+	///1 = move, 2 = homeSetup (waits for configuration)
 	iPending: INT;
 	rPendingPos: REAL;
-	///slowo sterujace wysylane do napedu
+	///control word sent to the drive
 	wCtrl: WORD;
 	wJogPlus: WORD;
 	wJogMinus: WORD;
@@ -135,15 +135,15 @@ VAR
 	sParErr: STRING(INT#80);
 END_VAR
 VAR CONSTANT
-	///bit 0  jazda reczna w gore
+	///bit 0  manual move up
 	CW_MAN_PLUS: WORD := 16#0001;
-	///bit 1  jazda reczna w dol
+	///bit 1  manual move down
 	CW_MAN_MINUS: WORD := 16#0002;
-	///bit 2  przejmij pozycje zadana
+	///bit 2  accept setpoint position
 	CW_TRANSFER: WORD := 16#0004;
 	///bit 4  release
 	CW_RELEASE: WORD := 16#0010;
-	///bit 6  bez petli
+	///bit 6  without loop
 	CW_NO_LOOP: WORD := 16#0040;
 	///bit 14 Error Acknowledge
 	CW_ERR_ACK: WORD := 16#4000;
@@ -177,13 +177,13 @@ END_VAR
 __IMPLEMENTATION__
 (* =====================================================================
    FB_PSE325_MOTOR - halstrup-walcher PSE325 (PSx3xxEIP), EtherNet/IP
-   Zamiennik FB_PSE_MOTOR: ten sam interfejs (wejscia, wyjscie state,
-   VAR_IN_OUT, metody), logika wg instrukcji PSx3xxEIP rev. P.
-   Wywolywac cyklicznie.
+   Replacement for FB_PSE_MOTOR: same interface (inputs, state output,
+   VAR_IN_OUT, methods), logic per PSx3xxEIP manual rev. P.
+   Call cyclically.
    ===================================================================== *)
 state.AfterHoming := homeSetUpDone;
 
-(* --- komunikacja: kontrola po opoznieniu startowym (jak w oryginale) --- *)
+(* --- communication: checked after the start-up delay (as in the original) --- *)
 TON_FirstRun(IN := firstRun, PT := tStartupDelay);
 bStartupDone := TON_FirstRun.Q;
 IF bStartupDone THEN
@@ -195,22 +195,22 @@ IF EipGetHealth(iConnectionID) = 1 THEN
     diActualPos := input.ActualPosition;
 END_IF
 
-(* --- skalowanie mm <-> inkrementy (Par. 28 = Par. 30 = 400 w napedzie) --- *)
+(* --- scaling mm <-> increments (Par. 28 = Par. 30 = 400 in the drive) --- *)
 bRatioOk := (param.ratioRotations <> 0) AND (param.ratioMillimeters <> 0);
 IF bRatioOk THEN
     rIncPerMm := 400.0 * UINT_TO_REAL(param.ratioRotations)
                        / UINT_TO_REAL(param.ratioMillimeters);
     IF param.direction THEN
-        rIncPerMm := -rIncPerMm;        (* kierunek programowo, jak w oryginale *)
+        rIncPerMm := -rIncPerMm;        (* direction in software, as in the original *)
     END_IF
 END_IF
 
-(* --- limity ruchu --- *)
+(* --- move limits --- *)
 bLimitsDefined := NOT ((param.posMoveLimit = 0.0) AND (param.negMoveLimit = 0.0));
 bLimitsValid   := param.negMoveLimit < param.posMoveLimit;
-(* przed bazowaniem pozycje w mm nie odpowiadaja maszynie - limity
-   programowe i limity w napedzie (Par. 36/38) dzialaja dopiero po homeSetup.
-   Do tego czasu chronia tylko fabryczne limity napedu. *)
+(* before homing, positions in mm do not match the machine - software
+   limits and drive limits (Par. 36/38) work only after homeSetup.
+   Until then only the factory drive limits protect. *)
 bLimitsActive  := bLimitsDefined AND state.AfterHoming;
 bParamChanged  := (param.direction        <> stParSent.direction)
                OR (param.posMoveLimit     <> stParSent.posMoveLimit)

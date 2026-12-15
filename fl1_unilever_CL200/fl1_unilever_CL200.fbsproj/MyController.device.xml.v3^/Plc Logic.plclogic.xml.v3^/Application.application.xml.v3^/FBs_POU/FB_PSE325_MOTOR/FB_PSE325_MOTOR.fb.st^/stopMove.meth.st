@@ -16,7 +16,7 @@ __METADATA__
 __DECLARATION__
 METHOD stopMove
 __IMPLEMENTATION__
-(* zatrzymanie ruchu - zdjecie release, naped hamuje maksymalnym opoznieniem *)
+(* stop movement - release removed, the drive brakes with max. deceleration *)
 iPending := 0;
 CASE eStep OF
 E_PSE325_State.MOVE_START, E_PSE325_State.MOVE_WAIT_START, E_PSE325_State.MOVE_WAIT_DONE, E_PSE325_State.JOG:

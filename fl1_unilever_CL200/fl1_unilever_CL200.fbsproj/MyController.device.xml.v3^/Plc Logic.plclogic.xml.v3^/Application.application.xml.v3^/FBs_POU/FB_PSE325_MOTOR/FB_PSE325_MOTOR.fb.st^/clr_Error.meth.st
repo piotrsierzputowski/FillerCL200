@@ -16,16 +16,16 @@ __METADATA__
 __DECLARATION__
 METHOD clr_Error
 __IMPLEMENTATION__
-(* clr_Cmd + kasowanie bledow w napedzie:
-   1) zbocze bitu 14 CW, 2) przy bicie 9 restart napedu (Par. 113 = -6).
-   Trwajacy ruch nie jest przerywany. *)
+(* clr_Cmd + clearing drive errors:
+   1) edge of CW bit 14, 2) on bit 9 drive restart (Par. 113 = -6).
+   A running move is not interrupted. *)
 clr_Cmd();
 bHomeFailed     := FALSE;
 bPwrMissLatched := FALSE;
 IF eStep = E_PSE325_State.FAULT OR eStep = E_PSE325_State.IDLE THEN
     uiParErrCode := 0;
     uiErrPNU     := 0;
-    bConfigDone  := FALSE;                 (* po kasowaniu konfiguracja ponownie *)
+    bConfigDone  := FALSE;                 (* configure again after clearing *)
     bParExec     := FALSE;
     eStep        := E_PSE325_State.RESET_ACK;
 END_IF

@@ -19,21 +19,21 @@ VAR_GLOBAL
 
 (* ######################################################################################### *)
 	wMBStr_ClearAck		AT		%MW49:WORD;	// 40050: clear counters / errors, PLC enable, HMI OK
-	xMBStr_Clr_Buf_BAD				 	(*AT  %MX49.0*) : BOOL;		(* Kasowanie bufora zlych opakowan *)
-	xMBStr_Clr_Cnt					 	(*AT  %MX49.1*) : BOOL;		(* Kasowanie licznika dobrych opakowan *)
-	xMBStr_Clr_Cnt_BAD			 	 	(*AT  %MX49.2*) : BOOL;		(* Kasowanie licznika zlych opakowan *)
-	xMBStr_START_Rcv					 	(*AT  %MX49.3*) : BOOL;		(* Odebrano wcisniecie START *)
-	xMBStr_PLC_EN					 	(*AT  %MX49.4*) : BOOL;		(* Ustaw sterownik PLC Enable *)
-	xMBStr_PLC_DIS					 	(*AT  %MX49.5*) : BOOL;		(* Skasuj sterownik PLC Enable *)
-	xMBStr_Clr_CapperOFF_Info			 	(*AT  %MX49.7*) : BOOL;		(* Skasuj okno - zakrecarka wylaczona *)
-	xMBStr_HMI_OK					 	(*AT  %MX49.6*) : BOOL;		(* Komunikacja poprawna *)
+	xMBStr_Clr_Buf_BAD				 	(*AT  %MX49.0*) : BOOL;		(* Clear buffer of bad packages *)
+	xMBStr_Clr_Cnt					 	(*AT  %MX49.1*) : BOOL;		(* Clear counter of good packages *)
+	xMBStr_Clr_Cnt_BAD			 	 	(*AT  %MX49.2*) : BOOL;		(* Clear counter of bad packages *)
+	xMBStr_START_Rcv					 	(*AT  %MX49.3*) : BOOL;		(* START press received *)
+	xMBStr_PLC_EN					 	(*AT  %MX49.4*) : BOOL;		(* Set PLC control Enable *)
+	xMBStr_PLC_DIS					 	(*AT  %MX49.5*) : BOOL;		(* Clear PLC control Enable *)
+	xMBStr_Clr_CapperOFF_Info			 	(*AT  %MX49.7*) : BOOL;		(* Clear window - capper switched off *)
+	xMBStr_HMI_OK					 	(*AT  %MX49.6*) : BOOL;		(* Communication OK *)
 	xMBStr_ProductCodeAcknowledged		(*AT  %MX49.8*) : BOOL;
 	xMBStr_Clr_Err_Z5					(*AT  %MX49.9*) : BOOL;
 	xMBStr_ClrEndOfLiquid				(*AT  %MX49.10*) : BOOL;
-	xMBStr_CLR_MAX_PumpTime				(*AT   %MX49.11*): BOOL;	(* Kasowanie okna *)
-	xMBStr_CLR_QUE						(*AT   %MX49.12*): BOOL;	(* Kasowanie kolejki *)
-	xMBStr_CLR_Collision					(*AT   %MX49.14*): BOOL;	(* Kasowanie kolizji *)
-	xMBStr_CLR_Cnt_Capper					(*AT  %MX49.15*) : BOOL;	(* Kasowanie licznika zakrecarki Z1 *)
+	xMBStr_CLR_MAX_PumpTime				(*AT   %MX49.11*): BOOL;	(* Clear window *)
+	xMBStr_CLR_QUE						(*AT   %MX49.12*): BOOL;	(* Clear queue *)
+	xMBStr_CLR_Collision					(*AT   %MX49.14*): BOOL;	(* Clear collision *)
+	xMBStr_CLR_Cnt_Capper					(*AT  %MX49.15*) : BOOL;	(* Clear counter of capper Z1 *)
 
 (* ######################################################################################### *)
 	wMBStr_Production		AT		%MW50:WORD;	// 40051: start / end production, cancel order, transparent mode
@@ -91,66 +91,66 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 (* ######################################################################################### *)
 	wMBRun_Manual		AT		%MW54:WORD;	// 40055: manual functions - set
-	xMBRun_MANUAL						(*AT  %MX54.0*) : BOOL;		(* Uruchom tryb reczny *)
-	xMBRun_Vent							(*AT  %MX54.1*) : BOOL;		(* Uruchom odpowietrzanie *)
-	xMBRun_AutoVenting					(*AT  %MX54.2*) : BOOL;		(* Uruchom oproznianie *)
-	xMBRun_SepCheck						(*AT  %MX54.3*) : BOOL;		(* Uruchom oproznianie *)
-	xMBRun_Pump_PAUSE					(*AT  %MX54.4*) : BOOL;		(* Uruchom POMPE w stanie PAUZA *)
-	xMBRun_Pump_RUN					(*AT  %MX54.5*) : BOOL;		(* Uruchom POMPE w stanie PRACA *)
-	xMBRun_SepOut				 		(*AT  %MX54.6*): BOOL;		(* Uruchom separator wyjsciowy *)
-	xMBRun_TRN					 		(*AT  %MX54.7*) : BOOL;		(* Uruchom transporter *)
-	xMBRun_NOZZLE_GD_EN						(*AT  %MX54.8*) : BOOL;		(* Uruchom reczny ruch wylewek *)
-	xMBRun_CENTR_GD_EN					(*AT  %MX54.9*) : BOOL;		(* Uruchom reczny ruch centrownika *)
-	xMBRun_DRIP_TRAY					 		(*AT  %MX54.11*) : BOOL;	(* Rynienka wysun *)
-	xMBRun_Cleaning					 		(*AT  %MX54.12*) : BOOL;	(* Uruchom mycie *)
-	xMBRun_CENTR					 		(*AT  %MX54.13*) : BOOL;	(* Uruchom centrownik *)
-	xMBRun_INIT					 	 	(*AT  %MX54.15*): BOOL;	(* Uruchom inicjalizacje *)
+	xMBRun_MANUAL						(*AT  %MX54.0*) : BOOL;		(* Start manual mode *)
+	xMBRun_Vent							(*AT  %MX54.1*) : BOOL;		(* Start venting *)
+	xMBRun_AutoVenting					(*AT  %MX54.2*) : BOOL;		(* Start emptying *)
+	xMBRun_SepCheck						(*AT  %MX54.3*) : BOOL;		(* Start emptying *)
+	xMBRun_Pump_PAUSE					(*AT  %MX54.4*) : BOOL;		(* Start PUMP in PAUSE state *)
+	xMBRun_Pump_RUN					(*AT  %MX54.5*) : BOOL;		(* Start PUMP in RUN state *)
+	xMBRun_SepOut				 		(*AT  %MX54.6*): BOOL;		(* Start outlet separator *)
+	xMBRun_TRN					 		(*AT  %MX54.7*) : BOOL;		(* Start conveyor *)
+	xMBRun_NOZZLE_GD_EN						(*AT  %MX54.8*) : BOOL;		(* Start manual nozzle movement *)
+	xMBRun_CENTR_GD_EN					(*AT  %MX54.9*) : BOOL;		(* Start manual centring device movement *)
+	xMBRun_DRIP_TRAY					 		(*AT  %MX54.11*) : BOOL;	(* Drip tray extend *)
+	xMBRun_Cleaning					 		(*AT  %MX54.12*) : BOOL;	(* Start cleaning *)
+	xMBRun_CENTR					 		(*AT  %MX54.13*) : BOOL;	(* Start centring device *)
+	xMBRun_INIT					 	 	(*AT  %MX54.15*): BOOL;	(* Start initialisation *)
 
 (* ######################################################################################### *)
 	wMBStop_Manual		AT		%MW55:WORD;	// 40056: manual functions - reset
-	xMBStop_MANUAL						(*AT  %MX54.0*) : BOOL;		(* Uruchom tryb reczny *)
-	xMBStop_Vent							(*AT  %MX54.1*) : BOOL;		(* Uruchom odpowietrzanie *)
-	xMBStop_AutoVenting					(*AT  %MX54.2*) : BOOL;		(* Uruchom oproznianie *)
-	xMBStop_SepCheck						(*AT  %MX54.3*) : BOOL;		(* Uruchom oproznianie *)
-	xMBStop_Pump_PAUSE					(*AT  %MX54.4*) : BOOL;		(* Uruchom POMPE w stanie PAUZA *)
-	xMBStop_Pump_RUN					(*AT  %MX54.5*) : BOOL;		(* Uruchom POMPE w stanie PRACA *)
-	xMBStop_SepOut				 		(*AT  %MX54.6*): BOOL;		(* Uruchom separator wyjsciowy *)
-	xMBStop_TRN					 		(*AT  %MX54.7*) : BOOL;		(* Uruchom transporter *)
-	xMBStop_NOZZLE_GD_EN					(*AT  %MX54.8*) : BOOL;		(* Uruchom reczny ruch wylewek *)
-	xMBStop_CENTR_GD_EN					(*AT  %MX54.9*) : BOOL;		(* Uruchom reczny ruch centrownika *)
-	xMBStop_DRIP_TRAY					 		(*AT  %MX54.11*) : BOOL;	(* Rynienka wysun *)
-	xMBStop_Cleaning					 	(*AT  %MX54.12*) : BOOL;	(* Uruchom mycie *)
-	xMBStop_CENTR					 	(*AT  %MX54.13*) : BOOL;	(* Uruchom centrownik *)
-	xMBStop_INIT					 	 	(*AT  %MX54.15*): BOOL;	(* Uruchom inicjalizacje *)
+	xMBStop_MANUAL						(*AT  %MX54.0*) : BOOL;		(* Start manual mode *)
+	xMBStop_Vent							(*AT  %MX54.1*) : BOOL;		(* Start venting *)
+	xMBStop_AutoVenting					(*AT  %MX54.2*) : BOOL;		(* Start emptying *)
+	xMBStop_SepCheck						(*AT  %MX54.3*) : BOOL;		(* Start emptying *)
+	xMBStop_Pump_PAUSE					(*AT  %MX54.4*) : BOOL;		(* Start PUMP in PAUSE state *)
+	xMBStop_Pump_RUN					(*AT  %MX54.5*) : BOOL;		(* Start PUMP in RUN state *)
+	xMBStop_SepOut				 		(*AT  %MX54.6*): BOOL;		(* Start outlet separator *)
+	xMBStop_TRN					 		(*AT  %MX54.7*) : BOOL;		(* Start conveyor *)
+	xMBStop_NOZZLE_GD_EN					(*AT  %MX54.8*) : BOOL;		(* Start manual nozzle movement *)
+	xMBStop_CENTR_GD_EN					(*AT  %MX54.9*) : BOOL;		(* Start manual centring device movement *)
+	xMBStop_DRIP_TRAY					 		(*AT  %MX54.11*) : BOOL;	(* Drip tray extend *)
+	xMBStop_Cleaning					 	(*AT  %MX54.12*) : BOOL;	(* Start cleaning *)
+	xMBStop_CENTR					 	(*AT  %MX54.13*) : BOOL;	(* Start centring device *)
+	xMBStop_INIT					 	 	(*AT  %MX54.15*): BOOL;	(* Start initialisation *)
 
 (* ######################################################################################### *)
 	wMBRun_NozzleAxis		AT		%MW56:WORD;	// 40057: nozzle axis positions, main valve, test dosing - set
-	xMBRun_Nozzle_HOME						(*AT  %MX56.0*) : BOOL;		(* Uruchom inicjalizacje wylewek*)
-	xMBRun_Nozzle_Pos_MAX		 			(*AT  %MX56.1*) : BOOL;		(* Dojazd wylewek na pozycje MAX *)
-	xMBRun_Nozzle_Pos_Mid2					(*AT  %MX56.2*) : BOOL;		(* Dojazd wylewek na pozycje Posr *)
-	xMBRun_Nozzle_Pos_Min								: BOOL;		(* Dojazd wylewek na pozycje MIN *)
+	xMBRun_Nozzle_HOME						(*AT  %MX56.0*) : BOOL;		(* Start nozzle initialisation*)
+	xMBRun_Nozzle_Pos_MAX		 			(*AT  %MX56.1*) : BOOL;		(* Move nozzles to MAX position *)
+	xMBRun_Nozzle_Pos_Mid2					(*AT  %MX56.2*) : BOOL;		(* Move nozzles to Mid position *)
+	xMBRun_Nozzle_Pos_Min								: BOOL;		(* Move nozzles to MIN position *)
 	xMBRun_NozzleMoveToOutside						: BOOL;
 
 
-	//xMBRun_Zaw_Ssanie					(*AT  %MX56.5*) : BOOL;		(* Zawor ssanie *)
+	//xMBRun_Zaw_Ssanie					(*AT  %MX56.5*) : BOOL;		(* Suction valve *)
 
-	xMBRun_MainValve						(*AT  %MX56.11*) : BOOL;	(* Silownik glowicy zakrecajacej *)
-	xMBRun_Nozzle_Pos_Mid1					(*AT  %MX56.12*) : BOOL;		(* Dojazd wylewek na pozycje Posr2 *)
+	xMBRun_MainValve						(*AT  %MX56.11*) : BOOL;	(* Capping head cylinder *)
+	xMBRun_Nozzle_Pos_Mid1					(*AT  %MX56.12*) : BOOL;		(* Move nozzles to Mid2 position *)
 	xMBRun_DosingTestMode			(*AT  %MX56.13*) : BOOL;
 	xMBRun_DosingCycleStart				(*AT  %MX56.14*) : BOOL;
 
 (* ######################################################################################### *)
 	wMBStop_NozzleAxis		AT		%MW57:WORD;	// 40058: nozzle axis positions, main valve, test dosing - reset
-	xMBStop_Nozzle_HOME						(*AT  %MX56.0*) : BOOL;		(* Uruchom inicjalizacje wylewek*)
-	xMBStop_Nozzle_Pos_MAX		 			(*AT  %MX56.1*) : BOOL;		(* Dojazd wylewek na pozycje MAX *)
-	xMBStop_Nozzle_Pos_Mid2				(*AT  %MX56.2*) : BOOL;		(* Dojazd wylewek na pozycje Posr *)
-	xMBStop_Nozzle_Pos_Min					(*AT  %MX56.3*) : BOOL;		(* Dojazd wylewek na pozycje MIN *)
+	xMBStop_Nozzle_HOME						(*AT  %MX56.0*) : BOOL;		(* Start nozzle initialisation*)
+	xMBStop_Nozzle_Pos_MAX		 			(*AT  %MX56.1*) : BOOL;		(* Move nozzles to MAX position *)
+	xMBStop_Nozzle_Pos_Mid2				(*AT  %MX56.2*) : BOOL;		(* Move nozzles to Mid position *)
+	xMBStop_Nozzle_Pos_Min					(*AT  %MX56.3*) : BOOL;		(* Move nozzles to MIN position *)
 	xMBStop_NozzleMoveToOutside							: BOOL;
 
-	//xMBStop_Zaw_Ssanie					(*AT  %MX56.5*) : BOOL;		(* Zawor ssanie *)
+	//xMBStop_Zaw_Ssanie					(*AT  %MX56.5*) : BOOL;		(* Suction valve *)
 
-	xMBStop_MainValve					(*AT  %MX56.11*) : BOOL;	(* Silownik glowicy zakrecajacej *)
-	xMBStop_Nozzle_Pos_Mid1				(*AT  %MX56.12*) : BOOL;		(* Dojazd wylewek na pozycje Posr2 *)
+	xMBStop_MainValve					(*AT  %MX56.11*) : BOOL;	(* Capping head cylinder *)
+	xMBStop_Nozzle_Pos_Mid1				(*AT  %MX56.12*) : BOOL;		(* Move nozzles to Mid2 position *)
 	xMBStop_DosingTestMode			(*AT  %MX56.13*) : BOOL;
 	xMBStop_DosingCycleStart				(*AT  %MX56.14*) : BOOL;
 
@@ -158,23 +158,23 @@ VAR_GLOBAL
 	wMBRun_Disable		AT		%MW58:WORD;	// 40059: dry run disable, door disable - set
 	xMBRun_Trn_HOME						(*AT  %MX58.2*) : BOOL;
 	xMBRun_Trn_FAST						(*AT  %MX58.4*) : BOOL;
-	xMBRun_CENTR_HOME					(*AT  %MX58.5*) : BOOL;		(* Uruchom inicjalizacje centrownikow *)
-	xMBRun_CENTR_Pos_Wait	 				(*AT  %MX58.6*) : BOOL;		(* Dojazd centrownikow na pozycje oczekiwania *)
-	xMBRun_CENTR_Pos_Grip					(*AT  %MX58.7*) : BOOL;		(* Dojazd centrownikow na pozycje chwytania *)
+	xMBRun_CENTR_HOME					(*AT  %MX58.5*) : BOOL;		(* Start centring device initialisation *)
+	xMBRun_CENTR_Pos_Wait	 				(*AT  %MX58.6*) : BOOL;		(* Move centring devices to waiting position *)
+	xMBRun_CENTR_Pos_Grip					(*AT  %MX58.7*) : BOOL;		(* Move centring devices to gripping position *)
 
-	xMBRun_Disable_DryRun				(*AT  %MX58.9*) : BOOL;		(* Blokada kontroli suchobiegu - oproznianie zbiornika *)
-	xMBRun_DOOR_DIS						(*AT  %MX58.13*) : BOOL;		(* Deaktywacja drzwi *)
+	xMBRun_Disable_DryRun				(*AT  %MX58.9*) : BOOL;		(* Block dry run check - tank emptying *)
+	xMBRun_DOOR_DIS						(*AT  %MX58.13*) : BOOL;		(* Door deactivation *)
 
 (* ######################################################################################### *)
 	wMBStop_Disable		AT		%MW59:WORD;	// 40060: dry run disable, door disable - reset
 	xMBStop_Trn_HOME						(*AT  %MX58.2*) : BOOL;
 	xMBStop_Trn_FAST						(*AT  %MX58.4*) : BOOL;
-	xMBStop_CENTR_HOME					(*AT  %MX58.5*) : BOOL;		(* Uruchom inicjalizacje centrownikow *)
-	xMBStop_CENTR_Pos_Wait	 			(*AT  %MX58.6*) : BOOL;		(* Dojazd centrownikow na pozycje oczekiwania *)
-	xMBStop_CENTR_Pos_Grip				(*AT  %MX58.7*) : BOOL;		(* Dojazd centrownikow na pozycje chwytania *)
+	xMBStop_CENTR_HOME					(*AT  %MX58.5*) : BOOL;		(* Start centring device initialisation *)
+	xMBStop_CENTR_Pos_Wait	 			(*AT  %MX58.6*) : BOOL;		(* Move centring devices to waiting position *)
+	xMBStop_CENTR_Pos_Grip				(*AT  %MX58.7*) : BOOL;		(* Move centring devices to gripping position *)
 	
-	xMBStop_Disable_DryRun			(*AT  %MX58.9*) : BOOL;		(* Blokada kontroli suchobiegu - oproznianie zbiornika *)
-	xMBStop_DOOR_DIS						(*AT  %MX58.13*) : BOOL;		(* Deaktywacja drzwi *)
+	xMBStop_Disable_DryRun			(*AT  %MX58.9*) : BOOL;		(* Block dry run check - tank emptying *)
+	xMBStop_DOOR_DIS						(*AT  %MX58.13*) : BOOL;		(* Door deactivation *)
 
 (* ######################################################################################### *)
 	wMBRun_Confirm		AT		%MW60:WORD;	// 40061: popup confirm / skip (UNS, centring, venting, first cycle)
@@ -221,8 +221,8 @@ VAR_GLOBAL
 
 	xMBClose_BurkertAll						(*AT  %MX66.8*) : BOOL;
 	xMBOpen_BurkertAll						(*AT  %MX66.9*) : BOOL;
-	xMBRun_BurkertAll_ConfigFl1				(*AT  %MX66.11*) : BOOL;		(* Uruchom POMPE w stanie PAUZA *)
-	xMBRun_BurkertAll_TuneFl1				(*AT  %MX66.12*) : BOOL;		(* Uruchom POMPE w stanie PRACA *)
+	xMBRun_BurkertAll_ConfigFl1				(*AT  %MX66.11*) : BOOL;		(* Start PUMP in PAUSE state *)
+	xMBRun_BurkertAll_TuneFl1				(*AT  %MX66.12*) : BOOL;		(* Start PUMP in RUN state *)
 	xMBRun_BurkertAll_ConfigFl2				(*AT  %MX66.13*) : BOOL;
 	xMBRun_BurkertAll_TuneFl2				(*AT  %MX66.14*) : BOOL;
 	xMBRun_BurkertAll_Setpoint				(*AT  %MX66.15*) : BOOL;
@@ -339,8 +339,8 @@ VAR_GLOBAL
 
 	xMBRun_SlowConveyorsAll							: BOOL;		// 7
 	
-	xMBRun_PushPosIn		 				 		: BOOL;		//11(* Dojazd centrownikow na pozycje oczekiwania *)
-	xMBRun_PushPosOut							 	: BOOL;		//10(* Dojazd centrownikow na pozycje chwytania *)
+	xMBRun_PushPosIn		 				 		: BOOL;		//11(* Move centring devices to waiting position *)
+	xMBRun_PushPosOut							 	: BOOL;		//10(* Move centring devices to gripping position *)
 	xMBRun_Go_Step_In								: BOOL;		//12
 	xMBRun_Go_Step_Out								: BOOL;		//13
 	xMBRun_TestFiller								: BOOL;		//14
@@ -358,8 +358,8 @@ VAR_GLOBAL
 
 	xMBStop_SlowConveyorsAll						: BOOL;
 	
-	xMBStop_PushPosIn		 						: BOOL;		(* Dojazd centrownikow na pozycje oczekiwania *)
-	xMBStop_PushPosOut								: BOOL;		(* Dojazd centrownikow na pozycje chwytania *)
+	xMBStop_PushPosIn		 						: BOOL;		(* Move centring devices to waiting position *)
+	xMBStop_PushPosOut								: BOOL;		(* Move centring devices to gripping position *)
 	xMBStop_Go_Step_In								: BOOL;
 	xMBStop_Go_Step_Out								: BOOL;		
 	xMBStop_TestFiller								: BOOL;

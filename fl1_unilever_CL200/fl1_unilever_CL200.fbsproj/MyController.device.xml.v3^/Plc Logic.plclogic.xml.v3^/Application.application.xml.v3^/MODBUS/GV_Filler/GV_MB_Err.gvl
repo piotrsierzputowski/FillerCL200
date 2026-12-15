@@ -16,40 +16,40 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 	wMBErr0 								AT  %MW1002 : WORD;	// 41003
 
-	xMBErr_FAULT						(*AT %MX2.0*) : BOOL;		(* Awaria globalna *)
-	xMBErr_PLC   						(*AT %MX2.1*) : BOOL;		(* Brak komunikacji z PLC *)
-	xMBErr_NozzleAxis						(*AT %MX2.2*) : BOOL;		(* Blad napedu wylewek podczas pracy *)
-	xMBErr_NozzlePositioning					(*AT %MX2.3*) : BOOL;		(* Blad napedu wylewek podczas poozycjonowania - przekroczony czas pozycjonowania *)
-	xMBErr_PumpPositioning						(*AT %MX2.4*) : BOOL;		(* Blad napedu pompy - przekroczony czas pozycjonowania *)
-	xMBErr_ExternalPump					(*AT %MX2.5*) : BOOL;		(* Blad - przekroczony maksymalny czas pracy pompy zewnetrznej *)
-	xMBErr_TampTime					(*AT %MX2.6*) : BOOL;		(* Blad - przekroczony maksymalny czas tloczenia - POMPA *)
-	xMBErr_LightCurtain						(*AT %MX2.7*) : BOOL;		(* Blad - przerwanie bariery swietlnej *)
-	xMBErr_FillerDoor					(*AT %MX2.8*) : BOOL;		(* Otwarte drzwi przednie podczas pracy *)
-	//xMBErr_FillerUpCover					(*AT %MX2.9*) : BOOL;		(* Otwarte drzwi tylnie podczas pracy *)
+	xMBErr_FAULT						(*AT %MX2.0*) : BOOL;		(* Global fault *)
+	xMBErr_PLC   						(*AT %MX2.1*) : BOOL;		(* No communication with PLC *)
+	xMBErr_NozzleAxis						(*AT %MX2.2*) : BOOL;		(* Nozzle drive error during operation *)
+	xMBErr_NozzlePositioning					(*AT %MX2.3*) : BOOL;		(* Nozzle drive error during positioning - positioning time exceeded *)
+	xMBErr_PumpPositioning						(*AT %MX2.4*) : BOOL;		(* Pump drive error - positioning time exceeded *)
+	xMBErr_ExternalPump					(*AT %MX2.5*) : BOOL;		(* Error - max. running time of external pump exceeded *)
+	xMBErr_TampTime					(*AT %MX2.6*) : BOOL;		(* Error - max. delivery time exceeded - PUMP *)
+	xMBErr_LightCurtain						(*AT %MX2.7*) : BOOL;		(* Error - light curtain interrupted *)
+	xMBErr_FillerDoor					(*AT %MX2.8*) : BOOL;		(* Front doors open during operation *)
+	//xMBErr_FillerUpCover					(*AT %MX2.9*) : BOOL;		(* Rear doors open during operation *)
 	xMBErr_TankFL1_AirPressure						: BOOL;
 	xMBErr_AirPressure    							: BOOL;
 	xMBErr_TankFL2_AirPressure						: BOOL;
-	xMBErr_EMRG_STOP						(*AT %MX2.12*) : BOOL;		(* Wcisnieto przycisk awaryjny *)
-	xMBErr_HMI_No_RDY					(*AT %MX2.13*) : BOOL;		(* Panel nie gotowy  *)
-	xMBErr_Ext_Err						(*AT %MX2.15*) : BOOL;		(* Blad zewnetrzny  *)
+	xMBErr_EMRG_STOP						(*AT %MX2.12*) : BOOL;		(* Emergency button pressed *)
+	xMBErr_HMI_No_RDY					(*AT %MX2.13*) : BOOL;		(* Panel not ready  *)
+	xMBErr_Ext_Err						(*AT %MX2.15*) : BOOL;		(* External error  *)
 
 
 (* ######################################################################################### *)
 	wMBErr1 								AT  %MW1003 : WORD;	// 41004
 
-	xMBErr_Fal_Trn						(*AT  %MX3.0*) : BOOL;		(* Blad komunikacji z falownikiem transportera *)
-	xMBErr_DripTray						(*AT  %MX3.1*) : BOOL;		(* Blad rynienki *)
-	xMBErr_TankOverfill					(*AT  %MX3.2*) : BOOL;		(* Przelanie zbiornika buforowego *)
-	xMBErr_ModDoz_NOT_Rdy				(*AT  %MX3.3*) : BOOL;		(* Modul dozujacy nie gotowy *)
-	xMBErr_ModDoz_Err					(*AT  %MX3.4*) : BOOL;		(* Modul dozujacy - awaria *)
-	xMBErr_PozCentr						(*AT %MX3.5*) : BOOL;		(* Blad napedu wylewek podczas poozycjonowania - przekroczony czas pozycjonowania *)
-	xMBErr_Centr							(*AT %MX3.6*) : BOOL;		(* Blad napedu wylewek podczas pracy *)
-	xMBErr_CollCentrNozzle					(*AT %MX3.7*) : BOOL;		(* Blad kolizja podczas pracy  *)
-	xMBErr_CollCentrNozzle_Pos				(*AT %MX3.8*) : BOOL;		(* Blad kolizja podczas ustawiania  *)
-	xMBErr_NoLiquid					(*AT %MX3.9*) : BOOL;		(* Aktywny czujnik sucho biegu w czasie pracy - brak plynu *)
-	xMBErr_DosingCycle						(*AT  %MX3.10*) : BOOL;		(* Error  cyklu dozowania *)		(* @@@ !!!! *)
+	xMBErr_Fal_Trn						(*AT  %MX3.0*) : BOOL;		(* Communication error with conveyor inverter *)
+	xMBErr_DripTray						(*AT  %MX3.1*) : BOOL;		(* Drip tray error *)
+	xMBErr_TankOverfill					(*AT  %MX3.2*) : BOOL;		(* Buffer tank overflow *)
+	xMBErr_ModDoz_NOT_Rdy				(*AT  %MX3.3*) : BOOL;		(* Dosing module not ready *)
+	xMBErr_ModDoz_Err					(*AT  %MX3.4*) : BOOL;		(* Dosing module - fault *)
+	xMBErr_PozCentr						(*AT %MX3.5*) : BOOL;		(* Nozzle drive error during positioning - positioning time exceeded *)
+	xMBErr_Centr							(*AT %MX3.6*) : BOOL;		(* Nozzle drive error during operation *)
+	xMBErr_CollCentrNozzle					(*AT %MX3.7*) : BOOL;		(* Collision error during operation  *)
+	xMBErr_CollCentrNozzle_Pos				(*AT %MX3.8*) : BOOL;		(* Collision error during setup  *)
+	xMBErr_NoLiquid					(*AT %MX3.9*) : BOOL;		(* Dry run sensor active during operation - no liquid *)
+	xMBErr_DosingCycle						(*AT  %MX3.10*) : BOOL;		(* Dosing cycle error *)		(* @@@ !!!! *)
 	xMBErr_PaxApproachSensor				: BOOL;
-	xMBErr_LiquidSpill					(*AT  %MX3.11*) : BOOL;		(* Rozlanie plynu  - zagrozenie wybuchem *)
+	xMBErr_LiquidSpill					(*AT  %MX3.11*) : BOOL;		(* Liquid spill  - explosion hazard *)
 	xMBErr_CentrLightCurtain					(*AT  %MX3.12*) : BOOL;
 	xMBErr_MainAirValveFault				: BOOL;
 	xMBErr_TankFL1AirValveFault				: BOOL;
@@ -90,15 +90,15 @@ VAR_GLOBAL
 	xMMErr_OverloadPaxFeeder								: BOOL;
 	xMBErr_OutSensPaxFeeder									: BOOL;
 	xMBErr_OutfeedOverflow									: BOOL;
-	xMBErr_ServoDV1											: BOOL;		(* Pompa w maksymalnym górnym polozeniu *)
-	xMBErr_ServoDV2											: BOOL;		(* Pompa w maksymalnym górnym polozeniu *)
+	xMBErr_ServoDV1											: BOOL;		(* Pump in max. upper position *)
+	xMBErr_ServoDV2											: BOOL;		(* Pump in max. upper position *)
 	
 	xMMErr_SensNotFoundPaxFeeder							: BOOL;
 	xMBErr_CapperActive										: BOOL;
 	xMBErr_CapperPush										: BOOL;
 	xMBErr_ToMatchPaxes										: BOOL;
 	xMBErr_BadPosPaxFeeder									: BOOL;
-	xMBErr_Vacum											: BOOL;		(* Pompa w maksymalnym górnym polozeniu *)
+	xMBErr_Vacum											: BOOL;		(* Pump in max. upper position *)
 	xMBErr_TimeoutPaxFeeder									: BOOL;
 	xMBErr_PaxBreak											: BOOL;
 	

@@ -50,7 +50,7 @@ ELSE
 	xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
 	xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
 END_IF
-(*Ustawianie trybu MANUAL*)
+(*Set MANUAL mode*)
 
 IF xTank_MBRun_MANUAL THEN
 	xTank_MB_MANUAL:= TRUE;
@@ -62,7 +62,7 @@ IF xTank_MBRun_MANUAL THEN
 END_IF;
 
 (* ###################################### *)
-(*Kasowanie trybu MANUAL*)
+(*Clear MANUAL mode*)
 IF xTank_MBStop_MANUAL THEN
 	xTank_MB_MANUAL:= FALSE;
 	xTank_Flag_MANUAL:= FALSE;

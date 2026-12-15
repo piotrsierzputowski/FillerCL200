@@ -83,7 +83,7 @@ END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(* Status  ZATOR *)
+(* Status  JAM *)
 xMBHoldUp_All:= xMBHoldUp_NoPackage OR xMBHoldUp_Overflow OR xMBHoldUp_TankLowLevel OR xMBHoldUp_TankPressureOutRange;
 
 IF machine.state.active THEN
@@ -189,7 +189,7 @@ xMB_MFill_Active_Zx:= g_b_Flag_RUN_EN;
 
 (* ###################################################################################################################### *)
 (* ###################################### *)
-(* Ustawianie znacznika PRACA Enable *)
+(* Set flag RUN Enable *)
 IF xMBStr_PLC_EN  THEN
 	xMBStr_PLC_EN:= FALSE;
 	g_b_Flag_RUN_EN:= TRUE;
@@ -197,7 +197,7 @@ IF xMBStr_PLC_EN  THEN
 END_IF;
 
 (* ###################################### *)
-(* Kasowanie znacznika PRACA Enable *)
+(* Clear flag RUN Enable *)
 IF xMBStr_PLC_DIS  THEN
 	xMBStr_PLC_DIS:= FALSE;
 	g_b_Flag_RUN_EN:= FALSE;
@@ -207,7 +207,7 @@ END_IF;
 (* ###################################################################################################################### *)
 (* ###################################### *)
 TON_FilterForPressKeyStartMFill (IN:= xIn_KeyStart, PT:= T#100ms, Q=> , ET=> );
-(* Ustawianie znacznika wcisniecia klawicsza START - Dozownik*)
+(* Set flag START key pressed - doser*)
 R_TRIG_1(CLK:= (TON_FilterForPressKeyStartMFill.Q  ) , Q=> );
 IF R_TRIG_1.Q THEN
 	xMB_START:= TRUE;
@@ -215,7 +215,7 @@ END_IF
 
 (* ###################################### *)
 (* ###################################### *)
-(* Znacznik odebrania wcisniecia START przez HMI *)
+(* Flag: START press received by HMI *)
 IF xMBStr_START_Rcv THEN
 	xMB_START:= FALSE;
 	xMBStr_START_Rcv:= FALSE;
@@ -224,7 +224,7 @@ END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################### *)
-(* Znacznik  - kasowanie licznika *)
+(* Flag  - clear counter *)
 IF xMBStr_CLR_Cnt THEN
 	xMBStr_CLR_Cnt:= FALSE;
 	userCounter:= 0;
@@ -233,7 +233,7 @@ END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################### *)
-(* Kasowanie okna MAX CZAS PRACY POMPY *)
+(* Clear window PUMP MAX RUNNING TIME *)
 IF xMBStr_CLR_MAX_PumpTime THEN
 	xMBStr_CLR_MAX_PumpTime:= FALSE;
 	xMB_MaxTime_ExtPump:= FALSE;
@@ -249,7 +249,7 @@ xMBStop_DOOR_DIS:= wMBStop_Disable.13;
 (* ############################################################################# *)
 xMB_DOOR_DIS:= g_b_Flag_Door_DIS;
 (* ###################################### *)
-(* Aktywacja / deaktywacja drzwi *)
+(* Door activation / deactivation *)
 IF xMBRun_DOOR_DIS THEN
 	xMBRun_DOOR_DIS:= FALSE;
 	g_b_Flag_Door_DIS:= TRUE;

@@ -17,11 +17,11 @@ __DECLARATION__
 FUNCTION_BLOCK FB_PSE325_ParIf
 VAR_INPUT
 	bExecute: BOOL;
-	///AK zlecenia
+	///AK of the request
 	eAK: PseRequestIdent_enum;
-	///numer parametru
+	///parameter number
 	ePNU: PseParamNumber_enum;
-	///wartosc do zapisu
+	///value to write
 	diValue: DINT;
 	///input.ResponseIdent
 	eRespAK: PseResponseIdent_enum;
@@ -40,9 +40,9 @@ VAR_OUTPUT
 	bBusy: BOOL;
 	bDone: BOOL;
 	bError: BOOL;
-	///PWE z odpowiedzi
+	///PWE from the response
 	diResult: DINT;
-	///kod bledu przy AK=7
+	///error code when AK=7
 	uiErrCode: UINT;
 END_VAR
 VAR
@@ -51,11 +51,11 @@ VAR
 	bPnuOk: BOOL;
 END_VAR
 __IMPLEMENTATION__
-(* Interfejs parametrow PKE/IND/PWE (instrukcja PSx3xxEIP, rozdz. 3.9.6)
-   Zlecenie wysylane cyklicznie do odpowiedzi, potem NO_REQUEST
-   i czekanie na NO_RESPONSE. Wynik trzymany do zdjecia bExecute. *)
+(* Parameter interface PKE/IND/PWE (manual PSx3xxEIP, chapter 3.9.6)
+   Request sent cyclically until answered, then NO_REQUEST
+   and wait for NO_RESPONSE. Result held until bExecute is removed. *)
 
-(* PNU z odpowiedzi; gdy PKE nie jest kopiowane (=0) - sprawdzanie pominiete *)
+(* PNU from the response; when PKE is not copied (=0) - check skipped *)
 bPnuOk := (uiRespPKE = 0) OR ((uiRespPKE AND 16#07FF) = INT_TO_UINT(ePNU));
 
 IF NOT bExecute AND (iStep = 1 OR iStep = 2) THEN
@@ -68,7 +68,7 @@ CASE iStep OF
     bBusy  := FALSE;
     bDone  := FALSE;
     bError := FALSE;
-    (* start dopiero, gdy naped odpowiada NO_RESPONSE (interfejs wolny) *)
+    (* start only when the drive answers NO_RESPONSE (interface free) *)
     IF bExecute AND (eRespAK = NO_RESPONSE) THEN
         uiErrCode := 0;
         diResult  := 0;

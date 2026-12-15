@@ -16,8 +16,8 @@ __METADATA__
 __DECLARATION__
 METHOD clr_Cmd
 __IMPLEMENTATION__
-(* Kasowanie komend oczekujacych i odrzuconych (jak w oryginale).
-   NIE zatrzymuje trwajacego ruchu ani bazowania - do tego stopMove. *)
+(* Clears pending and rejected commands (as in the original).
+   Does NOT stop a running move or homing - use stopMove for that. *)
 iPending := 0;
 IF eErrorId = E_PSE325_Error.NOT_READY OR eErrorId = E_PSE325_Error.TARGET_OUT_OF_RANGE THEN
     eErrorId := E_PSE325_Error.NO_ERROR;

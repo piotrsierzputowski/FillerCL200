@@ -23,17 +23,17 @@ VAR
 	TON_LevelSensorSignalMiss		:TON;	
 	TON_PressureSensorSignalMiss	:TON;
 	
-    // Zmienne monitoringu
+    // Monitoring variables
                      
-    LastLevel : REAL;                    // Poprzedni poziom
-    ConditionsActive : BOOL;             // Warunki aktywne
-    Monitoring : BOOL;                   // Aktywne monitorowanie
-    LevelChanged : BOOL;                 // Czy poziom się zmienił
+    LastLevel : REAL;                    // Previous level
+    ConditionsActive : BOOL;             // Conditions active
+    Monitoring : BOOL;                   // Active monitoring
+    LevelChanged : BOOL;                 // Has the level changed
     
     // Timer
     TimeoutTimer : TON;                  // Timer 20s
     // Output
-    LevelSensorError : BOOL;             // Alarm błędu czujnika
+    LevelSensorError : BOOL;             // Sensor error alarm
 	
 END_VAR
 __IMPLEMENTATION__
@@ -75,12 +75,12 @@ IF TON_LevelSensorSignalMiss.Q OR LevelSensorError THEN
 END_IF
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
-(*sprawdzanie czy poziom w zbiorniku się zmienia*)
-// Warunki aktywne: dozowanie AND zawór OK AND pompa
+(*check whether the level in the tank changes*)
+// Conditions active: dosing AND valve OK AND pump
 ConditionsActive := machine.tankVolume.state.outProductFeeding 
                  AND machine.vA_MainInletValve.state.outOK;
 
-// Start monitoringu na narastającym zboczu warunków
+// Start monitoring on rising edge of the conditions
 IF (ConditionsActive OR TimeoutTimer.Q) AND NOT Monitoring THEN
     Monitoring := TRUE;   
     LastLevel := iIn_VolumeMeasureBuffertank;
@@ -88,23 +88,23 @@ IF (ConditionsActive OR TimeoutTimer.Q) AND NOT Monitoring THEN
     TimeoutTimer(IN := FALSE);
 END_IF;
 
-// Ciągłe monitorowanie
+// Continuous monitoring
 IF Monitoring AND NOT TimeoutTimer.Q THEN
-    // Sprawdź zmianę >0.5%
+    // Check for change >0.5%
     IF ABS(iIn_VolumeMeasureBuffertank - LastLevel) > 100 THEN
         LevelChanged := TRUE;
-        LastLevel := iIn_VolumeMeasureBuffertank;  // Aktualizuj referencję
+        LastLevel := iIn_VolumeMeasureBuffertank;  // Update reference
     END_IF;
     
-    // Uruchom timer gdy warunki aktywne
+    // Start timer when conditions active
     TimeoutTimer(IN := ConditionsActive, PT := T#20S);
     
-    // Alarm po 30s bez zmiany
+    // Alarm after 30 s without change
     IF TimeoutTimer.Q AND NOT LevelChanged THEN
         LevelSensorError := TRUE;
     END_IF;
     
-    // Reset gdy warunki nieaktywne
+    // Reset when conditions inactive
     IF NOT ConditionsActive OR TimeoutTimer.Q THEN
         Monitoring := FALSE;
         LevelChanged := FALSE;

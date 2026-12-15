@@ -16,7 +16,7 @@ METHOD maintainTankLevel
 VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
-// wybierz jaka opcja chcesz zrzucac za wysoki poziom
+// choose which option to use to drain a too high level
 IF machine.lineConfig.maintainTankLevel_bypass_Cleaning THEN
 	IF volumeMeasureBuffertank > param.setTankLvlMax THEN
 		vD_tankInletDrain.fastStart();

@@ -17,7 +17,7 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 wMB_TankState		AT 		%MW3000:WORD;	// 403001: tank state: work, start, auto/manual, stop, power, low level
 xTank_MB_RUN					 	 	: BOOL;
-xTank_MB_START					 	 	: BOOL;   		(* 1-wcisniety ,  0-niewcisniety *)
+xTank_MB_START					 	 	: BOOL;   		(* 1-pressed ,  0-not pressed *)
 xTank_MB_AUTO_MAN						: BOOL;
 xTank_MB_PWR					 		: BOOL;
 xTank_MB_PWR_ESTOP_QUARD		 		: BOOL;

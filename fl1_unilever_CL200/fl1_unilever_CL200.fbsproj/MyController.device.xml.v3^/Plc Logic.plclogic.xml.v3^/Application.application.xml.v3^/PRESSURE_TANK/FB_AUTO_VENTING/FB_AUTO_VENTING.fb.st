@@ -81,7 +81,7 @@ VAR
 	Nozzles_order				: ARRAY [1..32] OF INT;
 	TON_tankLowLevel			: TON;
 	
-	ventingByDosing				: BOOL; //odpowietrzanie na objetosc lub na czas
+	ventingByDosing				: BOOL; //venting by volume or by time
 	ventingByDosingDone		: BOOL;
 	
 	ventingFlowChanging		: BOOL;
@@ -1028,7 +1028,7 @@ ELSE
 	IF param.testCycles > 0 THEN
 		state.firstNozzleTestCycles:=FALSE;
 		FOR inx:=2 TO MAX_NR_NOZZLES DO
-			correction[inx]:=correction[1]; //przepisanie korekt z wylewki 1 do wszystkich burkertow
+			correction[inx]:=correction[1]; //copy corrections from nozzle 1 to all Burkerts
 		END_FOR	
 		iCycleCount:=param.testCycles;
 		distep_FB_AutoVenting:= E_VentingStep.TEST_SET_BURKERT;
@@ -1041,7 +1041,7 @@ END_IF
 
 E_VentingStep.TEST_SET_BURKERT:
 FOR inx:=1 TO MAX_NR_NOZZLES DO
-	positionerValves[inx].setPosition(); //ustawienie wszystkich burrkertow na pozycje z korekta obliczona na 1 wylewce
+	positionerValves[inx].setPosition(); //set all Burkerts to the position with the correction calculated on nozzle 1
 END_FOR	
 
 FOR inx:=1 TO MAX_NR_NOZZLES DO

@@ -63,15 +63,9 @@ END_IF
 1 – Keep pressure & level
 2 – Keep level
 3 – Keep pressure
-
-
-0 – Mode not active.
-1 – Utrzymuj ciśnienie i poziom/ Keep pressure & level
-2 – Utrzymuj poziom.  / Keep level.
-3 – Utrzymuj ciśnienie. / Keep pressure
-4 – Zakończ po czasie. / End after time.
-5 – Zakończ po osiągnięciu poziomu / End after level
-6 – Zakończ po osiągnięciu poziomu lub po czasie. / End after level & time
+4 – End after time.
+5 – End after level
+6 – End after level & time
 *)
 CASE wMB_TankPressure_Mode OF
 	0:	distep_WorkTankAuto:= 20;
@@ -101,7 +95,7 @@ END_IF
 (* ####################################################################################### *)
 (* ################################################# *)
 100:
-(* 1 – Utrzymuj ciśnienie i poziom/ Keep pressure & level *)
+(* 1 – Keep pressure & level *)
 (* Step 1 *)
 wMB_Act_CycleStep:= 1;
 
@@ -128,17 +122,17 @@ distep_WorkTankAuto:= 120;
 
 (* ################################################# *)
 120:
-(* Test zamkniecia zaworow *) 
+(* Valve closing test *) 
 distep_WorkTankAuto:= 130;
 
 (* ################################################# *)
 130:
-(* Zawory zamkniete - ustawienie zaworow  zgodnie z krokiem 1 *)
+(* Valves closed - valves set as in step 1 *)
 distep_WorkTankAuto:= 140;
 
 (* ################################################# *)
 140:
-(* Sprawdzenie zamkniecia otwarcia zaworów *)
+(* Check valve closing / opening *)
 distep_WorkTankAuto:= 150;	
 
 (* ################################################# *)
@@ -156,7 +150,7 @@ END_IF
 
 (* ################################################# *)
 210:
-(* Sprawdzenie czy tryb Mixing station *)
+(* Check whether Mixing station mode *)
 machine.tankPressure.drive.stop();
 distep_WorkTankAuto:= 220;
 
@@ -213,7 +207,7 @@ distep_WorkTankAuto:= 8000;
 (* ####################################################################################### *)
 (* ################################################# *)
 1000:
-(* 2 – Utrzymuj poziom.  / Keep level.  - prepare production *)
+(* 2 – Keep level.  - prepare production *)
 
 
 
@@ -297,7 +291,7 @@ distep_WorkTankAuto:= 8000;
 
 
 distep_WorkTankAuto:= 20;
-(* Sprawdzenie zamkniecia otwarcia zaworów *)
+(* Check valve closing / opening *)
 
 (* ################################################# *)
 (* ####################################################################################### *)
@@ -331,7 +325,7 @@ distep_WorkTankAuto:= 20;
 
 
 2000:
-(* 3 – Utrzymuj ciśnienie. / Keep pressure *)
+(* 3 – Keep pressure *)
 (* Step 1 *)
 wMB_Act_CycleStep:= 1;
 
@@ -358,17 +352,17 @@ distep_WorkTankAuto:= 2020;
 
 (* ################################################# *)
 2020:
-(* Test zamkniecia zaworow *) 
+(* Valve closing test *) 
 distep_WorkTankAuto:= 2030;
 
 (* ################################################# *)
 2030:
-(* Zawory zamkniete - ustawienie zaworow  zgodnie z krokiem 1 *)
+(* Valves closed - valves set as in step 1 *)
 distep_WorkTankAuto:= 2040;
 
 (* ################################################# *)
 2040:
-(* Sprawdzenie zamkniecia otwarcia zaworów *)
+(* Check valve closing / opening *)
 distep_WorkTankAuto:= 2050;
 
 (* ################################################# *)
@@ -386,7 +380,7 @@ END_IF
 
 (* ################################################# *)
 2110:
-(* Sprawdzenie czy tryb Mixing station *)
+(* Check whether Mixing station mode *)
 machine.tankPressure.drive.stop();
 distep_WorkTankAuto:= 2120;
 
@@ -427,13 +421,13 @@ distep_WorkTankAuto:= 20;
 (* ####################################################################################### *)
 (* ################################################# *)
 6000:
-(* 5 – Zakończ po osiągnięciu poziomu / End after level *)
+(* 5 – End after level *)
 distep_WorkTankAuto:= 0;
 
 (* ####################################################################################### *)
 (* ################################################# *)
 7000:
-(* 6 – Zakończ po osiągnięciu poziomu lub po czasie. / End after level & time *)
+(* 6 – End after level & time *)
 distep_WorkTankAuto:= 0;
 
 

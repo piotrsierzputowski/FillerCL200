@@ -33,7 +33,7 @@ __IMPLEMENTATION__
 g_b_Flag_DryRunDisable:= FALSE;
 
 (* ########################################################## *)
-(* Otwieranie centrownika po wyjsciu z trybu manualnego *)
+(* Opening the centring device after leaving manual mode *)
 F_TRIG_Manual_OFF (CLK:= machine.state.manualMode, Q=> );
 IF F_TRIG_Manual_OFF.Q THEN
 	g_b_Flag_MAN_Exit:= TRUE;
@@ -120,7 +120,7 @@ xMBStop_MANUAL:= wMBStop_Manual.0;
 
 xMB_MANUAL:= machine.state.manualMode;
 (* ###################################### *)
-(*Ustawianie trybu MANUAL*)
+(*Set MANUAL mode*)
 IF xMBRun_MANUAL THEN
 	machine.state.manualMode:= TRUE;
 	xMBRun_MANUAL:= FALSE;
@@ -128,7 +128,7 @@ IF xMBRun_MANUAL THEN
 END_IF;
 
 (* ###################################### *)
-(*Kasowanie trybu MANUAL*)
+(*Clear MANUAL mode*)
 IF xMBStop_MANUAL THEN
 	machine.state.convSlowModeForCleaning:= FALSE;
 	machine.state.manualMode:= FALSE;
@@ -168,7 +168,7 @@ g_b_Flag_EN1_MAN_WORKS:=  (NOT machine.state.active);
 xMBRun_DosingTestMode:= wMBRun_NozzleAxis.13;
 xMBStop_DosingTestMode:= wMBStop_NozzleAxis.13;
 (* ###################################### *)
-(* Tryb testowy dozownika  Enable / Disable *)
+(* Dosing test mode  Enable / Disable *)
 IF ( g_b_Flag_EN1_MAN_WORKS AND xMBRun_DosingTestMode )THEN
 	IF machine.config.safetySim THEN
 		machine.state.initializationStatus:= TRUE;
@@ -190,7 +190,7 @@ END_IF;
 xMBRun_DosingCycleStart:= wMBRun_NozzleAxis.14;
 xMBStop_DosingCycleStart:= wMBStop_NozzleAxis.14;
 (* ###################################### *)
-(* Tryb testowy dozownika  -  start cyklu  *)
+(* Dosing test mode  -  cycle start  *)
 IF ( g_b_Flag_EN1_MAN_WORKS AND xMBRun_DosingCycleStart )THEN
 	IF (NOT xMB_FillerTestCycleRunning) THEN
 		xMB_FillerTestCycleRunning:= TRUE;
@@ -213,7 +213,7 @@ xMBStop_SepOut:= wMBStop_Manual.6;
 (* ###################################### *)
 xMB_SepOutFiller:= xOut_OutputtSep;
 (* ###################################### *)
-(* Separator wyjsciowy - nalewarka *)
+(* Outlet separator - filler *)
 IF ( g_b_Flag_EN_MAN_WORKS AND xMBRun_SepOut )THEN
 	xMBRun_SepOut:= FALSE;
 	xOut_OutputtSep:= TRUE;
@@ -230,7 +230,7 @@ END_IF;
 xMBRun_SepCheck:= wMBRun_Manual.3;
 xMBStop_SepCheck:= wMBStop_Manual.3;
 (* ###################################### *)
-(* Separator sprawdzajacy / Separator wejsciowy*)
+(* Check separator / inlet separator*)
 xMB_SepInFiller:= xOut_InputSep;
 IF ( g_b_Flag_EN_MAN_WORKS AND xMBRun_SepCheck )THEN
 	xMBRun_SepCheck:= FALSE;
@@ -249,8 +249,8 @@ END_IF;
 xMBRun_DRIP_TRAY:= wMBRun_Manual.11;
 xMBStop_DRIP_TRAY:= wMBStop_Manual.11;
 (* ###################################### *)
-(* Rynienka  - nalewarka *)
-(* Sprawdzenie pozycji  wylewek *)
+(* Drip tray  - filler *)
+(* Nozzle position check *)
 wMB_NozzleMinPos_Temp:= wMB_NozzleMinPos + 10;
 IF (wMB_NozzleMinPos_Temp < 0) THEN
 	wMB_NozzleMinPos_Temp:= 0;
@@ -305,19 +305,19 @@ END_IF
 xMBRun_CENTR_GD_EN:= wMBRun_Manual.9;
 xMBStop_CENTR_GD_EN:= wMBStop_Manual.9;
 (* ###################################### *)
-(* Centrownik -  obsluga ruchu gora-dol *)
+(* Centring device -  up/down movement *)
 IF  g_b_Flag_EN_MAN_WORKS AND xMBRun_CENTR_GD_EN  THEN
 	g_b_Flag_CENTR_EN:= TRUE;
 	xMB_Centr_GD_EN:= TRUE;
 	xMBRun_CENTR_GD_EN:= FALSE;
 	wMBRun_Manual.9 := FALSE;
-	(* Zablokowanie ruchu recznego wylewek *)
+	(* Blocking manual nozzle movement *)
 	g_b_Flag_NOZZLE_GD_EN:= FALSE;
 	xMB_Nozzle_GD_EN:= FALSE;
 	xMBRun_NOZZLE_GD_EN:= FALSE;
 	xMBStop_NOZZLE_GD_EN:= FALSE;
 
-	(* Zablokowanie ruchu na pozycje *)
+	(* Blocking the move to position *)
 	CLR_MAN_GO_POS();
 	wMBRun_Manual:= wMBRun_Manual AND ( 2#1111_1100_1111_1111);
 	wMBStop_Manual:= wMBStop_Manual AND ( 2#1111_1100_1111_1111);
@@ -338,7 +338,7 @@ IF xOut_CentrEN AND xOut_CentrDIR AND (NOT xNozzleBarrierOK)  AND (NOT xMBErr_Li
 	xOut_CentrEN:= FALSE;
 	wMBRun_Manual.9 := FALSE;
 	wMBStop_Manual.9 := FALSE;
-	(* Blad bariery *)
+	(* Light curtain error *)
 	IF (NOT xIn_NozzlePresent[1]) THEN xMBErr_Nozzle01_Extended:= TRUE;	END_IF
 	IF (NOT xIn_NozzlePresent[2]) THEN xMBErr_Nozzle02_Extended:= TRUE;	END_IF
 	IF (NOT xIn_NozzlePresent[3]) THEN xMBErr_Nozzle03_Extended:= TRUE;	END_IF
@@ -382,7 +382,7 @@ END_IF
 xMBRun_Disable_DryRun:= wMBRun_Disable.9;
 xMBStop_Disable_DryRun:= wMBStop_Disable.9;
 (* ###################################### *)
-(* Blokada sucho biegu  *)
+(* Dry run block  *)
 IF xMBRun_Disable_DryRun THEN
 	xMBRun_Disable_DryRun:= FALSE;
 	xMB_DryRunBlockState:= TRUE;
@@ -406,7 +406,7 @@ xMBRun_MainValve:= wMBRun_NozzleAxis.11;
 xMBStop_MainValve:= wMBStop_NozzleAxis.11;
 xMB_MainValve1:= machine.inputValve.state.out;
 (* ###################################### *)
-(* Zawor wejsciowy sterowanie reczne  *)
+(* Inlet valve manual control  *)
 IF xMBRun_MainValve THEN
 	xMBRun_MainValve:= FALSE;
 	machine.inputValve.fastStart ();
@@ -429,7 +429,7 @@ END_IF
 xMBRun_Cleaning:= wMBRun_Manual.12;
 xMBStop_Cleaning:= wMBStop_Manual.12;
 (* ###################################### *)
-(* Mycie *)
+(* Cleaning *)
 IF xMBRun_Cleaning THEN
 	xMBRun_Cleaning:= FALSE;
 	xMB_Cleaning:= TRUE;
@@ -451,7 +451,7 @@ END_IF
 xMBRun_Vent:= wMBRun_Manual.1;
 xMBStop_Vent:= wMBStop_Manual.1;
 (* ###################################### *)
-(* Odpowietrzanie *)
+(* Venting *)
 IF xMBRun_Vent THEN
 	xMBRun_Vent:= FALSE;
 	xMB_Vent_Start:= TRUE;
@@ -478,7 +478,7 @@ xMBStop_AutoVenting	:= wMBStop_Manual.2;
 
 
 (* ###################################### *)
-(* Odpowietrzanie *)
+(* Venting *)
 IF xMBRun_AutoVenting THEN
 	IF (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_AutoCleaning) AND (NOT ETH_FL2ToFL1_ClnVentActive) THEN
 		xMB_AutoVentingStart:= TRUE;
@@ -512,7 +512,7 @@ xMBStop_TRN:= wMBStop_Manual.7;
 (* ###################################### *)
 xMB_TRN:= xOut_FlexStart;
 (* ###################################### *)
-(* Transporter FLEXLINK *)
+(* FLEXLINK conveyor *)
 IF ( (NOT machine.state.active) AND xMBRun_TRN) THEN
 	xMBRun_TRN:= FALSE;
 	xOut_FlexStart:= TRUE;
@@ -540,7 +540,7 @@ xMBStop_SlowConveyorsAll			:= wMBStop_Cleaning.7;
 xMB_SlowConveyorsAll:= xOut_FlexStart AND machine.state.convSlowModeForCleaning;
 
 (* ###################################### *)
-(* Transporter FLEXLINK *)
+(* FLEXLINK conveyor *)
 IF ( (NOT machine.state.active) AND xMBRun_SlowConveyorsAll) THEN
 	xMBRun_SlowConveyorsAll:= FALSE;
 	xOut_FlexStart:= TRUE;
@@ -562,7 +562,7 @@ xMBRun_CENTR:= wMBRun_Manual.13;
 xMBStop_CENTR:= wMBStop_Manual.13;
 xMB_Centr:= machine.center.state.out;
 (* ###################################### *)
-(* Centrownik  - nalewarka *)
+(* Centring device  - filler *)
 IF  (g_b_Flag_EN_MAN_WORKS AND xMBRun_CENTR) THEN
 	xMBRun_CENTR:= FALSE;
 	machine.center.fastStart();
@@ -576,7 +576,7 @@ END_IF;
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-(* Zawory uszczelniające wylewki *)
+(* Nozzle sealing valves *)
 xMBRun_NozzleSealingCleanValve	:= wMBStr_SealingCleanValve.2;
 xMBStop_NozzleSealingCleanValve	:= wMBStr_SealingCleanValve.3;
 xMB_EZ_NozzleSealingCleanValve:= xOut_NozzleSealingCleanValve;

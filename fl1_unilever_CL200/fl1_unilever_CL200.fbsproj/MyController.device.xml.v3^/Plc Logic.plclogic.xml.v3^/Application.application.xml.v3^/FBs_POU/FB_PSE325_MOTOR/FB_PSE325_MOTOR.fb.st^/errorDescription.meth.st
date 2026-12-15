@@ -16,8 +16,8 @@ __METADATA__
 __DECLARATION__
 METHOD errorDescription
 __IMPLEMENTATION__
-(* state.q_sErrorString w formacie oryginalu: 'A;<nr>;<naped> - <opis> ;'
-   aktualizowany przy bledzie (jak w oryginale). sWarningText - biezacy stan. *)
+(* state.q_sErrorString in the original format: 'A;<nr>;<drive> - <description> ;'
+   updated on error (as in the original). sWarningText - current state. *)
 IF state.error THEN
     CASE eErrorId OF
     E_PSE325_Error.NO_CONNECTION:
@@ -74,7 +74,7 @@ IF state.error THEN
     state.q_sErrorString := CONCAT(sAuxString, ' ;');
 END_IF
 
-(* ostrzezenia - kolejnosc = priorytet *)
+(* warnings - order = priority *)
 IF NOT state.comm_ok THEN
     IF bStartupDone THEN
         sWarningText := 'No communication with drive';
