@@ -302,7 +302,6 @@ VAR_GLOBAL
 	xMB_AutoCleaning							: BOOL;
 	xMB_ConnectionTankAutoClean					: BOOL;
 	xMB_RefillingTank							: BOOL;
-	xMB_NozzlesAutoVenting						: BOOL;
 	xMB_SlowConveyorsAll						: BOOL;
 	xMB_EndAutoCleaning							: BOOL;
 	xMB_SimpleTestCleaning						: BOOL;

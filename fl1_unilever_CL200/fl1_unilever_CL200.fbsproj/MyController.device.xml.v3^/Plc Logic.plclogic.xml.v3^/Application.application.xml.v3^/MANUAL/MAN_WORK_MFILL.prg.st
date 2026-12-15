@@ -110,7 +110,6 @@ IF g_b_Flag_MAN_Exit    THEN
 	xMB_AutoVentingStart:= FALSE;
 	xMB_BlowingAutoClean:= FALSE;
 	xMB_NozzlesAutoClean:= FALSE;
-	xMB_NozzlesAutoVenting:= FALSE;
 	xMB_EmptyingTankAutoClean:= FALSE;
 
 	g_b_Flag_MAN_Exit:= FALSE;

@@ -23,8 +23,8 @@ PROGRAM Rotator_ClrAlarmAuto
 	              worker_Rotator_PML_station_ctrl, worker_Rotator_PackML_U2, worker_alrArray, worker_autoVenting,
 	              worker_cip_param, worker_container, worker_festo_in, worker_festo_out, worker_filler,
 	              worker_flowmeter, worker_machine, worker_modbusMaster, worker_nozzle_for_clean,
-	              worker_nozzles_venting, worker_positioner_valves, worker_production, worker_rotatorStation1,
-	              worker_rotatorStation2, worker_safety_hmi, worker_tank_oilFlush
+	              worker_positioner_valves, worker_production, worker_rotatorStation1, worker_rotatorStation2,
+	              worker_safety_hmi, worker_tank_oilFlush
 *)
 VAR
 	a_Z2: INT;

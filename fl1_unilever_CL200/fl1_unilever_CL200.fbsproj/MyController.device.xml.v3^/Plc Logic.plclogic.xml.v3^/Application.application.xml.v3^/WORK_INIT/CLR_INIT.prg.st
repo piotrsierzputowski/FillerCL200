@@ -20,8 +20,7 @@ PROGRAM CLR_INIT
 	              MOTIONS_ROTATOR4, WORK_ALL, WORK_AUTO_FILLER_TEST, WORK_CLR, WORK_ERR, simModePackML,
 	              worker_Filler_PML_station_ctrl, worker_Filler_packTagStCtrl, worker_PackOS,
 	              worker_Rotator_PML_station_ctrl, worker_Rotator_packTagStCtrl, worker_flowmeter,
-	              worker_nozzle_for_clean, worker_nozzles_venting, worker_pse_motors, worker_pse_rotator,
-	              worker_safety_hmi
+	              worker_nozzle_for_clean, worker_pse_motors, worker_pse_rotator, worker_safety_hmi
 *)
 VAR
 END_VAR
