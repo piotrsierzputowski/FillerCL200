@@ -41,7 +41,7 @@ __IMPLEMENTATION__
 CASE distep_DRV_Init OF
 
 (* ###################################################################### *)
-0:
+0: // Reset comm timer, wait for delayed emergency OK, go to 10
 xMotionsSeqStarted := TRUE;
 TON_WaitForComm(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_WaitForComm.Q) AND machine.state.emergencyDelayed THEN
@@ -49,7 +49,7 @@ IF (NOT TON_WaitForComm.Q) AND machine.state.emergencyDelayed THEN
 END_IF
 
 (* ###################################################################### *)
-10:
+10: // Set rotator/P1 axis types, init power-on of all drives, go to 20
 Rotator1_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
 Rotator2_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
 Rotator3_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
@@ -65,7 +65,7 @@ xMB_InitDrives_Zx:= TRUE;
 distep_DRV_Init := 20;
 
 (* ###################################################################### *)
-20:
+20: // Wait all drives powered on, go to 30; emergency lost -> 0
 IF machine.axis_N1_PwrON.state.done AND machine.axis_P1_PwrON.state.done AND 
 	rotatorMachine.axis_R1_PwrON.state.done AND rotatorMachine.axis_R2_PwrON.state.done AND 
 		rotatorMachine.axis_R3_PwrON.state.done AND rotatorMachine.axis_R4_PwrON.state.done THEN
@@ -75,14 +75,14 @@ ELSIF (NOT machine.state.emergencyDelayed) THEN
 END_IF
 
 (* ###################################################################### *)
-30:
+30: // Clear drive init flag, go to monitoring step 500
 xMB_InitDrives_Zx:= FALSE;
 distep_DRV_Init := 500;
 
 (* ###################################################################################### *)
 (* ###################################################################################### *)
 (* ###################################################################### *)
-500:
+500: // Power check: power lost while active->1000, idle->2000, else 510
 (* POWER CHECK *)
 TON_TestForAWR_OFF(IN:= FALSE);
 IF machine.state.active AND (NOT xIn_PowerON) THEN
@@ -94,7 +94,7 @@ ELSE
 END_IF
 
 (* ################################################# *)
-510:
+510: // If any axis in ErrorStop go to 520, otherwise back to 500
 (* Drive error check *)
 IF xIn_PowerON AND (NOT xOut_Reset_STO) THEN
 	IF (N1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR
@@ -113,14 +113,14 @@ END_IF
 
 
 (* ################################################# *)
-520:
+520: // Set E-stop error if E-stop not OK while active, go to 530
 IF machine.state.active AND (NOT xIn_Estop_OK) THEN
 	xMBErr_EMRG_STOP:= TRUE;	
 END_IF
 distep_DRV_Init := 530;
 
 (* ################################################# *)
-530:
+530: // Wait 100 ms, go to 540; power lost -> 2000
 TON_TestForAWR_OFF(IN:= TRUE , PT:= T#100ms , Q=> , ET=> );
 IF TON_TestForAWR_OFF.Q THEN
 	TON_TestForAWR_OFF(IN:= FALSE);
@@ -130,7 +130,7 @@ ELSIF (NOT xIn_PowerON) THEN
 END_IF
 
 (* ################################################# *)
-540:
+540: // If power lost or STO reset active go to 1000, otherwise back to 500
 IF (NOT xIn_PowerON) OR xOut_Reset_STO THEN
 	distep_DRV_Init := 1000;
 ELSE
@@ -141,7 +141,7 @@ END_IF
 (* ###################################################################################### *)
 (* ###################################################################################### *)
 (* ################################################# *)
-1000:
+1000: // E-stop during operation: set E-stop error if active, go to 2000
 (* Emergency stop during operation *)
 IF (NOT xIn_Estop_OK) THEN
 	xMBErr_EMRG_STOP:= TRUE;
@@ -151,7 +151,7 @@ distep_DRV_Init := 2000;
 (* ###################################################################################### *)
 (* ###################################################################################### *)
 (* ################################################# *)
-2000:
+2000: // Run work error handling and clear init, go to 2010
 (* Emergency stop in pause state *)
 (* Power off in PAUSE state or drive error  *)
 WORK_ERR ();
@@ -159,13 +159,13 @@ CLR_INIT ();
 distep_DRV_Init := 2010;
 
 (* ################################################# *)
-2010:
+2010: // Run first-reset machine initialisation, go to 2020
 (* Machine initialisation - runs as after first power-on *)
 WORK_RST_FIRST ();
 distep_DRV_Init := 2020;
 
 (* ################################################# *)
-2020:
+2020: // Wait 100 ms, then go to 2030
 TON_WaitForStopAWRPause  (IN:= TRUE , PT:= T#100ms , Q=> , ET=> );
 IF TON_WaitForStopAWRPause.Q THEN
 	TON_WaitForStopAWRPause  (IN:= FALSE);
@@ -173,21 +173,21 @@ IF TON_WaitForStopAWRPause.Q THEN
 END_IF
 
 (* ###################################################################### *)
-2030:
+2030: // Reset wait timer, go to 2040
 TON_WaitForStopAWRPause  (IN:= FALSE);
 IF (NOT TON_WaitForStopAWRPause.Q) THEN
 	distep_DRV_Init := 2040;
 END_IF
 
 (* ###################################################################### *)
-2040:
+2040: // Wait for drive power ON and STO reset released, go to 2050
 IF xIn_PowerON AND (NOT xOut_Reset_STO) THEN
 	distep_DRV_Init := 2050;
 END_IF
 
 
 (* ###################################################################### *)
-2050:
+2050: // Clear work state and run first reset, go to drive reset 4000
 WORK_CLR();
 WORK_RST_FIRST ();
 distep_DRV_Init := 4000;
@@ -196,19 +196,19 @@ distep_DRV_Init := 4000;
 (* ###################################################################################### *)
 (* ###################################################################################### *)
 (* ###################################################################### *)
-4000:
+4000: // Clear drive reset request, wait reset FB idle, go to 4010
 DRV_RESET.START_RST:= FALSE;
 IF (NOT DRV_RESET.DONE) AND (NOT DRV_RESET.ERR)  THEN
 	distep_DRV_Init := 4010;
 END_IF
 
 (* ###################################################################### *)
-4010:
+4010: // Request drive reset, go to 4020
 DRV_RESET.START_RST:= TRUE;
 distep_DRV_Init := 4020;
 
 (* ################################################# *)
-4020:
+4020: // Wait drive reset done or error, then go to 4030
 DRV_RESET.START_RST:= TRUE;
 IF DRV_RESET.DONE  THEN
 	DRV_RESET.START_RST:= FALSE;
@@ -219,18 +219,18 @@ ELSIF DRV_RESET.ERR  THEN
 END_IF
 
 (* ################################################# *)
-4030:
+4030: // Clear drive reset request, go to 4300
 DRV_RESET.START_RST:= FALSE;
 distep_DRV_Init := 4300;
 
 (* ###################################################################################### *)
 (* ###################################################################################### *)
 (* ###################################################################### *)
-4300:
+4300: // Pass-through to drive restart 5000
 distep_DRV_Init := 5000;
 
 (* ################################################# *)
-5000:
+5000: // Drive restart: init power-on of all axes, go to 5010
 (* Drive restart *)
 xMB_InitDrives_Zx:= TRUE;
 machine.axis_N1_PwrON.drive.init();
@@ -242,14 +242,14 @@ rotatorMachine.axis_R4_PwrON.drive.init();
 distep_DRV_Init := 5010;
 
 (* ###################################################################### *)
-5010:
+5010: // Reset restart wait timer, go to 5020
 TON_WaitForDrvRestart  (IN:= FALSE , PT:= T#1S , Q=> , ET=> );
 IF (NOT TON_WaitForDrvRestart.Q) THEN
 	distep_DRV_Init := 5020;	
 END_IF
 
 (* ###################################################################### *)
-5020:
+5020: // Wait 2 s for drives restart, then go to 5030
 TON_WaitForDrvRestart  (IN:= TRUE , PT:= T#2S , Q=> , ET=> );
 IF TON_WaitForDrvRestart.Q THEN
 	TON_WaitForDrvRestart  (IN:= FALSE , PT:= T#2s , Q=> , ET=> );
@@ -257,7 +257,7 @@ IF TON_WaitForDrvRestart.Q THEN
 END_IF
 
 (* ###################################################################### *)
-5030:
+5030: // Restart finished, return to 0
 distep_DRV_Init := 0;
 
 

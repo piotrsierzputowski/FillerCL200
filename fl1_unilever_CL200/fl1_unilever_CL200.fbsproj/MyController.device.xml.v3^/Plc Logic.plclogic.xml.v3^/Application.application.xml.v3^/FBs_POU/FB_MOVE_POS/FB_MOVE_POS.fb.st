@@ -130,7 +130,7 @@ END_IF
 CASE distep_FB_MovePos OF
 
 (* ################################################# *)
-0:
+0: // Idle: on start with safety and no error go to 10 (or 250 if disabled)
 IF enable AND safety AND (xStart OR xRelStart) AND (NOT xStop) AND (NOT state.error) AND param.enable THEN
 	state.done:= FALSE;
 	clrError ();
@@ -164,7 +164,7 @@ END_IF
 
 
 (* ################################################# *)
-10:
+10: // Clear move execute, wait for MC blocks idle, go to 20
 MC_MoveABS_MP.Execute:= FALSE;
 MC_MoveREL_MP.Execute:= FALSE;
 IF (NOT MC_MoveABS_MP.Done) AND (NOT MC_MoveABS_MP.Error) AND (NOT xMCStop) AND (NOT xMCReset) THEN
@@ -172,7 +172,7 @@ IF (NOT MC_MoveABS_MP.Done) AND (NOT MC_MoveABS_MP.Error) AND (NOT xMCStop) AND 
 END_IF
 
 (* ################################################# *)
-20:
+20: // Axis standstill -> 200; error stop -> 50; else go to 30 (stop)
 distep_FB_MovePos:= 200;
 
 IF Axis.etAxisState = DAL.MOIN.ET_AxisState.Standstill THEN
@@ -187,18 +187,18 @@ END_IF
 
 
 (* ################################################# *)
-30:
+30: // Issue MC_Stop on axis, go to 40
 xMCStop:= TRUE;
 distep_FB_MovePos:= 40;
 
 (* ################################################# *)
-40:
+40: // Wait for MC_Stop pulse to finish, go to 50
 IF (NOT xMCStop) THEN
 	distep_FB_MovePos:= 50;	
 END_IF
 
 (* ################################################# *)
-50:
+50: // Axis standstill -> 200, else issue MC_Reset and go to 60
 distep_FB_MovePos:= 200;
 
 IF Axis.etAxisState = DAL.MOIN.ET_AxisState.Standstill THEN
@@ -210,7 +210,7 @@ END_IF
 
 
 (* ################################################# *)
-60:
+60: // Wait for reset pulse to end and timer cleared, go to 70
 TON_WaitForMovePos (IN:= FALSE , PT:= , Q=> , ET=> );
 IF (NOT xMCReset) AND (NOT TON_WaitForMovePos.Q) THEN
 	distep_FB_MovePos:= 70;
@@ -218,14 +218,14 @@ END_IF
 
 
 (* ################################################# *)
-70:
+70: // Wait 200 ms, then go to 80
 TON_WaitForMovePos (IN:= TRUE , PT:= T#200MS, Q=> , ET=> );
 IF TON_WaitForMovePos.Q THEN
 	distep_FB_MovePos:= 80;
 END_IF
 
 (* ################################################# *)
-80:
+80: // Axis standstill -> 200, else axis error -> 300
 distep_FB_MovePos:= 200;
 
 IF Axis.etAxisState = DAL.MOIN.ET_AxisState.Standstill THEN
@@ -238,7 +238,7 @@ END_IF
 (* ################################################################################################### *)
 (* ################################################################################################### *)
 (* ################################################# *)
-200:
+200: // Load absolute target and speed, go to 210; relative start -> 700
 IF xStart THEN
 	MC_MoveABS_MP.Position:= param.target;
 	MC_MoveABS_MP.Velocity:= param.speed;
@@ -253,7 +253,7 @@ END_IF
 
 
 (* ################################################# *)
-210:
+210: // Start absolute move, set running, go to 220; if stop request -> 500
 IF (NOT xStop) THEN
 	MC_MoveABS_MP.Execute:= TRUE;
 	state.runing:= TRUE;
@@ -265,7 +265,7 @@ ELSE
 END_IF
 
 (* ################################################# *)
-220:
+220: // Wait move done->250; continue->230; error/timeout->300; safety->600
 MC_MoveABS_MP.Execute:= TRUE;
 TON_WaitForMovePos (IN:=TRUE  , PT:= timMaxTimeMove , Q=> , ET=> );
 IF MC_MoveABS_MP.Done THEN
@@ -310,7 +310,7 @@ ELSIF (NOT autorisation) THEN
 END_IF
 
 (* ################################################# *)
-230:
+230: // Reload target and speed for continued move, go back to 210
 MC_MoveABS_MP.Position:= param.target;
 MC_MoveABS_MP.Velocity:= param.speed;
 MC_MoveABS_MP.Execute:= FALSE;
@@ -318,7 +318,7 @@ xContinue:= FALSE;
 distep_FB_MovePos:= 210;
 
 (* ################################################# *)
-250:
+250: // Move done: clear errors, set done, go to 1000
 clrError ();
 state.done:= TRUE;
 distep_FB_MovePos:= 1000;
@@ -326,7 +326,7 @@ distep_FB_MovePos:= 1000;
 (* ################################################################################################### *)
 (* ################################################################################################### *)
 (* ################################################# *)
-300:
+300: // Axis error: set error flag, clear done, go to 1000
 state.done:= FALSE;
 state.errAxis:= TRUE;
 distep_FB_MovePos:= 1000;
@@ -335,18 +335,18 @@ distep_FB_MovePos:= 1000;
 (* ################################################################################################### *)
 (* ################################################################################################### *)
 (* ################################################# *)
-500:
+500: // Issue MC_Stop on axis, go to 510
 xMCStop:= TRUE;
 distep_FB_MovePos:= 510;
 
 (* ################################################# *)
-510:
+510: // Wait for MC_Stop pulse to finish, go to 520
 IF (NOT xMCStop) THEN
 	distep_FB_MovePos:= 520;	
 END_IF
 
 (* ################################################# *)
-520:
+520: // Stopped: clear done and stop request, go to 1000
 state.done:= FALSE;
 xStop:= FALSE;
 distep_FB_MovePos:= 1000;
@@ -355,13 +355,13 @@ distep_FB_MovePos:= 1000;
 (* ################################################################################################### *)
 (* ################################################################################################### *)
 (* ################################################# *)
-600:
+600: // Safety stop: wait for MC_Stop pulse to finish, go to 610
 IF (NOT xMCStop) THEN
 	distep_FB_MovePos:= 610;	
 END_IF
 
 (* ################################################# *)
-610:
+610: // Clear done and stop request, go to 1000
 state.done:= FALSE;
 xStop:= FALSE;
 distep_FB_MovePos:= 1000;
@@ -371,7 +371,7 @@ distep_FB_MovePos:= 1000;
 (* ################################################################################################### *)
 (* ################################################################################################### *)
 (* ################################################# *)
-700:
+700: // Load relative distance and speed, wait MC idle, go to 710
 MC_MoveREL_MP.Distance:= param.target;
 MC_MoveREL_MP.Velocity:= param.speed;
 MC_MoveREL_MP.Execute:= FALSE;
@@ -381,7 +381,7 @@ IF (NOT TON_WaitForMovePos.Q) AND (NOT MC_MoveREL_MP.Done) AND (NOT MC_MoveREL_M
 END_IF
 
 (* ################################################# *)
-710:
+710: // Start relative move, set running, go to 720; if stop request -> 500
 IF (NOT xStop) THEN
 	MC_MoveREL_MP.Execute:= TRUE;
 	state.runing:= TRUE;
@@ -392,7 +392,7 @@ ELSE
 END_IF
 
 (* ################################################# *)
-720:
+720: // Wait rel. move done->750; error/timeout->300; safety->600; stop->500
 MC_MoveREL_MP.Execute:= TRUE;
 TON_WaitForMovePos (IN:=TRUE  , PT:= timMaxTimeMove , Q=> , ET=> );
 IF MC_MoveREL_MP.Done THEN
@@ -434,7 +434,7 @@ ELSIF (NOT autorisation) THEN
 END_IF
 
 (* ################################################# *)
-750:
+750: // Relative move done: clear errors, set done, go to 1000
 clrError ();
 state.done:= TRUE;
 distep_FB_MovePos:= 1000;
@@ -445,7 +445,7 @@ distep_FB_MovePos:= 1000;
 
 (* ################################################# *)
 (* ################################################# *)
-1000:
+1000: // End: clear start/stop requests and running flag, return to 0
 xStart:= FALSE;
 xRelStart:= FALSE;
 xStop:= FALSE;

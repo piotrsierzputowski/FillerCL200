@@ -46,7 +46,7 @@ xMBStop_NozzleMoveToOutside	:= wMBStop_NozzleAxis.5;
 CASE distep_ManMoveNozzles OF
 
 (* ################### *)
-0:
+0: // idle: on HMI request set N1 target (max/min/mid1/mid2) speed 500
 IF (NOT machine.state.active) AND machine.state.initializationStatus AND xMBRun_Nozzle_Pos_MAX THEN
 	CLR_MAN_GO_POS ();
 	xMB_Nozzle_Pos_Max:= TRUE;
@@ -78,7 +78,7 @@ ELSIF machine.state.active OR (NOT machine.state.initializationStatus) THEN
 END_IF
 
 (* ################### *)
-10:
+10: // tray in and light curtain OK go 20, else set collision/nozzle errors
 IF (machine.tray.state.inOK OR xIn_TrayInSens) AND xNozzleBarrierOK THEN
 	distep_ManMoveNozzles:= 20;
 ELSE	
@@ -125,12 +125,12 @@ ELSE
 END_IF
 
 (* ################### *)
-20:
+20: // init nozzle axis N1, go 30
 machine.MovePos_Nozzle.drive.init ();
 distep_ManMoveNozzles:= 30;
 
 (* ################### *)
-30:
+30: // move N1 to target, wait done; stop on alarm/tray/curtain/HMI stop
 machine.MovePos_Nozzle.drive.startMove ();
 IF machine.MovePos_Nozzle.state.done THEN
 	machine.MovePos_Nozzle.drive.init ();
@@ -194,11 +194,11 @@ END_IF
 
 
 (* ################### *)
-50:
+50: // move done, go to end (1000)
 distep_ManMoveNozzles:= 1000;
 
 (* ################### *)
-1000:
+1000: // clear manual move requests, return to idle 0
 CLR_MAN_GO_POS ();
 distep_ManMoveNozzles:= 0;
 
@@ -213,7 +213,7 @@ END_CASE
 CASE distep_NozzleMng OF
 
 (* ################### *)
-0:
+0: // idle: on move-to-outside request clear flags, init nozzle mgmt, go 10
 IF (NOT machine.state.active) AND (xMBRun_NozzleMoveToOutside OR machine.state.nozzleMoveToOutside) THEN
 	CLR_MAN_GO_POS ();
 	xMBRun_NozzleMoveToOutside:= FALSE;
@@ -223,14 +223,14 @@ IF (NOT machine.state.active) AND (xMBRun_NozzleMoveToOutside OR machine.state.n
 END_IF
 
 (* ################### *)
-10:
+10: // command nozzle management move to wait pos, wait running, go 20
 machine.nozzleManagement.drive.moveToWait ();
 IF machine.nozzleManagement.state.runing THEN
 	distep_NozzleMng:= 20;	
 END_IF
 
 (* ################### *)
-20:
+20: // wait nozzle management done or error, go 30
 IF machine.nozzleManagement.state.done THEN
 	distep_NozzleMng:= 30;		
 ELSIF machine.nozzleManagement.state.error THEN
@@ -238,17 +238,17 @@ ELSIF machine.nozzleManagement.state.error THEN
 END_IF
 
 (* ################### *)
-30:
+30: // stop nozzle management, go 40
 machine.nozzleManagement.drive.stop ();
 distep_NozzleMng:= 40;	
 
 (* ################### *)
-40:
+40: // command centring device to home position, go 50
 machine.pseCentrFiller.drive.moveHomePosition();
 distep_NozzleMng:= 50;	
 
 (* ###################################### *)
-50:
+50: // wait centring home (or within 10 mm), go 60; error/alarm go 5000
 IF (NOT machine.pseCentrFiller.state.runing) AND (NOT machine.pseCentrFiller.state.done) THEN
 	machine.pseCentrFiller.drive.moveHomePosition();
 END_IF
@@ -267,7 +267,7 @@ ELSIF machine.state.globalAlarm THEN
 END_IF 
 
 (* ###################################### *)
-60:
+60: // done: clear request, nozzle mgmt errors and init flags, back to 0
 xMBRun_NozzleMoveToOutside:= FALSE;
 wMBRun_NozzleAxis.5 := FALSE;
 machine.nozzleManagement.drive.clrErr ();
@@ -277,7 +277,7 @@ distep_NozzleMng:= 0;
 
 
 (* ###################################### *)
-5000:
+5000: // error: clear request, nozzle mgmt errors and init flags, back to 0
 xMBRun_NozzleMoveToOutside:= FALSE;
 wMBRun_NozzleAxis.5 := FALSE;
 machine.nozzleManagement.drive.clrErr ();

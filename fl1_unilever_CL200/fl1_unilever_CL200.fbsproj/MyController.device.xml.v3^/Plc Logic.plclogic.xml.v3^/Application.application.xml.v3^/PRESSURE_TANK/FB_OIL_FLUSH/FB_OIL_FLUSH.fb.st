@@ -73,7 +73,7 @@ END_IF
 CASE distep_FB_OilFlush OF
 
 (* ################################################# *)
-0:
+0: // Idle: clear timeout error; on start request set running, go to 50
 state.err_flushing_timeout:=FALSE;
 IF xStartOilFlush  THEN
 	state.done:= FALSE;
@@ -82,7 +82,7 @@ IF xStartOilFlush  THEN
 END_IF
 
 (* ################################################# *)
-50:
+50: // Open all positioner valves, go to 60
 FOR inx:=1 TO MAX_NR_NOZZLES DO
 	positionerValves[inx].openValve();
 END_FOR
@@ -90,7 +90,7 @@ END_FOR
 distep_FB_OilFlush:= 60;
 
 (* ################################################# *)
-60:
+60: // Release tank pressure, go to 70 (stop/alarm -> 1000)
 tankPressure.drive.releasePressure();
 
 distep_FB_OilFlush:= 70;
@@ -102,12 +102,12 @@ ELSIF xAlarm THEN
 END_IF
 
 (* ################################################# *)
-70:
+70: // Start tank pressure control, go to 80
 tankPressure.drive.start();
 distep_FB_OilFlush:= 80;
 
 (* ################################################# *)
-80:
+80: // Open CIP, sprayball, manifold, drain valves; wait all OK, go to 100
 vT_CIPValve.fastStart();
 vH_Sprayball.fastStart();
 vI_sprayball.fastStart();
@@ -125,7 +125,7 @@ ELSIF xAlarm THEN
 END_IF
 
 (* ################################################# *)
-100:
+100: // Wait for tank pressure OK, then go to 105 (stop/alarm -> 1000)
 IF tankPressure.state.xPressureValueOk THEN
 	distep_FB_OilFlush:= 105;	
 ELSIF (NOT xStartOilFlush) THEN
@@ -135,7 +135,7 @@ ELSIF xAlarm THEN
 END_IF
 
 (* ################################################# *)
-105:
+105: // Request CIP purge, wait purge ready: 110, or 320 if holding phase
 CIP_output.CIP_purge_request:=TRUE;
 CIP_output.CIP_Ready_for_OilFlush:=TRUE;
 IF CIP_input.CIP_Purge_ready AND CIP_input.CIP_OilFlushStarted THEN
@@ -151,7 +151,7 @@ ELSIF xAlarm THEN
 END_IF
 
 (* ################################################# *)
-110:
+110: // Reset nozzle timers, init dosing module, go to 200
 inx:=1;
 TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_NozzleCloseDelay(IN:= FALSE, PT:= , Q=> , ET=> );
@@ -163,7 +163,7 @@ END_IF
 
 ////////////////////////////////////////////////////////////////////// One by one
 (* ################################################# *)
-200:
+200: // Flush nozzle inx open until flushDose counted; 2 min timeout -> 5000
 TON_ErrTimeOut(IN:=CIP_input.CIP_OilFlushStarted, PT:=T#2M);
 
 IF CIP_input.CIP_Purge_ready THEN
@@ -209,7 +209,7 @@ ELSIF xAlarm THEN
 END_IF
 
 (* ################################################# *)
-210:
+210: // Next nozzle: re-init dosing and go to 200, or after last go to 300
 inx:=inx+1;
 IF inx>MAX_NR_NOZZLES THEN
 	distep_FB_OilFlush:= 300;
@@ -223,7 +223,7 @@ END_IF
 
 ////////////////////////////////////////////////////////////////////// Holding oil phase
 (* ################################################# *)
-300:
+300: // Holding phase prep: close all nozzles, CIP ready for oil flush, 310
 CIP_output.CIP_Ready_for_OilFlush:=TRUE;
 FOR inx :=1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= FALSE;
@@ -233,7 +233,7 @@ END_FOR
 distep_FB_OilFlush:= 310;
 
 (* ################################################# *)
-310:
+310: // Wait tank level above 30 %, reset timers, go to 320 (holding)
 IF tankVolume.state.tankActlevel > 30 THEN
 	CIP_output.CIP_Ready_for_OilFlush:=FALSE;
 	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
@@ -251,7 +251,7 @@ ELSIF xAlarm THEN
 END_IF
 
 (* ################################################# *)
-320:
+320: // Hold oil for holding time, then go to 400 (stop->5000, alarm->1000)
 state.holdingPhase:=TRUE;
 TON_Holding(IN:=TRUE, PT:=timHoldingTime);
 
@@ -270,7 +270,7 @@ END_IF
 	
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 (* ################################################# *)
-400:
+400: // Request CIP blow, open all nozzles; wait tank empty (<1 %), go to 410
 CIP_output.CIP_blow_request := TRUE;
 CIP_output.CIP_Ready_for_OilFlush:=FALSE;
 FOR inx :=1 TO MAX_NR_NOZZLES DO
@@ -286,7 +286,7 @@ ELSIF xAlarm THEN
 END_IF
 
 (* ################################################# *)
-410:
+410: // Close all nozzles, reset nozzle index and timers, go to 420
 FOR inx :=1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= FALSE;
 	nozzles[inx].close:= TRUE;
@@ -297,7 +297,7 @@ TON_NozzleOpen(IN:=FALSE);
 distep_FB_OilFlush:= 420;
 
 (* ################################################# *)
-420:
+420: // Open nozzle inx for 5 s, close previous after delay, go to 430
 nozzles[inx].open:= TRUE;
 nozzles[inx].close:= FALSE;
 
@@ -328,7 +328,7 @@ ELSIF xAlarm THEN
 END_IF
 
 (* ################################################# *)
-430:
+430: // Next nozzle -> 420; after last stop tank pressure, go to 500
 inx:=inx+1;
 IF inx>MAX_NR_NOZZLES THEN
 	tankPressure.drive.stop();
@@ -338,7 +338,7 @@ ELSE
 END_IF	
 
 (* ################################################# *)
-500: 
+500: // Close nozzles, flush complete; release pressure <0.2 bar/15 s, 800
 FOR inx :=1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= FALSE;
 	nozzles[inx].close:= TRUE;
@@ -352,7 +352,7 @@ IF tankPressure.state.rPressureValue<0.2 OR TON_PressureRelease.Q THEN
 END_IF
 
 (* ################################################# *)
-800:
+800: // Stop sealing clean valve, reset nozzle timer, go to 850
 sealingCleanValve.fastStop ();
 TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_NozzleOpen.Q) THEN
@@ -360,7 +360,7 @@ IF (NOT TON_NozzleOpen.Q) THEN
 END_IF
 
 (* ################################################# *)
-850:
+850: // Close drain/CIP/sprayball valves, clear CIP signals, set done, 1000
 collectorDrainValve1.fastStop ();
 collectorDrainValve2.fastStop ();
 vT_CIPValve.fastStop();
@@ -376,7 +376,7 @@ distep_FB_OilFlush:= 1000;
 
 
 (* ################################################# *)
-1000:
+1000: // Stop: clear CIP signals, close valves and nozzles, stop pressure, 1010
 CIP_output.CIP_Ready_for_OilFlush:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
 CIP_output.CIP_OilFlush_Completed:=FALSE;
@@ -393,7 +393,7 @@ END_FOR
 distep_FB_OilFlush:= 1010;
 
 (* ################################################# *)
-1010:
+1010: // Wait 5 s, then go to 1020
 TON_PressureRelease(IN:= TRUE, PT:= T#5S, Q=> , ET=> );
 IF TON_PressureRelease.Q THEN
 	TON_PressureRelease(IN:= FALSE);
@@ -401,7 +401,7 @@ IF TON_PressureRelease.Q THEN
 END_IF
 
 (* ################################################# *)
-1020:
+1020: // Close drain/CIP valves and nozzles, clear start and running, 1030
 tankPressure.drive.stop ();
 collectorDrainValve1.fastStop ();
 collectorDrainValve2.fastStop ();
@@ -420,7 +420,7 @@ state.runing:= FALSE;
 distep_FB_OilFlush:= 1030;
 
 (* ################################################# *)
-1030:
+1030: // Wait 3 s, then go to 1040
 TON_PressureRelease(IN:= TRUE, PT:= T#3S, Q=> , ET=> );
 IF TON_PressureRelease.Q THEN
 	TON_PressureRelease(IN:= FALSE);
@@ -428,7 +428,7 @@ IF TON_PressureRelease.Q THEN
 END_IF
 
 (* ################################################# *)
-1040:
+1040: // Final close of all valves and nozzles, clear start, return to 0
 sealingCleanValve.fastStop ();
 tankPressure.drive.stop ();
 collectorDrainValve1.fastStop ();
@@ -449,7 +449,7 @@ distep_FB_OilFlush:= 0;
 
 (* ################################################# *)
 (* ################################################# *)
-5000:
+5000: // Error: clear CIP signals, stop pressure, close all nozzles, 5010
 CIP_output.CIP_Ready_for_OilFlush:=FALSE;
 CIP_output.CIP_OilFlush_Completed:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
@@ -463,7 +463,7 @@ END_FOR
 distep_FB_OilFlush:= 5010;
 
 (* ################################################# *)
-5010:
+5010: // Wait 5 s, then go to 5020
 TON_NozzleOpen(IN:= TRUE, PT:= T#5S, Q=> , ET=> );
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:= FALSE);
@@ -471,7 +471,7 @@ IF TON_NozzleOpen.Q THEN
 END_IF
 
 (* ################################################# *)
-5020:
+5020: // Close drain/CIP valves and nozzles, clear start and running, 5030
 tankPressure.drive.stop ();
 collectorDrainValve1.fastStop ();
 collectorDrainValve2.fastStop ();
@@ -490,7 +490,7 @@ state.runing:= FALSE;
 distep_FB_OilFlush:= 5030;
 
 (* ################################################# *)
-5030:
+5030: // Wait 3 s, then go to 5040
 TON_NozzleOpen(IN:= TRUE, PT:= T#3S, Q=> , ET=> );
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:= FALSE);
@@ -498,7 +498,7 @@ IF TON_NozzleOpen.Q THEN
 END_IF
 
 (* ################################################# *)
-5040:
+5040: // Final close of all valves and nozzles, clear start, return to 0
 sealingCleanValve.fastStop ();
 tankPressure.drive.stop ();
 collectorDrainValve1.fastStop ();

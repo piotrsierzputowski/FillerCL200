@@ -63,7 +63,7 @@ END_IF
 CASE distep_nozzles_sequence OF
 	
 // ############################################
-0:
+0: // Idle: on start with enable set running, nozzle 1, load cycles, go 10
 IF xStartSequence AND enable THEN
 	state.done:= FALSE;
 	state.almostDone:= FALSE;
@@ -78,12 +78,12 @@ ELSIF xStartSequence THEN
 END_IF
 
 // ############################################
-10:
+10: // Open current nozzle, go to 20
 nozzles[iNozzleNumber].open:= TRUE;
 distep_nozzles_sequence:= 20;
 
 // ############################################
-20:
+20: // Reset nozzle open/overlap timers, go to 30
 TON_WaitOpenNozzle(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_WaitCloseNozzle(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_WaitOpenNozzle.Q) AND (NOT TON_WaitCloseNozzle.Q) THEN
@@ -91,7 +91,7 @@ IF (NOT TON_WaitOpenNozzle.Q) AND (NOT TON_WaitCloseNozzle.Q) THEN
 END_IF
 
 // ############################################
-30:
+30: // Keep nozzle open for on-time (drain valve off after overlap), 40
 TON_WaitCloseNozzle(IN:= TRUE, PT:= timTimeOverlap, Q=> , ET=> );
 IF TON_WaitCloseNozzle.Q THEN
 	vF_TankDrainValve.fastStop ();	
@@ -106,7 +106,7 @@ ELSIF (NOT xStartSequence) THEN
 END_IF
 
 // ############################################
-40:
+40: // Open next nozzle (overlap), reset overlap timer, go to 50
 IF (iNozzleNumber < param.iNumberOfNozzles) THEN
 	nozzles[iNozzleNumber + 1].open:= TRUE;
 END_IF
@@ -115,7 +115,7 @@ IF (NOT TON_WaitCloseNozzle.Q) THEN
 END_IF
 
 // ############################################
-50:
+50: // After overlap time close current nozzle, go to 60 (stop -> 1000)
 TON_WaitCloseNozzle(IN:= TRUE, PT:= timTimeOverlap, Q=> , ET=> );
 IF TON_WaitCloseNozzle.Q THEN
 	nozzles[iNozzleNumber].close:= TRUE;
@@ -125,7 +125,7 @@ ELSIF (NOT xStartSequence) THEN
 END_IF
 
 // ############################################
-60:
+60: // Last nozzle: set almostDone, go to 200; else next nozzle, go to 70
 IF (iNozzleNumber >= param.iNumberOfNozzles) THEN
 	state.almostDone:= TRUE;
 	distep_nozzles_sequence:= 200;
@@ -135,7 +135,7 @@ ELSE
 END_IF
 
 // ############################################
-70:
+70: // Not blowing -> next nozzle (10); blowing -> pressure check 80
 IF (NOT blowing) THEN
 	distep_nozzles_sequence:= 10;	
 ELSE
@@ -143,7 +143,7 @@ ELSE
 END_IF
 
 // ############################################
-80:
+80: // If pressure OK continue with next nozzle (10), else go to 100
 IF pressureOK THEN
 	distep_nozzles_sequence:= 10;
 ELSE
@@ -151,14 +151,14 @@ ELSE
 END_IF
 	
 // ############################################
-100:
+100: // Pressure low: close all nozzles, go to 110
 FOR inx:= 1 TO 8 DO
 	nozzles[inx].close:= TRUE;
 END_FOR
 distep_nozzles_sequence:= 110;
 
 // ############################################
-110:
+110: // Wait for pressure OK, then resume at 10 (stop -> 1000)
 IF pressureOK THEN
 	distep_nozzles_sequence:= 10;
 ELSIF (NOT xStartSequence) THEN
@@ -166,7 +166,7 @@ ELSIF (NOT xStartSequence) THEN
 END_IF
 
 // ############################################
-200:
+200: // Overpressure blow enabled -> 210, otherwise go to 300
 IF (NOT param.overpressureBlow) THEN
 	distep_nozzles_sequence:= 300;	
 ELSE
@@ -174,7 +174,7 @@ ELSE
 END_IF
 
 // ############################################
-210:
+210: // Reset nozzle open/overlap timers, go to 220
 TON_WaitOpenNozzle(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_WaitCloseNozzle(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_WaitOpenNozzle.Q) AND (NOT TON_WaitCloseNozzle.Q) THEN
@@ -182,7 +182,7 @@ IF (NOT TON_WaitOpenNozzle.Q) AND (NOT TON_WaitCloseNozzle.Q) THEN
 END_IF
 
 // ############################################
-220:
+220: // Keep last nozzle open for on-time, close after overlap, go to 230
 TON_WaitCloseNozzle(IN:= TRUE, PT:= timTimeOverlap, Q=> , ET=> );
 IF TON_WaitCloseNozzle.Q THEN
 	nozzles[iNozzleNumber].close:= TRUE;	
@@ -197,19 +197,19 @@ ELSIF (NOT xStartSequence) THEN
 END_IF
 
 // ############################################
-230:
+230: // Pass-through, go to 300
 distep_nozzles_sequence:= 300;
 
 // ############################################
 // ############################################
-300:
+300: // Decrement remaining cycle counter, go to 310
 IF (iNumberOfCycles > 0) THEN
 	iNumberOfCycles:= iNumberOfCycles - 1;	
 END_IF
 distep_nozzles_sequence:= 310;
 
 // ############################################
-310:
+310: // More cycles: restart from nozzle 1 (10), else go to 320
 IF (iNumberOfCycles > 0) THEN
 	state.done:= FALSE;
 	state.almostDone:= FALSE;
@@ -221,17 +221,17 @@ ELSE
 END_IF
 
 // ############################################
-320:
+320: // Reset overlap timer, go to 330
 TON_WaitCloseNozzle(IN:=FALSE);
 IF  (NOT TON_WaitCloseNozzle.Q) THEN
 	distep_nozzles_sequence:= 330;
 END_IF
 // ############################################
-330:
+330: // Pass-through, go to 500
 distep_nozzles_sequence:= 500;
 
 // ############################################
-500:
+500: // Done: close drain valve and all nozzles, set done, return to 0
 vF_TankDrainValve.fastStop ();
 FOR inx:= 1 TO 8 DO
 	nozzles[inx].close:= TRUE;
@@ -242,7 +242,7 @@ xStartSequence:= FALSE;
 distep_nozzles_sequence:= 0;
 
 // ############################################
-1000:
+1000: // Abort: close drain valve and all nozzles, clear running, return to 0
 vF_TankDrainValve.fastStop ();
 FOR inx:= 1 TO 8 DO
 	nozzles[inx].close:= TRUE;

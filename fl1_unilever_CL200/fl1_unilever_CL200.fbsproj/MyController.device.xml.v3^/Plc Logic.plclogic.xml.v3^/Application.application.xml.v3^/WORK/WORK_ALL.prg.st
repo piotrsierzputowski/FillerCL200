@@ -90,19 +90,19 @@ END_IF
 CASE distep_Work_ALL OF
 
 (* ###################################### *)
-0:
+0: // Idle: wait machine active, initialised and filler ready, go to 10
 IF (machine.state.active OR machine.state.transparentMode) AND machine.state.initializationStatus AND machine.safetyStatus.fillerRDY THEN
 	machine.center.fastStop ();
 	distep_Work_ALL:= 10;
 END_IF
 
 (* ###################################### *)
-10:
+10: // Pass-through, go to 100
 distep_Work_ALL:= 100;
 
 (* ######################################################################################### *)
 (* ###################################### *)
-100:
+100: // Filler on: start buffer tank and dosing module, 200; else 1000
 (* Check filler is on ? *)
 IF xMBPar_FillerON  THEN
 	IF xMBPar_DosingON AND xMB_ExtPump_ON THEN 
@@ -119,13 +119,13 @@ END_IF
 (* ######################################################################################### *)
 (* ######################################################################################### *)
 (* ###################################### *)
-200:
+200: // Pass-through, go to 400
 distep_Work_ALL:= 400;
 
 (* ######################################################################################### *)
 (* ######################################################################################### *)
 (* ###################################### *)
-400:
+400: // Production: open input valve; stop->500, not ready/E-stop->2000
 IF machine.state.transparentMode THEN
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;	
@@ -147,7 +147,7 @@ END_IF
 (* ######################################################################################### *)
 (* ######################################################################################### *)
 (* ###################################### *)
-500:
+500: // Reset finish-cycle timer, set finish time, go to 510
 TON_FinishCycle (IN:=FALSE , PT:=  , Q=> , ET=> );
 IF (NOT TON_FinishCycle.Q) THEN
 	timFinishCycle:= T#1S + timMaxTimeNozzleCycle;
@@ -155,7 +155,7 @@ IF (NOT TON_FinishCycle.Q) THEN
 END_IF
 
 (* ###################################### *)
-510:
+510: // Stopping: wait cycle end, nozzles at wait pos or timeout, then 520
 (* Stopping *)
 TON_FinishCycle (IN:=TRUE , PT:= timFinishCycle , Q=> , ET=> g_TIME_ActEndCycle );
 
@@ -180,11 +180,11 @@ ELSIF (NOT machine.safetyStatus.estopComplete) THEN
 END_IF
 
 (* ################################################ *)
-520:
+520: // Pass-through, go to 530
 distep_Work_ALL:= 530;
 
 (* ################################################ *)
-530:
+530: // Reset end-of-dosing timers, go to 540
 TON_WaitForEndDosingCycle (IN:=FALSE , PT:= , Q=> , ET=> );
 TON_WaitForCycleEnd	 (IN:=FALSE , PT:= , Q=> , ET=> );
 
@@ -193,7 +193,7 @@ IF (NOT TON_WaitForEndDosingCycle.Q) THEN
 END_IF
 
 (* ################################################ *)
-540:
+540: // Wait 1 s for dosing cycle end, then 600; not ready/alarm -> 2000
 IF machine.state.transparentMode THEN
 	machine.state.startDosing:= FALSE;	
 	machine.state.runningDosing:= FALSE;	
@@ -220,7 +220,7 @@ END_IF
 
 
 (* ################################################ *)
-600:
+600: // Stop flex outputs, buffer tank and dosing module, go to 610
 TON_WaitForEndDosingCycle (IN:=FALSE , PT:= , Q=> , ET=> );
 xOut_FlexStart:= FALSE;
 xOut_FlexFastStart:= FALSE;
@@ -234,7 +234,7 @@ g_b_Flag_FAULT_Occured:= FALSE;
 distep_Work_ALL:= 610;
 
 (* ################################################ *)
-610:
+610: // Clear stopping and active flags, return to 0
 machine.state.stoping:= FALSE;
 machine.state.active:= FALSE;
 distep_Work_ALL:= 0;
@@ -245,7 +245,7 @@ distep_Work_ALL:= 0;
 (* ######################################################################################################## *)
 (* ################################################ *)
 (* Run without filling *)
-1000:
+1000: // Run without filling: set flex start and work outputs, go to 1010
 xOut_FlexStart:= TRUE;
 xOut_FlexFastStart:= FALSE;
 xOut_Work:= TRUE;
@@ -253,7 +253,7 @@ xOut_Work:= TRUE;
 distep_Work_ALL:= 1010;
 
 (* ################################################ *)
-1010:
+1010: // Wait for stop -> 600; not ready, E-stop or alarm -> 2000
 IF machine.state.stoping OR ((NOT machine.state.active) AND (NOT machine.state.transparentMode)) THEN
 		xOut_FlexStart:= FALSE;
 		xOut_FlexFastStart:= FALSE;
@@ -273,7 +273,7 @@ END_IF
 (* ##################################################################################### *)
 
 (* ################################################ *)
-2000:
+2000: // Error: stop buffer tank and dosing module, run error/reset, 2010
 machine.TankBuffer.drive.stop ();
 
 fillerMachine.dosingModule.drive.stop ();
@@ -284,11 +284,11 @@ WORK_RST_FIRST();
 distep_Work_ALL:= 2010;
 
 (* ################################################ *)
-2010:
+2010: // Pass-through, go to 2020
 distep_Work_ALL:= 2020;
 
 (* ################################################ *)
-2020:
+2020: // Wait for global alarm cleared, then return to 0
 IF (NOT machine.state.globalAlarm) THEN
 	distep_Work_ALL:= 0;
 END_IF
@@ -297,7 +297,7 @@ END_IF
 (* ##################################################################################### *)
 
 (* ################################################ *)
-2500:
+2500: // Nozzle axis error: stop tank and dosing, set error, go to 2510
 machine.TankBuffer.drive.stop ();
 fillerMachine.dosingModule.drive.stop ();
 
@@ -309,12 +309,12 @@ distep_Work_ALL:= 2510;
 
 
 (* ################################################ *)
-2510:
+2510: // Run work error handling, go to 2520
 WORK_ERR();
 distep_Work_ALL:= 2520;
 
 (* ################################################ *)
-2520:
+2520: // Wait for fault cleared, then return to 0
 IF (NOT xMBErr_FAULT) THEN
 	distep_Work_ALL:= 0;
 END_IF
@@ -324,7 +324,7 @@ END_IF
 (* ##################################################################################### *)
 
 (* ################################################ *)
-3000:
+3000: // Stop tank and dosing module, run error; return to 0 when no alarm
 machine.TankBuffer.drive.stop ();
 
 fillerMachine.dosingModule.drive.stop ();
