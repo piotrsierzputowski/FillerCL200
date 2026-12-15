@@ -1,7 +1,7 @@
 __METADATA__
 {
   "v3Meta": {
-    "objectGuid": "59b74568-f191-47a7-88be-1636bad339c3",
+    "objectGuid": "9ecfa54d-30a2-48bb-9181-ad74a6128f8c",
     "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
     "embeddedObjectTypeGuids": [
       "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
@@ -11,13 +11,11 @@ __METADATA__
   }
 }
 __DECLARATION__
-TYPE ATV_STERING :
+TYPE PACKAGE_DATA :
 STRUCT
-	enable		: BOOL;
-	dir			: BOOL;
-	can_check	: BOOL;
-	slow_mode	: BOOL;
-	clear_mode	: BOOL;
-	manual      : BOOL;
+	xPackage	: BOOL;
+	xFilled		: BOOL;
+	xCapped		: BOOL;
+	xPax		: BOOL;
 END_STRUCT
 END_TYPE

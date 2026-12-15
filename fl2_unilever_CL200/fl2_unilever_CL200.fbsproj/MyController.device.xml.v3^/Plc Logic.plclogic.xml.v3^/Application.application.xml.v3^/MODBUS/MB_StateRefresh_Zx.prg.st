@@ -46,7 +46,7 @@ Refr_501(
 	B04:= xMB_STOP_Zx, 
 	B05:= xMB_PWR_Zx, 
 	B06:= xMB_Ovr_Z12_PAX, 
-	B07:= xMB_Ovr_Z12_OPAK, 
+	B07:= xMB_Ovr_Z12_PACK, 
 	B08:= xMB_Wait_Z12, 
 	B09:= xMB_Wait_Z34, 
 	B10:= xMB_Que_Pack_Z12, 

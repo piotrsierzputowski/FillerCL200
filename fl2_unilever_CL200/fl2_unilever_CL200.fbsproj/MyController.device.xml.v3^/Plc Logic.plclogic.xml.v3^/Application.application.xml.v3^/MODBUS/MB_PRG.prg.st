@@ -58,7 +58,7 @@ xMB_RUN_Zx:= machine.state.active;
 xMB_AIR_ON:= TRUE;
 xMB_FLEX_ON:= TRUE;
 
-xMB_STAT_PRZERWA_PAX:= TRUE;
+xMB_STAT_BREAK_PAX:= TRUE;
 
 xMB_STOP:= machine.state.stoping;
 xMB_STOP_Zx:= xMB_STOP;

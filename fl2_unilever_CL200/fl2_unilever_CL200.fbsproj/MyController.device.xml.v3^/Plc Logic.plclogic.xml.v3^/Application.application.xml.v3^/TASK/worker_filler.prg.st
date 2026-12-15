@@ -248,7 +248,7 @@ fillerMachine.fillerModule.param.flowmetersON						:= TRUE;
 fillerMachine.fillerModule.param.nozzlesCount						:= WORD_TO_INT (wMB_NozzleCount);
 
 fillerMachine.fillerModule.param.delayCentrDown					:= 0.0;
-fillerMachine.fillerModule.param.delayNozzlesDown					:= WORD_TO_REAL (wMB_Op_WYL_CENTR)/ 10;
+fillerMachine.fillerModule.param.delayNozzlesDown					:= WORD_TO_REAL (wMB_Delay_NOZZLE_CENTR)/ 10;
 fillerMachine.fillerModule.param.delayNozzlesUpAfterFirstDose		:= WORD_TO_REAL (wMB_DelayNozzleLiftBeforeCycle)/ 100;
 fillerMachine.fillerModule.param.delayNozzlesUpAfterDosin			:= WORD_TO_REAL (wMB_DelayNozzleLift)/ 100;
 
@@ -271,7 +271,7 @@ fillerMachine.fillerModule.drive (
 	extError:= machine.state.globalAlarm,	
 	cycleEnd:= machine.state.stoping,
 	trayInSensor:= xIn_TrayInSens,
-	barierSensor:= xNozzleBarierOK,
+	barrierSensor:= xNozzleBarrierOK,
 	centerCloseSens:= xIn_CentrCloseSensor,
 	initStatus:= machine.state.initializationStatus,
 	testCycle:= xMB_FillerTestCycleRunning,
@@ -301,7 +301,7 @@ IF fillerMachine.fillerModule.state.error THEN
 	IF fillerMachine.fillerModule.state.err_AxisNozzle THEN
 		xMBErr_NozzleAxis:= TRUE;
 	END_IF
-	IF fillerMachine.fillerModule.state.err_Barier THEN
+	IF fillerMachine.fillerModule.state.err_Barrier THEN
 		IF (NOT xIn_NozzlePresent[1]) THEN xMBErr_Nozzle01_Extended:= TRUE;	END_IF
 		IF (NOT xIn_NozzlePresent[2]) THEN xMBErr_Nozzle02_Extended:= TRUE;	END_IF
 		IF (NOT xIn_NozzlePresent[3]) THEN xMBErr_Nozzle03_Extended:= TRUE;	END_IF
@@ -334,7 +334,7 @@ IF fillerMachine.fillerModule.state.error THEN
 		IF (NOT xIn_NozzlePresent[30]) THEN xMBErr_Nozzle30_Extended:= TRUE;	END_IF
 		IF (NOT xIn_NozzlePresent[31]) THEN xMBErr_Nozzle31_Extended:= TRUE;	END_IF
 		IF (NOT xIn_NozzlePresent[32]) THEN xMBErr_Nozzle32_Extended:= TRUE;	END_IF
-		IF xNozzleBarierOK THEN
+		IF xNozzleBarrierOK THEN
 			xMBErr_LightCurtain:= TRUE;	
 		END_IF
 	END_IF

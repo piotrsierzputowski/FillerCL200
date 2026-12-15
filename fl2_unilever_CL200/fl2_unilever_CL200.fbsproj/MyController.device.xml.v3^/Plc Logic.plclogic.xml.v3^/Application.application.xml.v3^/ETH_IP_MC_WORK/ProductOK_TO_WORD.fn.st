@@ -12,7 +12,7 @@ __METADATA__
   }
 }
 __DECLARATION__
-FUNCTION ProduktOK_TO_WORD : WORD
+FUNCTION ProductOK_TO_WORD : WORD
 VAR_INPUT
 	P1 : EN_ProductOk;
 	P2 : EN_ProductOk;
@@ -140,4 +140,4 @@ ELSE
 	p1Temp.15:= FALSE;
 END_IF
 
-ProduktOK_TO_WORD:= p1Temp;
+ProductOK_TO_WORD:= p1Temp;

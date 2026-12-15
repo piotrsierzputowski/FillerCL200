@@ -62,7 +62,7 @@ xIn_NozzlePresent[32]:= FL_BeamIn5.8 OR (NOT machine.config.festoEn);
 
 
 (* ############################################################################################################## *)
-xIn_NozzleBarier:= 	(xIn_NozzlePresent[1] AND
+xIn_NozzleBarrier:= 	(xIn_NozzlePresent[1] AND
 					xIn_NozzlePresent[2] AND
 					xIn_NozzlePresent[3] AND
 					xIn_NozzlePresent[4] AND
@@ -93,7 +93,7 @@ xIn_NozzleBarier:= 	(xIn_NozzlePresent[1] AND
 					xIn_NozzlePresent[29] AND
 					xIn_NozzlePresent[30] AND
 					xIn_NozzlePresent[31] AND
-					xIn_NozzlePresent[32]) OR (NOT machine.config.nozzleBarierEn);
+					xIn_NozzlePresent[32]) OR (NOT machine.config.nozzleBarrierEn);
 					
 (* ############################################################################################################## *)					
 xIn_A_MainInletValveClose					:= FL_Valves.4 OR (NOT machine.config.festoEn);			

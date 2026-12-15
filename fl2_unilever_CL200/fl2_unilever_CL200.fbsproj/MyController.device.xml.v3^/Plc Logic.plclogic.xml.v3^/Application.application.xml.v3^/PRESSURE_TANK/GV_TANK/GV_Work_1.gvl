@@ -14,9 +14,9 @@ __DECLARATION__
 VAR_GLOBAL
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xAdjValvePressureControlBuffertank_SteringEN		: BOOL;
-xAdjValvePressureControlBuffertank_SteringViaHMI	: BOOL;
-xAdjValvePressureControlBuffertank_SteringViaPLC	: BOOL;
+xAdjValvePressureControlBuffertank_ControlEN		: BOOL;
+xAdjValvePressureControlBuffertank_ControlViaHMI	: BOOL;
+xAdjValvePressureControlBuffertank_ControlViaPLC	: BOOL;
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -70,7 +70,7 @@ iMax_AdjValvePressureControlBuffertank				: INT;
 iMin_AdjValvePressureControlBuffertank				: INT;
 iOffset_AdjValvePressureControlBuffertank			: INT;
 i50_AdjValvePressureControlBuffertank				: INT;
-iSetPointProcent_AdjValvePressureControlBuffertank	: INT;
+iSetPointPercent_AdjValvePressureControlBuffertank	: INT;
 rSetPoint_AdjValvePressureControlBuffertank			: REAL;
 rSetPointPLC_AdjValvePressureControlBuffertank		: REAL:= 0;
 iSetPintHMI_AdjValvePressureControlBuffertank		: INT;

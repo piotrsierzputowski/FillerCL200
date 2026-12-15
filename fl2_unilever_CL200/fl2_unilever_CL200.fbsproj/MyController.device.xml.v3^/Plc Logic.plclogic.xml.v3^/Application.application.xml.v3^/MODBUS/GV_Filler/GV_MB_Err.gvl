@@ -49,7 +49,7 @@ VAR_GLOBAL
 	xMBErr_NoLiquid					(*AT %MX3.9*) : BOOL;		(* Aktywny czujnik sucho biegu w czasie pracy - brak plynu *)
 	xMBErr_DosingCycle						(*AT  %MX3.10*) : BOOL;		(* Error  cyklu dozowania *)		(* @@@ !!!! *)
 	xMBErr_PaxApproachSensor				: BOOL;
-	xMBErr_RozlaniePlynu					(*AT  %MX3.11*) : BOOL;		(* Rozlanie plynu  - zagrozenie wybuchem *)
+	xMBErr_LiquidSpill					(*AT  %MX3.11*) : BOOL;		(* Rozlanie plynu  - zagrozenie wybuchem *)
 	xMBErr_CentrLightCurtain					(*AT  %MX3.12*) : BOOL;
 	xMBErr_MainAirValveFault				: BOOL;
 	xMBErr_TankFL1AirValveFault				: BOOL;

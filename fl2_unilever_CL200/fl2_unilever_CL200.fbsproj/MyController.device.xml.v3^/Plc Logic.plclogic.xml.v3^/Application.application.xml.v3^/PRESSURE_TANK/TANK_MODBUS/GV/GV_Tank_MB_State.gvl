@@ -123,8 +123,8 @@ xMB_DrainValveBuffertank_O						: BOOL;
 xMB_SafetyValveCleaning_O						: BOOL;
 xMB_RinsewaterPressureControlBuffertank_O		: BOOL;
 xMB_PressureReliefValvePump_O					: BOOL;
-xMB_SanitationSproeibol_O						: BOOL;
-xMB_ProduktPumpMinor_O							: BOOL;
+xMB_SanitationSprayball_O						: BOOL;
+xMB_ProductPumpMinor_O							: BOOL;
 
 
 (* ######################################################################################### *)
@@ -134,8 +134,8 @@ xMB_DrainValveBuffertank_C						: BOOL;
 xMB_SafetyValveCleaning_C						: BOOL;
 xMB_RinsewaterPressureControlBuffertank_C		: BOOL;
 xMB_PressureReliefValvePump_C					: BOOL;
-xMB_SanitationSproeibol_C						: BOOL;
-xMB_ProduktPumpMinor_C							: BOOL;
+xMB_SanitationSprayball_C						: BOOL;
+xMB_ProductPumpMinor_C							: BOOL;
 
 
 

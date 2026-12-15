@@ -246,8 +246,8 @@ END_IF;
 
 
 (* ###################################################################################################################### *)
-xMBRun_RYN:= wMBRun_Manual.11;
-xMBStop_RYN:= wMBStop_Manual.11;
+xMBRun_DRIP_TRAY:= wMBRun_Manual.11;
+xMBStop_DRIP_TRAY:= wMBStop_Manual.11;
 (* ###################################### *)
 (* Rynienka  - nalewarka *)
 (* Sprawdzenie pozycji  wylewek *)
@@ -256,44 +256,44 @@ IF (wMB_NozzleMinPos_Temp < 0) THEN
 	wMB_NozzleMinPos_Temp:= 0;
 END_IF
 
-IF (g_W_Act_Pos_WYL<= wMB_NozzleMinPos_Temp) OR xMBPar_NozzleMode THEN
+IF (g_W_Act_Pos_NOZZLE<= wMB_NozzleMinPos_Temp) OR xMBPar_NozzleMode THEN
 	g_b_DripTrayMove_EN:= TRUE;
 ELSE
 	g_b_DripTrayMove_EN:= FALSE;
 END_IF
 IF (g_b_DripTrayMove_EN) THEN
-	IF  g_b_Flag_EN_MAN_WORKS AND xMBRun_RYN THEN
+	IF  g_b_Flag_EN_MAN_WORKS AND xMBRun_DRIP_TRAY THEN
 		xMB_Ryn:= TRUE;
-		xMBRun_RYN:= FALSE;
+		xMBRun_DRIP_TRAY:= FALSE;
 		machine.tray.fastStart ();
 		wMBRun_Manual.11 := FALSE;
 	END_IF;
-	IF ( g_b_Flag_EN1_MAN_WORKS AND xMBStop_RYN) THEN
+	IF ( g_b_Flag_EN1_MAN_WORKS AND xMBStop_DRIP_TRAY) THEN
 		xMB_Ryn:=FALSE;
-		xMBStop_RYN:= FALSE;
+		xMBStop_DRIP_TRAY:= FALSE;
 		machine.tray.fastStop();
 		wMBStop_Manual.11 := FALSE;
 	END_IF;
 ELSIF (NOT g_b_DripTrayMove_EN) THEN
-	IF  g_b_Flag_EN_MAN_WORKS AND xMBRun_RYN THEN
-		xMBRun_RYN:= FALSE;
+	IF  g_b_Flag_EN_MAN_WORKS AND xMBRun_DRIP_TRAY THEN
+		xMBRun_DRIP_TRAY:= FALSE;
 		xMB_NozzleColision:= TRUE;
 		wMBRun_Manual.11 := FALSE;
 	END_IF;
-	IF xMBStop_RYN THEN
-		xMBStop_RYN:= FALSE;
-		xMBRun_RYN:= FALSE;
+	IF xMBStop_DRIP_TRAY THEN
+		xMBStop_DRIP_TRAY:= FALSE;
+		xMBRun_DRIP_TRAY:= FALSE;
 		xMB_NozzleColision:= FALSE;
 		wMBStop_Manual.11 := FALSE;
 	END_IF
 ELSE
-	IF xMBRun_RYN THEN
-		xMBRun_RYN:= FALSE;
+	IF xMBRun_DRIP_TRAY THEN
+		xMBRun_DRIP_TRAY:= FALSE;
 		wMBRun_Manual.11 := FALSE;
 	END_IF
-	IF xMBStop_RYN THEN
-		xMBStop_RYN:= FALSE;
-		xMBRun_RYN:= FALSE;
+	IF xMBStop_DRIP_TRAY THEN
+		xMBStop_DRIP_TRAY:= FALSE;
+		xMBRun_DRIP_TRAY:= FALSE;
 		wMBRun_Manual.11 := FALSE;
 		wMBStop_Manual.11 := FALSE;
 	END_IF
@@ -314,8 +314,8 @@ IF  g_b_Flag_EN_MAN_WORKS AND xMBRun_CENTR_GD_EN  THEN
 	(* Zablokowanie ruchu recznego wylewek *)
 	g_b_Flag_NOZZLE_GD_EN:= FALSE;
 	xMB_Nozzle_GD_EN:= FALSE;
-	xMBRun_WYL_GD_EN:= FALSE;
-	xMBStop_WYL_GD_EN:= FALSE;
+	xMBRun_NOZZLE_GD_EN:= FALSE;
+	xMBStop_NOZZLE_GD_EN:= FALSE;
 
 	(* Zablokowanie ruchu na pozycje *)
 	CLR_MAN_GO_POS();
@@ -331,7 +331,7 @@ IF  g_b_Flag_EN_MAN_WORKS AND xMBStop_CENTR_GD_EN THEN
 END_IF
 
 
-IF xOut_CentrEN AND xOut_CentrDIR AND (NOT xNozzleBarierOK)  AND (NOT xMBErr_LightCurtain) THEN
+IF xOut_CentrEN AND xOut_CentrDIR AND (NOT xNozzleBarrierOK)  AND (NOT xMBErr_LightCurtain) THEN
 	g_b_Flag_CENTR_EN:= FALSE;
 	xMB_Centr_GD_EN:=FALSE;
 	xMBStop_CENTR_GD_EN:= FALSE;
@@ -371,7 +371,7 @@ IF xOut_CentrEN AND xOut_CentrDIR AND (NOT xNozzleBarierOK)  AND (NOT xMBErr_Lig
 	IF (NOT xIn_NozzlePresent[30]) THEN xMBErr_Nozzle30_Extended:= TRUE;	END_IF
 	IF (NOT xIn_NozzlePresent[31]) THEN xMBErr_Nozzle31_Extended:= TRUE;	END_IF
 	IF (NOT xIn_NozzlePresent[32]) THEN xMBErr_Nozzle32_Extended:= TRUE;	END_IF
-	IF xNozzleBarierOK THEN
+	IF xNozzleBarrierOK THEN
 		xMBErr_LightCurtain:= TRUE;	
 	END_IF
 END_IF

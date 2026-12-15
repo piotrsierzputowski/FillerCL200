@@ -95,7 +95,7 @@ machine.config.axisP1Home				:= TRUE;
 (* ############################################################################################################## *)
 machine.config.airCheckEn				:= TRUE;
 machine.config.trayCheckEn				:= TRUE;
-machine.config.nozzleBarierEn			:= TRUE;
+machine.config.nozzleBarrierEn			:= TRUE;
 
 (* ############################################################################################################## *)
 machine.config.paxChangerEn				:= FALSE;

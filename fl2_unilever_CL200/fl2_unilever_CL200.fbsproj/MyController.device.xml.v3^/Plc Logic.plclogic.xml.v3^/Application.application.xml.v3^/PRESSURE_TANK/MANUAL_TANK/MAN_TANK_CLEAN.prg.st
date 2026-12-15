@@ -61,8 +61,8 @@ END_IF
 
 (* ###################################### *)
 20:
-xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
-xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
+xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
+xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
 rSetPointPLC_AdjValvePressureControlBuffertank:= INT_TO_REAL (iMax_AdjValvePressureControlBuffertank);
 IF (wPressureMeasureBuffertank_Bar < 10) THEN
 	rSetPointPLC_AdjValvePressureControlBuffertank:= 0;

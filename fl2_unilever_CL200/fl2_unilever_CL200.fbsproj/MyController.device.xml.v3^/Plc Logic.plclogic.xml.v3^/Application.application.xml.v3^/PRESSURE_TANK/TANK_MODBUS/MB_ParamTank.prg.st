@@ -49,14 +49,14 @@ iMin_AdjValvePressureControlBuffertank:= 0;
 iOffset_AdjValvePressureControlBuffertank:= 7500;
 i50_AdjValvePressureControlBuffertank:= 32767;
 IF (wMB_AdjValvePressureControlBuffertank > 100) THEN
-	iSetPointProcent_AdjValvePressureControlBuffertank:= WORD_TO_INT (100);
+	iSetPointPercent_AdjValvePressureControlBuffertank:= WORD_TO_INT (100);
 ELSE
-	iSetPointProcent_AdjValvePressureControlBuffertank:= WORD_TO_INT (wMB_AdjValvePressureControlBuffertank);
+	iSetPointPercent_AdjValvePressureControlBuffertank:= WORD_TO_INT (wMB_AdjValvePressureControlBuffertank);
 END_IF 
 
 rSetPoint_AdjValvePressureControlBuffertank:= 
 	(((iMax_AdjValvePressureControlBuffertank - iMin_AdjValvePressureControlBuffertank) * 
-		iSetPointProcent_AdjValvePressureControlBuffertank) / 100 )+ iMin_AdjValvePressureControlBuffertank;
+		iSetPointPercent_AdjValvePressureControlBuffertank) / 100 )+ iMin_AdjValvePressureControlBuffertank;
 (* HMI *)
 iSetPintHMI_AdjValvePressureControlBuffertank:= REAL_TO_INT (rSetPoint_AdjValvePressureControlBuffertank);
 (* PLC *)

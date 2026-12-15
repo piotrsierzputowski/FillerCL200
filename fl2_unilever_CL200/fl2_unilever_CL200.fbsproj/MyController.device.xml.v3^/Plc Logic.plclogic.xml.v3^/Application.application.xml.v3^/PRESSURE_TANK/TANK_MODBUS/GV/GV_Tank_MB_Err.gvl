@@ -22,7 +22,7 @@ xTank_MBErr_TempOvr							: BOOL;		(* Przekroczona temperatura w zbiorniku *)
 xTank_MBErr_HeatingTime						: BOOL;		(* Przekroczony czas grzania *)
 xTank_MBErr_CycleTime						: BOOL;	
 xTank_MBErr_TankFull					: BOOL;
-xTank_MBErr_PressureNoStering				: BOOL;
+xTank_MBErr_PressureNoControl				: BOOL;
 xTank_MBErr_TimeOut_AirpressurePump			: BOOL;
 xTank_MBErr_LeakDetectioMinorPumpAL25MG06	: BOOL;
 xTank_MBErr_Mixing_Failure_BMS_AL25MG01		: BOOL;

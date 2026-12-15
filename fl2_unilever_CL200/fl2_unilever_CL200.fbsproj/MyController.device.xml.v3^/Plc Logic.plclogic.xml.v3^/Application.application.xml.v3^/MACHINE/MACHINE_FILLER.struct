@@ -34,7 +34,7 @@ STRUCT
 	fillerModule				: FILLER;	
 
 	// #############################################################	
-	fillingPlate				: ARRAY[1..32] OF OPAK;
+	fillingPlate				: ARRAY[1..32] OF PACKAGE_DATA;
 		
 	// #############################################################
 END_STRUCT

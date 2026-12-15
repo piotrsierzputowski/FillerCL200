@@ -118,7 +118,7 @@ ETH_FLToPDP.keyStop									:= xIn_KeyStop;
 ETH_FLToPDP.recepNr									:= 1;
 
 ETH_FL2ToFL1_UserCounter	:= userCounter;
-ETH_FL2ToFL1_wFillerPerformance := g_W_Wydajnosc_ALL;
+ETH_FL2ToFL1_wFillerPerformance := g_W_Performance_ALL;
 
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)

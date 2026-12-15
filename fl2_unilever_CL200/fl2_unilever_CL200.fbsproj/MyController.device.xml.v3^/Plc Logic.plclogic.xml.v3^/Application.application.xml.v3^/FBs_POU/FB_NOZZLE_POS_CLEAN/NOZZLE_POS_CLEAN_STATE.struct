@@ -24,7 +24,7 @@ STRUCT
 	err_AxisP1		: BOOL;
 	err_AxisNozzle	: BOOL;
 	err_Tray		: BOOL;
-	err_Barier		: BOOL;
+	err_Barrier		: BOOL;
 	
 	actVelC			: REAL;
 	actPosNozzle	: REAL;

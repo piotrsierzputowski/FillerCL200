@@ -204,8 +204,8 @@ xMB_TankPressure_OFF:= FALSE;
 xMB_OilFlush:= FALSE;
 machine.sealingCleanValve.fastStop ();
 	
-xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
-xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
+xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
+xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
 rSetPointPLC_AdjValvePressureControlBuffertank:= INT_TO_REAL (iMin_AdjValvePressureControlBuffertank);
 
 machine.nozzlePosCleaning.drive.stop();

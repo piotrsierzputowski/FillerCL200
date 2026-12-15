@@ -27,10 +27,10 @@ VAR_OUTPUT
 	state			: TANK_STATE;	
 END_VAR
 VAR
-	utilTankUpSensor	: FB_SENS_FILTR;
-	utilTankDownSensor	: FB_SENS_FILTR;
-	utilTankOvrSensor	: FB_SENS_FILTR;	
-	utilTankLowSensor	: FB_SENS_FILTR;
+	utilTankUpSensor	: FB_SENS_FILTER;
+	utilTankDownSensor	: FB_SENS_FILTER;
+	utilTankOvrSensor	: FB_SENS_FILTER;	
+	utilTankLowSensor	: FB_SENS_FILTER;
 	
 	xTankRunPause	: BOOL;
 	xTankRunAuto	: BOOL;
@@ -49,7 +49,7 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
-sensor_filtr ();
+sensor_filter ();
 
 manWork ();
 autoWork ();

@@ -34,7 +34,7 @@ Refr_03(
 	B03:= xTank_MBErr_HeatingTime, 
 	B04:= xTank_MBErr_CycleTime, 
 	B05:= xTank_MBErr_TankFull, 
-	B06:= xTank_MBErr_PressureNoStering, 
+	B06:= xTank_MBErr_PressureNoControl, 
 	B07:= xTank_MBErr_TimeOut_AirpressurePump, 
 	B08:= xTank_MBErr_LeakDetectioMinorPumpAL25MG06, 
 	B09:= xTank_MBErr_Mixing_Failure_BMS_AL25MG01, 

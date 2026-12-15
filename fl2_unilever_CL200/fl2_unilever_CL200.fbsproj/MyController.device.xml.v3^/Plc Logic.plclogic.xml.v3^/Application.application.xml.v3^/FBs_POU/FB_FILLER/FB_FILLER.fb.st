@@ -19,7 +19,7 @@ VAR_INPUT
 	extError					: BOOL;	
 	cycleEnd					: BOOL;
 	trayInSensor				: BOOL;
-	barierSensor				: BOOL;
+	barrierSensor				: BOOL;
 	centerCloseSens				: BOOL;
 	initStatus					: BOOL;
 	testCycle					: BOOL;
@@ -218,10 +218,10 @@ END_IF
 
 (* ################################################# *)
 E_FillerStep.CHECK_BARRIER_DOWN:
-IF barierSensor THEN
+IF barrierSensor THEN
 	distep_FB_Filler:= E_FillerStep.CENTR_CLOSE;
 ELSE 
-	state.err_Barier:= TRUE;	
+	state.err_Barrier:= TRUE;	
 END_IF
 
 
@@ -305,7 +305,7 @@ E_FillerStep.NOZZLES_MOVE_DOWN:
 movePos_Nozzle.param.target:= param.NozzlesPos_StartDosing;
 movePos_Nozzle.param.speed:=  param.NozzlesDownSpeed;
 machine.tray.fastStop();
-IF (tray.state.inOK OR trayInSensor) AND barierSensor THEN
+IF (tray.state.inOK OR trayInSensor) AND barrierSensor THEN
 	movePos_Nozzle.drive.startMove ();
 	IF (NOT movePos_Nozzle.state.done) THEN
 		cycleCounter:= cycleCounter + 1;
@@ -315,8 +315,8 @@ IF (tray.state.inOK OR trayInSensor) AND barierSensor THEN
 ELSIF tray.state.inErr THEN
 	state.err_Tray:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
-ELSIF (NOT barierSensor) THEN
-	state.err_Barier:= TRUE;
+ELSIF (NOT barrierSensor) THEN
+	state.err_Barrier:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
 END_IF
 
@@ -334,9 +334,9 @@ ELSIF (NOT tray.state.inOK) AND (NOT trayInSensor) THEN
 	movePos_Nozzle.drive.stopMove ();
 	state.err_Tray:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
-ELSIF (NOT barierSensor) THEN
+ELSIF (NOT barrierSensor) THEN
 	movePos_Nozzle.drive.stopMove ();
-	state.err_Barier:= TRUE;
+	state.err_Barrier:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
 END_IF
 
@@ -411,9 +411,9 @@ ELSIF (NOT tray.state.inOK) AND (NOT trayInSensor) THEN
 	movePos_Nozzle.drive.stopMove ();
 	state.err_Tray:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
-ELSIF (NOT barierSensor) THEN
+ELSIF (NOT barrierSensor) THEN
 	movePos_Nozzle.drive.stopMove ();
-	state.err_Barier:= TRUE;
+	state.err_Barrier:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
 END_IF
 
@@ -449,9 +449,9 @@ ELSIF (NOT tray.state.inOK) AND (NOT trayInSensor) THEN
 	movePos_Nozzle.drive.stopMove ();
 	state.err_Tray:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
-ELSIF (NOT barierSensor) THEN
+ELSIF (NOT barrierSensor) THEN
 	movePos_Nozzle.drive.stopMove ();
-	state.err_Barier:= TRUE;
+	state.err_Barrier:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
 END_IF
 
@@ -474,9 +474,9 @@ ELSIF (NOT tray.state.inOK) AND (NOT trayInSensor) THEN
 	movePos_Nozzle.drive.stopMove ();
 	state.err_Tray:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
-ELSIF (NOT barierSensor) THEN
+ELSIF (NOT barrierSensor) THEN
 	movePos_Nozzle.drive.stopMove ();
-	state.err_Barier:= TRUE;
+	state.err_Barrier:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
 END_IF
 
@@ -521,8 +521,8 @@ IF (NOT movePos_Nozzle.state.done) THEN
 ELSIF (NOT 	tray.state.inOK) AND (NOT trayInSensor) THEN
 	state.err_Tray:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
-ELSIF (NOT barierSensor) THEN
-	state.err_Barier:= TRUE;
+ELSIF (NOT barrierSensor) THEN
+	state.err_Barrier:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
 END_IF
 
@@ -538,8 +538,8 @@ IF TON_DelayNozzlesUpAfterDosing.Q THEN
 ELSIF (NOT 	tray.state.inOK) AND (NOT trayInSensor) THEN
 	state.err_Tray:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
-ELSIF (NOT barierSensor) THEN
-	state.err_Barier:= TRUE;
+ELSIF (NOT barrierSensor) THEN
+	state.err_Barrier:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
 END_IF
 
@@ -557,9 +557,9 @@ ELSIF (NOT tray.state.inOK) AND (NOT trayInSensor) THEN
 	movePos_Nozzle.drive.stopMove ();
 	state.err_Tray:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
-ELSIF (NOT barierSensor) THEN
+ELSIF (NOT barrierSensor) THEN
 	movePos_Nozzle.drive.stopMove ();
-	state.err_Barier:= TRUE;
+	state.err_Barrier:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
 END_IF
 
@@ -582,13 +582,13 @@ END_IF
 
 (* ################################################# *)
 E_FillerStep.CHECK_TRAY_BARRIER_UP:
-IF (tray.state.inOK OR trayInSensor) AND barierSensor THEN
+IF (tray.state.inOK OR trayInSensor) AND barrierSensor THEN
 	distep_FB_Filler:= E_FillerStep.NOZZLES_FINAL_WAIT_POS;
 ELSIF (NOT 	tray.state.inOK) AND (NOT trayInSensor) THEN
 	state.err_Tray:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
-ELSIF (NOT barierSensor) THEN
-	state.err_Barier:= TRUE;
+ELSIF (NOT barrierSensor) THEN
+	state.err_Barrier:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
 END_IF
 
@@ -607,9 +607,9 @@ ELSIF (NOT tray.state.inOK) AND (NOT trayInSensor) THEN
 	movePos_Nozzle.drive.stopMove ();
 	state.err_Tray:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
-ELSIF (NOT barierSensor) THEN
+ELSIF (NOT barrierSensor) THEN
 	movePos_Nozzle.drive.stopMove ();
-	state.err_Barier:= TRUE;
+	state.err_Barrier:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
 END_IF
 
@@ -716,13 +716,13 @@ E_FillerStep.HOME_NOZZLES_MOVE:
 // zjazd wylewek
 movePos_Nozzle.param.target:= param.NozzlesPos_Wait;
 movePos_Nozzle.param.speed:=  param.NozzlesDownSpeed/2;
-IF barierSensor THEN
+IF barrierSensor THEN
 	movePos_Nozzle.drive.startMove ();
 	IF (NOT movePos_Nozzle.state.done) THEN
 		distep_FB_Filler:= E_FillerStep.HOME_NOZZLES_WAIT;
 	END_IF
 ELSE
-	state.err_Barier:= TRUE;
+	state.err_Barrier:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
 END_IF
 
@@ -736,9 +736,9 @@ ELSIF movePos_Nozzle.state.error THEN
 	movePos_Nozzle.drive.init ();
 	state.err_AxisNozzle:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
-ELSIF (NOT barierSensor) THEN
+ELSIF (NOT barrierSensor) THEN
 	movePos_Nozzle.drive.stopMove ();
-	state.err_Barier:= TRUE;
+	state.err_Barrier:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
 END_IF
 

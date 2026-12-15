@@ -12,7 +12,7 @@ __METADATA__
   }
 }
 __DECLARATION__
-FUNCTION WORD_TO_ProduktOK : EN_ProductOk
+FUNCTION WORD_TO_ProductOK : EN_ProductOk
 VAR_INPUT
 	in_data	: WORD;
 	pos		: WORD;	
@@ -25,97 +25,97 @@ END_VAR
 __IMPLEMENTATION__
 IF pos=0 THEN
 	IF  in_data.0 AND (NOT in_data.1) THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.OK;
+		WORD_TO_ProductOK:= EN_ProductOk.OK;
 	ELSIF (NOT in_data.0) AND in_data.1 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NOT_OK;
+		WORD_TO_ProductOK:= EN_ProductOk.NOT_OK;
 	ELSIF in_data.0 AND in_data.1 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	ELSE
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	END_IF	
 END_IF
 
 IF pos=1 THEN
 	IF  in_data.2 AND (NOT in_data.3) THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.OK;
+		WORD_TO_ProductOK:= EN_ProductOk.OK;
 	ELSIF (NOT in_data.2) AND in_data.3 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NOT_OK;
+		WORD_TO_ProductOK:= EN_ProductOk.NOT_OK;
 	ELSIF in_data.2 AND in_data.3 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	ELSE
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	END_IF	
 END_IF
 
 IF pos=2 THEN
 	IF  in_data.4 AND (NOT in_data.5) THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.OK;
+		WORD_TO_ProductOK:= EN_ProductOk.OK;
 	ELSIF (NOT in_data.4) AND in_data.5 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NOT_OK;
+		WORD_TO_ProductOK:= EN_ProductOk.NOT_OK;
 	ELSIF in_data.4 AND in_data.5 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	ELSE
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	END_IF	
 END_IF
 
 IF pos=3 THEN
 	IF  in_data.6 AND (NOT in_data.7) THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.OK;
+		WORD_TO_ProductOK:= EN_ProductOk.OK;
 	ELSIF (NOT in_data.6) AND in_data.7 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NOT_OK;
+		WORD_TO_ProductOK:= EN_ProductOk.NOT_OK;
 	ELSIF in_data.6 AND in_data.7 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	ELSE
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	END_IF	
 END_IF
 
 IF pos=4 THEN
 	IF  in_data.8 AND (NOT in_data.9) THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.OK;
+		WORD_TO_ProductOK:= EN_ProductOk.OK;
 	ELSIF (NOT in_data.8) AND in_data.9 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NOT_OK;
+		WORD_TO_ProductOK:= EN_ProductOk.NOT_OK;
 	ELSIF in_data.8 AND in_data.9 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	ELSE
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	END_IF	
 END_IF
 
 IF pos=5 THEN
 	IF  in_data.10 AND (NOT in_data.11) THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.OK;
+		WORD_TO_ProductOK:= EN_ProductOk.OK;
 	ELSIF (NOT in_data.10) AND in_data.11 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NOT_OK;
+		WORD_TO_ProductOK:= EN_ProductOk.NOT_OK;
 	ELSIF in_data.10 AND in_data.11 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	ELSE
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	END_IF	
 END_IF
 
 IF pos=6 THEN
 	IF  in_data.12 AND (NOT in_data.13) THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.OK;
+		WORD_TO_ProductOK:= EN_ProductOk.OK;
 	ELSIF (NOT in_data.12) AND in_data.13 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NOT_OK;
+		WORD_TO_ProductOK:= EN_ProductOk.NOT_OK;
 	ELSIF in_data.12 AND in_data.13 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	ELSE
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	END_IF	
 END_IF
 
 IF pos=7 THEN
 	IF  in_data.14 AND (NOT in_data.15) THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.OK;
+		WORD_TO_ProductOK:= EN_ProductOk.OK;
 	ELSIF (NOT in_data.14) AND in_data.15 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NOT_OK;
+		WORD_TO_ProductOK:= EN_ProductOk.NOT_OK;
 	ELSIF in_data.14 AND in_data.15 THEN
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	ELSE
-		WORD_TO_ProduktOK:= EN_ProductOk.NO_PRODUCT_MODE;
+		WORD_TO_ProductOK:= EN_ProductOk.NO_PRODUCT_MODE;
 	END_IF	
 END_IF
 

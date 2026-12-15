@@ -13,7 +13,7 @@ __METADATA__
 __DECLARATION__
 TYPE ATV :
 STRUCT
-	ster		: ATV_STERING;
+	driveCtrl		: ATV_CONTROL;
 	state 		: ATV_STATE;
 	param 		: ATV_PARAM;
 	drive		: FB_ATV320_DRIVE;

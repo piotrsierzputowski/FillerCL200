@@ -163,7 +163,7 @@ Refr_014(
 	B09:= FALSE, 
 	B10:= FALSE, 
 	B11:= xMB_DryRunBlockState, 
-	B12:= xMB_STAT_PRZERWA_PAX, 
+	B12:= xMB_STAT_BREAK_PAX, 
 	B13:= xMB_AutoFillerTest, 
 	B14:= xMB_FillerTestCycleRunning, 
 	B15:= FALSE, 
@@ -206,7 +206,7 @@ Refr_016(
 	B10:= xMB_DV5_TestCycle, 
 	B11:= xMB_DV6_TestCycle, 
 	B12:= xMB_CleanOnWork, 
-	B13:= xMB_Sanityzacja, 
+	B13:= xMB_Sanitation, 
 	B14:= FALSE, 
 	B15:= FALSE, 
 	W=> wMB_StateNozzleValves);

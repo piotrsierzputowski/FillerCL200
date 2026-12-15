@@ -33,7 +33,7 @@ fbWriteSDO_ITH(
 CASE distep_WriteIth OF
 
 0:
-IF i_stSter.enable AND q_stState.can_OK AND xWriteITH THEN
+IF i_stCtrl.enable AND q_stState.can_OK AND xWriteITH THEN
 	distep_WriteIth:= 10;
 END_IF
 

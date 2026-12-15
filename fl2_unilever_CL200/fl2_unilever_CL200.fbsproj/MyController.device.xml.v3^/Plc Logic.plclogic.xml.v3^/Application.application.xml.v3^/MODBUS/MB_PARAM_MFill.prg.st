@@ -17,8 +17,8 @@ VAR
 	g_REAL_TrnPackSpeed: REAL;
 
 	g_REAL_TRN_SPEED_m_s: REAL;
-	g_REAL_TIME_START_SEP_KONTR: REAL;
-	g_TIME_START_SEP_BEZ_CZ_WY: TIME;
+	g_REAL_TIME_START_CHECK_SEP: REAL;
+	g_TIME_START_SEP_NO_OUT_SENS: TIME;
 	g_REAL_ExitLength: REAL;
 	g_REAL_TrnPackSpeed_PackExit: REAL;
 	g_REAL_TrnPackSpeed_PackExit_m_s: REAL;
@@ -68,8 +68,8 @@ xMBPar_Suction_ON				:= wMBPar_Options3.1;
 xMBPar_CheckPackPAX				:= wMBPar_Options3.2;
 xMBPar_PumpCzPozMinMaxON		:= wMBPar_Options3.3;
 xMBPar_ExtDevice_Enable			:= wMBPar_Options3.4;
-xMBPar_PRZYGRZEWANIE_1_ON		:= wMBPar_Options3.8;
-xMBPar_ZGRZEWANIE_1_ON			:= wMBPar_Options3.9;
+xMBPar_PREHEAT_1_ON		:= wMBPar_Options3.8;
+xMBPar_SEALING_1_ON			:= wMBPar_Options3.9;
 xMBPar_DryRun_Err				:= wMBPar_Options3.10;
 xMBPar_DryRun_Separate		:= wMBPar_Options3.11;
 xMBPar_OvrStopCapper				:= wMBPar_Options3.13;
@@ -90,12 +90,12 @@ xMB_PlatineVerification_ON		:= wMBPar_Verification.4;
 
 (* ###################################################################### *)
 
-xMBPar_PRZYGRZEWANIE_2_ON		:= wMBPar_Sealing2.0;
-xMBPar_ZGRZEWANIE_2_ON			:= wMBPar_Sealing2.1;
+xMBPar_PREHEAT_2_ON		:= wMBPar_Sealing2.0;
+xMBPar_SEALING_2_ON			:= wMBPar_Sealing2.1;
 	
 (* ###################################################################### *)
-xMBPar_NAK_WIECZK_1_ON			:= wMBPar_Caps.0;
-xMBPar_WB_WIECZK_1_ON			:= wMBPar_Caps.1;
+xMBPar_LID_PLACE_1_ON			:= wMBPar_Caps.0;
+xMBPar_LID_INSERT_1_ON			:= wMBPar_Caps.1;
 
 (* ###################################################################### *)
 
@@ -107,7 +107,7 @@ rNozzle_PosMid1				:= WORD_TO_REAL (wMB_NozzleMiddlePos1);
 rNozzle_PosMid2				:= WORD_TO_REAL (wMB_NozzleMiddlePos2);
 rNozzle_PosMax					:= WORD_TO_REAL (wMB_NozzleMaxPos);
 rNozzle_PosStartDosing			:= WORD_TO_REAL (wMB_PosNozzleStartDosing);
-rNozzle_DelayCentr				:= WORD_TO_REAL (wMB_Op_WYL_CENTR_mm);
+rNozzle_DelayCentr				:= WORD_TO_REAL (wMB_Delay_NOZZLE_CENTR_mm);
 rNozzle_SpeedDown				:= WORD_TO_REAL (wMB_NozzleSpeed_Down);
 rNozzle_SpeedDosingMain1		:= WORD_TO_REAL (wMB_NozzleSpeedMainDose1);
 rNozzle_SpeedDosingMain2		:= WORD_TO_REAL (wMB_NozzleSpeedMainDose2);
@@ -157,14 +157,14 @@ g_REAL_TrnPackSpeed:= WORD_TO_REAL (wMB_TRN_Speed_SLOW );
 (* Wyliczenie czasu wysuniecia sepratora w zaleznosci od predkosci transportera *)
 g_REAL_TRN_SPEED_m_s:= g_REAL_TrnPackSpeed/60.0;
 IF (g_REAL_TRN_SPEED_m_s>0) THEN
-	g_REAL_TIME_START_SEP_KONTR:=  (WORD_TO_REAL(wMB_StartCheckSep)) / g_REAL_TRN_SPEED_m_s;
+	g_REAL_TIME_START_CHECK_SEP:=  (WORD_TO_REAL(wMB_StartCheckSep)) / g_REAL_TRN_SPEED_m_s;
 ELSE
-	g_REAL_TIME_START_SEP_KONTR:=  (WORD_TO_REAL(wMB_StartCheckSep)) / 1;
+	g_REAL_TIME_START_CHECK_SEP:=  (WORD_TO_REAL(wMB_StartCheckSep)) / 1;
 END_IF
-g_TIME_START_SEP_BEZ_CZ_WY:= REAL_TO_TIME (g_REAL_TIME_START_SEP_KONTR);
+g_TIME_START_SEP_NO_OUT_SENS:= REAL_TO_TIME (g_REAL_TIME_START_CHECK_SEP);
 
-IF (g_TIME_START_SEP_BEZ_CZ_WY > g_TIME_CheckSepOutTime) THEN
-	g_TIME_StartCheckSep:= g_TIME_START_SEP_BEZ_CZ_WY-g_TIME_CheckSepOutTime;
+IF (g_TIME_START_SEP_NO_OUT_SENS > g_TIME_CheckSepOutTime) THEN
+	g_TIME_StartCheckSep:= g_TIME_START_SEP_NO_OUT_SENS-g_TIME_CheckSepOutTime;
 ELSE
 	g_TIME_StartCheckSep:= T#0s;
 END_IF

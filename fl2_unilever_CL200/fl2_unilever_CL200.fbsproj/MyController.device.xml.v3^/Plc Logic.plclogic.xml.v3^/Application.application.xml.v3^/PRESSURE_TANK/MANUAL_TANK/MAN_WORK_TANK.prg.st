@@ -40,15 +40,15 @@ xTank_MBStop_MANUAL:= wMBStop_TankManual.0;
 xTank_MB_MANUAL:= machine.state.manualMode;
 IF xTank_Flag_MANUAL  THEN
 	IF (NOT xMB_NozzlesAutoClean) AND (NOT xMB_TankPressure_OFF) AND (NOT xMB_PressureTankAutoClean) AND (NOT xMB_EmptyingTankAutoClean) THEN
-		xAdjValvePressureControlBuffertank_SteringViaHMI:= TRUE;
-		xAdjValvePressureControlBuffertank_SteringViaPLC:= FALSE;
+		xAdjValvePressureControlBuffertank_ControlViaHMI:= TRUE;
+		xAdjValvePressureControlBuffertank_ControlViaPLC:= FALSE;
 	ELSIF xMB_AutoCleaning THEN
-		xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
-		xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
+		xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
+		xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
 	END_IF
 ELSE
-	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
-	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
+	xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
+	xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
 END_IF
 (*Ustawianie trybu MANUAL*)
 
@@ -56,8 +56,8 @@ IF xTank_MBRun_MANUAL THEN
 	xTank_MB_MANUAL:= TRUE;
 	xTank_Flag_MANUAL:= TRUE;
 	xTank_MBRun_MANUAL:= FALSE;
-	xAdjValvePressureControlBuffertank_SteringViaHMI:= TRUE;
-	xAdjValvePressureControlBuffertank_SteringViaPLC:= FALSE;
+	xAdjValvePressureControlBuffertank_ControlViaHMI:= TRUE;
+	xAdjValvePressureControlBuffertank_ControlViaPLC:= FALSE;
 	wMBRun_TankManual.0 := FALSE;
 END_IF;
 
@@ -67,8 +67,8 @@ IF xTank_MBStop_MANUAL THEN
 	xTank_MB_MANUAL:= FALSE;
 	xTank_Flag_MANUAL:= FALSE;
 	xTank_MBStop_MANUAL:= FALSE;
-	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
-	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
+	xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
+	xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
 	wMBStop_TankManual.0 := FALSE;
 END_IF;
 

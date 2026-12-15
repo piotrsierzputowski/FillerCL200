@@ -104,8 +104,8 @@ IF xMB_AutoCleaning THEN
 	xMB_TankAirpressureFeedingWaterpump_MaxTime:= FALSE;
 	xFlag_MaxTime_Pump_STOP:= FALSE;
 	xTank_Flag_MANUAL:= FALSE;
-	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
-	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
+	xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
+	xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
 	machine.vA_MainInletValve.faststop();
 
 

@@ -144,7 +144,7 @@ machine.utilSafety(
 	xOutResetEx=> xOut_SafetyExReset, 
 	xOutLedRst=> xOut_SafetyLED, 
 	xOutSafetyDown=> xOut_ExtEstop, 
-	xOutUnlock=> xOut_Rygiel,
+	xOutUnlock=> xOut_Latch,
 	xOutStopPulse=> xGlobalSTOP,
 	xOutStoping=> , 
 	xOutRstValve=> xOut_ResetSafetyValve);	

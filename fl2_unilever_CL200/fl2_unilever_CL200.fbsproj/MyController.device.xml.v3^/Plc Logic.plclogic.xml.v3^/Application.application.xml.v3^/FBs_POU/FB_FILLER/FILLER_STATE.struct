@@ -28,7 +28,7 @@ STRUCT
 	err_AxisNozzle	: BOOL;
 	err_CentrClose	: BOOL;
 	err_Tray		: BOOL;
-	err_Barier		: BOOL;
+	err_Barrier		: BOOL;
 	err_DosingModule: BOOL;
 	err_DosingCycle	: BOOL;
 	err_DryState	: BOOL;

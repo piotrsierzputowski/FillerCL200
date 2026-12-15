@@ -77,7 +77,7 @@ qwEthernetIP_QW5.15:=				fillerMachine.fillerModule.state.inCycle;
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-qwEthernetIP_QW7:=				ProduktOK_TO_WORD(
+qwEthernetIP_QW7:=				ProductOK_TO_WORD(
 											P1:= ETH_FLToMC_SDI_Out.ProductOk[1], 
 											P2:= ETH_FLToMC_SDI_Out.ProductOk[2], 
 											P3:= ETH_FLToMC_SDI_Out.ProductOk[3], 
@@ -87,7 +87,7 @@ qwEthernetIP_QW7:=				ProduktOK_TO_WORD(
 											P7:= ETH_FLToMC_SDI_Out.ProductOk[7], 
 											P8:= ETH_FLToMC_SDI_Out.ProductOk[8]);
 
-qwEthernetIP_QW8:=				ProduktOK_TO_WORD(
+qwEthernetIP_QW8:=				ProductOK_TO_WORD(
 											P1:= ETH_FLToMC_SDI_Out.ProductOk[9], 
 											P2:= ETH_FLToMC_SDI_Out.ProductOk[10], 
 											P3:= ETH_FLToMC_SDI_Out.ProductOk[11], 
@@ -97,7 +97,7 @@ qwEthernetIP_QW8:=				ProduktOK_TO_WORD(
 											P7:= ETH_FLToMC_SDI_Out.ProductOk[15], 
 											P8:= ETH_FLToMC_SDI_Out.ProductOk[16]);
 
-qwEthernetIP_QW9:=				ProduktOK_TO_WORD(
+qwEthernetIP_QW9:=				ProductOK_TO_WORD(
 											P1:= ETH_FLToMC_SDI_Out.ProductOk[17], 
 											P2:= ETH_FLToMC_SDI_Out.ProductOk[18], 
 											P3:= ETH_FLToMC_SDI_Out.ProductOk[19], 
@@ -107,7 +107,7 @@ qwEthernetIP_QW9:=				ProduktOK_TO_WORD(
 											P7:= ETH_FLToMC_SDI_Out.ProductOk[23], 
 											P8:= ETH_FLToMC_SDI_Out.ProductOk[24]);
 
-qwEthernetIP_QW10:=				ProduktOK_TO_WORD(
+qwEthernetIP_QW10:=				ProductOK_TO_WORD(
 											P1:= ETH_FLToMC_SDI_Out.ProductOk[25], 
 											P2:= ETH_FLToMC_SDI_Out.ProductOk[26], 
 											P3:= ETH_FLToMC_SDI_Out.ProductOk[27], 
