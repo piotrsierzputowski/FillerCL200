@@ -132,6 +132,11 @@ state.flowLatchWC := TRUE;
 FOR idxNozzle:= 1 TO param.numberOfNozzles DO
 	state.flowLatchWC := state.flowLatchWC AND (plcNozzleDosing[idxNozzle].state.flowWC OR NOT(plcNozzleDosing[idxNozzle].param.nozzleON));
 END_FOR
+// FIL-07: all active valves closed - valid only after the nozzles were started in this cycle (steps 230..1020)
+state.allValvesClosed := param.dosingON AND (distep_FB_Dosing >= 230) AND (distep_FB_Dosing < 2000);
+FOR idxNozzle:= 1 TO param.numberOfNozzles DO
+	state.allValvesClosed := state.allValvesClosed AND (plcNozzleDosing[idxNozzle].state.valveClosed OR NOT(plcNozzleDosing[idxNozzle].param.nozzleON));
+END_FOR
 
 state.distep_FB_Dosing:= distep_FB_Dosing;
 (* ################################################################################################################# *)
