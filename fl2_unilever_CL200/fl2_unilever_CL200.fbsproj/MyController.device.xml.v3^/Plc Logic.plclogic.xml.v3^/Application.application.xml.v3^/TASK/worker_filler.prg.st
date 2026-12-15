@@ -262,6 +262,7 @@ fillerMachine.fillerModule.param.NozzlesPos_Wait					:= WORD_TO_REAL (wMB_Nozzle
 fillerMachine.fillerModule.param.NozzlesPos_StartDosing			:= WORD_TO_REAL (wMB_NozzleMaxPos);
 fillerMachine.fillerModule.param.NozzlesPos_SafeDown				:= WORD_TO_REAL (wMB_NozzleSafeDownPos);
 fillerMachine.fillerModule.param.NozzlesPos_DosingTrigger			:= WORD_TO_REAL (wMB_NozzleDosingTriggerPos);
+fillerMachine.fillerModule.param.NozzlesPos_ReleaseCarrier		:= WORD_TO_REAL (wMB_NozzleReleaseCarrierPos);
 fillerMachine.fillerModule.param.NozzlesPos_InCycle1				:= WORD_TO_REAL (wMB_NozzleMiddlePos1);
 fillerMachine.fillerModule.param.NozzlesPos_InCycle2				:= WORD_TO_REAL (wMB_NozzleMiddlePos2);
 fillerMachine.fillerModule.param.NozzlesDownSpeed					:= WORD_TO_REAL (wMB_NozzleSpeed_Down);

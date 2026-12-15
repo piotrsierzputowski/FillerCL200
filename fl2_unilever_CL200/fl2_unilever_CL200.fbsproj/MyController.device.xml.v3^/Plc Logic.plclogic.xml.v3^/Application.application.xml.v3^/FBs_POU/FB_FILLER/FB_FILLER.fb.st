@@ -81,6 +81,8 @@ VAR
 	xNozzlesPreDown						: BOOL;			// FIL-05: N1 pre-move started while the centring device closes
 	xDosingStartedEarly					: BOOL;			// FIL-06: dosing started during lowering at NozzlesPos_DosingTrigger
 	xCloseManifoldAfterDone				: BOOL;			// FIL-07: close the manifold valve only after the dose correction
+	xCentrOpenedEarly					: BOOL;			// FIL-08: centring opened at NozzlesPos_ReleaseCarrier
+	xReleasedEarly						: BOOL;			// FIL-08: carrier released (state.done) before N1 reached Wait
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################# *)
@@ -130,6 +132,30 @@ THEN
 		movePos_Nozzle.drive.stopMove ();
 		state.err_Barrier:= TRUE;
 		distep_FB_Filler:= E_FillerStep.STOP;
+	END_IF
+END_IF
+
+(* ################################################################################################################# *)
+// FIL-08: after dosing, open the centring device as soon as N1 (going up to Wait) passes NozzlesPos_ReleaseCarrier,
+// and release the carrier (state.done) once the centring command is off, tray and barrier are OK and the dose
+// correction is finished. N1 keeps moving to Wait; the drip tray still goes out only at Wait (RELEASE_TRAY).
+IF (param.NozzlesPos_ReleaseCarrier > param.NozzlesPos_Wait) AND (NOT state.noDosing) AND (NOT xReleasedEarly) AND
+	((distep_FB_Filler = E_FillerStep.DOSING_END_NOZZLES_MOVING) OR (distep_FB_Filler = E_FillerStep.DOSING_END_NOZZLES_STOPPED) OR
+	(distep_FB_Filler = E_FillerStep.NOZZLES_UP_DELAY_CHECK) OR (distep_FB_Filler = E_FillerStep.NOZZLES_MOVE_WAIT_POS) OR
+	(distep_FB_Filler = E_FillerStep.NOZZLES_UP_DELAY_AFTER_DOSING) OR (distep_FB_Filler = E_FillerStep.NOZZLES_WAIT_WAIT_POS) OR
+	(distep_FB_Filler = E_FillerStep.CENTR_OPEN) OR (distep_FB_Filler = E_FillerStep.CENTR_WAIT_OPEN) OR
+	(distep_FB_Filler = E_FillerStep.CHECK_TRAY_BARRIER_UP) OR (distep_FB_Filler = E_FillerStep.NOZZLES_FINAL_WAIT_POS) OR
+	(distep_FB_Filler = E_FillerStep.CHECK_NO_DOSING) OR (distep_FB_Filler = E_FillerStep.WAIT_DOSING_DONE))
+THEN
+	IF (NOT xCentrOpenedEarly) AND (movePos_Nozzle.state.actPos <= param.NozzlesPos_ReleaseCarrier) THEN
+		center.fastStop ();
+		xCentrOpenedEarly:= TRUE;
+	END_IF
+	IF xCentrOpenedEarly AND (NOT center.state.out) AND (tray.state.inOK OR trayInSensor) AND barrierSensor AND dosingModule.state.done THEN
+		state.done:= TRUE;
+		state.doneCycle:= TRUE;
+		xStartFiller:= FALSE;	// a start() that comes before CYCLE_DONE is kept for the next cycle
+		xReleasedEarly:= TRUE;
 	END_IF
 END_IF
 
@@ -226,6 +252,8 @@ E_FillerStep.CENTR_DOWN_INIT:
 xNozzlesPreDown:= FALSE;
 xDosingStartedEarly:= FALSE;
 xCloseManifoldAfterDone:= FALSE;
+xCentrOpenedEarly:= FALSE;
+xReleasedEarly:= FALSE;
 TON_DelayCentrDown (IN:= FALSE, PT:= , Q=> , ET=> );
 TON_CheckCentrClose (IN:= FALSE, PT:= , Q=> , ET=> );
 TON_KeepCheckCentrClose (IN:= FALSE, PT:= , Q=> , ET=> );
@@ -750,8 +778,11 @@ END_IF
 (* ################################################# *)
 E_FillerStep.RELEASE_TRAY:
 IF CHECK_POSITION(movePos_Nozzle.state.actPos, param.NozzlesPos_Wait, 10, FALSE) THEN
-	state.done:= TRUE;
-	state.doneCycle:= TRUE;
+	IF (NOT xReleasedEarly) THEN
+		// FIL-08: after an early release do not set done again - a new start() may have cleared it already
+		state.done:= TRUE;
+		state.doneCycle:= TRUE;
+	END_IF
 	tray.start ();
 ELSIF (NOT CHECK_POSITION(movePos_Nozzle.state.actPos, param.NozzlesPos_Wait, 10, FALSE)) THEN
 	distep_FB_Filler:= E_FillerStep.DOSING_END_NOZZLES_STOPPED;
@@ -769,12 +800,17 @@ distep_FB_Filler:= E_FillerStep.CYCLE_DONE;
 (* ################################################# *)
 E_FillerStep.CYCLE_DONE:
 state.nozzleOnDownPos	:= FALSE;
-state.done:= TRUE;
-state.doneCycle:= TRUE;
+IF (NOT xReleasedEarly) THEN
+	state.done:= TRUE;
+	state.doneCycle:= TRUE;
+	xStartFiller:= FALSE;
+END_IF
+// FIL-08: after an early release keep done/xStartFiller as they are - a start() for the next cycle is not lost
+xCentrOpenedEarly:= FALSE;
+xReleasedEarly:= FALSE;
 state.inCycle:= FALSE;
 state.dosingRun			:= FALSE;
 dosingModule.drive.clrDone ();
-xStartFiller:= FALSE;
 xStopFiller:= FALSE;
 distep_FB_Filler:= E_FillerStep.CYCLE_DONE_END;
 
@@ -789,6 +825,8 @@ state.nozzleOnDownPos	:= FALSE;
 xNozzlesPreDown:= FALSE;
 xDosingStartedEarly:= FALSE;
 xCloseManifoldAfterDone:= FALSE;
+xCentrOpenedEarly:= FALSE;
+xReleasedEarly:= FALSE;
 lowlevelIgnore:= FALSE;
 state.done:= FALSE;
 state.doneCycle:= FALSE;

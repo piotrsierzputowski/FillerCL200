@@ -38,6 +38,7 @@ STRUCT
 	NozzlesPos_StartDosing		: REAL;
 	NozzlesPos_SafeDown			: REAL;		// FIL-05: lowest N1 position allowed before the centring device is confirmed closed; <= NozzlesPos_Wait = off
 	NozzlesPos_DosingTrigger	: REAL;		// FIL-06: N1 position during lowering at which dosing starts; <= NozzlesPos_Wait = off (start at the bottom)
+	NozzlesPos_ReleaseCarrier	: REAL;		// FIL-08: N1 position going up above which the centring opens and the carrier is released; <= NozzlesPos_Wait = off
 	NozzlesPos_InCycle1			: REAL;
 	NozzlesPos_InCycle2			: REAL;
 	
