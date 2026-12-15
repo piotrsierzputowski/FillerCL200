@@ -38,18 +38,18 @@ END_IF
 //############## Conversion from Hz to rpm ##############
 //############## Choose direction ############## 
 IF (NOT xMethCmdFwd) AND (NOT xMethCmdRev) THEN
-	xB_Dir:= i_stSter.dir;
+	xB_Dir:= i_stCtrl.dir;
 ELSIF xMethCmdFwd AND (NOT xMethCmdRev) THEN
-	xB_Dir:= i_stSter.dir;
+	xB_Dir:= i_stCtrl.dir;
 ELSIF (NOT xMethCmdFwd) AND xMethCmdRev THEN
-	xB_Dir:= (NOT i_stSter.dir);
+	xB_Dir:= (NOT i_stCtrl.dir);
 ELSE	
 	xB_Dir:= TRUE;
 END_IF
 
 
 IF xMethCmdFwd THEN
-	IF i_stSter.enable THEN	
+	IF i_stCtrl.enable THEN	
 		xCmdRunFwd := TRUE; 	
 		xCmdRunRev := FALSE;
 	ELSE
@@ -58,7 +58,7 @@ IF xMethCmdFwd THEN
 END_IF
 
 IF xMethCmdRev THEN
-	IF i_stSter.enable THEN
+	IF i_stCtrl.enable THEN
 		xCmdRunFwd := FALSE; 
 		xCmdRunRev := TRUE;
 	ELSE
@@ -84,7 +84,7 @@ fbControlATV(
 	i_xKeepOpEn := FALSE,
 	i_xFwd := xCmdRunFwd AND fbTON_EStopDelay.Q,
 	i_xRev := xCmdRunRev AND fbTON_EStopDelay.Q, 
-	i_xQckStop:= TRUE,//i_stSter.enable AND (i_stParam.moveEnable OR i_stSter.manual) , 
+	i_xQckStop:= TRUE,//i_stCtrl.enable AND (i_stParam.moveEnable OR i_stCtrl.manual) , 
 	i_xFreeWhl:= TRUE, 
 	i_wSpdRef:= wSpeedRef_rpm,
 	i_xFltRst := xAuxReset,

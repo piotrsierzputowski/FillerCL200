@@ -19,7 +19,7 @@ __IMPLEMENTATION__
 (* ######################################################################################################### *)
 
 wMB_IN0.0:= xIn_TrayInSens;
-wMB_IN0.1:= xIn_NozzleBarier;
+wMB_IN0.1:= xIn_NozzleBarrier;
 wMB_IN0.2:= FALSE;
 wMB_IN0.3:= FALSE;
 wMB_IN0.4:= xIn_LastPackageSens;

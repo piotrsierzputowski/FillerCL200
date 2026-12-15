@@ -152,8 +152,8 @@ CIP_Outputs.CIP_open_drain:=FALSE;
 xMB_TankPressure_OFF:= FALSE;
 xMB_ConnectionTankAutoClean:= FALSE;
 
-xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
-xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
+xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
+xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
 rSetPointPLC_AdjValvePressureControlBuffertank:= INT_TO_REAL (iMin_AdjValvePressureControlBuffertank);
 
 machine.nozzlePosCleaning.drive.stop();

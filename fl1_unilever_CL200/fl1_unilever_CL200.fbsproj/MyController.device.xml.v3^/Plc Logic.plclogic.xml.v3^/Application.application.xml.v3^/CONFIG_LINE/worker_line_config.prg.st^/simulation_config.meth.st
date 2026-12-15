@@ -16,8 +16,8 @@ METHOD simulation_config
 VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
-rotatorMachine.rotator12VacumPump.ster.dir				:= FALSE;
-rotatorMachine.rotator34VacumPump.ster.dir				:= FALSE;		
+rotatorMachine.rotator12VacumPump.driveCtrl.dir				:= FALSE;
+rotatorMachine.rotator34VacumPump.driveCtrl.dir				:= FALSE;		
 
 machine.config.factorySim 								:= TRUE;
 machine.config.nozzlesPos_Clean							:= 2850;

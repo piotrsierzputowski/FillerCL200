@@ -65,7 +65,7 @@ machine.nozzlePosCleaning.drive(
 	enable:= machine.state.emergencyDelayed, 
 	extError:= machine.state.globalAlarm, 
 	trayInSensor:= xIn_TrayInSens, 
-	barierSensor:= xNozzleBarierOK, 
+	barrierSensor:= xNozzleBarrierOK, 
 	initStatus:= machine.state.initializationStatus, 
 	param:= machine.nozzlePosCleaning.param, 
 	movePos_Nozzle:= machine.MovePos_Nozzle, 
@@ -83,7 +83,7 @@ IF machine.nozzlePosCleaning.state.error THEN
 	IF machine.nozzlePosCleaning.state.err_AxisNozzle THEN
 		xMBErr_NozzleAxis:= TRUE;
 	END_IF
-	IF machine.nozzlePosCleaning.state.err_Barier THEN
+	IF machine.nozzlePosCleaning.state.err_Barrier THEN
 		IF (NOT xIn_NozzlePresent[1]) THEN xMBErr_Nozzle01_Extended:= TRUE;	END_IF
 		IF (NOT xIn_NozzlePresent[2]) THEN xMBErr_Nozzle02_Extended:= TRUE;	END_IF
 		IF (NOT xIn_NozzlePresent[3]) THEN xMBErr_Nozzle03_Extended:= TRUE;	END_IF
@@ -116,7 +116,7 @@ IF machine.nozzlePosCleaning.state.error THEN
 		IF (NOT xIn_NozzlePresent[30]) THEN xMBErr_Nozzle30_Extended:= TRUE;	END_IF
 		IF (NOT xIn_NozzlePresent[31]) THEN xMBErr_Nozzle31_Extended:= TRUE;	END_IF
 		IF (NOT xIn_NozzlePresent[32]) THEN xMBErr_Nozzle32_Extended:= TRUE;	END_IF
-		IF xNozzleBarierOK THEN
+		IF xNozzleBarrierOK THEN
 			xMBErr_LightCurtain:= TRUE;	
 		END_IF
 	END_IF

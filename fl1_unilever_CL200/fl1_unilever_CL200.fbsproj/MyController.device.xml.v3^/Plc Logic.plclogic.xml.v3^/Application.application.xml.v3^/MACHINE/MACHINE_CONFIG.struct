@@ -32,7 +32,7 @@ STRUCT
 	
 	airCheckEn			: BOOL;
 	trayCheckEn			: BOOL;
-	nozzleBarierEn		: BOOL;
+	nozzleBarrierEn		: BOOL;
 	
 	paxChangerEn		: BOOL;
 	fp60ModeEn			: BOOL;

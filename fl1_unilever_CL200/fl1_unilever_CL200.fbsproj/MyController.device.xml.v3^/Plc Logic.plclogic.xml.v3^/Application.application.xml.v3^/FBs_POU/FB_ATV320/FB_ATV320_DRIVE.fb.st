@@ -15,7 +15,7 @@ __DECLARATION__
 FUNCTION_BLOCK FB_ATV320_DRIVE
 VAR_INPUT
 	i_stParam				: ATV_PARAM;
-	i_stSter				: ATV_STERING;
+	i_stCtrl				: ATV_CONTROL;
 	i_uiNodeID				: UINT;
 	i_uiNetworkID			: UINT;
 	i_sDriveName       		: STRING(INT#150);

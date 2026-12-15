@@ -42,14 +42,14 @@ xMBStop_PumpFast:= wMBStop_TankManual.9;
 xMBRun_RinsewaterPressureControlBuffertank:= wMBRun_BufferValves.3;
 xMBRun_PressureReliefValvePump:= wMBRun_BufferValves.4;
 
-xMBRun_ProduktPumpMinor:= wMBRun_BufferValves.6;
+xMBRun_ProductPumpMinor:= wMBRun_BufferValves.6;
 
 (* ###################################################################################################################### *)
 (* ######################################################################################### *)
 xMBStop_RinsewaterPressureControlBuffertank:= wMBStop_BufferValves.3;
 xMBStop_PressureReliefValvePump:= wMBStop_BufferValves.4;
 
-xMBStop_ProduktPumpMinor:= wMBStop_BufferValves.6;
+xMBStop_ProductPumpMinor:= wMBStop_BufferValves.6;
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

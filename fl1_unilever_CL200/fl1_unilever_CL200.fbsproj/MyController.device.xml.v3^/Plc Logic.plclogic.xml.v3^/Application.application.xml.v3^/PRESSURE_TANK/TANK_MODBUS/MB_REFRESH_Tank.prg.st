@@ -58,8 +58,8 @@ IF xTank_MBStr_START OR g_b_StartTankWithMFill THEN
 	END_IF
 	
 	xTank_Flag_MANUAL:= FALSE;
-	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
-	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
+	xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
+	xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
 	
 	wMBStr_TankClearAck.14 := FALSE;
 END_IF
@@ -78,8 +78,8 @@ IF xTank_MBStr_STOP OR xStopTank THEN
 	machine.vJ1_collectorDrainValve.fastStop ();
 	machine.vJ2_collectorDrainValve.fastStop ();
 	
-	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
-	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
+	xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
+	xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
 	
 	wMBStr_TankClearAck.15 := FALSE;
 END_IF
@@ -101,10 +101,10 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 
-IF xAdjValvePressureControlBuffertank_SteringEN THEN
-	IF xAdjValvePressureControlBuffertank_SteringViaHMI AND (NOT xAdjValvePressureControlBuffertank_SteringViaPLC) THEN
+IF xAdjValvePressureControlBuffertank_ControlEN THEN
+	IF xAdjValvePressureControlBuffertank_ControlViaHMI AND (NOT xAdjValvePressureControlBuffertank_ControlViaPLC) THEN
 		iOut_AdjValvePressureControlBuffertank:= iSetPintHMI_AdjValvePressureControlBuffertank;
-	ELSIF (NOT xAdjValvePressureControlBuffertank_SteringViaHMI) AND xAdjValvePressureControlBuffertank_SteringViaPLC THEN
+	ELSIF (NOT xAdjValvePressureControlBuffertank_ControlViaHMI) AND xAdjValvePressureControlBuffertank_ControlViaPLC THEN
 		iOut_AdjValvePressureControlBuffertank:= iSetPintPLC_AdjValvePressureControlBuffertank;
 	ELSE
 		iOut_AdjValvePressureControlBuffertank:= 0;

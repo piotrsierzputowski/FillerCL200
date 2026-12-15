@@ -17,8 +17,8 @@ VAR
 	R_TRIG_1: R_TRIG;
 	R_TRIG_2: R_TRIG;
 
-	TON_FiltrPressStartMFill: TON;
-	TON_FiltrForPressKeyStartMFill: TON;
+	TON_FilterPressStartMFill: TON;
+	TON_FilterForPressKeyStartMFill: TON;
 
 	TON_DoorClose_Dis: TON;
 	g_b_CloseAllDoor: BOOL;
@@ -181,7 +181,7 @@ END_IF;
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-TON_FiltrPressStartMFill (IN:= xIn_KeyStart, PT:= T#100MS, Q=> , ET=> );
+TON_FilterPressStartMFill (IN:= xIn_KeyStart, PT:= T#100MS, Q=> , ET=> );
 
 (* ###################################################################################################################### *)
 xMB_Z7_Active:= ETH_Cap1ToFl.ready;
@@ -206,9 +206,9 @@ END_IF;
 
 (* ###################################################################################################################### *)
 (* ###################################### *)
-TON_FiltrForPressKeyStartMFill (IN:= xIn_KeyStart, PT:= T#100ms, Q=> , ET=> );
+TON_FilterForPressKeyStartMFill (IN:= xIn_KeyStart, PT:= T#100ms, Q=> , ET=> );
 (* Ustawianie znacznika wcisniecia klawicsza START - Dozownik*)
-R_TRIG_1(CLK:= (TON_FiltrForPressKeyStartMFill.Q  ) , Q=> );
+R_TRIG_1(CLK:= (TON_FilterForPressKeyStartMFill.Q  ) , Q=> );
 IF R_TRIG_1.Q THEN
 	xMB_START:= TRUE;
 END_IF
@@ -306,11 +306,11 @@ ELSE
 END_IF
 	
 IF machine.param.fl1_production THEN
-	g_W_Wydajnosc_ALL:= wFillerPerformance;
+	g_W_Performance_ALL:= wFillerPerformance;
 ELSIF machine.param.fl2_production THEN
-	g_W_Wydajnosc_ALL:= ETH_FL2ToFL1_wFillerPerformance;
+	g_W_Performance_ALL:= ETH_FL2ToFL1_wFillerPerformance;
 ELSE
-g_W_Wydajnosc_ALL:= wFillerPerformance;
+g_W_Performance_ALL:= wFillerPerformance;
 END_IF
 (* ###################################### *)
 (* ###################################################################################################################### *)

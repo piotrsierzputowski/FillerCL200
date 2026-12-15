@@ -16,8 +16,8 @@ PROGRAM MOTIONS_MAIN_MFILL
 VAR
 
 	
-	TON_RST_WYL: TON;
-	TON_STOP_WYL: TON;
+	TON_RST_NOZZLE: TON;
+	TON_STOP_NOZZLE: TON;
 
 END_VAR
 __IMPLEMENTATION__
@@ -42,14 +42,14 @@ END_IF
 MC_Power_N1(Enable := , Axis := N1_Axis.Axis, Status =>, Error =>, ErrorId =>);
 (* ################################################################## *)
 MC_Reset_N1 (Execute:= xReset_N1,	Axis:= N1_Axis.Axis,	Done=> ,	Busy=> ,	Error=> ,	ErrorID=> );
-TON_RST_WYL(IN:= xReset_N1, PT:= T#500MS, Q=> , ET=> );
-IF TON_RST_WYL.Q OR MC_Reset_N1.Done OR MC_Reset_N1.Error THEN
+TON_RST_NOZZLE(IN:= xReset_N1, PT:= T#500MS, Q=> , ET=> );
+IF TON_RST_NOZZLE.Q OR MC_Reset_N1.Done OR MC_Reset_N1.Error THEN
 	xReset_N1:= FALSE;
 END_IF
 
 MC_Stop_N1 (Execute:= xStop_N1,	Deceleration:= 100000, 	Axis:= N1_Axis.Axis,	Done=> , 	Error=> , 	ErrorID=> );
-TON_STOP_WYL(IN:= xStop_N1, PT:= T#500MS, Q=> , ET=> );
-IF TON_STOP_WYL.Q OR MC_Stop_N1.Done OR MC_Stop_N1.Error THEN
+TON_STOP_NOZZLE(IN:= xStop_N1, PT:= T#500MS, Q=> , ET=> );
+IF TON_STOP_NOZZLE.Q OR MC_Stop_N1.Done OR MC_Stop_N1.Error THEN
 	xStop_N1:= FALSE;
 END_IF
 
@@ -107,7 +107,7 @@ MC_MoveRel_N1(
 	ErrorID=> );	
 
 rActPosNozzle:= N1_Axis.Axis.lrPosition;
-g_W_Act_Pos_WYL:= LREAL_TO_WORD (rActPosNozzle);
+g_W_Act_Pos_NOZZLE:= LREAL_TO_WORD (rActPosNozzle);
 
 (* ############################################################################################################################### *)
 (* ############################################################################################################################### *)

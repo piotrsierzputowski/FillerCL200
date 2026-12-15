@@ -119,11 +119,11 @@ xIn_TrayOpen4							: BOOL;
 xIn_TrayOpen5							: BOOL;
 xIn_TrayOpen6							: BOOL;
     	            		
-xIn_NozzleBarier1						: BOOL;	 
-xIn_NozzleBarier2						: BOOL;	 
+xIn_NozzleBarrier1						: BOOL;	 
+xIn_NozzleBarrier2						: BOOL;	 
                  		                
-xIn_NozzleBarier3						: BOOL;	 
-xIn_NozzleBarier4						: BOOL;	            
+xIn_NozzleBarrier3						: BOOL;	 
+xIn_NozzleBarrier4						: BOOL;	            
                     			
 xOut_FL1_LampGreen						: BOOL;
 xOut_FL1_LampWhite						: BOOL;

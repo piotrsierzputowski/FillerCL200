@@ -56,8 +56,8 @@ END_IF
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-rotatorMachine.rotator12VacumPump.ster.enable			:= machine.state.emergencyDelayed;
-rotatorMachine.rotator12VacumPump.ster.can_check		:= TRUE;
+rotatorMachine.rotator12VacumPump.driveCtrl.enable			:= machine.state.emergencyDelayed;
+rotatorMachine.rotator12VacumPump.driveCtrl.can_check		:= TRUE;
 
 rotatorMachine.rotator12VacumPump.param.speed			:= WORD_TO_REAL (wMB_RotatorPump12Speed)/10;
 
@@ -72,7 +72,7 @@ rotatorMachine.rotator12VacumPump.param.moveEnable		:= TRUE;
 rotatorMachine.rotator12VacumPump.drive(
 	i_sDriveName := '090A1 R12 VACUM PUMP',
 	i_stParam := rotatorMachine.rotator12VacumPump.param, 
-	i_stSter := rotatorMachine.rotator12VacumPump.ster,
+	i_stCtrl := rotatorMachine.rotator12VacumPump.driveCtrl,
 	i_uiNodeID:= R12VacumPump_090A1.uiNodeId,
 	i_uiNetworkID:= R12VacumPump_090A1.uiNetworkNo,
 	i_uiCurrentRawValue := iuiR12_VacumPump_Motor_Current,
@@ -102,8 +102,8 @@ END_IF
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-rotatorMachine.rotator34VacumPump.ster.enable			:= machine.state.emergencyDelayed;
-rotatorMachine.rotator34VacumPump.ster.can_check		:= TRUE;
+rotatorMachine.rotator34VacumPump.driveCtrl.enable			:= machine.state.emergencyDelayed;
+rotatorMachine.rotator34VacumPump.driveCtrl.can_check		:= TRUE;
 
 rotatorMachine.rotator34VacumPump.param.speed			:= WORD_TO_REAL (wMB_RotatorPump34Speed)/10;
 
@@ -117,7 +117,7 @@ rotatorMachine.rotator34VacumPump.param.moveEnable		:= TRUE;
 rotatorMachine.rotator34VacumPump.drive(
 	i_sDriveName := '092A1 R34 VACUM PUMP',
 	i_stParam := rotatorMachine.rotator34VacumPump.param, 
-	i_stSter := rotatorMachine.rotator34VacumPump.ster,
+	i_stCtrl := rotatorMachine.rotator34VacumPump.driveCtrl,
 	i_uiNodeID:= R34VacumPump_092A1.uiNodeId,
 	i_uiNetworkID:= R34VacumPump_092A1.uiNetworkNo, 
 	i_uiCurrentRawValue := iuiR34_VacumPump_Motor_Current,

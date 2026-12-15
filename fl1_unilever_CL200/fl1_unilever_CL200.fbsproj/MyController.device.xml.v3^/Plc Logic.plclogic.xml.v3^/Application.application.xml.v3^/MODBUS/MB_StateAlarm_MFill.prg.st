@@ -64,7 +64,7 @@ Refr_1004(
 	B08:= xMBErr_CollCentrNozzle_Pos, 
 	B09:= xMBErr_NoLiquid, 
 	B10:= xMBErr_DosingCycle, 
-	B11:= xMBErr_RozlaniePlynu, 
+	B11:= xMBErr_LiquidSpill, 
 	B12:= xMBErr_CentrLightCurtain, 
 	B13:= xMBErr_MainAirValveFault, 
 	B14:= xMBErr_TankFL1AirValveFault, 

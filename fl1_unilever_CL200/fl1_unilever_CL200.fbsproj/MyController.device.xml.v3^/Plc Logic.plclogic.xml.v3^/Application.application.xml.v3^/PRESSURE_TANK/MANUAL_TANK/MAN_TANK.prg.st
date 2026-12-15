@@ -28,16 +28,16 @@ IF xMBRun_TankPressure_OFF AND (NOT xTank_Flag_RUN) THEN
 	(* *!!!!*) 
 	xTANK_Send_MFILL_TankMinLevel:= FALSE;
 	xMB_TankVolumeMin_EndCycleMode:= FALSE;
-	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
-	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
+	xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
+	xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
 	wMBRun_TankOptions.2 := FALSE;
 ELSIF xMBRun_TankPressure_OFF AND (xTank_Flag_RUN) THEN
 	wMBRun_TankOptions.2 := FALSE;
 END_IF
 
 IF xMB_TankPressure_OFF OR xPressureContinuousRelease THEN
-	xAdjValvePressureControlBuffertank_SteringViaHMI:= FALSE;
-	xAdjValvePressureControlBuffertank_SteringViaPLC:= TRUE;
+	xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
+	xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
 	rSetPointPLC_AdjValvePressureControlBuffertank:= INT_TO_REAL (iMax_AdjValvePressureControlBuffertank);
 END_IF
 FTRIG_xPressureContinuousRelease(CLK:=xPressureContinuousRelease);
@@ -243,15 +243,15 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_SanitationSproeibol:= wMBRun_BufferValves.5;
-xMBStop_SanitationSproeibol:= wMBStop_BufferValves.5;
+xMBRun_SanitationSprayball:= wMBRun_BufferValves.5;
+xMBStop_SanitationSprayball:= wMBStop_BufferValves.5;
 
 (* ##################################################################################### *)
-IF xMBRun_SanitationSproeibol THEN
+IF xMBRun_SanitationSprayball THEN
 	machine.vH_sprayBollsValve.fastStart ();
 	wMBRun_BufferValves.5 := FALSE;
 END_IF
-IF xMBStop_SanitationSproeibol THEN
+IF xMBStop_SanitationSprayball THEN
 	machine.vH_sprayBollsValve.fastStop ();
 	wMBStop_BufferValves.5 := FALSE;
 END_IF

@@ -72,7 +72,7 @@ TON_FinishCycle	: TON;
 (* ###############################################*)
 (* ###############################################*)
 (* Znaczniki     *)
-xNozzleBarierOK				: BOOL;
+xNozzleBarrierOK				: BOOL;
 
 xZnCleaning				: BOOL:= FALSE;
 xZnVenting		: BOOL:= FALSE;

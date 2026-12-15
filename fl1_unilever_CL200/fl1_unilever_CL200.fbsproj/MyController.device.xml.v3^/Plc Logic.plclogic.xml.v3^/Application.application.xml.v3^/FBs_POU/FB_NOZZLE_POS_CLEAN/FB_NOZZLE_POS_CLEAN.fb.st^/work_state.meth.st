@@ -17,7 +17,7 @@ VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################# *)
-state.error:= state.err_AxisP1 OR state.err_AxisNozzle OR state.err_Tray OR state.err_Barier; 
+state.error:= state.err_AxisP1 OR state.err_AxisNozzle OR state.err_Tray OR state.err_Barrier; 
 				
 
 

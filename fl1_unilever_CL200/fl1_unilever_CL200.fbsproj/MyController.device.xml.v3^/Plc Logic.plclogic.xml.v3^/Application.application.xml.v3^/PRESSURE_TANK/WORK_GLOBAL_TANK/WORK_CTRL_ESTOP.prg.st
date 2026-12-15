@@ -22,7 +22,7 @@ CASE distep_Tank_WorkCtrlPWR OF
 (* ################################################# *)
 0:
 IF  machine.safetyStatus.fillerRDY THEN
-	xAdjValvePressureControlBuffertank_SteringEN:= TRUE;
+	xAdjValvePressureControlBuffertank_ControlEN:= TRUE;
 	distep_Tank_WorkCtrlPWR:= 10;
 END_IF
 

@@ -22,4 +22,4 @@ state.err_Tray			:= FALSE;
 state.err_DosingModule	:= FALSE;
 state.err_DosingCycle	:= FALSE;
 state.err_DryState		:= FALSE;
-state.err_Barier		:= FALSE;
+state.err_Barrier		:= FALSE;

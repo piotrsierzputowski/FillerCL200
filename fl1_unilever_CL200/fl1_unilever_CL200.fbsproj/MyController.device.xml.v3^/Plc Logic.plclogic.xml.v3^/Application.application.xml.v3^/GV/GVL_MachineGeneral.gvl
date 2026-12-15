@@ -16,7 +16,7 @@ __DECLARATION__
 VAR_GLOBAL
 	machine				: MACHINE_GENERAL;
 	fillerMachine		: MACHINE_FILLER;
-	package				: OPAK;
+	package				: PACKAGE_DATA;
 	
 	xPushAxisHomed		: BOOL:= FALSE;
 	iAdjValvePressureControl			: INT;

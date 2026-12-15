@@ -141,8 +141,8 @@ xMBPar_PumpCzPozMinMaxON		(*AT %MX170.3*) : BOOL;
 xMBPar_ExtDevice_Enable			(*AT %MX170.4*) : BOOL;
 xMBPar_BurkertCorrection_Enable		(*AT %MX170.5*) : BOOL;
 xMBPar_DosingWithOneNozzle		(*AT %MX170.7*) : BOOL;
-xMBPar_PRZYGRZEWANIE_1_ON			(*AT %MX170.8*) : BOOL;
-xMBPar_ZGRZEWANIE_1_ON				(*AT %MX170.9*) : BOOL;
+xMBPar_PREHEAT_1_ON			(*AT %MX170.8*) : BOOL;
+xMBPar_SEALING_1_ON				(*AT %MX170.9*) : BOOL;
 xMBPar_DryRun_Err				(*AT %MX170.10*) : BOOL;
 xMBPar_DryRun_Separate		(*AT %MX170.11*) : BOOL;
 (*xMBPar_Suchobieg_CzMin			AT %MX170.11 : BOOL;*)
@@ -225,8 +225,8 @@ g_TIME_LevelSensMaxOFF			:TIME;
 (* ########################################################## *)
 
 
-wMB_Op_WYL_CENTR_mm					AT %MW211 : WORD;			(* Opoznienie wylewek do centrowników  w mm *)
-wMB_Op_WYL_CENTR						AT %MW212 : WORD;			(* Opoznienie wylewek do centrowników  w s *)
+wMB_Delay_NOZZLE_CENTR_mm					AT %MW211 : WORD;			(* Opoznienie wylewek do centrowników  w mm *)
+wMB_Delay_NOZZLE_CENTR						AT %MW212 : WORD;			(* Opoznienie wylewek do centrowników  w s *)
 
 
 
@@ -457,8 +457,8 @@ wMB_RELAY_TANK_SPEED_HIGH : WORD;
 (* ########################################################## *)
 wMBPar_Sealing2		AT		%MW440:	WORD;	// 40441: heating / sealing 2
 
-xMBPar_PRZYGRZEWANIE_2_ON			(*AT %MX170.8*) : BOOL;
-xMBPar_ZGRZEWANIE_2_ON				(*AT %MX170.9*) : BOOL;
+xMBPar_PREHEAT_2_ON			(*AT %MX170.8*) : BOOL;
+xMBPar_SEALING_2_ON				(*AT %MX170.9*) : BOOL;
 
 (* ########################################################## *)	
 (* ########################################################## *)
@@ -476,8 +476,8 @@ xMBPar_ZGRZEWANIE_2_ON				(*AT %MX170.9*) : BOOL;
 (* ########################################################## *)
 wMBPar_Caps		AT		%MW459:	WORD;	// 40460: cap applying / pressing 1
 
-xMBPar_NAK_WIECZK_1_ON			(*AT %MX170.8*) : BOOL;
-xMBPar_WB_WIECZK_1_ON			(*AT %MX170.9*) : BOOL;
+xMBPar_LID_PLACE_1_ON			(*AT %MX170.8*) : BOOL;
+xMBPar_LID_INSERT_1_ON			(*AT %MX170.9*) : BOOL;
 
 (* ########################################################## *)
 

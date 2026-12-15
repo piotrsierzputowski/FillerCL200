@@ -43,7 +43,7 @@ VAR
 	n_Nr_case			: INT;
 	n_dir				: INT;
 	b_Stop_Done			: BOOL;
-	b_Tylko_raz			: BOOL;
+	b_OnlyOnce			: BOOL;
 	TON_Cw_Short		: TON;
 	TON_Ccw_Short		: TON;
 	TON_Cw_Long			: TON;
@@ -90,8 +90,8 @@ END_IF
 
 
 (* ################################################################################################ *)
-IF (b_Cw OR b_Ccw) AND (NOT b_Tylko_raz) THEN
-	b_Tylko_raz := TRUE; 
+IF (b_Cw OR b_Ccw) AND (NOT b_OnlyOnce) THEN
+	b_OnlyOnce := TRUE; 
 	MC_Stop_1(Execute:= FALSE, Axis:= Axis, );
 	g_b_Cw_Short:= FALSE;
 	g_b_Ccw_Short:= FALSE;
@@ -102,7 +102,7 @@ IF (b_Cw OR b_Ccw) AND (NOT b_Tylko_raz) THEN
 END_IF
 
 IF (NOT b_Cw) AND (NOT b_Ccw) THEN
-	b_Tylko_raz := FALSE; 
+	b_OnlyOnce := FALSE; 
 	g_b_Cw_Short:= FALSE;
 	g_b_Ccw_Short:= FALSE;
 	g_b_Cw_Long:= FALSE;

@@ -49,7 +49,7 @@ VAR_GLOBAL
 	
 	
 (* ######################################################################################### *)
-	g_W_Wydajnosc_ALL					AT  %MW6 : WORD;
+	g_W_Performance_ALL					AT  %MW6 : WORD;
 
 (* ######################################################################################### *)
 	wMB_StateManual1 		AT 		%MW7:WORD;	// 40008: manual functions: manual, venting, separators, conveyor, init
@@ -121,12 +121,12 @@ VAR_GLOBAL
 	xMB_Suction_EZ1				(*AT  %MX13.0*) : BOOL;
 	xMB_Suction_EZ2				(*AT  %MX13.1*) : BOOL;
 	xMB_Suction_EZ3				(*AT  %MX13.2*) : BOOL;
-	xMB_KartoniarkaWork				(*AT  %MX13.3*) : BOOL;
+	xMB_CartonerWork				(*AT  %MX13.3*) : BOOL;
 	xMB_ExtDeviceWork				(*AT  %MX13.3*) : BOOL;
 	xMBSt_RotatorsSetingZero						: BOOL;
 
 	xMB_DryRunBlockState		(*AT  %MX13.11*) : BOOL;
-	xMB_STAT_PRZERWA_PAX				(*AT  %MX13.12*) : BOOL;
+	xMB_STAT_BREAK_PAX				(*AT  %MX13.12*) : BOOL;
 	//xMB_CyklTestDozownika_EN			(*AT  %MX13.13*) : BOOL;
 	xMB_AutoFillerTest				(*AT  %MX13.13*) : BOOL;
 	xMB_FillerTestCycleRunning		(*AT  %MX13.14*) : BOOL;
@@ -162,7 +162,7 @@ VAR_GLOBAL
 	xMB_DV5_TestCycle					(*AT  %MX15.10*) : BOOL;
 	xMB_DV6_TestCycle					(*AT  %MX15.11*) : BOOL;
 	xMB_CleanOnWork						(*AT  %MX15.12*) : BOOL;
-	xMB_Sanityzacja						(*AT  %MX15.13*) : BOOL;
+	xMB_Sanitation						(*AT  %MX15.13*) : BOOL;
 
 	
 (* ######################################################################################### *)
@@ -268,7 +268,7 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 
 	g_W_Act_Pos_TRN		AT	%MW29:WORD;
-	g_W_Act_Pos_WYL		AT	%MW30:WORD;
+	g_W_Act_Pos_NOZZLE		AT	%MW30:WORD;
 
 (* ######################################################################################### *)
 	

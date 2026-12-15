@@ -19,4 +19,4 @@ __IMPLEMENTATION__
 state.err_AxisP1			:= FALSE;
 state.err_AxisNozzle	:= FALSE;
 state.err_Tray			:= FALSE;
-state.err_Barier		:= FALSE;
+state.err_Barrier		:= FALSE;

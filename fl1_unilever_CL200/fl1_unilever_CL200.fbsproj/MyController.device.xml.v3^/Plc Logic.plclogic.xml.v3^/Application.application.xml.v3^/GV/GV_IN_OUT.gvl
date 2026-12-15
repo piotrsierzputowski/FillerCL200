@@ -19,7 +19,7 @@ VAR_GLOBAL
 xIn_CentrCloseSensor	: BOOL;
 xIn_CentrOpenSensor		: BOOL;
 xIn_CentrCloseSensor1	: BOOL;
-xOn_CentroOpenSensor1	: BOOL;
+xOn_CentrOpenSensor1	: BOOL;
 
 xIn_InputPaxSensor		: BOOL;
 xIn_PaxSensor			: BOOL;
@@ -125,14 +125,14 @@ xOut_Nozzle					: ARRAY[1..32] OF BOOL;
 (* #####################################################################################################*)
 (* #####################################################################################################*)
 (* TM5C12D8T *)
-xIn_NozzleBarier		: BOOL;
+xIn_NozzleBarrier		: BOOL;
 
-xIn_NozzleBarierAll		: BOOL;
-xIn_NozzleBarier1		: BOOL;	 
-xIn_NozzleBarier2		: BOOL;	 
+xIn_NozzleBarrierAll		: BOOL;
+xIn_NozzleBarrier1		: BOOL;	 
+xIn_NozzleBarrier2		: BOOL;	 
                  		             
-xIn_NozzleBarier3		: BOOL;	 
-xIn_NozzleBarier4		: BOOL;	            
+xIn_NozzleBarrier3		: BOOL;	 
+xIn_NozzleBarrier4		: BOOL;	            
 
 
 xIn_TrayInSens			: BOOL;
@@ -146,7 +146,7 @@ xIn_TrayOpen6			: BOOL;
 
 
 xIn_CentrCloseSensor2	: BOOL;
-xOn_CentroOpenSensor2	: BOOL;
+xOn_CentrOpenSensor2	: BOOL;
 
 
 xIn_AirPressureSensor	: BOOL;
@@ -183,7 +183,7 @@ xIn_NozzlePresent				: ARRAY[1..32] OF BOOL;
 
 xIn_CentrCloseSensor3	: BOOL;
 xIn_CentrCloseSensor4	: BOOL;
-xOn_CentroOpenSensor3	: BOOL;
+xOn_CentrOpenSensor3	: BOOL;
 
 (* #####################################################################################################*)
 (* TM5SDI12D 3 *)
@@ -310,7 +310,7 @@ xOut_Spillway					: BOOL;
 
 xOut_ResetSafetyValve			: BOOL;
 xOut_Reset_STO					: BOOL;
-xOut_Rygiel						: BOOL;
+xOut_Latch						: BOOL;
 xOut_Work						: BOOL;
 xOut_FlexStart					: BOOL;
 xOut_FlexFastStart				: BOOL;

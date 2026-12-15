@@ -40,9 +40,9 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
-xOn_CentroOpenSensor1:=FL_Center1.0 OR (NOT machine.config.festoEn);
-xOn_CentroOpenSensor2:=FL_Center1.1 OR (NOT machine.config.festoEn);
-xOn_CentroOpenSensor3:=FL_Center1.2 OR (NOT machine.config.festoEn);
+xOn_CentrOpenSensor1:=FL_Center1.0 OR (NOT machine.config.festoEn);
+xOn_CentrOpenSensor2:=FL_Center1.1 OR (NOT machine.config.festoEn);
+xOn_CentrOpenSensor3:=FL_Center1.2 OR (NOT machine.config.festoEn);
 
 xIn_CentrCl1:= FL_Center1.3;
 xIn_CentrCl2:= FL_Center1.4;
@@ -50,7 +50,7 @@ xIn_CentrCl3:= FL_Center1.5;
 xIn_CentrCl4:= FL_Center1.6;
 xIn_CentrCl5:= FL_Center1.7;
 
-xIn_CentrOpenSensor		:= xOn_CentroOpenSensor1 AND xOn_CentroOpenSensor2 AND xOn_CentroOpenSensor3;	
+xIn_CentrOpenSensor		:= xOn_CentrOpenSensor1 AND xOn_CentrOpenSensor2 AND xOn_CentrOpenSensor3;	
 xIn_CentrCloseSensor	:=  xIn_CentrCloseOK_380A3_C1 AND xIn_CentrCloseOK_380A3_C2 AND xIn_CentrCloseOK_380A3_C3 AND xIn_CentrCloseOK_380A3_C4;
 
 
@@ -123,7 +123,7 @@ xIn_NozzlePresent[32]:= FL_BeamIn5.0 OR (NOT machine.config.festoEn);
 
 
 (* ############################################################################################################## *)
-xIn_NozzleBarier:= 	(xIn_NozzlePresent[1] AND
+xIn_NozzleBarrier:= 	(xIn_NozzlePresent[1] AND
 					xIn_NozzlePresent[2] AND
 					xIn_NozzlePresent[3] AND
 					xIn_NozzlePresent[4] AND
@@ -154,11 +154,11 @@ xIn_NozzleBarier:= 	(xIn_NozzlePresent[1] AND
 					xIn_NozzlePresent[29] AND
 					xIn_NozzlePresent[30] AND
 					xIn_NozzlePresent[31] AND
-					xIn_NozzlePresent[32]) OR (NOT machine.config.nozzleBarierEn);
+					xIn_NozzlePresent[32]) OR (NOT machine.config.nozzleBarrierEn);
 					
 					
 
-xIn_NozzleBarierAll:= (xIn_NozzleBarier1 AND xIn_NozzleBarier2 AND xIn_NozzleBarier3 AND xIn_NozzleBarier4) OR (NOT machine.config.nozzleBarierEn);
+xIn_NozzleBarrierAll:= (xIn_NozzleBarrier1 AND xIn_NozzleBarrier2 AND xIn_NozzleBarrier3 AND xIn_NozzleBarrier4) OR (NOT machine.config.nozzleBarrierEn);
 
 					
 (* ############################################################################################################## *)					

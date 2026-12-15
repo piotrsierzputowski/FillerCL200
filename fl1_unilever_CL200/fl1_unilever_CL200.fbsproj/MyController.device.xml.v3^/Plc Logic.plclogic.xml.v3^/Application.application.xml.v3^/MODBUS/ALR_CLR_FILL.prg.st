@@ -51,7 +51,7 @@ IF (wErr1_CLR <>0) THEN
 	IF (wErr1_CLR.8) THEN		xMBErr_CollCentrNozzle_Pos:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1111_1110_1111_1111);	END_IF
 	IF (wErr1_CLR.9) THEN		xMBErr_NoLiquid:= FALSE;				wErr1_CLR:= wErr1_CLR AND ( 2#1111_1101_1111_1111);	END_IF
 	IF (wErr1_CLR.10) THEN		xMBErr_DosingCycle:= FALSE;					wErr1_CLR:= wErr1_CLR AND ( 2#1111_1011_1111_1111);	END_IF
-	IF (wErr1_CLR.11) THEN		xMBErr_RozlaniePlynu:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1111_0111_1111_1111);	END_IF
+	IF (wErr1_CLR.11) THEN		xMBErr_LiquidSpill:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1111_0111_1111_1111);	END_IF
 	IF (wErr1_CLR.12) THEN		xMBErr_CentrLightCurtain:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1110_1111_1111_1111);	END_IF
 	IF (wErr1_CLR.13) THEN		xMBErr_MainAirValveFault:= FALSE;		wErr1_CLR:= wErr1_CLR AND ( 2#1101_1111_1111_1111);	END_IF
 	IF (wErr1_CLR.14) THEN		xMBErr_TankFL1AirValveFault:= FALSE;	wErr1_CLR:= wErr1_CLR AND ( 2#1011_1111_1111_1111);	END_IF

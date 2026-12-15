@@ -12,7 +12,7 @@ __METADATA__
   }
 }
 __DECLARATION__
-METHOD sensor_filtr
+METHOD sensor_filter
 VAR_INPUT
 END_VAR
 __IMPLEMENTATION__

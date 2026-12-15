@@ -75,10 +75,10 @@ END_IF
 
 (* ################### *)
 10:
-IF (machine.tray.state.inOK OR xIn_TrayInSens) AND xNozzleBarierOK THEN
+IF (machine.tray.state.inOK OR xIn_TrayInSens) AND xNozzleBarrierOK THEN
 	distep_ManMoveNozzles:= 20;
 ELSE	
-	IF xNozzleBarierOK THEN
+	IF xNozzleBarrierOK THEN
 		xMB_NozzleColision:= TRUE;
 	ELSE
 		IF (NOT xIn_NozzlePresent[1]) THEN xMBErr_Nozzle01_Extended:= TRUE;	END_IF
@@ -113,7 +113,7 @@ ELSE
 		IF (NOT xIn_NozzlePresent[30]) THEN xMBErr_Nozzle30_Extended:= TRUE; END_IF
 		IF (NOT xIn_NozzlePresent[31]) THEN xMBErr_Nozzle31_Extended:= TRUE; END_IF
 		IF (NOT xIn_NozzlePresent[32]) THEN xMBErr_Nozzle32_Extended:= TRUE; END_IF
-		IF xNozzleBarierOK THEN
+		IF xNozzleBarrierOK THEN
 			xMBErr_LightCurtain:= TRUE;	
 		END_IF
 	END_IF	
@@ -143,7 +143,7 @@ ELSIF (NOT machine.tray.state.inOK) AND (NOT xIn_TrayInSens) THEN
 	machine.MovePos_Nozzle.drive.init ();
 	xMB_NozzleColision:= TRUE;
 	distep_ManMoveNozzles:= 1000;
-ELSIF (NOT xNozzleBarierOK) THEN
+ELSIF (NOT xNozzleBarrierOK) THEN
 	machine.MovePos_Nozzle.drive.stopMove ();
 	machine.MovePos_Nozzle.drive.init ();
 	IF (NOT xIn_NozzlePresent[1]) THEN xMBErr_Nozzle01_Extended:= TRUE;	END_IF
@@ -178,7 +178,7 @@ ELSIF (NOT xNozzleBarierOK) THEN
 	IF (NOT xIn_NozzlePresent[30]) THEN xMBErr_Nozzle30_Extended:= TRUE;	END_IF
 	IF (NOT xIn_NozzlePresent[31]) THEN xMBErr_Nozzle31_Extended:= TRUE;	END_IF
 	IF (NOT xIn_NozzlePresent[32]) THEN xMBErr_Nozzle32_Extended:= TRUE;	END_IF
-IF xNozzleBarierOK THEN
+IF xNozzleBarrierOK THEN
 		xMBErr_LightCurtain:= TRUE;	
 	END_IF
 	distep_ManMoveNozzles:= 1000;

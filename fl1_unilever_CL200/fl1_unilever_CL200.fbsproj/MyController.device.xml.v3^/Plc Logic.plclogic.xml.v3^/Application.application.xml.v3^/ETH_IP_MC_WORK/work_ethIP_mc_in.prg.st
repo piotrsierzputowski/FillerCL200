@@ -117,41 +117,41 @@ wMB_ActVacumRot1:= ETH_MCToRotator1_VacumLev;
 wMB_ActVacumRot2:= ETH_MCToRotator2_VacumLev;
 
 (* ######################################################################## *)
-ETH_MCToFl_SDI_In.ProductOk[1]		:= WORD_TO_ProduktOK(iwEthernetIP_IW9,0);
-ETH_MCToFl_SDI_In.ProductOk[2]		:= WORD_TO_ProduktOK(iwEthernetIP_IW9,1);
-ETH_MCToFl_SDI_In.ProductOk[3]		:= WORD_TO_ProduktOK(iwEthernetIP_IW9,2);
-ETH_MCToFl_SDI_In.ProductOk[4]		:= WORD_TO_ProduktOK(iwEthernetIP_IW9,3);
-ETH_MCToFl_SDI_In.ProductOk[5]		:= WORD_TO_ProduktOK(iwEthernetIP_IW9,4);
-ETH_MCToFl_SDI_In.ProductOk[6]		:= WORD_TO_ProduktOK(iwEthernetIP_IW9,5);
-ETH_MCToFl_SDI_In.ProductOk[7]		:= WORD_TO_ProduktOK(iwEthernetIP_IW9,6);
-ETH_MCToFl_SDI_In.ProductOk[8]		:= WORD_TO_ProduktOK(iwEthernetIP_IW9,7);
+ETH_MCToFl_SDI_In.ProductOk[1]		:= WORD_TO_ProductOK(iwEthernetIP_IW9,0);
+ETH_MCToFl_SDI_In.ProductOk[2]		:= WORD_TO_ProductOK(iwEthernetIP_IW9,1);
+ETH_MCToFl_SDI_In.ProductOk[3]		:= WORD_TO_ProductOK(iwEthernetIP_IW9,2);
+ETH_MCToFl_SDI_In.ProductOk[4]		:= WORD_TO_ProductOK(iwEthernetIP_IW9,3);
+ETH_MCToFl_SDI_In.ProductOk[5]		:= WORD_TO_ProductOK(iwEthernetIP_IW9,4);
+ETH_MCToFl_SDI_In.ProductOk[6]		:= WORD_TO_ProductOK(iwEthernetIP_IW9,5);
+ETH_MCToFl_SDI_In.ProductOk[7]		:= WORD_TO_ProductOK(iwEthernetIP_IW9,6);
+ETH_MCToFl_SDI_In.ProductOk[8]		:= WORD_TO_ProductOK(iwEthernetIP_IW9,7);
 
-ETH_MCToFl_SDI_In.ProductOk[9]		:= WORD_TO_ProduktOK(iwEthernetIP_IW10,0);
-ETH_MCToFl_SDI_In.ProductOk[10]	:= WORD_TO_ProduktOK(iwEthernetIP_IW10,1);
-ETH_MCToFl_SDI_In.ProductOk[11]	:= WORD_TO_ProduktOK(iwEthernetIP_IW10,2);
-ETH_MCToFl_SDI_In.ProductOk[12]	:= WORD_TO_ProduktOK(iwEthernetIP_IW10,3);
-ETH_MCToFl_SDI_In.ProductOk[13]	:= WORD_TO_ProduktOK(iwEthernetIP_IW10,4);
-ETH_MCToFl_SDI_In.ProductOk[14]	:= WORD_TO_ProduktOK(iwEthernetIP_IW10,5);
-ETH_MCToFl_SDI_In.ProductOk[15]	:= WORD_TO_ProduktOK(iwEthernetIP_IW10,6);
-ETH_MCToFl_SDI_In.ProductOk[16]	:= WORD_TO_ProduktOK(iwEthernetIP_IW10,7);
+ETH_MCToFl_SDI_In.ProductOk[9]		:= WORD_TO_ProductOK(iwEthernetIP_IW10,0);
+ETH_MCToFl_SDI_In.ProductOk[10]	:= WORD_TO_ProductOK(iwEthernetIP_IW10,1);
+ETH_MCToFl_SDI_In.ProductOk[11]	:= WORD_TO_ProductOK(iwEthernetIP_IW10,2);
+ETH_MCToFl_SDI_In.ProductOk[12]	:= WORD_TO_ProductOK(iwEthernetIP_IW10,3);
+ETH_MCToFl_SDI_In.ProductOk[13]	:= WORD_TO_ProductOK(iwEthernetIP_IW10,4);
+ETH_MCToFl_SDI_In.ProductOk[14]	:= WORD_TO_ProductOK(iwEthernetIP_IW10,5);
+ETH_MCToFl_SDI_In.ProductOk[15]	:= WORD_TO_ProductOK(iwEthernetIP_IW10,6);
+ETH_MCToFl_SDI_In.ProductOk[16]	:= WORD_TO_ProductOK(iwEthernetIP_IW10,7);
 
-ETH_MCToFl_SDI_In.ProductOk[17]	:= WORD_TO_ProduktOK(iwEthernetIP_IW11,0);
-ETH_MCToFl_SDI_In.ProductOk[18]	:= WORD_TO_ProduktOK(iwEthernetIP_IW11,1);
-ETH_MCToFl_SDI_In.ProductOk[19]	:= WORD_TO_ProduktOK(iwEthernetIP_IW11,2);
-ETH_MCToFl_SDI_In.ProductOk[20]	:= WORD_TO_ProduktOK(iwEthernetIP_IW11,3);
-ETH_MCToFl_SDI_In.ProductOk[21]	:= WORD_TO_ProduktOK(iwEthernetIP_IW11,4);
-ETH_MCToFl_SDI_In.ProductOk[22]	:= WORD_TO_ProduktOK(iwEthernetIP_IW11,5);
-ETH_MCToFl_SDI_In.ProductOk[23]	:= WORD_TO_ProduktOK(iwEthernetIP_IW11,6);
-ETH_MCToFl_SDI_In.ProductOk[24]	:= WORD_TO_ProduktOK(iwEthernetIP_IW11,7);
+ETH_MCToFl_SDI_In.ProductOk[17]	:= WORD_TO_ProductOK(iwEthernetIP_IW11,0);
+ETH_MCToFl_SDI_In.ProductOk[18]	:= WORD_TO_ProductOK(iwEthernetIP_IW11,1);
+ETH_MCToFl_SDI_In.ProductOk[19]	:= WORD_TO_ProductOK(iwEthernetIP_IW11,2);
+ETH_MCToFl_SDI_In.ProductOk[20]	:= WORD_TO_ProductOK(iwEthernetIP_IW11,3);
+ETH_MCToFl_SDI_In.ProductOk[21]	:= WORD_TO_ProductOK(iwEthernetIP_IW11,4);
+ETH_MCToFl_SDI_In.ProductOk[22]	:= WORD_TO_ProductOK(iwEthernetIP_IW11,5);
+ETH_MCToFl_SDI_In.ProductOk[23]	:= WORD_TO_ProductOK(iwEthernetIP_IW11,6);
+ETH_MCToFl_SDI_In.ProductOk[24]	:= WORD_TO_ProductOK(iwEthernetIP_IW11,7);
 
-ETH_MCToFl_SDI_In.ProductOk[25]	:= WORD_TO_ProduktOK(iwEthernetIP_IW12,0);
-ETH_MCToFl_SDI_In.ProductOk[26]	:= WORD_TO_ProduktOK(iwEthernetIP_IW12,1);
-ETH_MCToFl_SDI_In.ProductOk[27]	:= WORD_TO_ProduktOK(iwEthernetIP_IW12,2);
-ETH_MCToFl_SDI_In.ProductOk[28]	:= WORD_TO_ProduktOK(iwEthernetIP_IW12,3);
-ETH_MCToFl_SDI_In.ProductOk[29]	:= WORD_TO_ProduktOK(iwEthernetIP_IW12,4);
-ETH_MCToFl_SDI_In.ProductOk[30]	:= WORD_TO_ProduktOK(iwEthernetIP_IW12,5);
-ETH_MCToFl_SDI_In.ProductOk[31]	:= WORD_TO_ProduktOK(iwEthernetIP_IW12,6);
-ETH_MCToFl_SDI_In.ProductOk[32]	:= WORD_TO_ProduktOK(iwEthernetIP_IW12,7);
+ETH_MCToFl_SDI_In.ProductOk[25]	:= WORD_TO_ProductOK(iwEthernetIP_IW12,0);
+ETH_MCToFl_SDI_In.ProductOk[26]	:= WORD_TO_ProductOK(iwEthernetIP_IW12,1);
+ETH_MCToFl_SDI_In.ProductOk[27]	:= WORD_TO_ProductOK(iwEthernetIP_IW12,2);
+ETH_MCToFl_SDI_In.ProductOk[28]	:= WORD_TO_ProductOK(iwEthernetIP_IW12,3);
+ETH_MCToFl_SDI_In.ProductOk[29]	:= WORD_TO_ProductOK(iwEthernetIP_IW12,4);
+ETH_MCToFl_SDI_In.ProductOk[30]	:= WORD_TO_ProductOK(iwEthernetIP_IW12,5);
+ETH_MCToFl_SDI_In.ProductOk[31]	:= WORD_TO_ProductOK(iwEthernetIP_IW12,6);
+ETH_MCToFl_SDI_In.ProductOk[32]	:= WORD_TO_ProductOK(iwEthernetIP_IW12,7);
 
 (* ###################################################################################################################### *)
 

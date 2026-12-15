@@ -123,7 +123,7 @@ END_IF
 //############## Autotune ##############
 
 100:
-IF i_stSter.enable AND q_stState.can_OK AND q_stState.pwrStatus AND NOT q_stState.runing AND xAutotune THEN
+IF i_stCtrl.enable AND q_stState.can_OK AND q_stState.pwrStatus AND NOT q_stState.runing AND xAutotune THEN
 	xAutotuneDone := FALSE;
 	xAutotuneError := FALSE;
 	diStep_ReadWriteSDO:= 110;

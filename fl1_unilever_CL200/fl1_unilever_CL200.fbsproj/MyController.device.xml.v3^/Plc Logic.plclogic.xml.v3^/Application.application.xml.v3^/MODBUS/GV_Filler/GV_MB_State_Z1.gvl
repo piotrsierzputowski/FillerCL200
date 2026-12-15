@@ -24,7 +24,7 @@ VAR_GLOBAL
 	xMB_STOP_Zx						(*AT  %MX500.4*) : BOOL; 	(* Trwa zatrzymywanie *)
 	xMB_PWR_Zx					 	(*AT  %MX500.5*) : BOOL;
 	xMB_Ovr_Z12_PAX					(*AT  %MX500.6*) : BOOL;  	(* Przepelnienie - zakrecarka Z12 *)
-	xMB_Ovr_Z12_OPAK				 	(*AT  %MX500.7*) : BOOL;  	(* Przepelnienie - zakrecarka Z34 *)
+	xMB_Ovr_Z12_PACK				 	(*AT  %MX500.7*) : BOOL;  	(* Przepelnienie - zakrecarka Z34 *)
 	xMB_Wait_Z12						(*AT  %MX500.8*) : BOOL; 	(* Oczekiwanie na opakowania Z12 *)
 	xMB_Wait_Z34						(*AT  %MX500.9*) : BOOL; 	(* Oczekiwanie na opakowania Z34 *)
 	xMB_Que_Pack_Z12					(*AT  %MX500.10*) : BOOL;	(* Kolejka opakowan Z12 *)

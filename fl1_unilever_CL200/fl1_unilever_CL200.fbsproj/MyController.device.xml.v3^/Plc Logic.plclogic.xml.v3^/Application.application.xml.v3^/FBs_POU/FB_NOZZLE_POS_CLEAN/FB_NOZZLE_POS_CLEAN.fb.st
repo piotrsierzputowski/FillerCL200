@@ -17,7 +17,7 @@ VAR_INPUT
 	enable						: BOOL;
 	extError					: BOOL;	
 	trayInSensor				: BOOL;
-	barierSensor				: BOOL;
+	barrierSensor				: BOOL;
 	initStatus					: BOOL;
 	param						: NOZZLE_POS_CLEAN_PARAM;
 END_VAR
@@ -96,9 +96,9 @@ ELSIF (NOT tray.state.inOK) AND (NOT trayInSensor) THEN
 	MovePos_Nozzle.drive.stopMove ();
 	state.err_Tray:= TRUE;
 	distep_FB_NozzleClean:= 5000;
-ELSIF (NOT barierSensor) THEN
+ELSIF (NOT barrierSensor) THEN
 	MovePos_Nozzle.drive.stopMove ();
-	state.err_Barier:= TRUE;
+	state.err_Barrier:= TRUE;
 	distep_FB_NozzleClean:= 5000;
 ELSIF extError THEN
 	MovePos_Nozzle.drive.stopMove ();
@@ -154,9 +154,9 @@ ELSIF (NOT tray.state.inOK) AND (NOT trayInSensor) THEN
 	MovePos_Nozzle.drive.stopMove ();
 	state.err_Tray:= TRUE;
 	distep_FB_NozzleClean:= 5000;
-ELSIF (NOT barierSensor) THEN
+ELSIF (NOT barrierSensor) THEN
 	MovePos_Nozzle.drive.stopMove ();
-	state.err_Barier:= TRUE;
+	state.err_Barrier:= TRUE;
 	distep_FB_NozzleClean:= 5000;
 ELSIF extError THEN
 	MovePos_Nozzle.drive.stopMove ();
@@ -217,9 +217,9 @@ ELSIF (NOT tray.state.inOK) AND (NOT trayInSensor) THEN
 	MovePos_Nozzle.drive.stopMove ();
 	state.err_Tray:= TRUE;
 	distep_FB_NozzleClean:= 5000;
-ELSIF (NOT barierSensor) THEN
+ELSIF (NOT barrierSensor) THEN
 	MovePos_Nozzle.drive.stopMove ();
-	state.err_Barier:= TRUE;
+	state.err_Barrier:= TRUE;
 	distep_FB_NozzleClean:= 5000;
 ELSIF extError THEN
 	MovePos_Nozzle.drive.stopMove ();
