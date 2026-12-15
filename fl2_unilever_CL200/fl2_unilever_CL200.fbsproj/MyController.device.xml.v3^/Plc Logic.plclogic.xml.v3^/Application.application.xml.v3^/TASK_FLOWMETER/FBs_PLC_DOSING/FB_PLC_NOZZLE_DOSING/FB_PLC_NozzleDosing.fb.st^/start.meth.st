@@ -23,6 +23,7 @@ state.doneCycle			:= FALSE;
 state.inCycle			:= FALSE;
 state.runing			:= FALSE;
 state.dosing			:= FALSE;
+state.valveClosed		:= FALSE;
 xStopDosing				:= FALSE;
 state.cntReset			:= FALSE;
 xShowAwgFlow			:= FALSE;

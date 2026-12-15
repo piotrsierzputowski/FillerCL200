@@ -22,6 +22,7 @@ STRUCT
 	rAvgFlowSpeed		: REAL;
 	rDoseOverFill		: REAL;
 	valve				: BOOL;
+	valveClosed			: BOOL;		// FIL-07: valve closed at the end of this dose (dose correction may still run)
 	
 	flow_Rdy			: BOOL;
 	flowNC				: BOOL;

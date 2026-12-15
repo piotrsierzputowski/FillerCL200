@@ -80,6 +80,7 @@ VAR
 	
 	xNozzlesPreDown						: BOOL;			// FIL-05: N1 pre-move started while the centring device closes
 	xDosingStartedEarly					: BOOL;			// FIL-06: dosing started during lowering at NozzlesPos_DosingTrigger
+	xCloseManifoldAfterDone				: BOOL;			// FIL-07: close the manifold valve only after the dose correction
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################# *)
@@ -224,6 +225,7 @@ E_FillerStep.CENTR_DOWN_INIT:
 // centring devices down 
 xNozzlesPreDown:= FALSE;
 xDosingStartedEarly:= FALSE;
+xCloseManifoldAfterDone:= FALSE;
 TON_DelayCentrDown (IN:= FALSE, PT:= , Q=> , ET=> );
 TON_CheckCentrClose (IN:= FALSE, PT:= , Q=> , ET=> );
 TON_KeepCheckCentrClose (IN:= FALSE, PT:= , Q=> , ET=> );
@@ -441,6 +443,9 @@ ELSIF dosingModule.state.done THEN
 ELSIF dosingModule.state.error THEN
 	// error during dosing 
 	distep_FB_Filler:= E_FillerStep.DOSING_ERROR;
+ELSIF dosingModule.state.allValvesClosed THEN
+	// FIL-07: all valves closed - move on, the dose correction finishes in the background
+	distep_FB_Filler:= E_FillerStep.DOSING_END_NOZZLES_STOPPED;
 ELSIF TON_WaitForStartDosing.Q THEN
 	state.err_DosingCycle:= TRUE;
 	distep_FB_Filler:= E_FillerStep.STOP;
@@ -473,6 +478,9 @@ ELSIF dosingModule.state.error THEN
 	// error during dosing 
 	state.err_DosingCycle:= TRUE;
 	distep_FB_Filler:= E_FillerStep.DOSING_ERROR;
+ELSIF dosingModule.state.allValvesClosed THEN
+	// FIL-07: all valves closed - move on, the dose correction finishes in the background
+	distep_FB_Filler:= E_FillerStep.DOSING_END_NOZZLES_MOVING;
 ELSIF movePos_Nozzle.state.actPos <= param.NozzlesPos_InCycle1 THEN
 	// nozzles past pos NozzlesPos_InCycle1 - speed change
 	distep_FB_Filler:= E_FillerStep.NOZZLES_UP_2;
@@ -511,6 +519,9 @@ ELSIF dosingModule.state.error THEN
 	// error during dosing 
 	state.err_DosingCycle:= TRUE;
 	distep_FB_Filler:= E_FillerStep.DOSING_ERROR;
+ELSIF dosingModule.state.allValvesClosed THEN
+	// FIL-07: all valves closed - move on, the dose correction finishes in the background
+	distep_FB_Filler:= E_FillerStep.DOSING_END_NOZZLES_MOVING;
 ELSIF movePos_Nozzle.state.done THEN
 	// NozzlesPos_InCycle2 OK
 	IF (NOT param.centrDelayOFF) THEN
@@ -542,6 +553,9 @@ ELSIF dosingModule.state.error THEN
 	// error during dosing 
 	state.err_DosingCycle:= TRUE;
 	distep_FB_Filler:= E_FillerStep.DOSING_ERROR;
+ELSIF dosingModule.state.allValvesClosed THEN
+	// FIL-07: all valves closed - move on, the dose correction finishes in the background
+	distep_FB_Filler:= E_FillerStep.DOSING_END_NOZZLES_STOPPED;
 ELSIF movePos_Nozzle.state.error THEN
 	movePos_Nozzle.drive.init ();
 	state.err_AxisNozzle:= TRUE;
@@ -575,7 +589,12 @@ E_FillerStep.DOSING_END_NOZZLES_STOPPED:
 IF (NOT param.centrDelayOFF) THEN
 	center.fastStop ();
 END_IF
-vN_ManifoldValve.fastStop();
+IF dosingModule.state.done THEN
+	vN_ManifoldValve.fastStop();
+ELSE
+	// FIL-07: dose correction still measuring - close the manifold valve in WAIT_DOSING_DONE, as before only after the correction
+	xCloseManifoldAfterDone:= TRUE;
+END_IF
 movePos_Nozzle.drive.init ();
 movePos_Nozzle.param.target:= param.NozzlesPos_Wait;
 movePos_Nozzle.param.speed:=  param.NozzlesUpSpeedAfterCycle;
@@ -694,7 +713,22 @@ E_FillerStep.CHECK_NO_DOSING:
 IF state.noDosing THEN
 	distep_FB_Filler:= E_FillerStep.NO_DOSING_DELAY_RESET;	
 ELSE
-	distep_FB_Filler:= E_FillerStep.RELEASE_TRAY;	
+	distep_FB_Filler:= E_FillerStep.WAIT_DOSING_DONE;	
+END_IF
+
+(* ################################################# *)
+E_FillerStep.WAIT_DOSING_DONE:
+// FIL-07: the nozzles went up as soon as all valves closed; wait for the dose correction to finish
+// before the cycle is done (MC12 gets product OK from the final dose).
+IF dosingModule.state.done THEN
+	IF xCloseManifoldAfterDone THEN
+		vN_ManifoldValve.fastStop();
+		xCloseManifoldAfterDone:= FALSE;
+	END_IF
+	distep_FB_Filler:= E_FillerStep.RELEASE_TRAY;
+ELSIF dosingModule.state.error THEN
+	state.err_DosingCycle:= TRUE;
+	distep_FB_Filler:= E_FillerStep.DOSING_ERROR;
 END_IF
 
 (* ################################################# *)
@@ -754,6 +788,7 @@ E_FillerStep.STOP:
 state.nozzleOnDownPos	:= FALSE;
 xNozzlesPreDown:= FALSE;
 xDosingStartedEarly:= FALSE;
+xCloseManifoldAfterDone:= FALSE;
 lowlevelIgnore:= FALSE;
 state.done:= FALSE;
 state.doneCycle:= FALSE;

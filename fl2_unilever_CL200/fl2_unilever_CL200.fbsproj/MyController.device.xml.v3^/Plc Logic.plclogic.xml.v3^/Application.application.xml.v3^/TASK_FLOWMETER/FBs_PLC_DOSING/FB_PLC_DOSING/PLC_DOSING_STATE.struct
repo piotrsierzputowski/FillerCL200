@@ -21,6 +21,7 @@ STRUCT
 	flowNC				: BOOL;
 	flowWC				: BOOL;
 	flowLatchWC			: BOOL;
+	allValvesClosed		: BOOL;		// FIL-07: all active nozzle valves closed in this dosing cycle (correction may still run)
 	
 	distep_FB_Dosing	: DINT;
 	

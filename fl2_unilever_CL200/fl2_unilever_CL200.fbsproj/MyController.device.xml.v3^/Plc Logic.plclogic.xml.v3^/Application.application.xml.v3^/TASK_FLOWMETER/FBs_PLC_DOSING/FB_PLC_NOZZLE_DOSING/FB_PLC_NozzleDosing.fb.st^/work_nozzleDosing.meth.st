@@ -195,6 +195,7 @@ END_IF
 (* ################################################# *)
 E_NozzleDosingStep.CLOSE_VALVE:
 nozzleValve:= FALSE;
+state.valveClosed:= TRUE;	// FIL-07: the filler may move on, the correction below runs in the background
 state.flowWC:= FALSE;
 distep_FB_NozzleDosing:= E_NozzleDosingStep.VALVE_CLOSED;
 

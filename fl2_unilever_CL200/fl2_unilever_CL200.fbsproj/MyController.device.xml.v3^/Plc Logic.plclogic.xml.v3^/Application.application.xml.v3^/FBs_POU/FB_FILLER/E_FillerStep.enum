@@ -51,6 +51,7 @@ TYPE E_FillerStep :
 	CHECK_TRAY_BARRIER_UP         := 1110,  // check tray and nozzle barrier after centring device open
 	NOZZLES_FINAL_WAIT_POS        := 1130,  // N1 to wait position after cycle
 	CHECK_NO_DOSING               := 1140,  // cycle without dosing?
+	WAIT_DOSING_DONE              := 1145,  // FIL-07: wait for the dose correction to finish (product OK for MC12)
 	NO_DOSING_DELAY_RESET         := 1150,  // reset no-dosing delay timer
 	NO_DOSING_DELAY               := 1160,  // no-dosing delay (3 s)
 	RELEASE_TRAY                  := 1200,  // check positions, release tray
