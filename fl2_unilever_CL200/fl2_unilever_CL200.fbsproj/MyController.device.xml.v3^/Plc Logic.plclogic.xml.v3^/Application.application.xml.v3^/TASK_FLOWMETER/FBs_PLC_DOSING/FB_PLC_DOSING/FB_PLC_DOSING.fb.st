@@ -158,7 +158,7 @@ TON_CycleTimeMesurment(IN:= state.inCycle, PT:= T#100S, Q=> , ET=> );
 CASE distep_FB_Dosing OF
 
 (* ################################################# *)
-0:
+0: // Idle: on start request reset state, enable dosing module, go to 10
 IF enable AND (NOT extError) AND xStartDosing THEN
 	state.done:= FALSE;
 	state.doneCycle:= FALSE;
@@ -184,7 +184,7 @@ ELSIF (NOT enable) THEN
 END_IF
 
 (* ################################################# *)
-10:
+10: // Check product not dry (if dosing on), else dry error and go to 5000
 IF (NOT dryState) OR (NOT param.dosingON) THEN
 	distep_FB_Dosing:= 20;
 ELSE
@@ -193,7 +193,7 @@ ELSE
 END_IF
 
 (* ################################################# *)
-20:
+20: // Enable module and open input valve, reset module wait timer, go to 30
 IF param.dosingON THEN
 	xRunModule:= TRUE;
 	inputValve.fastStart ();
@@ -205,7 +205,7 @@ IF (NOT TON_WaitForModule.Q) THEN
 END_IF
 
 (* ################################################# *)
-30:
+30: // Wait for input valve open and OK; on stop/error/dry go to 5000
 IF param.dosingON THEN
 	inputValve.fastStart ();
 END_IF
@@ -219,7 +219,7 @@ ELSIF dryState AND param.dosingON THEN
 END_IF
 
 (* ################################################# *)
-40:
+40: // Wait up to 2 s for all flowmeters ready, else module error -> 5000
 TON_WaitForModule(IN:= TRUE, PT:= T#2S, Q=> , ET=> );
 IF flow_Rdy OR (NOT param.dosingON) THEN
 	distep_FB_Dosing:= 60;	
@@ -229,14 +229,14 @@ ELSIF TON_WaitForModule.Q THEN
 END_IF
 
 (* ################################################# *)
-60:
+60: // Reset dosing cycle timeout timer, go to 100
 TON_CycleTimeout(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_CycleTimeout.Q) THEN
 	distep_FB_Dosing:= 100;	
 END_IF
 
 (* ################################################# *)
-100:
+100: // Check tray present, else tray error and go to 5000
 IF tray.state.inOK OR trayInSensor THEN
 	distep_FB_Dosing:= 200;
 ELSE
@@ -247,7 +247,7 @@ END_IF
 
 (* ################################################# *)
 (* ################################################# *)
-200:
+200: // Check all flowmeters ready, else module error and go to 5000
 IF flow_Rdy OR (NOT param.dosingON) THEN
 	distep_FB_Dosing:= 210;	
 ELSE 
@@ -256,7 +256,7 @@ ELSE
 END_IF
 
 (* ################################################# *)
-210:
+210: // Set in-cycle, start dosing on active nozzles; sim mode -> 2000
 state.inCycle:= TRUE;
 xPaxDosing:= FALSE;
 IF param.dosingON THEN
@@ -271,7 +271,7 @@ ELSE
 END_IF
 
 (* ################################################# *)
-220:
+220: // Clear per-nozzle dosing done flags, go to 230
 	FOR idx:= 1 TO param.numberOfNozzles DO
 		dosingDone[idx]:= 	FALSE;
 	END_FOR	
@@ -279,7 +279,7 @@ END_IF
 distep_FB_Dosing:= 230;
 
 (* ################################################# *)
-230:
+230: // Wait for fast/main flow or end of dosing; stop->500, timeout->5000
 TON_CycleTimeout(IN:= TRUE, PT:= timMaxTimeCycle, Q=> , ET=> );
 
 IF flow_All_WC OR state.flowLatchWC OR flow_End THEN	
@@ -297,14 +297,14 @@ END_IF
 
 (* ########
 ######################################### *)
-240:
+240: // Reset dosing cycle timeout timer, go to 250
 TON_CycleTimeout(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_CycleTimeout.Q) THEN
 	distep_FB_Dosing:= 250;	
 END_IF
 
 (* ################################################# *)
-250:
+250: // Wait for all nozzles done; stop->500, timeout error->5000
 TON_CycleTimeout(IN:= TRUE, PT:= timMaxTimeCycle, Q=> , ET=> );
 
 IF flow_End THEN
@@ -327,7 +327,7 @@ END_IF
 
 (* #################################################################################### *)
 (* ################################################# *)
-300:
+300: // Dosing finished: store dosing time, clear in-cycle, go to 310
 IF flow_End THEN
 	xPaxDosing:= TRUE;	
 END_IF
@@ -338,12 +338,12 @@ state.inCycle:= FALSE;
 distep_FB_Dosing:= 310;
 
 (* ################################################# *)
-310:
+310: // Pass-through to dosing end step 1000
 distep_FB_Dosing:= 1000;
 
 (* #################################################################################### *)
 (* ################################################# *)
-500:
+500: // Dosing aborted: clear dosing state flags, go to 5000
 flowDosing:= FALSE;
 state.inCycle:= FALSE;
 state.done:= FALSE;
@@ -356,7 +356,7 @@ distep_FB_Dosing:= 5000;
 
 (* #################################################################################### *)
 (* ################################################# *)
-1000:
+1000: // Dosing end: set done, evaluate per-nozzle product OK (min/max), 1020
 // dosing end
 flowDosing:= FALSE;
 state.inCycle:= FALSE;
@@ -378,27 +378,27 @@ END_FOR
 distep_FB_Dosing:= 1020;
 
 (* ################################################# *)
-1020:
+1020: // Clear start/stop requests, return to 0
 xStartDosing:= FALSE;
 xStopDosing:= FALSE;
 distep_FB_Dosing:= 0;
 
 (* #################################################################################### *)
 (* ################################################# *)
-2000:
+2000: // Simulation: reset simulation timer, go to 2010
 TON_CycleTimeSimulate(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_CycleTimeSimulate.Q) THEN
 	distep_FB_Dosing:= 2010;	
 END_IF
 
 (* ################################################# *)
-2010:
+2010: // Simulation: set internal slow flow (NC), go to 2020
 xInternalFlowWC:= FALSE;
 xInternalFlowNC:= TRUE;
 distep_FB_Dosing:= 2020;
 
 (* ################################################# *)
-2020:
+2020: // Simulation: wait first-dose time; stop/start lost/disable -> 500
 TON_CycleTimeSimulate(IN:= TRUE, PT:= timSimFirstDose, Q=> , ET=> );
 IF TON_CycleTimeSimulate.Q THEN
 	distep_FB_Dosing:= 2030;
@@ -411,20 +411,20 @@ ELSIF (NOT enable) THEN
 END_IF
 
 (* ################################################# *)
-2030:
+2030: // Simulation: reset simulation timer, go to 2040
 TON_CycleTimeSimulate(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_CycleTimeSimulate.Q) THEN
 	distep_FB_Dosing:= 2040;	
 END_IF
 
 (* ################################################# *)
-2040:
+2040: // Simulation: set internal fast flow (WC), go to 2050
 xInternalFlowWC:= TRUE;
 xInternalFlowNC:= FALSE;
 distep_FB_Dosing:= 2050;
 
 (* ################################################# *)
-2050:
+2050: // Simulation: wait main-dose time; stop/start lost/disable -> 500
 TON_CycleTimeSimulate(IN:= TRUE, PT:= timSimTotalDose, Q=> , ET=> );
 IF TON_CycleTimeSimulate.Q THEN
 	distep_FB_Dosing:= 2060;
@@ -437,20 +437,20 @@ ELSIF (NOT enable) THEN
 END_IF
 
 (* ################################################# *)
-2060:
+2060: // Simulation: reset simulation timer, go to 2070
 TON_CycleTimeSimulate(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_CycleTimeSimulate.Q) THEN
 	distep_FB_Dosing:= 2070;	
 END_IF
 
 (* ################################################# *)
-2070:
+2070: // Simulation: set internal slow flow (NC) again, go to 2080
 xInternalFlowNC:= TRUE;
 xInternalFlowWC:= FALSE;
 distep_FB_Dosing:= 2080;
 
 (* ################################################# *)
-2080:
+2080: // Simulation: wait end-dose time; stop/start lost/disable -> 500
 TON_CycleTimeSimulate(IN:= TRUE, PT:= timSimEndDose, Q=> , ET=> );
 IF TON_CycleTimeSimulate.Q THEN
 	distep_FB_Dosing:= 2090;
@@ -463,13 +463,13 @@ ELSIF (NOT enable) THEN
 END_IF
 
 (* ################################################# *)
-2090:
+2090: // Simulation: clear internal flow signals, go to 2100
 xInternalFlowNC:= FALSE;
 xInternalFlowWC:= FALSE;
 distep_FB_Dosing:= 2100;
 
 (* ################################################# *)
-2100:
+2100: // Simulation end: evaluate product OK per nozzle, set done, go to 2110
 FOR idx:= 1 TO param.numberOfNozzles DO
 	IF (plcNozzleDosing[idx].state.done OR NOT(plcNozzleDosing[idx].param.nozzleON)) THEN
 		fl_ProductOk[idx]:=TRUE;	
@@ -491,7 +491,7 @@ state.done:= TRUE;
 distep_FB_Dosing:= 2110;
 
 (* ################################################# *)
-2110:
+2110: // Clear start/stop requests, return to 0
 xStartDosing:= FALSE;
 xStopDosing:= FALSE;
 distep_FB_Dosing:= 0;
@@ -500,7 +500,7 @@ distep_FB_Dosing:= 0;
 
 (* #################################################################################### *)
 (* ################################################# *)
-5000:
+5000: // Error/abort: close input valve, disable module, clear flags, 5010
 inputValve.fastStop ();
 state.inCycle:= FALSE;
 state.runing:= FALSE;
@@ -513,7 +513,7 @@ state.flowLatchWC:= FALSE;
 distep_FB_Dosing:= 5010;
 
 (* ################################################# *)
-5010:
+5010: // Clear start/stop requests, return to 0
 xStartDosing:= FALSE;
 xStopDosing:= FALSE;
 distep_FB_Dosing:= 0;

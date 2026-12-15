@@ -68,7 +68,7 @@ state.distep:= distep_FB_NozzleClean;
 CASE distep_FB_NozzleClean OF
 
 (* ################################################# *)
-0:
+0: // Idle: on clean-pos or back request activate sealing valve, 50 / 200
 IF enable AND (NOT extError) AND xStartCleanPos  THEN
 	state.done:= FALSE;
 	state.doneBack:= FALSE;
@@ -84,14 +84,14 @@ ELSIF enable AND (NOT extError) AND xStartBack  THEN
 END_IF
 
 (* ################################################# *)
-50:
+50: // Set N1 nozzle axis target to normal position at up speed, go to 60
 MovePos_Nozzle.drive.init ();
 MovePos_Nozzle.param.speed:= param.NozzlesUpSpeed;
 MovePos_Nozzle.param.target:= param.NozzlesPos_Norm;
 distep_FB_NozzleClean:= 60;
 
 (* ################################################# *)
-60:
+60: // Move N1 to normal position; done->100; axis/tray/barrier error->5000
 	MovePos_Nozzle.drive.startMove ();
 IF MovePos_Nozzle.state.done THEN
 	machine.MovePos_Nozzle.drive.init ();
@@ -114,17 +114,17 @@ END_IF
 
 (* #################################################################################### *)
 (* ################################################# *)
-100:
+100: // Pass-through, go to 110
 	distep_FB_NozzleClean:= 110;
 
 (* ################################################# *)
-110:
+110: // Set P1 axis target to cleaning position at out speed, go to 120
 MovePos_P1.drive.init ();
 MovePos_P1.param.speed:= param.NozzlesOutSpeed;
 MovePos_P1.param.target:= param.NozzlesP1Pos_Clean;
 distep_FB_NozzleClean:= 120;
 (* ################################################# *)
-120:
+120: // Move P1 to cleaning position; done->130; axis/tray error->5000
 	MovePos_P1.drive.startMove ();
 IF MovePos_P1.state.done THEN
 	MovePos_P1.drive.init ();
@@ -142,14 +142,14 @@ ELSIF extError THEN
 END_IF
 
 (* ################################################# *)
-130:
+130: // Set N1 nozzle axis target to cleaning position at down speed, 140
 MovePos_Nozzle.drive.init ();
 MovePos_Nozzle.param.speed:= param.NozzlesDownSpeed;
 MovePos_Nozzle.param.target:= param.NozzlesPos_Clean;
 distep_FB_NozzleClean:= 140;
 
 (* ################################################# *)
-140:
+140: // Move N1 to cleaning position; done->150; axis/tray/barrier err->5000
 	MovePos_Nozzle.drive.startMove ();
 IF MovePos_Nozzle.state.done THEN
 	machine.MovePos_Nozzle.drive.init ();
@@ -171,7 +171,7 @@ ELSIF extError THEN
 END_IF
 
 (* ################################################# *)
-150:
+150: // Open sealing clean valve and positioner valves, wait valve on, 160
 sealingCleanValve.fastStart ();
 xPositionerValvesOpen:=TRUE;
 IF sealingCleanValve.state.out THEN
@@ -179,7 +179,7 @@ IF sealingCleanValve.state.out THEN
 END_IF
 
 (* ################################################# *)
-160:
+160: // Clean position reached: set done, clear start request, go to 6000
 state.doneBack:= FALSE;
 state.done:= TRUE;
 xStartCleanPos:= FALSE;
@@ -189,7 +189,7 @@ distep_FB_NozzleClean:= 6000;
 
 (* #################################################################################### *)
 (* ################################################# *)
-200:
+200: // Back: close sealing clean valve, wait valve off, go to 210
 TON_WaitForValve(IN:= FALSE, PT:= , Q=> , ET=> );
 
 sealingCleanValve.fastStop ();
@@ -198,21 +198,21 @@ IF (NOT sealingCleanValve.state.out) AND (NOT TON_WaitForValve.Q) THEN
 END_IF
 
 (* ################################################# *)
-210:
+210: // Wait 2 s for valve to close, then go to 300
 TON_WaitForValve(IN:= TRUE, PT:= T#2S, Q=> , ET=> );
 IF TON_WaitForValve.Q THEN
 	distep_FB_NozzleClean:= 300;	
 END_IF
 
 (* ################################################# *)
-300:
+300: // Set N1 nozzle axis target to normal position at up speed, go to 310
 MovePos_Nozzle.drive.init ();
 MovePos_Nozzle.param.speed:= param.NozzlesUpSpeed;
 MovePos_Nozzle.param.target:= param.NozzlesPos_Norm;
 distep_FB_NozzleClean:= 310;
 
 (* ################################################# *)
-310:
+310: // Move N1 to normal position; done->320; axis/tray/barrier err->5000
 	MovePos_Nozzle.drive.startMove ();
 IF MovePos_Nozzle.state.done THEN
 	machine.MovePos_Nozzle.drive.init ();
@@ -234,14 +234,14 @@ ELSIF extError THEN
 END_IF
 
 (* ################################################# *)
-320:
+320: // Set P1 axis target to normal position at in speed, go to 330
 MovePos_P1.drive.init ();
 MovePos_P1.param.speed:= param.NozzlesInSpeed;
 MovePos_P1.param.target:= param.NozzlesP1Pos_Norm;
 distep_FB_NozzleClean:= 330;
 
 (* ################################################# *)
-330:
+330: // Move P1 to normal position; done->340; axis/tray error->5000
 	MovePos_P1.drive.startMove ();
 IF MovePos_P1.state.done THEN
 	MovePos_P1.drive.init ();
@@ -259,7 +259,7 @@ ELSIF extError THEN
 END_IF
 
 (* ################################################# *)
-340:
+340: // Back position reached: set doneBack, go to 6000
 state.done:= FALSE;
 state.doneBack:= TRUE;
 distep_FB_NozzleClean:= 6000;
@@ -269,7 +269,7 @@ distep_FB_NozzleClean:= 6000;
 
 (* #################################################################################### *)
 (* ################################################# *)
-5000:
+5000: // Error: clear done flags and running, deactivate sealing valve, 5010
 state.done:= FALSE;
 state.doneBack:= FALSE;
 state.runing:= FALSE;
@@ -277,7 +277,7 @@ sealingCleanValve.deactive ();
 distep_FB_NozzleClean:= 5010;
 
 (* ################################################# *)
-5010:
+5010: // Clear start/stop/back requests, return to 0
 xStartCleanPos	:= FALSE;
 xStopCleanPos	:= FALSE;
 xStartBack		:= FALSE;
@@ -286,13 +286,13 @@ distep_FB_NozzleClean:= 0;
 
 (* #################################################################################### *)
 (* ################################################# *)
-6000:
+6000: // End: clear running, deactivate sealing clean valve, go to 6010
 state.runing:= FALSE;
 sealingCleanValve.deactive ();
 distep_FB_NozzleClean:= 6010;
 
 (* ################################################# *)
-6010:
+6010: // Clear start/stop/back requests, return to 0
 xStartCleanPos	:= FALSE;
 xStopCleanPos	:= FALSE;
 xStartBack		:= FALSE;

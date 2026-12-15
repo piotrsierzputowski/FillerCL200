@@ -47,7 +47,7 @@ END_IF
 CASE distep_oilFlushing OF
 
 (* ################################################# *)
-0:
+0: // idle: on oil flush request stop tank, clear pressure-off flag, go 10
 IF xMB_OilFlush THEN
 	xStopTank:= TRUE;
 	xMB_TankPressure_OFF:= FALSE;
@@ -55,17 +55,17 @@ IF xMB_OilFlush THEN
 END_IF
 
 (* ################################################# *)
-10:
+10: // init nozzle cleaning-position drive, go 20
 machine.nozzlePosCleaning.drive.init ();
 distep_oilFlushing:= 20;
 
 (* ################################################# *)
-20:
+20: // start move of nozzles to cleaning position, go 30
 machine.nozzlePosCleaning.drive.start ();
 distep_oilFlushing:= 30;
 
 (* ################################################# *)
-30:
+30: // wait cleaning pos, open sealing valve; go 100 (blow) or 200 (hold)
 IF machine.nozzlePosCleaning.state.done THEN
 	machine.sealingCleanValve.fastStart ();
 		IF NOT machine.oilFlushing.state.holdingPhase THEN
@@ -97,7 +97,7 @@ ELSIF machine.state.globalAlarm THEN
 END_IF
 
 (* ################################################# *)
-120:
+120: // wait nozzle blowing running, go 120; abort on stop/e-stop/alarm
 IF machine.nozzlesBlowing.state.done THEN
 	distep_oilFlushing:= 130;	
 ELSIF (NOT xMB_OilFlush) THEN
@@ -109,7 +109,7 @@ ELSIF machine.state.globalAlarm THEN
 END_IF
 
 (* ################################################# *)
-130:
+130: // wait nozzle blowing done, go 130; abort on stop/e-stop/alarm
 machine.nozzlesBlowing.drive.stop();
 distep_oilFlushing:= 200;
 
@@ -122,7 +122,7 @@ ELSIF machine.state.globalAlarm THEN
 END_IF
 
 (* ################################################# *)
-200:
+200: // start oil flush, wait running then go 210; abort on stop/alarm
 machine.oilFlushing.drive.runOilFlush ();
 IF machine.oilFlushing.state.runing THEN
 	distep_oilFlushing:= 210;
@@ -135,7 +135,7 @@ ELSIF machine.state.globalAlarm THEN
 END_IF
 
 (* ################################################# *)
-210:
+210: // wait oil flush done, go 220; abort on stop/e-stop/alarm
 IF machine.oilFlushing.state.done THEN
 	distep_oilFlushing:= 220;
 ELSIF (NOT xMB_OilFlush) THEN
@@ -147,12 +147,12 @@ ELSIF machine.state.globalAlarm THEN
 END_IF
 
 (* ################################################# *)
-220:
+220: // stop oil flush drive, go 300
 machine.oilFlushing.drive.stop();
 distep_oilFlushing:= 300;
 
 (* ################################################# *)
-300:
+300: // close sealing clean valve, wait feedback, reset delay timer, go 305
 machine.sealingCleanValve.fastStop ();
 IF machine.sealingCleanValve.state.inOK THEN
 	stoptankDelay(IN:=FALSE);
@@ -160,7 +160,7 @@ IF machine.sealingCleanValve.state.inOK THEN
 END_IF
 
 (* ################################################# *)
-305:
+305: // wait tank-clean after-emptying delay (HMI), go 310; abort on stop
 stoptankDelay(IN:= TRUE, PT:= REAL_TO_TIME(WORD_TO_REAL(wMB_TankClean_AFterEmptyingTankTime)*1000));
 IF stoptankDelay.Q THEN
 	distep_oilFlushing:= 310;
@@ -173,12 +173,12 @@ ELSIF machine.state.globalAlarm THEN
 END_IF
 
 (* ################################################# *)
-310:
+310: // move nozzle cleaning device back, go 320
 machine.nozzlePosCleaning.drive.back ();
 distep_oilFlushing:= 320;
 
 (* ################################################# *)
-320:
+320: // wait cleaning device back, close sealing valve, go 330; abort alarm
 IF machine.nozzlePosCleaning.state.doneBack THEN
 	machine.sealingCleanValve.fastStop ();
 	distep_oilFlushing:= 330;	
@@ -194,11 +194,11 @@ ELSIF (NOT machine.state.initializationStatus) THEN
 END_IF
 
 (* ################################################# *)
-330:
+330: // sequence finished, go to end (1000)
 distep_oilFlushing:= 1000;
 
 (* ################################################# *)
-1000:
+1000: // end: reset CIP flags, close valves, stop drives, pressure PLC min
 
 CIP_Outputs.CIP_purge_request:=FALSE;
 CIP_Outputs.CIP_OilFlush_Completed:=FALSE;

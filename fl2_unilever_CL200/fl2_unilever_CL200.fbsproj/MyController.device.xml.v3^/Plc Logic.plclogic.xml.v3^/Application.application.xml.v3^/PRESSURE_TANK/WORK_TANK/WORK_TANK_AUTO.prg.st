@@ -50,7 +50,7 @@ CASE distep_WorkTankAuto OF
 
 (* ####################################################################################### *)
 (* ################################################# *)
-0:
+0: // Idle: wait for tank RUN flag with filler ready, then go to 10
 IF xTank_Flag_RUN AND machine.safetyStatus.fillerRDY THEN
 	wMB_Act_CycleStep:= 0;
 	distep_WorkTankAuto:= 10;
@@ -60,7 +60,7 @@ END_IF
 
 
 (* ################################################# *)
-10:
+10: // Select tank mode: off->20, pressure only->2000, others->100
 (*
 0 – Mode not active.
 1 – Keep pressure & level
@@ -83,12 +83,12 @@ CASE wMB_TankPressure_Mode OF
 END_CASE
 
 (* ################################################# *)
-20:
+20: // Mode not active: close all tank valves, go to 30
 VALVE_OFF ();
 distep_WorkTankAuto:= 30;
 
 (* ################################################# *)
-30:
+30: // Wait for tank RUN flag to drop, then return to 0
 IF (NOT xTank_Flag_RUN) THEN
 	distep_WorkTankAuto:= 0;	
 END_IF
@@ -96,7 +96,7 @@ END_IF
 
 (* ####################################################################################### *)
 (* ################################################# *)
-100:
+100: // Pressure & level mode: set cycle step 1, sum phase times, go to 110
 (* 1 – Keep pressure & level *)
 (* Step 1 *)
 wMB_Act_CycleStep:= 1;
@@ -118,32 +118,32 @@ END_IF
 distep_WorkTankAuto:= 110;
 
 (* ################################################# *)
-110:
+110: // Close all tank valves, go to 120
 VALVE_OFF ();
 distep_WorkTankAuto:= 120;
 
 (* ################################################# *)
-120:
+120: // Valve closing test placeholder, go to 130
 (* Valve closing test *) 
 distep_WorkTankAuto:= 130;
 
 (* ################################################# *)
-130:
+130: // Valves set as in step 1 placeholder, go to 140
 (* Valves closed - valves set as in step 1 *)
 distep_WorkTankAuto:= 140;
 
 (* ################################################# *)
-140:
+140: // Valve open/close check placeholder, go to 150
 (* Check valve closing / opening *)
 distep_WorkTankAuto:= 150;	
 
 (* ################################################# *)
-150:
+150: // Pass-through, go to 200
 distep_WorkTankAuto:= 200;
 
 
 (* ################################################# *)
-200:
+200: // If tank RUN flag set go to 210, otherwise to end step 8000
 IF xTank_Flag_RUN THEN
 	distep_WorkTankAuto:= 210;
 ELSE
@@ -151,13 +151,13 @@ ELSE
 END_IF
 
 (* ################################################# *)
-210:
+210: // Stop tank pressure control, go to 220
 (* Check whether Mixing station mode *)
 machine.tankPressure.drive.stop();
 distep_WorkTankAuto:= 220;
 
 (* ################################################# *)
-220:
+220: // Open manifold valve, start level control; at low level start pressure
 IF machine.config.factorySim AND machine.packML_u2.state.workMode.auto THEN
 	machine.vJ1_collectorDrainValve.fastStart();
 	machine.vJ2_collectorDrainValve.fastStart();
@@ -175,7 +175,7 @@ IF (NOT xTank_Flag_RUN) THEN
 END_IF
 
 (* ################################################# *)
-230:
+230: // Run level and pressure control; on stop/fault/not ready go to 240
 IF machine.tankVolume.state.tankLowLevel THEN
 	IF (NOT machine.tankPressure.state.xStart) OR (NOT machine.tankPressure.state.xPressureValueOk) THEN
 		machine.tankPressure.drive.start();
@@ -196,19 +196,19 @@ ELSIF machine.packML_u2.state.workState.aborted THEN
 END_IF
 
 (* ################################################# *)
-240:
+240: // Stop tank pressure and level control, go to 250
 machine.tankPressure.drive.stop();
 machine.tankVolume.drive.stop ();
 distep_WorkTankAuto:= 250;
 
 (* ################################################# *)
-250:
+250: // Pass-through to end step 8000
 distep_WorkTankAuto:= 8000;
 
 (* ####################################################################################### *)
 (* ####################################################################################### *)
 (* ################################################# *)
-1000:
+1000: // Keep level mode (not implemented): go back to 20
 (* 2 – Keep level.  - prepare production *)
 distep_WorkTankAuto:= 20;
 (* Check valve closing / opening *)
@@ -216,7 +216,7 @@ distep_WorkTankAuto:= 20;
 (* ################################################# *)
 (* ####################################################################################### *)
 (* ################################################# *)
-2000:
+2000: // Keep pressure mode: set cycle step 1, sum phase times, go to 2010
 (* 3 – Keep pressure *)
 (* Step 1 *)
 wMB_Act_CycleStep:= 1;
@@ -238,32 +238,32 @@ END_IF
 distep_WorkTankAuto:= 2010;
 
 (* ################################################# *)
-2010:
+2010: // Close all tank valves, go to 2020
 VALVE_OFF ();
 distep_WorkTankAuto:= 2020;
 
 (* ################################################# *)
-2020:
+2020: // Valve closing test placeholder, go to 2030
 (* Valve closing test *) 
 distep_WorkTankAuto:= 2030;
 
 (* ################################################# *)
-2030:
+2030: // Valves set as in step 1 placeholder, go to 2040
 (* Valves closed - valves set as in step 1 *)
 distep_WorkTankAuto:= 2040;
 
 (* ################################################# *)
-2040:
+2040: // Valve open/close check placeholder, go to 2050
 (* Check valve closing / opening *)
 distep_WorkTankAuto:= 2050;
 
 (* ################################################# *)
-2050:
+2050: // Pass-through, go to 2100
 distep_WorkTankAuto:= 2100;
 
 
 (* ################################################# *)
-2100:
+2100: // If tank RUN flag set go to 2110, otherwise to end step 8000
 IF xTank_Flag_RUN THEN
 	distep_WorkTankAuto:= 2110;
 ELSE
@@ -271,18 +271,18 @@ ELSE
 END_IF
 
 (* ################################################# *)
-2110:
+2110: // Stop tank pressure control, go to 2120
 (* Check whether Mixing station mode *)
 machine.tankPressure.drive.stop();
 distep_WorkTankAuto:= 2120;
 
 (* ################################################# *)
-2120:
+2120: // Start tank pressure control, go to 2130
 machine.tankPressure.drive.start();
 distep_WorkTankAuto:= 2130;
 
 (* ################################################# *)
-2130:
+2130: // Keep pressure until RUN flag drops or fault, then go to 2140
 IF (NOT xTank_Flag_RUN) THEN
 	distep_WorkTankAuto:= 2140;
 ELSIF xMBErr_FAULT THEN
@@ -290,20 +290,20 @@ ELSIF xMBErr_FAULT THEN
 END_IF
 
 (* ################################################# *)
-2140:
+2140: // Stop tank pressure and level control, go to 2150
 machine.tankPressure.drive.stop();
 machine.tankVolume.drive.stop ();
 distep_WorkTankAuto:= 2150;
 
 (* ################################################# *)
-2150:
+2150: // Pass-through to end step 8000
 distep_WorkTankAuto:= 8000;
 
 
 
 (* ####################################################################################### *)
 (* ################################################# *)
-3000:
+3000: // Unused mode step: go back to 20
 distep_WorkTankAuto:= 20;
 
 
@@ -312,13 +312,13 @@ distep_WorkTankAuto:= 20;
 
 (* ####################################################################################### *)
 (* ################################################# *)
-6000:
+6000: // End after level (not implemented): return to 0
 (* 5 – End after level *)
 distep_WorkTankAuto:= 0;
 
 (* ####################################################################################### *)
 (* ################################################# *)
-7000:
+7000: // End after level & time (not implemented): return to 0
 (* 6 – End after level & time *)
 distep_WorkTankAuto:= 0;
 
@@ -326,7 +326,7 @@ distep_WorkTankAuto:= 0;
 (* ####################################################################################### *)
 (* ####################################################################################### *)
 (* ################################################# *)
-8000:
+8000: // End: stop time calc, close valves, clear RUN flag, go to 8010
 xMB_ConfirmStepWindow:= FALSE;
 CALC_TIME_TO_END.START:= FALSE;
 CALC_TIME_TO_END_ALL.START:= FALSE;
@@ -335,7 +335,7 @@ xTank_Flag_RUN:= FALSE;
 distep_WorkTankAuto:= 8010;
 
 (* ################################################# *)
-8010:
+8010: // Wait for RUN flag off and no fault, then return to 0
 IF (NOT xTank_Flag_RUN) AND (NOT xMBErr_FAULT) THEN
 	distep_WorkTankAuto:= 0;
 END_IF

@@ -35,23 +35,23 @@ CASE distep_AutoVenting OF
 
 (* ####################################################################################### *)
 (* ################################################# *)
-0:
+0: // idle: on nozzles auto venting request go 10
 IF xMB_NozzlesAutoVenting THEN
 	distep_AutoVenting:= 10;	
 END_IF
 
 (* ################################################# *)
-10:
+10: // init nozzle cleaning-position drive, go 20
 machine.nozzlePosCleaning.drive.init ();
 distep_AutoVenting:= 20;
 
 (* ################################################# *)
-20:
+20: // start move of nozzles to cleaning position, go 30
 machine.nozzlePosCleaning.drive.start ();
 distep_AutoVenting:= 30;
 
 (* ################################################# *)
-30:
+30: // wait cleaning pos go 50; error/e-stop go 5000; cancel go 2000
 IF machine.nozzlePosCleaning.state.done THEN
 	distep_AutoVenting:= 50;
 ELSIF machine.nozzlePosCleaning.state.error THEN
@@ -64,13 +64,13 @@ END_IF
 
 
 (* ################################################# *)
-50:
+50: // request nozzles auto clean, go 60
 xMB_NozzlesAutoClean:= TRUE;
 distep_AutoVenting:= 60;
 
 
 (* ################################################# *)
-60:
+60: // wait nozzles auto clean finished, go 70 (no step 70 defined)
 IF (NOT xMB_NozzlesAutoClean) THEN
 	distep_AutoVenting:= 70;
 ELSIF (NOT xMB_NozzlesAutoVenting) THEN
@@ -84,7 +84,7 @@ END_IF
 
 
 (* #################################################################### *)
-1000:
+1000: // end: clear auto clean/venting flags, close sealing/K/H/F valves
 xMB_EmptyingTankAutoClean	:= FALSE;
 xMB_PressureTankAutoClean	:= FALSE;
 xMB_NozzlesAutoClean		:= FALSE;
@@ -100,17 +100,17 @@ distep_AutoVenting:= 0;
 
 (* #################################################################### *)
 (* ################################################# *)
-2000:
+2000: // cancel: init nozzle cleaning-position drive, go 2010
 machine.nozzlePosCleaning.drive.init ();
 distep_AutoVenting:= 2010;
 
 (* ################################################# *)
-2010:
+2010: // move nozzle cleaning device back, go 2020
 machine.nozzlePosCleaning.drive.back ();
 distep_AutoVenting:= 2020;
 
 (* ################################################# *)
-2020:
+2020: // wait cleaning device back, go 2040; on alarm stop drive, go 5000
 IF machine.nozzlePosCleaning.state.doneBack THEN
 	distep_AutoVenting:= 2040;	
 ELSIF machine.state.globalAlarm THEN
@@ -119,20 +119,20 @@ ELSIF machine.state.globalAlarm THEN
 END_IF
 
 (* ################################################# *)
-2040:
+2040: // start tray (fast start), go 2050
 machine.tray.fastStart ();
 distep_AutoVenting:= 2050;
 
 
 (* ################################################# *)
-2050:
+2050: // go to end (1000)
 distep_AutoVenting:= 1000;
 
 
 
 
 (* ################################################# *)
-5000:
+5000: // error: clear auto clean/venting flags, close K/H/F valves, to 0
 xMB_EmptyingTankAutoClean	:= FALSE;
 xMB_PressureTankAutoClean	:= FALSE;
 xMB_NozzlesAutoClean		:= FALSE;

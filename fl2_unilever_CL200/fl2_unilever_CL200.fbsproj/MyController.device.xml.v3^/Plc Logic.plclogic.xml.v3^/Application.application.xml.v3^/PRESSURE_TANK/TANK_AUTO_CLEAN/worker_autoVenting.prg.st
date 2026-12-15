@@ -111,13 +111,13 @@ CASE distep_AutoVenting OF
 
 (* ####################################################################################### *)
 (* ################################################# *)
-0:
+0: // idle: on auto venting start go 25
 IF xMB_AutoVentingStart THEN
 	distep_AutoVenting:= 25;
 END_IF
 
 (* ################################################# *)
-10:
+10: // stop tank, release pressure, clear correction, go 20 (unused path)
 xStopTank:= TRUE;
 xMB_TankPressure_OFF:= FALSE;
 machine.tankPressure.drive.stop ();
@@ -126,7 +126,7 @@ machine.CorrectPositions.ClearCorrection();
 distep_AutoVenting:= 20;
 
 (* ################################################# *)
-20:
+20: // wait buffer pressure below 10 and pressure off cleared, go 30
 IF xTank_Flag_RUN THEN
 	xStopTank:= TRUE;	
 END_IF
@@ -142,7 +142,7 @@ ELSIF (NOT xMB_AutoVentingStart) THEN
 END_IF
 
 (* ################################################# *)
-25:
+25: // close sealing valve, clear position and dosing corrections, go 28
 machine.sealingCleanValve.fastStop();
 machine.CorrectPositions.ClearCorrection();
 FOR inx:= 1 TO machine.config.iNozzleNumbers DO
@@ -152,7 +152,7 @@ TON_delay(IN:=FALSE);
 distep_AutoVenting:= 28;	
 
 (* ################################################# *)
-28:
+28: // wait 2 s, go 30
 TON_delay(IN:=TRUE,PT:=T#2S);
 IF TON_delay.Q THEN
 	TON_delay(IN:=FALSE);
@@ -160,17 +160,17 @@ IF TON_delay.Q THEN
 END_IF
 
 (* ################################################# *)
-30:
+30: // init nozzle cleaning-position drive, go 40
 	machine.nozzlePosCleaning.drive.init ();
 	distep_AutoVenting:= 40;
 
 (* ################################################# *)
-40:
+40: // start move of nozzles to cleaning position, go 50
 machine.nozzlePosCleaning.drive.start ();
 distep_AutoVenting:= 50;
 
 (* ################################################# *)
-50:
+50: // wait cleaning pos, open sealing valve, go 100; abort on error/stop
 IF machine.nozzlePosCleaning.state.done THEN
 	machine.sealingCleanValve.fastStart();
 	distep_AutoVenting:= 100;
@@ -185,7 +185,7 @@ ELSIF machine.state.globalAlarm THEN
 END_IF
 
 (* ################################################# *)
-100:
+100: // start venting if nozzles at cleaning pos, wait running, go 110
 IF machine.state.nozzleOnCleaningPos THEN
 machine.fillerAutoVenting.drive.runVenting ();
 ELSE
@@ -204,7 +204,7 @@ ELSIF (NOT  machine.state.nozzleOnCleaningPos) THEN
  	distep_AutoVenting:= 1000;	
 END_IF
 (* ################################################# *)
-110:
+110: // wait venting done, go 120; abort on stop/e-stop/alarm/position
 IF machine.fillerAutoVenting.state.done THEN
 	distep_AutoVenting:= 120;	
 ELSIF (NOT xMB_AutoVentingStart) THEN
@@ -218,7 +218,7 @@ ELSIF (NOT  machine.state.nozzleOnCleaningPos) THEN
 END_IF
 
 (* ################################################# *)
-120:
+120: // clear venting request flag, go 200
 xMB_VentingRequest:= FALSE;
 distep_AutoVenting:= 200;
 
@@ -233,12 +233,12 @@ IF TON_delay.Q AND machine.sealingCleanValve.state.inOK THEN
 END_IF
 
 (* ################################################# *)
-210:
+210: // move nozzle cleaning device back, go 220
 machine.nozzlePosCleaning.drive.back ();
 distep_AutoVenting:= 220;
 
 (* ################################################# *)
-220:
+220: // wait cleaning device back, go 1000; stop drive on alarm/init loss
 IF machine.nozzlePosCleaning.state.doneBack THEN
 	distep_AutoVenting:= 1000;	
 ELSIF machine.state.globalAlarm THEN
@@ -254,7 +254,7 @@ END_IF
 
 (* ################################################# *)
 (* ################################################# *)
-1000:
+1000: // end: close manifold, rinsing and drain valves, stop venting, to 0
 
 machine.vO_ManifoldValve.fastStop();
 machine.vP_ManifoldValve.fastStop();

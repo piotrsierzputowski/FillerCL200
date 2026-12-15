@@ -67,7 +67,7 @@ timeCheckLeakDetection:= REAL_TO_TIME (param.detectionTime * 1000);
 CASE distepLeakDetectionCheck OF
 	
 (* ################################################# *)
-0:
+0: // idle: on test start clear error/done flags, set running, go 10
 IF xStartTest THEN
 	state.error:= FALSE;
 	state.done:= FALSE;
@@ -77,7 +77,7 @@ IF xStartTest THEN
 END_IF
 
 (* ################################################# *)
-10:
+10: // all nozzles closed go 20, else abort with error (2000)
 IF nozzleClosed THEN
 	distepLeakDetectionCheck:= 20;
 ELSE
@@ -85,14 +85,14 @@ ELSE
 END_IF
 
 (* ################################################# *)
-20:
+20: // open manifold valve N, pause tank volume control, remember press. state
 vN_ManifoldValve.fastStart ();
 tankVolume.drive.runPause ();
 xPressureTankStarted:= tankPressure.state.xStart;
 distepLeakDetectionCheck:= 40;
 
 (* ################################################# *)
-40:
+40: // buffer tank pressure >50 and OK go 100, else go 50 to build pressure
 IF (pressureMeasureBuffertank > 50) AND tankPressure.state.xPressureValueOk THEN
 	distepLeakDetectionCheck:= 100;	
 ELSE
@@ -100,12 +100,12 @@ ELSE
 END_IF
 
 (* ################################################# *)
-50:
+50: // start tank pressure control, go 60
 tankPressure.drive.start ();
 distepLeakDetectionCheck:= 60;
 
 (* ################################################# *)
-60:
+60: // wait for pressure value OK then go 100; test cancelled go 2000
 IF (*(pressureMeasureBuffertank > 0.1) AND*) tankPressure.state.xPressureValueOk THEN
 	distepLeakDetectionCheck:= 100;	
 ELSIF (NOT  xStartTest) THEN
@@ -113,7 +113,7 @@ ELSIF (NOT  xStartTest) THEN
 END_IF
 
 (* ################################################# *)
-100:
+100: // stop pressure control, reset settle delay timer, go 110
 tankPressure.drive.stop ();
 TON_DelayCheck(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_DelayCheck.Q) THEN
@@ -121,26 +121,26 @@ IF (NOT TON_DelayCheck.Q) THEN
 END_IF
 
 (* ################################################# *)
-110:
+110: // wait 1 s for pressure to settle, go 120
 TON_DelayCheck(IN:= TRUE, PT:= T#1S, Q=> , ET=> );
 IF TON_DelayCheck.Q THEN
 	distepLeakDetectionCheck:= 120;	
 END_IF
 
 (* ################################################# *)
-120:
+120: // store start pressure of buffer tank, go 130
 rStartPressure:= pressureMeasureBuffertank;
 distepLeakDetectionCheck:= 130;
 
 (* ################################################# *)
-130:
+130: // reset detection time timer, go 140
 TON_CheckTime(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_CheckTime.Q) THEN
 	distepLeakDetectionCheck:= 140;	
 END_IF
 
 (* ################################################# *)
-140:
+140: // monitor pressure drop for detection time; drop>min (300ms) go 1500
 IF ((rStartPressure - pressureMeasureBuffertank) > param.minPressureDiff) THEN
 	xDiffBig:= TRUE;
 ELSE
@@ -160,12 +160,12 @@ ELSIF (NOT  xStartTest) THEN
 END_IF
 
 (* ################################################# *)
-150:
+150: // detection time elapsed without leak, go 1000
 distepLeakDetectionCheck:= 1000;	
 
 
 (* ################################################# *)
-1000:
+1000: // test OK: set done, resume volume control, restart pressure if was on
 state.running:= FALSE;
 state.done:= TRUE;
 state.error:= FALSE;
@@ -178,7 +178,7 @@ distepLeakDetectionCheck:= 0;
 
 
 (* ################################################# *)
-1500:
+1500: // leak found: set leak error, close valve N, stop volume/pressure
 state.running:= FALSE;
 state.error:= FALSE;
 xStartTest:= FALSE;
@@ -192,7 +192,7 @@ distepLeakDetectionCheck:= 0;
 
 
 (* ################################################# *)
-2000:
+2000: // test aborted: set error, resume volume control, restart pressure
 state.running:= FALSE;
 state.error:= TRUE;
 xStartTest:= FALSE;

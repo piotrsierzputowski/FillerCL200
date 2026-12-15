@@ -108,7 +108,7 @@ state.actPosPush	:= MovePos_P1.state.actPos;
 CASE distep_FB_NozzleMng OF
 
 (* ################################################# *)
-0:
+0: // idle: on clean-up/clean-down/filling request go to 100 if enabled
 TON_WaitForSafety(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_MaxTimeMove(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (xMoveCleanPosUp OR xMoveCleanPosDown OR xMoveFillingPos) THEN
@@ -127,7 +127,7 @@ END_IF
 
 (* ######################################################################## *)
 (* ################################################# *)
-100:
+100: // set P1 target/speed (wait or filling pos) for requested move, go 110
 IF initState AND xMoveCleanPosUp THEN
 	MovePos_P1.param.speed:= param.push_SpeedWait;
 	MovePos_P1.param.target:= param.push_PosWait;
@@ -149,14 +149,14 @@ ELSIF initState AND xMoveFillingPos THEN
 END_IF
 
 (* ################################################# *)
-110:
+110: // init nozzle axis, set target to safety-push position
 MovePos_Nozzle.drive.init ();
 MovePos_Nozzle.param.speed:= param.nozzle_SpeedHome;
 MovePos_Nozzle.param.target:= param.nozzle_PosSafetyPush; 
 distep_FB_NozzleMng:= 120;
 
 (* ################################################# *)
-120:
+120: // move nozzle axis to safety-push pos, wait done then go 130
 MovePos_Nozzle.drive.startMove ();
 IF machine.MovePos_Nozzle.state.done THEN
 	machine.MovePos_Nozzle.drive.init ();
@@ -173,7 +173,7 @@ ELSIF (NOT xMoveCleanPosUp) AND (NOT xMoveCleanPosDown) AND (NOT xMoveFillingPos
 END_IF
 
 (* ################################################# *)
-130:
+130: // count P1 moves, reset safety wait timer, go 140
 iCntMoveP1:= iCntMoveP1 + 1;
 TON_WaitForSafety(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_WaitForSafety.Q) THEN
@@ -181,7 +181,7 @@ IF (NOT TON_WaitForSafety.Q) THEN
 END_IF
 
 (* ################################################# *)
-140:
+140: // start P1 move if home sensor OK, wait done (2s safety check), go 150
 IF homeSens THEN
 	MovePos_P1.drive.startMove ();	
 END_IF
@@ -209,14 +209,14 @@ ELSIF (NOT xMoveCleanPosUp) AND (NOT xMoveCleanPosDown) AND (NOT xMoveFillingPos
 END_IF
 
 (* ################################################# *)
-150:
+150: // init nozzle axis, set target to home position
 MovePos_Nozzle.drive.init ();
 MovePos_Nozzle.param.speed:= param.nozzle_SpeedHome;
 MovePos_Nozzle.param.target:= param.nozzle_PosHome; 
 distep_FB_NozzleMng:= 160;
 
 (* ################################################# *)
-160:
+160: // move nozzle axis to home position, wait done then go 170
 MovePos_Nozzle.drive.startMove ();
 IF MovePos_Nozzle.state.done THEN
 	MovePos_Nozzle.drive.init ();
@@ -233,7 +233,7 @@ ELSIF (NOT xMoveCleanPosUp) AND (NOT xMoveCleanPosDown) AND (NOT xMoveFillingPos
 END_IF
 
 (* ################################################# *)
-170:
+170: // branch: clean-down to 200, filling to 300, else finish (1000)
 MovePos_Nozzle.drive.init ();
 IF xMoveCleanPosDown THEN
 	distep_FB_NozzleMng:= 200;	
@@ -246,14 +246,14 @@ END_IF
 
 (* ######################################################################## *)
 (* ################################################# *)
-200:
+200: // set nozzle move to cleaning pos (speed/target params swapped)
 MovePos_Nozzle.drive.init ();
 MovePos_Nozzle.param.speed:= param.nozzle_PosCleaning;
 MovePos_Nozzle.param.target:= param.nozzle_SpeedCleaning; 
 distep_FB_NozzleMng:= 210;
 
 (* ################################################# *)
-210:
+210: // move nozzle axis to cleaning position, wait done then go 220
 MovePos_Nozzle.drive.startMove ();
 IF MovePos_Nozzle.state.done THEN
 	MovePos_Nozzle.drive.init ();
@@ -270,19 +270,19 @@ ELSIF (NOT xMoveCleanPosUp) AND (NOT xMoveCleanPosDown) AND (NOT xMoveFillingPos
 END_IF
 
 (* ################################################# *)
-220:
+220: // cleaning position reached, go to finish (1000)
 distep_FB_NozzleMng:= 1000;
 
 (* ######################################################################## *)
 (* ################################################# *)
-300:
+300: // set nozzle move to wait pos (speed/target params swapped)
 MovePos_Nozzle.drive.init ();
 MovePos_Nozzle.param.speed:= param.nozzle_PosWait;
 MovePos_Nozzle.param.target:= param.nozzle_SpeedWait; 
 distep_FB_NozzleMng:= 310;
 
 (* ################################################# *)
-310:
+310: // move nozzle axis to wait position, wait done then go 320
 MovePos_Nozzle.drive.startMove ();
 IF MovePos_Nozzle.state.done THEN
 	MovePos_Nozzle.drive.init ();
@@ -299,19 +299,19 @@ ELSIF (NOT xMoveCleanPosUp) AND (NOT xMoveCleanPosDown) AND (NOT xMoveFillingPos
 END_IF
 
 (* ################################################# *)
-320:
+320: // wait position reached, go to finish (1000)
 distep_FB_NozzleMng:= 1000;
 
 (* ######################################################################## *)
 (* ################################################# *)
-1000:
+1000: // clear move requests, init nozzle and P1 drives, go 1010
 clrMove ();
 MovePos_Nozzle.drive.init ();
 MovePos_P1.drive.init ();
 distep_FB_NozzleMng:= 1010;
 
 (* ################################################# *)
-1010:
+1010: // reset running flags, set done; return to 0 if no error
 state.runing:= FALSE;
 state.moveToClean:= FALSE;
 state.moveToFilling:= FALSE;
@@ -322,7 +322,7 @@ END_IF
 
 (* ######################################################################## *)
 (* ################################################# *)
-5000:
+5000: // error: clear moves, init drives, reset state flags, go 5010
 clrMove ();
 MovePos_Nozzle.drive.init ();
 MovePos_P1.drive.init ();
@@ -333,13 +333,13 @@ state.done:= FALSE;
 distep_FB_NozzleMng:= 5010;
 
 (* ################################################# *)
-5010:
+5010: // stop nozzle and P1 axis motion, go 5020
 MovePos_Nozzle.drive.stopMove ();
 MovePos_P1.drive.stopMove ();
 distep_FB_NozzleMng:= 5020;
 
 (* ################################################# *)
-5020:
+5020: // wait until alarm and error cleared, then return to idle 0
 IF (NOT alarm) AND (NOT state.error) THEN
 	distep_FB_NozzleMng:= 0;
 END_IF
