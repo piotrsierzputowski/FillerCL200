@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_Rotator_PML_station_ctrl
+(*
+	Purpose     : Handles rotator station PackML transitions (clearing, resetting, starting, stopping, aborting, completing) and sets done/abort.
+	Called from : worker_Rotator_PackML_U2
+*)
 VAR
 	stationPML : PackML_STATION;
 	distep_StationCtrl : DINT:=0;

@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_Filler_PML_station_ctrl
+(*
+	Purpose     : Executes filler station PackML state transitions (clearing, resetting, starting, stopping, aborting, completing) and reports done/error.
+	Called from : worker_Filler_PackML_U2
+*)
 VAR
 	stationPML : PackML_STATION;
 	distep_StationCtrl : DINT:=0;

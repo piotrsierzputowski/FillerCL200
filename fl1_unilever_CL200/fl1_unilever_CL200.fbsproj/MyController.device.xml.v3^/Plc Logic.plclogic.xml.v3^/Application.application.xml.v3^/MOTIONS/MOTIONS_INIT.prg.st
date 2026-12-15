@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTIONS_INIT
+(*
+	Purpose     : Drive init and recovery sequence: configures and powers nozzle, centring and rotator axes; handles power loss, e-stop, drive errors.
+	Called from : MOTIONS_MAIN
+*)
 VAR
 	distep_DRV_Init 	: DINT:= 0;
 	TON_WaitForComm		: TON;

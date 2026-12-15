@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_rotatorCamera
+(*
+	Purpose     : Configures and runs the two Omron rotator cameras (IP, port, program) and re-initializes them on MC reset/clearing.
+	Called from : POU_Medium
+*)
 VAR
 	R_TRIG_Reseting	: R_TRIG;
 END_VAR

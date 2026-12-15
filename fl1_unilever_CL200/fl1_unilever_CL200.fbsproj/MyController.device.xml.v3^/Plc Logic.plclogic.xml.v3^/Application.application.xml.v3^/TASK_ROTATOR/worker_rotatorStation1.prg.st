@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_rotatorStation1
+(*
+	Purpose     : Runs rotators 1 and 2 on MC start signal and returns done and product OK status to the multicarrier.
+	Called from : MOTIONS_ROTATORS, worker_rotator_machine
+*)
 VAR
 	step : INT:=0;
 	xRot1Started : BOOL;

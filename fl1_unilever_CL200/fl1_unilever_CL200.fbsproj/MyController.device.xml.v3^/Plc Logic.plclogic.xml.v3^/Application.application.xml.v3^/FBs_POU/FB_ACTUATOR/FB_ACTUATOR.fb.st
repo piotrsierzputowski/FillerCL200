@@ -13,6 +13,19 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION_BLOCK FB_ACTUATOR
+(*
+	Purpose     : Controls a generic pneumatic actuator/valve with start/stop delays, optional sensor trigger and open/close end-sensor timeout errors.
+	Called from : ALARMS_TANK, FB_NOZZLE_POS_CLEAN, MAN_AX_NOZZLES, MAN_INIT, MAN_TANK, MAN_TANK_CLEAN,
+	              MAN_TANK_VALVES, MAN_WORK_MFILL, MB_REFRESH_Tank, MB_StateRefreshTank, MOTIONS_DOSING, VALVE_OFF,
+	              WORK_ALL, WORK_CLR, WORK_ERR, WORK_TANK_AUTO, WORK_TANK_DRIVES, WORK_TST_DOSING, worker_MES_Sim,
+	              worker_autoCleaning, worker_autoVenting, worker_blowing, worker_cip_ds, worker_drives,
+	              worker_filler, worker_flowmeter, worker_mcMode, worker_mc_filler, worker_nozzle_for_clean,
+	              worker_nozzles_cleaning, worker_nozzles_venting, worker_pump, worker_tank_cleaning,
+	              worker_tank_emptying, worker_tank_oilFlush, worker_tank_valves, worker_tank_valves_AL_OP_RST,
+	              worker_tank_valves_sprayballs
+	Inputs      : sens, active, inEndSensor, outEndSensor, param
+	Outputs     : state
+*)
 VAR_INPUT
 	sens			: SENSOR;
 	active			: BOOL;

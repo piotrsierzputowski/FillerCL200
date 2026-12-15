@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM POU_Slow
+(*
+	Purpose     : Slow-task entry point; calls Modbus HMI programs, alarm handling, diagnostics, alarm sending, tank slow tasks and UA data.
+	Task        : Task_Modbus (cyclic)
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_container
+(*
+	Purpose     : Tracks product container level from HMI add/clear commands, subtracts each liquid cycle volume and flags container empty/OK.
+	Called from : POU_Main
+*)
 VAR
 	distep_ContainerHandle: DINT := 0;
 END_VAR

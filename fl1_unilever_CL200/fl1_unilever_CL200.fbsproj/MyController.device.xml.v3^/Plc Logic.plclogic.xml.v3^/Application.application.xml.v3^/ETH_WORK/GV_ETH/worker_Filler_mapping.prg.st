@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_Filler_mapping
+(*
+	Purpose     : Maps filler-specific Ethernet signals (PDP safety, HH tank level, other-filler cleaning) to common filler variables.
+	Called from : WORK_ETH_CHG
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

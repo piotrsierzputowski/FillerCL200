@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_StateAlarm_Rotator
+(*
+	Purpose     : Packs rotator 1-4 error flags (axis, timeout, torque, vacuum, camera) into Modbus alarm words wMBErrRot0/1.
+	Called from : POU_Slow
+*)
 VAR
 	Refr_R45003: BIT_AS_WORD;
 	Refr_R45004: BIT_AS_WORD;

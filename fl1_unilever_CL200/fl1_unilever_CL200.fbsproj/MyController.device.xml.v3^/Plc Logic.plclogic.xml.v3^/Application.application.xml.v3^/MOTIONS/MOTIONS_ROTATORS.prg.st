@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTIONS_ROTATORS
+(*
+	Purpose     : Runs rotator station workers, homes all four rotators on PackML resetting and provides a rotator test sequence.
+	Called from : MOTIONS_MAIN
+*)
 VAR
 	distepRot: DINT:= 0;
 	TONRot: TON;

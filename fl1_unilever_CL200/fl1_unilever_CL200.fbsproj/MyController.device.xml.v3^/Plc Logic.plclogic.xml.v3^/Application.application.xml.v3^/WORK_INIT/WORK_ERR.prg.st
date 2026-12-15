@@ -13,6 +13,13 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM WORK_ERR
+(*
+	Purpose     : Stops machine operation after an error: clears outputs, active/manual modes, initialization, cleaning and venting flags.
+	Called from : DRV_RESET, DRV_STOP_ALL, FB_Init_Sercos_PLC, MOTIONS_INIT, MOTIONS_MAIN_MFILL, SR_Main, WORK_ALL,
+	              WORK_ALL_TANK, WORK_TANK_AUTO, WORK_TST_DOSING, worker_Filler_PML_station_ctrl,
+	              worker_Filler_packTagStCtrl, worker_Rotator_packTagStCtrl, worker_nozzles_venting, worker_printf,
+	              worker_rotatorCamera
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

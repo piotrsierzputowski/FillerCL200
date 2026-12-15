@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MAN_AX_NOZZLES
+(*
+	Purpose     : Handles manual HMI moves of the nozzle axis to min/mid/max positions and the nozzle move-to-outside sequence with PSE centring homing.
+	Called from : MAN_WORK
+*)
 VAR
 	distep_ManMoveNozzles 	: DINT:= 0;	
 	distep_NozzleMng		: DINT:= 0;

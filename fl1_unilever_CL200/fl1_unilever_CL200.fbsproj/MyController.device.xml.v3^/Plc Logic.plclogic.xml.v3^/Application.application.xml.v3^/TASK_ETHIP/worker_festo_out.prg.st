@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_festo_out
+(*
+	Purpose     : Maps centring, tray, tank valve and 32 nozzle outputs to Festo CPX output words.
+	Called from : worker_festo_io
+*)
 VAR
 	wOutTestFesto:  WORD;
 	

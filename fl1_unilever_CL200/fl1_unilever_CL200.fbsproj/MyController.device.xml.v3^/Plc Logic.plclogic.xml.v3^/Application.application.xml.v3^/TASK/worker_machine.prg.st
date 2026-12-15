@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_machine
+(*
+	Purpose     : Updates filler machine state from safety, PackML and alarm signals and calls safety, unlock and stacklight logic.
+	Called from : POU_Main
+*)
 VAR
 	xAirOK: BOOL;
 	a1: BOOL;

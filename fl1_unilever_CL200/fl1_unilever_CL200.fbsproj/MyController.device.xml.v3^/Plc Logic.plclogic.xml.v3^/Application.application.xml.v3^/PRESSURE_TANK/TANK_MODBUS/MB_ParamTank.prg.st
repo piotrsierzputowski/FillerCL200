@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_ParamTank
+(*
+	Purpose     : Scales buffer tank HMI parameters (volume/pressure set points, hysteresis) and the pressure control valve set point.
+	Called from : POU_Tank_Slow
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

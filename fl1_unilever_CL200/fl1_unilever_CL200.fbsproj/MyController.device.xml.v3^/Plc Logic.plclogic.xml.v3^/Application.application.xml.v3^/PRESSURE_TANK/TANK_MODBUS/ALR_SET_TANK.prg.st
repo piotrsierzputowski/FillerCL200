@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM ALR_SET_TANK
+(*
+	Purpose     : Merges buffer tank alarm-set requests into the tank Modbus alarm words and sets the tank global fault flag.
+	Called from : ALARMS_TANK
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

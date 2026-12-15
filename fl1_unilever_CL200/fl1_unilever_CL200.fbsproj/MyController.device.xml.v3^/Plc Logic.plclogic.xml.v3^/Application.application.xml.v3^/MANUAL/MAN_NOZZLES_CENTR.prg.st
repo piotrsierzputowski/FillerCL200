@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MAN_NOZZLES_CENTR
+(*
+	Purpose     : Handles HMI step jog commands for the nozzles up/down with tray-sensor collision check.
+	Called from : MAN_WORK
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

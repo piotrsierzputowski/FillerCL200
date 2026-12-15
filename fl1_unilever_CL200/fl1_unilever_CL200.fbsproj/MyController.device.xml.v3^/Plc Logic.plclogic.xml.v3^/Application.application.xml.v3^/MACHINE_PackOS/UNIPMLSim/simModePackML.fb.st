@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION_BLOCK simModePackML
+(*
+	Purpose     : Simulates PackML execute/held/suspended states from interlocks and machine speed and copies pack tags to output.
+	Called from : worker_PackOS
+	Inputs      : Enable, StartCmd, OperatorConditions, ProductsDoneInOneCycle
+	In/Out      : PackTagIn, PackTagOut
+*)
 VAR_INPUT
 	Enable : BOOL; 					(* The function block is active as long as this input is set. *)
 	StartCmd : BOOL;

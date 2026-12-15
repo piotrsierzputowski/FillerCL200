@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_drives
+(*
+	Purpose     : Controls the tray and centring device actuators with sensor monitoring and calls pump, flow and MC-mode workers.
+	Called from : POU_Main
+*)
 VAR
 	rPerformancePlatine:  REAL;
 	F_TRIG_PlatineSep: F_TRIG;

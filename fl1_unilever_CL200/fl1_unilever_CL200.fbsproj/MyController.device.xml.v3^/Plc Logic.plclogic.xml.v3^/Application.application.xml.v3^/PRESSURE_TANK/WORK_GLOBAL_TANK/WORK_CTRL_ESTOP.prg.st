@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM WORK_CTRL_ESTOP
+(*
+	Purpose     : Stops buffer tank pressure control, closes valves and releases tank pressure when filler safety is lost.
+	Called from : POU_Tank_Manual
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

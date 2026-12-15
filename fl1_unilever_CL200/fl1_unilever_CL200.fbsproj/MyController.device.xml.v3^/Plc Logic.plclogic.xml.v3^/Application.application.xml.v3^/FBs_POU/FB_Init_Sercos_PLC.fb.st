@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION_BLOCK FB_Init_Sercos_PLC
+(*
+	Purpose     : Runs the Sercos III initialisation sequence (NRT phase, then phase 4) and reports done/error and bus state.
+	Called from : MOTIONS_PWR, POU_Main
+	Inputs      : i_xInit
+	Outputs     : Q, q_xSercosPLC_OK, q_etSercos_State, xInitSercos3Error, xInitSercos3Done
+*)
 
 VAR_INPUT
 	i_xInit: BOOL;

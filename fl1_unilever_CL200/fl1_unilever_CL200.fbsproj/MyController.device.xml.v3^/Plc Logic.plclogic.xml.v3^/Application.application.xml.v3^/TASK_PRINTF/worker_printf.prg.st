@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_printf
+(*
+	Purpose     : Sends nozzle dosing statistics over TCP to a host after each filler cycle (printf data logger client).
+	Called from : POU_Medium
+*)
 VAR
 	xTestSend		: BOOL;
 	R_TRIG_FILLER	: R_TRIG;

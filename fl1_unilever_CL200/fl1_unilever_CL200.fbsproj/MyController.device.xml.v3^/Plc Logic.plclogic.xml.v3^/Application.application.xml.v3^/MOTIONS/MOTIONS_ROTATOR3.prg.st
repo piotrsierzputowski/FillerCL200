@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTIONS_ROTATOR3
+(*
+	Purpose     : Sets parameters for rotator 3 from HMI, triggers rotation, runs its drive FB and latches axis/timeout/torque/vacuum alarms.
+	Called from : MOTIONS_MAIN
+*)
 VAR
 	xStartRotator	:BOOL;
 	xTempRotator	:BOOL;

@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM ALARMS_TANK
+(*
+	Purpose     : Aggregates buffer tank Modbus error words, detects level sensor power loss or stuck level reading, then runs tank alarm set/clear.
+	Called from : POU_Tank_Slow
+*)
 VAR
 	xOn_Err0: BOOL;
 	xOn_Err1: BOOL;

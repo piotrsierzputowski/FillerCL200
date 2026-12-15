@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM WORK_TANK_DRIVES
+(*
+	Purpose     : Sets buffer tank volume/level/pressure parameters, pigging level and closes manifold valve on safety loss.
+	Called from : POU_Tank_Main
+*)
 VAR
 
 	distep_SafetyHandle		: DINT := 0;

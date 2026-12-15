@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION AlarmsTank_403003 : alrData
+(*
+	Purpose     : Maps bits of buffer tank alarm word 403003 (temperature, level, pressure) to PackOS alarm text and ID.
+	Called from : worker_PackOS
+	Returns     : alrData
+	Inputs      : wExceptionCode
+*)
 VAR_INPUT
 	wExceptionCode	: WORD;
 END_VAR

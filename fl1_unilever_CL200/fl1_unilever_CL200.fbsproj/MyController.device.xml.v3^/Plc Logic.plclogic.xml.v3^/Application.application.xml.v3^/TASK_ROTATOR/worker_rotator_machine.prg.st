@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_rotator_machine
+(*
+	Purpose     : Derives rotator machine state (emergency, alarm, ready, active/stopping) and sets fixed input conveyor speed.
+	Called from : POU_Main
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

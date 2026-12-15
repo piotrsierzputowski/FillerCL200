@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_tank_valves_sprayballs
+(*
+	Purpose     : Controls sprayball valves H and I and CIP valve T with end-position monitoring and open/close error alarms.
+	Called from : POU_Tank_Main
+*)
 VAR
 	R_TRIG_CIPValveO: R_TRIG;
 	R_TRIG_CIPValveC: R_TRIG;

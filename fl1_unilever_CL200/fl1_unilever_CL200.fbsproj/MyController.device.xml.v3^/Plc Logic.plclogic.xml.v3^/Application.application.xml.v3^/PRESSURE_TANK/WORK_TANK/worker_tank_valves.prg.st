@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_tank_valves
+(*
+	Purpose     : Configures and controls the tank, drain, manifold, collector, cleaning and rinse valves with end-sensor monitoring and safety interlock.
+	Called from : POU_Tank_Main
+*)
 VAR
 	R_TRIG_TankDrainValveO: R_TRIG;
 	R_TRIG_TankDrainValveC: R_TRIG;

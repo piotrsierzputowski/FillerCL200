@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_IO
+(*
+	Purpose     : Packs filler digital inputs (tray, nozzle barrier, doors, tank level sensors, centring) into Modbus words for the HMI.
+	Called from : POU_Slow
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_mc_filler
+(*
+	Purpose     : Exchanges filler station data with the multicarrier (MC): safe-to-move signal, FL2/PDP/MC watchdogs, MC simulation/interface mode.
+	Called from : POU_Fast
+*)
 VAR
 	xNozzleSafetyPos : BOOL;
 	

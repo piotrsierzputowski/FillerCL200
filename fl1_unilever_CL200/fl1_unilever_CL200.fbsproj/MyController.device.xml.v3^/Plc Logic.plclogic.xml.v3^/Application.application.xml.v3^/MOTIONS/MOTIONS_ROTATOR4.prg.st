@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTIONS_ROTATOR4
+(*
+	Purpose     : Sets rotator 4 motion and vacuum parameters, triggers rotation, runs the rotator drive and latches its axis/torque/vacuum errors.
+	Called from : MOTIONS_MAIN
+*)
 VAR
 	xStartRotator	:BOOL;
 	xTempRotator	:BOOL;

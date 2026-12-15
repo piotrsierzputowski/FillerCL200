@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_StateRefreshTank
+(*
+	Purpose     : Packs buffer tank status, valve, pump and option bits into Modbus status words for the HMI.
+	Called from : POU_Tank_Slow
+*)
 VAR
 	Refr_001: BIT_AS_WORD;
 	Refr_002: BIT_AS_WORD;

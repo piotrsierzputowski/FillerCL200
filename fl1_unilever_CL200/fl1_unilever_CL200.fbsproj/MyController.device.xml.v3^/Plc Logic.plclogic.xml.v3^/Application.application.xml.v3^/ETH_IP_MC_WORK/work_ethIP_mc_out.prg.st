@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM work_ethIP_mc_out
+(*
+	Purpose     : Writes filler and rotator status, PackML states/acks, product OK words and counters to EtherNet/IP output words for the MC.
+	Called from : work_ethIP_mc_io
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

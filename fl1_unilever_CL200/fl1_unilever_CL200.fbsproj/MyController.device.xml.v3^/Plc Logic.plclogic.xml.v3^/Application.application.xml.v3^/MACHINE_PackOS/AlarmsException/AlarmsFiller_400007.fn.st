@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION AlarmsFiller_400007 : alrData
+(*
+	Purpose     : Maps filler alarm word 400007 bits to alarm text and ID for Burkert 1-16 positioner valve errors (alarms 64-79).
+	Called from : worker_PackOS
+	Returns     : alrData
+	Inputs      : wExceptionCode
+*)
 VAR_INPUT
 	wExceptionCode	: WORD;
 END_VAR

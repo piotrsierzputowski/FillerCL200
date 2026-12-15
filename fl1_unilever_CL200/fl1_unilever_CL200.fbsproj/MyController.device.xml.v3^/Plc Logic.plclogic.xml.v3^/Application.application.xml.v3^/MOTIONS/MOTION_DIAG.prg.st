@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTION_DIAG
+(*
+	Purpose     : Evaluates drive error codes and status for nozzle (Y), centring (P) and rotator R1-R4 drives and raises the related axis alarms.
+	Called from : POU_Slow
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

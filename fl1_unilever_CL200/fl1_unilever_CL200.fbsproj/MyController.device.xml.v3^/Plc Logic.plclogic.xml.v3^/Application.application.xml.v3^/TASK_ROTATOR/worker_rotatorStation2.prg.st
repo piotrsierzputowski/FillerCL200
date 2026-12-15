@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_rotatorStation2
+(*
+	Purpose     : Sequences rotator station 2 (rotators 3 and 4) on main controller start signals and returns done/product OK.
+	Called from : MOTIONS_ROTATORS, worker_rotator_machine
+*)
 VAR
 	step : INT:=0;
 	xRot3Started : BOOL;

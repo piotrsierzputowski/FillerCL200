@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM ALARMS
+(*
+	Purpose     : Aggregates filler Modbus alarm words into the global fault flag and calls the alarm set/clear routines.
+	Called from : POU_Slow
+*)
 VAR
 	xOn_Err0: BOOL;
 	xOn_Err1: BOOL;

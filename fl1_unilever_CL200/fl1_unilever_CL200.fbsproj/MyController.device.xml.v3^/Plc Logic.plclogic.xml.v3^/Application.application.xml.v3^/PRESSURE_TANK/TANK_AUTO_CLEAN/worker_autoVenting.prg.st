@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_autoVenting
+(*
+	Purpose     : Checks per-nozzle dosing time, sets auto-venting parameters from HMI and runs the filler auto-venting FB with tank, valves and nozzles.
+	Called from : POU_Tank_Main
+*)
 VAR
 	distep_AutoVenting			: DINT:= 0;
 	TON_delay					: TON;

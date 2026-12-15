@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_tank_emptying
+(*
+	Purpose     : Runs the buffer tank emptying auto-clean sequence: nozzle to cleaning position, sealing valve, emptying, delay and return.
+	Called from : POU_Tank_Main
+*)
 VAR
 	distep_EmptyingTankAutoClean	: E_TankEmptyingWorkerStep:= E_TankEmptyingWorkerStep.IDLE;
 	stoptankDelay					: TON;

@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM ALR_CLR_Rotator
+(*
+	Purpose     : Clears individual rotator alarm flags (axis, timeout, torque, vacuum, camera) per bit of the HMI clear words wErrRot0/1_CLR.
+	Called from : ALARMS_Rotator
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

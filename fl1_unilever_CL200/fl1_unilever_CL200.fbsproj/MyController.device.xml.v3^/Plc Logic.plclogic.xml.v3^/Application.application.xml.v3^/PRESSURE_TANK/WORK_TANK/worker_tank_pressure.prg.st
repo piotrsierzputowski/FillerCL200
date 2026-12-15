@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_tank_pressure
+(*
+	Purpose     : Selects buffer tank pressure setpoint by mode (work, cleaning, blowing, oil flush) and runs tank pressure control.
+	Called from : POU_Tank_Main
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTIONS_MAIN
+(*
+	Purpose     : Calls all motion programs: drive power, init, reset/stop, filler and push axes, jog, rotators and dosing.
+	Called from : SR_Motion
+*)
 VAR
 	g_DINT_Cap_Z1: DINT;
 	g_DINT_Cap_Z3: DINT;

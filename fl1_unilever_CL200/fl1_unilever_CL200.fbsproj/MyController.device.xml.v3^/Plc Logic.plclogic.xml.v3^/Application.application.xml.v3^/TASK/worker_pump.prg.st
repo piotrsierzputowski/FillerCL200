@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_pump
+(*
+	Purpose     : Controls product input valve, pump dry-run detection with no-liquid alarm and buffer tank external pump level logic.
+	Called from : worker_drives
+*)
 VAR
 	xTank_LowlevelSens: BOOL;
 	xTank_MinlevelSens: BOOL;

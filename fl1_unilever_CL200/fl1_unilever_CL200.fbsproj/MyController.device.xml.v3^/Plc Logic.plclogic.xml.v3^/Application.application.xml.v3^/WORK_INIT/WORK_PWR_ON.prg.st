@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM WORK_PWR_ON
+(*
+	Purpose     : One-shot power-on initialisation: loads order parameters, sets pick&place MC interface mode and clears homed flags of Y/P axes.
+	Called from : POU_Main
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

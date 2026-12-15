@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION AlarmsFiller_400009 : alrData
+(*
+	Purpose     : Maps bits of filler alarm word 400009 (nozzles 1-16 raised) to PackOS alarm text and ID.
+	Called from : worker_PackOS
+	Returns     : alrData
+	Inputs      : wExceptionCode
+*)
 VAR_INPUT
 	wExceptionCode	: WORD;
 END_VAR

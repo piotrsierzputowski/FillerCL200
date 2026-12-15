@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM WORK_TANK_AUTO
+(*
+	Purpose     : Sequences automatic buffer tank operation per pressure mode: keeps level and pressure, stops on fault or run flag loss.
+	Called from : POU_Tank_Main
+*)
 VAR
 
 	TON_TimePhaseALL: TON;

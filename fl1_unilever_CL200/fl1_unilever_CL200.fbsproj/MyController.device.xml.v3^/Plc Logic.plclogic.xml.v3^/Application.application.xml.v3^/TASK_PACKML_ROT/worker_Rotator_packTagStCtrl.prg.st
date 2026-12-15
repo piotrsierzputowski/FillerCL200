@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_Rotator_packTagStCtrl
+(*
+	Purpose     : Coordinates rotator PackML station commands (abort, reset, start, stop, complete) with line PackTags.
+	Called from : worker_Rotator_PackML_U2
+*)
 VAR
 	xResetFromAborted : BOOL;
 	packTag : PACKTAG_STATION_STRUCT;

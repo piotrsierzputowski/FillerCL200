@@ -13,6 +13,13 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION_BLOCK FB_NOZZLE_POS_CLEAN
+(*
+	Purpose     : Moves the nozzle and push axes to and from the nozzle cleaning position, with sealing valve and error monitoring.
+	Called from : worker_autoVenting
+	Inputs      : enable, extError, trayInSensor, barrierSensor, initStatus, param
+	Outputs     : state, drive
+	In/Out      : movePos_P1, movePos_Nozzle, tray, center, sealingCleanValve, xPositionerValvesOpen
+*)
 VAR_INPUT
 	enable						: BOOL;
 	extError					: BOOL;	

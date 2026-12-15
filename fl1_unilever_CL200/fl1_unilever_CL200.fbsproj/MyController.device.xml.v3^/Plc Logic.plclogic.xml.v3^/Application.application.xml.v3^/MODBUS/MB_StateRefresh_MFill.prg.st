@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_StateRefresh_MFill
+(*
+	Purpose     : Packs filler status and alarm flags into Modbus state words (40001 onward) for the HMI.
+	Called from : POU_Slow
+*)
 VAR
 	Refr_001: BIT_AS_WORD;
 	Refr_002: BIT_AS_WORD;

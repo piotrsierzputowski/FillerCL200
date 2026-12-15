@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTIONS_PWR
+(*
+	Purpose     : Re-initializes the Sercos bus on lost axis communication and enables power for P1, N1 and rotator 1-4 axes when safety is OK.
+	Called from : MOTIONS_MAIN
+*)
 VAR
 	distep_CheckConnection 	: DINT:= 0;
 	initSercos				: FB_Init_Sercos_PLC;

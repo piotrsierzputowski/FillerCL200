@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MAN_BITS
+(*
+	Purpose     : Maps HMI tank option, manual and buffer-valve Modbus words to individual run/stop command bits (pumps, valves, pressure).
+	Called from : POU_Tank_Manual
+*)
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ######################################################################################### *)

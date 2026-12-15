@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTIONS_ROTATOR2
+(*
+	Purpose     : Parameterises and runs rotator 2 servo module (speed, torque, vacuum) from HMI settings and maps its alarms.
+	Called from : MOTIONS_MAIN
+*)
 VAR
 	xStartRotator	:BOOL;
 	xTempRotator	:BOOL;

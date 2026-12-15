@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MAN_TANK
+(*
+	Purpose     : Handles HMI manual buffer tank commands: pressure release, drain valve and product feeding valve toggling.
+	Called from : POU_Tank_Manual
+*)
 VAR
 	FTRIG_xPressureContinuousRelease: F_TRIG;
 END_VAR

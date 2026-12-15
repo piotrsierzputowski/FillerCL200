@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM WORK_ALL
+(*
+	Purpose     : Runs the automatic filler work sequence: starts buffer tank and dosing, handles stopping, cycle end and safety faults.
+	Called from : POU_Main
+*)
 VAR
 
 

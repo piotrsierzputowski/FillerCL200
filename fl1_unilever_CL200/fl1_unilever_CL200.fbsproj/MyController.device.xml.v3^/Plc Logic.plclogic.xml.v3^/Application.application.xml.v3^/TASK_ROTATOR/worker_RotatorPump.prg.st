@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_RotatorPump
+(*
+	Purpose     : Controls rotator 1/2 and 3/4 vacuum pump ATV drives: start/stop with machine state, speed parameters, fault alarms and ready flags.
+	Called from : worker_drives
+*)
 VAR
 	RotatorModuleRunning 	:BOOL;
 	xTestReject: BOOL; 

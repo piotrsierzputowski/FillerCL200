@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_nozzles_cleaning
+(*
+	Purpose     : Starts/stops automatic nozzle cleaning from HMI: moves nozzles to cleaning position, opens sealing valve and runs the cleaning FB.
+	Called from : POU_Tank_Main
+*)
 VAR
 	distep_AutoClean		: E_NozzlesWorkerStep:= E_NozzlesWorkerStep.IDLE;
 END_VAR

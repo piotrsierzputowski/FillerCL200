@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION BYTE_TO_PackML_CurrState : PackML_CurrState_Type
+(*
+	Purpose     : Converts a PackML state number received as a byte into a PackML current-state structure with state flags.
+	Called from : work_ethIP_mc_in
+	Returns     : PackML_CurrState_Type
+	Inputs      : bState
+*)
 VAR_INPUT
 	bState				: BYTE;
 END_VAR

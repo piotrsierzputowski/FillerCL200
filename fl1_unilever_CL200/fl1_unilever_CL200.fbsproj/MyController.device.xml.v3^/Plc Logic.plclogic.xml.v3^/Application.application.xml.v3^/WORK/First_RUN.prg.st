@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM First_RUN
+(*
+	Purpose     : Initializes rotator 1-2 and 3-4 vacuum pump drives once on the first PLC cycle.
+	Called from : worker_RotatorPump
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

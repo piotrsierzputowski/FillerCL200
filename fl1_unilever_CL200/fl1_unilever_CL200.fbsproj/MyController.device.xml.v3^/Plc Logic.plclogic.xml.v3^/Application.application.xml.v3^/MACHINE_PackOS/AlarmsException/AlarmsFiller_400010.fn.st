@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION AlarmsFiller_400010 : alrData
+(*
+	Purpose     : Maps bits of Modbus alarm word 400010 to filler alarm texts and IDs 112-127 (nozzle 17-32 raised).
+	Called from : worker_PackOS
+	Returns     : alrData
+	Inputs      : wExceptionCode
+*)
 VAR_INPUT
 	wExceptionCode	: WORD;
 END_VAR

@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTIONS_DOSING
+(*
+	Purpose     : Sequences each dosing cycle: first-cycle confirmation, filler module start/finish, package data marking and abort handling.
+	Called from : MOTIONS_MAIN
+*)
 VAR
 	distep_WorkDosing		: E_DosingSeqStep:= E_DosingSeqStep.IDLE;
 	TON_DosingTime			: TON;

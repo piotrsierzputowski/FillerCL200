@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM work_ethIP_mc_in
+(*
+	Purpose     : Maps EtherNet/IP input words from the main controller into filler status, PackML states and station start signals.
+	Called from : work_ethIP_mc_io
+*)
 VAR
 	bTempPackMLState	: BYTE;
 	

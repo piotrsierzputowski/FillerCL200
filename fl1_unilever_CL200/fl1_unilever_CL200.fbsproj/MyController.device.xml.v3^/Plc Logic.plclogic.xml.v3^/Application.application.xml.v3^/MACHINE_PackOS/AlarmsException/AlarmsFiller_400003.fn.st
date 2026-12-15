@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION AlarmsFiller_400003 : alrData;
+(*
+	Purpose     : Maps filler alarm word 400003 bits to alarm text and ID (HMI comms, servo, pumping/dosing time, doors, air pressure, E-stop).
+	Called from : worker_PackOS
+	Returns     : alrData;
+	Inputs      : wExceptionCode
+*)
 VAR_INPUT
 	wExceptionCode	: WORD;
 END_VAR

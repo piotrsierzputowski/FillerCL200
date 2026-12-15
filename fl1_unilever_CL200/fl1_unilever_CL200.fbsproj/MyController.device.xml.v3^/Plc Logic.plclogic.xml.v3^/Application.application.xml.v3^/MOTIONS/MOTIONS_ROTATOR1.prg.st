@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTIONS_ROTATOR1
+(*
+	Purpose     : Sets rotator 1 motion parameters from HMI, calls its drive FB and latches axis/timeout/torque/vacuum alarms.
+	Called from : MOTIONS_MAIN
+*)
 VAR
 	xStartRotator	: BOOL;
 	xTempRotator	: BOOL;

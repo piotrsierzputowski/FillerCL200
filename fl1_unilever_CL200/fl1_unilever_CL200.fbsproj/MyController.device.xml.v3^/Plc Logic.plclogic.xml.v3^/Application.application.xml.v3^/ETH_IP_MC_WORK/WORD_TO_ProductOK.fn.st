@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION WORD_TO_ProductOK : EN_ProductOk
+(*
+	Purpose     : Decodes a 2-bit product status from a WORD at the given position into OK, NOT_OK or NO_PRODUCT_MODE.
+	Called from : work_ethIP_mc_in
+	Returns     : EN_ProductOk
+	Inputs      : in_data, pos
+*)
 VAR_INPUT
 	in_data	: WORD;
 	pos		: WORD;	

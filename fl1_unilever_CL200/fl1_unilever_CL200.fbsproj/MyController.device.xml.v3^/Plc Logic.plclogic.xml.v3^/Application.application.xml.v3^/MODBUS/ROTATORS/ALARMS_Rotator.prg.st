@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM ALARMS_Rotator
+(*
+	Purpose     : Latches rotator no-product/camera errors, builds rotator alarm words wMBErrRot0/1 and global rotator alarm, and sends them to the PDP.
+	Called from : POU_Slow
+*)
 VAR
 	xOn_Err0: BOOL;
 	xOn_Err1: BOOL;

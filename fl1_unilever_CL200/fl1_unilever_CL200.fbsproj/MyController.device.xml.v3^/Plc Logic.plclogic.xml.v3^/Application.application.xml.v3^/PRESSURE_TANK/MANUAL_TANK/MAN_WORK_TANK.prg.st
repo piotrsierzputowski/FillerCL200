@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MAN_WORK_TANK
+(*
+	Purpose     : Switches buffer tank manual mode on/off from HMI and selects HMI or PLC control of the tank pressure control valve.
+	Called from : POU_Tank_Manual
+*)
 VAR
 	g_b_Flag_EN_MAN_WORKS: BOOL;
 	Obr_aa: INT;

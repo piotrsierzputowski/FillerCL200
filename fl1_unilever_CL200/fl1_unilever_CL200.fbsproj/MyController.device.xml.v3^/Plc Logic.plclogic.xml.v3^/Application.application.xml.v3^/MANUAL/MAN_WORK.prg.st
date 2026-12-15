@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MAN_WORK
+(*
+	Purpose     : Calls the manual-mode programs for filler, nozzle centring, nozzle axis, push axis and filler test.
+	Called from : POU_Main
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

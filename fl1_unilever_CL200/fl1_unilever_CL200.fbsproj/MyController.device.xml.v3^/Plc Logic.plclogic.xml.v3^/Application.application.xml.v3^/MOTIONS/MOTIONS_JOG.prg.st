@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTIONS_JOG
+(*
+	Purpose     : Jogs nozzle axis N1 and push axis P1 in manual mode from HMI direction commands.
+	Called from : MOTIONS_MAIN
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__

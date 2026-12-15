@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM POU_Main
+(*
+	Purpose     : Main cyclic program: checks Sercos state and calls all filler, rotator, tank, PackML and production workers.
+	Task        : MAST (cyclic)
+*)
 VAR
 	xRestartSercos		: BOOL;			// Trigger variable to restart Sercos  after a reset command	
 	xRst				: BOOL;

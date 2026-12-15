@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MAN_TEST_FILLER
+(*
+	Purpose     : Runs an HMI-triggered demo/test cycle sequence of timed dummy steps while the filler is inactive.
+	Called from : MAN_WORK
+*)
 VAR
 	distep_ManDemoTest		: DINT:= 0;
 	xDemoWork				: BOOL;

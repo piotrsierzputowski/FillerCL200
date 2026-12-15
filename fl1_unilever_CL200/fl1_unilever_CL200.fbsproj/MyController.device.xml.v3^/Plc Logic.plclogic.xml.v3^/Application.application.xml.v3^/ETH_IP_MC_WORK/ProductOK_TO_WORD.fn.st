@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION ProductOK_TO_WORD : WORD
+(*
+	Purpose     : Encodes eight product OK/NOT_OK/no-product statuses into a WORD (2 bits per product) for EtherNet/IP transfer.
+	Called from : work_ethIP_mc_out
+	Returns     : WORD
+	Inputs      : P1, P2, P3, P4, P5, P6, P7, P8
+*)
 VAR_INPUT
 	P1 : EN_ProductOk;
 	P2 : EN_ProductOk;

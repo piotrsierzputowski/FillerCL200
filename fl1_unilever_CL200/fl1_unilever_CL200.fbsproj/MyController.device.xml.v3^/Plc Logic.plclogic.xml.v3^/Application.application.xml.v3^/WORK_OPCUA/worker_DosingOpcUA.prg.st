@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_DosingOpcUA
+(*
+	Purpose     : Copies per-nozzle dosing statistics (dose, overfill, time, flow) for 32 nozzles to the OPC UA structure.
+	Called from : POU_Medium
+*)
 VAR
 	inx	: INT;
 END_VAR

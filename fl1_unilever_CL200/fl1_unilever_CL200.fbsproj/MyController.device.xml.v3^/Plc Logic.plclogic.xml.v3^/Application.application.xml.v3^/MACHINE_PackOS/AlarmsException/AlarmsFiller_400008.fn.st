@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION AlarmsFiller_400008 : alrData
+(*
+	Purpose     : Maps bits of filler alarm word 400008 to PackML exception text and ID (Burkert positioner valves 17-32, alarms 80-95).
+	Called from : worker_PackOS
+	Returns     : alrData
+	Inputs      : wExceptionCode
+*)
 VAR_INPUT
 	wExceptionCode	: WORD;
 END_VAR

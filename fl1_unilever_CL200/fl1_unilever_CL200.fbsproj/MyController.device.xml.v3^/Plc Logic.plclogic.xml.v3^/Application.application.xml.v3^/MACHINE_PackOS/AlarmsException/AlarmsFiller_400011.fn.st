@@ -13,6 +13,12 @@ __METADATA__
 }
 __DECLARATION__
 FUNCTION AlarmsFiller_400011 : alrData
+(*
+	Purpose     : Maps filler alarm word 400011 bits to alarm text and ID (nozzle drive, FL2/PDP/MC comms, rotator camera PSE, filling mode).
+	Called from : worker_PackOS
+	Returns     : alrData
+	Inputs      : wExceptionCode
+*)
 VAR_INPUT
 	wExceptionCode	: WORD;
 END_VAR

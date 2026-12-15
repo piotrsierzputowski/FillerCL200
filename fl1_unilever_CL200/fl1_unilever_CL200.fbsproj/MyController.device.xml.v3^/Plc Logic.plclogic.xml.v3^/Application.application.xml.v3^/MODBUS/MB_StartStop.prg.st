@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MB_StartStop
+(*
+	Purpose     : Translates HMI start/stop/reset/abort and transparent-mode commands for filler, FL2 (via Ethernet) and rotator.
+	Called from : POU_Slow
+*)
 VAR
 	TON_StartPulse: TON;
 	TON_StopPulse: TON;

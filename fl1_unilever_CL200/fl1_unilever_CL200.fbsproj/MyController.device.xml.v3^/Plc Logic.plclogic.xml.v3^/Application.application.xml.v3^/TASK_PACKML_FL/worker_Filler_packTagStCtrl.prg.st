@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_Filler_packTagStCtrl
+(*
+	Purpose     : Coordinates filler PackML station commands (abort, reset, start, stop, complete) with line PackTags.
+	Called from : worker_Filler_PackML_U2
+*)
 VAR
 	xResetFromAborted : BOOL;
 	packTag : PACKTAG_STATION_STRUCT;

@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_modbusMaster
+(*
+	Purpose     : Copies the 32 nozzle outputs to Modbus status words and handles the CPU communication error clear.
+	Task        : Task_Modbus (cyclic)
+*)
 VAR
 	statusesCPU1 : 		ARRAY [0..49] OF WORD;
 	controlsCPU1 : 		ARRAY [0..49] OF WORD;

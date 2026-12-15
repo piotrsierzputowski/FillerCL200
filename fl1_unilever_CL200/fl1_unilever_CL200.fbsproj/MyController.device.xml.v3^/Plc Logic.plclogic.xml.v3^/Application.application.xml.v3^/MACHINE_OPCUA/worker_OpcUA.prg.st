@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_OpcUA
+(*
+	Purpose     : Copies line PackML states and modes, change-over flags and safety status into OPC UA exchange structures.
+	Called from : POU_Medium
+*)
 VAR
 	wDoorsLSB: WORD;
 	wDoorsHSB: WORD;

@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM SR_Main
+(*
+	Purpose     : Calls Sercos motion handling and machine initialisation.
+	Task        : TASK_SR_MainMachine (cyclic)
+*)
 VAR
 	xMachineInitDone			: BOOL;
 

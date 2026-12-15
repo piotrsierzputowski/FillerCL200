@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_connection_cleaning
+(*
+	Purpose     : Starts/stops automatic connection (product line) cleaning from HMI and sequences it with abort on e-stop or alarm.
+	Called from : POU_Tank_Main
+*)
 VAR
 	distep_ConnectonTankAutoClean : E_ConnectionWorkerStep:= E_ConnectionWorkerStep.IDLE;
 END_VAR

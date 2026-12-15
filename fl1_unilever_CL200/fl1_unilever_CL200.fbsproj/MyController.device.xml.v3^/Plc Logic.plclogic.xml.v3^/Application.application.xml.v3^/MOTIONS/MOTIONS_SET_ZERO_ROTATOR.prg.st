@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTIONS_SET_ZERO_ROTATOR
+(*
+	Purpose     : Sets encoder zero position of rotator axes 1-4 on HMI request via Sercos.
+	Called from : MOTIONS_MAIN
+*)
 VAR
 	xRunSetEncZeroR1		: BOOL;
 	xRunSetEncZeroR2		: BOOL;	

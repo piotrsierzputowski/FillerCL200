@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM work_ethIP_mc_io
+(*
+	Purpose     : Calls the EtherNet/IP input and output mapping programs for the multicarrier (MC) interface.
+	Called from : POU_Main
+*)
 VAR
 	bTempPackMLState	: BYTE;
 END_VAR
