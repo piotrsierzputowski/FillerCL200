@@ -19,8 +19,6 @@ VAR
 	g_DINT_MinTimeWork_AirpressureFeedingBuffertank_AL25AA06: DINT;
 	g_REAL_TimeON_AirpressureFeedingBuffertank_AL25AA06: REAL;
 	g_REAL_TimeOFF_AirpressureFeedingBuffertank_AL25AA06: REAL;
-	g_REAL_TimeON_SanitationSproeibol_AL25AA08: REAL;
-	g_REAL_TimeOFF_SanitationSproeibol_AL25AA08: REAL;
 	g_REAL_TimeForEmpty: REAL;
 	
 	g_REAL_TankClean_EmptyingTankTime					:REAL;

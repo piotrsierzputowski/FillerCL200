@@ -89,7 +89,6 @@ g_b_Flag_Door_DIS			: BOOL:= FALSE;
 g_b_Flag_EXT_DEVICE_WORK		: BOOL;
 g_b_Flag_DryRunDisable		: BOOL;
 
-g_W_Wydajnosc				: WORD;
 
 (* ###############################################*)
 (* ###############################################*)

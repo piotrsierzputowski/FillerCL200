@@ -126,7 +126,6 @@ xOut_Nozzle					: ARRAY[1..32] OF BOOL;
 (* #####################################################################################################*)
 (* TM5C12D8T *)
 xIn_NozzleBarier		: BOOL;
-xIn_NozzleBarierT		: BOOL;
 
 xIn_NozzleBarierAll		: BOOL;
 xIn_NozzleBarier1		: BOOL;	 

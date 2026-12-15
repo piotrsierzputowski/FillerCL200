@@ -70,9 +70,7 @@ rNozzle_SpeedManual		: REAL:= 200;
 rNozzle_DelayCentr		: REAL;
 	
 (* ############################################################ *)	
-distep_WYL_Pos_Man:DINT:=0;  (* Krok wylewek - tryb manual *)
 
-distep_WYL_Auto: DINT:=0; (* Krok wylewek  - tryb auto *)
 
 	
 (* ############################################################ *)

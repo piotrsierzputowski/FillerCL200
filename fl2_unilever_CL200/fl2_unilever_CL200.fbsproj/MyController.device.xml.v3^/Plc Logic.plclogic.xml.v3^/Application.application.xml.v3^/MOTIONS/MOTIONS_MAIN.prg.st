@@ -16,7 +16,6 @@ PROGRAM MOTIONS_MAIN
 VAR
 	g_DINT_Cap_Z1: DINT;
 	g_DINT_Cap_Z3: DINT;
-	xErrRobiOccured: BOOL;
 
 	wCurrentAct			: WORD;
 	wDiffAct			: WORD;

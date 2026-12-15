@@ -24,8 +24,6 @@ VAR
 	g_REAL_TrnPackSpeed_PackExit_m_s: REAL;
 	g_REAL_TIME_PackExitTimeCycleEND: REAL;
 
-	g_REAL_TIME_START_SEP_WY_NAL: REAL;
-	g_TIME_START_SEP_NAL_BEZ_CZ_WY: TIME;
 
 	rMaxTime_NozzlePos: REAL;
 	rMaxCycleTime_Nozzle: REAL;

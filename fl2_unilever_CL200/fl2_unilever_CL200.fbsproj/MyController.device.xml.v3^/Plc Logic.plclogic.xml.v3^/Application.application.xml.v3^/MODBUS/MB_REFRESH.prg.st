@@ -18,9 +18,7 @@ VAR
 	R_TRIG_2: R_TRIG;
 
 	TON_FiltrPressStartMFill: TON;
-	TON_FiltrPressStartZx: TON;
 	TON_FiltrForPressKeyStartMFill: TON;
-	TON_FiltrForPressKeyStartZx: TON;
 
 	TON_DoorClose_Dis: TON;
 	g_b_CloseAllDoor: BOOL;

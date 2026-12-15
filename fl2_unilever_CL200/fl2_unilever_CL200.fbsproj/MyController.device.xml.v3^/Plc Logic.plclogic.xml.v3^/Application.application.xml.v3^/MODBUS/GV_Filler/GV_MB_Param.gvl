@@ -191,8 +191,6 @@ xMB_CageConveyorPaxCount					AT %MW192 : WORD;
 
 
 //wMB_Start_Sil_Pom 						AT %MW192 : WORD;
-wMB_Stop_Zrzutu 							AT %MW194 : WORD;
-wMB_N_MAX_Zrzut 							AT %MW195 : WORD;
 
 xMB_CageConveyorImax						AT %MW196 : WORD;
 xMB_CageConveyorWpDiff						AT %MW197 : WORD;
@@ -229,19 +227,13 @@ g_TIME_LevelSensMaxOFF			:TIME;
 
 wMB_Op_WYL_CENTR_mm					AT %MW211 : WORD;			(* Opoznienie wylewek do centrowników  w mm *)
 wMB_Op_WYL_CENTR						AT %MW212 : WORD;			(* Opoznienie wylewek do centrowników  w s *)
-wMB_Op_Powrotu_CENTR					AT %MW213 : WORD;			(* Opoznienie powrotu centrowników *)
 
 
 
-wMB_DIST_MECH_WYL_CENTR				AT %MW220 : WORD;
-wMB_MIN_SAFETY_DIST_WYL_CENTR		AT %MW221 : WORD;
 
 (* ######################################################################################################## *)
 
-wMB_PREDK_PRZEPLYWU_ZAD_L		 	AT		%MW257:	WORD;
-wMB_PREDK_PRZEPLYWU_ZAD_H		 	AT		%MW258:	WORD;
 
-g_DW_MB_PREDK_PRZEPLYWU_ZAD: DWORD;
 
 (* ######################################################################################################## *)
 wMBPar_Dosing		AT		%MW263:	WORD;	// 40264: dosing during nozzle move, correction by tank level, stop during refill
@@ -301,10 +293,6 @@ xMBPar_DozDV6_ON					(*AT %MX299.6*) : BOOL;
 (* ########################################################## *)
 
 
-wMB_DV1_MAX_ZASSANE		AT %MW329 : WORD;
-wMB_DV1_MIN_WYTLOCZONE	AT %MW330 : WORD;
-wMB_DV2_MAX_ZASSANE		AT %MW331 : WORD;
-wMB_DV2_MIN_WYTLOCZONE	AT %MW332 : WORD;
 
 (* ######################################################################################################### *)
 (* ########################################################## *)
@@ -373,7 +361,6 @@ g_TIME_WaitForDosingStart		:TIME;
 
 
 
-g_TIME_Op_Powrotu_CENTR					: TIME;
 
 
 

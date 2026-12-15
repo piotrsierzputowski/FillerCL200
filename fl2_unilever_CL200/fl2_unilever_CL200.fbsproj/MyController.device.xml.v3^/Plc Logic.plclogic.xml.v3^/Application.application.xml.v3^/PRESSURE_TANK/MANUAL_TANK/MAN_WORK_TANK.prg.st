@@ -19,9 +19,7 @@ VAR
 	TON_WaitForReadChecker: TON;
 	TON_StartTrigCheckerMan: TON;
 
-	TON_StartSzukZnacznik: TON;
 	TON_WaitForNextMove: TON;
-	TON_EzBezpOFFManual: TON;
 	
 END_VAR
 __IMPLEMENTATION__
