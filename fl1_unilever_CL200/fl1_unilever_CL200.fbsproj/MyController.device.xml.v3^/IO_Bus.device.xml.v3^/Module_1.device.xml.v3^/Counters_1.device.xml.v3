@@ -140854,7 +140854,7 @@ __V3_CONTENT__
           </List>
           <Null Name="RequiredTasks" />
           <Single Name="NeedsBusCycle" Type="bool">False</Single>
-          <Single Name="BusCycleTask" Type="string">MAST</Single>
+          <Single Name="BusCycleTask" Type="string">Fastest</Single>
           <Single Name="IoApp" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
           <Single Name="IoAppSet" Type="bool">False</Single>
           <Array Name="PositionIds" Type="long">TS0AAAAAAABOLQAAAAAAAE8tAAAAAAAA</Array>

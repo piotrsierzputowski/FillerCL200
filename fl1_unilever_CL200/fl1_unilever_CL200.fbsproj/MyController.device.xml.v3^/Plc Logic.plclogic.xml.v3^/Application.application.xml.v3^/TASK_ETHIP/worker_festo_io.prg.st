@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_festo_io
 (*
-	Purpose     : Calls Festo CPX input/output mapping and counts CPX EtherNet/IP status faults.
+	Purpose     : Calls Festo CPX input mapping and counts CPX EtherNet/IP status faults.
 	Called from : worker_flowmeter
 *)
 VAR
@@ -25,7 +25,6 @@ END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
 worker_festo_in ();
-worker_festo_out ();
 
 RTRIG_cpx(CLK:=CPX_AP_I_EP_status.Status = 4(*FL1_diagnostic.0*)); IF RTRIG_cpx.Q THEN temp(*xMBErr_FestoCPXCommError*):=temp+1; END_IF
 

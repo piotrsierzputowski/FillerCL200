@@ -14,6 +14,46 @@ __IMPLEMENTATION__
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
+// FIL-04: read the flow counters before the dosing FBs, so they decide on this cycle's values.
+fillerMachine.HSCSimFlow[1]( HSC_REF_TM3:= HscSimple_8,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[2]( HSC_REF_TM3:= HscSimple_1,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[3]( HSC_REF_TM3:= HscSimple_2,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[4]( HSC_REF_TM3:= HscSimple_3,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[5]( HSC_REF_TM3:= HscSimple_4,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[6]( HSC_REF_TM3:= HscSimple_5,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[7]( HSC_REF_TM3:= HscSimple_6,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[8]( HSC_REF_TM3:= HscSimple_7,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+
+fillerMachine.HSCSimFlow[9]( HSC_REF_TM3:= HscSimple_18,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[10]( HSC_REF_TM3:= HscSimple_11,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[11]( HSC_REF_TM3:= HscSimple_12,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[12]( HSC_REF_TM3:= HscSimple_13,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[13]( HSC_REF_TM3:= HscSimple_14,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[14]( HSC_REF_TM3:= HscSimple_15,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[15]( HSC_REF_TM3:= HscSimple_16,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[16]( HSC_REF_TM3:= HscSimple_17,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+
+fillerMachine.HSCSimFlow[17]( HSC_REF_TM3:= HscSimple_28,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[18]( HSC_REF_TM3:= HscSimple_21,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[19]( HSC_REF_TM3:= HscSimple_22,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[20]( HSC_REF_TM3:= HscSimple_23,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+
+fillerMachine.HSCSimFlow[21]( HSC_REF_TM3:= HscSimple_24,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[22]( HSC_REF_TM3:= HscSimple_25,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[23]( HSC_REF_TM3:= HscSimple_26,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[24]( HSC_REF_TM3:= HscSimple_27,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+
+fillerMachine.HSCSimFlow[25]( HSC_REF_TM3:= HscSimple_38,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[26]( HSC_REF_TM3:= HscSimple_31,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[27]( HSC_REF_TM3:= HscSimple_32,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[28]( HSC_REF_TM3:= HscSimple_33,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[29]( HSC_REF_TM3:= HscSimple_34,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[30]( HSC_REF_TM3:= HscSimple_35,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[31]( HSC_REF_TM3:= HscSimple_36,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+fillerMachine.HSCSimFlow[32]( HSC_REF_TM3:= HscSimple_37,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
+
+(* ###################################################################################################################### *)
+(* ###################################################################################################################### *)
 FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	IF machine.fillerAutoVenting.state.firstNozzleTestCycles THEN
 		IF idxNozzle = 1 THEN
@@ -67,46 +107,6 @@ FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	state=> fillerMachine.nozzleDosing[idxNozzle].state);
 
 END_FOR
-
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
-
-fillerMachine.HSCSimFlow[1]( HSC_REF_TM3:= HscSimple_8,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[2]( HSC_REF_TM3:= HscSimple_1,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[3]( HSC_REF_TM3:= HscSimple_2,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[4]( HSC_REF_TM3:= HscSimple_3,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[5]( HSC_REF_TM3:= HscSimple_4,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[6]( HSC_REF_TM3:= HscSimple_5,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[7]( HSC_REF_TM3:= HscSimple_6,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[8]( HSC_REF_TM3:= HscSimple_7,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-
-fillerMachine.HSCSimFlow[9]( HSC_REF_TM3:= HscSimple_18,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[10]( HSC_REF_TM3:= HscSimple_11,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[11]( HSC_REF_TM3:= HscSimple_12,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[12]( HSC_REF_TM3:= HscSimple_13,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[13]( HSC_REF_TM3:= HscSimple_14,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[14]( HSC_REF_TM3:= HscSimple_15,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[15]( HSC_REF_TM3:= HscSimple_16,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[16]( HSC_REF_TM3:= HscSimple_17,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-
-fillerMachine.HSCSimFlow[17]( HSC_REF_TM3:= HscSimple_28,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[18]( HSC_REF_TM3:= HscSimple_21,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[19]( HSC_REF_TM3:= HscSimple_22,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[20]( HSC_REF_TM3:= HscSimple_23,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-
-fillerMachine.HSCSimFlow[21]( HSC_REF_TM3:= HscSimple_24,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[22]( HSC_REF_TM3:= HscSimple_25,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[23]( HSC_REF_TM3:= HscSimple_26,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[24]( HSC_REF_TM3:= HscSimple_27,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-
-fillerMachine.HSCSimFlow[25]( HSC_REF_TM3:= HscSimple_38,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[26]( HSC_REF_TM3:= HscSimple_31,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[27]( HSC_REF_TM3:= HscSimple_32,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[28]( HSC_REF_TM3:= HscSimple_33,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[29]( HSC_REF_TM3:= HscSimple_34,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[30]( HSC_REF_TM3:= HscSimple_35,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[31]( HSC_REF_TM3:= HscSimple_36,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
-fillerMachine.HSCSimFlow[32]( HSC_REF_TM3:= HscSimple_37,	Enable:= xCntEnable,	Sync:= ,	CurrentValue=> );
 
 (* ###################################################################################################################### *)
 
