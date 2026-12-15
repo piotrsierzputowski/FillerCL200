@@ -41,8 +41,8 @@ xMBRun_Nozzle_Pos_Mid2		:= FALSE;
 xMBStop_Nozzle_Pos_Mid2	:= FALSE;
 xMB_Nozzle_Pos_Mid2		:= FALSE;
 
-xMBRun_Wyl_Poz_Max		:= FALSE;
-xMBStop_Wyl_Poz_Max		:= FALSE;
+xMBRun_Nozzle_Pos_MAX		:= FALSE;
+xMBStop_Nozzle_Pos_MAX		:= FALSE;
 xMB_Nozzle_Pos_Max			:= FALSE;
 
 xNozzle_Man_Cw				:= FALSE;
