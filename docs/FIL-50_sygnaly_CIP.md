@@ -75,3 +75,55 @@ To rozstrzyga K1 z `FIL-50_sekwencje_mycia.md`: kolejność ustala PLC, a stacja
 - **P5. Flushing** (`RequestToFlush`, `FlushInProgress`, `TimeRemainingFlushing`) nie ma w pliku – czy płukanie produktem/wodą jest jednym z etapów CIP (`CipInProgress`), czy znika?
 - **P6. Odpowietrzanie** używa dziś `CIP_Purge_ready`. W nowej liście: `RequestToPurge` → `ReadyForPurge` – tak samo dla odpowietrzania i opróżniania (zgodnie z opisem w pliku)?
 - **P7. „Standard Array”** (prędkości, tryby, liczniki, heartbeat bit 7.31) – to osobny interfejs line control, poza CIP. Wchodzi do tego samego zadania czy osobno?
+
+## 6. Decyzje (16.12.2026) i zmiany w kodzie
+
+**Odpowiedzi:**
+- **P1.** Dren zaczyna się po `CIP_End` i trwa czas z HMI, potem następuje przedmuch.
+- **P2.** Literówki potwierdzone: powinno być „CIP in Progress – Filler 1/2” i „PIG in Progress – Filler 1/2”.
+- **P3.** Integracja zostanie ustalona później. Na teraz jest symulator etapów do testów mycia bez stacji CIP.
+- **P4.** Oil flush zostaje jako opcja, ale nie jest obsługiwany.
+- **P5.** Flushing usunięty, zostaje tylko CIP.
+- **Wybór etapu:** filler sam dzieli czas etapu CIP. Przyłącze (bypass) 30 %, zbiornik 30 %, dysze reszta.
+- **Parametr drenu:** na razie tylko w PLC (`%MW3110`). Menu HMI zostanie dodane później.
+- **Symulator:** działa automatycznie przy `lineConfig.MES = SIMULATION`.
+
+**`worker_autoCleaning` (FL1 = FL2):**
+- **Flagi etapów** `CIP_BypassCleaning_stage` / `CIP_TankCleaning_stage` / `CIP_NozzlesCleaning_stage` liczy filler z `CIPInProgress`, `TotalCIPStageTime` i `TimeRemainingInCIP`:
+  - udział upłyniętego czasu etapu `< rCipSplitBypass` → przyłącze;
+  - `< rCipSplitBypass + rCipSplitTank` → zbiornik;
+  - reszta → dysze.
+  - Gdy brak CIP, czas = 0 albo jest `CIP_End`, żaden etap nie jest aktywny.
+  - Flagi dalej sterują `StageEnd` w `WORK_TANK_DRIVES`.
+- **SELECT_STAGE (60):**
+  - `CIP_End` → DRAIN_OPEN_ALL;
+  - inaczej etap wg flag: przyłącze / zbiornik / dysze.
+  - Każdy etap po zakończeniu wraca do 60. Między etapami CIP (czas = 0) sekwencja czeka w 60.
+- **Usunięte:**
+  - gałąź Flush (`RequestToFlush`, `TimeRemainingFlushing`);
+  - `RequestToCIP`;
+  - martwe kroki 500–505 (WAIT_TIME_END, COMM_DELAY, CHECK_TIME_REMAINING, CHECK_PROCESS_STATE) wraz z wartościami w `E_AutoCleaningStep`;
+  - zmienna `CIP_Drain_Stage`.
+- **DRAIN_OPEN_ALL (600)** otwiera zawory i dysze na `wMB_AutoClean_DrainTime` (`%MW3110`, [s], 0 = 30 s), potem przechodzi do DRAIN_CLOSE_ALL (605) → BLOWING_START (510).
+
+**Symulator stacji CIP** (`worker_MES_Sim` / `ProcessComSimulation_Signals`):
+- Odpowiada na `ReadyForCIP` fillera (`CIP_Outputs.CIP_ready`).
+- Wystawia:
+  - `CIPInProgress`;
+  - `TotalCIPStageTime` [s];
+  - `TimeRemainingInCIP` (odliczany);
+  - `CurrentCIPStage` 2…5;
+  - po ostatnim etapie `CIP_End` i `CIP_BlowReady`.
+- Bez `CIP_BlowReady` `FB_BLOW_NOZZLES` stoi w WAIT_CIP_BLOW_READY.
+- Ustawienia online:
+  - `tSimCipStageTime` (domyślnie 3 min);
+  - `iSimCipStages` (2);
+  - `tSimCipStageGap` (5 s).
+- Spadek `ReadyForCIP` (STOP, ERROR, koniec przedmuchu) cofa symulator do stanu spoczynku.
+- Symulator nie ustawia już flag etapów ani `CIP_Drain_Stage`.
+
+**Zostaje na później (integracja):**
+- mapowanie sygnałów z pliku na `CIP_Inputs` (`CIP_End`, `CIP_BlowReady`, `CIP_running`, `CIP_Ready`, `CIP_Route_ok`, `CIP_DrainValveOpen`);
+- Flush w ręcznych workerach `worker_connection_cleaning`, `worker_tank_cleaning`, `worker_nozzles_cleaning` oraz w `MB_REFRESH_Tank`;
+- `rCipSplitBypass` / `rCipSplitTank` jako parametry HMI;
+- menu HMI dla `%MW3110` (Modbus 403111).
