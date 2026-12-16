@@ -24,6 +24,10 @@ VAR
 	TOF_ProductFeeding: TOF;
 	
 	F_TRIG_HH_TankLevSensor : F_TRIG;
+	
+	xNozzleCheckActive		: BOOL;									// cleaning, venting or tank emptying running
+	TON_NozzleOut			: ARRAY [1..MAX_NR_NOZZLES] OF TON;	// nozzle out of its seat for 500 ms
+	inx						: UINT;
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
@@ -98,38 +102,42 @@ worker_tank_pressure ();
 (* ###################################################################################################################### *)
 
 (* ###################################################################################################################### *)
-IF (xMB_AutoCleaning OR xMB_AutoVentingStart OR xMB_EmptyingTankAutoClean) AND (NOT machine.state.globalAlarm) THEN 
-	IF (NOT machine.io.in.NozzlePresent[1]) THEN xMBErr_Nozzle01_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[2]) THEN xMBErr_Nozzle02_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[3]) THEN xMBErr_Nozzle03_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[4]) THEN xMBErr_Nozzle04_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[5]) THEN xMBErr_Nozzle05_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[6]) THEN xMBErr_Nozzle06_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[7]) THEN xMBErr_Nozzle07_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[8]) THEN xMBErr_Nozzle08_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[9]) THEN xMBErr_Nozzle09_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[10]) THEN xMBErr_Nozzle10_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[11]) THEN xMBErr_Nozzle11_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[12]) THEN xMBErr_Nozzle12_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[13]) THEN xMBErr_Nozzle13_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[14]) THEN xMBErr_Nozzle14_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[15]) THEN xMBErr_Nozzle15_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[16]) THEN xMBErr_Nozzle16_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[17]) THEN xMBErr_Nozzle17_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[18]) THEN xMBErr_Nozzle18_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[19]) THEN xMBErr_Nozzle19_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[20]) THEN xMBErr_Nozzle20_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[21]) THEN xMBErr_Nozzle21_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[22]) THEN xMBErr_Nozzle22_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[23]) THEN xMBErr_Nozzle23_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[24]) THEN xMBErr_Nozzle24_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[25]) THEN xMBErr_Nozzle25_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[26]) THEN xMBErr_Nozzle26_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[27]) THEN xMBErr_Nozzle27_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[28]) THEN xMBErr_Nozzle28_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[29]) THEN xMBErr_Nozzle29_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[30]) THEN xMBErr_Nozzle30_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[31]) THEN xMBErr_Nozzle31_Extended:= TRUE;	END_IF
-	IF (NOT machine.io.in.NozzlePresent[32]) THEN xMBErr_Nozzle32_Extended:= TRUE;	END_IF
-END_IF
+// nozzle presence in the seats during cleaning, venting and tank emptying, filtered 500 ms
+xNozzleCheckActive:= (xMB_AutoCleaning OR xMB_AutoVentingStart OR xMB_EmptyingTankAutoClean) AND (NOT machine.state.globalAlarm);
+FOR inx:= 1 TO MAX_NR_NOZZLES DO
+	TON_NozzleOut[inx](IN:= xNozzleCheckActive AND (NOT machine.io.in.NozzlePresent[inx]), PT:= T#500MS);
+END_FOR
+
+IF TON_NozzleOut[1].Q THEN xMBErr_Nozzle01_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[2].Q THEN xMBErr_Nozzle02_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[3].Q THEN xMBErr_Nozzle03_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[4].Q THEN xMBErr_Nozzle04_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[5].Q THEN xMBErr_Nozzle05_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[6].Q THEN xMBErr_Nozzle06_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[7].Q THEN xMBErr_Nozzle07_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[8].Q THEN xMBErr_Nozzle08_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[9].Q THEN xMBErr_Nozzle09_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[10].Q THEN xMBErr_Nozzle10_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[11].Q THEN xMBErr_Nozzle11_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[12].Q THEN xMBErr_Nozzle12_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[13].Q THEN xMBErr_Nozzle13_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[14].Q THEN xMBErr_Nozzle14_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[15].Q THEN xMBErr_Nozzle15_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[16].Q THEN xMBErr_Nozzle16_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[17].Q THEN xMBErr_Nozzle17_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[18].Q THEN xMBErr_Nozzle18_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[19].Q THEN xMBErr_Nozzle19_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[20].Q THEN xMBErr_Nozzle20_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[21].Q THEN xMBErr_Nozzle21_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[22].Q THEN xMBErr_Nozzle22_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[23].Q THEN xMBErr_Nozzle23_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[24].Q THEN xMBErr_Nozzle24_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[25].Q THEN xMBErr_Nozzle25_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[26].Q THEN xMBErr_Nozzle26_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[27].Q THEN xMBErr_Nozzle27_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[28].Q THEN xMBErr_Nozzle28_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[29].Q THEN xMBErr_Nozzle29_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[30].Q THEN xMBErr_Nozzle30_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[31].Q THEN xMBErr_Nozzle31_Extended:= TRUE;	END_IF
+IF TON_NozzleOut[32].Q THEN xMBErr_Nozzle32_Extended:= TRUE;	END_IF
 (* ###################################################################################################################### *)
