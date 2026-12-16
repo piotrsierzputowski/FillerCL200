@@ -130,6 +130,16 @@ ELSIF (NOT machine.state.active) THEN
 		xEnStarved:= FALSE;
 	END_IF
 	distep_Work_mcMode:= E_McModeStep.STOP; 	
+ELSIF (NOT machine.filler_data_station.StationOut.Done[0])
+	AND (NOT machine.filler_data_station.StationIn.Start[0])
+	AND (NOT machine.filler_data_station.StationIn.Start[1])
+	AND (NOT machine.filler_data_station.StationIn.Start[2]) THEN
+	// MC aborted the cycle before Done[0] (MC error): restart, so the first-cycle popup is shown again
+	IF xEnStarved THEN
+		machine.state.starvedTime:= machine.state.starvedTime + TIME_TO_REAL (fbTimerStarved.ET);
+		xEnStarved:= FALSE;
+	END_IF
+	distep_Work_mcMode:= E_McModeStep.STOP;
 ELSIF machine.state.globalAlarm OR xMBSt_FillerDemoMode THEN
 	IF xEnStarved THEN
 		machine.state.starvedTime:= machine.state.starvedTime + TIME_TO_REAL (fbTimerStarved.ET);
