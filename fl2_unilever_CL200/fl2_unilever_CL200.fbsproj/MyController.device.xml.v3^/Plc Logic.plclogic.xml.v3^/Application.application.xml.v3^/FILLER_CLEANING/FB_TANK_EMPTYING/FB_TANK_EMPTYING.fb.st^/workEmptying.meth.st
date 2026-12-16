@@ -379,8 +379,6 @@ vD_tankDirectInput.fastStop ();
 vF_TankDrainValve.fastStop ();
 vE_inletDrainValve.fastStop ();
 vH_sprayBolls.fastStop ();
-vJ1_collectorDrainValve.fastStop ();
-vJ2_collectorDrainValve.fastStop ();
 vK_cleaningValve.fastStop();
 vN_ManifoldValve.fastStop();
 vO_ManifoldValve.fastStop();
@@ -395,7 +393,37 @@ CIP_output.CIP_supply:=FALSE;
 CIP_output.CIP_return_pump_cmd:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
 
-distep_FB_TankEmptying:= E_TankEmptyingStep.END_CLOSE_NOZZLES;
+TON_CollectorRelease(IN:= FALSE);
+IF xEmergencyOk AND ((NOT xTankStartEmptying) OR xAlarm) AND (vJ1_collectorDrainValve.state.out OR vJ2_collectorDrainValve.state.out) THEN
+	// stop / alarm while the collector is in use
+	distep_FB_TankEmptying:= E_TankEmptyingStep.COLLECTOR_RELEASE;
+ELSE
+	vJ1_collectorDrainValve.fastStop ();
+	vJ2_collectorDrainValve.fastStop ();
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_CLOSE_NOZZLES;
+END_IF
+
+(* ################################################# *)
+(* Stop / alarm with emergency OK: release the pressure of the cleaning collector (between J valves and nozzles)
+   before the sealing is released - nozzles closed, J1 and J2 open for 10 s. No emergency: close at once. *)
+E_TankEmptyingStep.COLLECTOR_RELEASE:
+FOR idx:= 1 TO iNrNozzlesInMachine DO
+	nozzles[idx].open:= FALSE;
+	nozzles[idx].close:= TRUE;	
+END_FOR
+vJ1_collectorDrainValve.fastStart ();
+vJ2_collectorDrainValve.fastStart ();
+state.collectorRelease:= TRUE;
+
+TON_CollectorRelease(IN:= TRUE, PT:= T#10S);
+IF TON_CollectorRelease.Q OR (NOT xEmergencyOk) THEN
+	TON_CollectorRelease(IN:= FALSE);
+	state.collectorRelease:= FALSE;
+	vJ1_collectorDrainValve.fastStop ();
+	vJ2_collectorDrainValve.fastStop ();
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_CLOSE_NOZZLES;
+END_IF
+
 
 (* ################################################# *)
 E_TankEmptyingStep.END_CLOSE_NOZZLES:

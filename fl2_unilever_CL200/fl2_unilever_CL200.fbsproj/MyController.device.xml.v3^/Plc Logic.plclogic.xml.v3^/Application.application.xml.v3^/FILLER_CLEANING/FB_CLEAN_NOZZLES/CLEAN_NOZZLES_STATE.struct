@@ -16,6 +16,7 @@ STRUCT
 	running				: BOOL;
 	done				: BOOL;
 	drain				: BOOL;
+	collectorRelease	: BOOL;		// stop / alarm: J1, J2 open 10 s to release the collector pressure, sealing must stay
 	
 	distep				: E_NozzlesCleaningStep;
 	

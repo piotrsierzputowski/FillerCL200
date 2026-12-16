@@ -45,9 +45,10 @@ TYPE E_NozzlesCleaningStep :
 	WAIT_TANK_EMPTY            := 460,   // wait for empty tank
 	WAIT_AFTER_EMPTYING        := 470,   // wait after emptying
 	END                        := 1000,  // end or stop: done
+	COLLECTOR_RELEASE          := 1005,  // stop / alarm: nozzles closed, J1, J2 open 10 s (collector pressure), then END_CLOSE_VALVES
 	END_CLOSE_VALVES           := 1010,  // close valves
 	END_CLOSE_NOZZLES          := 1020,  // close nozzles
 	END_DONE                   := 1030,  // back to IDLE
-	ERROR                      := 5000   // error: close valves, go to END_CLOSE_VALVES
+	ERROR                      := 5000   // stop / alarm: close valves (J1, J2 stay), COLLECTOR_RELEASE or END_CLOSE_VALVES
 ) DINT;
 END_TYPE

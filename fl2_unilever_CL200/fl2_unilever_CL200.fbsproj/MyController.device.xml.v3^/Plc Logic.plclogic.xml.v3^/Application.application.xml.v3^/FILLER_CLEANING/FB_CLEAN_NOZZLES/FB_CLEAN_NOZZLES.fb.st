@@ -21,6 +21,7 @@ VAR_INPUT
 	param					: CLEAN_NOZZLES_PARAM; 
 	CIP_input				: CIP_IN;
 	StageEnd				: BOOL;
+	xEmergencyOk			: BOOL;		// emergency OK: on stop / alarm release the collector pressure (J1, J2 open 10 s)
 END_VAR
 VAR_IN_OUT
 	vA_MainInletValve			: FB_ACTUATOR;
@@ -57,6 +58,7 @@ VAR
 	TON_NozzleOpen			: TON;
 	TON_NozzleCloseDelay	: TON;
 	TON_CheckTankEmpty		: TON;
+	TON_CollectorRelease	: TON;
 	
 	timWaitAfterEmptying		: TIME;
 	timNozzlesOpen			: TIME;

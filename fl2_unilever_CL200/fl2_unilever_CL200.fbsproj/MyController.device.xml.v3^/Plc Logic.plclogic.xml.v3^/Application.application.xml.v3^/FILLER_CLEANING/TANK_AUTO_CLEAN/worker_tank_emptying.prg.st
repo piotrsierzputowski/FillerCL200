@@ -20,6 +20,7 @@ PROGRAM worker_tank_emptying
 VAR
 	distep_EmptyingTankAutoClean	: E_TankEmptyingWorkerStep:= E_TankEmptyingWorkerStep.IDLE;
 	stoptankDelay					: TON;
+	TON_WaitCollectorRelease		: TON;	// END: wait for the collector pressure release of FB_TANK_EMPTYING before the sealing is released
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
@@ -162,16 +163,23 @@ CIP_Outputs.CIP_purge_request:=FALSE;
 
 xMB_TankPressure_OFF:= FALSE;
 xMB_EmptyingTankAutoClean:= FALSE;
-machine.sealingCleanValve.fastStop ();
-	
-xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
-xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
-rSetPointPLC_AdjValvePressureControlBuffertank:= INT_TO_REAL (iMin_AdjValvePressureControlBuffertank);
-
 machine.nozzlePosCleaning.drive.stop();
-machine.sealingCleanValve.fastStop();
 machine.tankEmptying.drive.stop ();
-distep_EmptyingTankAutoClean:= E_TankEmptyingWorkerStep.IDLE;
+
+// Stop / alarm: FB_TANK_EMPTYING keeps J1, J2 open 10 s (state.collectorRelease) - the sealing is released after it.
+// 0.5 s for the FB to start the release, max. 20 s. No emergency: at once.
+TON_WaitCollectorRelease(IN:= TRUE, PT:= T#20S);
+IF ((TON_WaitCollectorRelease.ET >= T#500MS) AND (NOT machine.tankEmptying.state.collectorRelease))
+	OR TON_WaitCollectorRelease.Q OR (NOT machine.state.emergencyDelayed) THEN
+	TON_WaitCollectorRelease(IN:= FALSE);
+	machine.sealingCleanValve.fastStop ();
+	
+	xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
+	xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
+	rSetPointPLC_AdjValvePressureControlBuffertank:= INT_TO_REAL (iMin_AdjValvePressureControlBuffertank);
+
+	distep_EmptyingTankAutoClean:= E_TankEmptyingWorkerStep.IDLE;
+END_IF
 
 END_CASE
 

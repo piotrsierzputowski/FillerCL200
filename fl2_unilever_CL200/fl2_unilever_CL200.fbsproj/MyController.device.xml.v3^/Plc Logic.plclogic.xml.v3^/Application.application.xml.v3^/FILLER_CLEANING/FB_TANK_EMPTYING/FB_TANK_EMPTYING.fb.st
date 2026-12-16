@@ -21,6 +21,7 @@ VAR_INPUT
 	draingValveOpen			: BOOL;
 	param					: TANK_EMPTYING_PARAM;
 	CIP_input				: CIP_IN;
+	xEmergencyOk			: BOOL;		// emergency OK: on stop / alarm release the collector pressure (J1, J2 open 10 s)
 END_VAR
 VAR_IN_OUT
 	vA_MainInletValve		: FB_ACTUATOR;	
@@ -55,6 +56,7 @@ VAR
 	
 	TON_EmptyingTank		: TON;
 	TON_CheckTankEmpty		: TON;
+	TON_CollectorRelease	: TON;
 	
 	TON_DrainingByNozzle	: TON;
 	TON_DrainingByDrain		: TON;

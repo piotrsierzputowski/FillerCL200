@@ -45,7 +45,8 @@ TYPE E_TankEmptyingStep :
 	WAIT_DRAIN_VALVE_OPEN_2 := 550,   // wait for CIP drain valve (30 s)
 	TIMER_RESET_2           := 560,   // reset timer
 	WAIT_DRAIN_VALVE_CLOSED := 570,   // wait for CIP drain valve closed (30 s)
-	END_STOP_VALVES         := 1000,  // end or stop: stop valves
+	END_STOP_VALVES         := 1000,  // end or stop: stop valves (J1, J2 stay on stop / alarm -> COLLECTOR_RELEASE)
+	COLLECTOR_RELEASE       := 1005,  // stop / alarm: nozzles closed, J1, J2 open 10 s (collector pressure), then close J
 	END_CLOSE_NOZZLES       := 1010,  // close nozzles
 	END_CIP_OFF             := 1020,  // CIP supply, return pump and purge request off
 	END_WAIT_DRAIN_VALVE    := 1030,  // wait for CIP drain valve (30 s)

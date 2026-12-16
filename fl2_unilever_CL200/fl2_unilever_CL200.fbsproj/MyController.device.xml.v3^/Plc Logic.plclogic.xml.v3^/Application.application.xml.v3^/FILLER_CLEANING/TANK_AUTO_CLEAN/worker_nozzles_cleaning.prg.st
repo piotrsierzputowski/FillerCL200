@@ -19,6 +19,7 @@ PROGRAM worker_nozzles_cleaning
 *)
 VAR
 	distep_AutoClean		: E_NozzlesWorkerStep:= E_NozzlesWorkerStep.IDLE;
+	TON_WaitCollectorRelease	: TON;	// END: wait for the collector pressure release of FB_CLEAN_NOZZLES before the sealing is released
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
@@ -176,14 +177,22 @@ CIP_Outputs.CIP_open_drain:=FALSE;
 
 xMB_TankPressure_OFF:= FALSE;
 xMB_NozzlesAutoClean:= FALSE;
-machine.sealingCleanValve.fastStop ();
-
-xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
-xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
-rSetPointPLC_AdjValvePressureControlBuffertank:= INT_TO_REAL (iMin_AdjValvePressureControlBuffertank);
-
 machine.nozzlesCleaning.drive.stop();
-distep_AutoClean:= E_NozzlesWorkerStep.IDLE;
+
+// Stop / alarm: FB_CLEAN_NOZZLES keeps J1, J2 open 10 s (state.collectorRelease) - the sealing is released after it.
+// 0.5 s for the FB to start the release, max. 20 s. No emergency: at once.
+TON_WaitCollectorRelease(IN:= TRUE, PT:= T#20S);
+IF ((TON_WaitCollectorRelease.ET >= T#500MS) AND (NOT machine.nozzlesCleaning.state.collectorRelease))
+	OR TON_WaitCollectorRelease.Q OR (NOT machine.state.emergencyDelayed) THEN
+	TON_WaitCollectorRelease(IN:= FALSE);
+	machine.sealingCleanValve.fastStop ();
+
+	xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
+	xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
+	rSetPointPLC_AdjValvePressureControlBuffertank:= INT_TO_REAL (iMin_AdjValvePressureControlBuffertank);
+
+	distep_AutoClean:= E_NozzlesWorkerStep.IDLE;
+END_IF
 
 END_CASE;
 
