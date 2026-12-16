@@ -152,7 +152,11 @@ END_FOR
 
 (* ###################################################################################################################### *)
 FOR idx :=1 TO MAX_NR_NOZZLES DO
-	avgFlow[idx]:=fillerMachine.nozzleDosing[idx].state.dosingStat[1].rCalcDose/(fillerMachine.arrCycleTime[idx]);
+	IF fillerMachine.arrCycleTime[idx] > 0 THEN
+		avgFlow[idx]:=fillerMachine.nozzleDosing[idx].state.dosingStat[1].rCalcDose/(fillerMachine.arrCycleTime[idx]);
+	ELSE
+		avgFlow[idx]:=0;
+	END_IF
 END_FOR
 
 xMBPar_BurkertCorrection_Enable:=wMBPar_Options3.5;
@@ -160,6 +164,14 @@ xMBPar_BurkertCorrection_Enable:=wMBPar_Options3.5;
 IF xMBPar_BurkertCorrection_Enable AND xMBPar_DosingON  THEN
 	R_TRIG_Dosing(CLK:=fillerMachine.dosingModule.state.done);
 	IF R_TRIG_Dosing.Q AND NOT machine.fillerAutoVenting.state.testCyclesRunning THEN
+		FOR idx :=1 TO MAX_NR_NOZZLES DO
+			fillerMachine.arrCycleTime[idx]:=fillerMachine.nozzleDosing[idx].state.rOpenNozzleTime;
+			IF fillerMachine.arrCycleTime[idx] > 0 THEN
+				avgFlow[idx]:=fillerMachine.nozzleDosing[idx].state.dosingStat[1].rCalcDose/(fillerMachine.arrCycleTime[idx]);
+			ELSE
+				avgFlow[idx]:=0;
+			END_IF
+		END_FOR
 		machine.CorrectPositions.StartCorrection();
 	END_IF
 	
@@ -173,7 +185,8 @@ IF xMBPar_BurkertCorrection_Enable AND xMBPar_DosingON  THEN
 	IF R_TRIG_Error.Q THEN
 		FOR inx:= 1 TO MAX_NR_NOZZLES DO
 			IF fillerMachine.nozzleDosing[inx].state.err_DosingCycle THEN
-				machine.correctionValves[inx]:=machine.correctionValves[inx]+5;
+				// dosing cycle time error: open the Burkert by 5 % (1000 = 100 %), not above maxCorr
+				machine.correctionValves[inx]:=MIN(machine.correctionValves[inx]+50.0, machine.CorrectPositions.param.maxCorr);
 			END_IF	
 		END_FOR
 	END_IF
@@ -209,7 +222,7 @@ machine.CorrectPositions.param.minCorr:= 130.0-WORD_TO_REAL(wMB_BurkertAllSetPoi
 machine.CorrectPositions.param.maxCorr:= 1000.0-WORD_TO_REAL(wMB_BurkertAllSetPoint);
 
 machine.CorrectPositions(
-	AvgFlowSpeed:= avgFlow,
+	nozzleOpenTimeActual:= fillerMachine.arrCycleTime,
 	param:=machine.CorrectPositions.param,
 	Correction := machine.correctionValves,
 	vBurkPos:= machine.vBurkPos,

@@ -19,7 +19,15 @@ __IMPLEMENTATION__
 (* ################################################################################################################# *)
 (* ################################################################################################################# *)
 TON_NozzleOpenTimeMesurment(IN:= xStartRunAvgFlow, PT:= T#60S, Q=> , ET=> );
-
+IF nozzleValve THEN
+	TON_NozzleOpen(IN:=TRUE,PT:=T#10S);
+	state.rOpenNozzleTime:=TIME_TO_REAL(TON_NozzleOpen.ET)/1000;
+ELSE
+	IF TIME_TO_REAL(TON_NozzleOpen.ET) > 0 THEN
+		//state.rOpenNozzleTime:=TIME_TO_REAL(TON_NozzleOpen.ET)/1000;
+		TON_NozzleOpen(IN:=FALSE);
+	END_IF
+END_IF
 
 (* ################################################################################################################# *)
 (* ################################################################################################################# *)

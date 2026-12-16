@@ -51,6 +51,7 @@ STRUCT
 	rNozzleOpenActValue	: REAL;
 	rNozzleOpenEndValue	: REAL;
 	rActNozzleOpenTime	: REAL;
+	rOpenNozzleTime		: REAL;
 	
 	distep_LeakDetection		: DINT:= 0;
 	dwLeakLevel					: DWORD;

@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 FUNCTION_BLOCK FB_POS_CORRECTION
 VAR_INPUT
-	AvgFlowSpeed		: ARRAY [1..MAX_NR_NOZZLES] OF REAL;
+	nozzleOpenTimeActual		: ARRAY [1..MAX_NR_NOZZLES] OF REAL;
 	param				: POS_CORRECTION_PARAM;
 	ProductionMode		: BOOL;
 END_VAR
@@ -26,22 +26,16 @@ END_VAR
 
 VAR
 	diff							: REAL;
-	diff_procentage					: REAL;
+	step							: REAL;	// correction change for one nozzle in one cycle (1000 = 100 % opening)
 	idx								: UINT;
-	targetFlow						: REAL;
+	targetTime						: REAL;
 	xStartCorrection				: BOOL;
 	xClearCorrection				: BOOL;
 	
 	TON_SetPositionAll				: TON;
-	
-	
 END_VAR
 __IMPLEMENTATION__
-IF param.dosingTime <>0 THEN
-	targetFlow := param.dose/param.dosingTime;
-ELSE
-	targetFlow := param.dose/5.0;
-END_IF
+targetTime := param.dosingTime;
 
 (************************************************************************)
 (************************************************************************)
@@ -49,32 +43,15 @@ IF xStartCorrection THEN
 	xStartCorrection:=FALSE;	
 
 	FOR idx := 1 TO MAX_NR_NOZZLES DO
-		
-		IF AvgFlowSpeed[idx] > targetFlow + param.deadband OR AvgFlowSpeed[idx] < targetFlow - param.deadband THEN
-			diff:=targetFlow-AvgFlowSpeed[idx];
-			IF AvgFlowSpeed[idx] > 0 THEN
-				diff_procentage:= 1;
-			ELSE
-				diff_procentage:= 1;
-			END_IF
-		
+		diff:=nozzleOpenTimeActual[idx]-targetTime;
+		IF diff > param.deadband/1000 OR diff < -param.deadband/1000 THEN
+			// the same value is limited and added: max. +/-50 per cycle in production, +/-100 otherwise
 			IF ProductionMode THEN
-				IF (param.positionChangeProduction/100 * diff * diff_procentage) > 100 THEN
-					Correction[idx]:= Correction[idx]+100;
-				ELSIF (param.positionChangeProduction/100 * diff * diff_procentage) < -100 THEN
-					Correction[idx]:= Correction[idx]-100;
-				ELSE
-					Correction[idx]:= Correction[idx]+ (param.positionChangeProduction/100 * diff * diff_procentage);
-				END_IF
+				step:= LIMIT(-50.0, param.positionChangeProduction * diff, 50.0);
 			ELSE
-				IF (param.positionChange/100 * diff * diff_procentage) > 100 THEN
-					Correction[idx]:= Correction[idx]+100;
-				ELSIF (param.positionChange/100 * diff * diff_procentage) < -100 THEN
-					Correction[idx]:= Correction[idx]-100;
-				ELSE
-					Correction[idx]:= Correction[idx]+ (param.positionChange/100 * diff * diff_procentage);
-				END_IF
+				step:= LIMIT(-100.0, param.positionChange * diff, 100.0);
 			END_IF
+			Correction[idx]:= Correction[idx] + step;
 
 			IF (Correction[idx] > param.maxCorr) THEN
 				Correction[idx]:= param.maxCorr;
@@ -82,11 +59,9 @@ IF xStartCorrection THEN
 			IF (Correction[idx] < param.minCorr) THEN
 				Correction[idx]:= param.minCorr;
 			END_IF
-		END_IF
+		END_IF	
 	END_FOR
-	
 	SetPositionAll := TRUE;
-
 END_IF
 
 TON_SetPositionAll(IN:= SetPositionAll, PT:= T#1S, Q=> , ET=> );

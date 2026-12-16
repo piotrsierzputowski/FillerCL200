@@ -95,6 +95,7 @@ VAR
 	timNozzleOpened				: TIME;
 	
 	TON_NozzleOpenTimeMesurment : TON;
+	TON_NozzleOpen				: TON;
 	
 	distep_LeakDetection		: DINT:= 0;
 	TON_DelayLeakDetection		: TON;
