@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_pump
 (*
-	Purpose     : Controls product input valve, pump dry-run detection with no-liquid alarm and buffer tank external pump level logic.
+	Purpose     : Controls pump dry-run detection with no-liquid alarm and buffer tank external pump level logic.
 	Called from : worker_drives
 *)
 VAR
@@ -31,24 +31,7 @@ machine.io.in.ExtPumpValveClose		:= TRUE;
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-(* Input valve *)
-machine.inputValve.param.initActive		:= FALSE;
-machine.inputValve.param.timStart		:= 0.0;
-machine.inputValve.param.timStop		:= 0.0;
-machine.inputValve.param.speed			:= 0.0;
-machine.inputValve.param.ctrl			:= TRUE;
-machine.inputValve.sens.disable			:= FALSE;
-machine.inputValve.sens.in				:= FALSE;
-		
-machine.inputValve(
-	sens:= machine.inputValve.sens, 
-	active:= machine.state.active OR xMB_FillerTestCycleRunning OR machine.state.manualMode, 
-	inEndSensor:= TRUE, 
-	outEndSensor:= TRUE, 
-	param:= machine.inputValve.param, 
-	state=> );		
-
-machine.io.out.PumpInput:= machine.inputValve.state.out;
+// FIL-03: input valve moved to worker_actuators (task Faster, 4 ms)
 
 (* ############################################################################################################## *)
 

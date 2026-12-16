@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM POU_Faster
 (*
-	Purpose     : Fast task body: updates the pax cycle count and calls the filler and nozzle-cleaning workers.
+	Purpose     : Fast task body: updates the pax cycle count and calls the filler, actuator and nozzle-cleaning workers.
 	Task        : Faster (cyclic)
 *)
 VAR
@@ -24,6 +24,7 @@ __IMPLEMENTATION__
 g_W_PAX_CYCLE_COUNT:= wMB_NozzleCount;
 (* ###################################################################################### *)
 worker_filler ();
+worker_actuators ();	// FIL-03: tray, centring device, input valve (were in MAST)
 
 worker_nozzle_for_clean ();
 (* ###################################################################################### *)

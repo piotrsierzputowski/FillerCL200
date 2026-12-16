@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_drives
 (*
-	Purpose     : Controls the tray and centring device actuators with sensor monitoring and calls pump, flow and MC-mode workers.
+	Purpose     : Calls pump, flow and MC-mode workers (tray and centring device: worker_actuators).
 	Called from : POU_Main
 *)
 VAR
@@ -40,57 +40,7 @@ worker_flow_mfill ();
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-(* Tray *)
-machine.tray.param.initActive	:= FALSE;
-machine.tray.param.timStart		:= 0.0;
-machine.tray.param.timStop		:= 0.0;
-machine.tray.param.speed		:= 0.0;
-machine.tray.param.maxTimeIn	:= 3.0;
-machine.tray.param.maxTimeOut	:= 3.0;
-machine.tray.param.ctrl			:= TRUE;
-machine.tray.sens.disable		:= FALSE;
-machine.tray.sens.in			:= FALSE;
-
-machine.tray(
-		sens:= machine.tray.sens, 
-		active:= machine.state.active OR  machine.state.startDosing,
-		inEndSensor:= machine.io.in.TrayInSens OR (NOT machine.config.trayCheckEn),	
-		outEndSensor:= TRUE, 
-		param:= machine.tray.param, 
-		state=> );
-		
-machine.io.out.Tray:= machine.tray.state.out;
-
-(* ############################################################################################################## *)
-(* Center *)
-machine.center.param.initActive		:= FALSE;
-machine.center.param.timStart		:= WORD_TO_REAL (wMB_CentringStartDelay) /100;
-machine.center.param.timStop		:= 0.0;
-machine.center.param.speed			:= 0.0;
-machine.center.param.maxTimeIn		:= 3.0;
-machine.center.param.maxTimeOut		:= 3.0;
-machine.center.param.ctrl			:= TRUE;
-machine.center.sens.disable			:= FALSE;
-machine.center.sens.in				:= FALSE;
-
-machine.center(
-		sens:= machine.center.sens, 
-		active:= machine.state.active OR  machine.state.startDosing, 
-		inEndSensor:= machine.io.in.CentrOpenSensor OR (NOT machine.param.fl2_production),	
-		outEndSensor:= TRUE,//machine.io.in.CentrCloseSensor, 
-		param:= machine.center.param, 
-		state=> );
-
-machine.io.out.CentringDevice:= machine.center.state.out;
-
-IF machine.center.state.inErr THEN
-	xMBErr_CenterDeviceOpenSensor:= TRUE;
-	machine.center.init ();
-END_IF
-IF machine.center.state.outErr THEN
-	xMBErr_CenterDeviceCloseSensor:= TRUE;
-	machine.center.init ();
-END_IF
+// FIL-03: tray and centring device moved to worker_actuators (task Faster, 4 ms)
 
 
 
