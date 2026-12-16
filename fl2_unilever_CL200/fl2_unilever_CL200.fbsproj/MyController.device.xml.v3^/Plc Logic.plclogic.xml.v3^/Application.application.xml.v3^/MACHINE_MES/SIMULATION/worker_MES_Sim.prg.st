@@ -21,6 +21,12 @@ VAR
 	stepStage :INT;
 	TON_SimCleaning :TON;
 	TON_SimCleaningDelay :TON;
+
+	// CIP station simulator (ProcessComSimulation_Signals), settings changed online
+	tSimCipStageTime	: TIME := T#3M;	// time of one CIP stage, filler splits it: connection / tank / nozzles
+	iSimCipStages		: INT := 2;		// number of CIP stages (1..4)
+	tSimCipStageGap		: TIME := T#5S;	// pause between CIP stages
+	iSimCipStageAct		: INT;			// current CIP stage
 END_VAR
 __IMPLEMENTATION__
 ProcessComSimulation_Signals();

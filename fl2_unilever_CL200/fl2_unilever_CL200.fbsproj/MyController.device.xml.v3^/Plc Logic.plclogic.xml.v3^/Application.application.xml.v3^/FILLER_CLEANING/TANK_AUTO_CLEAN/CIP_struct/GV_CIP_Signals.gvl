@@ -19,5 +19,4 @@ VAR_GLOBAL
 	CIP_BypassCleaning_stage	: BOOL;
 	CIP_TankCleaning_stage	: BOOL;
 	CIP_NozzlesCleaning_stage	: BOOL;
-	CIP_Drain_Stage	: BOOL;
 END_VAR

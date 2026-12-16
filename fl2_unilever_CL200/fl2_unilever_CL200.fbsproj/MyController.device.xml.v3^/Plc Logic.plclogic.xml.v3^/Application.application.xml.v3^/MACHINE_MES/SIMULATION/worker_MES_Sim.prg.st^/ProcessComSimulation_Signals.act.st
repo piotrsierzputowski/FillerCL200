@@ -36,231 +36,80 @@ CIP_DrainValveOpen := TRUE;
 
 (* ###################################################################################################################### *)
 FillerProcessCom.Command.CIPDestination := 1;
-IF FillerProcessCom.Command.CIPDestination = 1 OR FillerProcessCom.Command.FlushDestination = 1 THEN
+IF FillerProcessCom.Command.CIPDestination = 1 THEN
 	CIP_Inputs.CIP_Ready:=TRUE;
 ELSE
 	CIP_Inputs.CIP_Ready:=FALSE;
 END_IF
 
-FillerProcessCom.Command.HotCIP_Bypass := 3000; //30%
-FillerProcessCom.Command.HotCIP_Sprayballs := 4000; //40%
-FillerProcessCom.Command.ColdCIP_Bypass := 3000; //30%
-FillerProcessCom.Command.ColdCIP_Sprayballs := 4000; //40%
-FillerProcessCom.Command.TotalCIPStageTime := 1000;
+(* CIP station simulator - test of the auto cleaning without the CIP station.
+   Answers ReadyForCIP of the filler with the CIP -> Filler signals of Filler_Integration.xlsx:
+   CipInProgress, CipStageTotalTime, CipTimeRemaining (counts down), CIP_End (+ CIP_BlowReady) after the last CIP stage.
+   The filler splits every CIP stage time into connection / tank / nozzles cleaning (worker_autoCleaning).
+   Settings (online): tSimCipStageTime, iSimCipStages, tSimCipStageGap.
+   Filler drops ReadyForCIP (stop, error, end of blowing) -> simulator back to idle. *)
 IF NOT CIP_Outputs.CIP_ready THEN
 	stepStage := 0;
 END_IF
 
-FillerProcessCom.Command.CIPInProgress := TRUE;
-
 CASE stepStage OF
 	
-	0:
-		
+	0:	// idle, wait for the filler ready for CIP
+		FillerProcessCom.Command.CIPInProgress := FALSE;
+		FillerProcessCom.Command.CIPProcessState := 1;
+		FillerProcessCom.Command.CurrentCIPStage := 0;
+		FillerProcessCom.Command.TotalCIPStageTime := 0;
+		FillerProcessCom.Command.TimeRemainingInCIP := 0;
+		CIP_Inputs.CIP_End := FALSE;
+		CIP_Inputs.CIP_BlowReady := FALSE;
+		iSimCipStageAct := 0;
+		TON_SimCleaning(IN:=FALSE);
+		TON_SimCleaningDelay(IN:=FALSE);
 		IF CIP_Outputs.CIP_ready THEN
-			TON_SimCleaning(In:=FALSE);
 			stepStage := 10;
 		END_IF
 		
-	10:
-		FillerProcessCom.Command.CurrentCIPStage := 2; //Wet stage
+	10:	// start of the next CIP stage
+		iSimCipStageAct := iSimCipStageAct + 1;
+		FillerProcessCom.Command.CIPInProgress := TRUE;
+		FillerProcessCom.Command.CIPProcessState := 4; //CIP Running
+		FillerProcessCom.Command.CurrentCIPStage := LIMIT(2, iSimCipStageAct + 1, 5); //2 hot rinse, 3 wash, 4 cold rinse, 5 sanitize
+		FillerProcessCom.Command.TotalCIPStageTime := TIME_TO_DINT(tSimCipStageTime) / 1000; //[s]
+		FillerProcessCom.Command.TimeRemainingInCIP := FillerProcessCom.Command.TotalCIPStageTime;
+		TON_SimCleaning(IN:=FALSE);
 		stepStage := 20;
 		
-	20: 
-		FillerProcessCom.Command.CurrentCIPStage := 2;
-		FillerProcessCom.Command.TimeRemainingInCIP := 750;
-		FillerProcessCom.Command.CIPProcessState := 4; //CIP Running
-		CIP_BypassCleaning_stage:=TRUE;
-		CIP_TankCleaning_stage:=FALSE;
-		CIP_NozzlesCleaning_stage:=FALSE;
-		CIP_Drain_Stage:=FALSE;
-		//Bypass cleaning
-		TON_SimCleaning(In:=TRUE, PT:=T#1M);
-		IF TON_SimCleaning.Q THEN
-			TON_SimCleaning(In:=FALSE);
-			stepStage := 30;
-		END_IF
-		IF (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.stopped) THEN
-			TON_SimCleaning(In:=FALSE);
-		END_IF
-		
-	30: 
-		FillerProcessCom.Command.CurrentCIPStage := 2;
-		FillerProcessCom.Command.TimeRemainingInCIP := 450;
-		FillerProcessCom.Command.CIPProcessState := 4; //CIP Running
-		CIP_BypassCleaning_stage:=FALSE;
-		CIP_TankCleaning_stage:=TRUE;
-		CIP_NozzlesCleaning_stage:=FALSE;
-		CIP_Drain_Stage:=FALSE;
-		//Tank(Sprayball) cleaning
-		TON_SimCleaning(In:=TRUE, PT:=T#1M);
-		IF TON_SimCleaning.Q THEN
-			TON_SimCleaning(In:=FALSE);
-			stepStage := 40;
-		END_IF
-		IF (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.stopped) THEN
-			TON_SimCleaning(In:=FALSE);
-		END_IF
-		
-	40: 
-		FillerProcessCom.Command.CurrentCIPStage := 2;
-		FillerProcessCom.Command.TimeRemainingInCIP := 100;
-		FillerProcessCom.Command.CIPProcessState := 4; //CIP Running
-		CIP_BypassCleaning_stage:=FALSE;
-		CIP_TankCleaning_stage:=FALSE;
-		CIP_NozzlesCleaning_stage:=TRUE;
-		CIP_Drain_Stage:=FALSE;
-		//Nozzle cleaning
-		TON_SimCleaning(In:=TRUE, PT:=T#2M);
-		IF TON_SimCleaning.Q THEN
-			TON_SimCleaning(In:=FALSE);
-			stepStage := 50;
-		END_IF
-		IF (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.stopped) THEN
-			TON_SimCleaning(In:=FALSE);
-		END_IF
-		
-	50:
-		//Finish 3 phases: bypass cleaning, Spayball cleaning, nozzle cleaning
-		FillerProcessCom.Command.TimeRemainingInCIP := 0;
-		FillerProcessCom.Command.CIPProcessState := 4; //CIP Running
-		//Delay switching between two phases
-		TON_SimCleaningDelay(IN:=TRUE, PT:=T#2S);
-		IF TON_SimCleaningDelay.Q THEN
-			TON_SimCleaningDelay(IN:=FALSE);
-			stepStage := 110;
-		END_IF
-		IF (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.stopped) THEN
-			TON_SimCleaningDelay(In:=FALSE);
-		END_IF
-		
-	60: 
-		FillerProcessCom.Command.CurrentCIPStage := 4;
-		FillerProcessCom.Command.TimeRemainingInCIP := 750;
-		FillerProcessCom.Command.CIPProcessState := 4; //CIP Running
-		//Bypass cleaning
-		TON_SimCleaning(In:=TRUE, PT:=T#1M);
-		IF TON_SimCleaning.Q THEN
-			TON_SimCleaning(In:=FALSE);
-			stepStage := 70;
-		END_IF
-		IF (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.stopped) THEN
-			TON_SimCleaning(In:=FALSE);
-		END_IF
-		
-	70: 
-		FillerProcessCom.Command.CurrentCIPStage := 4;
-		FillerProcessCom.Command.TimeRemainingInCIP := 450;
-		FillerProcessCom.Command.CIPProcessState := 4; //CIP Running
-		//Tank(Sprayball) cleaning
-		TON_SimCleaning(In:=TRUE, PT:=T#1M);
-		IF TON_SimCleaning.Q THEN
-			TON_SimCleaning(In:=FALSE);
-			stepStage := 80;
-		END_IF
-		IF (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.stopped) THEN
-			TON_SimCleaning(In:=FALSE);
-		END_IF
-		
-	80: 
-		FillerProcessCom.Command.CurrentCIPStage := 4;
-		FillerProcessCom.Command.TimeRemainingInCIP := 100;
-		FillerProcessCom.Command.CIPProcessState := 4; //CIP Running
-		//Nozzle cleaning
-		TON_SimCleaning(In:=TRUE, PT:=T#2M);
-		IF TON_SimCleaning.Q THEN
-			TON_SimCleaning(In:=FALSE);
-			stepStage := 90;
-		END_IF
-		IF (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.stopped) THEN
-			TON_SimCleaning(In:=FALSE);
-		END_IF
-		
-	90:
-		//Finish 3 phases: bypass cleaning, Spayball cleaning, nozzle cleaning
-		FillerProcessCom.Command.TimeRemainingInCIP := 0;
-		FillerProcessCom.Command.CIPProcessState := 4; //CIP Running
-		//Delay switching between two phases
-		TON_SimCleaningDelay(IN:=TRUE, PT:=T#2S);
-		IF TON_SimCleaningDelay.Q THEN
-			TON_SimCleaningDelay(IN:=FALSE);
-			stepStage := 110;
-		END_IF
-		IF (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.stopped) THEN
-			TON_SimCleaningDelay(In:=FALSE);
-		END_IF	
-		
-	110:
-		FillerProcessCom.Command.CurrentCIPStage := 6; //Drain
-		CIP_BypassCleaning_stage:=FALSE;
-		CIP_TankCleaning_stage:=FALSE;
-		CIP_NozzlesCleaning_stage:=FALSE;
-		CIP_Drain_Stage:=TRUE;
-		stepStage := 120;
-		
-	120:
-		FillerProcessCom.Command.CurrentCIPStage := 6; //Drain
-		FillerProcessCom.Command.TimeRemainingInCIP := 1000;
-		FillerProcessCom.Command.CIPProcessState := 4; //CIP Running
-		TON_SimCleaning(IN:=TRUE, Pt:=T#1M);
-		CIP_BypassCleaning_stage:=FALSE;
-		CIP_TankCleaning_stage:=FALSE;
-		CIP_NozzlesCleaning_stage:=FALSE;
-		CIP_Drain_Stage:=TRUE;
-		
+	20:	// CIP stage running, time remaining counts down
+		TON_SimCleaning(IN:=TRUE, PT:=tSimCipStageTime);
+		FillerProcessCom.Command.TimeRemainingInCIP := FillerProcessCom.Command.TotalCIPStageTime - TIME_TO_DINT(TON_SimCleaning.ET) / 1000;
 		IF TON_SimCleaning.Q THEN
 			TON_SimCleaning(IN:=FALSE);
-			stepStage := 210;
-		END_IF
-		IF (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.stopped) THEN
-			TON_SimCleaning(In:=FALSE);
+			FillerProcessCom.Command.TimeRemainingInCIP := 0;
+			IF iSimCipStageAct < iSimCipStages THEN
+				stepStage := 30;
+			ELSE
+				stepStage := 40;
+			END_IF
 		END_IF
 		
-	210:
-		CIP_BypassCleaning_stage:=FALSE;
-		CIP_TankCleaning_stage:=FALSE;
-		CIP_NozzlesCleaning_stage:=FALSE;
-		CIP_Drain_Stage:=FALSE;
-		
-		FillerProcessCom.Command.CIPProcessState := 4; //CIP Running
-		FillerProcessCom.Command.CurrentCIPStage := 7; //Blowing
-		stepStage := 220;
-		
-	220:
-		FillerProcessCom.Command.CIPProcessState := 4; //CIP Running
-		FillerProcessCom.Command.CurrentCIPStage := 7; //Blowing
-		IF machine.nozzlesBlowing.state.done THEN
-			FillerProcessCom.Command.CIPProcessState := 1;
-			stepStage := 230;
-		END_IF
-	
-	230:
-		FillerProcessCom.Command.CIPProcessState := 1;
-		FillerProcessCom.Command.FlushingProcessState := 1;
-		TON_SimCleaningDelay(IN:=TRUE, PT:=T#15S);
+	30:	// pause between CIP stages (no time remaining)
+		FillerProcessCom.Command.TimeRemainingInCIP := 0;
+		TON_SimCleaningDelay(IN:=TRUE, PT:=tSimCipStageGap);
 		IF TON_SimCleaningDelay.Q THEN
 			TON_SimCleaningDelay(IN:=FALSE);
-			stepStage := 0;
+			stepStage := 10;
 		END_IF
-		IF (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.stopped) THEN
-			TON_SimCleaning(In:=FALSE);
-		END_IF
+		
+	40:	// CIP end: filler drains (wMB_AutoClean_DrainTime) and blows, then drops ReadyForCIP
+		FillerProcessCom.Command.CurrentCIPStage := 7; //End
+		FillerProcessCom.Command.TimeRemainingInCIP := 0;
+		CIP_Inputs.CIP_End := TRUE;
+		CIP_Inputs.CIP_BlowReady := TRUE; //blowing of the filler after CIP end (FB_BLOW_NOZZLES waits for it)
 		
 END_CASE
 
-
-IF CIP_Inputs.CIP_remaining_time_stage<=1 OR FillerProcessCom.Command.CurrentCIPStage = 6 (*(FillerProcessCom.Command.TimeRemainingFlushing = 0 AND FillerProcessCom.Command.TimeRemainingInCIP = 0) AND (*NOT CIP_Inputs.CIP_running*)*)
-	THEN//(FillerProcessCom.Command.CIPProcessState <> 4 AND FillerProcessCom.Command.FlushingProcessState <> 4) THEN
-	CIP_Inputs.CIP_End:=TRUE;
-ELSIF NOT machine.nozzlesCleaning.state.running THEN
-	CIP_Inputs.CIP_End:=FALSE;
-END_IF
 CIP_Inputs.CIP_Purge_ready := TRUE;
-CIP_Inputs.CIP_running:= TRUE;(*(FillerProcessCom.Command.CIPInProgress AND FillerProcessCom.Command.CurrentCIPStage > 0)
-							OR (FillerProcessCom.Command.FlushInProgress AND
-							(FillerProcessCom.Command.CurrentFlushStage = 1 
-							OR  FillerProcessCom.Command.CurrentFlushStage = 3
-							OR  FillerProcessCom.Command.CurrentFlushStage = 5));*)
+CIP_Inputs.CIP_running:= TRUE;
 CIP_Inputs.CIP_Return_pump_running:=TRUE; //CIP_TKR_TO_FLL_1.RT_CIP_RETURN_PUMP_RUNNING
 CIP_Inputs.CIP_Route_ok:=TRUE; //CIP_TKR_TO_FLL_1.RT_ROUTE_OK
 CIP_Inputs.CIP_State := FillerProcessCom.Command.CIPProcessState;
