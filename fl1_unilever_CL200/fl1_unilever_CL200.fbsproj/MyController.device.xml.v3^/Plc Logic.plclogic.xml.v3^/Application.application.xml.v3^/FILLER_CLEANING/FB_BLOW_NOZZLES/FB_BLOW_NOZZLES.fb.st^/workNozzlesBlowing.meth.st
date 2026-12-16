@@ -70,7 +70,7 @@ distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.WAIT_PRESSURE_OK;
 (* ################################################# *)
 E_NozzlesBlowingStep.WAIT_PRESSURE_OK:
 IF tankPressure.state.xPressureValueOk THEN
-	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.TANK_BLOW_OPEN_DRAIN;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.INLET_BLOW_OPEN;
 ELSIF NOT CIP_input.CIP_BlowReady THEN
 	distep_prev_step := distep_FB_NozzlesBlowing;
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
@@ -78,6 +78,54 @@ ELSIF (NOT xStartNozzlesBlowing) THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;
 ELSIF xAlarm THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.ERROR;	
+END_IF
+
+(* ################################################# *)
+(* Blowing of the tank inlets with tank pressure: sprayballs H, I, CIP valve T and inlet drain D open for timInletBlow (30 s),
+   then closed, next tank blowing by the drain F *)
+E_NozzlesBlowingStep.INLET_BLOW_OPEN:
+vH_sprayBolls.fastStart ();
+vI_sprayBolls.fastStart ();
+vT_CIPValve.fastStart ();
+vD_tankDirectInput.fastStart ();
+
+IF vH_sprayBolls.state.outOK AND vI_sprayBolls.state.outOK AND vT_CIPValve.state.outOK AND vD_tankDirectInput.state.outOK THEN
+	TON_InletBlow(IN:= FALSE);
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.INLET_BLOW;
+ELSIF NOT CIP_input.CIP_BlowReady THEN
+	distep_prev_step := distep_FB_NozzlesBlowing;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
+ELSIF (NOT xStartNozzlesBlowing) OR xAlarm THEN
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_SET_BURKERT;
+END_IF
+
+(* ################################################# *)
+E_NozzlesBlowingStep.INLET_BLOW:
+TON_InletBlow(IN:= TRUE, PT:= timInletBlow);
+IF TON_InletBlow.Q THEN
+	TON_InletBlow(IN:= FALSE);
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.INLET_BLOW_CLOSE;
+ELSIF NOT CIP_input.CIP_BlowReady THEN
+	distep_prev_step := distep_FB_NozzlesBlowing;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
+ELSIF (NOT xStartNozzlesBlowing) OR xAlarm THEN
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_SET_BURKERT;
+END_IF
+
+(* ################################################# *)
+E_NozzlesBlowingStep.INLET_BLOW_CLOSE:
+vH_sprayBolls.fastStop ();
+vI_sprayBolls.fastStop ();
+vT_CIPValve.fastStop ();
+vD_tankDirectInput.fastStop ();
+
+IF vH_sprayBolls.state.inOK AND vI_sprayBolls.state.inOK AND vT_CIPValve.state.inOK AND vD_tankDirectInput.state.inOK THEN
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.TANK_BLOW_OPEN_DRAIN;
+ELSIF NOT CIP_input.CIP_BlowReady THEN
+	distep_prev_step := distep_FB_NozzlesBlowing;
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.PAUSE_RELEASE_PRESSURE;
+ELSIF (NOT xStartNozzlesBlowing) OR xAlarm THEN
+	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_SET_BURKERT;
 END_IF
 
 (* ################################################# *)
@@ -459,6 +507,8 @@ vA_MainInletValve.fastStop ();
 vD_tankDirectInput.fastStop ();
 vF_TankDrainValve.fastStop ();
 vH_sprayBolls.fastStop ();
+vI_sprayBolls.fastStop ();
+vT_CIPValve.fastStop ();
 vK_cleaningValve.fastStop();
 vN_ManifoldValve.fastStop();
 vO_ManifoldValve.fastStop();

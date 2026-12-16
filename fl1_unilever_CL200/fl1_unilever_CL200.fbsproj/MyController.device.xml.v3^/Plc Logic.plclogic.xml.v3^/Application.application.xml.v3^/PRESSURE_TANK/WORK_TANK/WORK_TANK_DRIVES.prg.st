@@ -358,6 +358,8 @@ machine.nozzlesBlowing.drive(
 	vD_tankDirectInput:= machine.vD_inletDrainValve,	
 	vF_TankDrainValve:= machine.vF_TankDrainValve,
 	vH_sprayBolls:= machine.vH_sprayBollsValve,
+	vI_sprayBolls:= machine.vI_sprayBollsValve,
+	vT_CIPValve:= machine.vT_CIPValve,
 	vJ1_collectorDrainValve:= machine.vJ1_collectorDrainValve,
 	vJ2_collectorDrainValve:= machine.vJ2_collectorDrainValve,
 	vN_ManifoldValve:= machine.vN_ManifoldValve,
