@@ -48,6 +48,7 @@ VAR
 	xMoveDown					: BOOL;
 	
 	MC_MoveABS_MP				: PLCO.MC_MoveAbsolute;
+	jrk							: REAL;		// FIL-10: jerk of the current direction
 	MC_MoveREL_MP				: PLCO.MC_MoveRelative;
 	MC_Stop_MP					: PLCO.MC_Stop;
 	MC_Reset_MP					: PLCO.MC_Reset;
@@ -79,10 +80,12 @@ state.error:= state.errAxis OR state.errSafetyDown OR state.errSafetyUp OR state
 IF (param.target > Axis.lrPosition) THEN
 	acc:= param.accDown;
 	dcc:= param.dccDown;
+	jrk:= SEL(param.jerkDown > 0, param.jerk, param.jerkDown);
 	xMoveDown:= TRUE;
 ELSE
 	acc:= param.accUp;
 	dcc:= param.dccUp;
+	jrk:= SEL(param.jerkUp > 0, param.jerk, param.jerkUp);
 	xMoveDown:= FALSE;
 END_IF
 
@@ -91,8 +94,8 @@ timMaxTimeMove:= REAL_TO_TIME (param.maxTimeMove * 1000);
 
 (* ###################################################################################################################### *)
 IF enable THEN
-	MC_MoveABS_MP(Execute:= , Axis:= Axis,	Acceleration:= acc,	Deceleration:= dcc,	Jerk:= param.jerk);
-	MC_MoveREL_MP(Execute:= , Axis:= Axis,	Acceleration:= acc,	Deceleration:= dcc,	Jerk:= param.jerk);	 
+	MC_MoveABS_MP(Execute:= , Axis:= Axis,	Acceleration:= acc,	Deceleration:= dcc,	Jerk:= jrk);
+	MC_MoveREL_MP(Execute:= , Axis:= Axis,	Acceleration:= acc,	Deceleration:= dcc,	Jerk:= jrk);	 
 
 
 	MC_Stop_MP (Execute:= xMCStop,	Deceleration:= 500000, 	Axis:= Axis , 	Done=> , 	Error=> , 	ErrorID=> );
