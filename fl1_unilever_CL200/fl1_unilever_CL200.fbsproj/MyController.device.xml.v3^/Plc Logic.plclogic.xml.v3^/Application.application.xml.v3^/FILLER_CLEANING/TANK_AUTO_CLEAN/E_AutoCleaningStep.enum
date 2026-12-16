@@ -19,7 +19,7 @@ TYPE E_AutoCleaningStep :
 	NOZZLE_CLEAN_START     := 20,    // start nozzle cleaning device
 	NOZZLE_CLEAN_WAIT      := 30,    // wait for nozzle cleaning device
 	CHECK_CLEANING_POS     := 50,    // nozzles at cleaning position?
-	SELECT_STAGE           := 60,    // select stage from CIP / flushing request
+	SELECT_STAGE           := 60,    // select cleaning stage from CIP stage time, CIP_End -> drain
 	EMPTYING_PREPARE       := 100,   // tank emptying (no transition leads here)
 	EMPTYING_START         := 110,   // start tank emptying (no transition leads here)
 	EMPTYING_WAIT          := 120,   // wait for tank emptying (no transition leads here)
@@ -36,15 +36,11 @@ TYPE E_AutoCleaningStep :
 	NOZZLES_START          := 410,   // start nozzle cleaning
 	NOZZLES_WAIT           := 420,   // wait for nozzle cleaning
 	NOZZLES_STOP           := 430,   // stop nozzle cleaning
-	WAIT_TIME_END          := 500,   // wait for CIP / flushing time end (no transition leads here)
-	COMM_DELAY             := 503,   // delay for communication refresh (1.2 s) (no transition leads here)
-	CHECK_TIME_REMAINING   := 504,   // time remaining or end of process? (no transition leads here)
-	CHECK_PROCESS_STATE    := 505,   // CIP / flushing state: stop, blow, drain or next stage (no transition leads here)
 	BLOWING_START          := 510,   // start nozzle blowing
 	BLOWING_WAIT           := 520,   // wait for nozzle blowing
 	BLOWING_STOP           := 530,   // stop nozzle blowing, finish
-	DRAIN_OPEN_ALL         := 600,   // drain stage: open all valves and nozzles
-	DRAIN_CLOSE_ALL        := 605,   // close all valves and nozzles
+	DRAIN_OPEN_ALL         := 600,   // drain after CIP_End: open all valves and nozzles for wMB_AutoClean_DrainTime
+	DRAIN_CLOSE_ALL        := 605,   // close all valves and nozzles, then blowing
 	FINISH_RESET           := 2000,  // clear cleaning flags, close valves (no transition leads here)
 	STOP                   := 3000,  // stop: release pressure, close valves, stop cleaning FBs
 	STOP_TIMER_RESET       := 3010,  // reset timer

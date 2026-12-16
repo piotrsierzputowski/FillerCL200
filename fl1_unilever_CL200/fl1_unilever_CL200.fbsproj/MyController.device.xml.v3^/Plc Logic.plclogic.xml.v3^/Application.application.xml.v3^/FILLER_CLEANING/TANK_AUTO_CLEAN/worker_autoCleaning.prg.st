@@ -22,7 +22,6 @@ VAR
 	TON_NozzleOpenDelay			: TON;
 	TON_NozzleCloseDelay		: TON;
 	TON_EndBlowingTime			: TON;
-	TON_WaitForEndDrain: TON;
 	TON_PumpBlowTime			: TON;
 	xTestFeed: BOOL;
 	inx				: INT;
@@ -30,6 +29,14 @@ VAR
 	idxPumpBlowCycle : INT:=0;
 	
 	TON_WaitForPressureOff   : TON;
+
+	// Filler splits the CIP stage time between its cleaning stages (Filler_Integration.xlsx, sheet "CIP sequence")
+	rCipSplitBypass		: REAL := 30.0;	// [%] connection (bypass) cleaning
+	rCipSplitTank		: REAL := 30.0;	// [%] tank (sprayballs) cleaning, the rest of the stage = nozzles cleaning
+	rCipStageElapsed	: REAL;			// [%] elapsed part of the current CIP stage
+
+	TON_DrainAfterCipEnd	: TON;		// drain after CIP_End, time from HMI (wMB_AutoClean_DrainTime)
+	timDrainAfterCipEnd		: TIME;
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
@@ -84,8 +91,35 @@ ELSE
 	xMB_PressureNotOk := FALSE;
 END_IF
 
-IF distep_AutoCleaning = E_AutoCleaningStep.IDLE OR distep_AutoCleaning = E_AutoCleaningStep.SELECT_STAGE OR distep_AutoCleaning = E_AutoCleaningStep.CHECK_TIME_REMAINING OR distep_AutoCleaning = E_AutoCleaningStep.CHECK_PROCESS_STATE OR distep_AutoCleaning = E_AutoCleaningStep.DRAIN_OPEN_ALL OR distep_AutoCleaning = E_AutoCleaningStep.DRAIN_CLOSE_ALL THEN
+IF distep_AutoCleaning = E_AutoCleaningStep.IDLE OR distep_AutoCleaning = E_AutoCleaningStep.SELECT_STAGE OR distep_AutoCleaning = E_AutoCleaningStep.DRAIN_OPEN_ALL OR distep_AutoCleaning = E_AutoCleaningStep.DRAIN_CLOSE_ALL THEN
 	CIP_Outputs.CIP_ready_next_stage:=TRUE;
+END_IF
+
+(* ###################################################################################################################### *)
+(* Filler cleaning stage from CIP stage time: elapsed part of the stage = (CipStageTotalTime - CipTimeRemaining) / CipStageTotalTime.
+   0 .. rCipSplitBypass                 -> connection (bypass) cleaning
+   rCipSplitBypass .. + rCipSplitTank   -> tank (sprayballs) cleaning
+   rest of the stage                    -> nozzles cleaning
+   No stage when CIP is not in progress, the stage time is over or CIP_End is received. *)
+IF FillerProcessCom.Command.CIPInProgress AND (NOT CIP_Inputs.CIP_End) AND
+	FillerProcessCom.Command.TimeRemainingInCIP > 0 AND FillerProcessCom.Command.TotalCIPStageTime > 0 THEN
+	rCipStageElapsed := DINT_TO_REAL(FillerProcessCom.Command.TotalCIPStageTime - FillerProcessCom.Command.TimeRemainingInCIP) * 100.0
+						/ DINT_TO_REAL(FillerProcessCom.Command.TotalCIPStageTime);
+	CIP_BypassCleaning_stage	:= rCipStageElapsed < rCipSplitBypass;
+	CIP_TankCleaning_stage		:= rCipStageElapsed >= rCipSplitBypass AND rCipStageElapsed < (rCipSplitBypass + rCipSplitTank);
+	CIP_NozzlesCleaning_stage	:= rCipStageElapsed >= (rCipSplitBypass + rCipSplitTank);
+ELSE
+	rCipStageElapsed			:= 0.0;
+	CIP_BypassCleaning_stage	:= FALSE;
+	CIP_TankCleaning_stage		:= FALSE;
+	CIP_NozzlesCleaning_stage	:= FALSE;
+END_IF
+
+// Drain time after CIP_End from HMI [s], 0 = default 30 s
+IF wMB_AutoClean_DrainTime = 0 THEN
+	timDrainAfterCipEnd := T#30S;
+ELSE
+	timDrainAfterCipEnd := UDINT_TO_TIME(WORD_TO_UDINT(wMB_AutoClean_DrainTime) * 1000);
 END_IF
 (* ################################################# *)
 (* ################################################# *)
@@ -154,29 +188,16 @@ END_IF
 
 (* ################################################# *)
 E_AutoCleaningStep.SELECT_STAGE:
-IF FillerProcessCom.Command.RequestToCIP AND FillerProcessCom.Command.TimeRemainingInCIP >0 THEN
-	IF CIP_BypassCleaning_stage THEN
-		distep_AutoCleaning := E_AutoCleaningStep.CONNECTION_PREPARE;
-	ELSIF CIP_TankCleaning_stage THEN 
-		distep_AutoCleaning:= E_AutoCleaningStep.TANK_PREPARE;
-	ELSIF CIP_NozzlesCleaning_stage THEN 
-		distep_AutoCleaning:= E_AutoCleaningStep.NOZZLES_PREPARE;
-	ELSIF CIP_Drain_Stage THEN
-		distep_AutoCleaning:= E_AutoCleaningStep.DRAIN_OPEN_ALL;
-	END_IF
-			
-ELSIF FillerProcessCom.Command.RequestToFlush AND (FillerProcessCom.Command.TimeRemainingFlushing) >0 THEN
-	IF CIP_BypassCleaning_stage THEN
-		distep_AutoCleaning := E_AutoCleaningStep.CONNECTION_PREPARE;
-	ELSIF CIP_TankCleaning_stage THEN 
-		distep_AutoCleaning:= E_AutoCleaningStep.TANK_PREPARE;
-	ELSIF CIP_NozzlesCleaning_stage THEN 
-		distep_AutoCleaning:= E_AutoCleaningStep.NOZZLES_PREPARE;
-	ELSIF CIP_Drain_Stage THEN
-		distep_AutoCleaning:= E_AutoCleaningStep.DRAIN_OPEN_ALL;
-	END_IF
-ELSIF CIP_Inputs.CIP_End THEN
-	distep_AutoCleaning:= E_AutoCleaningStep.BLOWING_START;
+// Every cleaning stage (connection, tank, nozzles) returns here. CIP_End -> drain (time from HMI) -> blowing.
+IF CIP_Inputs.CIP_End THEN
+	TON_DrainAfterCipEnd(IN:=FALSE);
+	distep_AutoCleaning:= E_AutoCleaningStep.DRAIN_OPEN_ALL;
+ELSIF CIP_BypassCleaning_stage THEN
+	distep_AutoCleaning := E_AutoCleaningStep.CONNECTION_PREPARE;
+ELSIF CIP_TankCleaning_stage THEN
+	distep_AutoCleaning:= E_AutoCleaningStep.TANK_PREPARE;
+ELSIF CIP_NozzlesCleaning_stage THEN
+	distep_AutoCleaning:= E_AutoCleaningStep.NOZZLES_PREPARE;
 END_IF
 
 IF (NOT xMB_AutoCleaning) THEN
@@ -326,83 +347,6 @@ E_AutoCleaningStep.NOZZLES_STOP:
 machine.nozzlesCleaning.drive.stop();
 distep_AutoCleaning:= E_AutoCleaningStep.SELECT_STAGE;
 
-(* #################################################################### *)
-E_AutoCleaningStep.WAIT_TIME_END:
-
-IF FillerProcessCom.Command.TimeRemainingFlushing = 0 OR FillerProcessCom.Command.TimeRemainingInCIP = 0 THEN
-	TON_WaitForEndDrain(IN:=FALSE);
-	distep_AutoCleaning:= E_AutoCleaningStep.COMM_DELAY;
-ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
-ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
-ELSIF machine.state.globalAlarm THEN
-	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
-END_IF
-
-(* #################################################################### *)
-E_AutoCleaningStep.COMM_DELAY:
-//delay for communication rrefresh
-TON_WaitForEndDrain(IN:=TRUE,PT:=T#1200MS);
-IF TON_WaitForEndDrain.Q THEN
-	TON_WaitForEndDrain(IN:=FALSE);
-	distep_AutoCleaning:= E_AutoCleaningStep.CHECK_TIME_REMAINING;
-ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
-ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
-ELSIF machine.state.globalAlarm THEN
- 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
-END_IF
-
-(* #################################################################### *)
-E_AutoCleaningStep.CHECK_TIME_REMAINING:
-
-IF FillerProcessCom.Command.TimeRemainingFlushing > 1 OR FillerProcessCom.Command.TimeRemainingInCIP > 1 THEN
-	TON_WaitForEndDrain(IN:=FALSE);
-	distep_AutoCleaning:= E_AutoCleaningStep.CHECK_PROCESS_STATE;
-ELSIF FillerProcessCom.Command.CurrentFlushStage=5 OR FillerProcessCom.Command.CurrentCIPStage = FillerProcess_CIP_STAGE.END_PROCESS THEN //Flush Air blow
-
-	distep_AutoCleaning:= E_AutoCleaningStep.BLOWING_START;
-ELSIF (NOT xMB_AutoCleaning) THEN
-	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
-ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
-ELSIF machine.state.globalAlarm THEN
-	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
-END_IF
-
-(* ################################################# *)
-E_AutoCleaningStep.CHECK_PROCESS_STATE:
-
-IF (FillerProcessCom.Command.CIPProcessState <> 4 AND FillerProcessCom.Command.FlushingProcessState <> 4) AND
-	(FillerProcessCom.Command.CIPProcessState <> 9 AND FillerProcessCom.Command.FlushingProcessState <> 9) AND
-	(FillerProcessCom.Command.CIPProcessState <> 10 AND FillerProcessCom.Command.FlushingProcessState <> 10) THEN //Flush or CIP Stopped
-	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
-	CIP_Outputs.CIP_ready:=FALSE;
-	CIP_Outputs.CIP_open_drain:=FALSE;
-ELSIF FillerProcessCom.Command.CurrentFlushStage = 5 
-		OR FillerProcessCom.Command.CurrentCIPStage = FillerProcess_CIP_STAGE.END_PROCESS THEN //Flush Air blow
-
-	distep_AutoCleaning:= E_AutoCleaningStep.BLOWING_START;
-	CIP_Outputs.CIP_open_drain:=FALSE;
-ELSIF FillerProcessCom.Command.CurrentFlushStage = 2 
-		OR FillerProcessCom.Command.CurrentFlushStage = 4  
-		OR FillerProcessCom.Command.CurrentCIPStage = FillerProcess_CIP_STAGE.DRAIN THEN //Draning stages
-			CIP_Outputs.CIP_open_drain:=TRUE;
-			CIP_Outputs.CIP_blow_request:=FALSE;
-	distep_AutoCleaning:= E_AutoCleaningStep.DRAIN_OPEN_ALL;
-ELSIF FillerProcessCom.Command.CurrentFlushStage = 1 
-		OR FillerProcessCom.Command.CurrentFlushStage = 3  
-		OR (FillerProcessCom.Command.CurrentCIPStage >= FillerProcess_CIP_STAGE.AIR_BLOW AND FillerProcessCom.Command.CurrentCIPStage <= FillerProcess_CIP_STAGE.SANITIZE) THEN //Draning stages
-			distep_AutoCleaning:= E_AutoCleaningStep.SELECT_STAGE;
-ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
-ELSIF machine.state.globalAlarm THEN
- 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
-END_IF
-
-
 (* ################################################# *)
 E_AutoCleaningStep.BLOWING_START: //BLOWING
 machine.nozzlesBlowing.drive.startBlowing();
@@ -431,12 +375,7 @@ END_IF
 (* ################################################# *)
 E_AutoCleaningStep.BLOWING_STOP:
 machine.nozzlesBlowing.drive.stop();
-(*IF (FillerProcessCom.Command.CIPProcessState <> 4 AND FillerProcessCom.Command.FlushingProcessState <> 4) AND
-	(FillerProcessCom.Command.CIPProcessState <> 9 AND FillerProcessCom.Command.FlushingProcessState <> 9) AND
-	(FillerProcessCom.Command.CIPProcessState <> 10 AND FillerProcessCom.Command.FlushingProcessState <> 10)*)
-	(*(FillerProcessCom.Command.CIPProcessState = 1 AND FillerProcessCom.Command.FlushingProcessState = 1) THEN*)
-//	(FillerProcessCom.Command.CIPProcessState = 1) THEN
-	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
+distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 
 IF (NOT xMB_AutoCleaning) THEN
 	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
@@ -467,21 +406,18 @@ FOR inx:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.nozzles[inx].close:= FALSE;	
 END_FOR
 
-IF NOT CIP_Drain_Stage THEN
-		distep_AutoCleaning:= E_AutoCleaningStep.DRAIN_CLOSE_ALL;
-(*ELSIF FillerProcessCom.Command.CurrentFlushStage=1 
-		OR FillerProcessCom.Command.CurrentFlushStage=3 
-		OR FillerProcessCom.Command.CurrentFlushStage=5 
-		OR FillerProcessCom.Command.CurrentCIPStage = 7 
-		OR (FillerProcessCom.Command.CurrentCIPStage >= 1 AND FillerProcessCom.Command.CurrentCIPStage <= 5) THEN//CIP_Inputs.CIP_End THEN //Flush Air blow
+TON_DrainAfterCipEnd(IN:=TRUE, PT:=timDrainAfterCipEnd);
+IF TON_DrainAfterCipEnd.Q THEN
+	TON_DrainAfterCipEnd(IN:=FALSE);
 	distep_AutoCleaning:= E_AutoCleaningStep.DRAIN_CLOSE_ALL;
-	//CIP_Outputs.CIP_ready:=FALSE;
-	CIP_Outputs.CIP_open_drain:=FALSE;*)
 ELSIF (NOT xMB_AutoCleaning) THEN
-			distep_AutoCleaning:= E_AutoCleaningStep.STOP;
+	TON_DrainAfterCipEnd(IN:=FALSE);
+	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
+	TON_DrainAfterCipEnd(IN:=FALSE);
 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 ELSIF machine.state.globalAlarm THEN
+	TON_DrainAfterCipEnd(IN:=FALSE);
 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
 END_IF
 
@@ -504,21 +440,14 @@ FOR inx:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.nozzles[inx].close:= TRUE;	
 END_FOR
 
-(*IF (FillerProcessCom.Command.CIPProcessState <> 4 AND FillerProcessCom.Command.FlushingProcessState <> 4) AND
-	(FillerProcessCom.Command.CIPProcessState <> 9 AND FillerProcessCom.Command.FlushingProcessState <> 9) AND
-	(FillerProcessCom.Command.CIPProcessState <> 10 AND FillerProcessCom.Command.FlushingProcessState <> 10) THEN //Flush or CIP Stopped
-	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
-	CIP_Outputs.CIP_ready:=FALSE;
-	CIP_Outputs.CIP_open_drain:=FALSE; 
-ELS*)
-IF NOT CIP_Drain_Stage THEN
-		distep_AutoCleaning:= E_AutoCleaningStep.SELECT_STAGE;
-ELSIF (NOT xMB_AutoCleaning) THEN
+IF (NOT xMB_AutoCleaning) THEN
 	distep_AutoCleaning:= E_AutoCleaningStep.STOP;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;
 ELSIF machine.state.globalAlarm THEN
 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR;	
+ELSE
+	distep_AutoCleaning:= E_AutoCleaningStep.BLOWING_START;
 END_IF
 
 (* ################################################# *)
