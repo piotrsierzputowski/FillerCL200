@@ -1,0 +1,77 @@
+# FIL-50: minimalna lista sygnałów filler ↔ stacja CIP / line control
+
+Źródło docelowe: `Filler_Integration.xlsx` (arkusze „Table Signals” i „CIP sequence”), 2026-12-16.
+Stan obecny: FL1 (FL2 identyczny). Propozycja – do akceptacji, kod bez zmian.
+
+## 1. Stan obecny w PLC – trzy warstwy
+
+| Warstwa | Gdzie | Ile | Skąd dane |
+|---|---|---|---|
+| `FillerProcessCom.Command` / `.Status` | `MACHINE_MES/PROCESS/JONESBORO/*.struct`, `GVL_FillerProcess` | ok. 55 + 40 pól | interfejs MES Jonesboro (do usunięcia w FIL-45); dziś zasila go tylko `worker_MES_Sim` |
+| `CIP_Inputs : CIP_IN` / `CIP_Outputs : CIP_OUT` | `TANK_AUTO_CLEAN/CIP_struct` | 16 + 14 | wejścia pisze tylko symulacja (`ProcessComSimulation_Signals`); `CIP_BlowReady`, `CIP_Stage`, `CIP_OilFlushStarted` nie są pisane nigdzie |
+| zmienne luźne | GVL | 5 | `CIP_BypassCleaning_stage`, `CIP_TankCleaning_stage`, `CIP_NozzlesCleaning_stage`, `CIP_Drain_Stage`, `CIP_DrainValveOpen` – tylko symulacja |
+
+Dodatkowo `opcUA_CIP_Inputs/Outputs` (kopia dla OPC UA).
+
+## 2. Lista docelowa (z pliku) – jedna struktura na filler
+
+Ten sam kod w FL1 i FL2: każdy filler ma własny zestaw (bez numeru fillera w nazwie). Typy do potwierdzenia.
+
+**Filler → CIP / line control (`ST_CipOut`)**
+
+| Sygnał | Typ | Znaczenie (z pliku) | Źródło w PLC dziś |
+|---|---|---|---|
+| `Heartbeat` | BOOL | kontrola komunikacji | `FillerProcessCom.Status.Heartbeat` (nieużywany) – nowy toggle 1 s |
+| `ReadyForCIP` | BOOL | stacja CIP może myć ten filler | `CIP_Outputs.CIP_ready` (dziś ustawiany w trakcie sekwencji, po ustawieniu ciśnienia) |
+| `ReadyForPig` | BOOL | można wpuścić PIG do fillera | `Status.FillerReadyForPig` (dziś = echo `RequestToPig`) |
+| `ProductRequest` | BOOL | filler gotowy do napełniania – żądanie produktu | `Status.FillerReadyForProduct` |
+| `RunPermissive` | BOOL | sterowanie poziomem w CIP: TRUE = niski poziom, FALSE = wysoki (pauza pompy CIP) | `Status.RunPermissive` / `io.out.RunPermissive` (`WORK_TANK_AUTO`) |
+| `RequestToPurge` | BOOL | żądanie opróżnienia/odpowietrzenia – produkt na dren | `CIP_Outputs.CIP_purge_request` / `Status.RequestToPurgeToTote` |
+
+**CIP / line control → filler (`ST_CipIn`)**
+
+| Sygnał | Typ | Znaczenie (z pliku) | Zastępuje dziś |
+|---|---|---|---|
+| `Heartbeat` | BOOL | kontrola komunikacji | – (nowy watchdog → alarm) |
+| `CipInProgress` | BOOL | CIP pracuje – start sekwencji mycia w fillerze | `CIP_running`, `CIP_Ready`, `CIP_Route_ok`, `Command.CIPInProgress` |
+| `PigInProgress` | BOOL | przygotowanie do końca produkcji | `Command.PigInProgress` |
+| `PigFinished` | BOOL | start stanu PackML Completing | nowy |
+| `ProductDeliveryInProgress` | BOOL | potwierdzenie podawania produktu – kontrola, czy poziom rośnie | `Command.ProductDeliveryInProgress` |
+| `CipTimeRemaining` | DINT [s] | czas do końca bieżącego etapu CIP | `CIP_remaining_time_stage`, `Command.TimeRemainingInCIP` |
+| `CipStageTotalTime` | DINT [s] | stały czas bieżącego etapu CIP | `CIP_total_time`, `Command.TotalCIPStageTime` |
+| `ReadyForPurge` | BOOL | line control gotowy przyjąć produkt z drenu | `CIP_Purge_ready`, `Command.PurgeToToteFillerRequestAcknowledged` |
+
+Razem 6 + 8 sygnałów na filler (dziś ok. 30 w `CIP_IN/OUT` + 96 w `FillerProcessCom` + 5 luźnych).
+
+## 3. Co filler liczy sam (zamiast sygnałów z CIP)
+
+Zgodnie z arkuszem „CIP sequence” podział etapu robi PLC fillera z `CipStageTotalTime` i `CipTimeRemaining`:
+
+| Etap w fillerze | Udział czasu etapu CIP | Zawory | Zastępuje |
+|---|---|---|---|
+| Bypass (przyłącze): D → A+F → A+N+O → P → R → S | 30 % (parametr HMI) | jak dziś `FB_CLEAN_CONNECTION` | `CIP_BypassCleaning_stage` |
+| Zbiornik: T, H, I (+F) | 30 % | `FB_TANK_CLEANING` | `CIP_TankCleaning_stage` |
+| Dysze: kolejno | 40 % (reszta czasu) | `FB_CLEAN_NOZZLES` | `CIP_NozzlesCleaning_stage` |
+| Spust / dren | gdy CIP przechodzi do drenu (patrz P1) | – | `CIP_Drain_Stage`, `CIP_DrainValveOpen` |
+| Przedmuch wewnętrzny | po końcu CIP (patrz P1) | `FB_BLOW_NOZZLES` | `CIP_End`, `CIP_BlowReady` |
+
+Przykład z pliku: etap 240 s → bypass 72 s, zbiornik 72 s, dysze 96 s. Każdy etap CIP (hot rinse, wash, cold rinse, sanitize) powtarza ten sam podział.
+To rozstrzyga K1 z `FIL-50_sekwencje_mycia.md`: kolejność ustala PLC, a stacja CIP podaje tylko „pracuję” i czasy. K2 też znika: `CIP_BlowReady` nie jest potrzebny.
+
+## 4. Do usunięcia
+
+- **Wejścia `CIP_IN`:** `CIP_Ready`, `CIP_Route_ok`, `CIP_Return_pump_running`, `CIP_State`, `CIP_Stage`, `CIP_BypassStage`, `CIP_TankStage`, `CIP_NozzlesStage`, `CIP_BlowReady`, `CIP_OilFlushStarted`, `CIP_remaining_time` (całkowity), `CIP_End` (wyliczany lokalnie).
+- **Wyjścia `CIP_OUT`:** `CIP_return_pump_cmd`, `CIP_supply`, `CIP_open_drain`, `CIP_blow_request`, `CIP_ready_next_stage`, `CIP_Circuit`, `CIP_Object`, `CIP_pump_speed`, `CIP_return_pump_speed`, oraz sygnały oil flush (`CIP_Ready_for_OilFlush`, `CIP_OilFlush_Completed`, `CIP_OilFlush_Drain`) – patrz P4.
+- Uwaga: `CIP_supply` i `CIP_ready` sterują dziś też wyjściem `ExternalPump` (`worker_cip_ds`) – zostaną zastąpione wewnętrznym stanem sekwencji mycia.
+- **Luźne:** `CIP_*_stage`, `CIP_DrainValveOpen`.
+- **`FillerProcessCom`** (Jonesboro) w całości, razem z FIL-45; mapowanie do HMI (`MB_REFRESH_Tank`: `FL_CIP_remaining_time`, stany pigging) przepiąć na nowe struktury.
+
+## 5. Pytania / luki w pliku
+
+- **P1. Dren i koniec CIP.** Arkusz „CIP sequence” używa „CIP Draining”, „CIP End” i „Current CIP Stage (1=Air blow … 6=Drain, 7=End)”, ale tej zmiennej nie ma w „Table Signals”. Propozycja: dodać `CipStage : DINT` (1–7) albo przyjąć: koniec CIP = zbocze opadające `CipInProgress`, dren = `CipTimeRemaining = 0` przy `CipInProgress`. Co wybieramy?
+- **P2. Literówki w pliku:** w „To Filler” dwa razy „CIP in Progress – Filler 1” i dwa razy „PIG in Progress – Filler 2”; opisy „Product Delivery”, „Time Remaining” i „Total stage time” dla Filler 2 mówią „Filler 1”. Zakładam: po jednym sygnale na każdy filler.
+- **P3. Medium i adresacja.** Czy to EtherNet/IP z line control (arkusz „0 – Standard Array”, DINT[10] `CommInFiller/CommOutFiller`) i czy każdy filler ma własne połączenie? Jeśli line control rozmawia tylko z FL1, FL1 musi przekazywać sygnały FL2 przez NVL (dodatkowe opóźnienie).
+- **P4. Oil flush** (`CIP_OilFlushStarted`, `CIP_Ready_for_OilFlush` …) nie ma w pliku – usuwamy oil flush z PLC (w HMI menu jest nieaktywne)?
+- **P5. Flushing** (`RequestToFlush`, `FlushInProgress`, `TimeRemainingFlushing`) nie ma w pliku – czy płukanie produktem/wodą jest jednym z etapów CIP (`CipInProgress`), czy znika?
+- **P6. Odpowietrzanie** używa dziś `CIP_Purge_ready`. W nowej liście: `RequestToPurge` → `ReadyForPurge` – tak samo dla odpowietrzania i opróżniania (zgodnie z opisem w pliku)?
+- **P7. „Standard Array”** (prędkości, tryby, liczniki, heartbeat bit 7.31) – to osobny interfejs line control, poza CIP. Wchodzi do tego samego zadania czy osobno?
