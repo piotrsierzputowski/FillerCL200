@@ -208,7 +208,9 @@ maintainTankLevel();
 
 IF TON_ConnectionCleaning.Q  THEN
 	TON_ConnectionCleaning(IN:= FALSE);
-	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.OPEN_MANIFOLD_O;
+	// Manifold cleaning (N + O, P, R, S) moved to FB_CLEAN_NOZZLES: steps OPEN_MANIFOLD_O .. CLEAN_MANIFOLD_S are skipped (kept in code)
+	vF_TankDrainValve.fastStop();
+	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.CHECK_STAGE_END;
 ELSIF StageEnd THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.STAGE_END_OPEN_INLET_DRAIN;
 ELSIF NOT(xStartConnectionClean) THEN
