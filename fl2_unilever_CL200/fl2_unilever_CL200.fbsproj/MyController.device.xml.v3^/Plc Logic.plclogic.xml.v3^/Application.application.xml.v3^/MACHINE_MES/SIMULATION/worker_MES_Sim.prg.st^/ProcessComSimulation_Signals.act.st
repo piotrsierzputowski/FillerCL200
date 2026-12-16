@@ -32,6 +32,12 @@ FillerProcessCom.Status.EStopActive:=machine.safetyStatus.fillerRDY;
 
 CIP_DrainValveOpen := TRUE;
 (* ########################################################################### *)
+// CIP station heartbeat, toggles every 1 s; xSimHeartbeatLost = test of the communication loss
+TON_SimHeartbeat(IN:= NOT TON_SimHeartbeat.Q AND NOT xSimHeartbeatLost, PT:= T#1S);
+IF TON_SimHeartbeat.Q THEN
+	xSimHeartbeat:= NOT xSimHeartbeat;
+END_IF
+FillerProcessCom.Command.Heartbeat:= xSimHeartbeat;
 
 (* ###################################################################################################################### *)
 FillerProcessCom.Command.CIPDestination := 1;
@@ -54,13 +60,12 @@ END_IF
 CASE stepStage OF
 	
 	0:	// idle, wait for the filler ready for CIP
-		FillerProcessCom.Command.CIPInProgress := FALSE;
-		FillerProcessCom.Command.CIPProcessState := 1;
-		FillerProcessCom.Command.CurrentCIPStage := 0;
-		FillerProcessCom.Command.TotalCIPStageTime := 0;
-		FillerProcessCom.Command.TimeRemainingInCIP := 0;
-		CIP_Inputs.CIP_End := FALSE;
-		CIP_Inputs.CIP_BlowReady := FALSE;
+		xSimCipInProgress := FALSE;
+		diSimCipState := 1;
+		diSimCipStage := 0;
+		diSimStageTotal := 0;
+		diSimTimeRemaining := 0;
+		xSimCipEnd := FALSE;
 		iSimCipStageAct := 0;
 		TON_SimCleaning(IN:=FALSE);
 		TON_SimCleaningDelay(IN:=FALSE);
@@ -70,20 +75,20 @@ CASE stepStage OF
 		
 	10:	// start of the next CIP stage
 		iSimCipStageAct := iSimCipStageAct + 1;
-		FillerProcessCom.Command.CIPInProgress := TRUE;
-		FillerProcessCom.Command.CIPProcessState := 4; //CIP Running
-		FillerProcessCom.Command.CurrentCIPStage := LIMIT(2, iSimCipStageAct + 1, 5); //2 hot rinse, 3 wash, 4 cold rinse, 5 sanitize
-		FillerProcessCom.Command.TotalCIPStageTime := TIME_TO_DINT(tSimCipStageTime) / 1000; //[s]
-		FillerProcessCom.Command.TimeRemainingInCIP := FillerProcessCom.Command.TotalCIPStageTime;
+		xSimCipInProgress := TRUE;
+		diSimCipState := 4; //CIP Running
+		diSimCipStage := LIMIT(2, iSimCipStageAct + 1, 5); //2 hot rinse, 3 wash, 4 cold rinse, 5 sanitize
+		diSimStageTotal := TIME_TO_DINT(tSimCipStageTime) / 1000; //[s]
+		diSimTimeRemaining := diSimStageTotal;
 		TON_SimCleaning(IN:=FALSE);
 		stepStage := 20;
 		
 	20:	// CIP stage running, time remaining counts down
 		TON_SimCleaning(IN:=TRUE, PT:=tSimCipStageTime);
-		FillerProcessCom.Command.TimeRemainingInCIP := FillerProcessCom.Command.TotalCIPStageTime - TIME_TO_DINT(TON_SimCleaning.ET) / 1000;
+		diSimTimeRemaining := diSimStageTotal - TIME_TO_DINT(TON_SimCleaning.ET) / 1000;
 		IF TON_SimCleaning.Q THEN
 			TON_SimCleaning(IN:=FALSE);
-			FillerProcessCom.Command.TimeRemainingInCIP := 0;
+			diSimTimeRemaining := 0;
 			IF iSimCipStageAct < iSimCipStages THEN
 				stepStage := 30;
 			ELSE
@@ -92,7 +97,7 @@ CASE stepStage OF
 		END_IF
 		
 	30:	// pause between CIP stages (no time remaining)
-		FillerProcessCom.Command.TimeRemainingInCIP := 0;
+		diSimTimeRemaining := 0;
 		TON_SimCleaningDelay(IN:=TRUE, PT:=tSimCipStageGap);
 		IF TON_SimCleaningDelay.Q THEN
 			TON_SimCleaningDelay(IN:=FALSE);
@@ -100,12 +105,20 @@ CASE stepStage OF
 		END_IF
 		
 	40:	// CIP end: filler drains (wMB_AutoClean_DrainTime) and blows, then drops ReadyForCIP
-		FillerProcessCom.Command.CurrentCIPStage := 7; //End
-		FillerProcessCom.Command.TimeRemainingInCIP := 0;
-		CIP_Inputs.CIP_End := TRUE;
-		CIP_Inputs.CIP_BlowReady := TRUE; //blowing of the filler after CIP end (FB_BLOW_NOZZLES waits for it)
+		diSimCipStage := 7; //End
+		diSimTimeRemaining := 0;
+		xSimCipEnd := TRUE;
 		
 END_CASE
+
+// CIP station -> filler, every cycle
+FillerProcessCom.Command.CIPInProgress := xSimCipInProgress;
+FillerProcessCom.Command.CIPProcessState := diSimCipState;
+FillerProcessCom.Command.CurrentCIPStage := diSimCipStage;
+FillerProcessCom.Command.TotalCIPStageTime := diSimStageTotal;
+FillerProcessCom.Command.TimeRemainingInCIP := diSimTimeRemaining;
+CIP_Inputs.CIP_End := xSimCipEnd;
+CIP_Inputs.CIP_BlowReady := xSimCipEnd; //blowing of the filler after CIP end (FB_BLOW_NOZZLES waits for it)
 
 CIP_Inputs.CIP_Purge_ready := TRUE;
 CIP_Inputs.CIP_running:= TRUE;

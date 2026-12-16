@@ -35,6 +35,8 @@ CASE machine.lineConfig.MES OF
 	SIMULATION:
 		worker_MES_Sim();
 END_CASE
+// after the source of the CIP signals: heartbeat check, CIP signals zeroed on communication loss
+worker_CIP_Comm();
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

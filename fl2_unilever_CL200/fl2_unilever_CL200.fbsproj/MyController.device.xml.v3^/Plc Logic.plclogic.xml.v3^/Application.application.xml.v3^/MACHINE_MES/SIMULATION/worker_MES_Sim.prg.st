@@ -27,6 +27,16 @@ VAR
 	iSimCipStages		: INT := 2;		// number of CIP stages (1..4)
 	tSimCipStageGap		: TIME := T#5S;	// pause between CIP stages
 	iSimCipStageAct		: INT;			// current CIP stage
+	xSimHeartbeatLost	: BOOL;			// test: TRUE = the CIP station heartbeat stops (communication loss, worker_CIP_Comm)
+	TON_SimHeartbeat	: TON;
+	xSimHeartbeat		: BOOL;
+	// CIP station state, written to FillerProcessCom.Command / CIP_Inputs every cycle (zeroed by worker_CIP_Comm on communication loss)
+	xSimCipInProgress	: BOOL;
+	diSimCipState		: DINT;
+	diSimCipStage		: DINT;
+	diSimStageTotal		: DINT;			// [s]
+	diSimTimeRemaining	: DINT;			// [s]
+	xSimCipEnd			: BOOL;
 END_VAR
 __IMPLEMENTATION__
 ProcessComSimulation_Signals();
