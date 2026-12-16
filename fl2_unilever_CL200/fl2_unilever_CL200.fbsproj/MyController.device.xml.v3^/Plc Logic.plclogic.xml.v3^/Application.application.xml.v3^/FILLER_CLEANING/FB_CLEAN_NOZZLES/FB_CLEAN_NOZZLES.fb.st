@@ -66,6 +66,8 @@ VAR
 	idx						: INT;
 	iActNozzleCleanCycle	: INT;
 	iActOpenNozzle			: INT;
+	iManifoldSection		: INT;		// manifold section in cleaning: 1 = O, 2 = P, 3 = R, 4 = S
+	timManifoldDone			: TIME;		// cleaning time of the section done before a pause (low level)
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)

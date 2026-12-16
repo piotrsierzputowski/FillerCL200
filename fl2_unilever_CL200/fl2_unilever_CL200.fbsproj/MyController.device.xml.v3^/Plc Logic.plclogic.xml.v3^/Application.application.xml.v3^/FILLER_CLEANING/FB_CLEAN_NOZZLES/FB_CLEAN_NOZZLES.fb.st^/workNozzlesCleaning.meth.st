@@ -57,6 +57,7 @@ ELSIF xAlarm THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;	
 END_IF
 
+
 (* ################################################# *)
 E_NozzlesCleaningStep.WAIT_PRESSURE_LOW:
 IF tankPressure.state.rPressureValue < 10 THEN
@@ -102,21 +103,21 @@ E_NozzlesCleaningStep.PASS_100:
 (* ################################################# *)
 E_NozzlesCleaningStep.OPEN_INLET_VALVE:
 vA_MainInletValve.fastStart();
-IF volumeMeasureBuffertank >= param.setTankLvlMin THEN
-	vN_ManifoldValve.fastStart();
-END_IF
 IF vA_MainInletValve.state.outOK THEN
 	vD_tankInletDrain.fastStop();
 END_IF
 
-IF vA_MainInletValve.state.outOK AND vN_ManifoldValve.state.outOK THEN
+IF vA_MainInletValve.state.outOK THEN
 	CIP_output.CIP_supply:=TRUE;
 	CIP_output.CIP_ready:=TRUE;
 	vD_tankInletDrain.fastStop();
 	
 	IF CIP_input.CIP_running THEN
 		CIP_output.CIP_return_pump_cmd:=TRUE;
-		distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.CLOSE_MANIFOLD_VALVES;
+		iManifoldSection := 1;
+		timManifoldDone := T#0S;
+		TON_ManifoldClean(IN:=FALSE);
+		distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.MANIFOLD_WAIT_LVL_MAX;
 	END_IF
 END_IF
 
@@ -129,6 +130,128 @@ ELSIF xAlarm THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;	
 ELSIF NOT CIP_input.CIP_running THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;	
+END_IF
+
+(* ################################################# *)
+(* Manifold cleaning (moved from FB_CLEAN_CONNECTION): sections one by one N+O, N+P, N+R, N+S,
+   each once for timManifoldCleaning (wMB_ManifoldCleaningTime). Every section starts at tank level >= setTankLvlMax.
+   Level < setTankLvlMin during cleaning: close N, pause the time, wait for setTankLvlMax again. *)
+E_NozzlesCleaningStep.MANIFOLD_WAIT_LVL_MAX:
+vN_ManifoldValve.fastStop();
+TON_ManifoldClean(IN:=FALSE);
+
+maintainTankLevel();
+
+IF StageEnd THEN
+	iActNozzleCleanCycle := 1;
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.STAGE_END_OPEN_INLET_DRAIN;
+ELSIF volumeMeasureBuffertank >= param.setTankLvlMax THEN
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.MANIFOLD_OPEN;
+END_IF
+
+IF (NOT xStartNozzlesCleaning) THEN
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;
+ELSIF xAlarm THEN
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;		
+ELSIF NOT CIP_input.CIP_running THEN
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;
+END_IF
+
+(* ################################################# *)
+E_NozzlesCleaningStep.MANIFOLD_OPEN:
+vN_ManifoldValve.fastStart();
+CASE iManifoldSection OF
+	1: vO_ManifoldValve.fastStart();
+	2: vP_ManifoldValve.fastStart();
+	3: vR_ManifoldValve.fastStart();
+	4: vS_ManifoldValve.fastStart();
+END_CASE
+
+IF vN_ManifoldValve.state.outOK AND
+	((iManifoldSection = 1 AND vO_ManifoldValve.state.outOK) OR
+	 (iManifoldSection = 2 AND vP_ManifoldValve.state.outOK) OR
+	 (iManifoldSection = 3 AND vR_ManifoldValve.state.outOK) OR
+	 (iManifoldSection = 4 AND vS_ManifoldValve.state.outOK)) THEN
+	TON_ManifoldClean(IN:=FALSE);
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.MANIFOLD_CLEAN;
+END_IF
+
+maintainTankLevel();
+
+IF (NOT xStartNozzlesCleaning) THEN
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;
+ELSIF StageEnd THEN
+	iActNozzleCleanCycle := 1;
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.STAGE_END_OPEN_INLET_DRAIN;
+ELSIF xAlarm THEN
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;		
+ELSIF NOT CIP_input.CIP_running THEN
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;
+END_IF
+
+(* ################################################# *)
+E_NozzlesCleaningStep.MANIFOLD_CLEAN:
+IF timManifoldDone < timManifoldCleaning THEN
+	TON_ManifoldClean(IN:=TRUE, PT:=timManifoldCleaning - timManifoldDone);
+END_IF
+
+maintainTankLevel();
+
+IF timManifoldDone >= timManifoldCleaning OR TON_ManifoldClean.Q THEN
+	TON_ManifoldClean(IN:=FALSE);
+	timManifoldDone := T#0S;
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.MANIFOLD_CLOSE;
+ELSIF StageEnd THEN
+	TON_ManifoldClean(IN:=FALSE);
+	iActNozzleCleanCycle := 1;
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.STAGE_END_OPEN_INLET_DRAIN;
+ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
+	// level too low: pause the cleaning time, close N, wait for setTankLvlMax
+	timManifoldDone := timManifoldDone + TON_ManifoldClean.ET;
+	TON_ManifoldClean(IN:=FALSE);
+	vN_ManifoldValve.fastStop();
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.MANIFOLD_WAIT_LVL_MAX;
+END_IF
+
+IF (NOT xStartNozzlesCleaning) THEN
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;
+ELSIF xAlarm THEN
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;		
+ELSIF NOT CIP_input.CIP_running THEN
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;
+END_IF
+
+(* ################################################# *)
+E_NozzlesCleaningStep.MANIFOLD_CLOSE:
+CASE iManifoldSection OF
+	1: vO_ManifoldValve.fastStop();
+	2: vP_ManifoldValve.fastStop();
+	3: vR_ManifoldValve.fastStop();
+	4: vS_ManifoldValve.fastStop();
+END_CASE
+
+IF (iManifoldSection = 1 AND vO_ManifoldValve.state.inOK) OR
+	(iManifoldSection = 2 AND vP_ManifoldValve.state.inOK) OR
+	(iManifoldSection = 3 AND vR_ManifoldValve.state.inOK) OR
+	(iManifoldSection = 4 AND vS_ManifoldValve.state.inOK) THEN
+	iManifoldSection := iManifoldSection + 1;
+	IF iManifoldSection > 4 THEN
+		// all sections cleaned: N stays open for the nozzles cleaning
+		iManifoldSection := 1;
+		distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.CLOSE_MANIFOLD_VALVES;
+	ELSE
+		distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.MANIFOLD_WAIT_LVL_MAX;
+	END_IF
+END_IF
+
+maintainTankLevel();
+
+IF (NOT xStartNozzlesCleaning) THEN
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;
+ELSIF xAlarm THEN
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;		
+ELSIF NOT CIP_input.CIP_running THEN
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;
 END_IF
 
 (* ################################################# *)
@@ -213,8 +336,6 @@ ELSIF NOT CIP_input.CIP_running THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;
 END_IF	
 
-
-
 (* ################################################# *)
 E_NozzlesCleaningStep.SELECT_NOZZLE_MODE:
 TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
@@ -226,15 +347,15 @@ IF NOT(TON_NozzleOpen.Q) AND NOT(TON_NozzleCloseDelay.Q) AND (volumeMeasureBuffe
 		distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ALL_OPEN;
 	ELSE
 		distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.BY_ONE_OPEN; //Cleaning nozzles one by one
-	END_IF		
+END_IF
 ELSIF StageEnd THEN
 	iActNozzleCleanCycle := 1;
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.STAGE_END_OPEN_INLET_DRAIN;
 ELSIF NOT CIP_input.CIP_running THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;
 ELSIF xAlarm THEN
-	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;	
-END_IF
+	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;		
+END_IF	
 
 maintainTankLevel();
 
@@ -310,8 +431,8 @@ ELSIF NOT CIP_input.CIP_running THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;
 END_IF
 
-maintainTankLevel();
 
+maintainTankLevel();
 IF (NOT xStartNozzlesCleaning) THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;
 ELSIF xAlarm THEN
@@ -382,14 +503,13 @@ END_IF
 (* ################################################# *)
 E_NozzlesCleaningStep.BY_8_CLOSE_ALL:
 FOR idx := 1 TO 32 DO
-	nozzles[idx].open:= FALSE;
-	nozzles[idx].close:= TRUE;
-END_FOR
+			nozzles[idx].open:= FALSE;
+			nozzles[idx].close:= TRUE;
+		END_FOR
 TON_NozzleCloseDelay(IN:= FALSE, PT:=);
 IF (NOT TON_NozzleCloseDelay.Q) THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.BY_8_CLOSE_DELAY;	
 END_IF
-
 
 (* ################################################# *)
 E_NozzlesCleaningStep.BY_8_CLOSE_DELAY:
@@ -408,6 +528,7 @@ IF TON_NozzleCloseDelay.Q THEN
 		distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.SELECT_NOZZLE_MODE;
 	END_IF
 END_IF
+
 
 maintainTankLevel();
 
@@ -540,4 +661,3 @@ distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.END_CLOSE_VALVES;
 END_CASE
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-

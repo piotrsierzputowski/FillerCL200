@@ -21,7 +21,11 @@ TYPE E_NozzlesCleaningStep :
 	SET_PRESSURE               := 30,    // start pressure or release it
 	CHECK_START                := 40,    // start still active?
 	PASS_100                   := 100,   // pass-through
-	OPEN_INLET_VALVE           := 110,   // open A, N at minimum level
+	OPEN_INLET_VALVE           := 110,   // open A, CIP supply, wait for CIP running
+	MANIFOLD_WAIT_LVL_MAX      := 150,   // manifold: N closed, wait for tank level >= setTankLvlMax
+	MANIFOLD_OPEN              := 160,   // manifold: open N and section valve (O, P, R, S)
+	MANIFOLD_CLEAN             := 170,   // manifold: clean section for timManifoldCleaning, pause when level < setTankLvlMin
+	MANIFOLD_CLOSE             := 180,   // manifold: close section valve, next section or CLOSE_MANIFOLD_VALVES
 	CIP_SUPPLY_OFF             := 120,   // CIP supply off, wait for CIP running (no transition leads here)
 	OPEN_MANIFOLD_VALVES       := 200,   // open N, O, P, R, S (no transition leads here)
 	MANIFOLD_TIMER_RESET       := 210,   // reset timer (no transition leads here)

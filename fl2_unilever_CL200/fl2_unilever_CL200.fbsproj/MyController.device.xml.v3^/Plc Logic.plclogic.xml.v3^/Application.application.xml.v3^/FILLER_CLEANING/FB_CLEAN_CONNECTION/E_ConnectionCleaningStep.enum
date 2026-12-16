@@ -27,8 +27,8 @@ TYPE E_ConnectionCleaningStep :
 	OPEN_DRAIN_INLET           := 200,   // open F and A
 	CLOSE_INLET_DRAIN          := 205,   // close D (1 s)
 	INLET_TIMER_RESET          := 210,   // reset timer
-	CLEAN_INLET                := 220,   // clean main inlet valve A, keep level
-	OPEN_MANIFOLD_O            := 230,   // open N and O
+	CLEAN_INLET                := 220,   // clean main inlet valve A, keep level, then CHECK_STAGE_END (manifold steps skipped)
+	OPEN_MANIFOLD_O            := 230,   // open N and O (skipped - manifold cleaned in FB_CLEAN_NOZZLES)
 	CLOSE_DRAIN                := 235,   // close F (1 s)
 	MANIFOLD_O_TIMER_RESET     := 240,   // reset timer
 	CLEAN_MANIFOLD_O           := 245,   // clean manifold O, keep level
