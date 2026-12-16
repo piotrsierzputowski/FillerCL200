@@ -26,6 +26,8 @@ VAR_IN_OUT
 	vD_tankDirectInput		: FB_ACTUATOR;	
 	vF_TankDrainValve		: FB_ACTUATOR;
 	vH_sprayBolls			: FB_ACTUATOR;
+	vI_sprayBolls			: FB_ACTUATOR;
+	vT_CIPValve				: FB_ACTUATOR;
 	vJ1_collectorDrainValve	: FB_ACTUATOR;
 	vJ2_collectorDrainValve	: FB_ACTUATOR;
 	vK_cleaningValve		: FB_ACTUATOR;
@@ -55,12 +57,14 @@ VAR
 	TON_TankBlow			: TON;
 	TON_ManifoldBlow		: TON;
 	TON_CheckTankEmpty		: TON;
+	TON_InletBlow			: TON;
 	
 	timWaitAfterEmptying		: TIME;
 	timNozzlesOpen			: TIME;
 	timTankBlowOpen			: TIME;
 	timTankBlowClose		: TIME;
 	timManifoldBlow			: TIME;
+	timInletBlow			: TIME := T#30S;	// blowing through H, I, T, D before the tank blowing by F
 
 	idx						: INT;
 	iActBlowCycle			: INT;
