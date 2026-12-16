@@ -34,7 +34,7 @@ FOR inx := 1 TO MAX_NR_NOZZLES DO
 (* ###################################################################################################################### *)
 	IF fillerMachine.nozzleDosing[inx].state.rAvgFlowSpeed > 0 THEN
 		cycleTime:=(fillerMachine.nozzleDosing[inx].state.rDosingCalcValue/fillerMachine.nozzleDosing[inx].state.rAvgFlowSpeed)- WORD_TO_REAL(wMB_Plc_DosDelayCalcCorrection)/1000;
-		fillerMachine.arrCycleTime[inx]:=cycleTime;
+		//fillerMachine.arrCycleTime[inx]:=cycleTime;
 	ELSE
 		cycleTime:=0;
 	END_IF
