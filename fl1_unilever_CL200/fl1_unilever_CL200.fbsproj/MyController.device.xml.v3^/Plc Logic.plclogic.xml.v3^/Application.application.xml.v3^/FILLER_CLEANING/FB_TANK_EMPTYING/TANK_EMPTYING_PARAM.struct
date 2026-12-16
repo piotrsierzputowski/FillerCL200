@@ -15,6 +15,7 @@ TYPE TANK_EMPTYING_PARAM :
 STRUCT
 	timeDrainingByNozzle	: REAL;
 	timeDrainingByDrain		: REAL;
+	timeDrainingBySection	: REAL;		// [s] per manifold section N+O, N+P, N+R, N+S
 	timeTankEmptying		: REAL;
 	timeAfterEmptying		: REAL;
 	tankEmptyLevel			: REAL;

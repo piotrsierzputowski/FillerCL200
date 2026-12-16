@@ -131,12 +131,14 @@ END_IF
 IF (NOT xMBParam_CleaningParamLatch) THEN
 	machine.tankEmptying.param.timeDrainingByNozzle	:= WORD_TO_REAL(wMB_TankClean_EmptyingNozzleTime);
 	machine.tankEmptying.param.timeDrainingByDrain	:= 30.0;
+	machine.tankEmptying.param.timeDrainingBySection	:= SEL(wMB_TankClean_EmptyingSectionTime = 0, WORD_TO_REAL(wMB_TankClean_EmptyingSectionTime), 5.0);
 	machine.tankEmptying.param.timeTankEmptying		:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
 	machine.tankEmptying.param.tankEmptyLevel		:= INT_TO_REAL(iTankZeroLevel);   
 	machine.tankEmptying.param.timeAfterEmptying		:= WORD_TO_REAL(wMB_TankClean_AFterEmptyingTankTime); 
 ELSE
 	machine.tankEmptying.param.timeDrainingByNozzle	:= machine.param.cleaning_param.tankEmptying_timeDrainingByNozzle;
 	machine.tankEmptying.param.timeDrainingByDrain	:= machine.param.cleaning_param.tankEmptying_timeDrainingByDrain;
+	machine.tankEmptying.param.timeDrainingBySection	:= SEL(wMB_TankClean_EmptyingSectionTime = 0, WORD_TO_REAL(wMB_TankClean_EmptyingSectionTime), 5.0);
 	machine.tankEmptying.param.timeAfterEmptying		:= machine.param.cleaning_param.tankEmptying_timeAfterEmptying;
 	machine.tankEmptying.param.timeTankEmptying		:= machine.param.cleaning_param.tankEmptying_timeAfterEmptying;
 	machine.tankEmptying.param.tankEmptyLevel		:= machine.param.cleaning_param.tankEmptying_tankEmptyLevel;  

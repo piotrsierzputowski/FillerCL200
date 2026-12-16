@@ -171,35 +171,84 @@ END_IF
 (* ################################################# *)
 E_TankEmptyingStep.OPEN_MANIFOLD_VALVES:
 vF_TankDrainValve.fastStop();
-vO_ManifoldValve.fastStart();
-vP_ManifoldValve.fastStart();
-vR_ManifoldValve.fastStart();
-vS_ManifoldValve.fastStart();
 vN_ManifoldValve.fastStart();
 vJ1_collectorDrainValve.fastStart ();
 vJ2_collectorDrainValve.fastStart ();
 
 IF vF_TankDrainValve.state.inOK AND vJ1_collectorDrainValve.state.outOk AND vJ2_collectorDrainValve.state.outOk AND vN_ManifoldValve.state.outOK THEN
-	distep_FB_TankEmptying:= E_TankEmptyingStep.OPEN_NOZZLES;
+	iDrainSection := 1;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_SECTION_OPEN;
+ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
+END_IF
+
+(* ################################################################### *)
+// draining manifold sections one by one: N+O, N+P, N+R, N+S, each for timDrainingBySection
+(* ################################################# *)
+E_TankEmptyingStep.DRAIN_SECTION_OPEN:
+CASE iDrainSection OF
+	1: vO_ManifoldValve.fastStart();
+	2: vP_ManifoldValve.fastStart();
+	3: vR_ManifoldValve.fastStart();
+	4: vS_ManifoldValve.fastStart();
+END_CASE
+TON_DrainingBySection(IN:= FALSE);
+
+IF (iDrainSection = 1 AND vO_ManifoldValve.state.outOK) OR
+	(iDrainSection = 2 AND vP_ManifoldValve.state.outOK) OR
+	(iDrainSection = 3 AND vR_ManifoldValve.state.outOK) OR
+	(iDrainSection = 4 AND vS_ManifoldValve.state.outOK) THEN
+	distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_SECTION;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
 END_IF
 
 (* ################################################# *)
+E_TankEmptyingStep.DRAIN_SECTION:
+TON_DrainingBySection(IN:= CIP_input.CIP_Purge_ready, PT:= timDrainingBySection);
+IF TON_DrainingBySection.Q THEN
+	TON_DrainingBySection(IN:= FALSE);
+	distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_SECTION_CLOSE;
+ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
+END_IF
+
+(* ################################################# *)
+E_TankEmptyingStep.DRAIN_SECTION_CLOSE:
+CASE iDrainSection OF
+	1: vO_ManifoldValve.fastStop();
+	2: vP_ManifoldValve.fastStop();
+	3: vR_ManifoldValve.fastStop();
+	4: vS_ManifoldValve.fastStop();
+END_CASE
+
+IF (iDrainSection = 1 AND vO_ManifoldValve.state.inOK) OR
+	(iDrainSection = 2 AND vP_ManifoldValve.state.inOK) OR
+	(iDrainSection = 3 AND vR_ManifoldValve.state.inOK) OR
+	(iDrainSection = 4 AND vS_ManifoldValve.state.inOK) THEN
+	iDrainSection := iDrainSection + 1;
+	IF iDrainSection > 4 THEN
+		iDrainSection := 1;
+		iDrainNozzle := 1;
+		distep_FB_TankEmptying:= E_TankEmptyingStep.OPEN_NOZZLES;
+	ELSE
+		distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_SECTION_OPEN;
+	END_IF
+ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
+END_IF
+
+(* ################################################################### *)
+// draining by nozzles one by one, each for timDrainingByNozzle
+(* ################################################# *)
 E_TankEmptyingStep.OPEN_NOZZLES:
 FOR idx:= 1 TO iNrNozzlesInMachine DO
-	nozzles[idx].open:= TRUE;
-	nozzles[idx].close:= FALSE;	
+	nozzles[idx].open:= (idx = iDrainNozzle);
+	nozzles[idx].close:= (idx <> iDrainNozzle);
 END_FOR
-xAllNozzleOpen:= nozzles[1].opened AND nozzles[2].opened AND nozzles[3].opened AND nozzles[4].opened AND
-					nozzles[5].opened AND nozzles[6].opened AND nozzles[7].opened AND nozzles[8].opened AND
-				nozzles[9].opened AND nozzles[10].opened AND nozzles[11].opened AND nozzles[12].opened AND
-					nozzles[13].opened AND nozzles[14].opened AND nozzles[15].opened AND nozzles[16].opened AND
-				nozzles[17].opened AND nozzles[18].opened AND nozzles[19].opened AND nozzles[20].opened AND
-					nozzles[21].opened AND nozzles[22].opened AND nozzles[23].opened AND nozzles[24].opened AND
-				nozzles[25].opened AND nozzles[26].opened AND nozzles[27].opened AND nozzles[28].opened AND
-					nozzles[29].opened AND nozzles[30].opened AND nozzles[31].opened AND nozzles[32].opened;
-IF xAllNozzleOpen THEN
+TON_DrainingByNozzle(IN:= FALSE);
+
+IF nozzles[iDrainNozzle].opened THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_BY_NOZZLES;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
@@ -207,21 +256,34 @@ END_IF
 				
 (* ################################################# *)
 E_TankEmptyingStep.DRAIN_BY_NOZZLES:
-IF CIP_input.CIP_Purge_ready THEN
-	FOR idx:= 1 TO iNrNozzlesInMachine DO
-		nozzles[idx].open:= TRUE;
-		nozzles[idx].close:= FALSE;	
-	END_FOR
-ELSE
-	FOR idx:= 1 TO iNrNozzlesInMachine DO
-		nozzles[idx].open:= FALSE;
-		nozzles[idx].close:= TRUE;	
-	END_FOR
-END_IF
+// current nozzle open only while CIP is ready for purge, time counts only then
+nozzles[iDrainNozzle].open:= CIP_input.CIP_Purge_ready;
+nozzles[iDrainNozzle].close:= NOT CIP_input.CIP_Purge_ready;
 
 TON_DrainingByNozzle(IN:= CIP_input.CIP_Purge_ready, PT:= timDrainingByNozzle);
 IF TON_DrainingByNozzle.Q THEN
-	distep_FB_TankEmptying:= E_TankEmptyingStep.PASS_340;
+	TON_DrainingByNozzle(IN:= FALSE);
+	TON_NozzleCloseDelay(IN:= FALSE);
+	distep_FB_TankEmptying:= E_TankEmptyingStep.NOZZLE_CLOSE;
+ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
+END_IF
+
+(* ################################################# *)
+E_TankEmptyingStep.NOZZLE_CLOSE:
+nozzles[iDrainNozzle].open:= FALSE;
+nozzles[iDrainNozzle].close:= TRUE;
+
+TON_NozzleCloseDelay(IN:= TRUE, PT:= T#500MS);
+IF TON_NozzleCloseDelay.Q THEN
+	TON_NozzleCloseDelay(IN:= FALSE);
+	iDrainNozzle := iDrainNozzle + 1;
+	IF iDrainNozzle > iNrNozzlesInMachine THEN
+		iDrainNozzle := 1;
+		distep_FB_TankEmptying:= E_TankEmptyingStep.PASS_340;
+	ELSE
+		distep_FB_TankEmptying:= E_TankEmptyingStep.OPEN_NOZZLES;
+	END_IF
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
 END_IF

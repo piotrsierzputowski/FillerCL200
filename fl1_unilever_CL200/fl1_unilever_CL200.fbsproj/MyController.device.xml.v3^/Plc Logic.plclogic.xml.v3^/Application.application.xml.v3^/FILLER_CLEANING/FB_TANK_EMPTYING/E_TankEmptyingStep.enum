@@ -29,9 +29,13 @@ TYPE E_TankEmptyingStep :
 	EMPTY_TIMER_RESET_2     := 220,   // reset emptying timer
 	EMPTY_TANK              := 230,   // wait for empty tank
 	NOZZLE_TIMER_RESET      := 300,   // reset nozzle draining timer
-	OPEN_MANIFOLD_VALVES    := 310,   // close F, open manifold valves
-	OPEN_NOZZLES            := 320,   // open all nozzles
-	DRAIN_BY_NOZZLES        := 330,   // drain through nozzles
+	OPEN_MANIFOLD_VALVES    := 310,   // close F, open N, J1, J2
+	DRAIN_SECTION_OPEN      := 312,   // open manifold section valve (O, P, R, S)
+	DRAIN_SECTION           := 314,   // drain through N + section for timDrainingBySection
+	DRAIN_SECTION_CLOSE     := 316,   // close section valve, next section or nozzles
+	OPEN_NOZZLES            := 320,   // open one nozzle (iDrainNozzle), others closed
+	DRAIN_BY_NOZZLES        := 330,   // drain through the nozzle for timDrainingByNozzle
+	NOZZLE_CLOSE            := 335,   // close the nozzle (0.5 s), next nozzle or end
 	PASS_340                := 340,   // pass-through
 	STOP_PRESSURE           := 500,   // stop and release pressure
 	WAIT_PRESSURE_RELEASED  := 510,   // wait for tank pressure < 10

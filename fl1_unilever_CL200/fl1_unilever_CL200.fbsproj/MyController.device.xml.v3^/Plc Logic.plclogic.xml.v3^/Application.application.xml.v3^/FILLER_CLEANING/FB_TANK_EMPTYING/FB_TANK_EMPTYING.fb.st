@@ -58,15 +58,19 @@ VAR
 	
 	TON_DrainingByNozzle	: TON;
 	TON_DrainingByDrain		: TON;
+	TON_DrainingBySection	: TON;
+	TON_NozzleCloseDelay	: TON;
 	
-	timDrainingByNozzle		: TIME;
+	timDrainingByNozzle		: TIME;		// per nozzle (nozzles drained one by one)
 	timDrainingByDrain		: TIME;
+	timDrainingBySection	: TIME;		// per manifold section N+O, N+P, N+R, N+S
 	
 	timTankEmptying		: TIME;
 	timAfterEmptying	: TIME;
 
 	idx						: INT;
-	xAllNozzleOpen			: BOOL;
+	iDrainSection			: INT;		// manifold section in draining: 1 = O, 2 = P, 3 = R, 4 = S
+	iDrainNozzle			: INT;		// nozzle in draining
 	
 	TON_WaitForPressurInManifoldOff		: TON;
 	
@@ -76,6 +80,7 @@ __IMPLEMENTATION__
 (* ################################################################################################################################ *)
 timDrainingByNozzle	:= REAL_TO_TIME(param.timeDrainingByNozzle * 1000);
 timDrainingByDrain	:= REAL_TO_TIME(param.timeDrainingByDrain * 1000);
+timDrainingBySection	:= REAL_TO_TIME(param.timeDrainingBySection * 1000);
 timTankEmptying	:= REAL_TO_TIME(param.timeTankEmptying * 1000);
 timAfterEmptying	:= REAL_TO_TIME(param.timeAfterEmptying * 1000);
 
