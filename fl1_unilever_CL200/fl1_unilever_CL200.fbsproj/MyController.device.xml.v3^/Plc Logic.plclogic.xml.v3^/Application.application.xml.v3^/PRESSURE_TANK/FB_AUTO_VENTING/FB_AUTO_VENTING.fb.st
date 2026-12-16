@@ -88,6 +88,7 @@ VAR
 	FlowOldValue			: ARRAY [1..MAX_NR_NOZZLES] OF DWORD;
 	TON_NoFlow				: TON;
 	TON_RstHSC				: TON;
+	TON_DrainFirstPhase		: TON;	// max. time of DRAIN_FIRST_PHASE (20 s), then go on to WAIT_PRESSURE_LEVEL
 END_VAR
 
 __IMPLEMENTATION__
@@ -196,6 +197,7 @@ distep_FB_AutoVenting:= E_VentingStep.DRAIN_FIRST_PHASE_START;
 E_VentingStep.DRAIN_FIRST_PHASE_START:
 IF tankVolume.state.tankActlevel > 3.0 THEN
 	vF_TankDrainValve.fastStart();
+	TON_DrainFirstPhase(IN:= FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.DRAIN_FIRST_PHASE;	
 ELSIF (NOT xStartVenting) THEN
 	distep_FB_AutoVenting:= E_VentingStep.END;	
@@ -209,12 +211,17 @@ IF NOT vF_TankDrainValve.state.out THEN
 	vF_TankDrainValve.fastStart();
 END_IF
 
-IF tankVolume.state.tankActlevel < 1.0 THEN
+TON_DrainFirstPhase(IN:= TRUE, PT:= T#20S);
+
+IF (tankVolume.state.tankActlevel < 1.0) OR TON_DrainFirstPhase.Q THEN	// level reached or step takes longer than 20 s
 	vF_TankDrainValve.fastStop();
+	TON_DrainFirstPhase(IN:= FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.WAIT_PRESSURE_LEVEL;	
 ELSIF (NOT xStartVenting) THEN
+	TON_DrainFirstPhase(IN:= FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.END;	
 ELSIF xAlarm THEN
+	TON_DrainFirstPhase(IN:= FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.END;
 END_IF
 
