@@ -65,3 +65,8 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
   - `E_TankEmptyingStep.COLLECTOR_RELEASE` = 1005;
   - `E_AutoCleaningStep.ERROR_COLLECTOR_RELEASE` = 5010.
 - Czas odciążania kolektora (10 s) jest stały. Jeśli ma być ustawiany z HMI, trzeba dodać rejestr.
+
+## FIL-50c: komunikacja ze stacją CIP (16.12.2026)
+
+- `CIP_CommOk` (GV_CIP_Signals) mówi, czy jest komunikacja ze stacją CIP. Na razie nie ma go na HMI.
+- Do rozważenia: komunikat lub ostrzeżenie „Brak komunikacji ze stacją CIP” (razem z FIL-52 WARN) i lampka stanu na ekranie mycia.

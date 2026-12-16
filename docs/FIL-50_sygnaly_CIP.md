@@ -183,3 +183,28 @@ Do tej pory stop albo alarm od razu zamykał wszystkie zawory i zwalniał uszcze
 | `worker_autoCleaning` ERROR | Jeśli uszczelnienie jest załączone i emergency jest OK, przechodzi do nowego kroku `ERROR_COLLECTOR_RELEASE` (5010): dysze zamknięte, J1/J2 otwarte 10 s, potem zwolnienie uszczelnienia i zamknięcie J. W przeciwnym razie wszystko jest wyłączane od razu. |
 
 Czas 10 s jest stały w kodzie. Na razie nie ma dla niego parametru HMI.
+
+## 10. FIL-50c: start, master/slave, utrata komunikacji (16.12.2026)
+
+**Decyzje:**
+
+1. **Brak etapu CIP:** CIP przerwał albo skończył się czas etapu bez `CIP_End`. Filler zostaje w `SELECT_STAGE`. Operator decyduje: wciska Stop na HMI albo czeka na wznowienie na stacji CIP. Nie ma timeoutu.
+2. **Utrata komunikacji:** wszystkie sygnały od stacji CIP są zerowane. O stanie komunikacji decyduje `Heartbeat` z tabeli sygnałów.
+3. **Start mycia:** tylko z HMI.
+4. **Master/slave:** chodzi o filler i stację CIP.
+   - W SIMULATION filler jest sam sobie masterem: symulator CIP odpowiada na `ReadyForCIP`.
+   - Przy integracji ze stacją CIP filler jest slave: etapy i czasy przychodzą ze stacji.
+
+**Zmiany w kodzie:**
+
+| Miejsce | Zmiana |
+|---|---|
+| `MACHINE_MES/PROCESS/worker_CIP_Comm` (nowy, POU_Medium, po źródle sygnałów CIP) | **Filler → CIP:** `FillerProcessCom.Status.Heartbeat` zmienia stan co 1 s. **CIP → filler:** `FillerProcessCom.Command.Heartbeat` musi się zmienić co najmniej co `timHeartbeatTimeout` (5 s), inaczej `CIP_CommOk = FALSE`. Wtedy co cykl są zerowane `FillerProcessCom.Command`, `CIP_Inputs` i `CIP_DrainValveOpen`. |
+| `GV_CIP_Signals` | Nowa zmienna `CIP_CommOk`. |
+| `worker_MES_Sim` / `ProcessComSimulation_Signals` | Symuluje Heartbeat stacji CIP (zmiana stanu co 1 s). Zmienna testowa `xSimHeartbeatLost := TRUE` zatrzymuje heartbeat, czyli symuluje odłączenie komunikacji. Stan symulatora jest w zmiennych lokalnych i co cykl przepisywany do `Command` / `CIP_Inputs`, więc po powrocie komunikacji sygnały same wracają. |
+| Integracja z fabryką | Worker mapujący sygnały stacji CIP ma być wywołany w POU_Medium **przed** `worker_CIP_Comm` i przepisywać sygnały co cykl. |
+
+**Zachowanie przy utracie komunikacji w trakcie mycia:**
+- `CIPInProgress = 0`, więc kończy się bieżący etap fillera i sekwencja wraca do `SELECT_STAGE`. Tam czeka.
+- `CIP_ready` (`ReadyForCIP`) zostaje ustawiony.
+- Po powrocie heartbeatu mycie toczy się dalej według czasu podanego przez stację.
