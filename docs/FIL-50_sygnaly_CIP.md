@@ -144,3 +144,17 @@ To rozstrzyga K1 z `FIL-50_sekwencje_mycia.md`: kolejność ustala PLC, a stacja
 - Po sekcji S sekwencja przechodzi do istniejącego CLOSE_MANIFOLD_VALVES (230): otwiera J1/J2, potem mycie dysz. N zostaje otwarty, jak wcześniej.
 - `maintainTankLevel()` działa we wszystkich krokach kolektora.
 - `StageEnd` w krokach kolektora → STAGE_END_OPEN_INLET_DRAIN.
+
+## 8. Opróżnianie: sekcje kolektora i dysze pojedynczo (16.12.2026)
+
+Zmiany w `FB_TANK_EMPTYING` (`workEmptying`), po opróżnieniu zbiornika przez F:
+
+- **OPEN_MANIFOLD_VALVES (310):** zamyka F, otwiera N, J1 i J2. Zaworów O–S już nie otwiera.
+- **Sekcje kolektora (312–316), po kolei N+O, N+P, N+R, N+S:** otwarcie zaworu sekcji, opróżnianie przez `timDrainingBySection`, zamknięcie.
+  - Czas pochodzi z `wMB_TankClean_EmptyingSectionTime` (%MW3111, [s], 0 = 5 s).
+  - Czas liczy się tylko przy `CIP_Purge_ready`.
+- **Dysze (320–335):** otwarta jest tylko jedna dysza, od 1 do `iNrNozzlesInMachine`.
+  - Każda opróżnia przez `timDrainingByNozzle`; to `wMB_TankClean_EmptyingNozzleTime`, teraz liczony **na dyszę**.
+  - Dysza jest otwarta tylko przy `CIP_Purge_ready`.
+  - Po zamknięciu dyszy jest 0,5 s przerwy przed następną.
+- **Usunięte:** sprawdzanie `xAllNozzleOpen` na sztywno dla 32 dysz.

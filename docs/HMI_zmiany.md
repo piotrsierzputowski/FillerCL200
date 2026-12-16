@@ -23,6 +23,7 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 | FIL-06 | `wMB_NozzleDosingTriggerPos` | %MW128 | `[FL1]400129` / `[FL2]400129` | w config (niezacommitowane) | `*.MECH.NOZZLE.POS.DOSING.START.LOWERING`, „Filling pipes position to start dosing (during lowering)”, 0 = wył. |
 | FIL-08 | `wMB_NozzleReleaseCarrierPos` | %MW130 | `[FL1]400131` / `[FL2]400131` | w config (niezacommitowane) | `*.MECH.NOZZLE.POS.RELEASE.CARRIER`, „Filling pipes position to release the carrier (going up)”, 0 = wył. |
 | FIL-50 | `wMB_AutoClean_DrainTime` | %MW3110 | `[PTANK1]400111` / `[PTANK2]400111` | **do zrobienia** | Czas drenu po `CIP_End` [s], 0 = 30 s (szczegóły pod tabelą). |
+| FIL-50 | `wMB_TankClean_EmptyingSectionTime` | %MW3111 | `[PTANK1]400112` / `[PTANK2]400112` | **do zrobienia** | Opróżnianie: czas jednej sekcji kolektora (N+O, N+P, N+R, N+S) [s], 0 = 5 s. Propozycja: `Id="FL1.MECH.PARAM.AUTO.CLEAN.TANK.EMPTYING.SECTION.TIME"`, „Time of emptying one manifold section”, 0–600 s, ValueDef 5, menu obok „Time of emptying the tank by nozzles”. |
 | FIL-50 | `rCipSplitBypass`, `rCipSplitTank` (VAR w `worker_autoCleaning`) | – | – | czeka | Podział czasu etapu CIP: przyłącze 30 %, zbiornik 30 %, dysze reszta. Na razie stałe w PLC; do HMI potrzebne dwa nowe rejestry. |
 
 **Propozycja wpisu dla `wMB_AutoClean_DrainTime`** (menu „Automatic cleaning procedure”):
@@ -40,6 +41,7 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 | FIL-50 | Usunięte kroki autoCleaning 500–505 (WAIT_TIME_END, COMM_DELAY, CHECK_TIME_REMAINING, CHECK_PROCESS_STATE) | `machine.state.autocleaning_step` nie przyjmie już tych wartości. W `config/` nie znaleziono tekstów kroków, więc nic do zmiany. |
 | FIL-50 | Etapy mycia liczone przez filler z czasu etapu CIP | Brak zmian w menu. |
 | FIL-50 | Oil flush zostaje, ale nieobsługiwany (opcja) | Menu oil flush jest nieaktywne; bez zmian. |
+| FIL-50 | Opróżnianie przez dysze: dysze pojedynczo zamiast wszystkich naraz | `wMB_TankClean_EmptyingNozzleTime` (%MW3144, `[PTANK1]400145` / `[PTANK2]400145`, „Time of emptying the tank by nozzles”, domyślnie 30 s) to teraz czas **jednej** dyszy. Przy 32 dyszach całość trwa 32 × ten czas, więc trzeba zmniejszyć wartość i zmienić nazwę, np. „Time of emptying by one nozzle”. |
 | FIL-50 | Mycie kolektora (N + O, P, R, S) przeniesione z connectionCleaning do nozzlesCleaning | `wMB_ManifoldCleaningTime` (%MW475, `[FL1]400476` / `[FL2]400476`, „Time of manifold cleaning”, menu mycia dysz) działa teraz jako czas mycia **jednej** sekcji, sekcje myte raz po kolei. Wcześniej ten parametr nie miał wpływu, bo kroki były martwe. Do rozważenia nowa nazwa w HMI, np. „Time of manifold section cleaning (N+O, N+P, N+R, N+S)”. |
 
 ## 3. Alarmy i ostrzeżenia
