@@ -30,7 +30,6 @@ FillerProcessCom.Status.FillerReadyForProduct:= machine.tankVolume.state.outProd
 
 FillerProcessCom.Status.EStopActive:=machine.safetyStatus.fillerRDY;
 
-xMBParam_TestCyclesOnlyVenting:=wMBPar_Venting.3;
 CIP_DrainValveOpen := TRUE;
 (* ########################################################################### *)
 
