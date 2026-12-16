@@ -21,6 +21,8 @@ STRUCT
 	accDown			: REAL;
 	dccDown			: REAL;
 	jerk			: REAL;
+	jerkUp			: REAL;		// FIL-10: jerk for moves up (target < position); 0 = use jerk
+	jerkDown		: REAL;		// FIL-10: jerk for moves down; 0 = use jerk
 	maxTimeMove		: REAL;
 	maxTorque		: REAL;
 	

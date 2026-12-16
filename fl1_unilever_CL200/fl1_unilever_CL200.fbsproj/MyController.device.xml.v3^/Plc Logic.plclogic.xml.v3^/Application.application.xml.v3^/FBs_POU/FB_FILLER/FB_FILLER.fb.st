@@ -668,10 +668,10 @@ END_IF
 
 (* ################################################# *)
 E_FillerStep.NOZZLES_WAIT_WAIT_POS:
+// FIL-10: wait here until N1 is at Wait. Before, while running it went back to NOZZLES_UP_DELAY_AFTER_DOSING and
+// called startMove again, which cleared state.runing during the move (and restarted it if the move had just ended).
 IF movePos_Nozzle.state.done THEN
 	distep_FB_Filler:= E_FillerStep.CENTR_OPEN;
-ELSIF movePos_Nozzle.state.runing THEN
-	distep_FB_Filler:= E_FillerStep.NOZZLES_UP_DELAY_AFTER_DOSING;	
 ELSIF movePos_Nozzle.state.error THEN
 	movePos_Nozzle.drive.init ();
 	state.err_AxisNozzle:= TRUE;

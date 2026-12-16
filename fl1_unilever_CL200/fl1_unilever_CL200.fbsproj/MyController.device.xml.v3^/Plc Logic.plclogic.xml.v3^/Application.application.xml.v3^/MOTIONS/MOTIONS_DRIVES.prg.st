@@ -35,11 +35,14 @@ END_IF
 (* ############################################################################################################################### *)
 (* ############################################################################################################################### *)
 machine.MovePos_Nozzle.param.enable			:= machine.config.axisN1En;
-machine.MovePos_Nozzle.param.accDown		:= rACC_Down_Nozzle;
-machine.MovePos_Nozzle.param.dccDown		:= rDCC_Down_Nozzle;
-machine.MovePos_Nozzle.param.accUp			:= rACC_Up_Nozzle;
-machine.MovePos_Nozzle.param.dccUp			:= rDCC_Up_Nozzle;
-machine.MovePos_Nozzle.param.jerk			:= rACC_Down_Nozzle * 5;
+// FIL-10: HMI accelerations clamped to the N1 limits, jerk per direction from the larger of acc/dcc (no HMI parameter)
+machine.MovePos_Nozzle.param.accDown		:= LIMIT (N1_ACC_MIN, rACC_Down_Nozzle, N1_ACC_MAX);
+machine.MovePos_Nozzle.param.dccDown		:= LIMIT (N1_ACC_MIN, rDCC_Down_Nozzle, N1_ACC_MAX);
+machine.MovePos_Nozzle.param.accUp			:= LIMIT (N1_ACC_MIN, rACC_Up_Nozzle, N1_ACC_MAX);
+machine.MovePos_Nozzle.param.dccUp			:= LIMIT (N1_ACC_MIN, rDCC_Up_Nozzle, N1_ACC_MAX);
+machine.MovePos_Nozzle.param.jerkDown		:= MIN (MAX (machine.MovePos_Nozzle.param.accDown, machine.MovePos_Nozzle.param.dccDown) * N1_JERK_FACTOR, N1_JERK_MAX);
+machine.MovePos_Nozzle.param.jerkUp			:= MIN (MAX (machine.MovePos_Nozzle.param.accUp, machine.MovePos_Nozzle.param.dccUp) * N1_JERK_FACTOR, N1_JERK_MAX);
+machine.MovePos_Nozzle.param.jerk			:= machine.MovePos_Nozzle.param.jerkDown;
 machine.MovePos_Nozzle.param.maxTimeMove	:= 30.0;
 
 machine.MovePos_Nozzle.drive (
