@@ -158,3 +158,28 @@ Zmiany w `FB_TANK_EMPTYING` (`workEmptying`), po opróżnieniu zbiornika przez F
   - Dysza jest otwarta tylko przy `CIP_Purge_ready`.
   - Po zamknięciu dyszy jest 0,5 s przerwy przed następną.
 - **Usunięte:** sprawdzanie `xAllNozzleOpen` na sztywno dla 32 dysz.
+
+## 9. FIL-50b: zatrzymanie bez rozlewania (16.12.2026)
+
+Kolektor myjący dysz to odcinek między zaworami J a wylewkami, uszczelniany przez `sealingCleanValve`. Ciecz płynie przez niego tylko w Emptying i Nozzle Cleaning.
+
+Do tej pory stop albo alarm od razu zamykał wszystkie zawory i zwalniał uszczelnienie. Kolektor zostawał pod ciśnieniem, więc ciecz się rozlewała.
+
+**Nowe zachowanie przy stopie lub alarmie, gdy emergency jest OK:**
+
+1. Wszystkie zawory się zamykają, oprócz J1/J2. Dysze też się zamykają.
+2. J1 i J2 zostają otwarte jeszcze przez **10 s**, aż z kolektora zejdzie ciśnienie.
+3. Dopiero potem zamykają się J1/J2 i zwalnia się uszczelnienie.
+
+**Brak emergency (`machine.state.emergencyDelayed = FALSE`)** zatrzymuje wszystko od razu, także w trakcie tych 10 s.
+
+| Miejsce | Zmiana |
+|---|---|
+| `FB_CLEAN_NOZZLES` | ERROR (tu trafia stop i alarm) nie zamyka J1/J2. Jeśli J był otwarty i emergency jest OK, przechodzi do nowego kroku `COLLECTOR_RELEASE` (1005): dysze zamknięte, J1/J2 otwarte 10 s, potem `END_CLOSE_VALVES`. |
+| `FB_TANK_EMPTYING` | `END_STOP_VALVES` nie zamyka J1/J2 od razu. Przy stopie lub alarmie z otwartym J i emergency OK przechodzi do `COLLECTOR_RELEASE` (1005); zwykłe zakończenie i timeout zamykają J od razu. |
+| Oba FB | Nowe wejście `xEmergencyOk` (podłączone w WORK_TANK_DRIVES do `machine.state.emergencyDelayed`). Nowe pole `state.collectorRelease` = trwa odciążanie. |
+| `worker_nozzles_cleaning`, `worker_tank_emptying` (uruchamiane z HMI) | Krok END zwalnia uszczelnienie dopiero, gdy FB skończy odciążanie (`state.collectorRelease = FALSE`). Czeka co najmniej 0,5 s, maksymalnie 20 s. Bez emergency zwalnia od razu. |
+| `worker_autoCleaning` STOP | STOP nie zamyka już J1/J2. `STOP_WAIT_PRESSURE` trwa 10 s zamiast 5 s i czeka, aż FB skończą odciążanie. `STOP_SEALING_VALVE` zwalnia uszczelnienie i zamyka J1/J2. |
+| `worker_autoCleaning` ERROR | Jeśli uszczelnienie jest załączone i emergency jest OK, przechodzi do nowego kroku `ERROR_COLLECTOR_RELEASE` (5010): dysze zamknięte, J1/J2 otwarte 10 s, potem zwolnienie uszczelnienia i zamknięcie J. W przeciwnym razie wszystko jest wyłączane od razu. |
+
+Czas 10 s jest stały w kodzie. Na razie nie ma dla niego parametru HMI.

@@ -57,3 +57,11 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 | FIL-47a K1 | Korekty dysz: w recepturze czy globalnie na filler. Zmienia `def.sqlite` i `menu.xml`. |
 | FIL-47a K7 | Kolizja adresu `PARAM.NOZZLES.NUMBER.BEFORE.CPU` i `PARAM.1ST.CYCLE.DOSE.DEFF` (obie na `[DOS]400155`). |
 | FIL-47a | Parametry klasy „usunąć” / „stała”: wpisy menu i kolumny `def.sqlite` do usunięcia po akceptacji. |
+
+## FIL-50b: zatrzymanie mycia bez rozlewania (16.12.2026)
+
+- Nowe kroki do opisów kroków na HMI, jeśli HMI je wyświetla:
+  - `E_NozzlesCleaningStep.COLLECTOR_RELEASE` = 1005;
+  - `E_TankEmptyingStep.COLLECTOR_RELEASE` = 1005;
+  - `E_AutoCleaningStep.ERROR_COLLECTOR_RELEASE` = 5010.
+- Czas odciążania kolektora (10 s) jest stały. Jeśli ma być ustawiany z HMI, trzeba dodać rejestr.
