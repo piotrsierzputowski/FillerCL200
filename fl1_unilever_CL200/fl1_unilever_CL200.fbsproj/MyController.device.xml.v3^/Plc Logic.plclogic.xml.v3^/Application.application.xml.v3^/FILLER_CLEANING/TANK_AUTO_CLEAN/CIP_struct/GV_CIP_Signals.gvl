@@ -15,6 +15,7 @@ VAR_GLOBAL
 	CIP_Inputs		: CIP_In;
 	CIP_Outputs		: CIP_Out;
 	CIP_DrainValveOpen	: BOOL;
+	CIP_CommOk		: BOOL;		// FIL-50c: heartbeat of the CIP station OK (worker_CIP_Comm); FALSE = all CIP signals zeroed
 	
 	CIP_BypassCleaning_stage	: BOOL;
 	CIP_TankCleaning_stage	: BOOL;
