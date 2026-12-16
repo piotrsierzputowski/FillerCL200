@@ -41,6 +41,7 @@ wMB_MinTimeWork_AirpressureFeedingBuffertank_M		AT %MW3107 : WORD; 		(* [s] *)
 wMB_TimeON_AirpressureFeedingBuffertank_S			AT %MW3108 : WORD; 		(* [s] *)
 wMB_TimeOFF_AirpressureFeedingBuffertank_S			AT %MW3109 : WORD; 		(* [s] *)
 wMB_AutoClean_DrainTime						AT %MW3110 : WORD; 		(* [s] auto cleaning: drain time after CIP_End, 0 = 30 s *)
+wMB_TankClean_EmptyingSectionTime			AT %MW3111 : WORD; 		(* [s] tank emptying: drain time of one manifold section N+O/P/R/S, 0 = 5 s *)
 
 timMaxTimeWork_AirpressureFeedingWaterpump		: TIME;
 timMaxTimeWork_AirpressureFeedingBuffertank		: TIME;
