@@ -80,7 +80,6 @@ VAR
 	
 	xNozzlesPreDown						: BOOL;			// FIL-05: N1 pre-move started while the centring device closes
 	xDosingStartedEarly					: BOOL;			// FIL-06: dosing started during lowering at NozzlesPos_DosingTrigger
-	xCloseManifoldAfterDone				: BOOL;			// FIL-07: close the manifold valve only after the dose correction
 	xCentrOpenedEarly					: BOOL;			// FIL-08: centring opened at NozzlesPos_ReleaseCarrier
 	xReleasedEarly						: BOOL;			// FIL-08: carrier released (state.done) before N1 reached Wait
 END_VAR
@@ -251,7 +250,6 @@ E_FillerStep.CENTR_DOWN_INIT:
 // centring devices down 
 xNozzlesPreDown:= FALSE;
 xDosingStartedEarly:= FALSE;
-xCloseManifoldAfterDone:= FALSE;
 xCentrOpenedEarly:= FALSE;
 xReleasedEarly:= FALSE;
 TON_DelayCentrDown (IN:= FALSE, PT:= , Q=> , ET=> );
@@ -617,12 +615,7 @@ E_FillerStep.DOSING_END_NOZZLES_STOPPED:
 IF (NOT param.centrDelayOFF) THEN
 	center.fastStop ();
 END_IF
-IF dosingModule.state.done THEN
-	vN_ManifoldValve.fastStop();
-ELSE
-	// FIL-07: dose correction still measuring - close the manifold valve in WAIT_DOSING_DONE, as before only after the correction
-	xCloseManifoldAfterDone:= TRUE;
-END_IF
+// manifold valve N stays open during production; it is closed only in STOP (and on leak / safety / manual / cleaning)
 movePos_Nozzle.drive.init ();
 movePos_Nozzle.param.target:= param.NozzlesPos_Wait;
 movePos_Nozzle.param.speed:=  param.NozzlesUpSpeedAfterCycle;
@@ -749,10 +742,6 @@ E_FillerStep.WAIT_DOSING_DONE:
 // FIL-07: the nozzles went up as soon as all valves closed; wait for the dose correction to finish
 // before the cycle is done (MC12 gets product OK from the final dose).
 IF dosingModule.state.done THEN
-	IF xCloseManifoldAfterDone THEN
-		vN_ManifoldValve.fastStop();
-		xCloseManifoldAfterDone:= FALSE;
-	END_IF
 	distep_FB_Filler:= E_FillerStep.RELEASE_TRAY;
 ELSIF dosingModule.state.error THEN
 	state.err_DosingCycle:= TRUE;
@@ -824,7 +813,6 @@ E_FillerStep.STOP:
 state.nozzleOnDownPos	:= FALSE;
 xNozzlesPreDown:= FALSE;
 xDosingStartedEarly:= FALSE;
-xCloseManifoldAfterDone:= FALSE;
 xCentrOpenedEarly:= FALSE;
 xReleasedEarly:= FALSE;
 lowlevelIgnore:= FALSE;
