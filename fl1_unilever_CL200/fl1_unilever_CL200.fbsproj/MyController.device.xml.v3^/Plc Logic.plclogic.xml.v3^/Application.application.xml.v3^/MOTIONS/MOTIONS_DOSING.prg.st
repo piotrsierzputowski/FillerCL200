@@ -142,6 +142,10 @@ ELSIF xMBRun_FirstCycle_Skip THEN
 	machine.state.pushMoveBackDisable:= FALSE;
 	xMB_FirstCycle:= FALSE;
 	machine.center.fastStop ();
+	FOR ix:=1 TO MAX_NR_NOZZLES DO
+		machine.state.fillerToMC_SDI_Out.ProductOk[ix]:=EN_ProductOk.NOT_OK;
+		fl_ProductOk[ix]:=FALSE;
+	END_FOR
 	distep_WorkDosing:= E_DosingSeqStep.SET_PACKAGE_DATA;
 ELSIF ((NOT machine.state.active) AND (NOT machine.state.transparentMode) AND (NOT machine.state.paxChangingMode)) OR machine.state.stoping OR machine.state.globalAlarm THEN
 	machine.state.startDosing:= FALSE;
