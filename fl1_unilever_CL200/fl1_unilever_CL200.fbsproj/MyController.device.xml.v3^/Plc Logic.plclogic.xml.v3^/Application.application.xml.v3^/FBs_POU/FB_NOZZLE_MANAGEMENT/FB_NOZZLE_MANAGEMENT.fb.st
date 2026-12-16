@@ -246,10 +246,10 @@ END_IF
 
 (* ######################################################################## *)
 (* ################################################# *)
-200: // set nozzle move to cleaning pos (speed/target params swapped)
+200: // set nozzle move to cleaning pos
 MovePos_Nozzle.drive.init ();
-MovePos_Nozzle.param.speed:= param.nozzle_PosCleaning;
-MovePos_Nozzle.param.target:= param.nozzle_SpeedCleaning; 
+MovePos_Nozzle.param.speed:= param.nozzle_SpeedCleaning;	// was swapped with the target
+MovePos_Nozzle.param.target:= param.nozzle_PosCleaning; 
 distep_FB_NozzleMng:= 210;
 
 (* ################################################# *)
@@ -275,10 +275,10 @@ distep_FB_NozzleMng:= 1000;
 
 (* ######################################################################## *)
 (* ################################################# *)
-300: // set nozzle move to wait pos (speed/target params swapped)
+300: // set nozzle move to wait pos
 MovePos_Nozzle.drive.init ();
-MovePos_Nozzle.param.speed:= param.nozzle_PosWait;
-MovePos_Nozzle.param.target:= param.nozzle_SpeedWait; 
+MovePos_Nozzle.param.speed:= param.nozzle_SpeedWait;		// was swapped with the target
+MovePos_Nozzle.param.target:= param.nozzle_PosWait; 
 distep_FB_NozzleMng:= 310;
 
 (* ################################################# *)
