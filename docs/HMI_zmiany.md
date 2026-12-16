@@ -1,0 +1,56 @@
+# Zmiany HMI – rejestr
+
+Jeden plik ze wszystkim, co zmieniło się w HMI albo co trzeba w nim uzupełnić po zmianach w PLC. Każda zmiana PLC, która dotyka HMI (nowy rejestr, alarm, ostrzeżenie, zmiana znaczenia lub zakresu, usunięty parametr), trafia tutaj.
+
+Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, `alarms.xml`, `comm.xml`, receptury w `def.sqlite`). Zmiany w `config/` wprowadza i commituje użytkownik.
+
+**Adresacja w `menu.xml`.** Format to `[w:[WĘZEŁ]4000xx]`, gdzie `4000xx = 400001 + numer %MW − offset węzła` (`comm.xml`, `GlobalOffset`):
+- węzeł `FL1`/`FL2`: offset 0, np. %MW115 → `[FL1]400116`;
+- węzeł `PTANK1`/`PTANK2`: offset 3000, np. %MW3110 → `[PTANK1]400111`;
+- węzeł `DOS1`/`DOS2`/`CPU`: offset 6000.
+
+**Statusy:**
+- **do zrobienia** – brak w HMI;
+- **w config (niezacommitowane)** – wpis jest w `config/`, ale niezacommitowany;
+- **gotowe** – zacommitowane w `config/`;
+- **czeka** – zależy od decyzji.
+
+## 1. Parametry (rejestry)
+
+| Zadanie | Zmienna PLC (FL1 = FL2) | %MW | Adres w `menu.xml` (FL1 / FL2) | Status HMI | Opis / propozycja wpisu |
+|---|---|---|---|---|---|
+| FIL-05 | `wMB_NozzleSafeDownPos` | %MW115 | `[FL1]400116` / `[FL2]400116` | w config (niezacommitowane) | `*.MECH.NOZZLE.POS.SAFE.BEFORE.CENTRING`, „Filling pipes safe position before centring is closed”, 0 = wył. |
+| FIL-06 | `wMB_NozzleDosingTriggerPos` | %MW128 | `[FL1]400129` / `[FL2]400129` | w config (niezacommitowane) | `*.MECH.NOZZLE.POS.DOSING.START.LOWERING`, „Filling pipes position to start dosing (during lowering)”, 0 = wył. |
+| FIL-08 | `wMB_NozzleReleaseCarrierPos` | %MW130 | `[FL1]400131` / `[FL2]400131` | w config (niezacommitowane) | `*.MECH.NOZZLE.POS.RELEASE.CARRIER`, „Filling pipes position to release the carrier (going up)”, 0 = wył. |
+| FIL-50 | `wMB_AutoClean_DrainTime` | %MW3110 | `[PTANK1]400111` / `[PTANK2]400111` | **do zrobienia** | Czas drenu po `CIP_End` [s], 0 = 30 s (szczegóły pod tabelą). |
+| FIL-50 | `rCipSplitBypass`, `rCipSplitTank` (VAR w `worker_autoCleaning`) | – | – | czeka | Podział czasu etapu CIP: przyłącze 30 %, zbiornik 30 %, dysze reszta. Na razie stałe w PLC; do HMI potrzebne dwa nowe rejestry. |
+
+**Propozycja wpisu dla `wMB_AutoClean_DrainTime`** (menu „Automatic cleaning procedure”):
+- `Id="FL1.MECH.PARAM.AUTO.CLEAN.DRAIN.AFTER.CIP.TIME"`;
+- `Name="Drain time after CIP end"`, `Unit="s"`, `Type="unsigned int"`;
+- `ValueMin="0"`, `ValueMax="600"`, `ValueDelta="1"`, `ValueDef="30"`;
+- dla FL2 analogicznie: `FL2.…` i `[PTANK2]400111`;
+- dodać tłumaczenie w `translations.xml`.
+
+## 2. Usunięte / zmienione znaczenie
+
+| Zadanie | Co | Wpływ na HMI |
+|---|---|---|
+| FIL-50 | Usunięty Flush z `worker_autoCleaning` (zostaje tylko CIP) | Brak wpisów menu. `FL_CIP_signals.1` (`RequestToFlush`) w `MB_REFRESH_Tank` jest jeszcze wysyłany; do usunięcia razem z ręcznymi workerami mycia. |
+| FIL-50 | Usunięte kroki autoCleaning 500–505 (WAIT_TIME_END, COMM_DELAY, CHECK_TIME_REMAINING, CHECK_PROCESS_STATE) | `machine.state.autocleaning_step` nie przyjmie już tych wartości. W `config/` nie znaleziono tekstów kroków, więc nic do zmiany. |
+| FIL-50 | Etapy mycia liczone przez filler z czasu etapu CIP | Brak zmian w menu. |
+| FIL-50 | Oil flush zostaje, ale nieobsługiwany (opcja) | Menu oil flush jest nieaktywne; bez zmian. |
+
+## 3. Alarmy i ostrzeżenia
+
+| Zadanie | Co | Status HMI | Uwagi |
+|---|---|---|---|
+| FIL-52 | Ostrzeżenia (Warning) w tej samej strukturze co alarmy, z bitem kasującym | czeka (zadanie „Odrzucone” tymczasowo) | W `alarms.xml` będzie `Type="WARN"`. |
+
+## 4. Czeka na decyzje (wpływ na HMI)
+
+| Zadanie | Temat |
+|---|---|
+| FIL-47a K1 | Korekty dysz: w recepturze czy globalnie na filler. Zmienia `def.sqlite` i `menu.xml`. |
+| FIL-47a K7 | Kolizja adresu `PARAM.NOZZLES.NUMBER.BEFORE.CPU` i `PARAM.1ST.CYCLE.DOSE.DEFF` (obie na `[DOS]400155`). |
+| FIL-47a | Parametry klasy „usunąć” / „stała”: wpisy menu i kolumny `def.sqlite` do usunięcia po akceptacji. |
