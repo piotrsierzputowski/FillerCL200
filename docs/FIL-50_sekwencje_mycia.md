@@ -119,7 +119,7 @@ Zasady wspólne:
 
 - **Każdy filler jest masterem własnego mycia** (własny zbiornik, dysze i zawory). Nie ma sterowania zaworami drugiego fillera.
 - **Wspólne zasoby** – stacja CIP i (jeśli dotyczy) kolektor/zawór X – mają jednego właściciela naraz: token „CIP zajęty przez FLx”, wymieniany przez NVL w obie strony (`ClnVentActive` FL1→FL2 i FL2→FL1, naprawić FL2).
-- **Slave = drugi filler**: przy mycia lub odpowietrzaniu FLx nie może wystartować mycia, odpowietrzania ani opróżniania (blokada w PREPARE, nie tylko przy starcie z HMI). Produkcja drugiego fillera jest dozwolona (decyzja K4).
+- **Slave = drugi filler**: przy myciu lub odpowietrzaniu FLx nie może wystartować mycia, odpowietrzania ani opróżniania (blokada w PREPARE, nie tylko przy starcie z HMI). Produkcja drugiego fillera jest dozwolona (decyzja K4).
 - **Utrata komunikacji FL1↔FL2** (watchdog NVL): trwające mycie kończy bieżący etap i przechodzi do STOPPING (bezpieczny stop), nowe mycie nie startuje, alarm na HMI obu fillerów.
 
 ## 4. Do decyzji
