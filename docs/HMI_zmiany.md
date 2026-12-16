@@ -40,6 +40,7 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 | FIL-50 | Usunięte kroki autoCleaning 500–505 (WAIT_TIME_END, COMM_DELAY, CHECK_TIME_REMAINING, CHECK_PROCESS_STATE) | `machine.state.autocleaning_step` nie przyjmie już tych wartości. W `config/` nie znaleziono tekstów kroków, więc nic do zmiany. |
 | FIL-50 | Etapy mycia liczone przez filler z czasu etapu CIP | Brak zmian w menu. |
 | FIL-50 | Oil flush zostaje, ale nieobsługiwany (opcja) | Menu oil flush jest nieaktywne; bez zmian. |
+| FIL-50 | Mycie kolektora (N + O, P, R, S) przeniesione z connectionCleaning do nozzlesCleaning | `wMB_ManifoldCleaningTime` (%MW475, `[FL1]400476` / `[FL2]400476`, „Time of manifold cleaning”, menu mycia dysz) działa teraz jako czas mycia **jednej** sekcji, sekcje myte raz po kolei. Wcześniej ten parametr nie miał wpływu, bo kroki były martwe. Do rozważenia nowa nazwa w HMI, np. „Time of manifold section cleaning (N+O, N+P, N+R, N+S)”. |
 
 ## 3. Alarmy i ostrzeżenia
 

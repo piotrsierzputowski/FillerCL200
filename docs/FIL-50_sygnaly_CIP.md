@@ -127,3 +127,20 @@ To rozstrzyga K1 z `FIL-50_sekwencje_mycia.md`: kolejność ustala PLC, a stacja
 - Flush w ręcznych workerach `worker_connection_cleaning`, `worker_tank_cleaning`, `worker_nozzles_cleaning` oraz w `MB_REFRESH_Tank`;
 - `rCipSplitBypass` / `rCipSplitTank` jako parametry HMI;
 - menu HMI dla `%MW3110` (Modbus 403111).
+
+## 7. Mycie kolektora przeniesione do mycia dysz (16.12.2026)
+
+**`FB_CLEAN_CONNECTION`:**
+- Po CLEAN_INLET (220) sekwencja zamyka F i przechodzi do CHECK_STAGE_END.
+- Kroki OPEN_MANIFOLD_O … CLEAN_MANIFOLD_S (230–305) zostają w kodzie, ale są pomijane.
+
+**`FB_CLEAN_NOZZLES`:**
+- OPEN_INLET_VALVE (110) nie otwiera już N.
+- Potem dla sekcji O, P, R, S po kolei:
+  1. **MANIFOLD_WAIT_LVL_MAX (150):** N zamknięty, czekanie na poziom ≥ `setTankLvlMax`.
+  2. **MANIFOLD_OPEN (160):** otwarcie N i zaworu sekcji.
+  3. **MANIFOLD_CLEAN (170):** mycie sekcji raz przez `wMB_ManifoldCleaningTime`. Gdy poziom spadnie poniżej `setTankLvlMin`, N się zamyka, czas jest wstrzymany (pamiętany w `timManifoldDone`), a sekwencja wraca do 150.
+  4. **MANIFOLD_CLOSE (180):** zamknięcie zaworu sekcji.
+- Po sekcji S sekwencja przechodzi do istniejącego CLOSE_MANIFOLD_VALVES (230): otwiera J1/J2, potem mycie dysz. N zostaje otwarty, jak wcześniej.
+- `maintainTankLevel()` działa we wszystkich krokach kolektora.
+- `StageEnd` w krokach kolektora → STAGE_END_OPEN_INLET_DRAIN.
