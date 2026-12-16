@@ -208,3 +208,18 @@ Czas 10 s jest stały w kodzie. Na razie nie ma dla niego parametru HMI.
 - `CIPInProgress = 0`, więc kończy się bieżący etap fillera i sekwencja wraca do `SELECT_STAGE`. Tam czeka.
 - `CIP_ready` (`ReadyForCIP`) zostaje ustawiony.
 - Po powrocie heartbeatu mycie toczy się dalej według czasu podanego przez stację.
+
+## 11. Przedmuch: dmuchanie przez H, I, T, D przed spustem zbiornika (16.12.2026)
+
+W `FB_BLOW_NOZZLES`, po osiągnięciu ciśnienia w zbiorniku (`WAIT_PRESSURE_OK`) i przed `TANK_BLOW_OPEN_DRAIN`, są nowe kroki:
+
+| Krok | Działanie |
+|---|---|
+| `INLET_BLOW_OPEN` (40) | Otwiera H, I, T, D. Czeka na potwierdzenie otwarcia wszystkich czterech. |
+| `INLET_BLOW` (50) | Dmuchanie przez `timInletBlow` = 30 s (stała w FB). |
+| `INLET_BLOW_CLOSE` (60) | Zamyka H, I, T, D. Po potwierdzeniu zamknięcia przechodzi do `TANK_BLOW_OPEN_DRAIN`. |
+
+- Dmuchanie odbywa się raz, przed pierwszym cyklem spustu przez F. Kolejne cykle spustu (`TANK_BLOW_NEXT_CYCLE`) go nie powtarzają.
+- **Pauza:** przy utracie `CIP_BlowReady` blok przechodzi do pauzy, jak w pozostałych krokach przedmuchu.
+- **Stop lub alarm:** blok przechodzi do `END_SET_BURKERT`, potem do `END_CLOSE_NOZZLES`. Ten krok zamyka teraz też I i T.
+- `FB_BLOW_NOZZLES` ma nowe wejścia `vI_sprayBolls` i `vT_CIPValve`. Są podłączone w WORK_TANK_DRIVES.

@@ -70,3 +70,11 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 
 - `CIP_CommOk` (GV_CIP_Signals) mówi, czy jest komunikacja ze stacją CIP. Na razie nie ma go na HMI.
 - Do rozważenia: komunikat lub ostrzeżenie „Brak komunikacji ze stacją CIP” (razem z FIL-52 WARN) i lampka stanu na ekranie mycia.
+
+## Przedmuch: dmuchanie przez H, I, T, D (16.12.2026)
+
+- Nowe kroki `E_NozzlesBlowingStep`, do opisów kroków na HMI, jeśli HMI je wyświetla:
+  - `INLET_BLOW_OPEN` = 40;
+  - `INLET_BLOW` = 50;
+  - `INLET_BLOW_CLOSE` = 60.
+- Czas 30 s (`timInletBlow`) jest stały. Jeśli ma być ustawiany z HMI, trzeba dodać rejestr.
