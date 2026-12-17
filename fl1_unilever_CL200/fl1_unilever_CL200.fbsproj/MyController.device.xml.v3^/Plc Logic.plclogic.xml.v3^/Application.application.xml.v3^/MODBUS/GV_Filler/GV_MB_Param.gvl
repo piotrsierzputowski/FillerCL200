@@ -502,10 +502,7 @@ wMB_AirPressureMax					AT %MW472 : WORD;
 
 (* ########################################################## *)
 
-wMB_AutoVentRinseOn						AT %MW481 : WORD;
-wMB_AutoVentRinseOff					AT %MW482 : WORD;
 wMB_AutoVentFinalRinse					AT %MW483 : WORD;
-wMB_AutoVentNozzleGroup					AT %MW484 : WORD;
 
 (* ########################################################## *)
 wMB_NozzleCleanGroup					AT %MW485 : WORD;
@@ -513,8 +510,6 @@ wMB_NozzleCleanTime						AT %MW486 : WORD;
 
 (* ########################################################## *)
 
-wMB_AutoVentNozlleOpen					AT %MW487 : WORD;
-//wMB_AutoVentNozlleDelay					AT %MW487 : WORD;
 wMB_AutoVentCycleRepeat					AT %MW488 : WORD;
 
 (* ########################################################## *)

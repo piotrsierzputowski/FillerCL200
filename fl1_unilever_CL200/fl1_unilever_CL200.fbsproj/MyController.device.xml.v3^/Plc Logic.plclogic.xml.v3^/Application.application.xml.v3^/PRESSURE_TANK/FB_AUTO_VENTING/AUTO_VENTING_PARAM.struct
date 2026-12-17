@@ -19,15 +19,9 @@ STRUCT
 	deltaLevel			: REAL;
 	maxTimeWork			: REAL;
 	delayStartVenting	: REAL;	
-	nozlleOpen			: REAL;
-	nozzleDelay			: REAL;
-	rinseOn				: REAL;
-	rinseOff			: REAL;
 	finalrinse			: REAL;
 	ventingDose			: DWORD;
 	cycleRepeat			: INT;
-	nozzleGroup			: WORD;
 	testCycles			: WORD;
-	ventingByDose		: BOOL;
 END_STRUCT
 END_TYPE
