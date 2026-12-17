@@ -113,7 +113,8 @@ To rozstrzyga K1 z `FIL-50_sekwencje_mycia.md`: kolejność ustala PLC, a stacja
   - `TotalCIPStageTime` [s];
   - `TimeRemainingInCIP` (odliczany);
   - `CurrentCIPStage` 2…5;
-  - po ostatnim etapie `CIP_End` i `CIP_BlowReady`.
+  - po ostatnim etapie `CIP_End`;
+  - `CIP_BlowReady` jest zawsze TRUE (zmiana z 17.12.2026, opis niżej).
 - Bez `CIP_BlowReady` `FB_BLOW_NOZZLES` stoi w WAIT_CIP_BLOW_READY.
 - Ustawienia online:
   - `tSimCipStageTime` (domyślnie 3 min);
@@ -223,3 +224,15 @@ W `FB_BLOW_NOZZLES`, po osiągnięciu ciśnienia w zbiorniku (`WAIT_PRESSURE_OK`
 - **Pauza:** przy utracie `CIP_BlowReady` blok przechodzi do pauzy, jak w pozostałych krokach przedmuchu.
 - **Stop lub alarm:** blok przechodzi do `END_SET_BURKERT`, potem do `END_CLOSE_NOZZLES`. Ten krok zamyka teraz też I i T.
 - `FB_BLOW_NOZZLES` ma nowe wejścia `vI_sprayBolls` i `vT_CIPValve`. Są podłączone w WORK_TANK_DRIVES.
+
+## 12. `CIP_BlowReady` w symulacji zawsze TRUE (17.12.2026)
+
+**Problem:** `FB_CLEAN_NOZZLES` w kroku `STAGE_END_OPEN_INLET_DRAIN` (koniec mycia dysz w każdym etapie CIP) czeka na `CIP_BlowReady`. Symulator dawał ten sygnał dopiero po ostatnim etapie CIP. Przy 2 lub więcej etapach filler stał na końcu mycia dysz w pierwszym etapie i pomijał kolejne.
+
+**Zmiana:** symulator ustawia `CIP_BlowReady := TRUE` na stałe. Skutki:
+- przedmuch (`FB_BLOW_NOZZLES`) rusza od razu po `CIP_End`;
+- pauza przedmuchu przy utracie `CIP_BlowReady` nie występuje w symulacji.
+
+**Do integracji z fabryką:** w tabeli sygnałów nie ma `CIP_BlowReady` (K2). Są dwie możliwości:
+- worker mapujący sygnały stacji ustawia go na TRUE na stałe, tak jak symulator;
+- czekanie na ten sygnał zostaje usunięte z `FB_CLEAN_NOZZLES` i `FB_BLOW_NOZZLES`.
