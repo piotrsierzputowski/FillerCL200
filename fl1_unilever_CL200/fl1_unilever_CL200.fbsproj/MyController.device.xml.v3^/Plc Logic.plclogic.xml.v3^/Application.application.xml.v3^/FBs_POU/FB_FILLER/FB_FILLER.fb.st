@@ -79,6 +79,7 @@ VAR
 	TON_CheckDisingTime					: TON;
 	
 	xNozzlesPreDown						: BOOL;			// FIL-05: N1 pre-move started while the centring device closes
+	xPreDownPending						: BOOL;			// FIL-05: pre-move wanted, waiting for the drip tray to be in
 	xDosingStartedEarly					: BOOL;			// FIL-06: dosing started during lowering at NozzlesPos_DosingTrigger
 	xCentrOpenedEarly					: BOOL;			// FIL-08: centring opened at NozzlesPos_ReleaseCarrier
 	xReleasedEarly						: BOOL;			// FIL-08: carrier released (state.done) before N1 reached Wait
@@ -135,9 +136,24 @@ THEN
 END_IF
 
 (* ################################################################################################################# *)
+// FIL-05: start the N1 pre-move as soon as the centring close command is on and the drip tray is in (steps 145..200).
+// The tray retracts at the cycle start, so it may still be moving when step 145 runs.
+IF xPreDownPending AND ((distep_FB_Filler = E_FillerStep.NOZZLES_PRE_DOWN) OR (distep_FB_Filler = E_FillerStep.CENTR_CHECK_CLOSED) OR
+	(distep_FB_Filler = E_FillerStep.CENTR_CLOSE_DEBOUNCE) OR (distep_FB_Filler = E_FillerStep.NOZZLES_DOWN_DELAY_CHECK) OR
+	(distep_FB_Filler = E_FillerStep.NOZZLES_DOWN_DELAY))
+THEN
+	IF center.state.out AND (tray.state.inOK OR trayInSensor) AND barrierSensor THEN
+		movePos_Nozzle.param.target:= MIN (param.NozzlesPos_SafeDown, param.NozzlesPos_StartDosing);
+		movePos_Nozzle.param.speed:=  param.NozzlesDownSpeed;
+		movePos_Nozzle.drive.startMove ();
+		xNozzlesPreDown:= TRUE;
+		xPreDownPending:= FALSE;
+	END_IF
+END_IF
+(* ################################################################################################################# *)
 // FIL-08: after dosing, open the centring device as soon as N1 (going up to Wait) passes NozzlesPos_ReleaseCarrier,
-// and release the carrier (state.done) once the centring command is off, tray and barrier are OK and the dose
-// correction is finished. N1 keeps moving to Wait; the drip tray still goes out only at Wait (RELEASE_TRAY).
+// and release the carrier (state.done) once the centring device is confirmed open (open sensor), tray and barrier
+// are OK and the dose correction is finished. N1 keeps moving to Wait; the drip tray still goes out only at Wait (RELEASE_TRAY).
 IF (param.NozzlesPos_ReleaseCarrier > param.NozzlesPos_Wait) AND (NOT state.noDosing) AND (NOT xReleasedEarly) AND
 	((distep_FB_Filler = E_FillerStep.DOSING_END_NOZZLES_MOVING) OR (distep_FB_Filler = E_FillerStep.DOSING_END_NOZZLES_STOPPED) OR
 	(distep_FB_Filler = E_FillerStep.NOZZLES_UP_DELAY_CHECK) OR (distep_FB_Filler = E_FillerStep.NOZZLES_MOVE_WAIT_POS) OR
@@ -150,7 +166,7 @@ THEN
 		center.fastStop ();
 		xCentrOpenedEarly:= TRUE;
 	END_IF
-	IF xCentrOpenedEarly AND (NOT center.state.out) AND (tray.state.inOK OR trayInSensor) AND barrierSensor AND dosingModule.state.done THEN
+	IF xCentrOpenedEarly AND (NOT center.state.out) AND center.state.inOK AND (tray.state.inOK OR trayInSensor) AND barrierSensor AND dosingModule.state.done THEN
 		state.done:= TRUE;
 		state.doneCycle:= TRUE;
 		xStartFiller:= FALSE;	// a start() that comes before CYCLE_DONE is kept for the next cycle
@@ -249,6 +265,7 @@ distep_FB_Filler:= E_FillerStep.CENTR_DOWN_INIT;
 E_FillerStep.CENTR_DOWN_INIT:
 // centring devices down 
 xNozzlesPreDown:= FALSE;
+xPreDownPending:= FALSE;
 xDosingStartedEarly:= FALSE;
 xCentrOpenedEarly:= FALSE;
 xReleasedEarly:= FALSE;
@@ -299,13 +316,9 @@ END_IF
 (* ################################################# *)
 E_FillerStep.NOZZLES_PRE_DOWN:
 // FIL-05: N1 goes down to NozzlesPos_SafeDown while the centring device closes (off when SafeDown <= Wait).
-// Entered only after the centring close command is active (center.state.out).
-IF (param.NozzlesPos_SafeDown > param.NozzlesPos_Wait) AND center.state.out AND (tray.state.inOK OR trayInSensor) AND barrierSensor THEN
-	movePos_Nozzle.param.target:= MIN (param.NozzlesPos_SafeDown, param.NozzlesPos_StartDosing);
-	movePos_Nozzle.param.speed:=  param.NozzlesDownSpeed;
-	movePos_Nozzle.drive.startMove ();
-	xNozzlesPreDown:= TRUE;
-END_IF
+// Entered only after the centring close command is active (center.state.out). The move itself is started above,
+// as soon as the drip tray is in (also later, in steps 160..200), the sequence does not wait for it here.
+xPreDownPending:= (param.NozzlesPos_SafeDown > param.NozzlesPos_Wait);
 distep_FB_Filler:= E_FillerStep.CENTR_CHECK_CLOSED;
 
 (* ################################################# *)
@@ -329,6 +342,7 @@ IF TON_CheckCentrClose.Q THEN
 		END_IF
 		state.noDosing:= TRUE;	
 		xNozzlesPreDown:= FALSE;
+		xPreDownPending:= FALSE;
 		distep_FB_Filler:= E_FillerStep.DOSING_END_NOZZLES_MOVING;
 	ELSE
 		IF xNozzlesPreDown THEN
@@ -376,6 +390,7 @@ END_IF
 (* ################################################# *)
 E_FillerStep.NOZZLES_MOVE_DOWN:
 // nozzles down
+xPreDownPending:= FALSE;	// FIL-05: the pre-move did not start (tray not in) - this move takes over
 movePos_Nozzle.param.target:= param.NozzlesPos_StartDosing;
 movePos_Nozzle.param.speed:=  param.NozzlesDownSpeed;
 machine.tray.fastStop();
@@ -692,7 +707,7 @@ distep_FB_Filler:= E_FillerStep.CENTR_WAIT_OPEN;
 (* ################################################# *)
 E_FillerStep.CENTR_WAIT_OPEN:
 center.fastStop ();
-IF (NOT center.state.out) THEN
+IF (NOT center.state.out) AND center.state.inOK THEN	// centring device confirmed open (open sensor)
 	distep_FB_Filler:= E_FillerStep.CHECK_TRAY_BARRIER_UP;	
 END_IF
 
@@ -812,6 +827,7 @@ distep_FB_Filler:= E_FillerStep.IDLE;
 E_FillerStep.STOP:
 state.nozzleOnDownPos	:= FALSE;
 xNozzlesPreDown:= FALSE;
+xPreDownPending:= FALSE;
 xDosingStartedEarly:= FALSE;
 xCentrOpenedEarly:= FALSE;
 xReleasedEarly:= FALSE;
