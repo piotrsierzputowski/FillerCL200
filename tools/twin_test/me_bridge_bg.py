@@ -13,13 +13,30 @@ Protocol the same as me_bridge.py (twin_client.py works with both):
   PLC -> twin  UDP 127.0.0.1:5031  {"seq", "t", "dt_ms", "vars": {expr: value}}
   twin -> PLC  UDP 127.0.0.1:5030  {"write": {expr: value}}   (only WRITE_VARS)
 """
-import clr
-clr.AddReference("System.Windows.Forms")
+import traceback
 import System
-from System.Windows.Forms import Timer
-import socket
-import time
-import json
+LOG_FILE = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "me_bridge_bg.log")
+
+
+def flog(text):
+    """Appends to %TEMP%\\me_bridge_bg.log (works even when the IDE message window does not)."""
+    try:
+        System.IO.File.AppendAllText(LOG_FILE, "%s  %s\r\n" % (System.DateTime.Now.ToString("HH:mm:ss.fff"), text))
+    except Exception:
+        pass
+
+
+flog("---- script start")
+try:
+    import clr
+    clr.AddReference("System.Windows.Forms")
+    from System.Windows.Forms import Timer
+    import socket
+    import time
+    import json
+except Exception:
+    flog("import failed:\n" + traceback.format_exc())
+    raise
 
 # ---------------------------------------------------------------- configuration
 BRIDGE_ADDR = ("127.0.0.1", 5030)
@@ -42,14 +59,19 @@ STATS_EVERY = 100
 KEY = "u2_twin_bridge"                # AppDomain slot holding the running bridge
 # ------------------------------------------------------------------------------
 
-_online = online
-_projects = projects
-_system = system
-_severity = Severity
-_change_option = OnlineChangeOption
+try:
+    _online = online
+    _projects = projects
+    _system = system
+    _severity = Severity
+    _change_option = OnlineChangeOption
+except Exception:
+    flog("script engine globals missing:\n" + traceback.format_exc())
+    raise
 
 
 def log(msg):
+    flog(msg)
     try:
         _system.write_message(_severity.Information, "[twin] " + msg)
     except Exception:
@@ -116,6 +138,7 @@ class Bridge(object):
         except Exception as ex:
             self.errors += 1
             log("Error: %s" % ex)
+            flog(traceback.format_exc())
             self.onl = None                       # reconnect on the next tick
             if self.errors >= 10:
                 log("10 errors in a row - bridge stopped")
@@ -168,11 +191,12 @@ class Bridge(object):
             self.t_work = []
 
 
-running = System.AppDomain.CurrentDomain.GetData(KEY)
-if running is not None:
-    System.AppDomain.CurrentDomain.SetData(KEY, None)
-    running.stop()
-else:
+def main():
+    running = System.AppDomain.CurrentDomain.GetData(KEY)
+    if running is not None:
+        System.AppDomain.CurrentDomain.SetData(KEY, None)
+        running.stop()
+        return
     b = Bridge()
     try:
         b.start()
@@ -180,3 +204,16 @@ else:
         b.stop()
         raise
     System.AppDomain.CurrentDomain.SetData(KEY, b)
+
+
+try:
+    main()
+except Exception:
+    tb = traceback.format_exc()
+    log("START FAILED - details in %s" % LOG_FILE)
+    flog(tb)
+    for line in tb.splitlines():
+        try:
+            _system.write_message(_severity.Error, "[twin] " + line)
+        except Exception:
+            pass
