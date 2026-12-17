@@ -43,6 +43,7 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 | FIL-50 | Oil flush zostaje, ale nieobsługiwany (opcja) | Menu oil flush jest nieaktywne; bez zmian. |
 | FIL-50 | Opróżnianie przez dysze: dysze pojedynczo zamiast wszystkich naraz | `wMB_TankClean_EmptyingNozzleTime` (%MW3144, `[PTANK1]400145` / `[PTANK2]400145`, „Time of emptying the tank by nozzles”, domyślnie 30 s) to teraz czas **jednej** dyszy. Przy 32 dyszach całość trwa 32 × ten czas, więc trzeba zmniejszyć wartość i zmienić nazwę, np. „Time of emptying by one nozzle”. |
 | FIL-50 | Mycie kolektora (N + O, P, R, S) przeniesione z connectionCleaning do nozzlesCleaning | `wMB_ManifoldCleaningTime` (%MW475, `[FL1]400476` / `[FL2]400476`, „Time of manifold cleaning”, menu mycia dysz) działa teraz jako czas mycia **jednej** sekcji, sekcje myte raz po kolei. Wcześniej ten parametr nie miał wpływu, bo kroki były martwe. Do rozważenia nowa nazwa w HMI, np. „Time of manifold section cleaning (N+O, N+P, N+R, N+S)”. |
+| – | `WORK_TANK_AUTO`: tryb zbiornika 2 „Keep level” (`wMB_TankPressure_Mode` = 2) | Wcześniej działał jak tryb 1 (poziom i ciśnienie). Teraz tylko regulacja poziomu (`tankVolume`), bez regulacji ciśnienia; ciśnienie w zbiorniku zrzucane na starcie (`releasePressure`). Opis wyboru trybu w HMI bez zmian. |
 
 ## 3. Alarmy i ostrzeżenia
 
