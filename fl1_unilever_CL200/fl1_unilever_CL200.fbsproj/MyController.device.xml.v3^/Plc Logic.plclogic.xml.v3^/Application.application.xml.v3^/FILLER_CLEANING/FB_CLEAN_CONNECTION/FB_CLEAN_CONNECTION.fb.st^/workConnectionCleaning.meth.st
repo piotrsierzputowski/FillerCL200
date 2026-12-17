@@ -202,7 +202,7 @@ END_IF
 
 (* ################################################# *)
 E_ConnectionCleaningStep.CLEAN_INLET:
-TON_ConnectionCleaning(IN:= TRUE, PT:=timInletDrainCleaningDuration);
+TON_ConnectionCleaning(IN:= TRUE, PT:=timMainInletValveCleaningDuration); //main inlet valve A cleaning time: wMB_TankDrainTime
 
 maintainTankLevel();
 
