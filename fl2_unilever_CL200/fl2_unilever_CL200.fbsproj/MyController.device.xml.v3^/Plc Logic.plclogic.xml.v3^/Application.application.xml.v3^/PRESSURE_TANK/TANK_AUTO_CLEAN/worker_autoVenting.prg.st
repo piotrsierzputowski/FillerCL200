@@ -14,37 +14,17 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_autoVenting
 (*
-	Purpose     : Checks per-nozzle dosing time, sets auto-venting parameters from HMI and runs the filler auto-venting FB with tank, valves and nozzles.
+	Purpose     : Sets auto-venting parameters from HMI and runs the filler auto-venting FB with tank, valves and nozzles; moves the nozzle cleaning collector under the nozzles and back.
 	Called from : POU_Tank_Main
 *)
 VAR
 	distep_AutoVenting			: DINT:= 0;
 	TON_delay					: TON;
-	xDosingTimeOk				: BOOL;
-	dosingTimeTarget			: REAL;
 	inx							: INT;
-	cycleTime					: REAL;
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xDosingTimeOk:=TRUE;
-dosingTimeTarget := WORD_TO_REAL(wMB_PosValveCorrDosingTime)/10;
-FOR inx := 1 TO MAX_NR_NOZZLES DO
-(* ###################################################################################################################### *)
-	IF fillerMachine.nozzleDosing[inx].state.rAvgFlowSpeed > 0 THEN
-		cycleTime:=(fillerMachine.nozzleDosing[inx].state.rDosingCalcValue/fillerMachine.nozzleDosing[inx].state.rAvgFlowSpeed)- WORD_TO_REAL(wMB_Plc_DosDelayCalcCorrection)/1000;
-		//fillerMachine.arrCycleTime[inx]:=cycleTime;
-	ELSE
-		cycleTime:=0;
-	END_IF
-	
-	
-	IF cycleTime < dosingTimeTarget-0.5 AND xMBPar_BurkertCorrection_Enable THEN // dosingTimeTarget*0.8 OR cycleTime > dosingTimeTarget*1.2 THEN
-				xDosingTimeOk:=FALSE;
-	END_IF
-END_FOR
-
 xMBParam_TestCyclesOnlyVenting:=wMBPar_Venting.3;
 
 machine.fillerAutoVenting.param.deltaModeStop		:= TRUE;
@@ -53,17 +33,11 @@ machine.fillerAutoVenting.param.setPointSTOP		:= 177.0;
 machine.fillerAutoVenting.param.deltaLevel			:= 13.0;
 machine.fillerAutoVenting.param.maxTimeWork			:= 60.0;
 
-machine.fillerAutoVenting.param.nozlleOpen			:= WORD_TO_REAL(wMB_AutoVentNozlleOpen) /100;
-machine.fillerAutoVenting.param.nozzleDelay			:=WORD_TO_REAL(wMB_AutoVentRinseOn)/10;
-machine.fillerAutoVenting.param.rinseOn				:=WORD_TO_REAL(wMB_AutoVentRinseOn)/10;
-machine.fillerAutoVenting.param.rinseOff			:=WORD_TO_REAL(wMB_AutoVentRinseOff)/10;
 machine.fillerAutoVenting.param.finalrinse			:=WORD_TO_REAL(wMB_AutoVentFinalRinse)/10;
-machine.fillerAutoVenting.param.nozzleGroup			:=wMB_AutoVentNozzleGroup;
 machine.fillerAutoVenting.param.testCycles			:=wMB_TestCyclesVenting;
 machine.fillerAutoVenting.param.testCyclesOnly		:=xMBParam_TestCyclesOnlyVenting;
 machine.fillerAutoVenting.param.cycleRepeat			:= WORD_TO_INT (wMB_AutoVentCycleRepeat);
 machine.fillerAutoVenting.param.ventingDose			:= INT_TO_DWORD(20000);
-machine.fillerAutoVenting.param.ventingByDose		:= TRUE;
 
 machine.fillerAutoVenting.drive(
 	xAlarm:= machine.state.globalAlarm, 
@@ -71,10 +45,9 @@ machine.fillerAutoVenting.drive(
 	param:= machine.fillerAutoVenting.param, 
 	tankVolume:= machine.tankVolume,
 	tankPressure:= machine.tankPressure, 
-	inputValve:= machine.inputValve,
+	vN_ManifoldValve:= machine.vN_ManifoldValve,
 	collectorDrainValve1:= machine.vJ1_collectorDrainValve,
 	collectorDrainValve2:= machine.vJ2_collectorDrainValve,
-	nozzleCleaning:= machine.nozzlePosCleaning.drive,
 	sealingCleanValve:= machine.sealingCleanValve,
 	waterRinsingValveX:=machine.vX_RinsingCollectorValve,
 	waterRinsingValveY:=machine.vY_RinsingCollectorValve,
@@ -91,8 +64,7 @@ machine.fillerAutoVenting.drive(
 	dosingModule:=fillerMachine.dosingModule,
 	HSCSimFlow:=fillerMachine.HSCSimFlow,
 	CIP_input:=CIP_Inputs,
-	CIP_output:=CIP_Outputs,
-	dosingTimeOk:=xDosingTimeOk);
+	CIP_output:=CIP_Outputs);
 
 IF machine.fillerAutoVenting.state.errDosingTime THEN
 	xMBErr_DosingTimeVenting:=TRUE;
@@ -114,31 +86,6 @@ CASE distep_AutoVenting OF
 0: // idle: on auto venting start go 25
 IF xMB_AutoVentingStart THEN
 	distep_AutoVenting:= 25;
-END_IF
-
-(* ################################################# *)
-10: // stop tank, release pressure, clear correction, go 20 (unused path)
-xStopTank:= TRUE;
-xMB_TankPressure_OFF:= FALSE;
-machine.tankPressure.drive.stop ();
-machine.tankPressure.drive.releasePressure();
-machine.CorrectPositions.ClearCorrection();
-distep_AutoVenting:= 20;
-
-(* ################################################# *)
-20: // wait buffer pressure below 10 and pressure off cleared, go 30
-IF xTank_Flag_RUN THEN
-	xStopTank:= TRUE;	
-END_IF
-IF (wPressureMeasureBuffertank_Bar >= 10) AND (NOT xMB_TankPressure_OFF) THEN
-	xMB_TankPressure_OFF:= TRUE;
-	machine.tankPressure.drive.stop ();
-	machine.tankPressure.drive.releasePressure();
-END_IF
-IF (NOT xMB_TankPressure_OFF) AND (wPressureMeasureBuffertank_Bar < 10) THEN
-	distep_AutoVenting:= 30;
-ELSIF (NOT xMB_AutoVentingStart) THEN
-	distep_AutoVenting:= 1000;	
 END_IF
 
 (* ################################################# *)
@@ -176,7 +123,7 @@ IF machine.nozzlePosCleaning.state.done THEN
 	distep_AutoVenting:= 100;
 ELSIF machine.nozzlePosCleaning.state.error THEN
 	distep_AutoVenting:= 1000;	
-ELSIF NOT xMB_AutoVentingStart THEN//(NOT xMB_NozzlesAutoClean) THEN
+ELSIF NOT xMB_AutoVentingStart THEN //(NOT xMB_NozzlesAutoClean) THEN
 	distep_AutoVenting:= 1000;	
 ELSIF (NOT machine.state.emergencyDelayed) THEN
 	distep_AutoVenting:= 1000;	
@@ -243,7 +190,7 @@ IF machine.nozzlePosCleaning.state.doneBack THEN
 	distep_AutoVenting:= 1000;	
 ELSIF machine.state.globalAlarm THEN
 	machine.nozzlePosCleaning.drive.stop ();
-	distep_AutoVenting:= 1000;
+distep_AutoVenting:= 1000;
 ELSIF machine.state.initializationRunning THEN
 	machine.nozzlePosCleaning.drive.stop ();
 	distep_AutoVenting:= 1000;
