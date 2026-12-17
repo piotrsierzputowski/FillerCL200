@@ -450,8 +450,8 @@ IF TON_WaitForPressurInManifoldOff.Q THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_DONE;	
 ELSIF draingValveOpen THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_DONE;		
-ELSIF xAlarm THEN
-	distep_FB_TankEmptying:= E_TankEmptyingStep.ERROR;	
+ELSIF xAlarm THEN	// valves already closed: finish, do not go back to ERROR
+	distep_FB_TankEmptying:= E_TankEmptyingStep.END_DONE;	
 END_IF
 
 (* ################################################# *)

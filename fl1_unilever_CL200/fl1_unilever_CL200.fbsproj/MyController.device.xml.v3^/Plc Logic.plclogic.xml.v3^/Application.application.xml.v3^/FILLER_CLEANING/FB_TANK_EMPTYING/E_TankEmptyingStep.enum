@@ -49,7 +49,7 @@ TYPE E_TankEmptyingStep :
 	COLLECTOR_RELEASE       := 1005,  // stop / alarm: nozzles closed, J1, J2 open 10 s (collector pressure), then close J
 	END_CLOSE_NOZZLES       := 1010,  // close nozzles
 	END_CIP_OFF             := 1020,  // CIP supply, return pump and purge request off
-	END_WAIT_DRAIN_VALVE    := 1030,  // wait for CIP drain valve (30 s)
+	END_WAIT_DRAIN_VALVE    := 1030,  // wait for CIP drain valve (30 s), alarm -> END_DONE
 	END_DONE                := 1040,  // done, back to IDLE
 	ERROR                   := 5000   // error, go to END_STOP_VALVES
 ) DINT;
