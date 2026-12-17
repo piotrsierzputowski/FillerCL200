@@ -445,9 +445,17 @@ END_IF
 (* ################################################# *)
 E_NozzlesBlowingStep.RELEASE_WAIT:
 tankPressure.drive.releasePressure();
+vO_ManifoldValve.fastStart();	// manifold ends open: pressure drops faster
+vP_ManifoldValve.fastStart();
+vR_ManifoldValve.fastStart();
+vS_ManifoldValve.fastStart();
 TON_EmptyingTank(IN:=TRUE,pt:=T#5S);
 IF TON_EmptyingTank.Q THEN
 	TON_EmptyingTank(IN:=FALSE);
+	vO_ManifoldValve.fastStop();
+	vP_ManifoldValve.fastStop();
+	vR_ManifoldValve.fastStop();
+	vS_ManifoldValve.fastStop();
 	distep_FB_NozzlesBlowing:=E_NozzlesBlowingStep.PASS_420;
 END_IF
 
