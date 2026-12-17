@@ -41,7 +41,9 @@ except Exception:
 # ---------------------------------------------------------------- configuration
 BRIDGE_ADDR = ("127.0.0.1", 5030)
 TWIN_ADDR = ("127.0.0.1", 5031)
-PERIOD_MS = 100                       # pause between ticks (the IDE works in this time)
+PERIOD_MS = 200                       # pause between ticks (the IDE works in this time)
+RETRY_MS = 1000                       # pause after an error (e.g. logout)
+MAX_ERRORS = 60                       # about 1 min without exchange -> stop
 
 READ_VARS = [
     "worker_twinUdpTest.udiTxCnt",
@@ -134,17 +136,30 @@ class Bridge(object):
         self.timer.Stop()                         # no re-entry while working
         try:
             self.work()
+            if self.errors:
+                log("Exchange resumed after %d errors" % self.errors)
             self.errors = 0
+            self.timer.Interval = PERIOD_MS
         except Exception as ex:
             self.errors += 1
-            log("Error: %s" % ex)
-            flog(traceback.format_exc())
-            self.onl = None                       # reconnect on the next tick
-            if self.errors >= 10:
-                log("10 errors in a row - bridge stopped")
+            if self.errors == 1 or self.errors % 10 == 0:
+                log("Error (%d): %s" % (self.errors, ex))
+                flog(traceback.format_exc())
+            # A new online application cannot be created after the script has ended
+            # ("Stack empty"), so keep the existing one and try to log it in again.
+            if "not logged in" in str(ex):
+                try:
+                    self.onl.login(_change_option.Keep, False)
+                    log("Logged in again")
+                except Exception as ex2:
+                    if self.errors == 1 or self.errors % 10 == 0:
+                        log("Login failed: %s" % ex2)
+            if self.errors >= MAX_ERRORS:
+                log("%d errors in a row - bridge stopped, run the script again" % MAX_ERRORS)
                 System.AppDomain.CurrentDomain.SetData(KEY, None)
                 self.stop()
                 return
+            self.timer.Interval = RETRY_MS
         self.timer.Start()
 
     def work(self):
