@@ -40,6 +40,7 @@ VAR
 	udiRxBytes			: UDINT;		// bytes received in total
 
 	sTx					: STRING(80);
+	udiTxLen			: UDINT;		// VAR_IN_OUT of Send (fill level)
 	rxBuf				: ARRAY[0..255] OF BYTE;
 	pRxStr				: POINTER TO STRING(255);
 	udiRxLen			: UDINT;
@@ -97,7 +98,8 @@ ELSE
 	sTx:= CONCAT(sTx, ';');
 	sTx:= CONCAT(sTx, UDINT_TO_STRING(TIME_TO_UDINT(TIME())));
 	sTx:= CONCAT(sTx, '$N');
-	tcp.Send(ADR(sTx), INT_TO_UDINT(LEN(sTx)));
+	udiTxLen:= INT_TO_UDINT(LEN(sTx));
+	tcp.Send(ADR(sTx), udiTxLen);
 
 	// twin -> PLC
 	IF tcp.BytesAvailableToRead > 0 THEN
