@@ -129,7 +129,6 @@ FOR inx:=1 TO MAX_NR_NOZZLES DO
 	positionerValves[inx].openValve();
 END_FOR
 
-vN_ManifoldValve.fastStart();	// product path tank -> manifold -> nozzles
 tankVolume.drive.runWork ();
 tankPressure.drive.releasePressure();
 distep_FB_AutoVenting:= E_VentingStep.RELEASE_PRESSURE;
@@ -196,6 +195,7 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.WAIT_PRESSURE_LEVEL:
+vN_ManifoldValve.fastStart();	// product path tank -> manifold -> nozzles: opened only here, after pressure release and first-phase drain
 IF tankPressure.state.xPressureValueOk AND tankVolume.state.tankMinLevel AND tankVolume.state.done AND vN_ManifoldValve.state.outOK THEN
 	distep_FB_AutoVenting:= E_VentingStep.WAIT_CIP_PURGE_READY;
 ELSIF (NOT xStartVenting) THEN
