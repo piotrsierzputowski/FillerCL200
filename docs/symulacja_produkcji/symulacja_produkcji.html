@@ -63,6 +63,8 @@ button,select{font:inherit;color:var(--fg)}
 .dbar{height:3px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}.dbar i{display:block;height:100%;width:0;background:var(--accent)}
 .dock-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
 .dock-ctl label{color:var(--muted);font-size:13px}
+.dock-ctl .stepctl{display:inline-flex;gap:6px;align-items:center}
+.dock-ctl .stepctl .chk{display:inline-flex;gap:5px;align-items:center;margin:0}
 .dock-ctl .time{margin-left:auto;font-family:var(--font-num);font-size:12px;color:var(--muted)}
 #play{min-width:150px;padding:9px 16px;font-size:14px}
 #scrub{width:100%;accent-color:var(--accent);margin:0}
@@ -195,6 +197,11 @@ input[type=file]::file-selector-button{font:inherit;font-weight:600;border:1px s
         <div class="seg" id="modeSeg" role="group" aria-label="Tryb symulacji"><span class="seg-l">Tryb</span><button type="button" data-m="prod" aria-pressed="true">Produkcja</button><button type="button" data-m="vent" aria-pressed="false">Odpowietrzanie</button><button type="button" data-m="cip" aria-pressed="false">Mycie CIP</button></div>
         <button class="btn primary" id="play" type="button">❚❚ Pauza</button>
         <button class="btn" id="restart" type="button">Od początku</button>
+        <span class="stepctl" role="group" aria-label="Krok po kroku">
+          <button class="btn" id="stepPrev" type="button" title="Poprzednia faza (←)">◀ Faza</button>
+          <button class="btn" id="stepNext" type="button" title="Następna faza (→)">Faza ▶</button>
+          <label class="chk" title="Odtwarzanie zatrzymuje się na końcu każdej fazy cyklu (kroku sekwencji)"><input type="checkbox" id="stepMode"> Krok po kroku</label>
+        </span>
         <label for="speed">Prędkość</label>
         <select id="speed"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="10">10×</option><option value="30">30×</option><option value="100">100×</option></select>
         <span class="time" id="tLbl">0,00 / 0,00 s</span>
@@ -2202,6 +2209,28 @@ let scrubbing=false, wasPlaying=true;
 $('scrub').addEventListener('pointerdown',()=>{ scrubbing=true; wasPlaying=playing; setPlay(false); });
 $('scrub').addEventListener('input',e=>{ if(SEQ.mode!=='prod'){ SEQ.t=(+e.target.value/1000)*SEQ.T*0.99999; return; } const T=TM.T, n=Math.floor(T_clock/T); T_clock=n*T+(+e.target.value/1000)*T*0.9999; });
 window.addEventListener('pointerup',()=>{ if(scrubbing){ scrubbing=false; setPlay(wasPlaying); } });
+
+// step-by-step: jump between cycle phases (production) or sequence steps (venting, CIP);
+// with "Krok po kroku" on, playback stops at the end of every phase / step
+const stepOn=()=>$('stepMode').checked;
+const prodStarts=()=>[...new Set(TM.ph.map(p=>p.s))].sort((a,b)=>a-b);
+function prodNextB(tc){ const T=TM.T, n=Math.floor(tc/T), tau=tc-n*T, L=prodStarts(); const s=L.find(x=>x>tau+1e-4); return s!==undefined?n*T+s:(n+1)*T+L[0]; }
+function prodPrevB(tc){ const T=TM.T, n=Math.floor(tc/T), tau=tc-n*T, L=prodStarts(); let i=0; while(i<L.length-1&&tau>=L[i+1]) i++;
+  if(tau-L[i]>0.15) return n*T+L[i]; if(i>0) return n*T+L[i-1]; return n>0?(n-1)*T+L[L.length-1]:0; }
+function seqNextB(t){ const L=SEQ.steps; for(const s of L) if(s.t0>t+1e-4) return s.t0; return SEQ.T; }
+function seqPrevB(t){ const i=seqAt(t), s=SEQ.steps[i]; if(!s) return 0; if(t-s.t0>Math.min(2,s.d*0.1)) return s.t0; return i>0?SEQ.steps[i-1].t0:0; }
+function stepGo(dir){
+  setPlay(false);
+  if(SEQ.mode!=='prod'){ SEQ.t=Math.min(SEQ.T-1e-6,(dir>0?seqNextB(SEQ.t):seqPrevB(SEQ.t))+1e-6); }
+  else { T_clock=(dir>0?prodNextB(T_clock):prodPrevB(T_clock))+1e-6; }
+}
+$('stepNext').addEventListener('click',()=>stepGo(1));
+$('stepPrev').addEventListener('click',()=>stepGo(-1));
+$('stepMode').addEventListener('change',e=>{ if(e.target.checked) setPlay(false); });
+window.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,select,textarea,[contenteditable]')) return;
+  if(e.key==='ArrowRight'){ e.preventDefault(); stepGo(1); } else if(e.key==='ArrowLeft'){ e.preventDefault(); stepGo(-1); }
+});
 $('scrub').addEventListener('keydown',()=>{ setPlay(false); });
 $('speed').addEventListener('change',e=>{speed=+e.target.value;});
 
@@ -2263,10 +2292,10 @@ let prev=performance.now(), bgKey='';
 function frame(now){
   const dt=Math.min(.1,(now-prev)/1000); prev=now;
   if(SEQ.mode!=='prod'){
-    if(playing){ SEQ.t+=dt*speed; if(SEQ.t>=SEQ.T){ SEQ.t=SEQ.T-1e-6; setPlay(false); } }
+    if(playing){ const b=stepOn()?seqNextB(SEQ.t):Infinity; SEQ.t+=dt*speed; if(SEQ.t>=b){ SEQ.t=b+1e-6; setPlay(false); } if(SEQ.t>=SEQ.T){ SEQ.t=SEQ.T-1e-6; setPlay(false); } }
     const d=seqDraw(); if(d){ seqUpdate3D(d,now); if(now-lastHud>60){lastHud=now;seqHud(d);} }
   } else {
-  if(playing) T_clock+=dt*speed;
+  if(playing){ const b=stepOn()?prodNextB(T_clock):Infinity; T_clock+=dt*speed; if(T_clock>=b){ T_clock=b+1e-6; setPlay(false); } }
   const st=update(T_clock);
   if(now-lastHud>60){lastHud=now;hud(st);}
   }
