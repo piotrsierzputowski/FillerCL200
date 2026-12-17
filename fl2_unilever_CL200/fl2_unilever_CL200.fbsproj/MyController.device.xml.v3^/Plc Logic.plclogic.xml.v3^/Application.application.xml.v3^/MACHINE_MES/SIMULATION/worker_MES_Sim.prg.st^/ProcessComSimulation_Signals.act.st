@@ -49,7 +49,7 @@ END_IF
 
 (* CIP station simulator - test of the auto cleaning without the CIP station.
    Answers ReadyForCIP of the filler with the CIP -> Filler signals of Filler_Integration.xlsx:
-   CipInProgress, CipStageTotalTime, CipTimeRemaining (counts down), CIP_End (+ CIP_BlowReady) after the last CIP stage.
+   CipInProgress, CipStageTotalTime, CipTimeRemaining (counts down), CIP_End after the last CIP stage; CIP_BlowReady always TRUE.
    The filler splits every CIP stage time into connection / tank / nozzles cleaning (worker_autoCleaning).
    Settings (online): tSimCipStageTime, iSimCipStages, tSimCipStageGap.
    Filler drops ReadyForCIP (stop, error, end of blowing) -> simulator back to idle. *)
@@ -118,7 +118,7 @@ FillerProcessCom.Command.CurrentCIPStage := diSimCipStage;
 FillerProcessCom.Command.TotalCIPStageTime := diSimStageTotal;
 FillerProcessCom.Command.TimeRemainingInCIP := diSimTimeRemaining;
 CIP_Inputs.CIP_End := xSimCipEnd;
-CIP_Inputs.CIP_BlowReady := xSimCipEnd; //blowing of the filler after CIP end (FB_BLOW_NOZZLES waits for it)
+CIP_Inputs.CIP_BlowReady := TRUE; //always: FB_CLEAN_NOZZLES (end of every CIP stage) and FB_BLOW_NOZZLES wait for it
 
 CIP_Inputs.CIP_Purge_ready := TRUE;
 CIP_Inputs.CIP_running:= TRUE;
