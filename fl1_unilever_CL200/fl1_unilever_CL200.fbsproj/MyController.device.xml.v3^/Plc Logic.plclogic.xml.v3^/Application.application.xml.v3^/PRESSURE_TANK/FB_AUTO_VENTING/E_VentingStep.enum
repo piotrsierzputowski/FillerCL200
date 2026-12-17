@@ -15,13 +15,13 @@ __DECLARATION__
 TYPE E_VentingStep :
 (
 	IDLE                    := 0,     // wait for start
-	OPEN_POSITIONER_VALVES  := 50,    // open all Burkert valves and valve N, run tank
+	OPEN_POSITIONER_VALVES  := 50,    // open all Burkert valves, run tank
 	RELEASE_PRESSURE        := 60,    // release pressure, check tank low level
 	PRESSURE_START          := 70,    // start pressure (low level)
 	PRESSURE_START_DRAIN    := 80,    // start pressure (no low level), then drop the first phase through F
 	DRAIN_FIRST_PHASE_START := 85,    // open valve F when level > 3
 	DRAIN_FIRST_PHASE       := 90,    // drain first mixed phase through valve F until level < 1
-	WAIT_PRESSURE_LEVEL     := 100,   // wait for pressure and minimum level
+	WAIT_PRESSURE_LEVEL     := 100,   // open valve N, wait for pressure, minimum level and N open
 	WAIT_CIP_PURGE_READY    := 105,   // request purge, wait for CIP purge ready
 	OPEN_DRAIN_VALVES       := 110,   // open collector drain valves J1, J2
 	SELECT_MODE             := 120,   // test cycles only or venting by dose
