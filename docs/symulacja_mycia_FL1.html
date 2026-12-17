@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Symulacja mycia FL1</title>
+<meta name="claude:search" content="Interaktywna symulacja mycia zbiornika ciśnieniowego i dysz napełniarki, krok po kroku. Wybiera się sekwencję (mycie automatyczne, opróżnianie, mycie wlotu, mycie zbiornika, mycie dysz, przedmuch) i krok, a schemat P&ID pokazuje otwarte zawory, przepływ i sygnały CIP. Parametry mycia z HMI można zmieniać, a każdy krok odhaczyć jako sprawdzony. Wygląd pulpitu sterowni ze schematem technologicznym.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#d5dbe0,#16191c);--pan:light-dark(#fff,#1f2428);--ink:light-dark(#111417,#e8ecef);--mut:light-dark(#4d5862,#9aa6b0);
+--line:light-dark(#8a96a0,#55606a);--pipe:light-dark(#5f6b75,#7d8a95);--flow:light-dark(#0b63ce,#4da3ff);--reg:light-dark(#b06a00,#f0a63a);
+--red:#e8251a;--ok:light-dark(#0b63ce,#4da3ff);--tank:light-dark(#eef1f3,#262c31);--liq:light-dark(#9cc3f2,#2b5687);--sel:light-dark(#111417,#e8ecef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(26px,4vw,40px);font-weight:700}
+h2{font-size:22px;font-weight:700}h3{font-size:17px;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:var(--pan);border-radius:6px;padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--flow);outline-offset:2px}
+header{padding:18px clamp(12px,3vw,28px) 10px;max-width:1500px;margin:auto}
+header p{margin:6px 0 0;color:var(--mut);max-width:80ch}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px clamp(12px,3vw,28px);max-width:1500px;margin:auto}
+.tabs button{flex:none;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--sel);color:var(--pan);border-color:var(--sel)}
+.tabs small{font-weight:500;opacity:.75;margin-left:6px}
+main{display:grid;gap:12px;padding:0 clamp(12px,3vw,28px) 24px;max-width:1500px;margin:auto;
+grid-template-columns:minmax(0,1fr);grid-template-areas:"sum" "pid" "det" "list"}
+@media(min-width:1100px){main{grid-template-columns:260px minmax(0,1fr) 380px;grid-template-areas:"sum sum sum" "list pid det"}}
+.box{background:var(--pan);border-radius:8px;padding:14px}
+#sum{grid-area:sum}#pid{grid-area:pid;padding:8px}#det{grid-area:det}#list{grid-area:list;padding:6px}
+@media(min-width:1100px){#list{max-height:calc(100vh - 40px);overflow:auto;position:sticky;top:12px;align-self:start}#det{align-self:start}}
+#sum p{margin:4px 0;color:var(--mut);max-width:110ch}
+.tl{display:flex;height:30px;border-radius:4px;overflow:hidden;margin:10px 0 4px;font-size:13px}
+.tl div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;color:#fff;padding:0 4px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut)}
+.warn{color:var(--red);font-weight:600}
+#list ol{list-style:none;margin:0;padding:0}
+#list button{width:100%;display:flex;gap:8px;align-items:center;text-align:left;border:0;border-radius:4px;background:none;padding:4px 8px;min-height:40px}
+#list button b{flex:none;width:42px;font-variant-numeric:tabular-nums;color:var(--mut);font-weight:600}
+#list button span{flex:1;font-size:14px;overflow-wrap:anywhere}
+#list button i{flex:none;font-style:normal;color:var(--ok);font-weight:700}
+#list button.cur{background:var(--sel);color:var(--pan)}#list button.cur b{color:inherit}
+#list button.dead span{opacity:.5;text-decoration:line-through}
+#list .grp{font-size:12px;color:var(--mut);padding:10px 8px 2px;font-weight:600}
+svg{display:block;width:100%;height:auto}
+.pipe{fill:none;stroke:var(--pipe);stroke-width:2.2;stroke-linejoin:round}
+.pipe.fl{stroke:var(--flow);stroke-width:4.5}
+.pipe.air{stroke:var(--flow);stroke-width:3.5;stroke-dasharray:7 5}
+.vl path{fill:var(--pan);stroke:var(--ink);stroke-width:1.6}
+.vl.on path{fill:var(--flow);stroke:var(--flow)}
+.vl.reg path{fill:var(--reg);stroke:var(--reg)}
+.vl.chg path{stroke:var(--red);stroke-width:2.6}
+.vl text,.lbl{font:600 13px Inter,sans-serif;fill:var(--ink)}
+.lbl.s{font-size:11px;font-weight:500;fill:var(--mut)}
+.nz{fill:var(--pan);stroke:var(--ink);stroke-width:1.2}.nz.on{fill:var(--flow);stroke:var(--flow)}
+.tk{fill:var(--tank);stroke:var(--ink);stroke-width:2}
+.lq{fill:var(--liq)}
+.lamps{display:flex;flex-wrap:wrap;gap:6px 14px;padding:6px 8px 4px;font-size:13px}
+.lamps span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--line);margin-right:6px;vertical-align:-1px}
+.lamps span.on::before{background:var(--flow);border-color:var(--flow)}
+.lamps span.reg::before{background:var(--reg);border-color:var(--reg)}
+#det .num{font:700 40px/1 "Inter Tight",sans-serif}
+#det .id{font-weight:600;overflow-wrap:anywhere}
+#det section{margin-top:12px}
+#det h3{margin-bottom:4px;font-size:14px;color:var(--mut)}
+#det ul{margin:0;padding-left:18px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.chips .o{border-color:var(--flow);color:var(--flow);font-weight:600}
+.nx button{min-height:36px;margin:2px 0;text-align:left;width:100%;font-size:14px;padding:4px 10px}
+.note{border-left:4px solid var(--red);padding:6px 10px;background:light-dark(#fff1ef,#2c1a18);margin-top:12px;font-size:14px}
+.nav{display:flex;gap:8px;margin-top:14px}.nav button{flex:1}
+.ix{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ix input{width:84px;min-height:44px;font-size:16px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--pan)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:600}
+.chk input{width:24px;height:24px}
+textarea{width:100%;min-height:70px;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--pan);padding:8px;margin-top:6px}
+#par{max-width:1500px;margin:0 auto 30px;padding:0 clamp(12px,3vw,28px)}
+#par .box{padding:16px}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:12px}
+.pg fieldset{border:0;padding:0;margin:0}
+.pg legend{font:600 15px "Inter Tight",sans-serif;margin-bottom:4px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:6px;align-items:center;padding:4px 0;border-top:1px solid light-dark(#e3e7ea,#2c3237)}
+.pr label{font-size:14px}.pr label small{display:block;color:var(--mut);font-size:12px}
+.pr input{min-height:40px;font-size:16px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--pan);width:100%}
+.pr.na label{opacity:.6}
+.pr input.chg{border-color:var(--reg);border-width:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+@media(prefers-reduced-motion:no-preference){.pipe.air{animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-12}}}
+</style>
+</head>
+<body>
+<header>
+<h1>Symulacja mycia FL1, krok po kroku</h1>
+<p>Zbiornik ciśnieniowy i 32 dysze według P&amp;ID „Pressure Tank v3.0” (schemat uproszczony). Kroki odczytano z kodu PLC FL1 (FL2 jest identyczny). Kolorem zaznaczono zawory otwarte i drogi przepływu. Czerwona obwódka oznacza zawór zmieniony w tym kroku. Domyślne parametry pochodzą z receptury 55 „2. SUNDIAL 12z PET 89-40” (def.sqlite).</p>
+</header>
+<nav class="tabs" id="tabs" aria-label="Sekwencje"></nav>
+<main>
+<section class="box" id="sum"></section>
+<nav class="box" id="list" aria-label="Kroki"></nav>
+<section class="box" id="pid">
+<svg id="svg" viewBox="0 0 800 630" role="img" aria-label="Schemat P&amp;ID zbiornika FL1"></svg>
+<div class="lamps" id="lamps"></div>
+</section>
+<section class="box" id="det" aria-live="polite"></section>
+</main>
+<section id="par"><div class="box">
+<h2>Parametry mycia (HMI)</h2>
+<p style="margin:4px 0 0;color:var(--mut)">Wartości z receptury 55. Zmiana parametru przelicza czasy kroków i podsumowania. Parametry wyszarzone są nieaktywne na HMI lub nieużywane przez kod.</p>
+<div class="bar"><button id="reset">Przywróć recepturę 55</button><button id="copy">Kopiuj raport sprawdzenia</button><span id="msg" style="color:var(--mut)"></span></div>
+<div class="pg" id="pg"></div>
+</div></section>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- parameters: [key, group, label, unit, recipe55, address, variable, active] ---------- */
+const PAR=[
+['eTank','Opróżnianie zbiornika','Czas opróżniania po braku medium','s',0,'PTANK1 400129','wMB_TankClean_EmptyingTankTime',1],
+['eNoz','Opróżnianie zbiornika','Czas opróżniania przez dyszę (na każdą dyszę)','s',30,'PTANK1 400145','wMB_TankClean_EmptyingNozzleTime',1],
+['ePress','Opróżnianie zbiornika','Ciśnienie zadane przy opróżnianiu','bar',0.5,'PTANK1 400140','wMB_EmptyingPointPressureMeasureBuffertank',1],
+['way','Opróżnianie zbiornika','Purge way (nieużywany przez FB_TANK_EMPTYING)','',0,'PTANK1 400127','wMB_DrainWay',0],
+['inD','Czyszczenie wlotu','Czas mycia odpływów (D, F)','s',3,'PTANK1 400130','wMB_TankClean_InletValveCleaningTime',1],
+['manD','Czyszczenie wlotu','Czas mycia odpływów kolektora (O, P, R, S); używany tylko w pominiętych krokach 230–305','s',5,'FL1 400475','wMB_TankDrainTime',0],
+['kIdle','Mycie zbiornika','Czas przerwy zaworu K','s',60,'PTANK1 400171','wMB_TankClean_SprayballCleanIdleTime',1],
+['spray','Mycie zbiornika','Czas mycia przez kulę (nieaktywny)','s',10,'PTANK1 400170','wMB_TankClean_SprayballCleanTime',0],
+['cPress','Mycie dysz','Ciśnienie zadane podczas mycia','bar',0.2,'PTANK1 400159','wMB_CleanSetPointPressureMeasureBuffertank',1],
+['lMax','Mycie dysz','Maksymalny poziom podczas mycia','%',10,'PTANK1 400149','wMB_SetPointMAX_CLEAN_VolumeMeasureBuffertank',1],
+['lMin','Mycie dysz','Minimalny poziom podczas mycia','%',5,'PTANK1 400158','wMB_SetPointMIN_CLEAN_VolumeMeasureBuffertank',1],
+['nT','Mycie dysz','Czas mycia każdej dyszy','s',3,'FL1 400487','wMB_NozzleCleanTime',1],
+['mT','Mycie dysz','Czas mycia sekcji kolektora (N + O/P/R/S)','s',2,'FL1 400476','wMB_ManifoldCleaningTime',1],
+['grp','Mycie dysz','Grupowanie dysz: 0 pojedynczo, 1 po 8, 2 wszystkie','',0,'FL1 400486','wMB_NozzleCleanGroup',1],
+['nCyc','Mycie dysz','Liczba cykli (nieaktywny, kod myje do końca etapu)','',3,'FL1 400354','wMB_CntNozzleCycleClean',0],
+['bPress','Przedmuch','Ciśnienie zadane podczas przedmuchu','bar',0.3,'PTANK1 400136','wMB_BlowingPointPressureMeasureBuffertank',1],
+['bNoz','Przedmuch','Czas przedmuchu każdej dyszy','s',1,'PTANK1 400137','wMB_BlowingTimeOpenNozzle',1],
+['bNozC','Przedmuch','Liczba cykli przedmuchu dysz','',2,'PTANK1 400139','wMB_BlowingReapeatCycle',1],
+['bMan','Przedmuch','Czas przedmuchu sekcji O, P, R, S','s',5,'PTANK1 400141','wMB_CleaingManifoldBlow',1],
+['bOpen','Przedmuch','Czas przedmuchu zbiornika (F otwarty)','s',1,'PTANK1 400143','wMB_CleaingTankBlowOpen',1],
+['bClose','Przedmuch','Czas przerwy (F zamknięty)','s',3,'PTANK1 400142','wMB_CleaingTankBlowClose',1],
+['bCyc','Przedmuch','Liczba cykli przedmuchu zbiornika','',2,'PTANK1 400144','wMB_CleaingTankBlowCycles',1],
+['bF','Przedmuch','Czas przedmuchu zaworu F (nieaktywny)','s',10,'PTANK1 400138','wMB_BlowingTimeOpenDrain',0],
+['acD','PLC i symulator','Spust po CIP_End (0 = 30 s)','s',30,'%MW3110','wMB_AutoClean_DrainTime',1],
+['secT','PLC i symulator','Opróżnianie sekcji O/P/R/S (0 = 5 s)','s',5,'%MW3111','wMB_TankClean_EmptyingSectionTime',1],
+['spB','PLC i symulator','Udział czyszczenia wlotu w etapie CIP','%',30,'worker_autoCleaning','rCipSplitBypass',1],
+['spT','PLC i symulator','Udział mycia zbiornika w etapie CIP','%',30,'worker_autoCleaning','rCipSplitTank',1],
+['cipT','PLC i symulator','Czas jednego etapu CIP (symulator)','s',180,'worker_MES_Sim','tSimCipStageTime',1],
+['cipN','PLC i symulator','Liczba etapów CIP (symulator)','',2,'worker_MES_Sim','iSimCipStages',1],
+['gap','PLC i symulator','Przerwa między etapami CIP (symulator)','s',5,'worker_MES_Sim','tSimCipStageGap',1]];
+const DEF=Object.fromEntries(PAR.map(r=>[r[0],r[4]]));
+const PL=Object.fromEntries(PAR.map(r=>[r[0],r]));
+
+const VN={A:'A – zawór wlotowy główny',D:'D – spust wlotu',F:'F – zawór bezpieczeństwa / spust zbiornika',H:'H – kula myjąca',I:'I – kula myjąca',K:'K – mycie zaworu odpowietrzającego',
+M:'M – odpowietrzenie',U:'U – dopływ powietrza',T:'T – zawór CIP',N:'N – zawór kolektora produktu',O:'O – sekcja kolektora',P:'P – sekcja kolektora',R:'R – sekcja kolektora',S:'S – sekcja kolektora',
+J1:'J1 – spust kolektora myjącego',J2:'J2 – spust kolektora myjącego',Y:'Y – płukanie wodą',Z:'Z – płukanie wodą',SEAL:'uszczelnienie kolektora myjącego'};
+const VALVES=['A','D','F','H','I','K','T','N','O','P','R','S','J1','J2','Y','Z','SEAL'];
+const SEC=['O','P','R','S'];
+const CIPN={sup:'CIP supply',ret:'Return pump',rdy:'CIP ready',drn:'Open drain',blw:'Blow request',prg:'Purge request',nxt:'Ready next stage'};
+
+/* ---------- step helper: [n, ID, description, options] ----------
+ s: valve tokens (A+ A- n*+ n*- n$+ g$+ $S+ $S- SEAL+), c: CIP tokens (sup+ ...), p: start|rel|stop|srE|srB,
+ lv: tank level %, d: seconds | param key | fn(p)->[s,text], r: repetitions fn(p)->[n,text], ix: sec|noz|grp,
+ nx: [[n, condition]], note, dead, x (stop/error path), go: sequence link */
+const ST=(n,id,t,o={})=>({n,id,t,...o});
+const ERRX='stop z HMI / alarm / brak emergency';
+
+const SEQ=[
+{k:'auto',name:'AutoCleaning',fb:'worker_autoCleaning',
+ desc:'Mycie automatyczne uruchamiane z HMI. Etap filera wybierany jest z czasu etapu CIP. Najpierw czyszczenie wlotu, potem mycie zbiornika, na końcu mycie dysz. Po CIP_End następuje spust, potem przedmuch i stop. Zawory w krokach „…_WAIT” steruje wywołany blok FB (przycisk przenosi do jego sekwencji).',
+ steps:[
+ ST(0,'IDLE','Czeka na Start z HMI (wMBRun_Cleaning.5). Przy starcie: zamyka A, zatrzymuje i zwalnia ciśnienie, kasuje flagi pracy zbiornika.',{s:'A-',c:'rdy- drn-',p:'rel',nx:[[10,'xMB_AutoCleaning (Start z HMI)']]}),
+ ST(10,'NOZZLE_CLEAN_INIT','Inicjalizacja napędu kolektora myjącego (nozzlePosCleaning.init).',{nx:[[20,'od razu']]}),
+ ST(20,'NOZZLE_CLEAN_START','Start dojazdu kolektora myjącego pod dysze.',{nx:[[30,'od razu']]}),
+ ST(30,'NOZZLE_CLEAN_WAIT','Czeka, aż kolektor myjący dojedzie pod dysze. FB_NOZZLE_POS_CLEAN otwiera uszczelnienie kolektora.',{s:'SEAL+',nx:[[50,'nozzlePosCleaning.done'],[5000,'błąd napędu / brak emergency / alarm'],[3000,'Stop z HMI']]}),
+ ST(50,'CHECK_CLEANING_POS','Sprawdza pozycję mycia dysz. Ustawia CIP_ready.',{c:'rdy+',nx:[[60,'nozzleOnCleaningPos'],[3000,'brak pozycji']]}),
+ ST(60,'SELECT_STAGE','Wybiera etap filera z upływu czasu etapu CIP: (TotalCIPStageTime − TimeRemainingInCIP) / TotalCIPStageTime. Gdy brak etapu (przerwa między etapami CIP), filler czeka tutaj. CIP_ready_next_stage = TRUE.',{c:'nxt+',
+  nx:[[600,'CIP_End'],[200,p=>`upływ < ${p.spB} % (czyszczenie wlotu)`],[300,p=>`${p.spB}–${p.spB+p.spT} % (mycie zbiornika)`],[400,p=>`≥ ${p.spB+p.spT} % (mycie dysz)`],[3000,'Stop z HMI'],[5000,'brak emergency / alarm']]}),
+ ST(200,'CONNECTION_PREPARE','Przejście do czyszczenia wlotu.',{nx:[[210,'od razu']]}),
+ ST(210,'CONNECTION_START','Start FB_CLEAN_CONNECTION (startClean).',{go:'conn',nx:[[220,'connectionCleaning.running'],[3000,'Stop'],[5000,'brak emergency / alarm']]}),
+ ST(220,'CONNECTION_WAIT','Pracuje FB_CLEAN_CONNECTION. Koniec, gdy minie udział czasu etapu (StageEnd = NOT CIP_BypassCleaning_stage).',{go:'conn',d:p=>[p.cipT*p.spB/100,'okno czyszczenia wlotu w etapie CIP'],nx:[[230,'connectionCleaning.done'],[3000,'Stop'],[5000,'brak emergency']]}),
+ ST(230,'CONNECTION_STOP','Stop FB i powrót do wyboru etapu.',{nx:[[60,'od razu']]}),
+ ST(300,'TANK_PREPARE','Przejście do mycia zbiornika.',{nx:[[310,'od razu']]}),
+ ST(310,'TANK_START','Start FB_TANK_CLEANING.',{go:'tank',nx:[[320,'tankCleaning.running'],[3000,'Stop'],[5000,'brak emergency / alarm']]}),
+ ST(320,'TANK_WAIT','Pracuje FB_TANK_CLEANING. Koniec po upływie udziału mycia zbiornika.',{go:'tank',d:p=>[p.cipT*p.spT/100,'okno mycia zbiornika w etapie CIP'],nx:[[330,'tankCleaning.done'],[3000,'Stop'],[5000,'brak emergency / alarm']]}),
+ ST(330,'TANK_STOP','Stop FB i powrót do wyboru etapu.',{nx:[[60,'od razu']]}),
+ ST(400,'NOZZLES_PREPARE','Przejście do mycia dysz.',{nx:[[410,'od razu']]}),
+ ST(410,'NOZZLES_START','Start FB_CLEAN_NOZZLES.',{go:'noz',nx:[[420,'nozzlesCleaning.running'],[3000,'Stop'],[5000,'brak emergency / alarm']]}),
+ ST(420,'NOZZLES_WAIT','Pracuje FB_CLEAN_NOZZLES do końca etapu CIP. Następnie spust przez D i dysze, czeka na CIP_BlowReady.',{go:'noz',d:p=>[p.cipT*(100-p.spB-p.spT)/100,'okno mycia dysz w etapie CIP'],nx:[[430,'nozzlesCleaning.done'],[3000,'Stop'],[5000,'brak emergency / alarm']]}),
+ ST(430,'NOZZLES_STOP','Stop FB i powrót do wyboru etapu (następny etap CIP albo CIP_End).',{nx:[[60,'od razu']]}),
+ ST(600,'DRAIN_OPEN_ALL','Spust po CIP_End: otwiera wszystkie zawory drogi produktu i wszystkie dysze. CIP_ready = TRUE.',{s:'F+ D+ N+ O+ P+ R+ S+ J1+ J2+ A+ T+ H+ I+ n*+',c:'rdy+',lv:0,d:'acD',nx:[[605,'czas spustu'],[3000,'Stop'],[5000,'brak emergency / alarm']],note:'Zawór K nie jest otwierany w spuście.'}),
+ ST(605,'DRAIN_CLOSE_ALL','Zamyka zawory i dysze, potem przedmuch.',{s:'F- N- O- P- R- S- J1- J2- A- T- H- I- n*-',nx:[[510,'od razu'],[3000,'Stop'],[5000,'brak emergency / alarm']],note:'D nie jest zamykany w tym kroku (brak vD_inletDrainValve na liście). Zostaje otwarty do przedmuchu, który i tak go otwiera, a zamyka go STOP (3000).'}),
+ ST(510,'BLOWING_START','Start FB_BLOW_NOZZLES.',{go:'blow',nx:[[520,'nozzlesBlowing.running'],[3000,'Stop'],[5000,'brak emergency / alarm']]}),
+ ST(520,'BLOWING_WAIT','Pracuje FB_BLOW_NOZZLES.',{go:'blow',nx:[[530,'nozzlesBlowing.done'],[3000,'Stop'],[5000,'brak emergency / alarm']]}),
+ ST(530,'BLOWING_STOP','Stop FB przedmuchu. Normalny koniec mycia idzie przez sekwencję STOP.',{nx:[[3000,'od razu']]}),
+ ST(3000,'STOP','Zatrzymanie i zwolnienie ciśnienia. Wszystkie sygnały CIP = FALSE, flagi mycia skasowane. Zamyka A, D, F, H, I, K, N, O, P, R, S, T i dysze. J1 i J2 zostają otwarte. Zatrzymuje wszystkie FB mycia.',{s:'A- D- F- H- I- K- N- O- P- R- S- T- n*-',c:'sup- ret- rdy- drn- blw- prg-',p:'rel',nx:[[3010,'od razu']]}),
+ ST(3010,'STOP_TIMER_RESET','Reset timera.',{nx:[[3020,'od razu']]}),
+ ST(3020,'STOP_WAIT_PRESSURE','Otwiera F, J1, J2, N, O, P, R, S na 10 s: zrzut ciśnienia z kolektorów. Czeka też na koniec COLLECTOR_RELEASE w FB.',{s:'F+ J1+ J2+ N+ O+ P+ R+ S+',lv:0,d:10,nx:[[3030,'10 s i FB bez collectorRelease, albo brak emergency']]}),
+ ST(3030,'STOP_SEALING_VALVE','Zwalnia uszczelnienie kolektora myjącego, zamyka J1 i J2.',{s:'SEAL- J1- J2-',nx:[[3040,'od razu']]}),
+ ST(3040,'STOP_CLOSE_NOZZLES','Zamyka dysze.',{s:'n*-',nx:[[3050,'od razu']]}),
+ ST(3050,'STOP_WAIT_NOZZLES','Czeka 2 s.',{d:2,nx:[[3060,'2 s'],[5000,'brak emergency']]}),
+ ST(3060,'NOZZLE_CLEAN_BACK_INIT','Zamyka F, J1, J2, N, O, P, R, S. Inicjalizacja napędu kolektora myjącego.',{s:'F- J1- J2- N- O- P- R- S-',nx:[[3070,'od razu']]}),
+ ST(3070,'NOZZLE_CLEAN_BACK','Odjazd kolektora myjącego.',{nx:[[3080,'od razu']]}),
+ ST(3080,'NOZZLE_CLEAN_BACK_WAIT','Czeka na odjazd kolektora.',{nx:[[3090,'nozzlePosCleaning.doneBack'],[5000,'alarm / inicjalizacja']]}),
+ ST(3090,'STOP_DONE','Koniec, powrót do IDLE.',{nx:[[0,'od razu']]}),
+ ST(5000,'ERROR','Zamyka dysze i zawory A, D, F, H, K, O, P, R, S, T. Kasuje sygnały CIP, zatrzymuje FB.',{x:1,s:'n*- A- D- F- H- K- O- P- R- S- T-',c:'rdy- drn- blw-',nx:[[5010,'emergency OK i uszczelnienie załączone'],[0,'inaczej: J1, J2 i uszczelnienie wyłączone od razu']],note:'N i I nie są zamykane w kroku ERROR (brak na liście). Do sprawdzenia, czy to zamierzone.'}),
+ ST(5010,'ERROR_COLLECTOR_RELEASE','Dysze zamknięte, J1 i J2 otwarte przez 10 s (zrzut ciśnienia kolektora myjącego), potem zamyka J i zwalnia uszczelnienie.',{x:1,s:'n*- J1+ J2+',d:10,nx:[[0,'10 s (i FB bez collectorRelease) albo brak emergency: J1-, J2-, uszczelnienie-']]}),
+ ST(100,'EMPTYING_PREPARE','Opróżnianie zbiornika w mycie automatycznym. Żadne przejście tu nie prowadzi.',{dead:1,go:'emp',nx:[[110,'']]}),
+ ST(110,'EMPTYING_START','Start FB_TANK_EMPTYING (nieosiągalny).',{dead:1,go:'emp',nx:[[120,'']]}),
+ ST(120,'EMPTYING_WAIT','Czekanie na opróżnianie (nieosiągalny).',{dead:1,nx:[[130,'']]}),
+ ST(130,'EMPTYING_STOP','Stop opróżniania, potem CONNECTION_PREPARE (nieosiągalny).',{dead:1,nx:[[200,'']]}),
+ ST(2000,'FINISH_RESET','Kasowanie flag i zamknięcie zaworów (nieosiągalny, koniec idzie przez STOP).',{dead:1,nx:[[0,'']]})]},
+
+{k:'emp',name:'Emptying',fb:'FB_TANK_EMPTYING',lv0:60,pk:'ePress',
+ desc:'Opróżnianie zbiornika z produktu powietrzem pod ciśnieniem. Kolejno: przez F (30 s), dopróżnienie do pustego zbiornika, potem sekcje kolektora O, P, R, S po kolei i dysze po kolei do kolektora myjącego (J1, J2). Na końcu zwolnienie ciśnienia i wyłączenie CIP.',
+ steps:[
+ ST(0,'IDLE','Czeka na start. Przy starcie zatrzymuje i zwalnia ciśnienie.',{p:'rel',nx:[[5,'xTankStartEmptying']]}),
+ ST(5,'WAIT_CIP_PURGE_READY','Żądanie purge i pompy powrotnej do stacji CIP.',{c:'ret+ prg+',nx:[[10,'CIP_Route_ok i CIP_Purge_ready'],[1000,'stop']]}),
+ ST(10,'WAIT_PRESSURE_LOW','Czeka na ciśnienie w zbiorniku < 0,10 bar.',{nx:[[20,'p < 0,10 bar'],[1000,'stop']]}),
+ ST(20,'SET_PRESSURE','Start regulacji ciśnienia, gdy ciśnienie zadane > 0, inaczej zwolnienie.',{p:'srE',nx:[[30,'od razu']]}),
+ ST(30,'WAIT_PRESSURE_OK','Czeka na osiągnięcie ciśnienia zadanego.',{nx:[[100,'xPressureValueOk'],[1000,'stop / alarm']]}),
+ ST(100,'OPEN_DRAIN_VALVES','Zamyka N, otwiera A i F.',{s:'N- A+ F+',nx:[[110,'F i A otwarte'],[1000,'stop / alarm']]}),
+ ST(110,'DRAIN_TIMER_RESET','Reset timera.',{nx:[[120,'od razu']]}),
+ ST(120,'DRAIN_SET_PRESSURE','Start ciśnienia (gdy zadane > 0).',{p:'srE',nx:[[130,'od razu']]}),
+ ST(130,'DRAIN_BY_DRAIN','Opróżnianie przez F. Timer liczy tylko przy CIP_Purge_ready.',{lv:20,d:p=>[30,'stała 30 s (WORK_TANK_DRIVES: timeDrainingByDrain)'],nx:[[200,'czas'],[1000,'stop / alarm']]}),
+ ST(200,'CLOSE_INLET_VALVE','Zamyka A.',{s:'A-',nx:[[210,'A zamknięty'],[1000,'stop / alarm']]}),
+ ST(210,'EMPTY_TIMER_RESET','Reset timera.',{nx:[[220,'od razu']]}),
+ ST(220,'EMPTY_TIMER_RESET_2','Reset timera.',{nx:[[230,'od razu']]}),
+ ST(230,'EMPTY_TANK','Opróżnianie przez F do pustego zbiornika (poziom ≤ iTankZeroLevel = 1 % przez 1 s), potem dodatkowy czas.',{lv:0,d:'eTank',nx:[[300,'pusty zbiornik + czas i Purge_ready'],[1000,'stop / alarm']],note:'Przy recepturze 55 czas = 0 s: przejście zaraz po wykryciu pustego zbiornika.'}),
+ ST(300,'NOZZLE_TIMER_RESET','Reset timera.',{nx:[[310,'od razu']]}),
+ ST(310,'OPEN_MANIFOLD_VALVES','Zamyka F, otwiera N, J1, J2.',{s:'F- N+ J1+ J2+',nx:[[312,'zawory w pozycji (sekcja = 1)'],[1000,'stop / alarm']]}),
+ ST(312,'DRAIN_SECTION_OPEN','Otwiera zawór sekcji: 1 O, 2 P, 3 R, 4 S.',{ix:'sec',s:'$S+',nx:[[314,'zawór sekcji otwarty'],[1000,'stop / alarm']]}),
+ ST(314,'DRAIN_SECTION','Opróżnianie kolektora produktu przez N i otwartą sekcję. Timer liczy przy Purge_ready.',{ix:'sec',d:'secT',r:p=>[4,'4 sekcje'],nx:[[316,'czas'],[1000,'stop / alarm']]}),
+ ST(316,'DRAIN_SECTION_CLOSE','Zamyka zawór sekcji. Następna sekcja albo dysze.',{ix:'sec',s:'$S-',nx:[[312,'sekcja < 4'],[320,'po sekcji S (dysza = 1)'],[1000,'stop / alarm']]}),
+ ST(320,'OPEN_NOZZLES','Otwiera jedną dyszę (pozostałe zamknięte).',{ix:'noz',s:'n$+',nx:[[330,'dysza otwarta'],[1000,'stop / alarm']]}),
+ ST(330,'DRAIN_BY_NOZZLES','Opróżnianie przez dyszę do kolektora myjącego i J1/J2. Bez Purge_ready dysza się zamyka i timer stoi.',{ix:'noz',d:'eNoz',r:p=>[32,'32 dysze'],nx:[[335,'czas'],[1000,'stop / alarm']]}),
+ ST(335,'NOZZLE_CLOSE','Zamyka dyszę, 0,5 s. Następna dysza albo koniec.',{ix:'noz',s:'n*-',d:0.5,r:p=>[32,'32 dysze'],nx:[[320,'dysza < 32'],[340,'po dyszy 32'],[1000,'stop / alarm']]}),
+ ST(340,'PASS_340','Przejście.',{nx:[[500,'od razu']]}),
+ ST(500,'STOP_PRESSURE','Zatrzymanie i zwolnienie ciśnienia.',{p:'rel',nx:[[510,'od razu']]}),
+ ST(510,'WAIT_PRESSURE_RELEASED','Czeka na ciśnienie < 0,10 bar.',{nx:[[520,'p < 0,10 bar'],[1000,'stop'],[5000,'alarm']]}),
+ ST(520,'MANIFOLD_TIMER_RESET','Reset timera.',{nx:[[530,'od razu']]}),
+ ST(530,'WAIT_DRAIN_VALVE_OPEN','Czeka na otwarty zawór odpływu stacji CIP (max 30 s).',{nx:[[540,'CIP_DrainValveOpen'],[1000,'30 s']]}),
+ ST(540,'CIP_OFF','Wyłącza CIP supply, pompę powrotną i purge request.',{c:'sup- ret- prg-',nx:[[550,'od razu']]}),
+ ST(550,'WAIT_DRAIN_VALVE_OPEN_2','Czeka na otwarty zawór odpływu CIP (max 30 s).',{d:30,nx:[[560,'CIP_DrainValveOpen'],[1000,'30 s']]}),
+ ST(560,'TIMER_RESET_2','Reset timera.',{nx:[[570,'od razu']]}),
+ ST(570,'WAIT_DRAIN_VALVE_CLOSED','Czeka na zamknięcie zaworu odpływu CIP (max 30 s).',{nx:[[540,'zawór odpływu zamknięty'],[1000,'30 s']],note:'Po zamknięciu zaworu odpływu przejście wraca do 540, a 550 czeka na jego ponowne otwarcie. Koniec następuje praktycznie zawsze przez timeout 30 s.'}),
+ ST(1000,'END_STOP_VALVES','Zamyka A, D, F, H, K, N, O, P, R, S, zwalnia ciśnienie, wyłącza CIP. Przy stopie / alarmie z emergency OK i otwartym J: COLLECTOR_RELEASE. Inaczej zamyka J1, J2.',{s:'A- D- F- H- K- N- O- P- R- S- J1- J2-',c:'sup- ret- prg-',p:'rel',nx:[[1005,'stop / alarm, emergency OK, J otwarty'],[1010,'normalny koniec']]}),
+ ST(1005,'COLLECTOR_RELEASE','Stop / alarm: dysze zamknięte, J1 i J2 otwarte 10 s (zrzut ciśnienia kolektora myjącego), potem zamyka J.',{x:1,s:'n*- J1+ J2+',d:10,nx:[[1010,'10 s albo brak emergency (J1-, J2-)']]}),
+ ST(1010,'END_CLOSE_NOZZLES','Zamyka dysze.',{s:'n*- J1- J2-',nx:[[1020,'od razu']]}),
+ ST(1020,'END_CIP_OFF','Wyłącza sygnały CIP.',{c:'sup- ret- prg-',nx:[[1030,'od razu']]}),
+ ST(1030,'END_WAIT_DRAIN_VALVE','Czeka na otwarty zawór odpływu CIP, max 30 s.',{nx:[[1040,'CIP_DrainValveOpen albo 30 s'],[5000,'alarm']]}),
+ ST(1040,'END_DONE','Koniec, powrót do IDLE.',{nx:[[0,'od razu']]}),
+ ST(5000,'ERROR','Błąd.',{x:1,nx:[[1000,'od razu']]}),
+ ST(60,'SELECT_DRAIN_MODE','Wybór trybu (F / zbiornik / dysze). Żadne przejście tu nie prowadzi: WAIT_PRESSURE_OK idzie wprost do 100.',{dead:1,nx:[[100,'timeDrainingByDrain > 0'],[200,'timeTankEmptying > 0'],[300,'inaczej']]})]},
+
+{k:'conn',name:'Connection cleaning',fb:'FB_CLEAN_CONNECTION',lv0:0,pk:'cPress',
+ desc:'Czyszczenie wlotu: roztwór CIP płynie linią produktu. Najpierw przez spust D, potem przez A do zbiornika i spustem F. Rundy powtarzają się do końca okna czasowego (StageEnd). Mycie sekcji kolektora O/P/R/S przeniesiono do mycia dysz, kroki 230–305 są pomijane.',
+ steps:[
+ ST(0,'IDLE','Czeka na start, zatrzymuje i zwalnia ciśnienie.',{p:'rel',nx:[[5,'xStartConnectionClean']]}),
+ ST(5,'WAIT_CIP_READY','Etap CIP ≠ 1: Open drain = TRUE. Etap 1: Blow request = TRUE.',{c:'drn+ blw-',nx:[[10,'Route_ok i CIP_Ready i (DrainValveOpen albo w etapie 1 BlowReady)'],[1000,'stop'],[5000,'alarm']]}),
+ ST(10,'RESET_TIMERS','Reset timerów.',{nx:[[20,'od razu']]}),
+ ST(20,'SET_PRESSURE','Start ciśnienia, gdy wMB_EmptyingPoint > 0, inaczej zwolnienie. Wartość zadana regulatora w myciu: ciśnienie mycia (Clean).',{p:'srE',nx:[[30,'od razu']]}),
+ ST(30,'WAIT_PRESSURE_OK','Czeka na ciśnienie.',{nx:[[100,'xPressureValueOk'],[5000,'stop / alarm']]}),
+ ST(100,'OPEN_INLET_DRAIN','Zamyka N, otwiera D.',{s:'N- D+',nx:[[105,'D otwarty'],[1000,'stop'],[5000,'alarm']]}),
+ ST(105,'CLOSE_INLET_VALVE','Po 1 s zamyka A, N, O, P, R, S.',{s:'A- N- O- P- R- S-',d:1,nx:[[110,'A zamknięty'],[1000,'stop'],[5000,'alarm']]}),
+ ST(110,'WAIT_CIP_RUNNING','CIP ready i CIP supply = TRUE, Open drain = FALSE. Gdy CIP pracuje: pompa powrotna.',{c:'rdy+ sup+ drn- nxt- ret+',nx:[[120,'CIP_running i czas etapu > 0'],[1000,'stop'],[5000,'alarm']]}),
+ ST(120,'INLET_DRAIN_TIMER_RESET','Reset timera.',{nx:[[130,'od razu']]}),
+ ST(130,'CLEAN_INLET_DRAIN','Mycie linii wlotu przez spust D.',{d:'inD',nx:[[200,'czas'],[500,'StageEnd'],[1000,'stop'],[5000,'alarm / CIP nie pracuje']]}),
+ ST(200,'OPEN_DRAIN_INLET','Otwiera F i A.',{s:'F+ A+',nx:[[205,'F i A otwarte'],[1000,'stop'],[5000,'alarm']]}),
+ ST(205,'CLOSE_INLET_DRAIN','Po 1 s zamyka D.',{s:'D-',d:1,nx:[[210,'D zamknięty'],[1000,'stop'],[5000,'alarm']]}),
+ ST(210,'INLET_TIMER_RESET','Reset timera.',{nx:[[220,'od razu']]}),
+ ST(220,'CLEAN_INLET','Mycie zaworu A i zbiornika do spustu F. Utrzymanie poziomu: > max zamyka A, < min+2 otwiera A (w konfiguracji bypass przez D). Na końcu zamyka F.',{lv:8,d:'inD',nx:[[310,'czas (F-)'],[500,'StageEnd'],[1000,'stop'],[5000,'alarm / CIP nie pracuje']],note:'Ten krok używa czasu mycia odpływów D, F (inletDrainCleaningDuration), a nie wMB_TankDrainTime.'}),
+ ST(310,'CHECK_STAGE_END','Koniec okna albo następna runda.',{s:'F-',nx:[[500,'StageEnd'],[100,'kolejna runda']]}),
+ ST(500,'STAGE_END_OPEN_INLET_DRAIN','Otwiera D, Open drain = FALSE.',{s:'D+',c:'drn-',nx:[[505,'od razu']]}),
+ ST(505,'STAGE_END_DELAY','Czeka 1 s.',{d:1,nx:[[510,'1 s']]}),
+ ST(510,'STAGE_END_CLOSE_VALVES','Zamyka A, F, N, O, P, R, S. D zostaje otwarty.',{s:'A- F- N- O- P- R- S-',nx:[[1000,'od razu']]}),
+ ST(1000,'END','Gotowe (done).',{nx:[[1010,'od razu']]}),
+ ST(1010,'END_CLOSE_VALVES','Zamyka A, F, H, J1, J2, K, N, O, P, R, S. Zatrzymuje i zwalnia ciśnienie, wyłącza CIP supply i pompę powrotną.',{s:'A- F- H- J1- J2- K- N- O- P- R- S-',c:'sup- ret-',p:'rel',nx:[[1020,'od razu']],note:'D, I i T nie są zamykane na końcu FB. D zostaje otwarty do następnego kroku mycia.'}),
+ ST(1020,'END_CLOSE_NOZZLES','Zamyka dysze.',{s:'n*-',nx:[[1030,'od razu']]}),
+ ST(1030,'END_DONE','Powrót do IDLE.',{nx:[[0,'od razu']]}),
+ ST(5000,'ERROR','Błąd.',{x:1,nx:[[1010,'od razu']]}),
+ ...[[230,'OPEN_MANIFOLD_O','N+ O+'],[235,'CLOSE_DRAIN','F-'],[240,'MANIFOLD_O_TIMER_RESET',''],[245,'CLEAN_MANIFOLD_O',''],[250,'OPEN_MANIFOLD_P','P+'],[255,'CLOSE_MANIFOLD_O','O-'],[260,'MANIFOLD_P_TIMER_RESET',''],[265,'CLEAN_MANIFOLD_P',''],[270,'OPEN_MANIFOLD_R','N+ R+'],[275,'CLOSE_MANIFOLD_P','P-'],[280,'MANIFOLD_R_TIMER_RESET',''],[285,'CLEAN_MANIFOLD_R',''],[290,'OPEN_MANIFOLD_S','N+ S+'],[295,'CLOSE_MANIFOLD_R','R-'],[300,'MANIFOLD_S_TIMER_RESET',''],[305,'CLEAN_MANIFOLD_S','']].map(([n,id,s])=>ST(n,id,'Mycie sekcji kolektora w FB_CLEAN_CONNECTION, pominięte: CLEAN_INLET idzie wprost do CHECK_STAGE_END. Kolektor myje teraz FB_CLEAN_NOZZLES.',{dead:1,s,d:id.startsWith('CLEAN_M')?'manD':undefined,nx:[]}))]},
+
+{k:'tank',name:'Tank cleaning',fb:'FB_TANK_CLEANING',lv0:0,pk:'cPress',
+ desc:'Mycie zbiornika kulami myjącymi H i I. Roztwór CIP płynie przez T, a spust F jest otwarty. Zawór K (mycie zaworu odpowietrzającego M) pulsuje: 0,4 s otwarty, potem przerwa. Poziom pilnuje D. Koniec okna: D otwarty, zamknięcie kul, krótki wydmuch przez F.',
+ steps:[
+ ST(0,'IDLE','Czeka na start, zatrzymuje i zwalnia ciśnienie.',{p:'rel',nx:[[5,'xStartTankCleaning']]}),
+ ST(5,'WAIT_CIP_READY','Etap CIP ≠ 1: Open drain, etap 1: Blow request. CIP_ready_next_stage = FALSE.',{c:'drn+ blw- nxt-',nx:[[10,'Route_ok i CIP_Ready i (DrainValveOpen albo BlowReady)'],[1000,'stop'],[5000,'alarm']]}),
+ ST(10,'PASS_10','Przejście.',{nx:[[20,'od razu']]}),
+ ST(20,'WAIT_PRESSURE_LOW','Czeka na ciśnienie < 0,10 bar.',{nx:[[30,'p < 0,10 bar'],[1000,'stop'],[5000,'alarm']]}),
+ ST(30,'RESET_TIMERS','Reset timerów.',{nx:[[110,'od razu']]}),
+ ST(110,'CIP_SUPPLY_ON','CIP supply i pompa powrotna.',{c:'sup+ ret+',nx:[[300,'od razu'],[1000,'stop']]}),
+ ST(300,'SPRAYBALLS_CLEAN','Zamyka N, otwiera F, H, I, T. Po otwarciu: CIP ready, Open drain = FALSE, D zamknięty. K pulsuje: 0,4 s otwarty, potem przerwa. Poziom > max otwiera D, < min zamyka D. Trwa do końca okna mycia zbiornika.',{s:'N- F+ H+ I+ T+ D- K+',c:'rdy+ drn-',lv:8,d:p=>[p.cipT*p.spT/100,'do StageEnd (okno mycia zbiornika)'],nx:[[470,'StageEnd'],[1000,'stop'],[5000,'alarm / CIP nie pracuje']],note:'K na schemacie pokazano jako otwarty, czyli impuls 0,4 s co czas przerwy K.'}),
+ ST(470,'OPEN_INLET_DRAIN','Otwiera D, Open drain = FALSE, 1 s.',{s:'D+ K-',c:'drn-',d:1,nx:[[480,'1 s']]}),
+ ST(480,'CLOSE_SPRAY_VALVES','Zamyka H, I, K, T.',{s:'H- I- K- T-',nx:[[500,'od razu']]}),
+ ST(500,'PASS_500','Przejście.',{nx:[[501,'od razu']]}),
+ ST(501,'CLOSE_SPRAY_VALVES_2','Ponownie zamyka H, I, K, T.',{nx:[[505,'od razu']]}),
+ ST(505,'SET_PRESSURE','Start ciśnienia, gdy wMB_EmptyingPoint > 0: wydmuch resztek przez otwarty F.',{p:'srE',lv:0,nx:[[520,'od razu']]}),
+ ST(520,'WAIT_AFTER_EMPTYING','Wydmuch przez F przez czas po opróżnieniu.',{d:'eTank',nx:[[530,'czas'],[1000,'stop']],note:'Czas = wMB_TankClean_EmptyingTankTime. Przy recepturze 55 wynosi 0 s, więc wydmuchu praktycznie nie ma.'}),
+ ST(530,'STOP_PRESSURE','Zatrzymanie i zwolnienie ciśnienia. Zamyka F, J1 i dysze.',{s:'F- J1- n*-',p:'rel',nx:[[1000,'od razu']]}),
+ ST(1000,'END','Gotowe.',{nx:[[1010,'od razu']]}),
+ ST(1010,'END_CLOSE_VALVES','Zamyka A, H, I, F, T, J1, J2, K, N. Zwalnia ciśnienie, wyłącza CIP supply i pompę powrotną. D zostaje otwarty.',{s:'A- H- I- F- T- J1- J2- K- N-',c:'sup- ret-',p:'rel',nx:[[1020,'od razu']]}),
+ ST(1020,'END_CLOSE_NOZZLES','Zamyka dysze.',{s:'n*-',nx:[[1030,'od razu']]}),
+ ST(1030,'END_DONE','Powrót do IDLE.',{nx:[[0,'od razu']]}),
+ ST(5000,'ERROR','Błąd.',{x:1,nx:[[1010,'od razu']]}),
+ ST(200,'SPRAY_START','Wariant cykliczny kul (F, K, T otwarte). Nieosiągalny.',{dead:1,s:'N- F+ K+ T+',nx:[[205,'CIP running']]}),
+ ST(205,'SPRAY_I_STOP','Zamyka I po 200 ms (nieosiągalny).',{dead:1,s:'I-',nx:[[210,'']]}),
+ ST(210,'SPRAY_VENTING_VALVE','Mycie zaworu odpowietrzającego (nieosiągalny).',{dead:1,nx:[[220,'']]}),
+ ST(220,'SPRAY_H_OPEN','Otwiera H (nieosiągalny).',{dead:1,s:'H+',nx:[[225,'']]}),
+ ST(225,'SPRAY_K_STOP','Zamyka K po 100 ms (nieosiągalny).',{dead:1,s:'K-',nx:[[230,'']]}),
+ ST(230,'SPRAY_H','Mycie kulą H (nieosiągalny).',{dead:1,d:'spray',nx:[[240,'']]}),
+ ST(240,'SPRAY_I_OPEN','Otwiera I (nieosiągalny).',{dead:1,s:'I+',nx:[[245,'']]}),
+ ST(245,'SPRAY_H_STOP','Zamyka H po 1 s (nieosiągalny).',{dead:1,s:'H-',nx:[[250,'']]}),
+ ST(250,'SPRAY_I','Mycie kulą I (nieosiągalny).',{dead:1,d:'spray',nx:[[270,'']]}),
+ ST(270,'SPRAY_NEXT_CYCLE','Następny cykl albo koniec (nieosiągalny).',{dead:1,nx:[[470,'StageEnd'],[200,'inaczej']]}),
+ ST(510,'WAIT_TANK_EMPTY','Czeka na pusty zbiornik. Pomijany: SET_PRESSURE idzie wprost do 520.',{dead:1,nx:[[520,'']]}),
+ ST(540,'OPEN_INLET_VALVE','Otwiera A na 1 s (nieosiągalny).',{dead:1,s:'A+',nx:[[550,'']]}),
+ ST(550,'CLOSE_INLET_DRAIN','Zamyka D (nieosiągalny).',{dead:1,s:'D-',nx:[[1000,'']]})]},
+
+{k:'noz',name:'Nozzles cleaning',fb:'FB_CLEAN_NOZZLES',lv0:0,pk:'cPress',
+ desc:'Mycie dysz: roztwór CIP wpływa przez A do zbiornika. Najpierw sekcje kolektora produktu (N + O, P, R, S po kolei, start każdej przy poziomie ≥ max). Potem dysze pojedynczo, po 8 albo wszystkie do kolektora myjącego i J1/J2. Na koniec etapu spust przez D i dysze.',
+ steps:[
+ ST(0,'IDLE','Czeka na start, zatrzymuje i zwalnia ciśnienie.',{p:'rel',nx:[[5,'xStartNozzlesCleaning']]}),
+ ST(5,'WAIT_CIP_READY','Etap CIP ≠ 1: Open drain, etap 1: Blow request.',{c:'drn+ blw- nxt-',nx:[[10,'Route_ok i CIP_Ready i (DrainValveOpen albo BlowReady)'],[1000,'stop']]}),
+ ST(10,'WAIT_PRESSURE_LOW','Czeka na ciśnienie < 0,10 bar.',{nx:[[20,'p < 0,10 bar'],[1000,'stop']]}),
+ ST(20,'RESET_TIMERS','Reset timerów.',{nx:[[30,'od razu']]}),
+ ST(30,'SET_PRESSURE','Start ciśnienia, gdy wMB_EmptyingPoint > 0. Wartość zadana: ciśnienie mycia.',{p:'srE',nx:[[40,'od razu']]}),
+ ST(40,'CHECK_START','Start nadal aktywny?',{nx:[[100,'tak'],[1000,'stop']]}),
+ ST(100,'PASS_100','Przejście.',{nx:[[110,'od razu']]}),
+ ST(110,'OPEN_INLET_VALVE','Otwiera A. Po otwarciu: zamyka D, CIP supply i CIP ready. Gdy CIP pracuje: pompa powrotna, sekcja = 1.',{s:'A+ D-',c:'sup+ rdy+ ret+',lv:10,nx:[[150,'A otwarty i CIP_running'],[435,'StageEnd'],[1000,'stop'],[5000,'alarm / CIP nie pracuje']]}),
+ ST(150,'MANIFOLD_WAIT_LVL_MAX','N zamknięty, utrzymanie poziomu. Czeka, aż poziom ≥ max.',{ix:'sec',s:'N-',lv:10,nx:[[160,p=>`poziom ≥ ${p.lMax} %`],[435,'StageEnd'],[1000,'stop'],[5000,'alarm / CIP nie pracuje']]}),
+ ST(160,'MANIFOLD_OPEN','Otwiera N i zawór sekcji: 1 O, 2 P, 3 R, 4 S.',{ix:'sec',s:'N+ $S+',nx:[[170,'N i sekcja otwarte'],[435,'StageEnd'],[1000,'stop']]}),
+ ST(170,'MANIFOLD_CLEAN','Mycie sekcji. Gdy poziom < min: zamyka N, zapamiętuje czas, wraca do 150.',{ix:'sec',s:'N+',lv:7,d:'mT',r:p=>[4,'4 sekcje'],nx:[[180,'czas netto'],[150,p=>`poziom < ${p.lMin} % (pauza)`],[435,'StageEnd'],[1000,'stop']]}),
+ ST(180,'MANIFOLD_CLOSE','Zamyka zawór sekcji. Następna sekcja albo dysze.',{ix:'sec',s:'$S-',nx:[[150,'sekcja < 4'],[230,'po sekcji S']]}),
+ ST(230,'CLOSE_MANIFOLD_VALVES','Zamyka O, P, R, S, otwiera J1 i J2. N zostaje otwarty.',{s:'O- P- R- S- J1+ J2+ N+',nx:[[300,'zawory w pozycji'],[1000,'stop']]}),
+ ST(300,'SELECT_NOZZLE_MODE','Wybór trybu według grupowania. Warunek: poziom ≥ min (albo etap CIP 1).',{nx:[[310,'grupowanie 0: pojedynczo'],[410,'grupowanie 1: po 8'],[350,'grupowanie 2: wszystkie'],[435,'StageEnd']]}),
+ ST(310,'BY_ONE_OPEN','Otwiera dyszę (pozostałe zamknięte) na czas mycia dyszy.',{ix:'noz',s:'n$+',d:'nT',r:p=>[32,'32 dysze'],nx:[[320,'czas']]}),
+ ST(320,'BY_ONE_NEXT','Zamyka dyszę, opóźnienie 0,5 s.',{ix:'noz',s:'n*-',d:0.5,r:p=>[32,'32 dysze'],nx:[[300,'dysza < 32'],[430,'po dyszy 32'],[435,'StageEnd']]}),
+ ST(350,'ALL_OPEN','Wszystkie 32 dysze otwarte do końca etapu.',{s:'n*+',nx:[[435,'StageEnd (dysze zamknięte)']]}),
+ ST(410,'BY_8_OPEN','Otwiera grupę 8 dysz: 1–8, 9–16, 17–24, 25–32.',{ix:'grp',s:'g$+',d:'nT',r:p=>[4,'4 grupy'],nx:[[415,'czas']]}),
+ ST(415,'BY_8_CLOSE_ALL','Zamyka wszystkie dysze.',{s:'n*-',nx:[[420,'od razu']]}),
+ ST(420,'BY_8_CLOSE_DELAY','Opóźnienie 0,5 s.',{d:0.5,r:p=>[4,'4 grupy'],nx:[[300,'grupa < 4'],[430,'po grupie 4'],[435,'StageEnd']]}),
+ ST(430,'NEXT_CLEAN_CYCLE','Następny cykl mycia dysz albo koniec etapu.',{nx:[[300,'kolejny cykl'],[435,'StageEnd']]}),
+ ST(435,'STAGE_END_OPEN_INLET_DRAIN','Open drain = FALSE, Blow request = TRUE, otwiera D. Czeka 1 s i na CIP_BlowReady.',{s:'D+ n*-',c:'drn- blw+',d:1,nx:[[440,'1 s i CIP_BlowReady']]}),
+ ST(440,'CLOSE_INLET_VALVE','Zamyka A, wyłącza CIP supply.',{s:'A-',c:'sup-',nx:[[450,'od razu']]}),
+ ST(450,'EMPTY_OPEN_NOZZLES','Otwiera wszystkie dysze.',{s:'n*+',nx:[[460,'od razu']]}),
+ ST(460,'WAIT_TANK_EMPTY','Czeka na pusty zbiornik (≤ 5 % przez 1 s).',{lv:0,nx:[[470,'zbiornik pusty'],[1000,'stop']]}),
+ ST(470,'WAIT_AFTER_EMPTYING','Czeka 5 s (stała w FB).',{d:5,nx:[[1000,'5 s']]}),
+ ST(1000,'END','Gotowe.',{nx:[[1010,'od razu']]}),
+ ST(1010,'END_CLOSE_VALVES','Zamyka A, F, H, J1, J2, K, N, O, P, R, S. Zwalnia ciśnienie, wyłącza CIP supply i pompę powrotną. D zostaje otwarty.',{s:'A- F- H- J1- J2- K- N- O- P- R- S-',c:'sup- ret-',p:'rel',nx:[[1020,'od razu']]}),
+ ST(1020,'END_CLOSE_NOZZLES','Zamyka dysze.',{s:'n*-',nx:[[1030,'od razu']]}),
+ ST(1030,'END_DONE','Powrót do IDLE.',{nx:[[0,'od razu']]}),
+ ST(5000,'ERROR','Stop / alarm: zamyka zawory, J1 i J2 zostają.',{x:1,s:'A- F- H- K- N- O- P- R- S-',nx:[[1005,'emergency OK'],[1010,'brak emergency']]}),
+ ST(1005,'COLLECTOR_RELEASE','Dysze zamknięte, J1 i J2 otwarte 10 s (zrzut ciśnienia kolektora myjącego), potem END_CLOSE_VALVES.',{x:1,s:'n*- J1+ J2+',d:10,nx:[[1010,'10 s albo brak emergency']]}),
+ ST(120,'CIP_SUPPLY_OFF','Nieosiągalny.',{dead:1,c:'sup-',nx:[[200,'']]}),
+ ST(200,'OPEN_MANIFOLD_VALVES','Otwiera N, O, P, R, S naraz (stary wariant, nieosiągalny).',{dead:1,s:'N+ O+ P+ R+ S+',nx:[[210,'']]}),
+ ST(210,'MANIFOLD_TIMER_RESET','Nieosiągalny.',{dead:1,nx:[[220,'']]}),
+ ST(220,'CLEAN_MANIFOLD','Mycie kolektora wszystkimi sekcjami naraz (nieosiągalny).',{dead:1,d:'mT',nx:[[230,'']]})]},
+
+{k:'blow',name:'Blowing',fb:'FB_BLOW_NOZZLES',lv0:5,pk:'bPress',m:'air',
+ desc:'Przedmuch powietrzem ze zbiornika pod ciśnieniem. Kolejno: wloty H, I, T, D (30 s), zbiornik przez F (cykle), sekcje kolektora N + O, P, R, S, dysze po kolei do kolektora myjącego, opróżnienie i zwolnienie ciśnienia. Utrata CIP_BlowReady w trakcie powoduje pauzę (2000–2030).',
+ steps:[
+ ST(0,'IDLE','Czeka na start. Zatrzymuje regulację ciśnienia, cykl = 0, dysza = 1.',{p:'stop',nx:[[5,'xStartNozzlesBlowing']]}),
+ ST(5,'WAIT_CIP_BLOW_READY','Open drain = FALSE, Blow request = TRUE.',{c:'drn- blw+',nx:[[10,'CIP_Route_ok i CIP_BlowReady'],[1000,'stop / alarm']]}),
+ ST(10,'RESET_TIMERS','Reset timerów.',{nx:[[20,'od razu']]}),
+ ST(20,'SET_PRESSURE','Start ciśnienia przedmuchu (gdy zadane > 0).',{p:'srB',nx:[[30,'od razu']]}),
+ ST(30,'WAIT_PRESSURE_OK','Czeka na ciśnienie.',{nx:[[40,'xPressureValueOk'],[1000,'stop / alarm']]}),
+ ST(40,'INLET_BLOW_OPEN','Otwiera H, I, T, D.',{s:'H+ I+ T+ D+',nx:[[50,'wszystkie otwarte'],[2000,'utrata BlowReady'],[1000,'stop / alarm']]}),
+ ST(50,'INLET_BLOW','Przedmuch wlotów: zbiornik → H, I → T → linia wlotu → D.',{d:30,nx:[[60,'30 s (stała timInletBlow)'],[2000,'utrata BlowReady'],[1000,'stop / alarm']]}),
+ ST(60,'INLET_BLOW_CLOSE','Zamyka H, I, T, D.',{s:'H- I- T- D-',nx:[[100,'wszystkie zamknięte'],[1000,'stop / alarm']]}),
+ ST(100,'TANK_BLOW_OPEN_DRAIN','Otwiera F.',{s:'F+',nx:[[110,'F otwarty'],[2000,'utrata BlowReady'],[1000,'stop / alarm']]}),
+ ST(110,'TANK_BLOW_TIMER_RESET','Reset timera.',{nx:[[120,'od razu']]}),
+ ST(120,'TANK_BLOW_OPEN','Przedmuch zbiornika przez F.',{d:'bOpen',r:p=>[p.bCyc,'cykle zbiornika'],nx:[[130,'czas']]}),
+ ST(130,'TANK_BLOW_CLOSE_DRAIN','Zamyka F.',{s:'F-',nx:[[140,'F zamknięty']]}),
+ ST(140,'TANK_BLOW_CLOSED','Przerwa, odbudowa ciśnienia.',{d:'bClose',r:p=>[p.bCyc,'cykle zbiornika'],nx:[[150,'czas']]}),
+ ST(150,'TANK_BLOW_NEXT_CYCLE','Licznik cykli +1 (start od 0).',{nx:[[100,p=>`cykl < ${p.bCyc}`],[160,'po ostatnim cyklu (licznik = 1)']]}),
+ ST(160,'MANIFOLD_WAIT_PRESSURE','Czeka na ciśnienie.',{nx:[[200,'xPressureValueOk']]}),
+ ST(200,'MANIFOLD_OPEN','Otwiera N i sekcję cyklu: 1 O, 2 P, 3 R, 4 S.',{ix:'sec',s:'N+ $S+',nx:[[210,'otwarte']]}),
+ ST(210,'MANIFOLD_TIMER_RESET','Reset timera.',{nx:[[220,'od razu']]}),
+ ST(220,'MANIFOLD_BLOW','Przedmuch sekcji kolektora produktu.',{ix:'sec',d:'bMan',r:p=>[4,'4 sekcje'],nx:[[230,'czas']]}),
+ ST(230,'MANIFOLD_CLOSE','Zamyka O, P, R, S (N zostaje otwarty).',{s:'O- P- R- S-',nx:[[240,'zamknięte']]}),
+ ST(240,'MANIFOLD_NEXT','Następna sekcja albo dysze (licznik = 1).',{nx:[[200,'sekcja < 4'],[250,'po sekcji S']]}),
+ ST(250,'NOZZLES_WAIT_PRESSURE','Czeka na ciśnienie.',{nx:[[300,'xPressureValueOk']]}),
+ ST(300,'NOZZLES_OPEN_COLLECTOR','Otwiera J1 i J2.',{s:'J1+ J2+',nx:[[310,'J1 i J2 otwarte']]}),
+ ST(310,'NOZZLE_OPEN','Otwiera dyszę.',{ix:'noz',s:'n$+',d:'bNoz',r:p=>[32*Math.max(1,p.bNozC-1),'32 dysze × cykle'],nx:[[320,'czas']]}),
+ ST(320,'NOZZLE_NEXT','Ustawia close dla poprzedniej dyszy, następna dysza.',{ix:'noz',nx:[[300,'dysza < 32'],[330,'po dyszy 32']],note:'Ustawiane jest tylko close := TRUE. open poprzedniej dyszy pozostaje TRUE: do sprawdzenia, czy FB dyszy daje close priorytet.'}),
+ ST(330,'NOZZLE_NEXT_CYCLE','Licznik cykli +1 (licznik startuje od 1 po kolektorze).',{nx:[[300,'kolejny cykl'],[340,p=>`licznik ≥ ${p.bNozC}`]],note:'Licznik startuje od 1, więc liczba cykli dysz = parametr − 1 (minimum 1). Przy recepturze 55 (2) dysze są przedmuchiwane jeden raz.'}),
+ ST(340,'CLOSE_INLET_VALVE','Zamyka A.',{s:'A- n*-',nx:[[350,'od razu']]}),
+ ST(350,'EMPTY_OPEN_NOZZLES','Otwiera wszystkie dysze.',{s:'n*+',nx:[[360,'od razu']]}),
+ ST(360,'WAIT_TANK_EMPTY','Czeka na pusty zbiornik (≤ 5 % przez 1 s).',{lv:0,nx:[[370,'zbiornik pusty'],[1000,'stop / alarm']]}),
+ ST(370,'WAIT_AFTER_EMPTYING','Czas po opróżnieniu (= wMB_TankClean_EmptyingTankTime).',{d:'eTank',nx:[[400,'czas']]}),
+ ST(400,'RELEASE_PRESSURE','Zwalnia ciśnienie, zamyka dysze.',{s:'n*-',p:'rel',nx:[[410,'od razu']]}),
+ ST(410,'RELEASE_WAIT','Czeka 5 s.',{d:5,nx:[[420,'5 s']]}),
+ ST(420,'PASS_420','Przejście.',{nx:[[430,'od razu']]}),
+ ST(430,'FINAL_WAIT','Czeka 15 s.',{d:15,nx:[[1000,'15 s']]}),
+ ST(1000,'END_SET_BURKERT','Ustawia zawory proporcjonalne Bürkert na wartości zadane.',{nx:[[1100,'od razu']]}),
+ ST(1100,'PASS_1100','Przejście.',{nx:[[1200,'od razu']]}),
+ ST(1200,'END_CLOSE_NOZZLES','Zamyka dysze i A, D, F, H, I, T, K, N, O, P, R, S. Zatrzymuje i zwalnia ciśnienie.',{s:'n*- A- D- F- H- I- T- K- N- O- P- R- S-',p:'rel',nx:[[1210,'od razu']]}),
+ ST(1210,'END_TIMER_RESET','Reset timera.',{nx:[[1220,'od razu']]}),
+ ST(1220,'END_WAIT','Czeka 5 s (J1, J2 otwarte).',{d:5,nx:[[1230,'5 s']]}),
+ ST(1230,'END_CLOSE_VALVES','Zamyka J1 i J2 oraz dysze.',{s:'J1- J2- n*-',nx:[[1240,'od razu']]}),
+ ST(1240,'END_DONE','Gotowe. Wyłącza CIP supply, pompę powrotną i Blow request.',{c:'sup- ret- blw-',nx:[[0,'od razu']]}),
+ ST(2000,'PAUSE_RELEASE_PRESSURE','Pauza: utracono CIP_BlowReady. Zwalnia ciśnienie.',{x:1,p:'rel',nx:[[2010,'od razu']]}),
+ ST(2010,'PAUSE_WAIT_BLOW_READY','Czeka na CIP_BlowReady.',{x:1,nx:[[2020,'CIP_BlowReady']]}),
+ ST(2020,'PAUSE_SET_PRESSURE','Start ciśnienia albo zwolnienie.',{x:1,p:'srB',nx:[[2030,'od razu']]}),
+ ST(2030,'PAUSE_WAIT_PRESSURE','Brak ciśnienia: N zamknięty. Ciśnienie OK: N otwarty, powrót do przerwanego kroku.',{x:1,s:'N+',nx:[[40,'xPressureValueOk: powrót do zapamiętanego kroku']]}),
+ ST(5000,'ERROR','Błąd: done, running = FALSE.',{x:1,nx:[[1000,'END_SET_BURKERT']]})]}];
+const SQ=Object.fromEntries(SEQ.map(s=>[s.k,s]));
+const IXD={sec:{l:'Sekcja',max:4,f:i=>`${i} (${SEC[i-1]})`},noz:{l:'Dysza',max:32,f:i=>i},grp:{l:'Grupa',max:4,f:i=>`${i} (dysze ${i*8-7}–${i*8})`}};
+
+/* ---------- state ---------- */
+let S={q:'auto',k:{},ix:{sec:1,noz:1,grp:1},p:{...DEF},chk:{},cm:{}};
+const save=()=>{try{localStorage.setItem('symMyciaFL1',JSON.stringify(S))}catch(e){}};
+
+/* ---------- P&ID geometry: [id, nodeA, nodeB, valve, points, symbol [x,y,orient,lx,ly]] ---------- */
+const E=[
+['air1','AIR','U1',0,[[40,95],[188,95]]],
+['U','U1','U2','U',[[188,95],[212,95]],[200,95,'h',0,-12]],
+['air2','U2','MJ',0,[[212,95],[300,95]]],
+['air3','MJ','TANK',0,[[300,95],[410,95],[410,121]]],
+['m1','MJ','KJ',0,[[300,95],[300,82]]],
+['M','KJ','ATM','M',[[300,82],[300,34]],[300,58,'v',-16,5]],
+['k1','KJ','K1',0,[[300,82],[350,82],[350,62]]],
+['K','K1','HDR','K',[[350,62],[350,30]],[350,46,'v',14,5]],
+['hdr1','HDR','HJ',0,[[350,30],[460,30]]],
+['H','HJ','TANK','H',[[460,30],[460,121]],[460,74,'v',14,5]],
+['hdr2','HJ','IJ',0,[[460,30],[560,30]]],
+['I','IJ','TANK','I',[[560,30],[560,200],[500,200]],[560,112,'v',14,5]],
+['hdr3','IJ','T1',0,[[560,30],[630,30]]],
+['T','T1','INT','T',[[630,30],[700,30]],[664,30,'h',0,-12]],
+['inl1','CIP','INT',0,[[700,4],[700,30]]],
+['inl2','INT','INA',0,[[700,30],[700,300]]],
+['A','INA','TANK','A',[[700,300],[474,300]],[600,300,'h',0,-12]],
+['inl3','INA','D1',0,[[700,300],[700,360]]],
+['D','D1','DRAIN','D',[[700,360],[700,575]],[700,420,'v',14,5]],
+['tip','TANK','TIP',0,[[430,350],[430,365]]],
+['F','TIP','DRAIN','F',[[430,365],[430,575]],[430,410,'v',14,5]],
+['N','TIP','MAN','N',[[430,365],[330,365],[330,430]],[380,365,'h',0,-12]],
+['nb','MAN','MAN',0,[[330,430],[330,450]]],
+['row1','MAN','MAN',0,[[60,430],[620,430]]],
+['row2','MAN','MAN',0,[[60,450],[620,450]]],
+['O','MAN','OPJ','O',[[620,430],[660,430]],[640,430,'h',0,-10]],
+['P','MAN','OPJ','P',[[620,450],[660,450]],[640,450,'h',0,22]],
+['op','OPJ','DRAIN',0,[[660,430],[660,575]]],
+['R','MAN','RSJ','R',[[60,430],[20,430]],[40,430,'h',0,-10]],
+['S','MAN','RSJ','S',[[60,450],[20,450]],[40,450,'h',0,22]],
+['rs','RSJ','LDRAIN',0,[[20,430],[20,612]]],
+['col','COL','COL',0,[[50,530],[630,530]]],
+['J1','COL','JJ','J1',[[630,530],[680,530]],[652,530,'h',0,-10]],
+['J2','COL','JJ','J2',[[630,530],[630,548],[680,548]],[655,548,'h',0,22]],
+['jj','JJ','DRAIN',0,[[680,530],[680,575]]],
+['Y','WAT','COL','Y',[[60,605],[60,530]],[60,572,'v',-16,5]],
+['Z','WAT2','COL','Z',[[612,605],[612,530]],[612,572,'v',-16,5]],
+['drn','DRAIN','DRAIN',0,[[430,575],[785,575]]]];
+const NX=i=>{const c=(i-1)%16,x=80+c*34;return i<=16?x-7:x+7};
+for(let i=1;i<=32;i++){const x=NX(i);E.push(['n'+i,'MAN','COL','n'+i,[[x,i<=16?430:450],[x,530]],[x,500,'n']])}
+const AIRSIDE=new Set(['air1','U','air2','M']);
+
+function drawSvg(){
+ const pl=pts=>pts.map(p=>p.join(',')).join(' ');
+ const bow=(x,y,o)=>o==='h'?`M${x-9},${y-6}L${x+9},${y+6}L${x+9},${y-6}L${x-9},${y+6}Z`:`M${x-6},${y-9}L${x+6},${y+9}L${x-6},${y+9}L${x+6},${y-9}Z`;
+ let h=`<defs><clipPath id="tc"><path d="M360,140 Q360,118 430,118 Q500,118 500,140 L500,270 L430,350 L360,270 Z"/></clipPath>
+ <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10Z" fill="currentColor"/></marker></defs>`;
+ h+=E.map(e=>`<polyline class="pipe" id="e_${e[0]}" points="${pl(e[4])}"/>`).join('');
+ h+=`<path class="tk" d="M360,140 Q360,118 430,118 Q500,118 500,140 L500,270 L430,350 L360,270 Z"/>
+ <rect class="lq" id="liq" clip-path="url(#tc)" x="355" y="350" width="150" height="0"/>
+ <path d="M360,140 Q360,118 430,118 Q500,118 500,140 L500,270 L430,350 L360,270 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+ <text class="lbl" x="430" y="186" text-anchor="middle">Zbiornik FL1</text>
+ <text class="lbl s" id="tL" x="430" y="208" text-anchor="middle"></text><text class="lbl s" id="tP" x="430" y="226" text-anchor="middle"></text>`;
+ h+=E.filter(e=>e[5]&&e[5][2]!=='n').map(e=>{const[x,y,o,lx,ly]=e[5];return `<g class="vl" id="v_${e[3]}"><title>${esc(VN[e[3]])}</title><path d="${bow(x,y,o)}"/><text x="${x+lx}" y="${y+ly}" text-anchor="middle">${e[3]}</text></g>`}).join('');
+ for(let i=1;i<=32;i++){const x=NX(i);h+=`<path class="nz" id="z_${i}" d="M${x-5},${495}L${x+5},${495}L${x},${506}Z"><title>Dysza ${i}</title></path>`}
+ h+=`<text class="lbl s" x="44" y="86">sprężone powietrze</text>
+ <text class="lbl s" x="310" y="40">atm.</text>
+ <text class="lbl s" x="708" y="14">wlot produktu / CIP</text>
+ <text class="lbl s" x="380" y="22">kule myjące</text>
+ <text class="lbl s" x="70" y="422">kolektor produktu: dysze 1–16 (górny), 17–32 (dolny)</text>
+ <text class="lbl s" x="70" y="472">1</text><text class="lbl s" x="579" y="472">16</text>
+ <text class="lbl s" x="230" y="546" id="tSeal">kolektor myjący</text>
+ <text class="lbl s" x="68" y="622">woda</text><text class="lbl s" x="574" y="622">woda</text>
+ <text class="lbl s" x="26" y="626">odpływ</text>
+ <text class="lbl s" x="690" y="592">odpływ DN100 → powrót CIP</text>`;
+ $('svg').innerHTML=h;
+}
+
+/* ---------- simulation of state ---------- */
+const val=(p,d)=>typeof d==='function'?d(p):typeof d==='string'?[p[d],PL[d][2]+' ('+PL[d][5]+')']:typeof d==='number'?[d,'stała w kodzie']:null;
+function apply(st,step,ix){
+ for(const t of (step.s||'').split(' ').filter(Boolean)){
+  const on=t.endsWith('+'),k=t.slice(0,-1);
+  if(k==='n*'){st.noz=on?new Set(Array.from({length:32},(_,i)=>i+1)):new Set()}
+  else if(k==='n$'){st.noz=new Set(on?[ix.noz]:[])}
+  else if(k==='g$'){st.noz=new Set(on?Array.from({length:8},(_,i)=>(ix.grp-1)*8+i+1):[])}
+  else if(k==='$S'){st.v[SEC[ix.sec-1]]=on}
+  else st.v[k]=on;
+ }
+ for(const t of (step.c||'').split(' ').filter(Boolean))st.c[t.slice(0,-1)]=t.endsWith('+');
+ if(step.p)st.p=step.p;
+ if(step.lv!==undefined)st.lv=step.lv;
+}
+function stateAt(seq,k){
+ const st={v:{SEAL:true},noz:new Set(),c:{},p:'stop',lv:seq.lv0||0};
+ seq.steps.forEach((s,j)=>{if(j<=k&&(!s.dead||j===k)&&(!s.x||j===k))apply(st,s,S.ix)});
+ if(seq.k==='auto'){const i=seq.steps.findIndex(s=>s.n===30);if(k<i)st.v.SEAL=false}
+ const pr=st.p==='srE'?(S.p.ePress>0?'start':'rel'):st.p==='srB'?(S.p.bPress>0?'start':'rel'):st.p;
+ st.pr=pr;return st;
+}
+function flow(st,medium){
+ const open=e=>{const v=e[3];if(!v)return true;if(v[0]==='n'&&v!=='N')return st.noz.has(+v.slice(1));if(v==='U')return st.pr==='start';if(v==='M')return st.pr==='rel';return !!st.v[v]};
+ const par={},f=x=>par[x]===undefined?(par[x]=x):par[x]===x?x:(par[x]=f(par[x]));
+ const liq=E.filter(e=>!AIRSIDE.has(e[0]));
+ liq.forEach(e=>{if(open(e)){par[f(e[1])]=f(e[2])}});
+ const src=new Set(),snk=new Set();
+ if(st.lv>0||st.pr==='start')src.add(f('TANK'));if(st.c.sup)src.add(f('CIP'));
+ ['DRAIN','LDRAIN'].forEach(x=>snk.add(f(x)));
+ const cls={},ends=new Set(['TANK','CIP','DRAIN','LDRAIN']);
+ let lit=liq.filter(e=>{if(!open(e))return false;const r=f(e[1]);return src.has(r)&&snk.has(r)});
+ for(let ch=true;ch;){ch=false;const dg={};lit.forEach(e=>{if(e[1]!==e[2]){dg[e[1]]=(dg[e[1]]||0)+1;dg[e[2]]=(dg[e[2]]||0)+1}});
+  const nl=lit.filter(e=>e[1]===e[2]||!((dg[e[1]]===1&&!ends.has(e[1]))||(dg[e[2]]===1&&!ends.has(e[2]))));if(nl.length<lit.length){lit=nl;ch=true}}
+ lit.forEach(e=>cls[e[0]]=medium==='air'?'air':'fl');
+ if(st.pr==='start'){['air1','U','air2','air3'].forEach(x=>cls[x]='air')}
+ if(st.pr==='rel'){['M','m1','air3'].forEach(x=>cls[x]='air')}
+ return {cls,open};
+}
+
+/* ---------- rendering ---------- */
+const cur=()=>SQ[S.q],ki=()=>Math.min(S.k[S.q]||0,cur().steps.length-1);
+const txt=(x,p)=>typeof x==='function'?x(p):x;
+const fmt=s=>s>=120?`${(s/60).toFixed(1).replace('.',',')} min`:`${+s.toFixed(1)} s`.replace('.',',');
+
+function renderTabs(){
+ $('tabs').innerHTML=SEQ.map(s=>{const live=s.steps.filter(x=>!x.dead),c=live.filter(x=>S.chk[s.k+':'+x.n]).length;
+  return `<button data-q="${s.k}" aria-pressed="${s.k===S.q}">${s.name}<small>${c}/${live.length}</small></button>`}).join('');
+}
+function estimate(seq,p){
+ const L=[];
+ if(seq.k==='auto'){
+  const w=[p.cipT*p.spB/100,p.cipT*p.spT/100,p.cipT*(100-p.spB-p.spT)/100];
+  return {w,blow:estimate(SQ.blow,p).tot};
+ }
+ let tot=0;
+ seq.steps.forEach(s=>{if(s.dead||s.x||!s.d)return;const d=val(p,s.d);const r=s.r?s.r(p)[0]:1;if(d&&isFinite(d[0]))tot+=d[0]*r});
+ if(seq.k==='tank')tot-=p.cipT*p.spT/100;
+ return {tot};
+}
+function renderSum(){
+ const s=cur(),p=S.p;let h=`<h2>${esc(s.name)} <span style="font-weight:500;color:var(--mut);font-size:16px">${esc(s.fb)}</span></h2><p>${esc(s.desc)}</p>`;
+ if(s.k==='auto'){
+  const {w,blow}=estimate(s,p),T=p.cipN*p.cipT+(p.cipN-1)*p.gap+p.acD+blow+30,pc=x=>(x/T*100).toFixed(2)+'%';
+  let bars='';for(let i=0;i<p.cipN;i++){bars+=`<div style="width:${pc(w[0])};background:#5f6b75" title="Czyszczenie wlotu">${i?'':'wlot'}</div><div style="width:${pc(w[1])};background:#0b63ce" title="Mycie zbiornika">${i?'':'zbiornik'}</div><div style="width:${pc(w[2])};background:#073f84" title="Mycie dysz">${i?'':'dysze'}</div>`;if(i<p.cipN-1)bars+=`<div style="width:${pc(p.gap)};background:transparent"></div>`}
+  bars+=`<div style="width:${pc(p.acD)};background:#b06a00" title="Spust po CIP_End">spust</div><div style="width:${pc(blow+30)};background:#111417" title="Przedmuch i STOP">przedmuch</div>`;
+  const cyc=4*p.mT+(+p.grp===0?32*(p.nT+0.5):+p.grp===1?4*(p.nT+0.5):0),fits=+p.grp===2||cyc<=w[2];
+  h+=`<div class="tl" aria-label="Oś czasu mycia automatycznego">${bars}</div>
+  <div class="legend"><span>Etap CIP ${fmt(p.cipT)} × ${p.cipN}: wlot ${fmt(w[0])}, zbiornik ${fmt(w[1])}, dysze ${fmt(w[2])}</span><span>spust ${fmt(p.acD)}</span><span>przedmuch ≈ ${fmt(blow)} + STOP</span><span>razem ≈ ${fmt(T)}</span></div>
+  <p class="${fits?'':'warn'}">Mycie dysz w oknie ${fmt(w[2])}: sekcje 4 × ${fmt(p.mT)} + dysze ${+p.grp===0?`32 × (${fmt(p.nT)} + 0,5 s)`:+p.grp===1?`4 grupy × (${fmt(p.nT)} + 0,5 s)`:'wszystkie naraz'} = ${+p.grp===2?'do końca okna':fmt(cyc)}${fits?'.':`. Pełny cykl nie mieści się w oknie: w każdym etapie CIP mycie zatrzyma się przy dyszy ≈ ${Math.max(0,Math.floor((w[2]-4*p.mT)/(p.nT+0.5)))}${+p.grp===1?' (liczone pojedynczo)':''}, a następny etap zaczyna od nowa.`}</p>`;
+ }else if(s.k==='conn'){const w=S.p.cipT*S.p.spB/100,r=2+2*p.inD;h+=`<p>Jedna runda ≈ ${fmt(r)} (bez czasów ruchu zaworów). W oknie ${fmt(w)} ≈ ${Math.floor(w/r)} rund(y).</p>`}
+ else if(s.k==='tank'){const w=p.cipT*p.spT/100;h+=`<p>Okno mycia zbiornika ${fmt(w)}. Impuls K co ${fmt(p.kIdle+0.4)}, czyli ≈ ${Math.floor(w/(p.kIdle+0.4))+1} impuls(y) w oknie.</p>`}
+ else{const e=estimate(s,p);h+=`<p>Suma czasów z timerów ≈ <b>${fmt(e.tot)}</b> (bez czasu ruchu zaworów i oczekiwania na warunki).</p>`}
+ $('sum').innerHTML=h;
+}
+function renderList(){
+ const s=cur(),k=ki();let h='<ol>',g='';
+ s.steps.forEach((x,j)=>{const ng=x.dead?'Nieosiągalne w kodzie':x.x?'Ścieżki stop / błąd / pauza':'Przebieg';
+  if(ng!==g){h+=`<li class="grp">${ng}</li>`;g=ng}
+  h+=`<li><button data-j="${j}" class="${j===k?'cur':''} ${x.dead?'dead':''}"><b>${x.n}</b><span>${esc(x.id)}</span><i>${S.chk[s.k+':'+x.n]?'✓':''}</i></button></li>`});
+ $('list').innerHTML=h+'</ol>';
+ const L=$('list'),c=L.querySelector('.cur');
+ if(c&&L.scrollHeight>L.clientHeight+4){const t=c.offsetTop-L.offsetTop;if(t<L.scrollTop||t>L.scrollTop+L.clientHeight-50)L.scrollTop=t-L.clientHeight/2}
+}
+function renderPid(){
+ const s=cur(),k=ki(),st=stateAt(s,k),prev=k>0?stateAt(s,k-1):null,{cls,open}=flow(st,s.m),step=s.steps[k];
+ E.forEach(e=>{const el=$('e_'+e[0]);el.setAttribute('class','pipe '+(cls[e[0]]||''))});
+ E.filter(e=>e[5]).forEach(e=>{const v=e[3];
+  if(v[0]==='n'&&v!=='N'){$('z_'+v.slice(1)).setAttribute('class','nz'+(open(e)?' on':''));return}
+  let c='vl';if(v==='U'||v==='M'){if(st.pr==='start')c+=' reg';else if(v==='M'&&st.pr==='rel')c+=' on'}else if(st.v[v])c+=' on';
+  if(prev&&v!=='U'&&v!=='M'&&!!prev.v[v]!==!!st.v[v])c+=' chg';
+  $('v_'+v).setAttribute('class',c)});
+ const lv=Math.max(0,Math.min(100,st.lv)),y=350-(lv/100)*232;
+ $('liq').setAttribute('y',y);$('liq').setAttribute('height',350-y);
+ const sp=S.p[s.pk];
+ $('tL').textContent=`poziom ≈ ${lv} %`;
+ $('tP').textContent=st.pr==='start'?`ciśnienie → ${sp!==undefined?sp+' bar':'zadane'}`:st.pr==='rel'?'zwalnianie ciśnienia (M)':'regulacja wyłączona';
+ $('tSeal').textContent=`kolektor myjący, uszczelnienie: ${st.v.SEAL?'załączone':'zwolnione'}`;
+ const lamp=(on,t,c)=>`<span class="${on?(c||'on'):''}">${t}</span>`;
+ $('lamps').innerHTML='<b style="margin-right:4px">Do CIP:</b>'+Object.entries(CIPN).map(([k,t])=>lamp(st.c[k],t)).join('')+
+  lamp(st.pr==='start','Ciśnienie (U/M)','reg')+lamp(st.v.SEAL,'Uszczelnienie')+lamp(st.noz.size,`Dysze otwarte: ${st.noz.size}`);
+}
+function chips(step){
+ const out=[];
+ for(const t of (step.s||'').split(' ').filter(Boolean)){const on=t.endsWith('+'),k=t.slice(0,-1);
+  const nm=k==='n*'?'wszystkie dysze':k==='n$'?`dysza ${S.ix.noz}`:k==='g$'?`grupa ${S.ix.grp}`:k==='$S'?`sekcja ${SEC[S.ix.sec-1]}`:k==='SEAL'?'uszczelnienie':k;
+  out.push(`<span class="${on?'o':''}" title="${esc(VN[k]||'')}">${esc(nm)} ${on?'otwórz':'zamknij'}</span>`)}
+ for(const t of (step.c||'').split(' ').filter(Boolean))out.push(`<span class="${t.endsWith('+')?'o':''}">${CIPN[t.slice(0,-1)]} = ${t.endsWith('+')?'TRUE':'FALSE'}</span>`);
+ if(step.p)out.push(`<span>${{start:'start ciśnienia',rel:'stop i zwolnienie ciśnienia',stop:'stop regulacji ciśnienia',srE:'start ciśnienia (gdy EmptyingPoint > 0)',srB:'start ciśnienia przedmuchu'}[step.p]}</span>`);
+ return out.join('')||'<span>brak zmian wyjść</span>';
+}
+function renderDet(){
+ const s=cur(),k=ki(),step=s.steps[k],p=S.p,key=s.k+':'+step.n,d=step.d!==undefined?val(p,step.d):null,r=step.r?step.r(p):null;
+ let h=`<div class="num">${step.n}</div><div class="id">${esc(step.id)}</div>
+ <p style="margin:8px 0 0">${esc(step.t)}</p>`;
+ if(step.dead)h+=`<div class="note">Krok nieosiągalny: żadne przejście w kodzie do niego nie prowadzi.</div>`;
+ if(step.ix){const I=IXD[step.ix];h+=`<div class="ix"><label for="ixv">${I.l} (1–${I.max})</label><input id="ixv" type="number" min="1" max="${I.max}" value="${S.ix[step.ix]}"><span style="color:var(--mut)">${esc(I.f(S.ix[step.ix]))}</span></div>`}
+ h+=`<section><h3>Wyjścia w tym kroku</h3><div class="chips">${chips(step)}</div></section>`;
+ if(d)h+=`<section><h3>Czas</h3><div><b>${fmt(d[0])}</b>${r?` × ${r[0]} (${esc(r[1])}) = ${fmt(d[0]*r[0])}`:''}<br><span style="color:var(--mut);font-size:14px">${esc(d[1])}</span></div></section>`;
+ h+=`<section><h3>Przejścia</h3><div class="nx">${(step.nx||[]).map(([n,c])=>{const j=s.steps.findIndex(x=>x.n===n);return `<button data-j="${j}">→ ${n} ${esc(j>=0?s.steps[j].id:'')}${txt(c,p)?` <span style="color:var(--mut)">· ${esc(txt(c,p))}</span>`:''}</button>`}).join('')||'—'}</div></section>`;
+ if(step.go)h+=`<section><button data-q="${step.go}" style="width:100%">Otwórz sekwencję ${esc(SQ[step.go].name)}</button></section>`;
+ if(step.note)h+=`<div class="note">${esc(step.note)}</div>`;
+ h+=`<label class="chk"><input type="checkbox" id="ck" ${S.chk[key]?'checked':''}> Krok sprawdzony</label>
+ <textarea id="cm" placeholder="Uwagi do kroku">${esc(S.cm[key]||'')}</textarea>
+ <div class="nav"><button id="prev" ${k===0?'disabled':''}>← Poprzedni</button><button id="next" ${k===s.steps.length-1?'disabled':''}>Następny →</button></div>`;
+ $('det').innerHTML=h;
+}
+function renderPar(){
+ const groups=[...new Set(PAR.map(r=>r[1]))];
+ $('pg').innerHTML=groups.map(g=>`<fieldset><legend>${esc(g)}</legend>${PAR.filter(r=>r[1]===g).map(r=>`<div class="pr ${r[7]?'':'na'}"><label for="p_${r[0]}">${esc(r[2])}${r[3]?' ['+esc(r[3])+']':''}<small>${esc(r[5])} · ${esc(r[6])}</small></label><input id="p_${r[0]}" type="number" step="any" min="0" value="${S.p[r[0]]}" class="${S.p[r[0]]!==r[4]?'chg':''}"></div>`).join('')}</fieldset>`).join('');
+}
+function render(){renderTabs();renderSum();renderList();renderPid();renderDet()}
+const go=j=>{S.k[S.q]=j;render();save()};
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.q){S.q=b.dataset.q;render();save();window.scrollTo({top:0,behavior:'smooth'});return}
+ if(b.dataset.j!==undefined&&+b.dataset.j>=0){go(+b.dataset.j);return}
+ if(b.id==='prev')go(ki()-1);if(b.id==='next')go(ki()+1);
+ if(b.id==='reset'){S.p={...DEF};renderPar();render();save()}
+ if(b.id==='copy'){
+  const lines=['Sprawdzenie symulacji mycia FL1'];
+  SEQ.forEach(s=>{lines.push('',s.name+' ('+s.fb+')');s.steps.forEach(x=>{const k=s.k+':'+x.n;if(S.chk[k]||S.cm[k])lines.push(`${x.n} ${x.id}: ${S.chk[k]?'OK':'do sprawdzenia'}${S.cm[k]?' – '+S.cm[k]:''}`)})});
+  const ch=PAR.filter(r=>S.p[r[0]]!==r[4]);if(ch.length){lines.push('','Zmienione parametry:');ch.forEach(r=>lines.push(`${r[6]} = ${S.p[r[0]]} (receptura ${r[4]})`))}
+  navigator.clipboard.writeText(lines.join('\n')).then(()=>$('msg').textContent='Skopiowano raport.',()=>$('msg').textContent='Nie udało się skopiować.');
+ }
+});
+document.addEventListener('input',e=>{
+ const t=e.target,s=cur(),key=s.k+':'+s.steps[ki()].n;
+ if(t.id==='cm'){S.cm[key]=t.value;save();return}
+ if(t.id==='ck'){S.chk[key]=t.checked;renderTabs();renderList();save();return}
+ if(t.id==='ixv'){const I=IXD[s.steps[ki()].ix];S.ix[s.steps[ki()].ix]=Math.max(1,Math.min(I.max,Math.round(+t.value||1)));renderPid();
+  t.nextElementSibling.textContent=I.f(S.ix[s.steps[ki()].ix]);save();return}
+ if(t.id.startsWith('p_')){const k=t.id.slice(2),v=parseFloat(t.value);if(!isNaN(v)){S.p[k]=v;t.classList.toggle('chg',v!==PL[k][4]);renderSum();renderPid();renderDet();save()}}
+});
+document.addEventListener('change',e=>{if(e.target.id==='ck'){const s=cur();S.chk[s.k+':'+s.steps[ki()].n]=e.target.checked;renderTabs();renderList();save()}});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight'&&ki()<cur().steps.length-1)go(ki()+1);if(e.key==='ArrowLeft'&&ki()>0)go(ki()-1)});
+
+function start(d){
+ let ls={};try{ls=JSON.parse(localStorage.getItem('symMyciaFL1')||'{}')}catch(e){}
+ const src=d&&d.q?d:ls;
+ if(src&&src.q&&SQ[src.q])S={...S,...src,p:{...DEF,...(src.p||{})},ix:{...S.ix,...(src.ix||{})},chk:src.chk||{},cm:src.cm||{},k:src.k||{}};
+ drawSvg();renderPar();render();
+ window.claude?.hot?.snapshot?.(()=>S);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
