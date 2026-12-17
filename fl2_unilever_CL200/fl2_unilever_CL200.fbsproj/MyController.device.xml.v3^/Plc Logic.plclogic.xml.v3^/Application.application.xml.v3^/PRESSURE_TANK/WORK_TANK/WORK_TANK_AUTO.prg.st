@@ -51,6 +51,7 @@ CASE distep_WorkTankAuto OF
 (* ####################################################################################### *)
 (* ################################################# *)
 0: // Idle: wait for tank RUN flag with filler ready, then go to 10
+
 IF xTank_Flag_RUN AND machine.safetyStatus.fillerRDY THEN
 	wMB_Act_CycleStep:= 0;
 	distep_WorkTankAuto:= 10;
@@ -60,7 +61,7 @@ END_IF
 
 
 (* ################################################# *)
-10: // Select tank mode: off->20, pressure only->2000, others->100
+10: // Select tank mode: off->20, level only->1000, pressure only->2000, others->100
 (*
 0 – Mode not active.
 1 – Keep pressure & level
@@ -73,7 +74,8 @@ END_IF
 CASE wMB_TankPressure_Mode OF
 	0:	distep_WorkTankAuto:= 20;
 	1: 	distep_WorkTankAuto:= 100;
-	2:  distep_WorkTankAuto:= 100;
+
+	2:  distep_WorkTankAuto:= 1000;
 	3:	distep_WorkTankAuto:= 2000;
 	4:	distep_WorkTankAuto:= 100;
 	5:	distep_WorkTankAuto:= 100;
@@ -208,14 +210,133 @@ distep_WorkTankAuto:= 8000;
 (* ####################################################################################### *)
 (* ####################################################################################### *)
 (* ################################################# *)
-1000: // Keep level mode (not implemented): go back to 20
-(* 2 – Keep level.  - prepare production *)
-distep_WorkTankAuto:= 20;
+1000: // Keep level mode: set cycle step 1, sum phase times, go to 1010
+(* 2 – Keep level (level control only, no pressure control) *)
+(* Step 1 *)
+wMB_Act_CycleStep:= 1;
+
+g_TIME_TimePhaseStep0:= g_TIME_TimePhaseStep1;
+g_TIME_TimePhaseStepAll:=T#0S;
+IF (wMBRar_TankEndWork_Mode_Step1>0) THEN
+	g_TIME_TimePhaseStepAll:= g_TIME_TimePhaseStepAll+g_TIME_TimePhaseStep1;
+END_IF
+IF (wMBRar_TankEndWork_Mode_Step2>0) THEN
+	g_TIME_TimePhaseStepAll:= g_TIME_TimePhaseStepAll+g_TIME_TimePhaseStep2;
+END_IF
+IF (wMBRar_TankEndWork_Mode_Step3>0) THEN
+	g_TIME_TimePhaseStepAll:= g_TIME_TimePhaseStepAll+g_TIME_TimePhaseStep3;
+END_IF
+IF (wMBRar_TankEndWork_Mode_Step4>0) THEN
+	g_TIME_TimePhaseStepAll:= g_TIME_TimePhaseStepAll+g_TIME_TimePhaseStep4;
+END_IF
+distep_WorkTankAuto:= 1010;
+
+(* ################################################# *)
+1010: // Close all tank valves, go to 1020
+VALVE_OFF ();
+distep_WorkTankAuto:= 1020;
+
+(* ################################################# *)
+1020: // Valve closing test placeholder, go to 1030
+(* Valve closing test *) 
+distep_WorkTankAuto:= 1030;
+
+(* ################################################# *)
+1030: // Valves set as in step 1 placeholder, go to 1040
+(* Valves closed - valves set as in step 1 *)
+distep_WorkTankAuto:= 1040;
+
+(* ################################################# *)
+1040: // Valve open/close check placeholder, go to 1050
 (* Check valve closing / opening *)
+distep_WorkTankAuto:= 1050;
+
+(* ################################################# *)
+1050: // Pass-through, go to 1100
+distep_WorkTankAuto:= 1100;
+
+
+(* ################################################# *)
+1100: // If tank RUN flag set go to 1110, otherwise to end step 8000
+IF xTank_Flag_RUN THEN
+	distep_WorkTankAuto:= 1110;
+ELSE
+	distep_WorkTankAuto:= 8000;
+END_IF
+
+(* ################################################# *)
+1110: // Stop tank pressure control, go to 1120
+machine.tankPressure.drive.stop();
+distep_WorkTankAuto:= 1120;
+
+(* ################################################# *)
+1120: // Open manifold valve, start level control and release tank pressure (no pressure control), go to 1130
+IF machine.config.factorySim AND machine.packML_u2.state.workMode.auto THEN
+	machine.vJ1_collectorDrainValve.fastStart();
+	machine.vJ2_collectorDrainValve.fastStart();
+END_IF
+machine.vN_ManifoldValve.fastStart ();
+machine.tankVolume.drive.runWork ();
+machine.tankPressure.drive.releasePressure();
+distep_WorkTankAuto:= 1130;
+
+(* ################################################# *)
+1130: // Run level control only; on stop/fault/not ready go to 1140
+IF xTank_Flag_RUN AND (NOT  machine.tankVolume.state.running) THEN
+	machine.tankVolume.drive.runWork ();
+END_IF
+
+IF (NOT xTank_Flag_RUN) THEN
+	distep_WorkTankAuto:= 1140;
+ELSIF xMBErr_FAULT THEN
+	distep_WorkTankAuto:= 1140;
+ELSIF (NOT machine.safetyStatus.fillerRDY) THEN
+	distep_WorkTankAuto:= 1140;
+ELSIF machine.packML_u2.state.workState.aborted THEN
+	distep_WorkTankAuto:= 1140;
+END_IF
+
+(* ################################################# *)
+1140: // Stop tank pressure and level control, go to 1150
+machine.tankPressure.drive.stop();
+machine.tankVolume.drive.stop ();
+distep_WorkTankAuto:= 1150;
+
+(* ################################################# *)
+1150: // Pass-through to end step 8000
+distep_WorkTankAuto:= 8000;
 
 (* ################################################# *)
 (* ####################################################################################### *)
 (* ################################################# *)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 2000: // Keep pressure mode: set cycle step 1, sum phase times, go to 2010
 (* 3 – Keep pressure *)
 (* Step 1 *)
@@ -345,3 +466,4 @@ END_IF
 END_CASE
 
 (* ###################################################################################################################### *)
+
