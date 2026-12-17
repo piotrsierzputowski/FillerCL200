@@ -78,3 +78,7 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
   - `INLET_BLOW` = 50;
   - `INLET_BLOW_CLOSE` = 60.
 - Czas 30 s (`timInletBlow`) jest stały. Jeśli ma być ustawiany z HMI, trzeba dodać rejestr.
+
+## Przedmuch: liczba cykli dysz zgodna z HMI (17.12.2026)
+
+- Parametr „Number of blowing nozzles cycle repeatings” (`wMB_BlowingReapeatCycle`, PTANK1 400139) daje teraz dokładnie tyle cykli przedmuchu dysz, ile jest ustawione (minimum 1). Wcześniej dawał o jeden mniej. Przy recepturze 55 (2) dysze są przedmuchiwane 2 razy zamiast 1, więc przedmuch trwa o ok. 32 s dłużej.

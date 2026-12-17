@@ -256,3 +256,31 @@ Nowe zmienne (ustawiane online):
 Przy recepturze 55: 120 s × 1,25 / 40 % = 375 s, czyli etap 6 min 15 s. Mycie automatyczne z 2 etapami trwa ok. 14 min.
 
 **Do integracji z fabryką:** czasy etapów podaje stacja CIP. Przy etapie 240 s z Filler_Integration.xlsx okno dysz ma 96 s, czyli mniej niż 120 s. Trzeba z Unileverem ustalić odpowiednio długie etapy albo zmienić parametry mycia dysz (czas dyszy, grupowanie, podział etapu).
+
+## 14. Poprawki po przeglądzie symulacji mycia (17.12.2026)
+
+Przegląd kroków na stronie `docs/symulacja_mycia_FL1.html`. Decyzje:
+
+| # | Uwaga | Decyzja |
+|---|---|---|
+| 1 | Mycie dysz nie mieściło się w oknie etapu CIP | poprawione w symulatorze (sekcja 13) |
+| 2 | Przedmuch dysz: liczba cykli o 1 mniejsza od parametru, przy przejściu do następnej dyszy tylko `close := TRUE` | poprawione, niżej |
+| 3 | `CLEAN_INLET` używa czasu mycia odpływów D, F zamiast `wMB_TankDrainTime` | zostaje |
+| 4 | D zostaje otwarty na końcu mycia wlotu, zbiornika i dysz oraz w `DRAIN_CLOSE_ALL` | zostaje: chroni przed uderzeniem hydraulicznym, gdy pompa stacji CIP pracuje ciągle |
+| 5 | `ERROR` w `worker_autoCleaning` nie zamykał N i I | poprawione, niżej |
+| 6 | Opróżnianie: kroki 540–570 kończą się przez timeout 30 s | do decyzji, niżej |
+| 7 | Wydmuch zbiornika na końcu mycia zbiornika przy czasie 0 s | zostaje |
+
+**Przedmuch (`FB_BLOW_NOZZLES.workNozzlesBlowing`):**
+- `NOZZLE_NEXT` ustawia dla poprzedniej dyszy `open := FALSE` i `close := TRUE`;
+- `NOZZLE_NEXT_CYCLE`: licznik startuje od 1 (ustawiany po kolektorze), warunek końca zmieniony z `>=` na `>`. Liczba cykli dysz = `iCntNozzleCycleBlow` (`wMB_BlowingReapeatCycle`), minimum 1.
+
+**`worker_autoCleaning`, krok `ERROR`:** zamyka też `vI_sprayBollsValve` i `vN_ManifoldValve`.
+
+**Opróżnianie (6):** nawet z potwierdzeniem `CIP_DrainValveOpen` od stacji koniec idzie przez timeout:
+- 530 czeka na otwarcie, potem 540 (CIP off);
+- 550 czeka na otwarcie, potem 560;
+- 570 czeka na zamknięcie i wtedy wraca do 540;
+- 550 czeka na ponowne otwarcie, którego już nie ma, i kończy się po 30 s.
+
+Propozycja: w 570 po zamknięciu zaworu przejść do `END_STOP_VALVES` (1000), a nie do 540.
