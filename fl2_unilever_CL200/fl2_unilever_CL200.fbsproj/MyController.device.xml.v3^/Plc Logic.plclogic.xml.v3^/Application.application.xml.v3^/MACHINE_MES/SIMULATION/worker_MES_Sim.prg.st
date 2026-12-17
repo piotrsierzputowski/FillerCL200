@@ -23,7 +23,11 @@ VAR
 	TON_SimCleaningDelay :TON;
 
 	// CIP station simulator (ProcessComSimulation_Signals), settings changed online
-	tSimCipStageTime	: TIME := T#3M;	// time of one CIP stage, filler splits it: connection / tank / nozzles
+	tSimCipStageTimeMin	: TIME := T#3M;	// minimum time of one CIP stage
+	rSimNozzleReserve	: REAL := 1.25;	// reserve for the nozzles cleaning: level waits, valve movement
+	tSimCipStageTime	: TIME;			// time of one CIP stage, set at the stage start (filler splits it: connection / tank / nozzles)
+	rSimNozzleCleanTime	: REAL;			// [s] whole nozzles cleaning from HMI: manifold sections + nozzles
+	rSimNozzleShare		: REAL;			// [%] nozzles share of the CIP stage (100 - bypass - tank)
 	iSimCipStages		: INT := 2;		// number of CIP stages (1..4)
 	tSimCipStageGap		: TIME := T#5S;	// pause between CIP stages
 	iSimCipStageAct		: INT;			// current CIP stage

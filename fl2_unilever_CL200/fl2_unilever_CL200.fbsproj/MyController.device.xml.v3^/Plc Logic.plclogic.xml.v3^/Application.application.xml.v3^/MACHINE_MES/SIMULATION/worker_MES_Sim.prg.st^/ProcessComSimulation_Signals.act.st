@@ -51,7 +51,8 @@ END_IF
    Answers ReadyForCIP of the filler with the CIP -> Filler signals of Filler_Integration.xlsx:
    CipInProgress, CipStageTotalTime, CipTimeRemaining (counts down), CIP_End after the last CIP stage; CIP_BlowReady always TRUE.
    The filler splits every CIP stage time into connection / tank / nozzles cleaning (worker_autoCleaning).
-   Settings (online): tSimCipStageTime, iSimCipStages, tSimCipStageGap.
+   Stage time: the nozzles share of the stage must hold the whole nozzles cleaning from HMI (x rSimNozzleReserve), at least tSimCipStageTimeMin.
+   Settings (online): tSimCipStageTimeMin, rSimNozzleReserve, iSimCipStages, tSimCipStageGap.
    Filler drops ReadyForCIP (stop, error, end of blowing) -> simulator back to idle. *)
 IF NOT CIP_Outputs.CIP_ready THEN
 	stepStage := 0;
@@ -78,6 +79,21 @@ CASE stepStage OF
 		xSimCipInProgress := TRUE;
 		diSimCipState := 4; //CIP Running
 		diSimCipStage := LIMIT(2, iSimCipStageAct + 1, 5); //2 hot rinse, 3 wash, 4 cold rinse, 5 sanitize
+		// nozzles cleaning time from HMI (FB_CLEAN_NOZZLES): 4 manifold sections + nozzles one by one / by 8 (all at once: sections only)
+		rSimNozzleCleanTime := 4.0 * machine.nozzlesCleaning.param.timeManifoldCleaning;
+		CASE machine.nozzlesCleaning.param.CleaningNozzlesGroup OF
+			1:	rSimNozzleCleanTime := rSimNozzleCleanTime + 4.0 * (machine.nozzlesCleaning.param.timeNozzlesOpen + machine.nozzlesCleaning.param.timeNozzleDelayClose);
+			2:	; //all nozzles open until the stage end
+		ELSE
+			rSimNozzleCleanTime := rSimNozzleCleanTime + INT_TO_REAL(machine.config.iNozzleNumbers) *
+				(machine.nozzlesCleaning.param.timeNozzlesOpen + machine.nozzlesCleaning.param.timeNozzleDelayClose);
+		END_CASE
+		rSimNozzleShare := 100.0 - worker_autoCleaning.rCipSplitBypass - worker_autoCleaning.rCipSplitTank;
+		IF rSimNozzleShare >= 1.0 THEN
+			tSimCipStageTime := MAX(tSimCipStageTimeMin, REAL_TO_TIME(rSimNozzleCleanTime * rSimNozzleReserve * 100.0 / rSimNozzleShare * 1000.0));
+		ELSE
+			tSimCipStageTime := tSimCipStageTimeMin;
+		END_IF
 		diSimStageTotal := TIME_TO_DINT(tSimCipStageTime) / 1000; //[s]
 		diSimTimeRemaining := diSimStageTotal;
 		TON_SimCleaning(IN:=FALSE);
