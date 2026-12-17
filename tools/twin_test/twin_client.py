@@ -33,7 +33,9 @@ def main():
             data, _ = sock.recvfrom(65535)
             msg = json.loads(data)
             v = msg["vars"]
-            if k_pending is not None and v.get(ECHO_VAR) == str(k_pending):
+            # ME returns typed literals, e.g. 'UDINT#56' -> compare the part after '#'
+            echo = str(v.get(ECHO_VAR, "")).split("#")[-1]
+            if k_pending is not None and echo == str(k_pending):
                 rtts.append((time.time() - t_write) * 1000)
                 k_pending = None
             if time.time() - last_print > 1.0:
