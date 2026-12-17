@@ -236,3 +236,23 @@ W `FB_BLOW_NOZZLES`, po osiągnięciu ciśnienia w zbiorniku (`WAIT_PRESSURE_OK`
 **Do integracji z fabryką:** w tabeli sygnałów nie ma `CIP_BlowReady` (K2). Są dwie możliwości:
 - worker mapujący sygnały stacji ustawia go na TRUE na stałe, tak jak symulator;
 - czekanie na ten sygnał zostaje usunięte z `FB_CLEAN_NOZZLES` i `FB_BLOW_NOZZLES`.
+
+## 13. Czas etapu CIP w symulatorze dobierany do mycia dysz (17.12.2026)
+
+**Problem:** etap CIP w symulatorze trwał stałe 3 min. Na mycie dysz przypada 40 % etapu, czyli 72 s. Pełne mycie dysz przy parametrach receptury 55 trwa 4 × 2 s (sekcje) + 32 × (3 s + 0,5 s) = 120 s. Mycie kończyło się w okolicy dyszy 18, a każdy etap CIP zaczyna od dyszy 1, więc dysze 19–32 nie były myte.
+
+**Zmiana (`worker_MES_Sim`, akcja `ProcessComSimulation_Signals`):** na starcie każdego etapu CIP symulator liczy czas etapu:
+- mycie dysz z parametrów `FB_CLEAN_NOZZLES` = 4 × czas sekcji + dysze:
+  - pojedynczo: 32 × (czas dyszy + 0,5 s);
+  - po 8: 4 × (czas dyszy + 0,5 s);
+  - wszystkie: tylko sekcje;
+- udział dysz = 100 % − `rCipSplitBypass` − `rCipSplitTank` (z `worker_autoCleaning`);
+- `tSimCipStageTime = MAX(tSimCipStageTimeMin, mycie dysz × rSimNozzleReserve / udział dysz)`.
+
+Nowe zmienne (ustawiane online):
+- `tSimCipStageTimeMin` = 3 min: minimalny czas etapu;
+- `rSimNozzleReserve` = 1,25: zapas na czekanie na poziom i ruch zaworów.
+
+Przy recepturze 55: 120 s × 1,25 / 40 % = 375 s, czyli etap 6 min 15 s. Mycie automatyczne z 2 etapami trwa ok. 14 min.
+
+**Do integracji z fabryką:** czasy etapów podaje stacja CIP. Przy etapie 240 s z Filler_Integration.xlsx okno dysz ma 96 s, czyli mniej niż 120 s. Trzeba z Unileverem ustalić odpowiednio długie etapy albo zmienić parametry mycia dysz (czas dyszy, grupowanie, podział etapu).
