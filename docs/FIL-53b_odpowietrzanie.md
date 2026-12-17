@@ -4,7 +4,7 @@ Przegląd kroków na stronie `docs/symulacja_odpowietrzania_FL1.html` (worker_au
 
 | # | Uwaga | Decyzja |
 |---|---|---|
-| 1 | Odpowietrzanie nie otwiera zaworu N | poprawione: N otwierany w 50, warunek `outOK` w 100, zamykany w END i ERROR_END |
+| 1 | Odpowietrzanie nie otwiera zaworu N | poprawione: N otwierany dopiero w 100 (wcześniej w 50), warunek `outOK` w 100, zamykany w END i ERROR_END |
 | 2 | Tryb dawką stały, parametry trybów czasowych nie działają | usunięte `param.ventingByDose`, `nozzleGroup`, `nozlleOpen`, `nozzleDelay`, `rinseOn`, `rinseOff` i rejestry 400482, 400483, 400485, 400488; tolerancja na brak poziomu niskiego to stała 6 s |
 | 3 | `TON_NoFlow` bez wyjścia, alarm braku przepływu nie występuje | poprawione, opis niżej |
 | 4 | 110 OPEN_DRAIN_VALVES bez sprawdzania Stop i alarmu | poprawione, także 290 ALL_BY_DOSE_CLOSE |
