@@ -85,7 +85,7 @@ addrLocal.sin_port:= SysSockHtons(uiLocalPort);
 addrLocal.sin_addr.ulAddr:= 0;		// INADDR_ANY
 resBind:= SysSockBind(hSock, ADR(addrLocal), SIZEOF(addrLocal));
 diNonBlock:= 1;
-SysSockIoctl(hSock, 2, ADR(diNonBlock), ADR(resIoctl));
+resIoctl:= SysSockIoctl(hSock, 2, ADR(diNonBlock));
 
 addrHost.sin_family:= 2;
 addrHost.sin_port:= SysSockHtons(uiHostPort);
