@@ -44,7 +44,7 @@ TYPE E_NozzlesBlowingStep :
 	WAIT_TANK_EMPTY        := 360,   // wait for empty tank
 	WAIT_AFTER_EMPTYING    := 370,   // wait after emptying
 	RELEASE_PRESSURE       := 400,   // release pressure, close nozzles
-	RELEASE_WAIT           := 410,   // wait 5 s
+	RELEASE_WAIT           := 410,   // open O, P, R, S, wait 5 s, close O, P, R, S
 	PASS_420               := 420,   // pass-through
 	FINAL_WAIT             := 430,   // wait 15 s
 	END_SET_BURKERT        := 1000,  // end: set Burkert positions
