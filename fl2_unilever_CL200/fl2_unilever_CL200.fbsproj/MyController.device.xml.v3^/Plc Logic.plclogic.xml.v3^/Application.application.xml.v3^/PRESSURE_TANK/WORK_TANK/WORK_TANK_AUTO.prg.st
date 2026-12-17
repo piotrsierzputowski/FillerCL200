@@ -160,7 +160,8 @@ distep_WorkTankAuto:= 220;
 
 (* ################################################# *)
 220: // Open manifold valve, start level control; at low level start pressure
-IF machine.config.factorySim AND machine.packML_u2.state.workMode.auto THEN
+// J1/J2 open only when dosing into the manifold: horizontal drive filling position = wait position
+IF machine.config.factorySim AND machine.packML_u2.state.workMode.auto AND (wMB_ServoPush_PosFilling = wMB_ServoPush_PosWait) THEN
 	machine.vJ1_collectorDrainValve.fastStart();
 	machine.vJ2_collectorDrainValve.fastStart();
 END_IF
@@ -271,7 +272,8 @@ distep_WorkTankAuto:= 1120;
 
 (* ################################################# *)
 1120: // Open manifold valve, start level control and release tank pressure (no pressure control), go to 1130
-IF machine.config.factorySim AND machine.packML_u2.state.workMode.auto THEN
+// J1/J2 open only when dosing into the manifold: horizontal drive filling position = wait position
+IF machine.config.factorySim AND machine.packML_u2.state.workMode.auto AND (wMB_ServoPush_PosFilling = wMB_ServoPush_PosWait) THEN
 	machine.vJ1_collectorDrainValve.fastStart();
 	machine.vJ2_collectorDrainValve.fastStart();
 END_IF
