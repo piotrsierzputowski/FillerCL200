@@ -255,7 +255,7 @@ const SEQ=[
  ST(1005,'COLLECTOR_RELEASE','Stop / alarm: dysze zamknięte, J1 i J2 otwarte 10 s (zrzut ciśnienia kolektora myjącego), potem zamyka J.',{x:1,s:'n*- J1+ J2+',d:10,nx:[[1010,'10 s albo brak emergency (J1-, J2-)']]}),
  ST(1010,'END_CLOSE_NOZZLES','Zamyka dysze.',{s:'n*- J1- J2-',nx:[[1020,'od razu']]}),
  ST(1020,'END_CIP_OFF','Wyłącza sygnały CIP.',{c:'sup- ret- prg-',nx:[[1030,'od razu']]}),
- ST(1030,'END_WAIT_DRAIN_VALVE','Czeka na otwarty zawór odpływu CIP, max 30 s.',{nx:[[1040,'CIP_DrainValveOpen albo 30 s'],[5000,'alarm']]}),
+ ST(1030,'END_WAIT_DRAIN_VALVE','Czeka na otwarty zawór odpływu CIP, max 30 s.',{nx:[[1040,'CIP_DrainValveOpen albo 30 s'],[1040,'alarm (zawory już zamknięte)']]}),
  ST(1040,'END_DONE','Koniec, powrót do IDLE.',{nx:[[0,'od razu']]}),
  ST(5000,'ERROR','Błąd.',{x:1,nx:[[1000,'od razu']]}),
  ST(60,'SELECT_DRAIN_MODE','Wybór trybu (F / zbiornik / dysze). Żadne przejście tu nie prowadzi: WAIT_PRESSURE_OK idzie wprost do 100.',{dead:1,nx:[[100,'timeDrainingByDrain > 0'],[200,'timeTankEmptying > 0'],[300,'inaczej']]})]},
