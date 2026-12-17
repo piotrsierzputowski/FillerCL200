@@ -87,3 +87,14 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 
 - Parametr „Time of cleaning manifold drains (O,P,R,S)” (`wMB_TankDrainTime`, FL1/FL2 400475) ustawia teraz czas kroku `CLEAN_INLET` (220) w `FB_CLEAN_CONNECTION`: CIP płynie przez A do zbiornika i spustem F. Wcześniej ten krok używał czasu mycia odpływów D, F (PTANK1 400130).
 - Do zmiany na HMI: opis parametru, np. „Time of cleaning main inlet valve (A)”, bo sekcje O, P, R, S myje teraz mycie dysz z własnym czasem (400476).
+
+## Odpowietrzanie: porządki w FB_AUTO_VENTING (17.12.2026)
+
+- Odpowietrzanie zawsze idzie dawką. Usunięte z PLC parametry, które przestały działać. Do ukrycia lub usunięcia na ekranie odpowietrzania FL1 i FL2:
+  - „Nozzles grouping” (`wMB_AutoVentNozzleGroup`, 400485);
+  - „Time of venting for each nozzle” (`wMB_AutoVentNozlleOpen`, 400488);
+  - „Time of pause in rinsing” (`wMB_AutoVentRinseOff`, 400483);
+  - „Time of opening O,P,R,S valves” / „Time of rinsing” (`wMB_AutoVentRinseOn`, 400482). Działał tylko w usuniętych trybach czasowych.
+- Tolerancja na brak poziomu niskiego albo Purge ready podczas dozowania dawki to teraz stała 6 s w FB (wcześniej parametr 400488, w recepturach 6,00 s).
+- Alarm „No flow during venting” (`xMBErr_NoFlowDuringVenting`, słowo błędów 8, bit 9) teraz może wystąpić: otwarta dysza poniżej dawki bez impulsów przepływomierza przez 10 s, gdy jest Purge ready, poziom niski i otwarte J1, J2. Odpowietrzanie kończy się wtedy przez END. Do sprawdzenia, czy tekst alarmu jest na HMI.
+- Usunięte kroki `E_VentingStep` (jeśli HMI wyświetla opis kroku): 10, 20, 30, 130, 200, 210, 220, 230, 300, 310, 320, 330, 340, 360, 370, 810, 820, 830, 840. Pozostałe numery bez zmian.
