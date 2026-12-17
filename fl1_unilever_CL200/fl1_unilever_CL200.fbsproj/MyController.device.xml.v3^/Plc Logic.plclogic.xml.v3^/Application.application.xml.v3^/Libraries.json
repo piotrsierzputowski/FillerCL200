@@ -65,6 +65,11 @@
       "libraryId": "Sercos3PlcOpenMc, 1.4.2.0 (Schneider Electric)",
       "allowUnqualifiedAccess": true
     },
+    "SysSocket": {
+      "$type": "ManagedLibrary",
+      "libraryId": "SysSocket, 3.5.19.0 (System)",
+      "allowUnqualifiedAccess": true
+    },
     "SysTime": {
       "$type": "ManagedLibrary",
       "libraryId": "SysTime, 3.5.17.0 (System)",

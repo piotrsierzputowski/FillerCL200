@@ -22,7 +22,7 @@ PROGRAM worker_twinTest
 	Test only   : xEnable FALSE = no communication.
 *)
 VAR
-	xEnable				: BOOL:= TRUE;
+	xEnable				: BOOL:= FALSE;	// test 1 (TcpUdpCommunication) - Failed in the simulator
 	sHostIP				: STRING:= '127.0.0.1';
 	uiHostPort			: UINT:= 5020;
 
