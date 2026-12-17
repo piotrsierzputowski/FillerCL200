@@ -126,7 +126,7 @@ const PAR=[
 ['ePress','Opróżnianie zbiornika','Ciśnienie zadane przy opróżnianiu','bar',0.5,'PTANK1 400140','wMB_EmptyingPointPressureMeasureBuffertank',1],
 ['way','Opróżnianie zbiornika','Purge way (nieużywany przez FB_TANK_EMPTYING)','',0,'PTANK1 400127','wMB_DrainWay',0],
 ['inD','Czyszczenie wlotu','Czas mycia odpływów (D, F)','s',3,'PTANK1 400130','wMB_TankClean_InletValveCleaningTime',1],
-['manD','Czyszczenie wlotu','Czas mycia odpływów kolektora (O, P, R, S); używany tylko w pominiętych krokach 230–305','s',5,'FL1 400475','wMB_TankDrainTime',0],
+['manD','Czyszczenie wlotu','Czas mycia zaworu wlotowego A (krok CLEAN_INLET); na HMI opisany jako odpływy kolektora O, P, R, S','s',5,'FL1 400475','wMB_TankDrainTime',1],
 ['kIdle','Mycie zbiornika','Czas przerwy zaworu K','s',60,'PTANK1 400171','wMB_TankClean_SprayballCleanIdleTime',1],
 ['spray','Mycie zbiornika','Czas mycia przez kulę (nieaktywny)','s',10,'PTANK1 400170','wMB_TankClean_SprayballCleanTime',0],
 ['cPress','Mycie dysz','Ciśnienie zadane podczas mycia','bar',0.2,'PTANK1 400159','wMB_CleanSetPointPressureMeasureBuffertank',1],
@@ -276,7 +276,7 @@ const SEQ=[
  ST(200,'OPEN_DRAIN_INLET','Otwiera F i A.',{s:'F+ A+',nx:[[205,'F i A otwarte'],[1000,'stop'],[5000,'alarm']]}),
  ST(205,'CLOSE_INLET_DRAIN','Po 1 s zamyka D.',{s:'D-',d:1,nx:[[210,'D zamknięty'],[1000,'stop'],[5000,'alarm']]}),
  ST(210,'INLET_TIMER_RESET','Reset timera.',{nx:[[220,'od razu']]}),
- ST(220,'CLEAN_INLET','Mycie zaworu A i zbiornika do spustu F. Utrzymanie poziomu: > max zamyka A, < min+2 otwiera A (w konfiguracji bypass przez D). Na końcu zamyka F.',{lv:8,d:'inD',nx:[[310,'czas (F-)'],[500,'StageEnd'],[1000,'stop'],[5000,'alarm / CIP nie pracuje']],note:'Ten krok używa czasu mycia odpływów D, F (inletDrainCleaningDuration), a nie wMB_TankDrainTime. Tak ma zostać.'}),
+ ST(220,'CLEAN_INLET','Mycie zaworu A i zbiornika do spustu F. Utrzymanie poziomu: > max zamyka A, < min+2 otwiera A (w konfiguracji bypass przez D). Na końcu zamyka F.',{lv:8,d:'manD',nx:[[310,'czas (F-)'],[500,'StageEnd'],[1000,'stop'],[5000,'alarm / CIP nie pracuje']],note:'Czas z wMB_TankDrainTime (mainInletValveCleaningDuration), zmiana 17.12.2026. Wcześniej krok używał czasu mycia odpływów D, F.'}),
  ST(310,'CHECK_STAGE_END','Koniec okna albo następna runda.',{s:'F-',nx:[[500,'StageEnd'],[100,'kolejna runda']]}),
  ST(500,'STAGE_END_OPEN_INLET_DRAIN','Otwiera D, Open drain = FALSE.',{s:'D+',c:'drn-',nx:[[505,'od razu']]}),
  ST(505,'STAGE_END_DELAY','Czeka 1 s.',{d:1,nx:[[510,'1 s']]}),
@@ -559,7 +559,7 @@ function renderSum(){
   h+=`<div class="tl" aria-label="Oś czasu mycia automatycznego">${bars}</div>
   <div class="legend"><span>Etap CIP ${fmt(stg(p))} × ${p.cipN} (symulator: mycie dysz ${fmt(nozNeed(p))} × ${p.res} / ${100-p.spB-p.spT} %, min. ${fmt(p.cipT)}): wlot ${fmt(w[0])}, zbiornik ${fmt(w[1])}, dysze ${fmt(w[2])}</span><span>spust ${fmt(p.acD)}</span><span>przedmuch ≈ ${fmt(blow)} + STOP</span><span>razem ≈ ${fmt(T)}</span></div>
   <p class="${fits?'':'warn'}">Mycie dysz w oknie ${fmt(w[2])}: sekcje 4 × ${fmt(p.mT)} + dysze ${+p.grp===0?`32 × (${fmt(p.nT)} + 0,5 s)`:+p.grp===1?`4 grupy × (${fmt(p.nT)} + 0,5 s)`:'wszystkie naraz'} = ${+p.grp===2?'do końca okna':fmt(cyc)}${fits?'.':`. Pełny cykl nie mieści się w oknie: w każdym etapie CIP mycie zatrzyma się przy dyszy ≈ ${Math.max(0,Math.floor((w[2]-4*p.mT)/(p.nT+0.5)))}${+p.grp===1?' (liczone pojedynczo)':''}, a następny etap zaczyna od nowa.`}</p>`;
- }else if(s.k==='conn'){const w=stg(S.p)*S.p.spB/100,r=2+2*p.inD;h+=`<p>Jedna runda ≈ ${fmt(r)} (bez czasów ruchu zaworów). W oknie ${fmt(w)} ≈ ${Math.floor(w/r)} rund(y).</p>`}
+ }else if(s.k==='conn'){const w=stg(S.p)*S.p.spB/100,r=2+p.inD+p.manD;h+=`<p>Jedna runda ≈ ${fmt(r)} (bez czasów ruchu zaworów). W oknie ${fmt(w)} ≈ ${Math.floor(w/r)} rund(y).</p>`}
  else if(s.k==='tank'){const w=stg(p)*p.spT/100;h+=`<p>Okno mycia zbiornika ${fmt(w)}. Impuls K co ${fmt(p.kIdle+0.4)}, czyli ≈ ${Math.floor(w/(p.kIdle+0.4))+1} impuls(y) w oknie.</p>`}
  else{const e=estimate(s,p);h+=`<p>Suma czasów z timerów ≈ <b>${fmt(e.tot)}</b> (bez czasu ruchu zaworów i oczekiwania na warunki).</p>`}
  $('sum').innerHTML=h;

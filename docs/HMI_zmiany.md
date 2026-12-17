@@ -82,3 +82,8 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 ## Przedmuch: liczba cykli dysz zgodna z HMI (17.12.2026)
 
 - Parametr „Number of blowing nozzles cycle repeatings” (`wMB_BlowingReapeatCycle`, PTANK1 400139) daje teraz dokładnie tyle cykli przedmuchu dysz, ile jest ustawione (minimum 1). Wcześniej dawał o jeden mniej. Przy recepturze 55 (2) dysze są przedmuchiwane 2 razy zamiast 1, więc przedmuch trwa o ok. 32 s dłużej.
+
+## Mycie wlotu: czas mycia zaworu A z wMB_TankDrainTime (17.12.2026)
+
+- Parametr „Time of cleaning manifold drains (O,P,R,S)” (`wMB_TankDrainTime`, FL1/FL2 400475) ustawia teraz czas kroku `CLEAN_INLET` (220) w `FB_CLEAN_CONNECTION`: CIP płynie przez A do zbiornika i spustem F. Wcześniej ten krok używał czasu mycia odpływów D, F (PTANK1 400130).
+- Do zmiany na HMI: opis parametru, np. „Time of cleaning main inlet valve (A)”, bo sekcje O, P, R, S myje teraz mycie dysz z własnym czasem (400476).

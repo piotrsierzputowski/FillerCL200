@@ -265,7 +265,7 @@ Przegląd kroków na stronie `docs/symulacja_mycia_FL1.html`. Decyzje:
 |---|---|---|
 | 1 | Mycie dysz nie mieściło się w oknie etapu CIP | poprawione w symulatorze (sekcja 13) |
 | 2 | Przedmuch dysz: liczba cykli o 1 mniejsza od parametru, przy przejściu do następnej dyszy tylko `close := TRUE` | poprawione, niżej |
-| 3 | `CLEAN_INLET` używa czasu mycia odpływów D, F zamiast `wMB_TankDrainTime` | zostaje |
+| 3 | `CLEAN_INLET` używa czasu mycia odpływów D, F zamiast `wMB_TankDrainTime` | poprawione: `CLEAN_INLET` (220) liczy czas z `wMB_TankDrainTime` (`timMainInletValveCleaningDuration`) |
 | 4 | D zostaje otwarty na końcu mycia wlotu, zbiornika i dysz oraz w `DRAIN_CLOSE_ALL` | zostaje: chroni przed uderzeniem hydraulicznym, gdy pompa stacji CIP pracuje ciągle |
 | 5 | `ERROR` w `worker_autoCleaning` nie zamykał N i I | poprawione, niżej |
 | 6 | Opróżnianie: kroki 540–570 kończą się przez timeout 30 s | zostaje (decyzja 17.12.2026), opis niżej |
