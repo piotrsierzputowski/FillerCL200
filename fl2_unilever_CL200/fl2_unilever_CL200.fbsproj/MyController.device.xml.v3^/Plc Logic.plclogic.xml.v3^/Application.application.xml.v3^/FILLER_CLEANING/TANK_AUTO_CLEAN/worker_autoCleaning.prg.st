@@ -684,6 +684,8 @@ machine.vD_tankDirectInput.faststop();
 machine.vD_inletDrainValve.faststop();
 machine.vF_TankDrainValve.faststop();
 machine.vH_sprayBollsValve.faststop();
+machine.vI_sprayBollsValve.fastStop();
+machine.vN_ManifoldValve.fastStop();
 machine.vK_cleaningValve.faststop();
 
 machine.vO_ManifoldValve.fastStop();

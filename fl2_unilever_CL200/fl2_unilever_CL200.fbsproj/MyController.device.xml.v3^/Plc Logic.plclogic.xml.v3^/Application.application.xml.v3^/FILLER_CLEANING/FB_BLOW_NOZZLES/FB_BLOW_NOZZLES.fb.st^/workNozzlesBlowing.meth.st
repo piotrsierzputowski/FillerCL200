@@ -359,6 +359,7 @@ END_IF
 (* ################################################# *)
 E_NozzlesBlowingStep.NOZZLE_NEXT:
 IF iActOpenNozzle > 1 THEN
+	nozzles[iActOpenNozzle-1].open:= FALSE;
 	nozzles[iActOpenNozzle-1].close:= TRUE;
 	IF iActOpenNozzle > iNrNozzlesInMachine THEN
 		iActOpenNozzle := 1;
@@ -376,8 +377,8 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesBlowingStep.NOZZLE_NEXT_CYCLE:
-iActBlowCycle := iActBlowCycle + 1;
-IF iActBlowCycle >= param.iCntNozzleCycleBlow THEN
+iActBlowCycle := iActBlowCycle + 1; //counter starts at 1 (set after the manifold): iCntNozzleCycleBlow cycles, at least 1
+IF iActBlowCycle > param.iCntNozzleCycleBlow THEN
 	iActBlowCycle := 1;
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.CLOSE_INLET_VALVE;
 ELSE
