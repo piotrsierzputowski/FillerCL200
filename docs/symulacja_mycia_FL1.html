@@ -250,7 +250,7 @@ const SEQ=[
  ST(540,'CIP_OFF','Wyłącza CIP supply, pompę powrotną i purge request.',{c:'sup- ret- prg-',nx:[[550,'od razu']]}),
  ST(550,'WAIT_DRAIN_VALVE_OPEN_2','Czeka na otwarty zawór odpływu CIP (max 30 s).',{d:30,nx:[[560,'CIP_DrainValveOpen'],[1000,'30 s']]}),
  ST(560,'TIMER_RESET_2','Reset timera.',{nx:[[570,'od razu']]}),
- ST(570,'WAIT_DRAIN_VALVE_CLOSED','Czeka na zamknięcie zaworu odpływu CIP (max 30 s).',{nx:[[540,'zawór odpływu zamknięty'],[1000,'30 s']],note:'Po zamknięciu zaworu odpływu przejście wraca do 540, a 550 czeka na jego ponowne otwarcie. Nawet z potwierdzeniem CIP_DrainValveOpen koniec idzie przez timeout 30 s w 550. Propozycja: z 570 po zamknięciu do 1000.'}),
+ ST(570,'WAIT_DRAIN_VALVE_CLOSED','Czeka na zamknięcie zaworu odpływu CIP (max 30 s).',{nx:[[540,'zawór odpływu zamknięty'],[1000,'30 s']],note:'Po zamknięciu zaworu odpływu przejście wraca do 540, a 550 czeka na jego ponowne otwarcie. Nawet z potwierdzeniem CIP_DrainValveOpen koniec idzie przez timeout 30 s w 550. Decyzja: zostaje bez zmian.'}),
  ST(1000,'END_STOP_VALVES','Zamyka A, D, F, H, K, N, O, P, R, S, zwalnia ciśnienie, wyłącza CIP. Przy stopie / alarmie z emergency OK i otwartym J: COLLECTOR_RELEASE. Inaczej zamyka J1, J2.',{s:'A- D- F- H- K- N- O- P- R- S- J1- J2-',c:'sup- ret- prg-',p:'rel',nx:[[1005,'stop / alarm, emergency OK, J otwarty'],[1010,'normalny koniec']]}),
  ST(1005,'COLLECTOR_RELEASE','Stop / alarm: dysze zamknięte, J1 i J2 otwarte 10 s (zrzut ciśnienia kolektora myjącego), potem zamyka J.',{x:1,s:'n*- J1+ J2+',d:10,nx:[[1010,'10 s albo brak emergency (J1-, J2-)']]}),
  ST(1010,'END_CLOSE_NOZZLES','Zamyka dysze.',{s:'n*- J1- J2-',nx:[[1020,'od razu']]}),

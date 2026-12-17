@@ -268,7 +268,7 @@ Przegląd kroków na stronie `docs/symulacja_mycia_FL1.html`. Decyzje:
 | 3 | `CLEAN_INLET` używa czasu mycia odpływów D, F zamiast `wMB_TankDrainTime` | zostaje |
 | 4 | D zostaje otwarty na końcu mycia wlotu, zbiornika i dysz oraz w `DRAIN_CLOSE_ALL` | zostaje: chroni przed uderzeniem hydraulicznym, gdy pompa stacji CIP pracuje ciągle |
 | 5 | `ERROR` w `worker_autoCleaning` nie zamykał N i I | poprawione, niżej |
-| 6 | Opróżnianie: kroki 540–570 kończą się przez timeout 30 s | do decyzji, niżej |
+| 6 | Opróżnianie: kroki 540–570 kończą się przez timeout 30 s | zostaje (decyzja 17.12.2026), opis niżej |
 | 7 | Wydmuch zbiornika na końcu mycia zbiornika przy czasie 0 s | zostaje |
 
 **Przedmuch (`FB_BLOW_NOZZLES.workNozzlesBlowing`):**
@@ -283,4 +283,4 @@ Przegląd kroków na stronie `docs/symulacja_mycia_FL1.html`. Decyzje:
 - 570 czeka na zamknięcie i wtedy wraca do 540;
 - 550 czeka na ponowne otwarcie, którego już nie ma, i kończy się po 30 s.
 
-Propozycja: w 570 po zamknięciu zaworu przejść do `END_STOP_VALVES` (1000), a nie do 540.
+Rozważano przejście z 570 po zamknięciu zaworu wprost do `END_STOP_VALVES` (1000). Decyzja: zostaje bez zmian.
