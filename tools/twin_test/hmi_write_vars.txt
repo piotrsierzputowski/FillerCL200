@@ -74,6 +74,8 @@ wMBRun_BufferValves
 wMBRun_CentrMove
 wMBRun_CentrStep
 wMBRun_Cleaning
+wMBRun_Confirm
+wMBRun_Container
 wMBRun_Manual
 wMBRun_NozzleAxis
 wMBRun_RotatorZero
@@ -93,9 +95,13 @@ wMBStop_StepMove
 wMBStop_TankManual
 wMBStop_TankOptions
 wMBStop_TankValves
+wMBStr_ClearAck
+wMBStr_ClearAckZx
+wMBStr_Misc
 wMBStr_PositionerAll
 wMBStr_PositionerSet1
 wMBStr_PositionerSet2
+wMBStr_Production
 wMBStr_SealingCleanValve
 wMBStr_TankClearAck
 wMB_AirPressureMax

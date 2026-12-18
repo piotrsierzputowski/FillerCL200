@@ -204,6 +204,30 @@ def main():
                        "clear": write_cmd(R(a.get("ClearReg")), a.get("ClearVal")),
                        "clearRaw": [R(a.get("ClearReg")) and R(a.get("ClearReg")).get("e"), a.get("ClearVal")]})
 
+    # popups (fun.xml, FUN.WINDOW.*): DIRECT = window while Value equals WindowStatus (default true), with optional
+    # Yes / No buttons; BLOCK = info why the line is blocked; ONSTART / ONSTARTINIT = shown when the PLC reports
+    # a start request (ONSTARTFUN Window bit, acknowledged with its ConfirmReg); INTERVAL = HMI ready, written periodically
+    popups, onstart, interval = [], None, []
+    fun_path = os.path.join(cfg, "fun.xml")
+    for a in (nodes(read(fun_path)) if os.path.isfile(fun_path) else []):
+        pid, typ = a.get("Id", ""), a.get("Type", "")
+        if not pid.startswith("FUN.WINDOW."):
+            continue
+        if typ == "ONSTARTFUN":
+            onstart = {"window": R(a.get("Window")), "ack": write_cmd(R(a.get("ConfirmReg")), a.get("ConfirmVal"))}
+            continue
+        if typ == "INTERVAL":
+            interval.append({"Id": pid, "cmd": write_cmd(R(a.get("ConfirmReg")), a.get("ConfirmVal"))})
+            continue
+        if typ not in ("DIRECT", "BLOCK", "ONSTART", "ONSTARTINIT"):
+            continue
+        p = {"Id": pid, "Type": typ, "Header": a.get("Header", "").strip(), "Message": a.get("Message", "").strip(),
+             "status": R(a.get("Value")), "show": a.get("WindowStatus", "true").strip().lower() != "false"}
+        for b in ("Yes", "No"):
+            if a.get(b + "Button", "").strip().lower() == "true":
+                p[b.lower()] = {"name": a.get(b + "Name", b), "cmd": write_cmd(R(a.get(b + "Reg")), a.get(b + "Val"))}
+        popups.append(p)
+
     # Polish names of the used Ids (UniTouch translations: EntityType Parameter / Catalog, AttributeType Name)
     tr = {}
     for m in re.finditer(r'<item\s+Id="([^"]*)"\s+EntityType="[^"]*"\s+AttributeType="Name"\s+Lang="pl"\s+Value="([^"]*)"',
@@ -218,6 +242,13 @@ def main():
                 writes.add(w[0].split(".")[0])
     for al in alarms:
         for w in al["clear"] or []:
+            writes.add(w[0].split(".")[0])
+    for p in popups:
+        for b in ("yes", "no"):
+            for w in (p.get(b) or {}).get("cmd") or []:
+                writes.add(w[0].split(".")[0])
+    for c in ([onstart["ack"]] if onstart else []) + [i["cmd"] for i in interval]:
+        for w in c or []:
             writes.add(w[0].split(".")[0])
 
     def walk(n):
@@ -270,6 +301,7 @@ def main():
         return o
 
     data = {"main": main_items, "grid": grid, "packml": packml, "alarms": alarms, "tr": tr, "menu": root, "hidden": hidden,
+            "popups": popups, "onstart": onstart, "interval": interval,
             "info": {"source": os.path.basename(os.path.dirname(os.path.abspath(cfg))), "offsets": offs,
                      "mwVars": len(mw), "writeVars": sorted(writes)}}
     data = prune(data)
@@ -296,6 +328,9 @@ def main():
     count(root)
     print("menu: %(items)d items, %(resolved)d registers resolved, %(mech)d mechanical buttons" % cnt)
     print("hidden parameters with an FL1 register (recipes only): %d" % len(hidden))
+    print("popups (fun.xml): %d, FL1 %d; on-start window %s; interval %d"
+          % (len(popups), sum(1 for p in popups if (p["status"] or {}).get("e")),
+             (onstart or {}).get("window", {}).get("e") if onstart else None, len(interval)))
     print("write variables: %d (hmi_write_vars.txt)" % len(writes))
 
 

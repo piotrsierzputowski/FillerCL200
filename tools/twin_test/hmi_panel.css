@@ -85,3 +85,19 @@
 #hmiCard .hmi-prow.rec .hmi-pn small{display:block;color:#999;font-size:10.5px}
 #hmiCard .hmi-prow.rec .file{color:#7a4b00}
 #hmiCard .hmi-prow.rec.diff{background:#fff6df}
+/* popups from fun.xml: modal box over the screen, block reasons as a strip */
+#hmiCard .hmi-scrwrap{position:relative}
+#hmiCard .hmi-pop:empty{display:none}
+#hmiCard .hmi-pop{position:absolute;inset:0;background:#0007;border-radius:7px;display:flex;align-items:center;justify-content:center;z-index:5}
+#hmiCard .hmi-popbox{background:#fff;color:#222;border-radius:8px;min-width:340px;max-width:560px;box-shadow:0 8px 30px #0008;overflow:hidden}
+#hmiCard .hmi-pophead{background:#0a84c6;color:#fff;font-weight:800;padding:8px 12px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+#hmiCard .hmi-popnav{font-weight:600;font-size:12px;display:flex;gap:6px;align-items:center}
+#hmiCard .hmi-popnav button{background:#fff3;border:0;color:#fff;border-radius:4px;width:22px;cursor:pointer}
+#hmiCard .hmi-popnav button:disabled{opacity:.35;cursor:default}
+#hmiCard .hmi-popmsg{padding:14px 14px 4px;font-size:14px;font-weight:600}
+#hmiCard .hmi-poplist{margin:10px 14px 0 30px;padding:0;font-size:13px}
+#hmiCard .hmi-popbtns{padding:12px 14px;justify-content:flex-end}
+#hmiCard .hmi-blocks{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+#hmiCard .hmi-blocks:empty{display:none}
+#hmiCard .hmi-block{background:#f0b429;color:#222;border-radius:5px;padding:3px 9px;font-size:12px;font-weight:700}
+#hmiCard .hmi-rdy{display:flex;align-items:center;gap:4px;font-size:11.5px;color:#ccd;margin-right:8px;cursor:pointer}

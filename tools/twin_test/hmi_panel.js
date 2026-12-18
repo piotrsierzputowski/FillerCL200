@@ -36,6 +36,7 @@ function subs(){
   const s=new Set();
   const add=r=>{ if(avail(r)){ s.add(base(r)); if(r.e2) s.add(r.e2); } };
   D.main.forEach(i=>add(i.status)); D.packml.forEach(i=>add(i.status)); D.alarms.forEach(a=>add(a.status));
+  (D.popups||[]).forEach(p=>add(p.status)); if(D.onstart) add(D.onstart.window);
   return [...s];
 }
 function send(cmds,label,confirmText){
@@ -50,6 +51,8 @@ const $lamps=h('div',{class:'hmi-lamps'});
 const $tabs=h('div',{class:'hmi-tabs'});
 const $screen=h('div',{class:'hmi-screen'});
 const $footer=h('div',{class:'hmi-footer'});
+const $pop=h('div',{class:'hmi-pop'});
+const $blocks=h('div',{class:'hmi-blocks'});
 const $lang=h('button',{class:'hmi-lang',type:'button',onclick:()=>{ lang=lang==='pl'?'en':'pl'; localStorage.setItem(LANG_KEY,lang); built=null; render(); }});
 card.append(
   h('div',{class:'hmi-cardhead'},$fold,h('h2',{onclick:()=>setFold(!card.classList.contains('folded'))},'HMI UniTouch · replika z konfiguracji'),
@@ -57,7 +60,7 @@ card.append(
   h('div',{class:'hmi-body'},
     h('div',{class:'hmi-panel'},
       h('div',{class:'hmi-header'},h('div',{class:'hmi-logo'},'UNITouch'),$lamps,$tabs,$lang),
-      $screen,$footer),
+      $blocks,h('div',{class:'hmi-scrwrap'},$screen,$pop),$footer),
     h('div',{class:'note'},'Ekran główny (mech.xml), stopka PackML (mechsettings.xml), alarmy (alarms.xml) i menu parametrów (menu.xml) z konfiguracji UniTouch. ',
       'Rejestry sterownika FL1 są czytane i zapisywane przez most ME jak przez Modbus; pozycje innych sterowników (FL2, MC, PDP, nakrętarki) są wyszarzone. Poziomy dostępu (Level) są tylko pokazywane.')));
 function setFold(f){ card.classList.toggle('folded',f); try{ localStorage.setItem(FOLD_KEY,f?'1':'0'); }catch(e){} }
@@ -76,6 +79,8 @@ function renderHeader(){
   const n=activeAlarms().length;
   const tb=(id,label,badge)=>h('button',{class:'hmi-tab'+(tab===id?' sel':''),type:'button',onclick:()=>{ tab=id; render(); }},label,badge?h('b',null,String(badge)):'');
   $tabs.replaceChildren(tb('main','Praca'),tb('alarms','Alarmy',n),tb('settings','Ustawienia'));
+  if((D.interval||[]).some(i=>i.cmd)) $tabs.prepend(h('label',{class:'hmi-rdy',title:'fun.xml INTERVAL: '+(D.interval||[]).filter(i=>i.cmd).map(i=>i.cmd.map(w=>w.join(' := ')).join(', ')).join('; ')+' co 2 s'},
+    h('input',{type:'checkbox',checked:hmiReady?'':null,onchange:e=>{ hmiReady=e.target.checked; localStorage.setItem(RDY_KEY,hmiReady?'1':'0'); }}),'HMI ready'));
   $lang.textContent=lang==='pl'?'PL':'EN';
 }
 
@@ -128,6 +133,49 @@ function renderFooter(){
         h('button',{class:'hmi-btn rst',type:'button',disabled:!it.reset,onclick:()=>send(it.reset)},it.ResetButton||'RESET')));
   }));
 }
+
+/* ---------- popups (fun.xml) ---------- */
+// DIRECT: window while its Value equals WindowStatus; Yes / No buttons write their registers. A window without buttons
+// can be hidden here until its condition clears (the real panel keeps it while the condition holds).
+// ONSTART / ONSTARTINIT: when the PLC reports a start request (ONSTARTFUN Window bit), the HMI acknowledges it and shows
+// the start conditions that are not met. BLOCK: reasons the line is blocked, shown as a strip.
+const PU=D.popups||[], hiddenPop=new Set();
+let popIdx=0, startList=null, startSeen=false;
+const popOn=p=>avail(p.status)&&rv(p.status)===p.show;
+const popTitle=p=>clean(p.Header)||p.Id.replace('FUN.WINDOW.','');
+function renderPopups(){
+  if(!P.live()){ $pop.replaceChildren(); $blocks.replaceChildren(); return; }
+  // start request from the PLC: acknowledge and remember the unmet start conditions
+  if(D.onstart&&avail(D.onstart.window)){
+    const w=rv(D.onstart.window)===true;
+    if(w&&!startSeen){ const l=PU.filter(p=>(p.Type==='ONSTART'||p.Type==='ONSTARTINIT')&&popOn(p)); startList=l.length?l:null; if(D.onstart.ack) send(D.onstart.ack); }
+    startSeen=w;
+  }
+  const act=PU.filter(p=>p.Type==='DIRECT'&&popOn(p)&&!hiddenPop.has(p.Id));
+  PU.forEach(p=>{ if(hiddenPop.has(p.Id)&&!popOn(p)) hiddenPop.delete(p.Id); });
+  const bl=PU.filter(p=>p.Type==='BLOCK'&&popOn(p));
+  $blocks.replaceChildren(...bl.map(p=>h('span',{class:'hmi-block',title:p.Id+' · '+p.status.e},clean(p.Message)||popTitle(p))));
+  const boxes=act.map(p=>({p,title:popTitle(p),msg:clean(p.Message),btns:[
+      ...['yes','no'].filter(k=>p[k]).map(k=>h('button',{class:'hmi-btn '+(k==='yes'?'on':'off'),type:'button',disabled:!p[k].cmd,
+        title:(p[k].cmd||[]).map(w=>w.join(' := ')).join(', ')||'rejestr innego sterownika',onclick:()=>send(p[k].cmd)},clean(p[k].name)||k)),
+      ...(p.yes||p.no?[]:[h('button',{class:'hmi-btn',type:'button',title:'Ukryj do zniknięcia warunku',onclick:()=>{ hiddenPop.add(p.Id); render(); }},'Ukryj')])]}));
+  if(startList) boxes.unshift({p:null,title:'Start niemożliwy',msg:'',list:startList.map(p=>(clean(p.Header).replace(/^Info\s+F\d+\s*-?\s*/,'')?popTitle(p)+': ':'')+clean(p.Message)),
+    btns:[h('button',{class:'hmi-btn',type:'button',onclick:()=>{ startList=null; render(); }},'Zamknij')]});
+  if(!boxes.length){ $pop.replaceChildren(); return; }
+  popIdx=Math.min(popIdx,boxes.length-1);
+  const b=boxes[popIdx];
+  $pop.replaceChildren(h('div',{class:'hmi-popbox',title:b.p?(b.p.Id+' · '+b.p.status.e+' = '+(b.p.show?'1':'0')):''},
+    h('div',{class:'hmi-pophead'},h('span',null,b.title),boxes.length>1?h('span',{class:'hmi-popnav'},
+      h('button',{type:'button',disabled:popIdx===0,onclick:()=>{ popIdx--; render(); }},'‹'),(popIdx+1)+' / '+boxes.length,
+      h('button',{type:'button',disabled:popIdx>=boxes.length-1,onclick:()=>{ popIdx++; render(); }},'›')):''),
+    b.msg?h('div',{class:'hmi-popmsg'},b.msg):'',
+    b.list?h('ul',{class:'hmi-poplist'},b.list.map(t=>h('li',null,t))):'',
+    h('div',{class:'hmi-mb hmi-popbtns'},b.btns)));
+}
+// HMI ready (fun.xml INTERVAL): the panel writes it periodically; the PLC enables RUN with it
+const RDY_KEY='hmiReady';
+let hmiReady=localStorage.getItem(RDY_KEY)!=='0';
+setInterval(()=>{ if(hmiReady&&P.live()&&!card.classList.contains('folded')) (D.interval||[]).forEach(i=>{ if(i.cmd){ const o={}; i.cmd.forEach(([e,v])=>o[e]=v); (P.writeQuiet||P.write)(o); } }); },2000);
 
 /* ---------- settings: parameter menu ---------- */
 let path=[D.menu], built=null, rowUpd=[];
@@ -389,6 +437,7 @@ function render(){
   if(tab==='settings') renderSettings();
   else { if(built){ built=null; P.setSubs('hmi',baseSubs); } if(tab==='alarms') renderAlarms(); else renderMain(); }
   renderFooter();
+  renderPopups();
 }
 
 const baseSubs=subs().concat(['machine.state.emergencyDelayed','machine.state.active','machine.state.globalAlarm']);
