@@ -1,0 +1,49 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "920e3c70-e541-4699-a000-2393b09ec1dd",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+// Digital twin (branch twin-simulation): written only by tools/twin_test/me_bridge_bg.py in the ME simulator.
+// All FALSE / 0 by default and not retained: on a real controller nothing here changes the machine.
+VAR_GLOBAL
+	twin_xAlarmMask		: BOOL;		// TRUE: alarm bits set in twin_wErrMaskN / twin_wTankMaskN are ignored by ALARMS / ALARMS_TANK
+	twin_wErrMask0		: WORD;		// mask for wMBErr0 (bit = 1 -> alarm ignored)
+	twin_wErrMask1		: WORD;
+	twin_wErrMask2		: WORD;
+	twin_wErrMask3		: WORD;
+	twin_wErrMask4		: WORD;
+	twin_wErrMask5		: WORD;
+	twin_wErrMask6		: WORD;
+	twin_wErrMask7		: WORD;
+	twin_wErrMask8		: WORD;
+	twin_wErrMask9		: WORD;
+	twin_wTankMask0		: WORD;		// mask for g_W_Tank_MBErr0
+	twin_wTankMask1		: WORD;
+	twin_wTankMask2		: WORD;
+	twin_wTankMask3		: WORD;
+	twin_wTankMask4		: WORD;
+	// alarm words before masking (what the HMI would show without the mask)
+	twin_wErrRaw0		: WORD;
+	twin_wErrRaw1		: WORD;
+	twin_wErrRaw2		: WORD;
+	twin_wErrRaw3		: WORD;
+	twin_wErrRaw4		: WORD;
+	twin_wErrRaw5		: WORD;
+	twin_wErrRaw6		: WORD;
+	twin_wErrRaw7		: WORD;
+	twin_wErrRaw8		: WORD;
+	twin_wErrRaw9		: WORD;
+	twin_wTankRaw0		: WORD;
+	twin_wTankRaw1		: WORD;
+	twin_wTankRaw2		: WORD;
+	twin_wTankRaw3		: WORD;
+	twin_wTankRaw4		: WORD;
+END_VAR

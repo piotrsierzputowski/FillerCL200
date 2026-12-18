@@ -99,3 +99,8 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 - Tolerancja na brak poziomu niskiego albo Purge ready podczas dozowania dawki to teraz stała 6 s w FB (wcześniej parametr 400488, w recepturach 6,00 s).
 - Alarm „No flow during venting” (`xMBErr_NoFlowDuringVenting`, słowo błędów 8, bit 9) teraz może wystąpić: otwarta dysza poniżej dawki bez impulsów przepływomierza przez 10 s, gdy jest Purge ready, poziom niski i otwarte J1, J2. Odpowietrzanie kończy się wtedy przez END. Do sprawdzenia, czy tekst alarmu jest na HMI.
 - Usunięte kroki `E_VentingStep` (jeśli HMI wyświetla opis kroku): 10, 20, 30, 130, 200, 210, 220, 230, 300, 310, 320, 330, 340, 360, 370, 810, 820, 830, 840. Pozostałe numery bez zmian.
+
+## Digital twin: maska alarmów w symulacji (gałąź twin-simulation, 18.12.2026)
+
+- `worker_twinAlarmMask` (FL1, `TWIN_TEST`) zeruje wybrane bity słów alarmów `wMBErr0..9` i `g_W_Tank_MBErr0..4` przed `ALARMS` / `ALARMS_TANK`. Działa tylko, gdy `twin_xAlarmMask = TRUE`; ustawia to panel „PLC na żywo” w symulatorze produkcji przez most ME.
+- Gdy maska jest włączona, zamaskowane alarmy nie są widoczne na HMI. Domyślnie maska jest wyłączona, a na prawdziwym sterowniku nikt jej nie ustawia, więc w HMI nie trzeba nic zmieniać.

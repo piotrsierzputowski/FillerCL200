@@ -64,7 +64,7 @@ WRITE_PREFIXES = (
     "worker_twinTest.",
     "ETH_PDPToFl1_",            # safety controller PDP (NVL)
     "wMBRun_", "wMBStop_", "wMBStr_",   # HMI commands (Modbus words / bits)
-    "machine.twin.",
+    "machine.twin.", "twin_",   # digital twin variables (GVL_Twin, e.g. alarm mask)
 )
 STATS_EVERY = 100
 KEY = "u2_twin_bridge"                # AppDomain slot holding the running bridge

@@ -37,6 +37,7 @@ MB_StateAlarm_MFill ();
 MB_StateRefresh_MFill();
 MB_StateRefresh_Zx();
 
+worker_twinAlarmMask (xTank:= FALSE);	// digital twin: alarm mask (inactive unless twin_xAlarmMask)
 ALARMS ();
 
 (* ############################################################################################################## *)

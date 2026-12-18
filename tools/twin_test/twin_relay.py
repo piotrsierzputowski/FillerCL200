@@ -172,12 +172,17 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    global FROM_BRIDGE, TO_BRIDGE
+    global FROM_BRIDGE, TO_BRIDGE, HTTP_ADDR
     sys.stdout.reconfigure(line_buffering=True)
-    # optional: python twin_relay.py <port from bridge> <port to bridge>  (tests without ME)
+    # optional: python twin_relay.py <port from bridge> <port to bridge> [http port]  (tests without ME;
+    # the simulator page then needs ?relay=http://127.0.0.1:<http port>)
     if len(sys.argv) >= 3:
         FROM_BRIDGE = ("127.0.0.1", int(sys.argv[1]))
         TO_BRIDGE = ("127.0.0.1", int(sys.argv[2]))
+    if len(sys.argv) >= 4:
+        HTTP_ADDR = ("127.0.0.1", int(sys.argv[3]))
+    # on Windows SO_REUSEADDR lets a second relay bind the same port silently; fail instead
+    ThreadingHTTPServer.allow_reuse_address = False
     udp.bind(FROM_BRIDGE)
     threading.Thread(target=bridge_listener, daemon=True).start()
     threading.Thread(target=resubscriber, daemon=True).start()

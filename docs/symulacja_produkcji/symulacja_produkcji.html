@@ -2345,6 +2345,14 @@ try{
 #plcCard .plc-bits i{font-style:normal;font-family:var(--font-num);font-size:9px;width:15px;text-align:center;border-radius:3px;background:var(--panel-2);color:var(--muted);line-height:15px}
 #plcCard .plc-bits i.on{background:var(--teal);color:#fff}
 #plcCard .plc-log{font-family:var(--font-num);font-size:11.5px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:0;min-height:40px;max-height:140px;overflow:auto;white-space:pre-wrap}
+#plcCard .plc-almhead{display:flex;flex-wrap:wrap;gap:4px;font-size:12.5px;color:var(--muted)}
+#plcCard .plc-alm{margin-top:6px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+#plcCard .plc-almrow{display:grid;grid-template-columns:130px minmax(0,1fr) 80px auto;gap:8px;align-items:center;font-size:12px;padding:3px 6px;border-bottom:1px solid var(--line)}
+#plcCard .plc-almrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#plcCard .plc-almrow.act{background:color-mix(in srgb,var(--warnc) 14%,transparent)}
+#plcCard .plc-almrow.act .plc-almst{color:var(--warnc);font-weight:700}
+#plcCard .plc-almrow .btn{padding:2px 8px;font-size:11.5px}
+#plcCard .plc-alm>.plc-wn{padding:6px;font-size:12px}
 </style>
 <script id="plcPanelJs">
 /* PLC live panel for the production simulator (digital twin, branch twin-simulation).
@@ -2354,7 +2362,7 @@ try{
    PDP safety NVL (ETH_PDPToFl1_safetyStatus), which nobody else writes in the simulator. */
 (function(){
 'use strict';
-const RELAY='http://127.0.0.1:8766';
+const RELAY=new URLSearchParams(location.search).get('relay')||'http://127.0.0.1:8766';   // ?relay=... for tests
 const card=document.getElementById('plcCard'); if(!card) return;
 
 const PACK=['idle','starting','execute','completing','stopping','stopped','aborting','aborted','clearing','resetting','held','suspended'];
@@ -2384,7 +2392,16 @@ const HMI=[
   ['Multicarrier',[['Symulacja MC wł.','wMBRun_StartReset.8'],['Symulacja MC wył.','wMBStop_StartReset.8']]],
 ];
 
+// Alarm words (MB_StateAlarm_MFill / MB_StateAlarmTank bit order); PLC side: TWIN_TEST/GVL_Twin + worker_twinAlarmMask
+const ALN={"E":[["FAULT","PLC","NozzleAxis","NozzlePositioning","PumpPositioning","ExternalPump","TampTime","LightCurtain","FillerDoor","TankFL1_AirPressure","AirPressure","TankFL2_AirPressure","EMRG_STOP","HMI_No_RDY","","Ext_Err"],["Fal_Trn","DripTray","TankOverfill","ModDoz_NOT_Rdy","ModDoz_Err","PozCentr","Centr","CollCentrNozzle","CollCentrNozzle_Pos","NoLiquid","DosingCycle","LiquidSpill","CentrLightCurtain","MainAirValveFault","TankFL1AirValveFault","TankFL2AirValveFault"],["SlideVacuumPumpFault","RotatorVacuumPumpFault","BreakValveAirPressureFL1","BreakValveAirPressureFL2","FestoCPXCommError","RotatorAxisError","RotatorTimeoutError","RotatorTorqueError","NoCommCPU","NoLiquid_AutoClean","PaxApproachSensor","pseFillerCentr_L","pseFillerCentr_M","pseFillerCentr_R","pseFillerCentr_MissingPwr","pseFillerCentr_PosDifference"],["PushMotorTimeout","PushMotorSafety","AxisPaxFeeder","PushMotorBadPos","OverloadPaxFeeder","OutSensPaxFeeder","OutfeedOverflow","ServoDV2","SensNotFoundPaxFeeder","CapperActive","CapperPush","ToMatchPaxes","BadPosPaxFeeder","Vacum","TimeoutPaxFeeder","PaxBreak"],["Nozzle01_Burkert","Nozzle02_Burkert","Nozzle03_Burkert","Nozzle04_Burkert","Nozzle05_Burkert","Nozzle06_Burkert","Nozzle07_Burkert","Nozzle08_Burkert","Nozzle09_Burkert","Nozzle10_Burkert","Nozzle11_Burkert","Nozzle12_Burkert","Nozzle13_Burkert","Nozzle14_Burkert","Nozzle15_Burkert","Nozzle16_Burkert"],["Nozzle17_Burkert","Nozzle18_Burkert","Nozzle19_Burkert","Nozzle20_Burkert","Nozzle21_Burkert","Nozzle22_Burkert","Nozzle23_Burkert","Nozzle24_Burkert","Nozzle25_Burkert","Nozzle26_Burkert","Nozzle27_Burkert","Nozzle28_Burkert","Nozzle29_Burkert","Nozzle30_Burkert","Nozzle31_Burkert","Nozzle32_Burkert"],["Nozzle01_Extended","Nozzle02_Extended","Nozzle03_Extended","Nozzle04_Extended","Nozzle05_Extended","Nozzle06_Extended","Nozzle07_Extended","Nozzle08_Extended","Nozzle09_Extended","Nozzle10_Extended","Nozzle11_Extended","Nozzle12_Extended","Nozzle13_Extended","Nozzle14_Extended","Nozzle15_Extended","Nozzle16_Extended"],["Nozzle17_Extended","Nozzle18_Extended","Nozzle19_Extended","Nozzle20_Extended","Nozzle21_Extended","Nozzle22_Extended","Nozzle23_Extended","Nozzle24_Extended","Nozzle25_Extended","Nozzle26_Extended","Nozzle27_Extended","Nozzle28_Extended","Nozzle29_Extended","Nozzle30_Extended","Nozzle31_Extended","Nozzle32_Extended"],["HNozzleDriveAxis","HNozzleDriveTimeOut","HNozzleDriveTorque","HNozzleDriveSafetySensor","HNozzleDriveCollision","CommErrorFL1","CommErrorPDP","CommErrorMC","DosingTimeVenting","NoFlowDuringVenting","","","OtherFillerInWrongPos","BurkerInitFault","WorkModeSetFault","PSERotatorCamera"],["CenterDeviceOpenSensor","CenterDeviceCloseSensor","LeakDetection","FestoCPX","FestoCPX_Burkert1","FestoCPX_Burkert2","OilFlushingTmeOut","","","","","","","","","Tank_HHLevelSesnor"]],"T":[["FAULT","PLC","TempOvr","HeatingTime","CycleTime","TankFull","PressureNoControl","TimeOut_AirpressurePump","LeakDetectioMinorPumpAL25MG06","Mixing_Failure_BMS_AL25MG01","Mixing_BKC1_AA02_BMS_BKC1_AA02","","EMRG_STOP","HMI_No_RDY","","Ext_Err"],["TankLevelSensorOFF","","MAX_LEVEL_RINSE_WATERTANK","Alcohol_Over","RinseValveX_O","RinseValveX_C","RinseValveY_O","RinseValveY_C","ProductFeedingBuffertank_O","ProductFeedingBuffertank_C","DrainValveBuffertank_O","DrainValveBuffertank_C","SafetyValveCleaning_O","SafetyValveCleaning_C","RinsewaterPressureControlBuffertank_O","RinsewaterPressureControlBuffertank_C"],["TankDrainValve_I_O","TankDrainValve_I_C","CIPValve_T_O","CIPValve_T_C","CleaningValve_O_O","CleaningValve_O_C","CleaningValve_P_O","CleaningValve_P_C","CleaningValve_R_O","CleaningValve_R_C","CleaningValve_S_O","CleaningValve_S_C","CollectorDrainValve_J1_O","CollectorDrainValve_J1_C","ProductFeedingValve_A_O","ProductFeedingValve_A_C"],["ProductFeedingValve_L_O","ProductFeedingValve_L_C","InletDrainValve_D_O","InletDrainValve_D_C","CollectorDrainValve_J2_O","CollectorDrainValve_J2_C","ManifoldValve_N_O","ManifoldValve_N_C","CollectorDrainValve_H_O","CollectorDrainValve_H_C","CollectorDrainValve_I_O","CollectorDrainValve_I_C","RinseValveZ_O","RinseValveZ_C","",""],["g_b_Tank_MBErr_Nozzle1_Valve_O","g_b_Tank_MBErr_Nozzle1_Valve_C","g_b_Tank_MBErr_Nozzle2_Valve_O","g_b_Tank_MBErr_Nozzle2_Valve_C","g_b_Tank_MBErr_Nozzle3_Valve_O","g_b_Tank_MBErr_Nozzle3_Valve_C","g_b_Tank_MBErr_Nozzle4_Valve_O","g_b_Tank_MBErr_Nozzle4_Valve_C","g_b_Tank_MBErr_Nozzle5_Valve_O","g_b_Tank_MBErr_Nozzle5_Valve_C","g_b_Tank_MBErr_Nozzle6_Valve_O","g_b_Tank_MBErr_Nozzle6_Valve_C","g_b_Tank_MBErr_Nozzle7_Valve_O","g_b_Tank_MBErr_Nozzle7_Valve_C","g_b_Tank_MBErr_Nozzle8_Valve_O","g_b_Tank_MBErr_Nozzle8_Valve_C"]]};
+// in the simulator these come only from missing communication partners (PSE, PDP, FL2, MC, CPX, other CPU, HMI)
+const COMM_MASK={E:{0:0x2002,2:0xF910,8:0x90E0,9:0x0038},T:{0:0x2002}};
+const ALW=[].concat([...Array(10).keys()].map(i=>['E',i,'twin_wErrRaw'+i,'twin_wErrMask'+i,'wMBErr'+i]),
+                    [...Array(5).keys()].map(i=>['T',i,'twin_wTankRaw'+i,'twin_wTankMask'+i,'g_W_Tank_MBErr'+i]));
+const TWIN_SUBS=['twin_xAlarmMask'].concat(ALW.map(a=>a[2]),ALW.map(a=>a[3]));
+
 let subs=[].concat(
+  TWIN_SUBS,['xMBErr_FAULT','xTank_MBErr_FAULT'],
   FLAGS.map(f=>'machine.state.'+f),
   PACK.map(p=>'machine.packML_u2.state.workState.'+p),
   ['machine.packML_u2.state.workMode.auto','machine.packML_u2.state.workMode.cleaning'],
@@ -2416,6 +2433,13 @@ const $vals=h('div',{class:'plc-kv'});
 const $words=h('div',{class:'plc-words'});
 const $saf=h('div',{class:'plc-saf'});
 const safInputs={};
+const $alm=h('div',{class:'plc-alm'});
+const $almHead=h('div',{class:'plc-almhead'});
+const hex4=n=>'16#'+(n>>>0).toString(16).toUpperCase().padStart(4,'0');
+function maskOf(a){ const n=num(val(a[3])); return isNaN(n)?0:n; }
+function rawOf(a){ const n=num(val(a[2])); return isNaN(n)?0:n; }
+function almWrite(fn,enable){ const o={}; ALW.forEach(a=>{ const m=fn(a)&0xFFFF; if(m!==maskOf(a)) o[a[3]]=hex4(m); }); if(enable!=null) o.twin_xAlarmMask=enable?'TRUE':'FALSE'; if(Object.keys(o).length) write(o); }
+const twinOk=()=>!missing.has('twin_xAlarmMask');
 
 const hmi=h('div',{class:'plc-hmi'}, HMI.map(([g,btns])=>h('div',{class:'plc-grp'},h('div',{class:'plc-gl'},g),
   h('div',{class:'plc-btns'}, btns.map(([l,e])=>h('button',{class:'btn',type:'button',title:e+' := TRUE',onclick:()=>write({[e]:'TRUE'})},l))))));
@@ -2435,7 +2459,13 @@ card.append(
       h('div',{class:'plc-btns'},
         h('button',{class:'btn primary',type:'button',onclick:()=>{safFill(SAF_OK);write(safForm());}},'Safety: wszystko OK'),
         h('button',{class:'btn',type:'button',onclick:()=>write(safForm())},'Zapisz formularz'),
-        h('button',{class:'btn',type:'button',onclick:()=>{safFill({estopComplete:'FALSE',fillerRDY:'FALSE'});write(safForm());}},'E-stop'))),
+        h('button',{class:'btn',type:'button',onclick:()=>{safFill({estopComplete:'FALSE',fillerRDY:'FALSE'});write(safForm());}},'E-stop')),
+      h('h3',null,'Alarmy w symulacji (maska, tylko gałąź twin-simulation)'),$almHead,
+      h('div',{class:'plc-btns'},
+        h('button',{class:'btn primary',type:'button',title:'PSE, PDP, FL2, MC, CPX, inne CPU, HMI',onclick:()=>almWrite(a=>maskOf(a)|((COMM_MASK[a[0]]||{})[a[1]]||0),true)},'Maskuj komunikację'),
+        h('button',{class:'btn',type:'button',onclick:()=>almWrite(a=>maskOf(a)|(rawOf(a)&(a[1]===0?0xFFFE:0xFFFF)),true)},'Maskuj wszystkie aktywne'),
+        h('button',{class:'btn',type:'button',onclick:()=>almWrite(()=>0,false)},'Wyłącz maskę')),
+      $alm),
     h('div',null,h('h3',null,'PackML'),$pack,h('h3',null,'machine.state'),$flags,h('h3',null,'Wartości'),$vals,h('h3',null,'Słowa stanu HMI'),$words)),
   h('h3',null,'Komunikaty'),$log);
 
@@ -2455,7 +2485,24 @@ function render(){
   $words.replaceChildren(...WORDS.map(w=>{ const n=num(val(w)); const bits=isNaN(n)?[]:Array.from({length:16},(_,i)=>(n>>i)&1);
     return h('div',{class:'plc-word'},h('span',{class:'mono plc-wn'},w),h('span',{class:'mono'},isNaN(n)?(missing.has(w)?'niedostępne':'—'):'16#'+n.toString(16).toUpperCase().padStart(4,'0')),
       h('span',{class:'plc-bits'},bits.map((b,i)=>h('i',{class:b?'on':'',title:w+'.'+i},String(i)))));}));
+  renderAlarms();
   card.querySelectorAll('.plc-rb').forEach(s=>{ const v=val(s.dataset.e); s.textContent=v==null?'':' ['+String(v).replace(/^(DWORD|WORD)#/,'')+']'; });
+}
+
+function renderAlarms(){
+  if(!twinOk()){ $almHead.textContent='Brak GVL_Twin w PLC: skompiluj i wgraj FL1 z gałęzi twin-simulation.'; $alm.replaceChildren(); return; }
+  const on=isT(val('twin_xAlarmMask'));
+  $almHead.replaceChildren(chip(on?'maska WŁĄCZONA':'maska wyłączona',on,'mode'),
+    chip('xMBErr_FAULT',isT(val('xMBErr_FAULT')),'bad'),chip('xTank_MBErr_FAULT',isT(val('xTank_MBErr_FAULT')),'bad'));
+  const rows=[];
+  ALW.forEach(a=>{ const raw=rawOf(a), m=maskOf(a);
+    for(let bit=(a[1]===0?1:0);bit<16;bit++){ const bm=1<<bit; if(!((raw|m)&bm)) continue;
+      const name=ALN[a[0]][a[1]][bit]||('bit '+bit), act=!!(raw&bm), msk=!!(m&bm);
+      rows.push(h('div',{class:'plc-almrow'+(act&&!(msk&&on)?' act':'')},
+        h('span',{class:'mono plc-wn'},a[4]+'.'+bit),h('span',{title:name},name),
+        h('span',{class:'plc-almst'},act?(msk&&on?'maskowany':'AKTYWNY'):'nieaktywny'),
+        h('button',{class:'btn',type:'button',title:a[3]+' bit '+bit,onclick:()=>write({[a[3]]:hex4(m^bm)})},msk?'Odmaskuj':'Maskuj'))); } });
+  $alm.replaceChildren(...(rows.length?rows:[h('div',{class:'plc-wn'},'Brak aktywnych alarmów.')]));
 }
 
 /* ---------- connection ---------- */
@@ -2469,7 +2516,10 @@ function connect(){
     if(m.error){
       log(m.error,true);
       const k=/cannot read '([^']+)'/.exec(m.error);
-      if(k&&subs.includes(k[1])&&!missing.has(k[1])){ missing.add(k[1]); log('Pomijam niedostępną zmienną '+k[1]); subscribe(); }
+      if(k&&subs.includes(k[1])&&!missing.has(k[1])){
+        if(TWIN_SUBS.includes(k[1])){ TWIN_SUBS.forEach(s=>missing.add(s)); log('Brak GVL_Twin w PLC, pomijam zmienne twin_*'); }
+        else { missing.add(k[1]); log('Pomijam niedostępną zmienną '+k[1]); }
+        subscribe(); }
       return;
     }
     last=m; lastAt=Date.now(); render();
