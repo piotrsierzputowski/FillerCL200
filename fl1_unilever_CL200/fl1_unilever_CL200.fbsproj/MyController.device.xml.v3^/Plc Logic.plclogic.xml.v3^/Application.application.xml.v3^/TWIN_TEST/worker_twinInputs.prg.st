@@ -48,6 +48,10 @@ VAR
 	dwCmd		: DWORD;
 	dwActive	: DWORD;
 	dwIdle		: DWORD;
+	tNow		: TIME;
+	tLast		: TIME;
+	xFirst		: BOOL:= TRUE;
+	rDt			: REAL;
 END_VAR
 __IMPLEMENTATION__
 // simulated servo axes: the M262 simulator cannot bring Sercos up (DAL axes in ErrorStop), so SR_Main skips its
@@ -97,8 +101,28 @@ twin_dwCmd:= dwCmd;
 twin_dwFbActive:= dwActive;
 twin_dwFbIdle:= dwIdle;
 
+// buffer tank level: inflow through main inlet valve A, consumption through manifold valve N
+tNow:= TIME();
+IF xFirst THEN
+	tLast:= tNow;
+	xFirst:= FALSE;
+END_IF
+rDt:= TIME_TO_REAL(tNow - tLast) / 1000.0;
+tLast:= tNow;
+IF rDt > 0.1 THEN		// breakpoint / stop of the simulator
+	rDt:= 0.1;
+END_IF
+IF aAct[0].xActive THEN
+	twin_rTankLevel:= twin_rTankLevel + twin_rTankInflow * rDt;
+END_IF
+IF aAct[5].xActive THEN
+	twin_rTankLevel:= twin_rTankLevel - twin_rTankOutflow * rDt;
+END_IF
+twin_rTankLevel:= LIMIT(0.0, twin_rTankLevel, 100.0);
+
 // inputs read in InOut (TM3 modules)
 IF twin_xSimInputs THEN
+	machine.io.in.VolumeMeasureBuffertank:= REAL_TO_INT(twin_rTankLevel / 100.0 * 32767.0);	// LIQ_LEVEL_SENS: raw/32767*100 %
 	machine.io.in.KeyResetES12:= twin_xKeyReset;
 	machine.io.in.KeyResetES13:= twin_xKeyReset;
 	machine.io.in.KeyResetES14:= twin_xKeyReset;
