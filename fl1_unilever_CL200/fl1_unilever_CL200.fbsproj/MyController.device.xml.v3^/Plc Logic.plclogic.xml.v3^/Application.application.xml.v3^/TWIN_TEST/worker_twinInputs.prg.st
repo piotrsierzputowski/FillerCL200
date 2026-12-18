@@ -37,6 +37,7 @@ __DECLARATION__
 //   17 AirTank1
 //   18 AirTank2
 // Air valves (16..18) are switched by the safety program: simulated from machine.safetyStatus.fillerRDY.
+// Pressure sensors = active end (TRUE with fillerRDY), ValveConfirm = idle end (valve closed: FALSE with fillerRDY).
 PROGRAM worker_twinInputs
 VAR
 	axCmd		: ARRAY[0..18] OF BOOL;
@@ -103,15 +104,15 @@ IF twin_xSimInputs THEN
 	machine.io.in.H_SprayballValveClose:= aAct[12].xIdle;
 	machine.io.in.I_SprayballValveOpen:= aAct[13].xActive;
 	machine.io.in.I_SprayballValveClose:= aAct[13].xIdle;
-	machine.io.in.MainValveConfirm1:= aAct[16].xActive;
-	machine.io.in.MainValveConfirm2:= aAct[16].xActive;
+	machine.io.in.MainValveConfirm1:= aAct[16].xIdle;	// confirm = valve de-energised (FALSE while fillerRDY)
+	machine.io.in.MainValveConfirm2:= aAct[16].xIdle;	// confirm = valve de-energised (FALSE while fillerRDY)
 	machine.io.in.MainValveAirPressureSensor:= aAct[16].xActive;
 	machine.io.in.NozzleBreakFL1AirPressure:= aAct[16].xActive;
 	machine.io.in.NozzleBreakFL2AirPressure:= aAct[16].xActive;
-	machine.io.in.Tank1ValveConfirm1:= aAct[17].xActive;
-	machine.io.in.Tank1ValveConfirm2:= aAct[17].xActive;
+	machine.io.in.Tank1ValveConfirm1:= aAct[17].xIdle;	// confirm = valve de-energised (FALSE while fillerRDY)
+	machine.io.in.Tank1ValveConfirm2:= aAct[17].xIdle;	// confirm = valve de-energised (FALSE while fillerRDY)
 	machine.io.in.TankFL1AirPressure:= aAct[17].xActive;
-	machine.io.in.Tank2ValveConfirm1:= aAct[18].xActive;
-	machine.io.in.Tank2ValveConfirm2:= aAct[18].xActive;
+	machine.io.in.Tank2ValveConfirm1:= aAct[18].xIdle;	// confirm = valve de-energised (FALSE while fillerRDY)
+	machine.io.in.Tank2ValveConfirm2:= aAct[18].xIdle;	// confirm = valve de-energised (FALSE while fillerRDY)
 	machine.io.in.TankFL2AirPressure:= aAct[18].xActive;
 END_IF

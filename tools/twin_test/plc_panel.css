@@ -43,3 +43,8 @@
 #plcCard .plc-simrow .plc-btns{margin:0;gap:3px}
 #plcCard .plc-simrow .btn{padding:1px 6px;font-size:11px}
 #plcCard .plc-simrow .btn.on{background:var(--warnc);border-color:var(--warnc);color:#fff}
+#plcCard .plc-fold{border:1px solid var(--line);background:var(--panel-2);border-radius:5px;width:24px;height:24px;line-height:20px;padding:0;cursor:pointer;color:var(--muted);font-size:13px;transition:transform .15s}
+#plcCard .plc-head h2{cursor:pointer}
+#plcCard.folded .plc-fold{transform:rotate(-90deg)}
+#plcCard.folded .plc-body{display:none}
+#plcCard.folded .plc-head{margin-bottom:0}

@@ -46,7 +46,7 @@ const ELM=[['Zawór A','otwarty','zamknięty'],['Zawór D','otwarty','zamknięty
   ['Zawór Z','otwarty','zamknięty'],['Zawór N','otwarty','zamknięty'],['Zawór O','otwarty','zamknięty'],['Zawór P','otwarty','zamknięty'],
   ['Zawór R','otwarty','zamknięty'],['Zawór S','otwarty','zamknięty'],['Zawór J1','otwarty','zamknięty'],['Zawór J2','otwarty','zamknięty'],
   ['Zawór H','otwarty','zamknięty'],['Zawór I','otwarty','zamknięty'],['Centrownik','zamknięty','otwarty'],['Rynienka','wysunięta','schowana'],
-  ['Powietrze FL1 (fillerRDY)','jest',null],['Powietrze zbiornik 1','jest',null],['Powietrze zbiornik 2','jest',null]];
+  ['Powietrze FL1 (fillerRDY)','ciśnienie','zawór zamkn. (Confirm)'],['Powietrze zbiornik 1','ciśnienie','zawór zamkn. (Confirm)'],['Powietrze zbiornik 2','ciśnienie','zawór zamkn. (Confirm)']];
 const SIMV=['twin_xSimInputs','twin_dwCmd','twin_dwFbActive','twin_dwFbIdle','twin_dwNoFbActive','twin_dwNoFbIdle','twin_xKeyReset','twin_xKeyUnlock'];
 const TWIN_SUBS=['twin_xAlarmMask'].concat(ALW.map(a=>a[2]),ALW.map(a=>a[3]),SIMV);
 
@@ -117,8 +117,12 @@ function safFill(o){ for(const k in o){ const i=safInputs[k]; if(!i) continue; i
 function safForm(){ const o={}; SAF_BOOL.forEach(b=>o[SAF+b]=safInputs[b].checked?'TRUE':'FALSE'); SAF_WORD.forEach(w=>o[SAF+w]='16#'+(safInputs[w].value.trim()||'0')); return o; }
 safFill(SAF_OK);
 
-card.append(
-  h('div',{class:'plc-head'},h('h2',null,'PLC na żywo · symulator Machine Expert'),$stat,$info),
+const FOLD_KEY='plcCardFolded';
+const $body=h('div',{class:'plc-body'});
+const $fold=h('button',{class:'plc-fold',type:'button',title:'Zwiń / rozwiń','aria-expanded':'true',onclick:()=>setFold(!card.classList.contains('folded'))},'▾');
+function setFold(f){ card.classList.toggle('folded',f); $fold.setAttribute('aria-expanded',String(!f)); try{ localStorage.setItem(FOLD_KEY,f?'1':'0'); }catch(e){} }
+card.append(h('div',{class:'plc-head'},$fold,h('h2',{onclick:()=>setFold(!card.classList.contains('folded'))},'PLC na żywo · symulator Machine Expert'),$stat,$info),$body);
+$body.append(
   h('div',{class:'note'},'Wymaga: symulacji w ME z zalogowaną aplikacją, skryptu me_bridge_bg.py uruchomionego w ME i pośrednika ',h('code',null,'python tools/twin_test/twin_relay.py'),'. Odczyt co ok. 0,4 s.'),
   h('div',{class:'plc-cols'},
     h('div',null,h('h3',null,'HMI'),hmi,
@@ -201,6 +205,7 @@ function connect(){
     last=m; lastAt=Date.now(); render();
   };
 }
+try{ setFold(localStorage.getItem(FOLD_KEY)==='1'); }catch(e){}
 setInterval(render,1000);
 connect();
 })();
