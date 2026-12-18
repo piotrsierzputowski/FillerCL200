@@ -48,7 +48,12 @@ const ELM=[['Zawór A','otwarty','zamknięty'],['Zawór D','otwarty','zamknięty
   ['Zawór H','otwarty','zamknięty'],['Zawór I','otwarty','zamknięty'],['Centrownik','zamknięty','otwarty'],['Rynienka','wysunięta','schowana'],
   ['Powietrze FL1 (fillerRDY)','ciśnienie','zawór zamkn. (Confirm)'],['Powietrze zbiornik 1','ciśnienie','zawór zamkn. (Confirm)'],['Powietrze zbiornik 2','ciśnienie','zawór zamkn. (Confirm)']];
 const SIMV=['twin_xSimInputs','twin_dwCmd','twin_dwFbActive','twin_dwFbIdle','twin_dwNoFbActive','twin_dwNoFbIdle','twin_xKeyReset','twin_xKeyUnlock'];
-const TWIN_SUBS=['twin_xAlarmMask'].concat(ALW.map(a=>a[2]),ALW.map(a=>a[3]),SIMV);
+const AXES=[['N1','N1_Axis','oś pionowa dysz','mm'],['P1','P1_Axis','napęd poziomy','mm'],['R1','Rotator1_Axis','rotator 1','°/10'],
+  ['R2','Rotator2_Axis','rotator 2','°/10'],['R3','Rotator3_Axis','rotator 3','°/10'],['R4','Rotator4_Axis','rotator 4','°/10']];
+const AXV=['twin_xSimAxes','g_xSercos3SimulatedMode','twin_fbHomeN1.iStep','twin_fbHomeP1.iStep','MAN_INIT.distep_Work_MAN_INIT',
+  'machine.state.nozzleSafetyPos','machine.state.axisYhomed','machine.state.axisPhomed','machine.state.initializationRunning']
+  .concat(...AXES.map(a=>[a[1]+'.Axis.etAxisState',a[1]+'.Axis.lrPosition']));
+const TWIN_SUBS=['twin_xAlarmMask'].concat(ALW.map(a=>a[2]),ALW.map(a=>a[3]),SIMV,AXV);
 
 let subs=[].concat(
   TWIN_SUBS,['xMBErr_FAULT','xTank_MBErr_FAULT'],
@@ -106,6 +111,21 @@ const $sim=h('div',{class:'plc-sim'});
 const $simHead=h('div',{class:'plc-almhead'});
 const hex8=n=>'16#'+(n>>>0).toString(16).toUpperCase().padStart(8,'0');
 const dw=e=>{ const n=num(val(e)); return isNaN(n)?0:n>>>0; };
+const $axHead=h('div',{class:'plc-almhead'});
+const $ax=h('div',{class:'plc-sim'});
+const HOME_STEP={0:'—',10:'ustawienie pozycji startowej',20:'przejazd do czujnika zera',30:'zakończony',99:'błąd'};
+function renderAxes(){
+  if(missing.has('twin_xSimAxes')){ $axHead.textContent='Brak twin_xSimAxes w PLC: skompiluj i wgraj FL1 z gałęzi twin-simulation.'; $ax.replaceChildren(); return; }
+  const on=isT(val('twin_xSimAxes')), sm=isT(val('g_xSercos3SimulatedMode'));
+  $axHead.textContent=(on?'Osie symulowane: TAK':'Osie symulowane: NIE (napędy Sercos)')+' · g_xSercos3SimulatedMode = '+(sm?'TRUE':'FALSE')+
+    ' · krok MAN_INIT '+(val('MAN_INIT.distep_Work_MAN_INIT')??'—')+' · N1 zbazowana '+(isT(val('machine.state.axisYhomed'))?'tak':'nie')+
+    ' · P1 zbazowana '+(isT(val('machine.state.axisPhomed'))?'tak':'nie')+' · czujnik bezp. dysz '+(isT(val('machine.state.nozzleSafetyPos'))?'tak':'nie');
+  const hs=k=>{ const v=num(val('twin_fbHome'+k+'.iStep')); return isNaN(v)?'—':(HOME_STEP[v]||String(v)); };
+  $ax.replaceChildren(h('div',{class:'plc-simrow plc-simhd'},h('span',null,'Oś'),h('span',null,'Stan (DAL)'),h('span',null,'Pozycja'),h('span',null,'Homing (twin)')),
+    ...AXES.map(([k,ax,lbl,u])=>{ const p=num(val(ax+'.Axis.lrPosition'));
+      return h('div',{class:'plc-simrow'},h('span',null,k+' · '+lbl),h('span',{class:'mono'},String(val(ax+'.Axis.etAxisState')??'—')),
+        h('span',{class:'mono'},isNaN(p)?'—':p.toFixed(1)+' '+u),h('span',null,k==='N1'||k==='P1'?hs(k):'')); }));
+}
 function renderSim(){
   if(!twinOk()){ $simHead.textContent='Brak GVL_Twin w PLC: skompiluj i wgraj FL1 z gałęzi twin-simulation.'; $sim.replaceChildren(); return; }
   const on=isT(val('twin_xSimInputs')), cmd=dw('twin_dwCmd'), fa=dw('twin_dwFbActive'), fi=dw('twin_dwFbIdle'), na=dw('twin_dwNoFbActive'), ni=dw('twin_dwNoFbIdle');
@@ -151,6 +171,11 @@ $body.append(
         h('button',{class:'btn',type:'button',title:'twin_xKeyReset, trzymaj min. 2 s dla auto-inicjalizacji',onclick:()=>write({twin_xKeyReset:isT(val('twin_xKeyReset'))?'FALSE':'TRUE'})},'Klucz Reset wł./wył.'),
         h('button',{class:'btn',type:'button',onclick:()=>write({twin_xKeyUnlock:isT(val('twin_xKeyUnlock'))?'FALSE':'TRUE'})},'Klucz Unlock wł./wył.')),
       $sim,
+      h('h3',null,'Osie (serwa Sercos, Lexium 32S)'),$axHead,
+      h('div',{class:'plc-btns'},
+        h('button',{class:'btn primary',type:'button',title:'Wymaga osi w trybie Simulated working mode (parametr WorkingMode / DesiredState = 0 w ME)',onclick:()=>write({twin_xSimAxes:'TRUE'})},'Osie symulowane'),
+        h('button',{class:'btn',type:'button',onclick:()=>write({twin_xSimAxes:'FALSE'})},'Napędy Sercos')),
+      $ax,
       h('h3',null,'Alarmy w symulacji (maska, tylko gałąź twin-simulation)'),$almHead,
       h('div',{class:'plc-btns'},
         h('button',{class:'btn primary',type:'button',title:'PSE, PDP, FL2, MC, CPX, inne CPU, HMI',onclick:()=>almWrite(a=>maskOf(a)|((COMM_MASK[a[0]]||{})[a[1]]||0),true)},'Maskuj komunikację'),
@@ -177,7 +202,7 @@ function render(){
     return h('div',{class:'plc-word'},h('span',{class:'mono plc-wn'},w),h('span',{class:'mono'},isNaN(n)?(missing.has(w)?'niedostępne':'—'):'16#'+n.toString(16).toUpperCase().padStart(4,'0')),
       h('span',{class:'plc-bits'},bits.map((b,i)=>h('i',{class:b?'on':'',title:w+'.'+i},String(i)))));}));
   renderAlarms();
-  renderSim();
+  renderSim(); renderAxes();
   card.querySelectorAll('.plc-rb').forEach(s=>{ const v=val(s.dataset.e); s.textContent=v==null?'':' ['+String(v).replace(/^(DWORD|WORD)#/,'')+']'; });
 }
 
@@ -209,7 +234,7 @@ function connect(){
       log(m.error,true);
       const k=/cannot read '([^']+)'/.exec(m.error);
       if(k&&allSubs().includes(k[1])&&!missing.has(k[1])){
-        if(TWIN_SUBS.includes(k[1])){ TWIN_SUBS.forEach(s=>missing.add(s)); log('Brak GVL_Twin w PLC, pomijam zmienne twin_*'); }
+        if(k[1]==='twin_xAlarmMask'){ TWIN_SUBS.forEach(s=>missing.add(s)); log('Brak GVL_Twin w PLC, pomijam zmienne twin_*'); }
         else { missing.add(k[1]); log('Pomijam niedostępną zmienną '+k[1]); }
         subscribe(); }
       return;

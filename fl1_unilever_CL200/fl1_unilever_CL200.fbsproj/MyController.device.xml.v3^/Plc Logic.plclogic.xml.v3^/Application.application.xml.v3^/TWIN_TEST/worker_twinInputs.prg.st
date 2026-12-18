@@ -50,6 +50,9 @@ VAR
 	dwIdle		: DWORD;
 END_VAR
 __IMPLEMENTATION__
+// simulated servo axes: no Sercos phase-up (SR_Main Init_Machine skips Init_Sercos3)
+g_xSercos3SimulatedMode:= twin_xSimAxes;
+
 // command of each element (bit i of twin_dwCmd)
 axCmd[0]:= machine.io.out.A_MainInletValve;	// 0 A_MainInletValve
 axCmd[1]:= machine.io.out.D_InletDrainValve;	// 1 D_InletDrainValve

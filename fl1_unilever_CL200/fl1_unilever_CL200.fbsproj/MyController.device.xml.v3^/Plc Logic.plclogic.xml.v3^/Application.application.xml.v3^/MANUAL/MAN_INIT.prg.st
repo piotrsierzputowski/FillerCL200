@@ -238,8 +238,9 @@ machine.MovePos_P1.drive.init ();
 
 MC_Home_N1.Execute:= FALSE;
 MC_SetPos_N1.Execute:= FALSE;
+twin_xHomeN1:= FALSE;
 TON_WaitForHoming(IN:= FALSE, PT:= , Q=> , ET=> );
-IF (NOT TON_WaitForHoming.Q) AND (NOT MC_Home_N1.Done) AND (NOT MC_SetPos_N1.Done)  THEN
+IF (NOT TON_WaitForHoming.Q) AND (NOT MC_Home_N1.Done) AND (NOT MC_SetPos_N1.Done) AND (NOT twin_fbHomeN1.Busy) AND (NOT twin_fbHomeN1.Done) THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.N1_SET_POS;	
 END_IF
 
@@ -266,12 +267,16 @@ END_IF
 
 (* ###################################### *)
 E_ManInitStep.N1_HOME:
-MC_Home_N1.Execute:= TRUE;
+IF twin_xSimAxes THEN	// digital twin: simulated drive, homing by FB_TwinHome (MOTIONS_MAIN_MFILL)
+	twin_xHomeN1:= TRUE;
+ELSE
+	MC_Home_N1.Execute:= TRUE;
+END_IF
 
 TON_WaitForHoming(IN:= TRUE, PT:= T#120S, Q=> , ET=> );
-IF MC_Home_N1.Done THEN
+IF MC_Home_N1.Done OR twin_fbHomeN1.Done THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.N1_HOME_DONE;
-ELSIF MC_Home_N1.Error THEN
+ELSIF MC_Home_N1.Error OR twin_fbHomeN1.Error THEN
 	machine.MovePos_Nozzle.drive.stopMove ();	
 	xMBErr_NozzlePositioning:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
@@ -295,6 +300,7 @@ END_IF
 (* ###################################### *)
 E_ManInitStep.N1_HOME_DONE:
 MC_Home_N1.Execute:= FALSE;
+twin_xHomeN1:= FALSE;
 distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_REL_INIT;
 
 (* ###################################### *)
@@ -494,8 +500,9 @@ distep_Work_MAN_INIT:= E_ManInitStep.P1_HOME_INIT;
 E_ManInitStep.P1_HOME_INIT:
 MC_Home_P1.Execute:= FALSE;
 MC_SetPos_P1.Execute:= FALSE;
+twin_xHomeP1:= FALSE;
 TON_WaitForHoming(IN:= FALSE, PT:= , Q=> , ET=> );
-IF (NOT TON_WaitForHoming.Q) AND (NOT MC_Home_P1.Done) AND (NOT MC_SetPos_P1.Done)  THEN
+IF (NOT TON_WaitForHoming.Q) AND (NOT MC_Home_P1.Done) AND (NOT MC_SetPos_P1.Done) AND (NOT twin_fbHomeP1.Busy) AND (NOT twin_fbHomeP1.Done) THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.P1_SET_POS;	
 END_IF
 
@@ -522,12 +529,16 @@ END_IF
 (* ###################################### *)
 E_ManInitStep.P1_HOME:
 IF machine.state.nozzleSafetyPos THEN
-	MC_Home_P1.Execute:= TRUE;
+	IF twin_xSimAxes THEN	// digital twin: simulated drive, homing by FB_TwinHome (MOTIONS_MAIN_P1)
+		twin_xHomeP1:= TRUE;
+	ELSE
+		MC_Home_P1.Execute:= TRUE;
+	END_IF
 END_IF
 TON_WaitForHoming(IN:= TRUE, PT:= T#240S, Q=> , ET=> );
-IF MC_Home_P1.Done THEN
+IF MC_Home_P1.Done OR twin_fbHomeP1.Done THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_REL_INIT;
-ELSIF MC_Home_P1.Error THEN
+ELSIF MC_Home_P1.Error OR twin_fbHomeP1.Error THEN
 	machine.MovePos_P1.drive.stopMove ();	
 	xMBErr_HNozzleDriveAxis:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
@@ -556,6 +567,7 @@ END_IF
 (* ###################################### *)
 E_ManInitStep.P1_MOVE_REL_INIT:
 MC_Home_P1.Execute:= FALSE;
+twin_xHomeP1:= FALSE;
 machine.MovePos_P1.drive.init ();
 machine.MovePos_P1.param.speed:= 500;
 machine.MovePos_P1.param.target:= 0;
@@ -1025,6 +1037,8 @@ E_ManInitStep.ABORT:
 CLR_INIT ();
 xMB_CenterPseMoveConfirm:= FALSE;
 MC_Home_N1.Execute:= FALSE;
+twin_xHomeN1:= FALSE;
+twin_xHomeP1:= FALSE;
 MC_SetPos_N1.Execute:= FALSE;
 machine.state.initializationRunning:= FALSE;
 distep_Work_MAN_INIT:= E_ManInitStep.ABORT_WAIT_RESET;

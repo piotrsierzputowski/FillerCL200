@@ -86,6 +86,7 @@ MC_Home_P1(
 	ErrorID=> );
 
 
+twin_fbHomeP1(Execute:= twin_xHomeP1 AND twin_xSimAxes, Axis:= P1_Axis.Axis, lrStartPos:= twin_lrHomeStartP1, lrHomePos:= 0, lrVelocity:= twin_lrHomeVelP1);
 MC_SetPos_P1(
 	Axis:= P1_Axis.Axis, 
 	Execute:= , 

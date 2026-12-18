@@ -40,6 +40,9 @@ IF iuDRV_Y_DigInput.0 THEN
 ELSE
 	machine.state.nozzleSafetyPos:= FALSE;	
 END_IF
+IF twin_xSimAxes THEN	// digital twin: simulated drive, the safety sensor follows the N1 position
+	machine.state.nozzleSafetyPos:= N1_Axis.Axis.lrPosition <= twin_lrN1SafePos;
+END_IF
 (* ################################################################## *)
 (* ################################################################## *)
 (* NOZZLES *)
@@ -86,6 +89,7 @@ MC_Home_N1(
 	ErrorID=> );
 
 
+twin_fbHomeN1(Execute:= twin_xHomeN1 AND twin_xSimAxes, Axis:= N1_Axis.Axis, lrStartPos:= twin_lrHomeStartN1, lrHomePos:= 0, lrVelocity:= twin_lrHomeVelN1);
 MC_SetPos_N1(
 	Axis:= N1_Axis.Axis, 
 	Execute:= , 
