@@ -116,6 +116,12 @@ def resubscriber():
 
 
 class Handler(BaseHTTPRequestHandler):
+    def handle(self):
+        try:
+            super().handle()
+        except (ConnectionAbortedError, ConnectionResetError, BrokenPipeError):
+            pass                     # the browser closed the connection (page reload) - not an error
+
     protocol_version = "HTTP/1.1"
 
     def log_message(self, fmt, *args):       # quiet

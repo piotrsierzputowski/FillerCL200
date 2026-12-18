@@ -257,7 +257,7 @@ async function loadRecipes(path){
   recErr=''; recDb=null; built=null; render();
   try{
     const r=await fetch(P.relay+'/recipes?path='+encodeURIComponent(path||''));
-    const j=await r.json(); if(j.error) throw j.error;
+    const j=await r.json(); if(j.error) throw (j.error==='unknown path'?'pośrednik twin_relay.py jest w starej wersji - zatrzymaj go (Ctrl+C) i uruchom ponownie':j.error);
     recDb=j; const c=recCfg();
     if(!j.recipes.some(x=>String(x.id)===String(c.id))) saveRec({id:j.current!=null?j.current:(j.recipes[0]||{}).id});
     saveRec({path:path||''});
