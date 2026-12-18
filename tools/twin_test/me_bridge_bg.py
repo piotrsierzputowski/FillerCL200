@@ -105,6 +105,7 @@ class Bridge(object):
         self.t_work = []
         self.writes = 0
         self.errors = 0
+        self.paused = False
         self.timer = Timer()
         self.timer.Interval = PERIOD_MS
         self.timer.Tick += self.on_tick
@@ -139,6 +140,24 @@ class Bridge(object):
 
     def on_tick(self, sender, args):
         self.timer.Stop()                         # no re-entry while working
+        # The user logged out: wait, never log in by ourselves (the user must be able to log out,
+        # e.g. to download a new version). Exchange resumes when the user logs in again.
+        try:
+            logged = self.onl.is_logged_in
+        except Exception:
+            logged = False
+        if not logged:
+            if not self.paused:
+                self.paused = True
+                log("Application logged out - bridge waits for login (run the script again to stop)")
+                self.send({"error": "ME: aplikacja wylogowana, most czeka na ponowne zalogowanie"})
+            self.drain()
+            self.timer.Interval = RETRY_MS
+            self.timer.Start()
+            return
+        if self.paused:
+            self.paused = False
+            log("Application logged in again - exchange resumed")
         try:
             self.work()
             if self.errors:
@@ -150,15 +169,6 @@ class Bridge(object):
             if self.errors == 1 or self.errors % 10 == 0:
                 log("Error (%d): %s" % (self.errors, ex))
                 flog(traceback.format_exc())
-            # A new online application cannot be created after the script has ended
-            # ("Stack empty"), so keep the existing one and try to log it in again.
-            if "not logged in" in str(ex):
-                try:
-                    self.onl.login(_change_option.Keep, False)
-                    log("Logged in again")
-                except Exception as ex2:
-                    if self.errors == 1 or self.errors % 10 == 0:
-                        log("Login failed: %s" % ex2)
             if self.errors >= MAX_ERRORS:
                 log("%d errors in a row - bridge stopped, run the script again" % MAX_ERRORS)
                 System.AppDomain.CurrentDomain.SetData(KEY, None)
@@ -166,6 +176,14 @@ class Bridge(object):
                 return
             self.timer.Interval = RETRY_MS
         self.timer.Start()
+
+    def drain(self):
+        # while paused: throw away queued requests, so old commands (e.g. Reset) are not replayed later
+        while True:
+            try:
+                self.sock.recvfrom(65535)
+            except Exception:
+                return
 
     def send(self, msg):
         try:
