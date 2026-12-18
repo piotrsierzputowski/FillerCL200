@@ -67,6 +67,8 @@ VAR_GLOBAL
 	twin_xSimMC			: BOOL;			// TRUE: MC inputs (watchdog, station Start[0..2]) from the model instead of EtherNet/IP
 	twin_tMcTransport	: TIME:= T#2S;	// batch transport time between the cycles
 	twin_iMcStep		: INT;			// status: step of the MC model
+	twin_iMcCarriers	: INT:= 40;		// carriers on the MC track (numbers 1..n)
+	twin_iMcBatch		: INT:= 4;		// carriers per batch (First..Last)
 	twin_rFlowRate		: REAL:= 500;	// flow of an open nozzle [flowmeter pulses/s], 1 pulse = 0.1 g (FB_PLC_NozzleDosing)
 	twin_rFlowAfter		: REAL:= 20;	// after-flow once the nozzle valve closes [pulses]
 	twin_rPseSpeed		: REAL:= 20;	// speed of the simulated PSE325 drives (centring height) [mm/s], FB_PSE325_MOTOR

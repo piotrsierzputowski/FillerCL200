@@ -2555,7 +2555,7 @@ const AXM=i=>'twin_aAx['+(i+1)+']';
 const AXV=['twin_xSimAxes','MOTIONS_INIT.distep_DRV_Init','MAN_INIT.distep_Work_MAN_INIT',
   'machine.state.nozzleSafetyPos','machine.state.axisYhomed','machine.state.axisPhomed','machine.state.initializationRunning']
   .concat(...AXES.map((a,i)=>[AXM(i)+'.etState',AXM(i)+'.lrPos',AXM(i)+'.lrVel',AXM(i)+'.iHomeStep']));
-const MCV=['twin_xSimMC','twin_iMcStep','machine.state.pickPlaceMCInterface','machine.state.pickPlaceMCSimulation','worker_mcMode.distep_Work_mcMode',
+const MCV=['twin_xSimMC','twin_iMcStep','ETH_PackMLToFl_FirstCarrierNr','ETH_PackMLToFl_LastCarrierNr','machine.state.pickPlaceMCInterface','machine.state.pickPlaceMCSimulation','worker_mcMode.distep_Work_mcMode',
   'ETH_MCToFl_SDI_In.Start[0]','ETH_MCToFl_SDI_In.Start[1]','ETH_MCToFl_SDI_In.Start[2]',
   'machine.filler_data_station.StationOut.Done[0]','machine.filler_data_station.StationOut.Done[1]','machine.filler_data_station.StationOut.Done[2]'];
 const TWIN_SUBS=['twin_xAlarmMask'].concat(ALW.map(a=>a[2]),ALW.map(a=>a[3]),SIMV,AXV,MCV);
@@ -2640,7 +2640,7 @@ function renderMC(){
   $mcHead.textContent='Model MC: '+(isT(val('twin_xSimMC'))?'TAK':'NIE')+' · interfejs MC '+(isT(val('machine.state.pickPlaceMCInterface'))?'wł.':'WYŁ.')+
     (isT(val('machine.state.pickPlaceMCSimulation'))?' · symulacja MC (napełniarka pomijana) wł.':'')+
     ' · krok modelu '+(isNaN(st)?'—':(MC_STEP[st]||st))+' · worker_McMode '+(val('worker_mcMode.distep_Work_mcMode')??'—')+
-    ' · Start '+[0,1,2].map(i=>b('ETH_MCToFl_SDI_In.Start['+i+']')).join('')+' · Done '+[0,1,2].map(i=>b('machine.filler_data_station.StationOut.Done['+i+']')).join('');
+    ' · nośniki '+(val('ETH_PackMLToFl_FirstCarrierNr')??'—')+'..'+(val('ETH_PackMLToFl_LastCarrierNr')??'—')+' · Start '+[0,1,2].map(i=>b('ETH_MCToFl_SDI_In.Start['+i+']')).join('')+' · Done '+[0,1,2].map(i=>b('machine.filler_data_station.StationOut.Done['+i+']')).join('');
 }
 function renderSim(){
   if(!twinOk()){ $simHead.textContent='Brak GVL_Twin w PLC: skompiluj i wgraj FL1 z gałęzi twin-simulation.'; $sim.replaceChildren(); return; }

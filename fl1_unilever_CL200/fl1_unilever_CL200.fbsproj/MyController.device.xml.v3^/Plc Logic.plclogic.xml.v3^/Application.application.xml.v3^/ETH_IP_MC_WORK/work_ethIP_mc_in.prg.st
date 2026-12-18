@@ -171,8 +171,10 @@ ETH_PackMLToFl_completingState		:= iwEthernetIP_IW16.6;
 ETH_PackMLToFl_completeState		:= iwEthernetIP_IW16.7;
 
 (* ###################################################################################################################### *)
-ETH_PackMLToFl_FirstCarrierNr		:= WORD_TO_BYTE (iwEthernetIP_IW19) AND 16#00FF;
-ETH_PackMLToFl_LastCarrierNr		:= WORD_TO_BYTE (SHR(iwEthernetIP_IW19,8));
+IF NOT twin_xSimMC THEN		// digital twin: with the MC model the carrier numbers come from worker_twinMC
+	ETH_PackMLToFl_FirstCarrierNr		:= WORD_TO_BYTE (iwEthernetIP_IW19) AND 16#00FF;
+	ETH_PackMLToFl_LastCarrierNr		:= WORD_TO_BYTE (SHR(iwEthernetIP_IW19,8));
+END_IF
 
 
 (* ###################################################################################################################### *)

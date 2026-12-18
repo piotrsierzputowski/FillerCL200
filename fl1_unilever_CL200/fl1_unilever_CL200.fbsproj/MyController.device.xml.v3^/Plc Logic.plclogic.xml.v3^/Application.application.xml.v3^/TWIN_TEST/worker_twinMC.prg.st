@@ -15,7 +15,9 @@ __DECLARATION__
 // Digital twin: Multicarrier model. The simulator has no MC, so with twin_xSimMC the MC inputs read from EtherNet/IP
 // (work_ethIP_mc_in) are replaced here: watchdog toggles, and the station handshake runs as the MC would do it -
 // Start[0] -> filler Done[0] -> +Start[1] -> Done[1] -> +Start[2] -> Done[2] -> all starts cleared, batch transport
-// (twin_tMcTransport), next batch. Runs only with the MC interface on (machine.state.pickPlaceMCInterface) and the
+// (twin_tMcTransport), next batch. Each time Start[0] drops, the next carriers come: ETH_PackMLToFl_FirstCarrierNr /
+// LastCarrierNr move on by twin_iMcBatch carriers (numbers 1..twin_iMcCarriers, wrapping) - MOTIONS_DOSING starts the
+// filler only when both numbers changed. Runs only with the MC interface on (machine.state.pickPlaceMCInterface) and the
 // machine active. Called from work_ethIP_mc_io after work_ethIP_mc_in.
 PROGRAM worker_twinMC
 VAR
@@ -23,10 +25,14 @@ VAR
 	tonWd			: TON;
 	tonTransport	: TON;
 	xWd				: BOOL;
+	xStart0Old		: BOOL;
+	iFirst			: INT;
+	iLast			: INT;
 END_VAR
 __IMPLEMENTATION__
 IF NOT twin_xSimMC THEN
 	iStep:= 0;
+	xStart0Old:= FALSE;
 	RETURN;
 END_IF
 
@@ -74,4 +80,19 @@ END_CASE
 ETH_MCToFl_SDI_In.Start[0]:= (iStep >= 10);
 ETH_MCToFl_SDI_In.Start[1]:= (iStep >= 20);
 ETH_MCToFl_SDI_In.Start[2]:= (iStep >= 30);
+// carrier numbers: next batch on each falling edge of Start[0] (also set once if still 0)
+IF (xStart0Old AND NOT ETH_MCToFl_SDI_In.Start[0]) OR (iFirst <= 0) OR (iLast <= 0) THEN
+	IF (iLast <= 0) OR (iLast >= twin_iMcCarriers) THEN
+		iFirst:= 1;
+	ELSE
+		iFirst:= iLast + 1;
+	END_IF
+	iLast:= iFirst + MAX(twin_iMcBatch, 1) - 1;
+	IF iLast > twin_iMcCarriers THEN
+		iLast:= iLast - twin_iMcCarriers;
+	END_IF
+END_IF
+xStart0Old:= ETH_MCToFl_SDI_In.Start[0];
+ETH_PackMLToFl_FirstCarrierNr:= INT_TO_WORD(iFirst);
+ETH_PackMLToFl_LastCarrierNr:= INT_TO_WORD(iLast);
 twin_iMcStep:= iStep;
