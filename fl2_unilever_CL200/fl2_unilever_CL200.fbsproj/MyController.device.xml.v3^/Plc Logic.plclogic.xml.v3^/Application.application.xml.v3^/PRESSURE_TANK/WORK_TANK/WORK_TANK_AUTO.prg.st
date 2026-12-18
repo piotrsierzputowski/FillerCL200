@@ -159,7 +159,7 @@ machine.tankPressure.drive.stop();
 distep_WorkTankAuto:= 220;
 
 (* ################################################# *)
-220: // Open manifold valve, start level control; at low level start pressure
+220: // Open manifold valve, start level control; at low level start pressure; on stop/fault/not ready go to 240
 // J1/J2 open only when dosing into the manifold: horizontal drive filling position = wait position
 IF machine.config.factorySim AND machine.packML_u2.state.workMode.auto AND (wMB_ServoPush_PosFilling = wMB_ServoPush_PosWait) THEN
 	machine.vJ1_collectorDrainValve.fastStart();
@@ -173,7 +173,14 @@ IF machine.tankVolume.state.tankLowLevel THEN
 	machine.tankPressure.drive.start();
 distep_WorkTankAuto:= 230;
 END_IF
+// Same exit conditions as step 230: also while waiting for the low level
 IF (NOT xTank_Flag_RUN) THEN
+	distep_WorkTankAuto:= 240;
+ELSIF xMBErr_FAULT THEN
+	distep_WorkTankAuto:= 240;
+ELSIF (NOT machine.safetyStatus.fillerRDY) THEN
+	distep_WorkTankAuto:= 240;
+ELSIF machine.packML_u2.state.workState.aborted THEN
 	distep_WorkTankAuto:= 240;
 END_IF
 
