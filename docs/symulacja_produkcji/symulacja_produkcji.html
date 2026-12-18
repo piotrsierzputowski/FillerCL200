@@ -2331,7 +2331,8 @@ function lvSample(){
   LV.seen=true;
   const tn=performance.now(); if(LV.tPk!=null){ const d=tn-LV.tPk; if(d>5&&d<3000) LV.dtPk=LV.dtPk==null?d:LV.dtPk*0.8+d*0.2; } LV.tPk=tn;
   // vertical axis of the nozzles: position in mm, down = + (same as the recipe positions)
-  const zt=lvNum('rActPosNozzle'); if(zt!=null){ LV.zT=zt; lvPush(LV.bz,zt); }
+  // N1 position (rActPosNozzle) is in 0.1 mm: /10 to mm for the beam travel
+  const zr=lvNum('rActPosNozzle'), zt=zr==null?null:zr/10; if(zt!=null){ LV.zT=zt; lvPush(LV.bz,zt); }
   // horizontal drive P1 (0.1 mm): 0 = beam over the cleaning collectors, PosFilling = beam over the bottles
   const p1=lvNum('twin_lrPosP1'), pf=lvNum('wMB_ServoPush_PosFilling');
   LV.p1=p1; LV.pf=pf!=null&&pf>10?pf:null; lvPush(LV.bp,p1);
