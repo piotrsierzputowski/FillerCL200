@@ -79,6 +79,10 @@ VAR
 	TON_NoFlow				: TON;	// no flow on an open nozzle for 10 s -> errNoFlow
 	TON_RstHSC				: TON;
 	TON_DrainFirstPhase		: TON;	// max. time of DRAIN_FIRST_PHASE (20 s), then go on to WAIT_PRESSURE_LEVEL
+	adwFlowCnt				: ARRAY [1..MAX_NR_NOZZLES] OF DWORD;	// flowmeter pulses: HSC, or the digital twin flow model
+	twin_adwBase			: ARRAY [1..MAX_NR_NOZZLES] OF DWORD;	// digital twin: model count at the venting counter reset
+	twin_dwCnt				: DWORD;
+	twin_inx				: INT;
 END_VAR
 VAR CONSTANT
 	timLowLevelTolerance	: TIME := T#6S;	// nozzles close when tank low level or CIP purge ready is missing longer than this
@@ -86,6 +90,20 @@ VAR CONSTANT
 END_VAR
 
 __IMPLEMENTATION__
+(* ################################################################################################################################ *)
+// flowmeter pulses: HSC counters, or in the digital twin the flow model of FB_PLC_NozzleDosing (state.rDosingActValue),
+// counted from the venting counter reset (HSC_SYNC)
+FOR twin_inx := 1 TO MAX_NR_NOZZLES DO
+	IF twin_xSimInputs THEN
+		twin_dwCnt:= REAL_TO_DWORD(fillerMachine.nozzleDosing[twin_inx].state.rDosingActValue);
+		IF twin_dwCnt < twin_adwBase[twin_inx] THEN		// model counter reset by the dosing block
+			twin_adwBase[twin_inx]:= 0;
+		END_IF
+		adwFlowCnt[twin_inx]:= twin_dwCnt - twin_adwBase[twin_inx];
+	ELSE
+		adwFlowCnt[twin_inx]:= HSCSimFlow[twin_inx].CurrentValue;
+	END_IF
+END_FOR
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
 timDelayStartVenting	:= REAL_TO_TIME (param.delayStartVenting * 1000);
@@ -338,6 +356,8 @@ E_VentingStep.HSC_SYNC:
 FOR inx := 1 TO MAX_NR_NOZZLES DO
 	HSCSimFlow[inx].Sync:= TRUE;
 	FlowOldValue[inx]:= 0;
+	twin_adwBase[inx]:= REAL_TO_DWORD(fillerMachine.nozzleDosing[inx].state.rDosingActValue);	// digital twin: count from here
+	adwFlowCnt[inx]:= 0;
 END_FOR
 TON_RstHSC(IN:= FALSE, PT:= , Q=> , ET=> );
 IF (NOT TON_RstHSC.Q) THEN
@@ -380,7 +400,7 @@ TON_MaxTimeVenting(IN:=CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLev
 
 IF tankVolume.state.tankLowLevel THEN
 	FOR inx :=1 TO MAX_NR_NOZZLES DO
-		IF HSCSimFlow[inx].CurrentValue < param.ventingDose THEN
+		IF adwFlowCnt[inx] < param.ventingDose THEN
 		nozzles[inx].open:= TRUE;
 		nozzles[inx].close:= FALSE;
 		END_IF
@@ -388,7 +408,7 @@ IF tankVolume.state.tankLowLevel THEN
 END_IF
 
 FOR inx := 1 TO MAX_NR_NOZZLES DO
-	IF HSCSimFlow[inx].CurrentValue > param.ventingDose THEN
+	IF adwFlowCnt[inx] > param.ventingDose THEN
 		nozzles[inx].open:= FALSE;
 		nozzles[inx].close:= TRUE;
 	ELSE
@@ -410,10 +430,10 @@ IF TON_FlowSample.Q THEN
 	TON_FlowSample(IN:= FALSE);
 	ventingFlowChanging:= TRUE;
 	FOR inx := 1 TO MAX_NR_NOZZLES DO
-		IF nozzles[inx].open AND (HSCSimFlow[inx].CurrentValue < param.ventingDose) AND (HSCSimFlow[inx].CurrentValue = FlowOldValue[inx]) THEN
+		IF nozzles[inx].open AND (adwFlowCnt[inx] < param.ventingDose) AND (adwFlowCnt[inx] = FlowOldValue[inx]) THEN
 			ventingFlowChanging:= FALSE;
 		END_IF
-		FlowOldValue[inx]:= HSCSimFlow[inx].CurrentValue;
+		FlowOldValue[inx]:= adwFlowCnt[inx];
 	END_FOR
 END_IF
 TON_NoFlow(IN:= NOT ventingFlowChanging AND CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLevel AND
@@ -489,7 +509,7 @@ END_IF
 E_VentingStep.FIRST_TEST_PREPARE:
 
 FOR inx:=1 TO MAX_NR_NOZZLES DO
-	state.productSum:=state.productSum+HSCSimFlow[inx].CurrentValue/10;
+	state.productSum:=state.productSum+adwFlowCnt[inx]/10;
 END_FOR
 
 dosingModule.drive.init ();
@@ -584,7 +604,7 @@ FOR inx:=1 TO MAX_NR_NOZZLES DO
 END_FOR
 
 FOR inx:=1 TO MAX_NR_NOZZLES DO
-	state.productSum:=state.productSum+HSCSimFlow[inx].CurrentValue/10;
+	state.productSum:=state.productSum+adwFlowCnt[inx]/10;
 END_FOR
 
 dosingModule.drive.init ();
