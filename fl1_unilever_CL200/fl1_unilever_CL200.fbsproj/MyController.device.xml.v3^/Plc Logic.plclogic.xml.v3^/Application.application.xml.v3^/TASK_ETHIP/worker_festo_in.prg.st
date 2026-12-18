@@ -43,6 +43,7 @@ VAR
 	
 END_VAR
 __IMPLEMENTATION__
+IF NOT twin_xSimInputs THEN	// digital twin: inputs from worker_twinFestoIn instead of the Festo CPX
 (* ################################################################################################################################ *)
 machine.io.in.CentrOpenSensor1:=FL_Center1.0 OR (NOT machine.config.festoEn);
 machine.io.in.CentrOpenSensor2:=FL_Center1.1 OR (NOT machine.config.festoEn);
@@ -198,3 +199,6 @@ machine.io.in.J2_CollectorDrainValveOpen				:= FL_Center2.3 OR (NOT machine.conf
 machine.io.in.J_CleaningManifoldValveOpen				:= TRUE;
 					
 (* ############################################################################################################## *)
+ELSE
+	worker_twinFestoIn ();
+END_IF

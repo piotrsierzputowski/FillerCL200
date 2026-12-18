@@ -2353,6 +2353,13 @@ try{
 #plcCard .plc-almrow.act .plc-almst{color:var(--warnc);font-weight:700}
 #plcCard .plc-almrow .btn{padding:2px 8px;font-size:11.5px}
 #plcCard .plc-alm>.plc-wn{padding:6px;font-size:12px}
+#plcCard .plc-sim{margin-top:6px;border:1px solid var(--line);border-radius:6px;max-height:420px;overflow:auto}
+#plcCard .plc-simrow{display:grid;grid-template-columns:minmax(0,1.3fr) 70px minmax(0,1fr) minmax(0,1.6fr);gap:6px;align-items:center;font-size:12px;padding:2px 6px;border-bottom:1px solid var(--line)}
+#plcCard .plc-simrow.plc-simhd{font-weight:700;color:var(--muted);font-size:11px}
+#plcCard .plc-simrow.act{background:color-mix(in srgb,var(--warnc) 10%,transparent)}
+#plcCard .plc-simrow .plc-btns{margin:0;gap:3px}
+#plcCard .plc-simrow .btn{padding:1px 6px;font-size:11px}
+#plcCard .plc-simrow .btn.on{background:var(--warnc);border-color:var(--warnc);color:#fff}
 </style>
 <script id="plcPanelJs">
 /* PLC live panel for the production simulator (digital twin, branch twin-simulation).
@@ -2398,7 +2405,14 @@ const ALN={"E":[["FAULT","PLC","NozzleAxis","NozzlePositioning","PumpPositioning
 const COMM_MASK={E:{0:0x2002,2:0xF910,8:0x90E0,9:0x0038},T:{0:0x2002}};
 const ALW=[].concat([...Array(10).keys()].map(i=>['E',i,'twin_wErrRaw'+i,'twin_wErrMask'+i,'wMBErr'+i]),
                     [...Array(5).keys()].map(i=>['T',i,'twin_wTankRaw'+i,'twin_wTankMask'+i,'g_W_Tank_MBErr'+i]));
-const TWIN_SUBS=['twin_xAlarmMask'].concat(ALW.map(a=>a[2]),ALW.map(a=>a[3]));
+// simulated feedback (PLC: TWIN_TEST/worker_twinInputs); index = bit in twin_dw*; [name, active end, idle end]
+const ELM=[['Zawór A','otwarty','zamknięty'],['Zawór D','otwarty','zamknięty'],['Zawór T','otwarty','zamknięty'],['Zawór Y','otwarty','zamknięty'],
+  ['Zawór Z','otwarty','zamknięty'],['Zawór N','otwarty','zamknięty'],['Zawór O','otwarty','zamknięty'],['Zawór P','otwarty','zamknięty'],
+  ['Zawór R','otwarty','zamknięty'],['Zawór S','otwarty','zamknięty'],['Zawór J1','otwarty','zamknięty'],['Zawór J2','otwarty','zamknięty'],
+  ['Zawór H','otwarty','zamknięty'],['Zawór I','otwarty','zamknięty'],['Centrownik','zamknięty','otwarty'],['Rynienka','wysunięta','schowana'],
+  ['Powietrze FL1 (fillerRDY)','jest',null],['Powietrze zbiornik 1','jest',null],['Powietrze zbiornik 2','jest',null]];
+const SIMV=['twin_xSimInputs','twin_dwCmd','twin_dwFbActive','twin_dwFbIdle','twin_dwNoFbActive','twin_dwNoFbIdle','twin_xKeyReset','twin_xKeyUnlock'];
+const TWIN_SUBS=['twin_xAlarmMask'].concat(ALW.map(a=>a[2]),ALW.map(a=>a[3]),SIMV);
 
 let subs=[].concat(
   TWIN_SUBS,['xMBErr_FAULT','xTank_MBErr_FAULT'],
@@ -2440,6 +2454,23 @@ function maskOf(a){ const n=num(val(a[3])); return isNaN(n)?0:n; }
 function rawOf(a){ const n=num(val(a[2])); return isNaN(n)?0:n; }
 function almWrite(fn,enable){ const o={}; ALW.forEach(a=>{ const m=fn(a)&0xFFFF; if(m!==maskOf(a)) o[a[3]]=hex4(m); }); if(enable!=null) o.twin_xAlarmMask=enable?'TRUE':'FALSE'; if(Object.keys(o).length) write(o); }
 const twinOk=()=>!missing.has('twin_xAlarmMask');
+const $sim=h('div',{class:'plc-sim'});
+const $simHead=h('div',{class:'plc-almhead'});
+const hex8=n=>'16#'+(n>>>0).toString(16).toUpperCase().padStart(8,'0');
+const dw=e=>{ const n=num(val(e)); return isNaN(n)?0:n>>>0; };
+function renderSim(){
+  if(!twinOk()){ $simHead.textContent='Brak GVL_Twin w PLC: skompiluj i wgraj FL1 z gałęzi twin-simulation.'; $sim.replaceChildren(); return; }
+  const on=isT(val('twin_xSimInputs')), cmd=dw('twin_dwCmd'), fa=dw('twin_dwFbActive'), fi=dw('twin_dwFbIdle'), na=dw('twin_dwNoFbActive'), ni=dw('twin_dwNoFbIdle');
+  $simHead.replaceChildren(chip(on?'wejścia z MODELU':'wejścia z modułów I/O',on,'mode'),
+    chip('klucz Reset',isT(val('twin_xKeyReset'))),chip('klucz Unlock',isT(val('twin_xKeyUnlock'))));
+  $sim.replaceChildren(h('div',{class:'plc-simrow plc-simhd'},h('span',null,'Element'),h('span',null,'Wysterowanie'),h('span',null,'Potwierdzenie'),h('span',null,'Usterka (brak potwierdzenia)')),
+    ...ELM.map(([n,an,inn],i)=>{ const b=(1<<i)>>>0, c=!!(cmd&b), A=!!(fa&b), I=!!(fi&b);
+      const st=A?an:(I&&inn?inn:'w ruchu / brak');
+      const fb=(mask,name,label)=>h('button',{class:'btn'+((mask&b)?' on':''),type:'button',title:name+' bit '+i,
+        onclick:()=>write({[name]:hex8(((mask&b)?(mask&~b):(mask|b))>>>0)})},label);
+      return h('div',{class:'plc-simrow'+((c&&!A)||(!c&&inn&&!I)?' act':'')},h('span',null,n),h('span',{class:'mono'},c?'TAK':'nie'),h('span',null,st),
+        h('span',{class:'plc-btns'},fb(na,'twin_dwNoFbActive',an),inn?fb(ni,'twin_dwNoFbIdle',inn):''));}));
+}
 
 const hmi=h('div',{class:'plc-hmi'}, HMI.map(([g,btns])=>h('div',{class:'plc-grp'},h('div',{class:'plc-gl'},g),
   h('div',{class:'plc-btns'}, btns.map(([l,e])=>h('button',{class:'btn',type:'button',title:e+' := TRUE',onclick:()=>write({[e]:'TRUE'})},l))))));
@@ -2460,6 +2491,14 @@ card.append(
         h('button',{class:'btn primary',type:'button',onclick:()=>{safFill(SAF_OK);write(safForm());}},'Safety: wszystko OK'),
         h('button',{class:'btn',type:'button',onclick:()=>write(safForm())},'Zapisz formularz'),
         h('button',{class:'btn',type:'button',onclick:()=>{safFill({estopComplete:'FALSE',fillerRDY:'FALSE'});write(safForm());}},'E-stop')),
+      h('h3',null,'Wejścia: potwierdzenia z modelu w PLC'),$simHead,
+      h('div',{class:'plc-btns'},
+        h('button',{class:'btn primary',type:'button',onclick:()=>write({twin_xSimInputs:'TRUE'})},'Wejścia z modelu'),
+        h('button',{class:'btn',type:'button',onclick:()=>write({twin_xSimInputs:'FALSE'})},'Wejścia z modułów'),
+        h('button',{class:'btn',type:'button',onclick:()=>write({twin_dwNoFbActive:'16#0',twin_dwNoFbIdle:'16#0'})},'Usuń usterki'),
+        h('button',{class:'btn',type:'button',title:'twin_xKeyReset, trzymaj min. 2 s dla auto-inicjalizacji',onclick:()=>write({twin_xKeyReset:isT(val('twin_xKeyReset'))?'FALSE':'TRUE'})},'Klucz Reset wł./wył.'),
+        h('button',{class:'btn',type:'button',onclick:()=>write({twin_xKeyUnlock:isT(val('twin_xKeyUnlock'))?'FALSE':'TRUE'})},'Klucz Unlock wł./wył.')),
+      $sim,
       h('h3',null,'Alarmy w symulacji (maska, tylko gałąź twin-simulation)'),$almHead,
       h('div',{class:'plc-btns'},
         h('button',{class:'btn primary',type:'button',title:'PSE, PDP, FL2, MC, CPX, inne CPU, HMI',onclick:()=>almWrite(a=>maskOf(a)|((COMM_MASK[a[0]]||{})[a[1]]||0),true)},'Maskuj komunikację'),
@@ -2486,6 +2525,7 @@ function render(){
     return h('div',{class:'plc-word'},h('span',{class:'mono plc-wn'},w),h('span',{class:'mono'},isNaN(n)?(missing.has(w)?'niedostępne':'—'):'16#'+n.toString(16).toUpperCase().padStart(4,'0')),
       h('span',{class:'plc-bits'},bits.map((b,i)=>h('i',{class:b?'on':'',title:w+'.'+i},String(i)))));}));
   renderAlarms();
+  renderSim();
   card.querySelectorAll('.plc-rb').forEach(s=>{ const v=val(s.dataset.e); s.textContent=v==null?'':' ['+String(v).replace(/^(DWORD|WORD)#/,'')+']'; });
 }
 

@@ -13,6 +13,7 @@ __METADATA__
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
 (* TM3DI16G_1 *)
+IF NOT twin_xSimInputs THEN	// digital twin: inputs from worker_twinInputs
 machine.io.in.KeyResetES12				:= iwModule_5_IW0.0;			//805
 machine.io.in.KeyUnlockCoverES12			:= iwModule_5_IW0.1;			//806
 machine.io.in.KeyResetES13				:= iwModule_5_IW0.2;			//807
@@ -28,6 +29,7 @@ machine.io.in.Tank1ValveConfirm2			:= iwModule_5_IW0.11;			//816
 machine.io.in.MainValveAirPressureSensor	:= iwModule_5_IW0.12;			//817
 machine.io.in.TankFL2AirPressure			:= iwModule_5_IW0.13;			//818
 machine.io.in.TankFL1AirPressure			:= iwModule_5_IW0.14;			//819
+END_IF
 
 (* ################################################################################################################################ *)
 (* TM3DQ16TK_1 *)
@@ -75,12 +77,14 @@ qiModule_10_QW0				:= iAdjValvePressureControl;		//
 
 (* ################################################################################################################################ *)
 (* TM3DI16G_1 *)
+IF NOT twin_xSimInputs THEN	// digital twin: inputs from worker_twinInputs
 machine.io.in.NozzleBreakFL1AirPressure	:= iwModule_11_IW0.0;			//1805
 machine.io.in.NozzleBreakFL2AirPressure	:= iwModule_11_IW0.1;			//1806
 machine.io.in.H_SprayballValveClose		:= iwModule_11_IW0.4;			//1813
 machine.io.in.H_SprayballValveOpen		:= iwModule_11_IW0.5;			//1814
 machine.io.in.I_SprayballValveClose		:= iwModule_11_IW0.6;			//1815
 machine.io.in.I_SprayballValveOpen		:= iwModule_11_IW0.7;			//1816
+END_IF
 
 qwModule_12_QW0.0:=machine.io.out.ExternalPump;
 qwModule_12_QW0.1:=FALSE;
@@ -105,3 +109,4 @@ qwModule_12_QW0.15:=machine.io.out.AirpressureFeedingBuffertank;
 
 *)
 
+worker_twinInputs ();	// digital twin: simulated feedback (replaces inputs only while twin_xSimInputs)

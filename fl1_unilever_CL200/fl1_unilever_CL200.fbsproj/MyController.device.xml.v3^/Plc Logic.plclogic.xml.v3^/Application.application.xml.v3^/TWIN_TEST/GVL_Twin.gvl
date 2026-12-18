@@ -46,4 +46,17 @@ VAR_GLOBAL
 	twin_wTankRaw2		: WORD;
 	twin_wTankRaw3		: WORD;
 	twin_wTankRaw4		: WORD;
+	// ---- simulated inputs (worker_twinInputs / worker_twinFestoIn)
+	twin_xSimInputs		: BOOL;		// TRUE: inputs from the twin model instead of the I/O modules
+	twin_dwNoFbActive	: DWORD;	// fault injection per element: active end (open / closed centring / air) never confirms
+	twin_dwNoFbIdle		: DWORD;	// fault injection per element: idle end (closed / open centring / tray in) never confirms
+	twin_dwCmd			: DWORD;	// status: commands of the elements
+	twin_dwFbActive		: DWORD;	// status: active-end feedback
+	twin_dwFbIdle		: DWORD;	// status: idle-end feedback
+	twin_tValve			: TIME:= T#300MS;
+	twin_tCentr			: TIME:= T#400MS;
+	twin_tTray			: TIME:= T#400MS;
+	twin_tAir			: TIME:= T#200MS;
+	twin_xKeyReset		: BOOL;		// key switches ES12..ES14 (Reset)
+	twin_xKeyUnlock		: BOOL;		// key switches ES12..ES14 (Unlock cover)
 END_VAR
