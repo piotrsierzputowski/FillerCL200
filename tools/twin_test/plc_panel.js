@@ -50,7 +50,7 @@ const ELM=[['Zawór A','otwarty','zamknięty'],['Zawór D','otwarty','zamknięty
 const SIMV=['twin_xSimInputs','twin_dwCmd','twin_dwFbActive','twin_dwFbIdle','twin_dwNoFbActive','twin_dwNoFbIdle','twin_xKeyReset','twin_xKeyUnlock'];
 const AXES=[['N1','N1_Axis','oś pionowa dysz','mm'],['P1','P1_Axis','napęd poziomy','mm'],['R1','Rotator1_Axis','rotator 1','°/10'],
   ['R2','Rotator2_Axis','rotator 2','°/10'],['R3','Rotator3_Axis','rotator 3','°/10'],['R4','Rotator4_Axis','rotator 4','°/10']];
-const AXV=['twin_xSimAxes','g_xSercos3SimulatedMode','twin_fbHomeN1.iStep','twin_fbHomeP1.iStep','MAN_INIT.distep_Work_MAN_INIT',
+const AXV=['twin_xSimAxes','g_xSercos3SimulatedMode','SercosMaster.SercosPhaseChanger.ActualState','MOTIONS_INIT.distep_DRV_Init','twin_fbHomeN1.iStep','twin_fbHomeP1.iStep','MAN_INIT.distep_Work_MAN_INIT',
   'machine.state.nozzleSafetyPos','machine.state.axisYhomed','machine.state.axisPhomed','machine.state.initializationRunning']
   .concat(...AXES.map(a=>[a[1]+'.Axis.etAxisState',a[1]+'.Axis.lrPosition',a[1]+'.WorkingMode.CurrentState']));
 const TWIN_SUBS=['twin_xAlarmMask'].concat(ALW.map(a=>a[2]),ALW.map(a=>a[3]),SIMV,AXV);
@@ -117,7 +117,8 @@ const HOME_STEP={0:'—',10:'ustawienie pozycji startowej',20:'przejazd do czujn
 function renderAxes(){
   if(missing.has('twin_xSimAxes')){ $axHead.textContent='Brak twin_xSimAxes w PLC: skompiluj i wgraj FL1 z gałęzi twin-simulation.'; $ax.replaceChildren(); return; }
   const on=isT(val('twin_xSimAxes')), sm=isT(val('g_xSercos3SimulatedMode'));
-  $axHead.textContent=(on?'Osie symulowane: TAK':'Osie symulowane: NIE (napędy Sercos)')+' · g_xSercos3SimulatedMode = '+(sm?'TRUE':'FALSE')+
+  $axHead.textContent=(on?'Osie symulowane: TAK':'Osie symulowane: NIE (napędy Sercos)')+' · Sercos '+String(val('SercosMaster.SercosPhaseChanger.ActualState')??'—').replace('ET_SercosState.','')+
+    ' · krok MOTIONS_INIT '+(val('MOTIONS_INIT.distep_DRV_Init')??'—')+
     ' · krok MAN_INIT '+(val('MAN_INIT.distep_Work_MAN_INIT')??'—')+' · N1 zbazowana '+(isT(val('machine.state.axisYhomed'))?'tak':'nie')+
     ' · P1 zbazowana '+(isT(val('machine.state.axisPhomed'))?'tak':'nie')+' · czujnik bezp. dysz '+(isT(val('machine.state.nozzleSafetyPos'))?'tak':'nie');
   const hs=k=>{ const v=num(val('twin_fbHome'+k+'.iStep')); return isNaN(v)?'—':(HOME_STEP[v]||String(v)); };

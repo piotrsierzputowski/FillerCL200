@@ -50,8 +50,12 @@ VAR
 	dwIdle		: DWORD;
 END_VAR
 __IMPLEMENTATION__
-// simulated servo axes: no Sercos phase-up (SR_Main Init_Machine skips Init_Sercos3)
+// simulated servo axes (DAL WorkingMode = Simulated): the DAL axes still need the Sercos master in phase 4, otherwise
+// they stay in ErrorStop. SR_Main skips its own init (Init_Sercos3) and the phase-up is requested here instead.
 g_xSercos3SimulatedMode:= twin_xSimAxes;
+IF twin_xSimAxes THEN
+	SercosMaster.SercosPhaseChanger.DesiredPhase:= S3M.ET_SercosPhase.Phase4;
+END_IF
 
 // command of each element (bit i of twin_dwCmd)
 axCmd[0]:= machine.io.out.A_MainInletValve;	// 0 A_MainInletValve
