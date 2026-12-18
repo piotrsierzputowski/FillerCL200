@@ -173,14 +173,12 @@ IF machine.tankVolume.state.tankLowLevel THEN
 	machine.tankPressure.drive.start();
 distep_WorkTankAuto:= 230;
 END_IF
-// Same exit conditions as step 230: also while waiting for the low level
+// While waiting for the low level: leave on stop, fault or safety (not on Aborted)
 IF (NOT xTank_Flag_RUN) THEN
 	distep_WorkTankAuto:= 240;
 ELSIF xMBErr_FAULT THEN
 	distep_WorkTankAuto:= 240;
 ELSIF (NOT machine.safetyStatus.fillerRDY) THEN
-	distep_WorkTankAuto:= 240;
-ELSIF machine.packML_u2.state.workState.aborted THEN
 	distep_WorkTankAuto:= 240;
 END_IF
 
