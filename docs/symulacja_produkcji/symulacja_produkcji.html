@@ -593,7 +593,7 @@ const MODELS={
     // closed (FIL-07), early centring open and carrier release (FIL-08); see runFil()
     fil:true,defaults:{zSafe:145,zDT:300,zRC:145},
     beamBottom:289,colX0:-809,pitch:160,ncol:16,stz:-1508,rowOff:80,beamZ:{A:-2333,B:-783},
-    frameY:-1215,frame:{od:'dolnej powierzchni profilu ramy',nad:'dolną powierzchnią profilu ramy'},tipAtZero:1170,centr:{yMin:-320,zMin:-2200,zMax:-1250,topY:-65},slide:{max:812,travel:130},
+    frameY:-1215,frame:{od:'dolnej powierzchni profilu ramy',nad:'dolną powierzchnią profilu ramy'},tipAtZero:1170,centr:{yMin:-320,zMin:-2200,zMax:-1250,topY:-65,colYMin:-615,colZMax:-2075,skip:[591]},slide:{max:812,travel:130},
     hyd:{lHose:1.8,dFm:10,lFm:0.6,kFm:3,lMan:2.5},  // Manichem U1 hoses (~1.8 m), Dosimass 8BE15 Coriolis DN15, DN65 manifold rails
     cam:[450,-50,-1500],dist:4200,track:[500,8800],vis:[-3900,4900]},
   // CL100 (During): one beam 2 × 8 nozzles, nozzles and centrownik are in the CAD file; model Y = 0 is the floor.
@@ -2094,11 +2094,14 @@ async function loadModel(){
     g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf,b.io,b.nf*3),1)); return g;
   });
   const map={};
-  // centrownik assembly (strips, three columns with cylinders, brackets) rides on vertical drives: grouped so it can follow the neck height
+  // centrownik assembly (strips, three columns with cylinders, brackets) rides on the vertical PSE drives: grouped so it can follow the neck height
   const inCentr=r=>{ if(r[1]!==6) return false; const b=META.bases[r[0]]; let y0=1e9, z0=1e9, z1=-1e9;
     for(let c=0;c<8;c++){ const p=[b.mn[0]+(c&1?b.sc[0]:0),b.mn[1]+(c&2?b.sc[1]:0),b.mn[2]+(c&4?b.sc[2]:0)];
       const y=r[7]*p[0]+r[8]*p[1]+r[9]*p[2]+r[10], z=r[11]*p[0]+r[12]*p[1]+r[13]*p[2]+r[14]; y0=Math.min(y0,y); z0=Math.min(z0,z); z1=Math.max(z1,z); }
-    return y0>CENTR_SEL.yMin && z0>=CENTR_SEL.zMin && z1<=CENTR_SEL.zMax; };
+    if(z0<CENTR_SEL.zMin || z1>CENTR_SEL.zMax) return false;
+    if(y0>CENTR_SEL.yMin) return true;
+    // columns of the centring device (CL200): parts down to colYMin on the carriage side of the PSE drives (z <= colZMax)
+    return CENTR_SEL.colYMin!=null && y0>CENTR_SEL.colYMin && z1<=CENTR_SEL.colZMax && !(CENTR_SEL.skip||[]).includes(r[0]); };
   META.inst.forEach(r=>{const k=r[0]+'_'+(r[2]?('m'+r[2]):('l'+r[1]))+(r[2]===0&&inCentr(r)?'_c':''); (map[k]=map[k]||[]).push(r);});
   const M4=new THREE.Matrix4();
   for(const k in map){
@@ -2296,20 +2299,20 @@ function hud(st){
 }
 /* ---------- live 3D: machine state from the PLC (Machine Expert simulation, read through the twin relay) ---------- */
 const LV_HEAD=()=>BEAMZ.B!=null?'B':'A';   // FL1 = beam B of the CL200 model (beam A = FL2); CL100 has one beam
-const LV={bz:[],bp:[],on:false,z:null,open:1,noz:new Array(NNOZ).fill(false),fill:new Array(NNOZ).fill(0),n:0,
+const LV={bz:[],bp:[],bc:[],on:false,z:null,open:1,noz:new Array(NNOZ).fill(false),fill:new Array(NNOZ).fill(0),n:0,
   moving:false,mvT:0,sConv:1,lastDone:false,state:'',seen:false};
 const LV_DONE=[0,1,2].map(i=>'machine.filler_data_station.StationOut.Done['+i+']');
 const LV_START=[0,1,2].map(i=>'machine.filler_data_station.StationIn.Start['+i+']');
 const LV_SUBS=['rActPosNozzle','twin_lrPosP1','wMB_ServoPush_PosWait','wMB_ServoPush_PosFilling',
   'twin_aAx[1].iHomeStep','twin_aAx[2].iHomeStep','machine.state.initializationRunning','machine.io.in.CentrOpenSensor','machine.io.in.CentrCloseSensor','twin_dwCmd',
-  'wMBDos_NozzleOut01_16','wMBDos_NozzleOut17_32','xMB_PackMLmodeState'].concat(LV_DONE,LV_START);
+  'wMBDos_NozzleOut01_16','wMBDos_NozzleOut17_32','xMB_PackMLmodeState','wMB_ActPosFillerCentr_PSE','wMB_FillerCentrPosition'].concat(LV_DONE,LV_START);
 const LV_STATES=['Undefined','Clearing','Stopped','Starting','Idle','Suspended','Execute','Stopping','Aborting','Aborted','Holding','Held','Unholding','Suspending','Unsuspending','Resetting','Completing','Complete'];
 const TP=()=>window.twinPLC;
 function setLive(on){
   const tp=TP();
   if(on&&!tp){ alert('Brak panelu PLC w tej stronie.'); return; }
   LV.on=on; $('liveBtn').setAttribute('aria-pressed',String(on)); document.body.classList.toggle('live3d',on);
-  if(on){ if(SEQ.mode!=='prod') setMode('prod'); LV.seen=false; LV.z=null; LV.zT=null; LV.cTgt=null; LV.bz=[]; LV.bp=[]; LV.h=null; LV.tPk=null; LV.dtPk=null;
+  if(on){ if(SEQ.mode!=='prod') setMode('prod'); LV.seen=false; LV.z=null; LV.zT=null; LV.cTgt=null; LV.bz=[]; LV.bp=[]; LV.bc=[]; LV.cAct=null; LV.cSet=null; LV.h=null; LV.tPk=null; LV.dtPk=null;
     if(!LV.hooked){ LV.hooked=true; tp.onUpdate(lvSample); } }
   if(tp) tp.setSubs('3d',on?LV_SUBS:[]);
 }
@@ -2338,6 +2341,9 @@ function lvSample(){
   // centring device: command (twin model, bit 14 = close) moves it, the end sensors confirm
   const cmd=lvNum('twin_dwCmd'); LV.oS=lvBool('machine.io.in.CentrOpenSensor'); LV.cS=lvBool('machine.io.in.CentrCloseSensor');
   LV.cTgt=cmd!=null?((cmd>>>14)&1?0:1):LV.oS?1:LV.cS?0:null;
+  // centring height: PSE drives (0.1 mm, 0 = bottom); at the recipe position the strips are at the neck top
+  const ca=lvNum('wMB_ActPosFillerCentr_PSE'), cs=lvNum('wMB_FillerCentrPosition');
+  if(ca!=null) lvPush(LV.bc,ca); LV.cSet=cs!=null&&cs>0?cs:null;
   // nozzle valves (outputs machine.io.out.Nozzle[1..32] packed by worker_modbusMaster)
   const w1=lvNum('wMBDos_NozzleOut01_16'), w2=lvNum('wMBDos_NozzleOut17_32');
   for(let i=0;i<NNOZ;i++){ const w=i<16?w1:w2; LV.noz[i]=w!=null&&((w>>>(i%16))&1)===1; }
@@ -2366,7 +2372,8 @@ function updateLive(dt){
   const dyAct=TM.dyHome+(h-P.wait);
   gAy.position.y=act==='A'?dyAct:TM.dyHome; gBy.position.y=act==='B'?dyAct:TM.dyHome;
   const off=LV.open*P.cStroke; gC1.position.z=off; gC2.position.z=-off;
-  gCy.position.y=P.neckY-CENTR_SEL.topY;
+  const cs=lvAt(LV.bc,tShow); LV.cAct=cs;
+  gCy.position.y=P.neckY-CENTR_SEL.topY+(cs!=null&&LV.cSet!=null?(cs-LV.cSet)/10:0);
   const by=baseY(), tipZ=P.bottleH+h, lvl=bottleLiq.geometry.attributes.aLvl, Lfull=TM.sub.Lfin, lv=[]; let bi=0;
   for(let i=0;i<NNOZ;i++) lv.push(levelFor(LV.fill[i]*Q.vol/P.rho,tipZ));
   for(let m=n-2;m<n-2+NB;m++){
@@ -2396,7 +2403,7 @@ function hudLive(st){
   $('phName').textContent=st.live?('PLC: '+(LV.state||'—')):(LV.seen?'PLC: brak nowych danych':'PLC: czekam na dane z pośrednika');
   $('phDot').style.background=st.live?'var(--ok, #1a8f3a)':'var(--warn, #c77700)';
   $('phProg').style.width=(100*nOpen/NNOZ)+'%';
-  $('phHead').textContent='Na żywo z PLC · oś N1 '+(LV.z==null?'—':fmt(LV.z,1)+' mm')+' · P1 '+(LV.pShow==null?'—':fmt(LV.pShow/10,1)+' mm')+(LV.home?' · '+LV.home:'');
+  $('phHead').textContent='Na żywo z PLC · oś N1 '+(LV.z==null?'—':fmt(LV.z,1)+' mm')+' · P1 '+(LV.pShow==null?'—':fmt(LV.pShow/10,1)+' mm')+' · centrownik '+(LV.cAct==null?'—':fmt(LV.cAct/10,1)+(LV.cSet!=null?' / '+fmt(LV.cSet/10,1):'')+' mm')+(LV.home?' · '+LV.home:'');
   $('sceneBeam').textContent='· na żywo · FL1'+(LV_HEAD()==='B'?' (belka B)':'');
   $('beamProg').style.width=(100*Math.min(1,Math.max(0,(P.wait-st.h)/Math.max(1,P.wait+P.d1))))+'%';
   $('posBadge').textContent=`końcówka ${fmt(st.h,0)} mm od krawędzi szyjki · centrownik ${LV.open>.99?'otwarty':LV.open<.01?'zamknięty':'w ruchu'}`;
