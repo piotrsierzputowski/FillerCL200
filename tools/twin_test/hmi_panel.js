@@ -140,7 +140,8 @@ function renderFooter(){
 // ONSTART / ONSTARTINIT: when the PLC reports a start request (ONSTARTFUN Window bit), the HMI acknowledges it and shows
 // the start conditions that are not met. BLOCK: reasons the line is blocked, shown as a strip.
 const PU=D.popups||[], hiddenPop=new Set();
-let popIdx=0, startList=null, startSeen=false;
+let popIdx=0, startList=null, startSeen=false, popMin=sessionStorage.getItem('hmiPopMin')==='1';
+const setPopMin=v=>{ popMin=v; sessionStorage.setItem('hmiPopMin',v?'1':'0'); render(); };
 const popOn=p=>avail(p.status)&&rv(p.status)===p.show;
 const popTitle=p=>clean(p.Header)||p.Id.replace('FUN.WINDOW.','');
 function renderPopups(){
@@ -161,13 +162,18 @@ function renderPopups(){
       ...(p.yes||p.no?[]:[h('button',{class:'hmi-btn',type:'button',title:'Ukryj do zniknięcia warunku',onclick:()=>{ hiddenPop.add(p.Id); render(); }},'Ukryj')])]}));
   if(startList) boxes.unshift({p:null,title:'Start niemożliwy',msg:'',list:startList.map(p=>(clean(p.Header).replace(/^Info\s+F\d+\s*-?\s*/,'')?popTitle(p)+': ':'')+clean(p.Message)),
     btns:[h('button',{class:'hmi-btn',type:'button',onclick:()=>{ startList=null; render(); }},'Zamknij')]});
-  if(!boxes.length){ $pop.replaceChildren(); return; }
+  if(!boxes.length){ $pop.replaceChildren(); $pop.classList.remove('min'); return; }
+  // minimized: a small chip in the corner, the screen stays usable (e.g. e-stop / door windows that cannot be closed)
+  $pop.classList.toggle('min',popMin);
+  if(popMin){ $pop.replaceChildren(h('button',{class:'hmi-popchip',type:'button',title:'Pokaż okna',onclick:()=>setPopMin(false)},
+    '▴ Okna: '+boxes.length+(boxes.some(b=>b.p&&(b.p.yes||b.p.no))?' (wymagają potwierdzenia)':''))); return; }
   popIdx=Math.min(popIdx,boxes.length-1);
   const b=boxes[popIdx];
   $pop.replaceChildren(h('div',{class:'hmi-popbox',title:b.p?(b.p.Id+' · '+b.p.status.e+' = '+(b.p.show?'1':'0')):''},
-    h('div',{class:'hmi-pophead'},h('span',null,b.title),boxes.length>1?h('span',{class:'hmi-popnav'},
-      h('button',{type:'button',disabled:popIdx===0,onclick:()=>{ popIdx--; render(); }},'‹'),(popIdx+1)+' / '+boxes.length,
-      h('button',{type:'button',disabled:popIdx>=boxes.length-1,onclick:()=>{ popIdx++; render(); }},'›')):''),
+    h('div',{class:'hmi-pophead'},h('span',null,b.title),h('span',{class:'hmi-popnav'},
+      ...(boxes.length>1?[h('button',{type:'button',disabled:popIdx===0,onclick:()=>{ popIdx--; render(); }},'‹'),(popIdx+1)+' / '+boxes.length,
+      h('button',{type:'button',disabled:popIdx>=boxes.length-1,onclick:()=>{ popIdx++; render(); }},'›')]:[]),
+      h('button',{type:'button',title:'Minimalizuj okna (ekran HMI pozostaje dostępny)',onclick:()=>setPopMin(true)},'▾'))),
     b.msg?h('div',{class:'hmi-popmsg'},b.msg):'',
     b.list?h('ul',{class:'hmi-poplist'},b.list.map(t=>h('li',null,t))):'',
     h('div',{class:'hmi-mb hmi-popbtns'},b.btns)));
