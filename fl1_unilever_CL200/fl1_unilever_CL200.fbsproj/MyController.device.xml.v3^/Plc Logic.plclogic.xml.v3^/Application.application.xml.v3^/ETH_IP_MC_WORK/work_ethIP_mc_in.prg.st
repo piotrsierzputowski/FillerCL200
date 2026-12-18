@@ -90,9 +90,11 @@ ETH_PackMLToFl_OUTpackMLState		:= BYTE_TO_PackML_CurrState (bTempPackMLState);
 
 
 (* ######################################################################## *)
-ETH_MCToFl_SDI_In.Start[0]		:= iwEthernetIP_IW8.0;
-ETH_MCToFl_SDI_In.Start[1]		:= iwEthernetIP_IW8.1;
-ETH_MCToFl_SDI_In.Start[2]		:= iwEthernetIP_IW8.2;
+IF NOT twin_xSimMC THEN		// digital twin: with the MC model the starts come from worker_twinMC
+	ETH_MCToFl_SDI_In.Start[0]		:= iwEthernetIP_IW8.0;
+	ETH_MCToFl_SDI_In.Start[1]		:= iwEthernetIP_IW8.1;
+	ETH_MCToFl_SDI_In.Start[2]		:= iwEthernetIP_IW8.2;
+END_IF
 
 (* ######################################################################## *)
 ETH_MCToRotator1_SDI_In.Start[0]	:= iwEthernetIP_IW8.8;

@@ -43,10 +43,7 @@ IF (NOT machine.state.pickPlaceMCInterface) OR (NOT machine.state.active) THEN
 END_IF
 
 CASE iStep OF
-0:	// idle: no starts; the next batch comes when the filler is active with the MC interface on
-	ETH_MCToFl_SDI_In.Start[0]:= FALSE;
-	ETH_MCToFl_SDI_In.Start[1]:= FALSE;
-	ETH_MCToFl_SDI_In.Start[2]:= FALSE;
+0:	// idle; the next batch comes when the filler is active with the MC interface on
 	tonTransport(IN:= FALSE);
 	IF machine.state.pickPlaceMCInterface AND machine.state.active THEN
 		iStep:= 5;
@@ -56,25 +53,24 @@ CASE iStep OF
 	tonTransport(IN:= TRUE, PT:= twin_tMcTransport);
 	IF tonTransport.Q AND (NOT machine.filler_data_station.StationOut.Done[0]) THEN
 		tonTransport(IN:= FALSE);
-		ETH_MCToFl_SDI_In.Start[0]:= TRUE;
 		iStep:= 10;
 	END_IF
 
 10:	IF machine.filler_data_station.StationOut.Done[0] THEN
-		ETH_MCToFl_SDI_In.Start[0]:= FALSE;
-		ETH_MCToFl_SDI_In.Start[1]:= TRUE;
 		iStep:= 20;
 	END_IF
 
 20:	IF machine.filler_data_station.StationOut.Done[1] THEN
-		ETH_MCToFl_SDI_In.Start[1]:= FALSE;
-		ETH_MCToFl_SDI_In.Start[2]:= TRUE;
 		iStep:= 30;
 	END_IF
 
 30:	IF machine.filler_data_station.StationOut.Done[2] THEN
-		ETH_MCToFl_SDI_In.Start[2]:= FALSE;
 		iStep:= 5;		// batch leaves, the next one comes in
 	END_IF
 END_CASE
+
+// starts written every cycle from the step (held while waiting for Done)
+ETH_MCToFl_SDI_In.Start[0]:= (iStep = 10);
+ETH_MCToFl_SDI_In.Start[1]:= (iStep = 20);
+ETH_MCToFl_SDI_In.Start[2]:= (iStep = 30);
 twin_iMcStep:= iStep;
