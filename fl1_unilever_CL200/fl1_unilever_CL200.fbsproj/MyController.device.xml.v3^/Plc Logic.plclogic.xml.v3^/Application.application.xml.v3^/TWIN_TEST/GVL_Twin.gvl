@@ -63,6 +63,7 @@ VAR_GLOBAL
 	twin_rTankLevel		: REAL:= 20;	// level [%] (0..100), may be set from the twin
 	twin_rTankInflow	: REAL:= 2.0;	// inflow [%/s] while main inlet valve A is open (feedback)
 	twin_rTankOutflow	: REAL:= 0.3;	// product consumption [%/s] while manifold valve N is open (feedback)
+	twin_rPseSpeed		: REAL:= 20;	// speed of the simulated PSE325 drives (centring height) [mm/s], FB_PSE325_MOTOR
 	twin_rTankPressure	: REAL;			// status: simulated tank pressure [bar] = setpoint while pressure control is active, else 0
 	// ---- simulated servo axes: model in the PLC (worker_twinAxes), the motion blocks are TW_MC_* (PLCO.MC_* when FALSE)
 	twin_xSimAxes		: BOOL;		// TRUE: no Sercos init (g_xSercos3SimulatedMode), axes N1, P1, R1..R4 = twin_aAx, nozzle safety sensor from N1

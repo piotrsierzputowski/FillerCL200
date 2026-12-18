@@ -133,6 +133,12 @@ VAR
 	sAuxString: STRING(INT#255);
 	sReason: STRING(INT#200);
 	sParErr: STRING(INT#80);
+	///digital twin: drive model (twin_xSimInputs)
+	twin_rPos: REAL;
+	twin_rTarget: REAL;
+	twin_tLast: TIME;
+	twin_rDt: REAL;
+	twin_xMoving: BOOL;
 END_VAR
 VAR CONSTANT
 	///bit 0  manual move up
@@ -182,6 +188,90 @@ __IMPLEMENTATION__
    Call cyclically.
    ===================================================================== *)
 state.AfterHoming := homeSetUpDone;
+
+(* --- digital twin: no EtherNet/IP; the drive goes to the commanded position at twin_rPseSpeed --- *)
+IF twin_xSimInputs THEN
+    twin_rDt := TIME_TO_REAL(TIME() - twin_tLast) / 1000.0;
+    twin_tLast := TIME();
+    IF twin_rDt > 0.1 THEN twin_rDt := 0.1; END_IF
+    bRatioOk := (param.ratioRotations <> 0) AND (param.ratioMillimeters <> 0);
+    IF bRatioOk THEN
+        rIncPerMm := 400.0 * UINT_TO_REAL(param.ratioRotations) / UINT_TO_REAL(param.ratioMillimeters);
+        IF param.direction THEN rIncPerMm := -rIncPerMm; END_IF
+    END_IF
+    stParSent := param;                    (* configuration always "sent" *)
+    bParamChanged := FALSE;
+    bConfigDone := TRUE;
+    bStartupDone := TRUE;
+    bReadyCore := enable AND NOT alarm;
+    bFault := FALSE;
+    bHomeFailed := FALSE;
+    bPwrMissLatched := FALSE;
+    uiParErrCode := 0;
+    uiErrPNU := 0;
+    IF iPending = 1 THEN                   (* command given while "configuring" *)
+        diTarget := ToInc(rPendingPos);
+        eStep := E_PSE325_State.MOVE_START;
+    ELSIF iPending = 2 THEN
+        eStep := E_PSE325_State.ZERO_WRITE;
+    END_IF
+    iPending := 0;
+    CASE eStep OF
+    E_PSE325_State.MOVE_START, E_PSE325_State.MOVE_WAIT_START, E_PSE325_State.MOVE_WAIT_DONE:
+        IF rIncPerMm <> 0 THEN
+            twin_rTarget := DINT_TO_REAL(diTarget) / rIncPerMm;
+        END_IF
+        IF ABS(twin_rTarget - twin_rPos) <= twin_rPseSpeed * twin_rDt THEN
+            twin_rPos := twin_rTarget;
+            eStep := E_PSE325_State.IDLE;
+        ELSIF twin_rTarget > twin_rPos THEN
+            twin_rPos := twin_rPos + twin_rPseSpeed * twin_rDt;
+            eStep := E_PSE325_State.MOVE_WAIT_DONE;
+        ELSE
+            twin_rPos := twin_rPos - twin_rPseSpeed * twin_rDt;
+            eStep := E_PSE325_State.MOVE_WAIT_DONE;
+        END_IF
+    E_PSE325_State.ZERO_WRITE, E_PSE325_State.ZERO_POS_LIM, E_PSE325_State.ZERO_NEG_LIM,
+    E_PSE325_State.ZERO_SAVE, E_PSE325_State.ZERO_SAVE_POLL:
+        twin_rPos := 0.0;                  (* homeSetup: actual position = 0 *)
+        state.AfterHoming := TRUE;
+        eStep := E_PSE325_State.IDLE;
+    E_PSE325_State.IDLE, E_PSE325_State.JOG:
+        IF jogCcw AND NOT jogCw THEN
+            twin_rPos := twin_rPos + twin_rPseSpeed * twin_rDt;
+            eStep := E_PSE325_State.JOG;
+        ELSIF jogCw AND NOT jogCcw THEN
+            twin_rPos := twin_rPos - twin_rPseSpeed * twin_rDt;
+            eStep := E_PSE325_State.JOG;
+        ELSE
+            eStep := E_PSE325_State.IDLE;
+        END_IF
+    ELSE                                   (* STOPPING, RESET_*, CFG_*, FAULT *)
+        eStep := E_PSE325_State.IDLE;
+    END_CASE
+    twin_xMoving := (eStep = E_PSE325_State.MOVE_WAIT_DONE) OR (eStep = E_PSE325_State.JOG);
+    IF eStep = E_PSE325_State.IDLE THEN
+        eErrorId := E_PSE325_Error.NO_ERROR;
+    END_IF
+    diActualPos := REAL_TO_DINT(twin_rPos * rIncPerMm);
+    state.comm_ok := TRUE;
+    state.powerOn := TRUE;
+    state.powerMissing := FALSE;
+    state.actualPos := DINT_TO_REAL(diActualPos);
+    state.actualPos_mm := twin_rPos;
+    state.wActualPos := REAL_TO_WORD(state.actualPos);
+    state.wActualPos_mm := REAL_TO_WORD(state.actualPos_mm * 10.0);
+    state.moveActive := twin_xMoving;
+    state.inPosition := NOT twin_xMoving;
+    state.inWorkPosition := ABS(state.actualPos_mm - param.workPos) < 0.25;
+    state.inHomePosition := ABS(state.actualPos_mm - param.homePos) < 0.25;
+    state.error := FALSE;
+    state.q_sErrorString := '';
+    xReady := bReadyCore AND (eStep = E_PSE325_State.IDLE);
+    homeSetUpDone := state.AfterHoming;
+    RETURN;
+END_IF
+twin_tLast := TIME();
 
 (* --- communication: checked after the start-up delay (as in the original) --- *)
 TON_FirstRun(IN := firstRun, PT := tStartupDelay);
