@@ -71,7 +71,18 @@ async function post(path,body){
   catch(e){ log('Brak pośrednika twin_relay.py ('+e.message+')',true); return false; }
 }
 const write=obj=>post('/write',obj).then(ok=>{ if(ok) log('Zapis: '+Object.entries(obj).map(([k,v])=>k+' = '+v).join(', ')); });
-const subscribe=()=>post('/subscribe',{vars:subs.filter(s=>!missing.has(s))});
+const extraSubs={}, listeners=[];
+const allSubs=()=>[...new Set(subs.concat(...Object.values(extraSubs)))];
+const subscribe=()=>post('/subscribe',{vars:allSubs().filter(s=>!missing.has(s))});
+let subTimer=null;
+// shared access for other panels of the simulator (e.g. the HMI replica, hmi_panel.js)
+window.twinPLC={
+  val, write, isT, num,
+  missing:e=>missing.has(e),
+  live:()=>lastAt&&(Date.now()-lastAt)<3000,
+  setSubs(owner,list){ extraSubs[owner]=list.slice(); clearTimeout(subTimer); subTimer=setTimeout(subscribe,150); },
+  onUpdate(cb){ listeners.push(cb); },
+};
 
 /* ---------- layout ---------- */
 const $stat=h('span',{class:'plc-pill'},'rozłączony');
@@ -189,20 +200,20 @@ function renderAlarms(){
 function connect(){
   if(es) es.close();
   es=new EventSource(RELAY+'/events');
-  es.onopen=()=>{ log('Połączono z pośrednikiem, subskrypcja '+subs.length+' zmiennych'); subscribe(); };
+  es.onopen=()=>{ log('Połączono z pośrednikiem, subskrypcja '+allSubs().length+' zmiennych'); subscribe(); };
   es.onerror=()=>{ render(); };
   es.onmessage=ev=>{
     let m; try{ m=JSON.parse(ev.data); }catch(e){ return; }
     if(m.error){
       log(m.error,true);
       const k=/cannot read '([^']+)'/.exec(m.error);
-      if(k&&subs.includes(k[1])&&!missing.has(k[1])){
+      if(k&&allSubs().includes(k[1])&&!missing.has(k[1])){
         if(TWIN_SUBS.includes(k[1])){ TWIN_SUBS.forEach(s=>missing.add(s)); log('Brak GVL_Twin w PLC, pomijam zmienne twin_*'); }
         else { missing.add(k[1]); log('Pomijam niedostępną zmienną '+k[1]); }
         subscribe(); }
       return;
     }
-    last=m; lastAt=Date.now(); render();
+    last=m; lastAt=Date.now(); render(); listeners.forEach(cb=>{ try{ cb(); }catch(e){ console.error(e); } });
   };
 }
 try{ setFold(localStorage.getItem(FOLD_KEY)==='1'); }catch(e){}

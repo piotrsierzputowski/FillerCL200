@@ -1,0 +1,52 @@
+#hmiCard .hmi-cardhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+#hmiCard .hmi-cardhead h2{margin:0;cursor:pointer}
+#hmiCard .hmi-src{font-size:11.5px;color:var(--muted);font-family:var(--font-num)}
+#hmiCard .hmi-fold{border:1px solid var(--line);background:var(--panel-2);border-radius:5px;width:24px;height:24px;line-height:20px;padding:0;cursor:pointer;color:var(--muted);font-size:13px;transition:transform .15s}
+#hmiCard.folded .hmi-fold{transform:rotate(-90deg)}
+#hmiCard.folded .hmi-body{display:none}
+#hmiCard.folded .hmi-cardhead{margin-bottom:0}
+/* the panel itself: dark frame like the UniTouch touch panel */
+#hmiCard .hmi-panel{background:#1f2328;border-radius:10px;padding:8px;color:#e8eaed;font-size:13px;max-width:1100px}
+#hmiCard .hmi-header{display:flex;align-items:center;gap:14px;background:#2c3238;border-radius:7px;padding:6px 10px;flex-wrap:wrap}
+#hmiCard .hmi-logo{font-weight:800;letter-spacing:.08em;color:#fff}
+#hmiCard .hmi-lamps{display:flex;gap:10px}
+#hmiCard .hmi-lamp{display:flex;align-items:center;gap:5px;font-size:12px;color:#aab}
+#hmiCard .hmi-lamp i{width:12px;height:12px;border-radius:50%;background:#555;box-shadow:inset 0 0 0 1px #0006}
+#hmiCard .hmi-lamp.on i{background:#3c3}
+#hmiCard .hmi-lamp.on.bad i{background:#e33}
+#hmiCard .hmi-lamp.unk i{background:transparent;box-shadow:inset 0 0 0 1px #777}
+#hmiCard .hmi-tabs{display:flex;gap:4px;margin-left:auto}
+#hmiCard .hmi-tab{background:#3a424a;border:0;color:#dde;border-radius:6px;padding:7px 16px;font-weight:700;cursor:pointer;font-size:13px}
+#hmiCard .hmi-tab.sel{background:#0a84c6;color:#fff}
+#hmiCard .hmi-tab.dis{opacity:.4;cursor:default}
+#hmiCard .hmi-tab b{background:#e33;color:#fff;border-radius:9px;padding:0 6px;margin-left:6px;font-size:11px}
+#hmiCard .hmi-lang{background:transparent;border:1px solid #556;color:#ccd;border-radius:5px;padding:4px 8px;cursor:pointer;font-size:11px}
+#hmiCard .hmi-screen{background:#e9ecef;color:#222;border-radius:7px;margin:8px 0;padding:8px;min-height:260px}
+#hmiCard .hmi-grid{display:grid;gap:8px}
+#hmiCard .hmi-mech{background:#fff;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 2px #0002;min-height:92px}
+#hmiCard .hmi-mech.na{opacity:.45}
+#hmiCard .hmi-mh{font-weight:700;font-size:12.5px;color:#333}
+#hmiCard .hmi-st{font-size:13px;color:#777;font-weight:700}
+#hmiCard .hmi-st.on{color:#1a8f3a}
+#hmiCard .hmi-val{font-size:20px;font-weight:800;font-family:var(--font-num);color:#0a5f8f}
+#hmiCard .hmi-val small{font-size:12px;color:#777;font-weight:600}
+#hmiCard .hmi-mb{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto}
+#hmiCard .hmi-btn{border:0;border-radius:5px;padding:6px 11px;font-weight:700;font-size:12px;cursor:pointer;background:#cfd6dc;color:#222}
+#hmiCard .hmi-btn.on{background:#1a8f3a;color:#fff}
+#hmiCard .hmi-btn.off{background:#c0392b;color:#fff}
+#hmiCard .hmi-btn.rst{background:#0a84c6;color:#fff}
+#hmiCard .hmi-btn:disabled{opacity:.35;cursor:default}
+#hmiCard .hmi-alhead{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:6px}
+#hmiCard .hmi-allist{display:flex;flex-direction:column;gap:3px;max-height:360px;overflow:auto}
+#hmiCard .hmi-al{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:8px;align-items:center;background:#fff;border-left:4px solid #e33;border-radius:4px;padding:4px 8px;font-size:12.5px}
+#hmiCard .hmi-aid{font-family:var(--font-num);color:#a22;font-size:11.5px}
+#hmiCard .hmi-alnote{font-size:11px;color:#777;margin-top:8px}
+#hmiCard .hmi-footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:900px){#hmiCard .hmi-footer{grid-template-columns:1fr}}
+#hmiCard .hmi-pk{background:#2c3238;border-radius:7px;padding:7px 9px;display:flex;flex-direction:column;gap:5px}
+#hmiCard .hmi-pkl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#9aa}
+#hmiCard .hmi-pks{font-size:16px;font-weight:800;color:#fff}
+#hmiCard .hmi-pks small{font-size:11px;color:#9aa;font-weight:600}
+#hmiCard .hmi-pks.go{color:#4d4}
+#hmiCard .hmi-pks.bad{color:#f55}
+#hmiCard .hmi-pks.idle{color:#fc3}
