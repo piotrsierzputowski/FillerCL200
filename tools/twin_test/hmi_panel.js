@@ -3,7 +3,7 @@
    PackML footer (mechsettings.xml, Type PACKML) and alarms (alarms.xml). Registers of the simulated FL1
    controller are read / written through the PLC panel (window.twinPLC -> twin_relay.py -> me_bridge_bg.py);
    registers of other controllers (FL2, MC, PDP, cappers) are shown as unavailable.
-   Stage 1: no parameter menu (menu.xml) yet. */
+   Settings tab: parameter menu (menu.xml) with editing; only the registers of the open list are read. */
 (function(){
 'use strict';
 const card=document.getElementById('hmiCard'); const D=window.HMI_DATA, P=window.twinPLC;
@@ -17,7 +17,7 @@ const FOLD_KEY='hmiCardFolded', LANG_KEY='hmiLang';
 
 const h=(tag,attrs,...kids)=>{const e=document.createElement(tag); if(attrs)for(const k in attrs){ if(k==='class')e.className=attrs[k]; else if(k.startsWith('on'))e.addEventListener(k.slice(2),attrs[k]); else if(attrs[k]!=null&&attrs[k]!==false) e.setAttribute(k,attrs[k]); } kids.flat().forEach(c=>e.append(c&&c.nodeType?c:document.createTextNode(c==null?'':String(c)))); return e;};
 const clean=t=>String(t||'').replace(/\{[a-z]\}/g,'').trim();
-const T=it=>(lang==='pl'&&D.tr[it.Id])?D.tr[it.Id]:clean(it.Header)||it.Id;
+const T=it=>(lang==='pl'&&D.tr[it.Id])?D.tr[it.Id]:clean(it.Header||it.Name)||it.Id;
 let lang=localStorage.getItem(LANG_KEY)||'pl', tab='main';
 
 /* ---------- register access: bits are read through their word (one expression per word) ---------- */
@@ -50,7 +50,7 @@ const $lamps=h('div',{class:'hmi-lamps'});
 const $tabs=h('div',{class:'hmi-tabs'});
 const $screen=h('div',{class:'hmi-screen'});
 const $footer=h('div',{class:'hmi-footer'});
-const $lang=h('button',{class:'hmi-lang',type:'button',onclick:()=>{ lang=lang==='pl'?'en':'pl'; localStorage.setItem(LANG_KEY,lang); render(); }});
+const $lang=h('button',{class:'hmi-lang',type:'button',onclick:()=>{ lang=lang==='pl'?'en':'pl'; localStorage.setItem(LANG_KEY,lang); built=null; render(); }});
 card.append(
   h('div',{class:'hmi-cardhead'},$fold,h('h2',{onclick:()=>setFold(!card.classList.contains('folded'))},'HMI UniTouch · replika z konfiguracji'),
     h('span',{class:'hmi-src'},(D.info&&D.info.source)||'')),
@@ -58,8 +58,8 @@ card.append(
     h('div',{class:'hmi-panel'},
       h('div',{class:'hmi-header'},h('div',{class:'hmi-logo'},'UNITouch'),$lamps,$tabs,$lang),
       $screen,$footer),
-    h('div',{class:'note'},'Ekran główny (mech.xml), stopka PackML (mechsettings.xml) i alarmy (alarms.xml) z konfiguracji UniTouch. ',
-      'Rejestry sterownika FL1 są czytane i zapisywane przez most ME jak przez Modbus; pozycje innych sterowników (FL2, MC, PDP, nakrętarki) są wyszarzone. Menu parametrów: następny etap.')));
+    h('div',{class:'note'},'Ekran główny (mech.xml), stopka PackML (mechsettings.xml), alarmy (alarms.xml) i menu parametrów (menu.xml) z konfiguracji UniTouch. ',
+      'Rejestry sterownika FL1 są czytane i zapisywane przez most ME jak przez Modbus; pozycje innych sterowników (FL2, MC, PDP, nakrętarki) są wyszarzone. Poziomy dostępu (Level) są tylko pokazywane.')));
 function setFold(f){ card.classList.toggle('folded',f); try{ localStorage.setItem(FOLD_KEY,f?'1':'0'); }catch(e){} }
 try{ setFold(localStorage.getItem(FOLD_KEY)==='1'); }catch(e){}
 
@@ -75,7 +75,7 @@ function renderHeader(){
     lamp('Alarm',P.live()?isT('machine.state.globalAlarm'):null,'bad'));
   const n=activeAlarms().length;
   const tb=(id,label,badge)=>h('button',{class:'hmi-tab'+(tab===id?' sel':''),type:'button',onclick:()=>{ tab=id; render(); }},label,badge?h('b',null,String(badge)):'');
-  $tabs.replaceChildren(tb('main','Praca'),tb('alarms','Alarmy',n),h('button',{class:'hmi-tab dis',type:'button',title:'Menu parametrów (menu.xml) - następny etap',disabled:true},'Ustawienia'));
+  $tabs.replaceChildren(tb('main','Praca'),tb('alarms','Alarmy',n),tb('settings','Ustawienia'));
   $lang.textContent=lang==='pl'?'PL':'EN';
 }
 
@@ -129,14 +129,121 @@ function renderFooter(){
   }));
 }
 
+/* ---------- settings: parameter menu ---------- */
+let path=[D.menu], built=null, rowUpd=[];
+const node=()=>path[path.length-1];
+const isList=n=>n.Type==='MENU.LIST'||(n.items&&n.items.length&&!(n.kids&&n.kids.length));
+const SIGNED=it=>it.Type==='signed int'||it.Type==='int';
+const RO=it=>['COUNTER','STATUS','INFO'].includes(it.Specials);
+function delta(it){ const d=parseFloat(it.ValueDelta||'1'); return isFinite(d)&&d>0?d:1; }
+function decs(d){ return d<1?Math.round(-Math.log10(d)):0; }
+function rawOf(it){
+  const r=it.reg; let v=rv(r); if(v==null||typeof v==='boolean') return v;
+  if(SIGNED(it)&&!r.e2&&v>32767) v-=65536;
+  return v;
+}
+function shown(it){
+  const r=it.reg, v=rawOf(it); if(v==null) return null;
+  if(it.Type==='enum'){ const vals=(it.Values||'').split(';'); const i=typeof v==='boolean'?(v?1:0):v; return vals[i]!=null?vals[i]:String(i); }
+  if(typeof v==='boolean') return v?'1':'0';
+  const d=delta(it); return d<1?(v*d).toFixed(decs(d)):String(v);
+}
+function writeParam(it,valStr){
+  const r=it.reg; if(!avail(r)) return;
+  if(it.Type==='enum'){
+    const i=parseInt(valStr,10);
+    if('bit' in r) return P.write({[r.e]:i?'TRUE':'FALSE'});
+    return P.write({[r.e]:String(i)});
+  }
+  const v=parseFloat(String(valStr).replace(',','.')); if(!isFinite(v)) return alert('Niepoprawna wartość');
+  const mn=parseFloat(it.ValueMin), mx=parseFloat(it.ValueMax);
+  if(isFinite(mn)&&v<mn||isFinite(mx)&&v>mx) return alert('Poza zakresem '+(it.ValueMin||'')+' … '+(it.ValueMax||''));
+  const d=delta(it); let raw=Math.round(d<1?v/d:v);
+  if(r.e2){ const u=raw>>>0; return P.write({[r.e]:'16#'+(u&0xFFFF).toString(16).toUpperCase(),[r.e2]:'16#'+(u>>>16).toString(16).toUpperCase()}); }
+  if('bit' in r) return P.write({[r.e]:raw?'TRUE':'FALSE'});
+  if(r.t==='INT') return P.write({[r.e]:String(raw)});
+  if(raw<0) raw+=65536;
+  P.write({[r.e]:'16#'+(raw&0xFFFF).toString(16).toUpperCase()});
+}
+function mechRow(it){
+  const m=it.mech, st=m.status, st2=m.status2;
+  const $st=h('span',{class:'hmi-pst'});
+  const upd=()=>{
+    if(m.StatusVisu==='False'||m.StatusVisu==='false'||!st){ $st.textContent=''; return; }
+    const a=rv(st), b=st2?rv(st2):null;
+    if(a==null){ $st.textContent=avail(st)?'—':''; return; }
+    if(typeof a!=='boolean'){ $st.textContent=String(a); return; }
+    if(st2&&b!=null){ $st.textContent=clean(a&&b?m.FullStatus:a?m.OnStatus:b?m.OffStatus:m.NoneStatus); }
+    else $st.textContent=clean(a?m.OnStatus:m.OffStatus);
+    $st.classList.toggle('on',a===true);
+  };
+  const btns=[];
+  const hold=m.Type==='MECH.IMMEDIATE';
+  const mk=(label,cmds,cls,confirmText)=>{
+    const b=h('button',{class:'hmi-btn '+cls,type:'button',disabled:!cmds,title:(cmds||[]).map(w=>w.join(' := ')).join(', ')},clean(label));
+    if(hold&&cls==='on'){ b.title+=' (przytrzymaj)';
+      b.addEventListener('pointerdown',()=>send(cmds)); ['pointerup','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{ if(b.dataset.down) send(m.clear); delete b.dataset.down; }));
+      b.addEventListener('pointerdown',()=>{ b.dataset.down='1'; });
+    } else b.addEventListener('click',()=>send(cmds,label,confirmText));
+    return b;
+  };
+  if(m.OnButtonVisu==='True'&&m.OnButton) btns.push(mk(m.OnButton,m.set,'on',m.Confirm==='True'?(m.ConfirmText||T(it)+'?'):null));
+  if(m.OffButtonVisu==='True'&&m.OffButton&&!(hold)) btns.push(mk(m.OffButton,m.clear,'off',null));
+  if(m.ResetButtonVisu==='True'&&m.ResetButton) btns.push(mk(m.ResetButton,m.reset,'rst',null));
+  rowUpd.push(upd);
+  const ok=avail(st)||m.set||m.clear;
+  return h('div',{class:'hmi-prow mech'+(ok?'':' na'),title:it.Id},h('span',{class:'hmi-lvl'},'L'+(it.Level||'0')),h('span',{class:'hmi-pn'},T(it)),$st,h('span',{class:'hmi-mb'},btns));
+}
+function paramRow(it){
+  if(it.mech) return mechRow(it);
+  const r=it.reg, ok=avail(r), ro=RO(it)||!ok;
+  const $v=h('span',{class:'hmi-pv'},'—');
+  let $in=null;
+  if(!ro){
+    if(it.Type==='enum'){
+      $in=h('select',{class:'hmi-in'},(it.Values||'').split(';').map((t,i)=>h('option',{value:String(i)},t)));
+      $in.addEventListener('change',()=>writeParam(it,$in.value));
+    }else{
+      const inp=h('input',{class:'hmi-in',type:'text',inputmode:'decimal',placeholder:it.ValueDef||'',title:'zakres '+(it.ValueMin||'?')+' … '+(it.ValueMax||'?')+(it.ValueDef?' · domyślnie '+it.ValueDef:'')});
+      const go=()=>{ if(inp.value.trim()!==''){ writeParam(it,inp.value.trim()); inp.value=''; } };
+      inp.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); if(e.key==='Escape') inp.value=''; });
+      $in=h('span',{class:'hmi-edit'},inp,h('button',{class:'hmi-btn',type:'button',onclick:go},'Zapisz'));
+    }
+  }
+  rowUpd.push(()=>{ const s=shown(it); $v.textContent=s==null?(ok?'—':''):s;
+    if($in&&$in.tagName==='SELECT'&&document.activeElement!==$in){ const v=rawOf(it); if(v!=null) $in.value=String(typeof v==='boolean'?(v?1:0):v); } });
+  return h('div',{class:'hmi-prow'+(ok?'':' na'),title:it.Id+(r&&r.reg?' · ['+r.node+'] '+r.reg:'')+(r&&r.e?' · '+r.e:(r?' · '+why(r):''))},
+    h('span',{class:'hmi-lvl'},'L'+(it.Level||'0')),h('span',{class:'hmi-pn'},T(it)),
+    h('span',{class:'hmi-pvw'},$v,h('small',null,' '+(it.Unit||''))),$in||h('span'));
+}
+function listSubs(n){
+  const s=new Set(); const add=r=>{ if(avail(r)){ s.add(base(r)); if(r.e2) s.add(r.e2); } };
+  (n.items||[]).forEach(it=>{ add(it.reg); if(it.mech){ add(it.mech.status); add(it.mech.status2); } });
+  return [...s];
+}
+function buildSettings(){
+  rowUpd=[]; const n=node();
+  const crumbs=path.map((p,i)=>h('button',{class:'hmi-crumb',type:'button',onclick:()=>{ path=path.slice(0,i+1); built=null; render(); }},i?T(p):'Menu'));
+  let body;
+  if(isList(n)) body=h('div',{class:'hmi-plist'},(n.items||[]).map(paramRow));
+  else body=h('div',{class:'hmi-mgrid'},(n.kids||[]).map(k=>h('button',{class:'hmi-mtile',type:'button',onclick:()=>{ path.push(k); built=null; render(); }},
+      h('b',null,T(k)),h('small',null,isList(k)?((k.items||[]).length+' pozycji'):((k.kids||[]).length+' grup')))));
+  $screen.replaceChildren(h('div',{class:'hmi-crumbs'},crumbs),body);
+  built=n;
+  P.setSubs('hmi',baseSubs.concat(isList(n)?listSubs(n):[]));
+}
+function renderSettings(){ if(built!==node()||!$screen.querySelector('.hmi-crumbs')) buildSettings(); rowUpd.forEach(f=>f()); }
+
 function render(){
   if(card.classList.contains('folded')) return;
   renderHeader();
-  if(tab==='alarms') renderAlarms(); else renderMain();
+  if(tab==='settings') renderSettings();
+  else { if(built){ built=null; P.setSubs('hmi',baseSubs); } if(tab==='alarms') renderAlarms(); else renderMain(); }
   renderFooter();
 }
 
-P.setSubs('hmi',subs().concat(['machine.state.emergencyDelayed','machine.state.active','machine.state.globalAlarm']));
+const baseSubs=subs().concat(['machine.state.emergencyDelayed','machine.state.active','machine.state.globalAlarm']);
+P.setSubs('hmi',baseSubs);
 P.onUpdate(render);
 card.querySelector('.hmi-fold').addEventListener('click',render);
 render();

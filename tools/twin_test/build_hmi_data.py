@@ -87,6 +87,8 @@ def resolve(ref, offs, mw):
     idx = reg - 400001 + offs[node]
     r["mw"] = idx
     var = mw.get(idx)
+    if var:
+        r["t"] = var[1]
     if not var:
         r["e"] = None
         r["why"] = "brak zmiennej AT %%MW%d" % idx
@@ -99,6 +101,9 @@ def resolve(ref, offs, mw):
         if kind.startswith("w32"):
             hi = mw.get(idx + 1)
             r["e2"] = hi[0] if hi else None
+        elif kind.startswith("f32"):
+            r["e"] = None
+            r["why"] = "f32 nieobsługiwane"
     return r
 
 
@@ -137,11 +142,51 @@ def main():
         it["clear"] = write_cmd(R(a.get("ClearReg")), a.get("ClearVal"))
         it["reset"] = write_cmd(R(a.get("ResetReg")), a.get("ResetVal"))
         it["setLong"] = write_cmd(R(a.get("SetRegLong")), a.get("SetValLong"))
-        it["regs"] = {k: a.get(k) for k in ("StatusReg", "SetReg", "ClearReg", "ResetReg") if a.get(k)}
         return it
 
     main_items = [item(a) for a in nodes(mech_text) if a.get("Type", "").startswith("MECH.")]
     packml = [item(a) for a in nodes(read(os.path.join(cfg, "mechsettings.xml"))) if a.get("Type") == "PACKML"]
+
+    # mechanical settings (mechsettings.xml): used by the menu items with Specials="MECH.IO"
+    mset = {}
+    for a in nodes(read(os.path.join(cfg, "mechsettings.xml"))):
+        if a.get("Type", "").startswith("MECH."):
+            it = item(a)
+            it["OnStatus"], it["NoneStatus"], it["FullStatus"] = a.get("OnStatus", ""), a.get("NoneStatus", ""), a.get("FullStatus", "")
+            it["status2"] = R(a.get("Status2Reg"))
+            mset[a.get("Id")] = it
+
+    # parameter menu (menu.xml): nested <node> (MENU.GRID / MENU.LIST) with <Item> parameters
+    menu_text = strip_comments(read(os.path.join(cfg, "menu.xml")))
+    root = {"Name": "Menu", "Id": "ROOT", "kids": [], "items": []}
+    stack = [root]
+    for m in re.finditer(r"<(/?)(node|Item)\b([^>]*?)(/?)>", menu_text, re.S):
+        close, tag, body, selfclose = m.group(1), m.group(2), m.group(3), m.group(4)
+        if tag == "node":
+            if close:
+                if len(stack) > 1:
+                    stack.pop()
+                continue
+            a = dict(re.findall(r'([A-Za-z_][\w.]*)\s*=\s*"([^"]*)"', body))
+            n = {k: a.get(k, "") for k in ("Name", "Id", "Type", "Level", "Active")}
+            n["kids"], n["items"] = [], []
+            # inactive menus are hidden on the real HMI too: keep them out of the replica
+            n["skip"] = stack[-1].get("skip") or a.get("Active", "true").lower() == "false"
+            if not n["skip"]:
+                stack[-1]["kids"].append(n)
+            if not selfclose:
+                stack.append(n)
+        elif not close:
+            a = dict(re.findall(r'([A-Za-z_][\w.]*)\s*=\s*"([^"]*)"', body))
+            if stack[-1].get("skip") or a.get("Active", "true").lower() == "false":
+                continue
+            it = {k: a.get(k, "") for k in ("Name", "Id", "Type", "Level", "Unit", "ValueMin", "ValueMax",
+                                           "ValueDef", "ValueDelta", "Values", "Specials")}
+            if a.get("Specials") == "MECH.IO" and a.get("Id") in mset:
+                it["mech"] = mset[a["Id"]]
+            elif a.get("Address") and a.get("Address") != "INTERNAL":
+                it["reg"] = R(a.get("Address"))
+            stack[-1]["items"].append(it)
 
     alarms = []
     for a in nodes(read(os.path.join(cfg, "alarms.xml"))):
@@ -154,11 +199,10 @@ def main():
                        "clearRaw": [R(a.get("ClearReg")) and R(a.get("ClearReg")).get("e"), a.get("ClearVal")]})
 
     # Polish names of the used Ids (UniTouch translations: EntityType Parameter / Catalog, AttributeType Name)
-    used = set(i["Id"] for i in main_items + packml)
     tr = {}
     for m in re.finditer(r'<item\s+Id="([^"]*)"\s+EntityType="[^"]*"\s+AttributeType="Name"\s+Lang="pl"\s+Value="([^"]*)"',
                          read(os.path.join(cfg, "translations.xml"))):
-        if m.group(1) in used and m.group(2):
+        if m.group(2):
             tr[m.group(1)] = m.group(2)
 
     writes = set()
@@ -170,17 +214,69 @@ def main():
         for w in al["clear"] or []:
             writes.add(w[0].split(".")[0])
 
-    data = {"main": main_items, "grid": grid, "packml": packml, "alarms": alarms, "tr": tr,
+    def walk(n):
+        for it in n["items"]:
+            mech = it.get("mech")
+            if mech:
+                for k in ("set", "clear", "reset", "setLong"):
+                    for w in mech[k] or []:
+                        writes.add(w[0].split(".")[0])
+            reg = it.get("reg")
+            if reg and reg.get("e") and it.get("Specials") not in ("COUNTER", "STATUS", "INFO"):
+                writes.add(reg["e"].split(".")[0])
+                if reg.get("e2"):
+                    writes.add(reg["e2"])
+        for k in n["kids"]:
+            walk(k)
+    walk(root)
+
+    used = set()
+
+    def ids(n):
+        used.add(n.get("Id"))
+        for it in n.get("items", []):
+            used.add(it.get("Id"))
+        for k in n.get("kids", []):
+            ids(k)
+    ids(root)
+    used.update(i["Id"] for i in main_items + packml)
+    tr = {k: v for k, v in tr.items() if k in used}
+
+    def prune(o):
+        if isinstance(o, dict):
+            return {k: prune(v) for k, v in o.items()
+                    if (v not in ("", None, [], {}) or k in ("kids", "items")) and k not in ("skip", "k", "mw")}
+        if isinstance(o, list):
+            return [prune(v) for v in o]
+        return o
+
+    data = {"main": main_items, "grid": grid, "packml": packml, "alarms": alarms, "tr": tr, "menu": root,
             "info": {"source": os.path.basename(os.path.dirname(os.path.abspath(cfg))), "offsets": offs,
                      "mwVars": len(mw), "writeVars": sorted(writes)}}
+    data = prune(data)
     js = "/* generated by tools/twin_test/build_hmi_data.py - do not edit */\nwindow.HMI_DATA=" + \
         json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n"   # safe inside <script>
     with io.open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(js)
+    # variables the bridge may write for the HMI (read by me_bridge_bg.py)
+    with io.open(os.path.join(os.path.dirname(OUT), "hmi_write_vars.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("# generated by build_hmi_data.py: PLC variables the HMI replica may write\n")
+        f.write("\n".join(sorted(writes)) + "\n")
     res = lambda lst: sum(1 for i in lst if i["status"] and i["status"].get("e"))
     print("hmi_data.js: %d bytes; main %d (status resolved %d), packml %d (%d), alarms %d (%d), pl names %d"
           % (len(js), len(main_items), res(main_items), len(packml), res(packml), len(alarms), res(alarms), len(tr)))
-    print("write variables:", ", ".join(sorted(writes)))
+    cnt = {"items": 0, "resolved": 0, "mech": 0}
+
+    def count(n):
+        for it in n["items"]:
+            cnt["items"] += 1
+            cnt["resolved"] += 1 if (it.get("reg") or {}).get("e") else 0
+            cnt["mech"] += 1 if it.get("mech") else 0
+        for k in n["kids"]:
+            count(k)
+    count(root)
+    print("menu: %(items)d items, %(resolved)d registers resolved, %(mech)d mechanical buttons" % cnt)
+    print("write variables: %d (hmi_write_vars.txt)" % len(writes))
 
 
 if __name__ == "__main__":
