@@ -99,6 +99,8 @@ def bridge_listener():
             state["packets"] += 1
             state["last_time"] = time.time()
             if "error" in msg:
+                if msg["error"] != state["error"]:
+                    print("bridge: " + msg["error"], flush=True)
                 state["error"] = msg["error"]
             else:
                 state["last"] = msg
