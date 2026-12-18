@@ -593,7 +593,11 @@ const MODELS={
     // closed (FIL-07), early centring open and carrier release (FIL-08); see runFil()
     fil:true,defaults:{zSafe:145,zDT:300,zRC:145},
     beamBottom:289,colX0:-809,pitch:160,ncol:16,stz:-1508,rowOff:80,beamZ:{A:-2333,B:-783},
-    frameY:-1215,frame:{od:'dolnej powierzchni profilu ramy',nad:'dolną powierzchnią profilu ramy'},tipAtZero:1170,centr:{yMin:-320,zMin:-2200,zMax:-1250,topY:-65,colYMin:-615,colZMax:-2075,skip:[591]},slide:{max:812,travel:130},
+    frameY:-1215,frame:{od:'dolnej powierzchni profilu ramy',nad:'dolną powierzchnią profilu ramy'},tipAtZero:1170,centr:{yMin:-320,zMin:-2200,zMax:-1250,topY:-65,colYMin:-615,colZMax:-2075,skip:[591],
+      // two strip pairs (one per bottle row, movable sets 5 and 6): the strips of a pair close onto the necks from both sides
+      pairZ:{5:-1432,6:-1592}},
+    // drip trays (CAD = out, apart): plates, side and end walls; with Tray off they slide together to the middle (trayZ)
+    tray:{bases:[494,872,786,126,595,962,1257,212,1258,596,785,1157,210,873,966],z:-1542,stroke:81},slide:{max:812,travel:130},
     hyd:{lHose:1.8,dFm:10,lFm:0.6,kFm:3,lMan:2.5},  // Manichem U1 hoses (~1.8 m), Dosimass 8BE15 Coriolis DN15, DN65 manifold rails
     cam:[450,-50,-1500],dist:4200,track:[500,8800],vis:[-3900,4900]},
   // CL100 (During): one beam 2 × 8 nozzles, nozzles and centrownik are in the CAD file; model Y = 0 is the floor.
@@ -2049,7 +2053,7 @@ function onParams(){
 
 /* ---------- three.js scene ---------- */
 const cv=$('cv'), vp=$('vp');
-let renderer,scene,camera,layerGroups=[],gA,gAy,gB,gBy,gC1,gC2,gCy,bottleBody,bottleLiq,carriers,trackBar,streamMesh,nozzleMeshes=[],tintables=[],hlOn=true,flowMats=[];
+let renderer,scene,camera,layerGroups=[],gA,gAy,gB,gBy,gC1,gC2,gC1b,gC2b,gTa,gTb,gCy,bottleBody,bottleLiq,carriers,trackBar,streamMesh,nozzleMeshes=[],tintables=[],hlOn=true,flowMats=[];
 let T_clock=0, playing=true, speed=1;
 let orbit={az:Math.PI-.75,el:.38,dist:MD.dist,tgt:new THREE.Vector3(...MD.cam)};
 const NB=6, NBOT=NB*NCOL*2;
@@ -2102,13 +2106,19 @@ async function loadModel(){
     if(y0>CENTR_SEL.yMin) return true;
     // columns of the centring device (CL200): parts down to colYMin on the carriage side of the PSE drives (z <= colZMax)
     return CENTR_SEL.colYMin!=null && y0>CENTR_SEL.colYMin && z1<=CENTR_SEL.colZMax && !(CENTR_SEL.skip||[]).includes(r[0]); };
-  META.inst.forEach(r=>{const k=r[0]+'_'+(r[2]?('m'+r[2]):('l'+r[1]))+(r[2]===0&&inCentr(r)?'_c':''); (map[k]=map[k]||[]).push(r);});
+  const zMid=r=>{ const b=META.bases[r[0]]; return r[11]*(b.mn[0]+b.sc[0]/2)+r[12]*(b.mn[1]+b.sc[1]/2)+r[13]*(b.mn[2]+b.sc[2]/2)+r[14]; };
+  const PZ=CENTR_SEL.pairZ, TR=MD.tray;
+  // side of a part: strips of a pair ('_b' = the strip on the -Z side of its row), drip trays ('_ta' +Z side, '_tb' -Z side)
+  const side=r=>{ if(PZ&&PZ[r[2]]!=null) return zMid(r)<PZ[r[2]]?'_b':'';
+    if(TR&&r[2]===0&&TR.bases.includes(r[0])) return zMid(r)>TR.z?'_ta':'_tb'; return ''; };
+  META.inst.forEach(r=>{const k=r[0]+'_'+(r[2]?('m'+r[2]):('l'+r[1]))+(r[2]===0&&inCentr(r)?'_c':'')+side(r); (map[k]=map[k]||[]).push(r);});
   const M4=new THREE.Matrix4();
   for(const k in map){
     const rows=map[k], r0=rows[0], base=META.bases[r0[0]], m=r0[2];
-    const parent=m===1?gA:m===2?gAy:m===3?gB:m===4?gBy:m===5?gC1:m===6?gC2:k.endsWith('_c')?gCy:layerGroups[r0[1]];
+    const parent=m===1?gA:m===2?gAy:m===3?gB:m===4?gBy:m===5?(k.endsWith('_b')?gC1b:gC1):m===6?(k.endsWith('_b')?gC2b:gC2):
+      k.endsWith('_ta')?gTa:k.endsWith('_tb')?gTb:k.endsWith('_c')?gCy:layerGroups[r0[1]];
     // tanks/piping (layer 3) and the cleaning manifold (layer 6 without the centrownik) get own materials so they can glow
-    const fk=m===0&&!k.endsWith('_c')?(r0[1]===3?'tank':r0[1]===6?'col':null):null;
+    const fk=m===0&&!/_c(_t[ab])?$/.test(k)&&!/_t[ab]$/.test(k)?(r0[1]===3?'tank':r0[1]===6?'col':null):null;
     let mat=matFor(base.c,m); if(fk){ mat=mat.clone(); mat.userData={flow:fk}; flowMats.push(mat); }
     const im=new THREE.InstancedMesh(geos[r0[0]],mat,rows.length);
     rows.forEach((r,i)=>{M4.set(r[3],r[4],r[5],r[6],r[7],r[8],r[9],r[10],r[11],r[12],r[13],r[14],0,0,0,1); im.setMatrixAt(i,M4);});
@@ -2129,7 +2139,8 @@ function buildScene(){
   for(let i=0;i<7;i++){const g=new THREE.Group(); scene.add(g); layerGroups.push(g);}
   gA=new THREE.Group(); gB=new THREE.Group(); scene.add(gA,gB);
   gAy=new THREE.Group(); gBy=new THREE.Group(); gA.add(gAy); gB.add(gBy);
-  gC1=new THREE.Group(); gC2=new THREE.Group(); gCy=new THREE.Group(); gCy.add(gC1,gC2); layerGroups[6].add(gCy);
+  gC1=new THREE.Group(); gC2=new THREE.Group(); gC1b=new THREE.Group(); gC2b=new THREE.Group(); gTa=new THREE.Group(); gTb=new THREE.Group();
+  gCy=new THREE.Group(); gCy.add(gC1,gC2,gC1b,gC2b,gTa,gTb); layerGroups[6].add(gCy);
   const steel=new THREE.MeshStandardMaterial({color:0xc9d1d8,metalness:.6,roughness:.35});
   if(!MD.cadNozzles) [['A',gAy],['B',gBy]].forEach(([h,grp])=>{  // schematic nozzles only where the CAD file has none
     const im=new THREE.InstancedMesh(new THREE.CylinderGeometry(7,5,1,14),steel,NCOL*2); im.frustumCulled=false; grp.add(im); nozzleMeshes.push({im,h});
@@ -2243,6 +2254,15 @@ window.addEventListener('keydown',e=>{
 $('scrub').addEventListener('keydown',()=>{ setPlay(false); });
 $('speed').addEventListener('change',e=>{speed=+e.target.value;});
 
+/* centring strips and drip trays. open: 1 = centring output off, the strips of each pair apart; 0 = on, closed on the
+   necks (CAD). With pairZ (CL200) the two strips of a pair move in opposite directions; otherwise set 5 / set 6 move apart.
+   tray: 1 = Tray out (CAD, apart, room for the nozzles), 0 = in (both trays slide to the middle). */
+function setCentrTray(open,tray){
+  const off=open*P.cStroke;
+  if(CENTR_SEL.pairZ){ gC1.position.z=off; gC1b.position.z=-off; gC2.position.z=off; gC2b.position.z=-off; }
+  else { gC1.position.z=off; gC2.position.z=-off; }
+  if(MD.tray){ const d=(1-tray)*MD.tray.stroke; gTa.position.z=-d; gTb.position.z=d; }
+}
 /* ---------- per-frame update ---------- */
 function update(t){
   const T=TM.T, n=Math.floor(t/T), tau=t-n*T;
@@ -2252,7 +2272,8 @@ function update(t){
   gA.position.z=act==='A'?DZ.A:0; gB.position.z=act==='B'?DZ.B:0;
   const dyAct=TM.dyHome+(pf.h-P.wait);
   gAy.position.y=act==='A'?dyAct:TM.dyHome; gBy.position.y=act==='B'?dyAct:TM.dyHome;
-  const off=pf.open*P.cStroke; gC1.position.z=off; gC2.position.z=-off;
+  // simulation: the tray is out while the centring device is closed (nozzles go down), in when it opens
+  setCentrTray(pf.open,1-pf.open);
   gCy.position.y=P.neckY-CENTR_SEL.topY;  // top edge of the centring strips at the neck top
   const by=baseY(), tipZ=P.bottleH+pf.h, lvl=bottleLiq.geometry.attributes.aLvl, Lfull=TM.sub.Lfin, lv=[]; let bi=0;
   for(let i=0;i<NNOZ;i++) lv.push(levelFor(nozMass(i,tau)/P.rho,tipZ));
@@ -2300,7 +2321,7 @@ function hud(st){
 /* ---------- live 3D: machine state from the PLC (Machine Expert simulation, read through the twin relay) ---------- */
 const LV_HEAD=()=>BEAMZ.B!=null?'B':'A';   // FL1 = beam B of the CL200 model (beam A = FL2); CL100 has one beam
 const LV={bz:[],bp:[],bc:[],on:false,z:null,open:1,noz:new Array(NNOZ).fill(false),fill:new Array(NNOZ).fill(0),n:0,
-  moving:false,mvT:0,sConv:1,lastDone:false,state:'',seen:false};
+  moving:false,mvT:0,sConv:1,lastDone:false,state:'',seen:false,tray:1,tTgt:null};
 const LV_DONE=[0,1,2].map(i=>'machine.filler_data_station.StationOut.Done['+i+']');
 const LV_START=[0,1,2].map(i=>'machine.filler_data_station.StationIn.Start['+i+']');
 const LV_SUBS=['rActPosNozzle','twin_lrPosP1','wMB_ServoPush_PosWait','wMB_ServoPush_PosFilling',
@@ -2342,6 +2363,8 @@ function lvSample(){
   // centring device: command (twin model, bit 14 = close) moves it, the end sensors confirm
   const cmd=lvNum('twin_dwCmd'); LV.oS=lvBool('machine.io.in.CentrOpenSensor'); LV.cS=lvBool('machine.io.in.CentrCloseSensor');
   LV.cTgt=cmd!=null?((cmd>>>14)&1?0:1):LV.oS?1:LV.cS?0:null;
+  // drip tray: output Tray (twin model bit 15) = out
+  LV.tTgt=cmd!=null?((cmd>>>15)&1):null;
   // centring height: PSE drives (0.1 mm, 0 = bottom); at the recipe position the strips are at the neck top
   const ca=lvNum('wMB_ActPosFillerCentr_PSE'), cs=lvNum('wMB_FillerCentrPosition');
   if(ca!=null) lvPush(LV.bc,ca); LV.cSet=cs!=null&&cs>0?cs:null;
@@ -2377,7 +2400,8 @@ function updateLive(dt){
   gA.position.z=act==='A'?zH:0; gB.position.z=act==='B'?zH:0;
   const dyAct=TM.dyHome+(h-P.wait);
   gAy.position.y=act==='A'?dyAct:TM.dyHome; gBy.position.y=act==='B'?dyAct:TM.dyHome;
-  const off=LV.open*P.cStroke; gC1.position.z=off; gC2.position.z=-off;
+  if(LV.tTgt!=null){ const k=dt/0.6; LV.tray+=Math.max(-k,Math.min(k,LV.tTgt-LV.tray)); }
+  setCentrTray(LV.open,LV.tray);
   const cs=lvAt(LV.bc,tShow); LV.cAct=cs;
   gCy.position.y=P.neckY-CENTR_SEL.topY+(cs!=null&&LV.cSet!=null?(cs-LV.cSet)/10:0);
   const by=baseY(), tipZ=P.bottleH+h, lvl=bottleLiq.geometry.attributes.aLvl, Lfull=TM.sub.Lfin, lv=[]; let bi=0;
