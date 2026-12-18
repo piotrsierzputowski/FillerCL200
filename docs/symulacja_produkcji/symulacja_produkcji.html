@@ -596,7 +596,7 @@ const MODELS={
     frameY:-1215,frame:{od:'dolnej powierzchni profilu ramy',nad:'dolną powierzchnią profilu ramy'},tipAtZero:1170,centr:{yMin:-320,zMin:-2200,zMax:-1250,topY:-65,colYMin:-615,colZMax:-2075,skip:[591],
       // two strip pairs (one per bottle row, movable sets 5 and 6): the strips of a pair close onto the necks from both sides
       pairZ:{5:-1432,6:-1592}},
-    // drip trays (CAD = out, apart): plates, side and end walls; with Tray off they slide together to the middle (trayZ)
+    // drip trays (CAD = apart, Tray off: room for the nozzles): plates, side and end walls; with Tray on (out) they slide together to the middle (z)
     tray:{bases:[494,872,786,126,595,962,1257,212,1258,596,785,1157,210,873,966],z:-1542,stroke:81},slide:{max:812,travel:130},
     hyd:{lHose:1.8,dFm:10,lFm:0.6,kFm:3,lMan:2.5},  // Manichem U1 hoses (~1.8 m), Dosimass 8BE15 Coriolis DN15, DN65 manifold rails
     cam:[450,-50,-1500],dist:4200,track:[500,8800],vis:[-3900,4900]},
@@ -2256,12 +2256,12 @@ $('speed').addEventListener('change',e=>{speed=+e.target.value;});
 
 /* centring strips and drip trays. open: 1 = centring output off, the strips of each pair apart; 0 = on, closed on the
    necks (CAD). With pairZ (CL200) the two strips of a pair move in opposite directions; otherwise set 5 / set 6 move apart.
-   tray: 1 = Tray out (CAD, apart, room for the nozzles), 0 = in (both trays slide to the middle). */
+   tray: 1 = Tray out (both trays slid together to the middle, under the nozzles), 0 = Tray off (CAD, apart, room for the nozzles). */
 function setCentrTray(open,tray){
   const off=open*P.cStroke;
   if(CENTR_SEL.pairZ){ gC1.position.z=off; gC1b.position.z=-off; gC2.position.z=off; gC2b.position.z=-off; }
   else { gC1.position.z=off; gC2.position.z=-off; }
-  if(MD.tray){ const d=(1-tray)*MD.tray.stroke; gTa.position.z=-d; gTb.position.z=d; }
+  if(MD.tray){ const d=tray*MD.tray.stroke; gTa.position.z=-d; gTb.position.z=d; }
 }
 /* ---------- per-frame update ---------- */
 function update(t){
@@ -2272,8 +2272,8 @@ function update(t){
   gA.position.z=act==='A'?DZ.A:0; gB.position.z=act==='B'?DZ.B:0;
   const dyAct=TM.dyHome+(pf.h-P.wait);
   gAy.position.y=act==='A'?dyAct:TM.dyHome; gBy.position.y=act==='B'?dyAct:TM.dyHome;
-  // simulation: the tray is out while the centring device is closed (nozzles go down), in when it opens
-  setCentrTray(pf.open,1-pf.open);
+  // simulation: the trays are apart while the centring device is closed (nozzles go down), together under the nozzles when it opens
+  setCentrTray(pf.open,pf.open);
   gCy.position.y=P.neckY-CENTR_SEL.topY;  // top edge of the centring strips at the neck top
   const by=baseY(), tipZ=P.bottleH+pf.h, lvl=bottleLiq.geometry.attributes.aLvl, Lfull=TM.sub.Lfin, lv=[]; let bi=0;
   for(let i=0;i<NNOZ;i++) lv.push(levelFor(nozMass(i,tau)/P.rho,tipZ));
@@ -2321,7 +2321,7 @@ function hud(st){
 /* ---------- live 3D: machine state from the PLC (Machine Expert simulation, read through the twin relay) ---------- */
 const LV_HEAD=()=>BEAMZ.B!=null?'B':'A';   // FL1 = beam B of the CL200 model (beam A = FL2); CL100 has one beam
 const LV={bz:[],bp:[],bc:[],on:false,z:null,open:1,noz:new Array(NNOZ).fill(false),fill:new Array(NNOZ).fill(0),n:0,
-  moving:false,mvT:0,sConv:1,lastDone:false,state:'',seen:false,tray:1,tTgt:null};
+  moving:false,mvT:0,sConv:1,lastDone:false,state:'',seen:false,tray:0,tTgt:null};
 const LV_DONE=[0,1,2].map(i=>'machine.filler_data_station.StationOut.Done['+i+']');
 const LV_START=[0,1,2].map(i=>'machine.filler_data_station.StationIn.Start['+i+']');
 const LV_SUBS=['rActPosNozzle','twin_lrPosP1','wMB_ServoPush_PosWait','wMB_ServoPush_PosFilling',
