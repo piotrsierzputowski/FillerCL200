@@ -23,7 +23,6 @@ END_VAR
 VAR_OUTPUT
 	Done	: BOOL;
 	Busy	: BOOL;
-	Active	: BOOL;
 	CommandAborted	: BOOL;
 	Error	: BOOL;
 	ErrorId	: PLCO.ET_Result;
@@ -41,7 +40,6 @@ IF i = 0 THEN
 	fb(Axis:= Axis, Execute:= Execute, Position:= Position);
 	Done:= fb.Done;
 	Busy:= fb.Busy;
-	Active:= fb.Active;
 	CommandAborted:= fb.CommandAborted;
 	Error:= fb.Error;
 	ErrorId:= fb.ErrorId;
@@ -61,6 +59,5 @@ ELSE
 	ELSIF CommandAborted OR Error THEN
 		twin_aAx[i].iHomeStep:= 0;
 	END_IF
-	Active:= Busy;
 	ErrorId:= fb.ErrorId;
 END_IF
