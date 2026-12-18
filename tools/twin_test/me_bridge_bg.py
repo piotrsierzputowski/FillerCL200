@@ -146,17 +146,24 @@ def close_socket(sock):
 def open_socket():
     """UDP socket on BRIDGE_ADDR. A socket left open by an earlier bridge run that did not stop cleanly
     (e.g. a script error, or the bridge object lost) keeps the port: it is closed here and the bind retried."""
-    for attempt in (1, 2):
+    for attempt in range(1, 9):
         sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         try:
             sock.bind(BRIDGE_ADDR)
         except socket.error as ex:
             sock.close()
             old = System.AppDomain.CurrentDomain.GetData(SOCK_KEY)
-            if attempt == 1 and old is not None:
+            if old is not None:
                 log("UDP port %d still held by an earlier bridge run - closing it" % BRIDGE_ADDR[1])
                 close_socket(old)
-                time.sleep(0.2)
+            if attempt < 8:
+                # a socket closed by the previous run is sometimes released by Windows / .NET only after a while
+                # (seen: port busy for ~1 min after a clean stop): collect garbage and wait before giving up
+                if attempt == 1:
+                    log("UDP port %d busy - waiting for it to be released" % BRIDGE_ADDR[1])
+                System.GC.Collect()
+                System.GC.WaitForPendingFinalizers()
+                time.sleep(0.5)
                 continue
             raise Exception("UDP port %d is in use (%s). Another bridge is still running: run the script "
                             "once more to stop it, or check that no other program uses the port." % (BRIDGE_ADDR[1], ex))
