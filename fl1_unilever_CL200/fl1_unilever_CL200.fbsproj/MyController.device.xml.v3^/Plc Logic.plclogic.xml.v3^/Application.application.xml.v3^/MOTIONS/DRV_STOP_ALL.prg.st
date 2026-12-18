@@ -65,7 +65,7 @@ END_IF
 
 (* ############################################################ *)
 300: // N1 at standstill go 500, else go 400 to reset drives
-IF  (N1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.Standstill) THEN
+IF  (TW_AxState(N1_Axis.Axis) = DAL.MOIN.ET_AxisState.Standstill) THEN
 	distep_DRV_Stop:= 500;
 ELSE
 	distep_DRV_Stop:= 400;

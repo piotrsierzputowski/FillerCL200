@@ -86,7 +86,6 @@ MC_Home_P1(
 	ErrorID=> );
 
 
-twin_fbHomeP1(Execute:= twin_xHomeP1 AND twin_xSimAxes, Axis:= P1_Axis.Axis, lrStartPos:= twin_lrHomeStartP1, lrHomePos:= 0, lrVelocity:= twin_lrHomeVelP1);
 MC_SetPos_P1(
 	Axis:= P1_Axis.Axis, 
 	Execute:= , 
@@ -111,8 +110,8 @@ MC_MoveRel_P1(
 	Error=> , 
 	ErrorID=> );		
 
-wActual_Pos_P1:= LREAL_TO_WORD (P1_Axis.Axis.lrPosition);
-wAct_Pos_Push:=  LREAL_TO_WORD (P1_Axis.Axis.lrPosition);
+wActual_Pos_P1:= LREAL_TO_WORD (TW_AxPos(P1_Axis.Axis));
+wAct_Pos_Push:=  LREAL_TO_WORD (TW_AxPos(P1_Axis.Axis));
 
 
 (* ############################################################################################################################### *)

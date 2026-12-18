@@ -21,8 +21,8 @@ const SAF_OK={fillerRDY:'TRUE',multicarrierRDY:'TRUE',bottleSorterRDY:'TRUE',cap
 const VALUES=[
   ['fillerMachine.fillerModule.drive.distep','Krok napełniacza (FB_FILLER)'],
   ['MOTIONS_DOSING.distep_WorkDosing','Krok dozowania'],
-  ['N1_Axis.Axis.lrPosition','Oś belki N1 – pozycja'],
-  ['N1_Axis.Axis.etAxisState','Oś belki N1 – stan'],
+  ['rActPosNozzle','Oś belki N1 – pozycja'],
+  ['twin_aAx[1].etState','Oś belki N1 – stan (model twin)'],
   ['machine.io.in.PowerOn','Wejście PowerOn'],
   ['machine.io.in.Estop_OK','Wejście Estop_OK'],
   ['machine.io.in.Guard_OK','Wejście Guard_OK'],
@@ -50,9 +50,10 @@ const ELM=[['Zawór A','otwarty','zamknięty'],['Zawór D','otwarty','zamknięty
 const SIMV=['twin_xSimInputs','twin_dwCmd','twin_dwFbActive','twin_dwFbIdle','twin_dwNoFbActive','twin_dwNoFbIdle','twin_xKeyReset','twin_xKeyUnlock'];
 const AXES=[['N1','N1_Axis','oś pionowa dysz','mm'],['P1','P1_Axis','napęd poziomy','mm'],['R1','Rotator1_Axis','rotator 1','°/10'],
   ['R2','Rotator2_Axis','rotator 2','°/10'],['R3','Rotator3_Axis','rotator 3','°/10'],['R4','Rotator4_Axis','rotator 4','°/10']];
-const AXV=['twin_xSimAxes','g_xSercos3SimulatedMode','SercosMaster.SercosPhaseChanger.ActualState','MOTIONS_INIT.distep_DRV_Init','twin_fbHomeN1.iStep','twin_fbHomeP1.iStep','MAN_INIT.distep_Work_MAN_INIT',
+const AXM=i=>'twin_aAx['+(i+1)+']';
+const AXV=['twin_xSimAxes','MOTIONS_INIT.distep_DRV_Init','MAN_INIT.distep_Work_MAN_INIT',
   'machine.state.nozzleSafetyPos','machine.state.axisYhomed','machine.state.axisPhomed','machine.state.initializationRunning']
-  .concat(...AXES.map(a=>[a[1]+'.Axis.etAxisState',a[1]+'.Axis.lrPosition',a[1]+'.WorkingMode.CurrentState']));
+  .concat(...AXES.map((a,i)=>[AXM(i)+'.etState',AXM(i)+'.lrPos',AXM(i)+'.lrVel',AXM(i)+'.iHomeStep']));
 const TWIN_SUBS=['twin_xAlarmMask'].concat(ALW.map(a=>a[2]),ALW.map(a=>a[3]),SIMV,AXV);
 
 let subs=[].concat(
@@ -116,17 +117,16 @@ const $ax=h('div',{class:'plc-sim'});
 const HOME_STEP={0:'—',10:'ustawienie pozycji startowej',20:'przejazd do czujnika zera',30:'zakończony',99:'błąd'};
 function renderAxes(){
   if(missing.has('twin_xSimAxes')){ $axHead.textContent='Brak twin_xSimAxes w PLC: skompiluj i wgraj FL1 z gałęzi twin-simulation.'; $ax.replaceChildren(); return; }
-  const on=isT(val('twin_xSimAxes')), sm=isT(val('g_xSercos3SimulatedMode'));
-  $axHead.textContent=(on?'Osie symulowane: TAK':'Osie symulowane: NIE (napędy Sercos)')+' · Sercos '+String(val('SercosMaster.SercosPhaseChanger.ActualState')??'—').replace('ET_SercosState.','')+
+  const on=isT(val('twin_xSimAxes'));
+  $axHead.textContent=(on?'Osie symulowane: TAK (model w PLC)':'Osie symulowane: NIE (napędy Sercos)')+
     ' · krok MOTIONS_INIT '+(val('MOTIONS_INIT.distep_DRV_Init')??'—')+
     ' · krok MAN_INIT '+(val('MAN_INIT.distep_Work_MAN_INIT')??'—')+' · N1 zbazowana '+(isT(val('machine.state.axisYhomed'))?'tak':'nie')+
     ' · P1 zbazowana '+(isT(val('machine.state.axisPhomed'))?'tak':'nie')+' · czujnik bezp. dysz '+(isT(val('machine.state.nozzleSafetyPos'))?'tak':'nie');
-  const hs=k=>{ const v=num(val('twin_fbHome'+k+'.iStep')); return isNaN(v)?'—':(HOME_STEP[v]||String(v)); };
-  $ax.replaceChildren(h('div',{class:'plc-simrow plc-simhd'},h('span',null,'Oś · tryb'),h('span',null,'Stan (DAL)'),h('span',null,'Pozycja'),h('span',null,'Homing (twin)')),
-    ...AXES.map(([k,ax,lbl,u])=>{ const p=num(val(ax+'.Axis.lrPosition'));
-      const wm=val(ax+'.WorkingMode.CurrentState'), wmt=wm==null?'':/sim|^0$/i.test(String(wm))?' · symulowana':' · '+String(wm);
-      return h('div',{class:'plc-simrow'},h('span',null,k+' · '+lbl+wmt),h('span',{class:'mono'},String(val(ax+'.Axis.etAxisState')??'—')),
-        h('span',{class:'mono'},isNaN(p)?'—':p.toFixed(1)+' '+u),h('span',null,k==='N1'||k==='P1'?hs(k):'')); }));
+  const hs=i=>{ const v=num(val(AXM(i)+'.iHomeStep')); return isNaN(v)?'—':(HOME_STEP[v]||String(v)); };
+  $ax.replaceChildren(h('div',{class:'plc-simrow plc-simhd'},h('span',null,'Oś'),h('span',null,'Stan (model)'),h('span',null,'Pozycja · prędkość'),h('span',null,'Homing')),
+    ...AXES.map(([k,ax,lbl,u],i)=>{ const p=num(val(AXM(i)+'.lrPos')), v=num(val(AXM(i)+'.lrVel'));
+      return h('div',{class:'plc-simrow'},h('span',null,k+' · '+lbl),h('span',{class:'mono'},String(val(AXM(i)+'.etState')??'—').replace(/^.*\./,'')),
+        h('span',{class:'mono'},isNaN(p)?'—':p.toFixed(1)+' '+u+(isNaN(v)||v===0?'':' · '+v.toFixed(0)+'/s')),h('span',null,i<2?hs(i):'')); }));
 }
 function renderSim(){
   if(!twinOk()){ $simHead.textContent='Brak GVL_Twin w PLC: skompiluj i wgraj FL1 z gałęzi twin-simulation.'; $sim.replaceChildren(); return; }
@@ -175,7 +175,7 @@ $body.append(
       $sim,
       h('h3',null,'Osie (serwa Sercos, Lexium 32S)'),$axHead,
       h('div',{class:'plc-btns'},
-        h('button',{class:'btn primary',type:'button',title:'Bez rozruchu Sercos, homing N1/P1 przejazdem do czujnika zera (FB_TwinHome), czujnik bezpiecznej pozycji dysz z pozycji N1. W symulatorze ME osie są już w trybie Simulated (WorkingMode.CurrentState).',onclick:()=>write({twin_xSimAxes:'TRUE'})},'Osie symulowane'),
+        h('button',{class:'btn primary',type:'button',title:'Symulator M262 nie podnosi Sercos: bloki TW_MC_* liczą ruch osi N1, P1 i R1..R4 w modelu w PLC (worker_twinAxes), homing to przejazd do czujnika zera, czujnik bezpiecznej pozycji dysz z pozycji N1.',onclick:()=>write({twin_xSimAxes:'TRUE'})},'Osie symulowane'),
         h('button',{class:'btn',type:'button',onclick:()=>write({twin_xSimAxes:'FALSE'})},'Napędy Sercos')),
       $ax,
       h('h3',null,'Alarmy w symulacji (maska, tylko gałąź twin-simulation)'),$almHead,

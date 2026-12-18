@@ -47,11 +47,11 @@ VAR
 	dcc							: REAL;
 	xMoveDown					: BOOL;
 	
-	MC_MoveABS_MP				: PLCO.MC_MoveAbsolute;
+	MC_MoveABS_MP				: TW_MC_MoveAbsolute;
 	jrk							: REAL;		// FIL-10: jerk of the current direction
-	MC_MoveREL_MP				: PLCO.MC_MoveRelative;
-	MC_Stop_MP					: PLCO.MC_Stop;
-	MC_Reset_MP					: PLCO.MC_Reset;
+	MC_MoveREL_MP				: TW_MC_MoveRelative;
+	MC_Stop_MP					: TW_MC_Stop;
+	MC_Reset_MP					: TW_MC_Reset;
 	
 	xMCStop						: BOOL;
 	TON_Stop_MP					: TON;
@@ -77,7 +77,7 @@ END_IF
 state.error:= state.errAxis OR state.errSafetyDown OR state.errSafetyUp OR state.errStop OR state.errMaxTorque;
 
 (* ###################################################################################################################### *)
-IF (param.target > Axis.lrPosition) THEN
+IF (param.target > TW_AxPos(Axis)) THEN
 	acc:= param.accDown;
 	dcc:= param.dccDown;
 	jrk:= SEL(param.jerkDown > 0, param.jerk, param.jerkDown);
@@ -106,7 +106,7 @@ IF enable THEN
 	TON_Reset_MP(IN:= xMCReset, PT:= T#200MS, Q=> , ET=> );
 	IF TON_Reset_MP.Q THEN		xMCReset:= FALSE;	END_IF
 	
-	state.actPos:= LREAL_TO_REAL (Axis.lrPosition);
+	state.actPos:= LREAL_TO_REAL (TW_AxPos(Axis));
 END_IF
 
 (* ###################################################################################################################### *)
@@ -178,10 +178,10 @@ END_IF
 20: // Axis standstill -> 200; error stop -> 50; else go to 30 (stop)
 distep_FB_MovePos:= 200;
 
-IF Axis.etAxisState = DAL.MOIN.ET_AxisState.Standstill THEN
+IF TW_AxState(Axis) = DAL.MOIN.ET_AxisState.Standstill THEN
 	distep_FB_MovePos:= 200;
 ELSE
-	IF Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop THEN
+	IF TW_AxState(Axis) = DAL.MOIN.ET_AxisState.ErrorStop THEN
 		distep_FB_MovePos:= 50;
 	ELSE
 		distep_FB_MovePos:= 30;
@@ -204,7 +204,7 @@ END_IF
 50: // Axis standstill -> 200, else issue MC_Reset and go to 60
 distep_FB_MovePos:= 200;
 
-IF Axis.etAxisState = DAL.MOIN.ET_AxisState.Standstill THEN
+IF TW_AxState(Axis) = DAL.MOIN.ET_AxisState.Standstill THEN
 	distep_FB_MovePos:= 200;
 ELSE
 	xMCReset:= TRUE;
@@ -231,7 +231,7 @@ END_IF
 80: // Axis standstill -> 200, else axis error -> 300
 distep_FB_MovePos:= 200;
 
-IF Axis.etAxisState = DAL.MOIN.ET_AxisState.Standstill THEN
+IF TW_AxState(Axis) = DAL.MOIN.ET_AxisState.Standstill THEN
 	distep_FB_MovePos:= 200;
 ELSE
 	distep_FB_MovePos:= 300;
@@ -281,7 +281,7 @@ ELSIF (MC_MoveABS_MP.Error OR MC_MoveABS_MP.CommandAborted) AND (NOT xStop) THEN
 	MC_MoveABS_MP.Execute:= FALSE;
 	wExitCode:= 10;
 	distep_FB_MovePos:= 300;
-ELSIF (Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) AND (NOT xStop) THEN
+ELSIF (TW_AxState(Axis) = DAL.MOIN.ET_AxisState.ErrorStop) AND (NOT xStop) THEN
 	MC_MoveABS_MP.Execute:= FALSE;
 	wExitCode:= 20;
 	distep_FB_MovePos:= 300;
@@ -404,7 +404,7 @@ IF MC_MoveREL_MP.Done THEN
 ELSIF (MC_MoveREL_MP.Error OR MC_MoveREL_MP.CommandAborted) AND (NOT xStop) THEN
 	MC_MoveREL_MP.Execute:= FALSE;
 	distep_FB_MovePos:= 300;
-ELSIF (Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) AND (NOT xStop) THEN
+ELSIF (TW_AxState(Axis) = DAL.MOIN.ET_AxisState.ErrorStop) AND (NOT xStop) THEN
 	MC_MoveREL_MP.Execute:= FALSE;
 	distep_FB_MovePos:= 300;
 ELSIF TON_WaitForMovePos.Q THEN

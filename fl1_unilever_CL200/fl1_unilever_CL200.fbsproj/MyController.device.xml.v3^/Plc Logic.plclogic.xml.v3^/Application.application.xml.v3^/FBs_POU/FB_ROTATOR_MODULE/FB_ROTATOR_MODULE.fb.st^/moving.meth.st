@@ -51,7 +51,7 @@ END_IF
 
 (* ################################################# *)
 10:
-IF (Axis.etAxisState = DAL.MOIN.ET_AxisState.Standstill) THEN
+IF (TW_AxState(Axis) = DAL.MOIN.ET_AxisState.Standstill) THEN
 	distep_FB_RotatorModule:= 100;	
 ELSE
 	distep_FB_RotatorModule:= 20;
@@ -72,7 +72,7 @@ END_IF
 
 (* ################################################# *)
 40:
-IF (Axis.etAxisState = DAL.MOIN.ET_AxisState.Standstill) THEN
+IF (TW_AxState(Axis) = DAL.MOIN.ET_AxisState.Standstill) THEN
 	distep_FB_RotatorModule:= 100;	
 ELSE
 	iCntRst:= iCntRst + 1;	
@@ -186,10 +186,10 @@ END_IF
 MC_MoveAbsFB.Velocity		:= param.speed;
 
 TON_MoveTimeout (IN:= FALSE, PT:= , Q=> , ET=> );
-IF (NOT TON_MoveTimeout.Q) AND (Axis.etAxisState <> DAL.MOIN.ET_AxisState.ErrorStop) THEN
+IF (NOT TON_MoveTimeout.Q) AND (TW_AxState(Axis) <> DAL.MOIN.ET_AxisState.ErrorStop) THEN
 	state.runing:= TRUE;
 	distep_FB_RotatorModule:= 140;
-ELSIF (Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) THEN
+ELSIF (TW_AxState(Axis) = DAL.MOIN.ET_AxisState.ErrorStop) THEN
 	wErrAxis:= 30;
 	state.errAxis:= TRUE;
 	distep_FB_RotatorModule:= 2000;	
@@ -208,7 +208,7 @@ IF MC_MoveAbsFB.Done THEN
 	distep_FB_RotatorModule:= 500;
 ELSIF MC_MoveAbsFB.Error THEN
 	MC_MoveAbsFB.Execute:= FALSE;
-	IF  (wMaxCntErr < 3) AND (NOT Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) THEN
+	IF  (wMaxCntErr < 3) AND (NOT TW_AxState(Axis) = DAL.MOIN.ET_AxisState.ErrorStop) THEN
 		wMaxCntErr:= wMaxCntErr + 1;
 		distep_FB_RotatorModule:= 100;
 	ELSE
@@ -217,7 +217,7 @@ ELSIF MC_MoveAbsFB.Error THEN
 	END_IF
 ELSIF MC_MoveAbsFB.CommandAborted THEN
 	MC_MoveAbsFB.Execute:= FALSE;
-	IF  (wMaxCntErr < 3) AND (NOT Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) THEN
+	IF  (wMaxCntErr < 3) AND (NOT TW_AxState(Axis) = DAL.MOIN.ET_AxisState.ErrorStop) THEN
 		wMaxCntErr:= wMaxCntErr + 1;
 		distep_FB_RotatorModule:= 100;
 	ELSE
@@ -228,11 +228,11 @@ ELSIF state.errMaxTorque THEN
 	xHaltFB:= TRUE;
 	state.errMaxTorque:= TRUE;
 	distep_FB_RotatorModule:= 2000;	
-ELSIF TON_MoveTimeout.Q AND (wMaxCntErr < 3) AND (NOT Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) THEN
+ELSIF TON_MoveTimeout.Q AND (wMaxCntErr < 3) AND (NOT TW_AxState(Axis) = DAL.MOIN.ET_AxisState.ErrorStop) THEN
 	MC_MoveAbsFB.Execute:= FALSE;
 	wMaxCntErr:= wMaxCntErr + 1;
 	distep_FB_RotatorModule:= 150;
-ELSIF TON_MoveTimeout.Q AND ((wMaxCntErr >= 3) OR (Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop)) THEN
+ELSIF TON_MoveTimeout.Q AND ((wMaxCntErr >= 3) OR (TW_AxState(Axis) = DAL.MOIN.ET_AxisState.ErrorStop)) THEN
 	distep_FB_RotatorModule:= 2000;
 END_IF
 

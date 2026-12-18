@@ -33,6 +33,7 @@ VAR
 	ifSlaveAxis			: S3M.ST_Slave;
 
 	ifAxisRefAccess		: DAL.IF_AxisAccess;
+	TW_MC_SetPos_Twin	: TW_MC_SetPosition;	// digital twin only
 	Axis				: DAL.MOIN.IF_Axis;
 
 	ifCommAccess		: DAL.IF_SercosDiagnosticsAccess;
@@ -62,12 +63,29 @@ VAR
 	dwDataBuffer		: DWORD;
 	dwBuildIDN			: DWORD;
 	
-	MC_ResetFB			: PLCO.MC_Reset;
+	MC_ResetFB			: TW_MC_Reset;
 	xResetFB			: BOOL;
 	TON_Reset_FB		: TON;
 	TON_DelaySetZero	: TON;
 END_VAR
 __IMPLEMENTATION__
+IF twin_xSimAxes THEN	// digital twin: no drive / Sercos, the encoder position of the axis model is set at once
+	IF __QUERYINTERFACE(ifAxis, ifAxisRefAccess) THEN
+		Axis:= ifAxisRefAccess.Axis;
+	END_IF
+	IF i_xExecute AND (NOT q_xDone) THEN
+		TW_MC_SetPos_Twin(Axis:= Axis, Execute:= FALSE);
+		TW_MC_SetPos_Twin(Axis:= Axis, Execute:= TRUE, Position:= i_rPosition, Relative:= FALSE);
+		q_xDone:= TRUE;
+	ELSIF NOT i_xExecute THEN
+		q_xDone:= FALSE;
+	END_IF
+	q_xBusy:= FALSE;
+	q_xError:= FALSE;
+	q_xSercosCommOK:= TRUE;
+	q_lrActPosition:= TW_AxPos(Axis);
+	RETURN;
+END_IF
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -153,11 +171,11 @@ CASE uiStep OF
 
 	
 20:	// Is drive enabled?
-	IF (Axis.etAxisState <> MOIN.ET_AxisState.Disabled) AND (Axis.etAxisState <> MOIN.ET_AxisState.ErrorStop) THEN
+	IF (TW_AxState(Axis) <> MOIN.ET_AxisState.Disabled) AND (TW_AxState(Axis) <> MOIN.ET_AxisState.ErrorStop) THEN
 		uiErrStep 	:= uiStep;
 		q_xBusy 	:= FALSE;
 		uiStep := 500;
-	ELSIF (Axis.etAxisState = MOIN.ET_AxisState.ErrorStop) THEN
+	ELSIF (TW_AxState(Axis) = MOIN.ET_AxisState.ErrorStop) THEN
 		q_xBusy 	:= FALSE;
 		uiStep := 22;
 	ELSE
@@ -182,7 +200,7 @@ CASE uiStep OF
 
 26:
 	IF (NOT xResetFB) THEN  
-		IF (Axis.etAxisState = MOIN.ET_AxisState.Disabled) THEN
+		IF (TW_AxState(Axis) = MOIN.ET_AxisState.Disabled) THEN
 			uiStep := 30;	
 		ELSE
 			uiErrStep 	:= uiStep;
@@ -364,7 +382,7 @@ CASE uiStep OF
 			
 END_CASE
 
-q_lrActPosition		:= Axis.lrPosition;
+q_lrActPosition		:= TW_AxPos(Axis);
 nCommMode			:= ifCommAccess.SercosDiagnostics.ConnectionState;
 q_xSercosCommOK		:= (nCommMode = 0) OR (nCommMode = 1);
 

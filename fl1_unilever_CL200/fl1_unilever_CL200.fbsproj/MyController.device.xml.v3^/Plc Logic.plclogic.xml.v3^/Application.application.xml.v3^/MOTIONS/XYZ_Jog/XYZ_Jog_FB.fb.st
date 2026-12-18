@@ -31,12 +31,12 @@ VAR_OUTPUT
 	runing			: BOOL;
 END_VAR
 VAR
-	MC_MoveVelocity_1	: PLCO.MC_MoveVelocity;
-	MC_MoveRelative_1	: PLCO.MC_MoveRelative;
+	MC_MoveVelocity_1	: TW_MC_MoveVelocity;
+	MC_MoveRelative_1	: TW_MC_MoveRelative;
 	
-	MC_Stop_1			: PLCO.MC_Stop;
-	MC_Halt_1			: PLCO.MC_Halt;
-	MC_Reset_1			: PLCO.MC_Reset;
+	MC_Stop_1			: TW_MC_Stop;
+	MC_Halt_1			: TW_MC_Halt;
+	MC_Reset_1			: TW_MC_Reset;
 	TON_RST_PCHG		: TON;
 	xReset_PCHG			: BOOL;
 	
@@ -161,7 +161,7 @@ IF MC_MoveRelative_1.Done OR MC_MoveRelative_1.Error OR MC_MoveRelative_1.Comman
 	n_Nr_case:= 40;
 ELSIF (NOT b_Cw) AND (NOT b_Ccw) THEN
 	n_Nr_case:= 500;
-ELSIF (Axis.lrPosition < -5) AND en_limit THEN
+ELSIF (TW_AxPos(Axis) < -5) AND en_limit THEN
 	n_Nr_case:= 500;
 END_IF
 
@@ -169,7 +169,7 @@ END_IF
 40:	
 IF (NOT b_Cw) AND (NOT b_Ccw) THEN
 	n_Nr_case:= 500;
-ELSIF (Axis.lrPosition <= 0) AND en_limit THEN
+ELSIF (TW_AxPos(Axis) <= 0) AND en_limit THEN
 	n_Nr_case:= 500;	
 ELSIF g_b_Cw_Short OR g_b_Ccw_Short THEN
 	n_Nr_case:= 100;
@@ -203,7 +203,7 @@ IF (NOT b_Cw) AND (NOT b_Ccw) THEN
 	n_Nr_case := 500;
 ELSIF g_b_Cw_Long OR g_b_Ccw_Long THEN
 	n_Nr_case := 110;
-ELSIF (Axis.lrPosition < 0) AND en_limit THEN
+ELSIF (TW_AxPos(Axis) < 0) AND en_limit THEN
 	n_Nr_case := 500;
 END_IF
 
@@ -239,7 +239,7 @@ IF (NOT b_Cw) AND (NOT b_Ccw) THEN
 ELSIF MC_MoveRelative_1.Done AND (b_Cw OR b_Ccw)THEN
 	MC_MoveRelative_1.Execute:= FALSE;
 	n_Nr_case := 110;
-ELSIF (Axis.lrPosition < 0) AND en_limit THEN
+ELSIF (TW_AxPos(Axis) < 0) AND en_limit THEN
 	n_Nr_case:= 500;
 END_IF
 

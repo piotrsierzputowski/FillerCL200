@@ -20,8 +20,8 @@ PROGRAM MOTIONS_INIT
 VAR
 	distep_DRV_Init 	: DINT:= 0;
 	TON_WaitForComm		: TON;
-	MC_PowerOn			: PLCO.MC_Power;
-	MC_SetPosition		: PLCO.MC_SetPosition;
+	MC_PowerOn			: TW_MC_Power;
+	MC_SetPosition		: TW_MC_SetPosition;
 	xMotionsSeqStarted	: BOOL;
 	TON_TestForAWR_OFF	: TON;
 	TON_WaitForStopAWRPause	: TON;
@@ -97,12 +97,12 @@ END_IF
 510: // If any axis in ErrorStop go to 520, otherwise back to 500
 (* Drive error check *)
 IF machine.io.in.PowerOn AND (NOT machine.io.out.Reset_STO) THEN
-	IF (N1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR
-		(P1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR
-			(Rotator1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR 
-				(Rotator2_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR 
-					(Rotator3_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR
-						(Rotator4_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) THEN
+	IF (TW_AxState(N1_Axis.Axis) = DAL.MOIN.ET_AxisState.ErrorStop) OR
+		(TW_AxState(P1_Axis.Axis) = DAL.MOIN.ET_AxisState.ErrorStop) OR
+			(TW_AxState(Rotator1_Axis.Axis) = DAL.MOIN.ET_AxisState.ErrorStop) OR 
+				(TW_AxState(Rotator2_Axis.Axis) = DAL.MOIN.ET_AxisState.ErrorStop) OR 
+					(TW_AxState(Rotator3_Axis.Axis) = DAL.MOIN.ET_AxisState.ErrorStop) OR
+						(TW_AxState(Rotator4_Axis.Axis) = DAL.MOIN.ET_AxisState.ErrorStop) THEN
 		distep_DRV_Init := 520;
 	ELSE
 		distep_DRV_Init := 500;

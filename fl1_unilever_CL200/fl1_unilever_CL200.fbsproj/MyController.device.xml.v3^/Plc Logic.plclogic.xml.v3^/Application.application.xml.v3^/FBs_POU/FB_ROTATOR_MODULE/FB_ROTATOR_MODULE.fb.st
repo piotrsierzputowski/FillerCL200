@@ -40,12 +40,12 @@ VAR
 	
 	distep_FB_RotatorModule		: DINT:= 0;
 		
-	MC_MoveAbsFB				: PLCO.MC_MoveAbsolute;
-	MC_MoveRelFB				: PLCO.MC_MoveRelative;
+	MC_MoveAbsFB				: TW_MC_MoveAbsolute;
+	MC_MoveRelFB				: TW_MC_MoveRelative;
 
-	MC_ResetFB					: PLCO.MC_Reset;
-	MC_StopFB					: PLCO.MC_Stop;
-	MC_HaltFB					: PLCO.MC_Halt;
+	MC_ResetFB					: TW_MC_Reset;
+	MC_StopFB					: TW_MC_Stop;
+	MC_HaltFB					: TW_MC_Halt;
 	
 	xStopFB						: BOOL;
 	TON_Stop_FB					: TON;
@@ -161,8 +161,8 @@ IF enable THEN
 	
 END_IF
 
-	state.actPos:= LREAL_TO_REAL (Axis.lrPosition);
-	state.actVel:= LREAL_TO_REAL (Axis.lrVelocity);
+	state.actPos:= LREAL_TO_REAL (TW_AxPos(Axis));
+	state.actVel:= LREAL_TO_REAL (TW_AxVel(Axis));
 
 (* ###################################################################################################################### *)
 moving ();

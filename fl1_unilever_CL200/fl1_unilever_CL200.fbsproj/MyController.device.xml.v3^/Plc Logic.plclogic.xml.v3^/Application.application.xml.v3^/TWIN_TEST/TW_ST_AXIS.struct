@@ -1,0 +1,37 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "e19aad23-03b6-4454-b69e-eebaae756ea8",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+// Digital twin: model of one servo axis (twin_aAx, worker_twinAxes). Used only while twin_xSimAxes = TRUE.
+TYPE TW_ST_AXIS :
+STRUCT
+	sName		: STRING(16);
+	itf			: DAL.MOIN.IF_Axis;			// the DAL axis this model replaces (TW_AxIdx compares the motion blocks' Axis with it)
+	lrModulo	: LREAL;					// 0: linear axis, otherwise period of a modulo axis
+	lrHomeStart	: LREAL;					// distance of the axis from its home sensor after power-on (MC_Home travels it)
+	lrHomeVel	: LREAL;					// homing speed
+	xPowered	: BOOL;						// MC_Power enabled
+	etState		: DAL.MOIN.ET_AxisState;
+	lrRaw		: LREAL;					// position without modulo
+	lrPos		: LREAL;					// actual position (in the period for modulo axes)
+	lrVel		: LREAL;					// actual velocity
+	udCmd		: UDINT;					// id of the command that owns the axis; a new command aborts the previous one
+	iMode		: INT;						// 0 idle, 1 position move, 2 velocity, 3 stop / halt, 4 homing
+	xDone		: BOOL;						// command udCmd finished
+	lrTarget	: LREAL;					// raw target of a position move
+	lrVmax		: LREAL;
+	lrAcc		: LREAL;
+	lrDec		: LREAL;
+	lrVcmd		: LREAL;					// signed velocity of the velocity mode
+	iHomeStep	: INT;						// 0 not homed, 20 travelling to the home sensor, 30 homed (twin panel / 3D view)
+END_STRUCT
+END_TYPE

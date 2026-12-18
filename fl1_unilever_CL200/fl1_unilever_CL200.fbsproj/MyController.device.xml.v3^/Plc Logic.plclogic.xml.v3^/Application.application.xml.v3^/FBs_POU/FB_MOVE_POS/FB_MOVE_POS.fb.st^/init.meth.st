@@ -22,6 +22,6 @@ xContinue				:= FALSE;
 clrError ();
 state.done				:= FALSE;
 state.runing			:= FALSE;
-IF Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop THEN
+IF TW_AxState(Axis) = DAL.MOIN.ET_AxisState.ErrorStop THEN
 	xMCReset:= TRUE;
 END_IF

@@ -59,15 +59,17 @@ VAR_GLOBAL
 	twin_tAir			: TIME:= T#200MS;
 	twin_xKeyReset		: BOOL;		// key switches ES12..ES14 (Reset)
 	twin_xKeyUnlock		: BOOL;		// key switches ES12..ES14 (Unlock cover)
-	// ---- simulated servo axes (Lexium 32S in DAL "Simulated working mode", see docs/twin)
-	twin_xSimAxes		: BOOL;		// TRUE: no Sercos phase-up (g_xSercos3SimulatedMode), homing N1/P1 by FB_TwinHome, nozzle safety sensor from N1
-	twin_xHomeN1		: BOOL;		// MAN_INIT -> FB_TwinHome of N1
-	twin_xHomeP1		: BOOL;		// MAN_INIT -> FB_TwinHome of P1
-	twin_fbHomeN1		: FB_TwinHome;
-	twin_fbHomeP1		: FB_TwinHome;
+	// ---- simulated servo axes: model in the PLC (worker_twinAxes), the motion blocks are TW_MC_* (PLCO.MC_* when FALSE)
+	twin_xSimAxes		: BOOL;		// TRUE: no Sercos init (g_xSercos3SimulatedMode), axes N1, P1, R1..R4 = twin_aAx, nozzle safety sensor from N1
+	twin_aAx			: ARRAY[1..TW_NAX] OF TW_ST_AXIS;	// 1 N1, 2 P1, 3..6 Rotator1..4
+	twin_lrPosN1		: LREAL;	// position of the N1 model (3D view)
+	twin_lrPosP1		: LREAL;	// position of the P1 model (3D view)
 	twin_lrHomeStartN1	: LREAL:= 80;	// N1 before homing: 80 mm below the zero sensor (down = +)
 	twin_lrHomeStartP1	: LREAL:= 300;	// P1 before homing: 300 mm from the zero sensor
 	twin_lrHomeVelN1	: LREAL:= 50;	// homing speed N1 [mm/s]
 	twin_lrHomeVelP1	: LREAL:= 100;	// homing speed P1 [mm/s]
 	twin_lrN1SafePos	: LREAL:= -50;	// nozzle safety sensor (drive input DI0 of N1) active at N1 position <= this
+END_VAR
+VAR_GLOBAL CONSTANT
+	TW_NAX				: INT:= 6;	// number of modelled axes
 END_VAR
