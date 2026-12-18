@@ -272,8 +272,8 @@ class Bridge(object):
             self.timer.Interval = PERIOD_MS
         except Exception as ex:
             self.errors += 1
-            if "Not logged in" in str(ex):
-                self.reconnect()
+            if "Not logged in" in str(ex) or "Invalid variable reference" in str(ex):
+                self.reconnect()                  # stale online handle (logout, download): a new one next tick
             if self.stopped:
                 return
             if self.errors == 1 or self.errors % 10 == 0:
@@ -319,12 +319,24 @@ class Bridge(object):
         names = [str(n) for n in names if str(n).strip()]
         if names == self.names:
             return
+        ex = None
         if names:
             try:
                 self.onl.read_values(tuple(names))
             except Exception as ex:
                 if "Not logged in" in str(ex):
                     raise                         # not a bad expression: handled as an exchange error
+                # after a download / online change the online handle can refuse valid expressions
+                # ("Invalid variable reference"): try once more with a new handle before blaming an expression
+                try:
+                    self.reconnect()
+                    self.onl = _online.create_online_application(_projects.primary.active_application)
+                    self.onl.read_values(tuple(names))
+                    log("Online handle renewed (%s)" % ex)
+                    ex = None
+                except Exception as ex2:
+                    ex = ex2
+            if ex is not None:
                 bad = self.find_bad(names)
                 self.send({"error": "subscribe refused, cannot read '%s': %s" % (bad, ex)})
                 log("Subscribe refused: '%s' (%s)" % (bad, ex))
