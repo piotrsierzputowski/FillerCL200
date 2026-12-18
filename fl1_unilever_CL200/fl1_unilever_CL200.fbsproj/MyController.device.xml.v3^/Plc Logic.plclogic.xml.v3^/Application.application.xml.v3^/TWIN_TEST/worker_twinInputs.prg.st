@@ -123,6 +123,13 @@ twin_rTankLevel:= LIMIT(0.0, twin_rTankLevel, 100.0);
 // inputs read in InOut (TM3 modules)
 IF twin_xSimInputs THEN
 	machine.io.in.VolumeMeasureBuffertank:= REAL_TO_INT(twin_rTankLevel / 100.0 * 32767.0);	// LIQ_LEVEL_SENS: raw/32767*100 %
+	// tank pressure, for now fixed: setpoint while the pressure control (machine.tankPressure) is active
+	IF machine.tankPressure.state.xStart THEN
+		twin_rTankPressure:= LIMIT(0.0, machine.tankPressure.param.rSetPressure, 10.0);
+	ELSE
+		twin_rTankPressure:= 0.0;
+	END_IF
+	machine.io.in.PressureMeasureBuffertank:= REAL_TO_INT(twin_rTankPressure / 10.0 * 32767.0);	// MB_StateTank: raw/32767*1000, /100 -> bar
 	machine.io.in.KeyResetES12:= twin_xKeyReset;
 	machine.io.in.KeyResetES13:= twin_xKeyReset;
 	machine.io.in.KeyResetES14:= twin_xKeyReset;
