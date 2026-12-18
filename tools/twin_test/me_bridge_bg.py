@@ -131,14 +131,46 @@ def log(msg):
         print(msg)
 
 
+SOCK_KEY = "u2_twin_bridge_sock"      # AppDomain slot holding the bridge socket (closed by the next run if orphaned)
+
+
+def close_socket(sock):
+    try:
+        sock.close()
+    except Exception:
+        pass
+    if System.AppDomain.CurrentDomain.GetData(SOCK_KEY) is sock:
+        System.AppDomain.CurrentDomain.SetData(SOCK_KEY, None)
+
+
+def open_socket():
+    """UDP socket on BRIDGE_ADDR. A socket left open by an earlier bridge run that did not stop cleanly
+    (e.g. a script error, or the bridge object lost) keeps the port: it is closed here and the bind retried."""
+    for attempt in (1, 2):
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            sock.bind(BRIDGE_ADDR)
+        except socket.error as ex:
+            sock.close()
+            old = System.AppDomain.CurrentDomain.GetData(SOCK_KEY)
+            if attempt == 1 and old is not None:
+                log("UDP port %d still held by an earlier bridge run - closing it" % BRIDGE_ADDR[1])
+                close_socket(old)
+                time.sleep(0.2)
+                continue
+            raise Exception("UDP port %d is in use (%s). Another bridge is still running: run the script "
+                            "once more to stop it, or check that no other program uses the port." % (BRIDGE_ADDR[1], ex))
+        sock.setblocking(False)
+        System.AppDomain.CurrentDomain.SetData(SOCK_KEY, sock)
+        return sock
+
+
 class Bridge(object):
     def __init__(self):
         self.names = list(READ_VARS)
         self.exprs = tuple(READ_VARS)
         self.onl = None
-        self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        self.sock.bind(BRIDGE_ADDR)
-        self.sock.setblocking(False)
+        self.sock = open_socket()
         self.seq = 0
         self.t0 = time.time()
         self.t_prev = self.t0
@@ -168,10 +200,10 @@ class Bridge(object):
         log("HMI write list: %d variables (hmi_write_vars.txt)" % len(HMI_VARS))
 
     def stop(self):
-        self.timer.Stop()
-        self.timer.Dispose()
+        close_socket(self.sock)                   # first: the port must be free even if the rest fails
         try:
-            self.sock.close()
+            self.timer.Stop()
+            self.timer.Dispose()
         except Exception:
             pass
         try:
