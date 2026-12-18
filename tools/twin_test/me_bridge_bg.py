@@ -180,6 +180,8 @@ class Bridge(object):
         self.writes = 0
         self.errors = 0
         self.paused = False
+        self.stopped = False
+        self.in_tick = False
         self.timer = Timer()
         self.timer.Interval = PERIOD_MS
         self.timer.Tick += self.on_tick
@@ -200,6 +202,9 @@ class Bridge(object):
         log("HMI write list: %d variables (hmi_write_vars.txt)" % len(HMI_VARS))
 
     def stop(self):
+        # ME pumps window messages while it reads values: a script run (the stop) can come in the middle of
+        # on_tick. The flag makes on_tick end without starting the timer again.
+        self.stopped = True
         close_socket(self.sock)                   # first: the port must be free even if the rest fails
         try:
             self.timer.Stop()
@@ -213,11 +218,38 @@ class Bridge(object):
             pass
         log("Bridge stopped after %d cycles" % self.seq)
 
+    def restart(self, interval):
+        if self.stopped:
+            return
+        self.timer.Interval = interval
+        self.timer.Start()
+
     def on_tick(self, sender, args):
         self.timer.Stop()                         # no re-entry while working
+        if self.stopped or self.in_tick:
+            return
+        self.in_tick = True
+        try:
+            self.tick()
+        finally:
+            self.in_tick = False
+
+    def reconnect(self):
+        """After a logout / download the online handle can stay 'Not logged in' although the application
+        is logged in again: drop it, the next tick creates a new one."""
+        try:
+            if self.onl is not None:
+                self.onl.Dispose()
+        except Exception:
+            pass
+        self.onl = None
+
+    def tick(self):
         # The user logged out: wait, never log in by ourselves (the user must be able to log out,
         # e.g. to download a new version). Exchange resumes when the user logs in again.
         try:
+            if self.onl is None:                  # new online handle (after reconnect), without logging in
+                self.onl = _online.create_online_application(_projects.primary.active_application)
             logged = self.onl.is_logged_in
         except Exception:
             logged = False
@@ -227,8 +259,7 @@ class Bridge(object):
                 log("Application logged out - bridge waits for login (run the script again to stop)")
                 self.send({"error": "ME: aplikacja wylogowana, most czeka na ponowne zalogowanie"})
             self.drain()
-            self.timer.Interval = RETRY_MS
-            self.timer.Start()
+            self.restart(RETRY_MS)
             return
         if self.paused:
             self.paused = False
@@ -241,16 +272,22 @@ class Bridge(object):
             self.timer.Interval = PERIOD_MS
         except Exception as ex:
             self.errors += 1
+            if "Not logged in" in str(ex):
+                self.reconnect()
+            if self.stopped:
+                return
             if self.errors == 1 or self.errors % 10 == 0:
                 log("Error (%d): %s" % (self.errors, ex))
                 flog(traceback.format_exc())
             if self.errors >= MAX_ERRORS:
                 log("%d errors in a row - bridge stopped, run the script again" % MAX_ERRORS)
-                System.AppDomain.CurrentDomain.SetData(KEY, None)
+                if System.AppDomain.CurrentDomain.GetData(KEY) is self:
+                    System.AppDomain.CurrentDomain.SetData(KEY, None)
                 self.stop()
                 return
-            self.timer.Interval = RETRY_MS
-        self.timer.Start()
+            self.restart(RETRY_MS)
+            return
+        self.restart(self.timer.Interval)
 
     def drain(self):
         # while paused: throw away queued requests, so old commands (e.g. Reset) are not replayed later
@@ -286,6 +323,8 @@ class Bridge(object):
             try:
                 self.onl.read_values(tuple(names))
             except Exception as ex:
+                if "Not logged in" in str(ex):
+                    raise                         # not a bad expression: handled as an exchange error
                 bad = self.find_bad(names)
                 self.send({"error": "subscribe refused, cannot read '%s': %s" % (bad, ex)})
                 log("Subscribe refused: '%s' (%s)" % (bad, ex))
