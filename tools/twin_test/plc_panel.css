@@ -1,0 +1,30 @@
+#plcCard .plc-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+#plcCard .plc-head h2{margin:0}
+#plcCard h3{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:14px 0 6px;font-weight:800}
+#plcCard .plc-pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px;background:var(--panel-2);border:1px solid var(--line);color:var(--muted)}
+#plcCard .plc-pill.ok{background:var(--accent-soft);color:var(--fg);border-color:var(--accent)}
+#plcCard .plc-info{color:var(--muted)}
+#plcCard .plc-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:900px){#plcCard .plc-cols{grid-template-columns:1fr}}
+#plcCard .plc-grp{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;margin-bottom:6px}
+#plcCard .plc-gl{font-size:12.5px;color:var(--muted)}
+#plcCard .plc-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#plcCard .plc-btns .btn{padding:5px 10px;font-size:12.5px}
+#plcCard .plc-saf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;font-size:12.5px}
+#plcCard .plc-wl{display:flex;align-items:center;gap:4px;font-size:12.5px;grid-column:1/-1;white-space:nowrap}
+#plcCard .plc-wl .plc-wlt{min-width:130px}
+#plcCard .plc-hex{width:86px;padding:2px 4px;border:1px solid var(--line);border-radius:4px}
+#plcCard .plc-rb{color:var(--muted);font-family:var(--font-num);font-size:11px}
+#plcCard .plc-chips{display:flex;flex-wrap:wrap;gap:4px}
+#plcCard .plc-chip{font-size:11.5px;padding:2px 7px;border-radius:9px;border:1px solid var(--line);color:var(--muted);background:var(--panel)}
+#plcCard .plc-chip.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+#plcCard .plc-chip.on.go{background:var(--accent);border-color:var(--accent)}
+#plcCard .plc-chip.on.bad{background:var(--warnc);border-color:var(--warnc)}
+#plcCard .plc-kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:12.5px}
+#plcCard .plc-word{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:2px 8px;align-items:center;margin-bottom:6px}
+#plcCard .plc-word .plc-bits{grid-column:1/-1}
+#plcCard .plc-wn{color:var(--muted)}
+#plcCard .plc-bits{display:flex;gap:2px}
+#plcCard .plc-bits i{font-style:normal;font-family:var(--font-num);font-size:9px;width:15px;text-align:center;border-radius:3px;background:var(--panel-2);color:var(--muted);line-height:15px}
+#plcCard .plc-bits i.on{background:var(--teal);color:#fff}
+#plcCard .plc-log{font-family:var(--font-num);font-size:11.5px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:0;min-height:40px;max-height:140px;overflow:auto;white-space:pre-wrap}
