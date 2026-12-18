@@ -48,7 +48,7 @@ END_IF
 
 (*#############################################*)
 20:
-state.rNozzleOpenEndValue:= DWORD_TO_REAL (HSCSimFlow.CurrentValue);
+state.rNozzleOpenEndValue:= DWORD_TO_REAL (dwFlowCnt);
 timNozzleOpened:= TON_NozzleOpenTimeMesurment.ET;
 distep_AvgFlow:= 30;
 

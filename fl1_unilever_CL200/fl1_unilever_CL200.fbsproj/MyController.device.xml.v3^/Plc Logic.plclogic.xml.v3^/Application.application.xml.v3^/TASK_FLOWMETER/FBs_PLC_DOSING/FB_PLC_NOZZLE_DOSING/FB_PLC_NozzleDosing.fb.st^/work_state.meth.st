@@ -20,12 +20,12 @@ __IMPLEMENTATION__
 state.error:= state.err_DosingCycle OR  state.err_CalcCorrection OR state.err_FlowmeterCount OR state.err_LeakDetection;
   
 (* ################################################################################################################# *)
-state.rDosingActValue	:= DWORD_TO_REAL (HSCSimFlow.CurrentValue);
+state.rDosingActValue	:= DWORD_TO_REAL (dwFlowCnt);
 state.rActDosingTime	:= TIME_TO_REAL (TON_CycleTimeMesurment.ET) / 1000;
 state.rDoseOverFill		:= rDoseOverFill/10;
 
 IF state.inCycle THEN
-	state.rHmiDosingActValue := DWORD_TO_REAL(HSCSimFlow.CurrentValue)/10;
+	state.rHmiDosingActValue := DWORD_TO_REAL(dwFlowCnt)/10;
 ELSE
 	state.rHmiDosingActValue := state.rDosingEndValue;	
 END_IF
@@ -45,7 +45,7 @@ ELSE
 END_IF
 	
 (* ################################################################################################################# *)
-state.rNozzleOpenActValue	:= DWORD_TO_REAL (HSCSimFlow.CurrentValue);
+state.rNozzleOpenActValue	:= DWORD_TO_REAL (dwFlowCnt);
 state.rActNozzleOpenTime	:= TIME_TO_REAL(TON_NozzleOpenTimeMesurment.ET) / 1000;
 
 

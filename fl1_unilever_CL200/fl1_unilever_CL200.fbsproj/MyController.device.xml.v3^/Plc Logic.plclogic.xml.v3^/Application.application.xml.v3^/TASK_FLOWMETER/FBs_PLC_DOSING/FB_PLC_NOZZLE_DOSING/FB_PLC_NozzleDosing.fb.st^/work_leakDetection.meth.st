@@ -42,8 +42,8 @@ END_IF
 
 (* ################################################# *)
 30:
-dwInitLeakValue:= HSCSimFlow.CurrentValue;
-oldLeakValue:= HSCSimFlow.CurrentValue;
+dwInitLeakValue:= dwFlowCnt;
+oldLeakValue:= dwFlowCnt;
 distep_LeakDetection:= 40;
 
 (* ################################################# *)
@@ -64,7 +64,7 @@ END_IF
 
 (* ################################################# *)
 60:
-diHSCActValue:= DWORD_TO_DINT (HSCSimFlow.CurrentValue);
+diHSCActValue:= DWORD_TO_DINT (dwFlowCnt);
 diInitLeakValue:= DWORD_TO_DINT (dwInitLeakValue);
 diDeltaLeak:= diHSCActValue - diInitLeakValue;
 IF diDeltaLeak < 0 THEN

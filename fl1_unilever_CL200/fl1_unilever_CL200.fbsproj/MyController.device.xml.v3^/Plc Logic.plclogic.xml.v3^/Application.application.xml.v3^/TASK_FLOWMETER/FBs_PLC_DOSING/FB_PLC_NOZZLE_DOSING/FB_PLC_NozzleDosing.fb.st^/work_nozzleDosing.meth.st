@@ -119,7 +119,7 @@ END_IF
 
 (* ################################################# *)
 E_NozzleDosingStep.WAIT_COUNTER_RESET:
-IF (HSCSimFlow.CurrentValue < 100) THEN
+IF (dwFlowCnt < 100) THEN
 	state.cntReset:= FALSE;
 	distep_FB_NozzleDosing:= E_NozzleDosingStep.SETTLE_RESET;
 ELSIF (NOT xStartDosing) THEN
@@ -156,28 +156,28 @@ distep_FB_NozzleDosing:= E_NozzleDosingStep.DOSING;
 E_NozzleDosingStep.DOSING:
 TON_CycleTimeout (IN:= TRUE, PT:= timMaxTimeCycle, Q=> , ET=> );
 
-IF HSCSimFlow.CurrentValue = oldHSCSimFlowCurrentValue THEN
+IF dwFlowCnt = oldHSCSimFlowCurrentValue THEN
 	TON_FlowmeterCountError (IN:= FALSE, PT:= T#500MS, Q=> , ET=> );
 ELSE
 	TON_FlowmeterCountError (IN:= FALSE, PT:= , Q=> , ET=> );	
 END_IF
-oldHSCSimFlowCurrentValue := HSCSimFlow.CurrentValue;
+oldHSCSimFlowCurrentValue := dwFlowCnt;
 
-IF (HSCSimFlow.CurrentValue > dwInitialDose) AND (HSCSimFlow.CurrentValue < dwMainDose) THEN
+IF (dwFlowCnt > dwInitialDose) AND (dwFlowCnt < dwMainDose) THEN
 	state.flowWC:= TRUE;
 	state.flowLatchWC:= TRUE;
 ELSE
 	state.flowWC:= FALSE;
 END_IF
-IF  (HSCSimFlow.CurrentValue <= dwInitialDose) OR (HSCSimFlow.CurrentValue >= dwMainDose) THEN
+IF  (dwFlowCnt <= dwInitialDose) OR (dwFlowCnt >= dwMainDose) THEN
 	state.flowNC:= TRUE;	
 ELSE
 	state.flowNC:= FALSE;
 END_IF
 
-IF (HSCSimFlow.CurrentValue >= dwCalcDose) THEN
+IF (dwFlowCnt >= dwCalcDose) THEN
 	distep_FB_NozzleDosing:= E_NozzleDosingStep.CLOSE_VALVE;
-ELSIF (HSCSimFlow.CurrentValue >= dwPresetDose) THEN
+ELSIF (dwFlowCnt >= dwPresetDose) THEN
 	distep_FB_NozzleDosing:= E_NozzleDosingStep.CLOSE_VALVE;
 ELSIF TON_CycleTimeout.Q THEN
  	nozzleValve:= FALSE;
@@ -203,7 +203,7 @@ distep_FB_NozzleDosing:= E_NozzleDosingStep.VALVE_CLOSED;
 (* ################################################# *)
 E_NozzleDosingStep.VALVE_CLOSED:
 // nozzle closed ,  delay to calc
-rDoseAtCloseNozzle := DWORD_TO_REAL(HSCSimFlow.CurrentValue);
+rDoseAtCloseNozzle := DWORD_TO_REAL(dwFlowCnt);
 state.dosingStat[state.inxStat].rNozzleCloseDose:= rDoseAtCloseNozzle/10;
 distep_FB_NozzleDosing:= E_NozzleDosingStep.CORR_DELAY_RESET;
  
@@ -225,7 +225,7 @@ END_IF
 
 (* ################################################# *)
 E_NozzleDosingStep.READ_FINAL_DOSE:
-rDoseAtEndCorrection := DWORD_TO_REAL(HSCSimFlow.CurrentValue);
+rDoseAtEndCorrection := DWORD_TO_REAL(dwFlowCnt);
 distep_FB_NozzleDosing:= E_NozzleDosingStep.CALC_OVERFILL;
 
 (* ################################################# *)

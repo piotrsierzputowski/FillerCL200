@@ -112,6 +112,14 @@ VAR
 	diHSCActValue				: DINT;
 	TON_CheckFlowLeak			: TON;
 	dwLeakFlowLevel				: DWORD;
+	dwFlowCnt					: DWORD;	// flowmeter pulses: HSCSimFlow.CurrentValue, or the digital twin flow model
+	// digital twin flow model (twin_xSimInputs)
+	twin_rCnt					: REAL;
+	twin_rAfter					: REAL;
+	twin_rStep					: REAL;
+	twin_xValveOld				: BOOL;
+	twin_tLast					: TIME;
+	twin_rDt					: REAL;
 	
 END_VAR
 
@@ -120,6 +128,36 @@ __IMPLEMENTATION__
 (* ################################################################################################################# *)
 IF NOT(enable) OR extError THEN
 	nozzleValve := FALSE;
+END_IF
+(* ################################################################################################################# *)
+// flowmeter pulses (0.1 g each): HSC counter, or in the digital twin a flow model - twin_rFlowRate while the
+// nozzle valve is open, twin_rFlowAfter pulses of after-flow once it closes; Sync (counter reset) clears it
+IF twin_xSimInputs THEN
+	twin_rDt:= TIME_TO_REAL(TIME() - twin_tLast) / 1000.0;
+	twin_tLast:= TIME();
+	IF twin_rDt > 0.1 THEN
+		twin_rDt:= 0.1;
+	END_IF
+	IF HSCSimFlow.Sync THEN
+		twin_rCnt:= 0;
+		twin_rAfter:= 0;
+	END_IF
+	IF nozzleValve THEN
+		twin_rCnt:= twin_rCnt + twin_rFlowRate * twin_rDt;
+		twin_rAfter:= 0;
+	ELSE
+		IF twin_xValveOld THEN
+			twin_rAfter:= twin_rFlowAfter;
+		END_IF
+		twin_rStep:= MIN(twin_rAfter, twin_rFlowRate * twin_rDt);
+		twin_rCnt:= twin_rCnt + twin_rStep;
+		twin_rAfter:= twin_rAfter - twin_rStep;
+	END_IF
+	twin_xValveOld:= nozzleValve;
+	dwFlowCnt:= REAL_TO_DWORD(twin_rCnt);
+ELSE
+	twin_tLast:= TIME();
+	dwFlowCnt:= HSCSimFlow.CurrentValue;
 END_IF
 
 (* ################################################################################################################# *)
