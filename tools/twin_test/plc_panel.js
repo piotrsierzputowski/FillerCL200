@@ -38,7 +38,7 @@ const HMI=[
   ['Globalnie (FL1+FL2)',[['Start','wMBRun_StartReset.5'],['Stop','wMBStop_StartReset.5'],['Reset','wMBRun_StartReset.6'],['Abort','wMBStop_StartReset.6']]],
   ['Tryb',[['Inicjalizacja','wMBRun_Manual.15'],['Ręczny wł.','wMBRun_Manual.0'],['Ręczny wył.','wMBStop_Manual.0']]],
   ['Produkcja',[['Start produkcji','wMBStr_Production.6'],['Koniec produkcji','wMBStr_Production.7'],['Anuluj zlecenie','wMBStr_Production.12']]],
-  ['Multicarrier',[['Symulacja MC wł.','wMBRun_StartReset.8'],['Symulacja MC wył.','wMBStop_StartReset.8']]],
+  ['Multicarrier (HMI)',[['Symulacja MC wł. (napełniarka pomijana)','wMBRun_StartReset.8'],['Symulacja MC wył.','wMBStop_StartReset.8'],['Interfejs MC wł.','wMBRun_StartReset.9'],['Interfejs MC wył.','wMBStop_StartReset.9']]],
 ];
 
 // Alarm words (MB_StateAlarm_MFill / MB_StateAlarmTank bit order); PLC side: TWIN_TEST/GVL_Twin + worker_twinAlarmMask
@@ -60,7 +60,10 @@ const AXM=i=>'twin_aAx['+(i+1)+']';
 const AXV=['twin_xSimAxes','MOTIONS_INIT.distep_DRV_Init','MAN_INIT.distep_Work_MAN_INIT',
   'machine.state.nozzleSafetyPos','machine.state.axisYhomed','machine.state.axisPhomed','machine.state.initializationRunning']
   .concat(...AXES.map((a,i)=>[AXM(i)+'.etState',AXM(i)+'.lrPos',AXM(i)+'.lrVel',AXM(i)+'.iHomeStep']));
-const TWIN_SUBS=['twin_xAlarmMask'].concat(ALW.map(a=>a[2]),ALW.map(a=>a[3]),SIMV,AXV);
+const MCV=['twin_xSimMC','twin_iMcStep','machine.state.pickPlaceMCInterface','machine.state.pickPlaceMCSimulation','worker_mcMode.distep_Work_mcMode',
+  'ETH_MCToFl_SDI_In.Start[0]','ETH_MCToFl_SDI_In.Start[1]','ETH_MCToFl_SDI_In.Start[2]',
+  'machine.filler_data_station.StationOut.Done[0]','machine.filler_data_station.StationOut.Done[1]','machine.filler_data_station.StationOut.Done[2]'];
+const TWIN_SUBS=['twin_xAlarmMask'].concat(ALW.map(a=>a[2]),ALW.map(a=>a[3]),SIMV,AXV,MCV);
 
 let subs=[].concat(
   TWIN_SUBS,['xMBErr_FAULT','xTank_MBErr_FAULT'],
@@ -134,6 +137,16 @@ function renderAxes(){
       return h('div',{class:'plc-simrow'},h('span',null,k+' · '+lbl),h('span',{class:'mono'},String(val(AXM(i)+'.etState')??'—').replace(/^.*\./,'')),
         h('span',{class:'mono'},isNaN(p)?'—':p.toFixed(1)+' '+u+(isNaN(v)||v===0?'':' · '+v.toFixed(0)+'/s')),h('span',null,i<2?hs(i):'')); }));
 }
+const $mcHead=h('div',{class:'plc-almhead'});
+const MC_STEP={0:'czeka (maszyna aktywna + interfejs MC)',5:'transport partii',10:'Start[0] → czeka na Done[0]',20:'Start[1] → czeka na Done[1]',30:'Start[2] → czeka na Done[2]'};
+function renderMC(){
+  if(missing.has('twin_xSimMC')){ $mcHead.textContent='Brak twin_xSimMC w PLC: skompiluj i wgraj FL1 z gałęzi twin-simulation.'; return; }
+  const b=e=>isT(val(e))?'1':'0', st=num(val('twin_iMcStep'));
+  $mcHead.textContent='Model MC: '+(isT(val('twin_xSimMC'))?'TAK':'NIE')+' · interfejs MC '+(isT(val('machine.state.pickPlaceMCInterface'))?'wł.':'WYŁ.')+
+    (isT(val('machine.state.pickPlaceMCSimulation'))?' · symulacja MC (napełniarka pomijana) wł.':'')+
+    ' · krok modelu '+(isNaN(st)?'—':(MC_STEP[st]||st))+' · worker_McMode '+(val('worker_mcMode.distep_Work_mcMode')??'—')+
+    ' · Start '+[0,1,2].map(i=>b('ETH_MCToFl_SDI_In.Start['+i+']')).join('')+' · Done '+[0,1,2].map(i=>b('machine.filler_data_station.StationOut.Done['+i+']')).join('');
+}
 function renderSim(){
   if(!twinOk()){ $simHead.textContent='Brak GVL_Twin w PLC: skompiluj i wgraj FL1 z gałęzi twin-simulation.'; $sim.replaceChildren(); return; }
   const on=isT(val('twin_xSimInputs')), cmd=dw('twin_dwCmd'), fa=dw('twin_dwFbActive'), fi=dw('twin_dwFbIdle'), na=dw('twin_dwNoFbActive'), ni=dw('twin_dwNoFbIdle');
@@ -184,6 +197,13 @@ $body.append(
         h('button',{class:'btn primary',type:'button',title:'Symulator M262 nie podnosi Sercos: bloki TW_MC_* liczą ruch osi N1, P1 i R1..R4 w modelu w PLC (worker_twinAxes), homing to przejazd do czujnika zera, czujnik bezpiecznej pozycji dysz z pozycji N1.',onclick:()=>write({twin_xSimAxes:'TRUE'})},'Osie symulowane'),
         h('button',{class:'btn',type:'button',onclick:()=>write({twin_xSimAxes:'FALSE'})},'Napędy Sercos')),
       $ax,
+      h('h3',null,'Multicarrier (model w PLC: worker_twinMC)'),$mcHead,
+      h('div',{class:'plc-btns'},
+        h('button',{class:'btn primary',type:'button',title:'twin_xSimMC := TRUE i interfejs MC wł. (wMBRun_StartReset.9): model podaje Start[0..2] po kolei na Done stacji, watchdog MC przełącza się',
+          onclick:()=>write({twin_xSimMC:'TRUE','wMBRun_StartReset.9':'TRUE'})},'Model MC + interfejs MC'),
+        h('button',{class:'btn',type:'button',onclick:()=>write({twin_xSimMC:'FALSE'})},'Model MC wył.'),
+        h('button',{class:'btn',type:'button',onclick:()=>write({'wMBRun_StartReset.9':'TRUE'})},'Interfejs MC wł.'),
+        h('button',{class:'btn',type:'button',onclick:()=>write({'wMBStop_StartReset.9':'TRUE'})},'Interfejs MC wył.')),
       h('h3',null,'Alarmy w symulacji (maska, tylko gałąź twin-simulation)'),$almHead,
       h('div',{class:'plc-btns'},
         h('button',{class:'btn primary',type:'button',title:'PSE, PDP, FL2, MC, CPX, inne CPU, HMI',onclick:()=>almWrite(a=>maskOf(a)|((COMM_MASK[a[0]]||{})[a[1]]||0),true)},'Maskuj komunikację'),
@@ -210,7 +230,7 @@ function render(){
     return h('div',{class:'plc-word'},h('span',{class:'mono plc-wn'},w),h('span',{class:'mono'},isNaN(n)?(missing.has(w)?'niedostępne':'—'):'16#'+n.toString(16).toUpperCase().padStart(4,'0')),
       h('span',{class:'plc-bits'},bits.map((b,i)=>h('i',{class:b?'on':'',title:w+'.'+i},String(i)))));}));
   renderAlarms();
-  renderSim(); renderAxes();
+  renderSim(); renderAxes(); renderMC();
   card.querySelectorAll('.plc-rb').forEach(s=>{ const v=val(s.dataset.e); s.textContent=v==null?'':' ['+String(v).replace(/^(DWORD|WORD)#/,'')+']'; });
 }
 

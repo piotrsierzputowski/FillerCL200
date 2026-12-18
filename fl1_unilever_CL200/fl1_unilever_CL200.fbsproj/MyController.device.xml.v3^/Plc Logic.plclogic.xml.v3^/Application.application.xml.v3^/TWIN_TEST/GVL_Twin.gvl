@@ -63,6 +63,10 @@ VAR_GLOBAL
 	twin_rTankLevel		: REAL:= 20;	// level [%] (0..100), may be set from the twin
 	twin_rTankInflow	: REAL:= 2.0;	// inflow [%/s] while main inlet valve A is open (feedback)
 	twin_rTankOutflow	: REAL:= 0.3;	// product consumption [%/s] while manifold valve N is open (feedback)
+	// ---- simulated Multicarrier (worker_twinMC)
+	twin_xSimMC			: BOOL;			// TRUE: MC inputs (watchdog, station Start[0..2]) from the model instead of EtherNet/IP
+	twin_tMcTransport	: TIME:= T#2S;	// batch transport time between the cycles
+	twin_iMcStep		: INT;			// status: step of the MC model
 	twin_rFlowRate		: REAL:= 500;	// flow of an open nozzle [flowmeter pulses/s], 1 pulse = 0.1 g (FB_PLC_NozzleDosing)
 	twin_rFlowAfter		: REAL:= 20;	// after-flow once the nozzle valve closes [pulses]
 	twin_rPseSpeed		: REAL:= 20;	// speed of the simulated PSE325 drives (centring height) [mm/s], FB_PSE325_MOTOR
