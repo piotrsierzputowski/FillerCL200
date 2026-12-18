@@ -45,3 +45,14 @@ aiSetpoint[29]:= wMB_Burkert29Setpoint;	machine.vBurkPos[29].PQI_Input:= PQI_bur
 aiSetpoint[30]:= wMB_Burkert30Setpoint;	machine.vBurkPos[30].PQI_Input:= PQI_burkert_29_30;	machine.vBurkPos[30].port:= 2;	machine.vBurkPos[30].actPosition1:= IwNozzle30Burkert_pos1;	machine.vBurkPos[30].actPosition2:= IwNozzle30Burkert_pos2;	machine.vBurkPos[30].statusWord:= IwNozzle30Burkert_status;
 aiSetpoint[31]:= wMB_Burkert31Setpoint;	machine.vBurkPos[31].PQI_Input:= PQI_burkert_31_32;	machine.vBurkPos[31].port:= 3;	machine.vBurkPos[31].actPosition1:= IwNozzle31Burkert_pos1;	machine.vBurkPos[31].actPosition2:= IwNozzle31Burkert_pos2;	machine.vBurkPos[31].statusWord:= IwNozzle31Burkert_status;
 aiSetpoint[32]:= wMB_Burkert32Setpoint;	machine.vBurkPos[32].PQI_Input:= PQI_burkert_31_32;	machine.vBurkPos[32].port:= 4;	machine.vBurkPos[32].actPosition1:= IwNozzle32Burkert_pos1;	machine.vBurkPos[32].actPosition2:= IwNozzle32Burkert_pos2;	machine.vBurkPos[32].statusWord:= IwNozzle32Burkert_status;
+
+// digital twin (twin_xSimInputs): no Festo CPX / IO-Link in the simulator, each positioner reports the position it
+// was commanded in the previous cycle, status "normal, position controlling", IO-Link device available
+IF twin_xSimInputs THEN
+	FOR inx:= 1 TO MAX_NR_NOZZLES DO
+		machine.vBurkPos[inx].actPosition1:= machine.vBurkPos[inx].outputPosition1;
+		machine.vBurkPos[inx].actPosition2:= machine.vBurkPos[inx].outputPosition2;
+		machine.vBurkPos[inx].statusWord:= 16#0101;
+		machine.vBurkPos[inx].PQI_Input:= 16#2020;
+	END_FOR
+END_IF
