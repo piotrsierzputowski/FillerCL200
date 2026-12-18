@@ -15,7 +15,7 @@ __DECLARATION__
 // Digital twin: Multicarrier model. The simulator has no MC, so with twin_xSimMC the MC inputs read from EtherNet/IP
 // (work_ethIP_mc_in) are replaced here: watchdog toggles, and the station handshake runs as the MC would do it -
 // Start[0] -> filler Done[0] -> +Start[1] -> Done[1] -> +Start[2] -> Done[2] -> all starts cleared, batch transport
-// (twin_tMcTransport), next batch. Each time Start[0] drops, the next carriers come: ETH_PackMLToFl_FirstCarrierNr /
+// (twin_tMcTransport, only after xSafeToMoveCarriers from the filler), next batch. Each time Start[0] drops, the next carriers come: ETH_PackMLToFl_FirstCarrierNr /
 // LastCarrierNr move on by twin_iMcBatch carriers (numbers 1..twin_iMcCarriers, wrapping) - MOTIONS_DOSING starts the
 // filler only when both numbers changed. Runs only with the MC interface on (machine.state.pickPlaceMCInterface) and the
 // machine active. Called from work_ethIP_mc_io after work_ethIP_mc_in.
@@ -52,10 +52,16 @@ CASE iStep OF
 0:	// idle; the next batch comes when the filler is active with the MC interface on
 	tonTransport(IN:= FALSE);
 	IF machine.state.pickPlaceMCInterface AND machine.state.active THEN
+		iStep:= 4;
+	END_IF
+
+4:	// the MC moves the carriers only with xSafeToMoveCarriers from the filler (centring open, nozzles up)
+	tonTransport(IN:= FALSE);
+	IF ETH_FLToMC_SDI_Out.xSafeToMoveCarriers THEN
 		iStep:= 5;
 	END_IF
 
-5:	// batch transport into the station
+5:	// batch transport: the filled batch leaves, the next one comes into the station
 	tonTransport(IN:= TRUE, PT:= twin_tMcTransport);
 	IF tonTransport.Q AND (NOT machine.filler_data_station.StationOut.Done[0]) THEN
 		tonTransport(IN:= FALSE);
@@ -71,7 +77,7 @@ CASE iStep OF
 	END_IF
 
 30:	IF machine.filler_data_station.StationOut.Done[2] THEN
-		iStep:= 5;		// batch leaves, the next one comes in
+		iStep:= 4;		// starts drop; the batch leaves once the filler gives xSafeToMoveCarriers
 	END_IF
 END_CASE
 

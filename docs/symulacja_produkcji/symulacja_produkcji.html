@@ -2305,7 +2305,7 @@ const LV_DONE=[0,1,2].map(i=>'machine.filler_data_station.StationOut.Done['+i+']
 const LV_START=[0,1,2].map(i=>'machine.filler_data_station.StationIn.Start['+i+']');
 const LV_SUBS=['rActPosNozzle','twin_lrPosP1','wMB_ServoPush_PosWait','wMB_ServoPush_PosFilling',
   'twin_aAx[1].iHomeStep','twin_aAx[2].iHomeStep','machine.state.initializationRunning','machine.io.in.CentrOpenSensor','machine.io.in.CentrCloseSensor','twin_dwCmd',
-  'wMBDos_NozzleOut01_16','wMBDos_NozzleOut17_32','xMB_PackMLmodeState','wMB_ActPosFillerCentr_PSE','wMB_FillerCentrPosition'].concat(LV_DONE,LV_START);
+  'wMBDos_NozzleOut01_16','wMBDos_NozzleOut17_32','xMB_PackMLmodeState','wMB_ActPosFillerCentr_PSE','wMB_FillerCentrPosition','twin_xSimMC','twin_iMcStep','ETH_FLToMC_SDI_Out.xSafeToMoveCarriers'].concat(LV_DONE,LV_START);
 const LV_STATES=['Undefined','Clearing','Stopped','Starting','Idle','Suspended','Execute','Stopping','Aborting','Aborted','Holding','Held','Unholding','Suspending','Unsuspending','Resetting','Completing','Complete'];
 const TP=()=>window.twinPLC;
 function setLive(on){
@@ -2348,10 +2348,15 @@ function lvSample(){
   // nozzle valves (outputs machine.io.out.Nozzle[1..32] packed by worker_modbusMaster)
   const w1=lvNum('wMBDos_NozzleOut01_16'), w2=lvNum('wMBDos_NozzleOut17_32');
   for(let i=0;i<NNOZ;i++){ const w=i<16?w1:w2; LV.noz[i]=w!=null&&((w>>>(i%16))&1)===1; }
-  // carriers: the station reports Done -> Multicarrier moves the next batch in
-  const done=LV_DONE.some(e=>lvBool(e));
-  if(done&&!LV.lastDone){ LV.moving=true; LV.mvT=0; LV.n++; LV.fill.fill(0); }
-  LV.lastDone=done;
+  // carriers: the Multicarrier moves the batch only with xSafeToMoveCarriers from the filler (centring open, nozzles up).
+  // With the MC model in the PLC (twin_xSimMC) the carriers move when the model enters its transport step (5);
+  // otherwise a Done of the station marks the batch done and it leaves at the next xSafeToMoveCarriers.
+  const safe=lvBool('ETH_FLToMC_SDI_Out.xSafeToMoveCarriers'), st=lvNum('twin_iMcStep');
+  let go=false;
+  if(lvBool('twin_xSimMC')&&st!=null){ go=st===5&&LV.lastSt!==5; LV.lastSt=st; LV.pend=false; }
+  else { const done=LV_DONE.some(e=>lvBool(e)); if(done&&!LV.lastDone) LV.pend=true; LV.lastDone=done; LV.lastSt=null;
+    if(LV.pend&&safe){ go=true; LV.pend=false; } }
+  if(go&&!LV.moving){ LV.moving=true; LV.mvT=0; LV.n++; LV.fill.fill(0); }
   const ps=lvNum('xMB_PackMLmodeState'); LV.state=ps==null?'':(LV_STATES[ps&255]||String(ps&255));
 }
 function updateLive(dt){
@@ -2558,7 +2563,7 @@ const AXV=['twin_xSimAxes','MOTIONS_INIT.distep_DRV_Init','MAN_INIT.distep_Work_
   .concat(...AXES.map((a,i)=>[AXM(i)+'.etState',AXM(i)+'.lrPos',AXM(i)+'.lrVel',AXM(i)+'.iHomeStep']));
 const MCV=['twin_xSimMC','twin_iMcStep','ETH_PackMLToFl_FirstCarrierNr','ETH_PackMLToFl_LastCarrierNr','machine.state.pickPlaceMCInterface','machine.state.pickPlaceMCSimulation','worker_mcMode.distep_Work_mcMode',
   'ETH_MCToFl_SDI_In.Start[0]','ETH_MCToFl_SDI_In.Start[1]','ETH_MCToFl_SDI_In.Start[2]',
-  'machine.filler_data_station.StationOut.Done[0]','machine.filler_data_station.StationOut.Done[1]','machine.filler_data_station.StationOut.Done[2]'];
+  'machine.filler_data_station.StationOut.Done[0]','machine.filler_data_station.StationOut.Done[1]','machine.filler_data_station.StationOut.Done[2]','ETH_FLToMC_SDI_Out.xSafeToMoveCarriers'];
 const TWIN_SUBS=['twin_xAlarmMask'].concat(ALW.map(a=>a[2]),ALW.map(a=>a[3]),SIMV,AXV,MCV);
 
 let subs=[].concat(
@@ -2634,14 +2639,14 @@ function renderAxes(){
         h('span',{class:'mono'},isNaN(p)?'—':p.toFixed(1)+' '+u+(isNaN(v)||v===0?'':' · '+v.toFixed(0)+'/s')),h('span',null,i<2?hs(i):'')); }));
 }
 const $mcHead=h('div',{class:'plc-almhead'});
-const MC_STEP={0:'czeka (maszyna aktywna + interfejs MC)',5:'transport partii',10:'Start[0] → czeka na Done[0]',20:'Start[0..1] → czeka na Done[1]',30:'Start[0..2] → czeka na Done[2]'};
+const MC_STEP={0:'czeka (maszyna aktywna + interfejs MC)',4:'czeka na xSafeToMoveCarriers',5:'transport partii',10:'Start[0] → czeka na Done[0]',20:'Start[0..1] → czeka na Done[1]',30:'Start[0..2] → czeka na Done[2]'};
 function renderMC(){
   if(missing.has('twin_xSimMC')){ $mcHead.textContent='Brak twin_xSimMC w PLC: skompiluj i wgraj FL1 z gałęzi twin-simulation.'; return; }
   const b=e=>isT(val(e))?'1':'0', st=num(val('twin_iMcStep'));
   $mcHead.textContent='Model MC: '+(isT(val('twin_xSimMC'))?'TAK':'NIE')+' · interfejs MC '+(isT(val('machine.state.pickPlaceMCInterface'))?'wł.':'WYŁ.')+
     (isT(val('machine.state.pickPlaceMCSimulation'))?' · symulacja MC (napełniarka pomijana) wł.':'')+
     ' · krok modelu '+(isNaN(st)?'—':(MC_STEP[st]||st))+' · worker_McMode '+(val('worker_mcMode.distep_Work_mcMode')??'—')+
-    ' · nośniki '+(val('ETH_PackMLToFl_FirstCarrierNr')??'—')+'..'+(val('ETH_PackMLToFl_LastCarrierNr')??'—')+' · Start '+[0,1,2].map(i=>b('ETH_MCToFl_SDI_In.Start['+i+']')).join('')+' · Done '+[0,1,2].map(i=>b('machine.filler_data_station.StationOut.Done['+i+']')).join('');
+    ' · nośniki '+(val('ETH_PackMLToFl_FirstCarrierNr')??'—')+'..'+(val('ETH_PackMLToFl_LastCarrierNr')??'—')+' · SafeToMove '+b('ETH_FLToMC_SDI_Out.xSafeToMoveCarriers')+' · Start '+[0,1,2].map(i=>b('ETH_MCToFl_SDI_In.Start['+i+']')).join('')+' · Done '+[0,1,2].map(i=>b('machine.filler_data_station.StationOut.Done['+i+']')).join('');
 }
 function renderSim(){
   if(!twinOk()){ $simHead.textContent='Brak GVL_Twin w PLC: skompiluj i wgraj FL1 z gałęzi twin-simulation.'; $sim.replaceChildren(); return; }

@@ -62,7 +62,7 @@ const AXV=['twin_xSimAxes','MOTIONS_INIT.distep_DRV_Init','MAN_INIT.distep_Work_
   .concat(...AXES.map((a,i)=>[AXM(i)+'.etState',AXM(i)+'.lrPos',AXM(i)+'.lrVel',AXM(i)+'.iHomeStep']));
 const MCV=['twin_xSimMC','twin_iMcStep','ETH_PackMLToFl_FirstCarrierNr','ETH_PackMLToFl_LastCarrierNr','machine.state.pickPlaceMCInterface','machine.state.pickPlaceMCSimulation','worker_mcMode.distep_Work_mcMode',
   'ETH_MCToFl_SDI_In.Start[0]','ETH_MCToFl_SDI_In.Start[1]','ETH_MCToFl_SDI_In.Start[2]',
-  'machine.filler_data_station.StationOut.Done[0]','machine.filler_data_station.StationOut.Done[1]','machine.filler_data_station.StationOut.Done[2]'];
+  'machine.filler_data_station.StationOut.Done[0]','machine.filler_data_station.StationOut.Done[1]','machine.filler_data_station.StationOut.Done[2]','ETH_FLToMC_SDI_Out.xSafeToMoveCarriers'];
 const TWIN_SUBS=['twin_xAlarmMask'].concat(ALW.map(a=>a[2]),ALW.map(a=>a[3]),SIMV,AXV,MCV);
 
 let subs=[].concat(
@@ -138,14 +138,14 @@ function renderAxes(){
         h('span',{class:'mono'},isNaN(p)?'—':p.toFixed(1)+' '+u+(isNaN(v)||v===0?'':' · '+v.toFixed(0)+'/s')),h('span',null,i<2?hs(i):'')); }));
 }
 const $mcHead=h('div',{class:'plc-almhead'});
-const MC_STEP={0:'czeka (maszyna aktywna + interfejs MC)',5:'transport partii',10:'Start[0] → czeka na Done[0]',20:'Start[0..1] → czeka na Done[1]',30:'Start[0..2] → czeka na Done[2]'};
+const MC_STEP={0:'czeka (maszyna aktywna + interfejs MC)',4:'czeka na xSafeToMoveCarriers',5:'transport partii',10:'Start[0] → czeka na Done[0]',20:'Start[0..1] → czeka na Done[1]',30:'Start[0..2] → czeka na Done[2]'};
 function renderMC(){
   if(missing.has('twin_xSimMC')){ $mcHead.textContent='Brak twin_xSimMC w PLC: skompiluj i wgraj FL1 z gałęzi twin-simulation.'; return; }
   const b=e=>isT(val(e))?'1':'0', st=num(val('twin_iMcStep'));
   $mcHead.textContent='Model MC: '+(isT(val('twin_xSimMC'))?'TAK':'NIE')+' · interfejs MC '+(isT(val('machine.state.pickPlaceMCInterface'))?'wł.':'WYŁ.')+
     (isT(val('machine.state.pickPlaceMCSimulation'))?' · symulacja MC (napełniarka pomijana) wł.':'')+
     ' · krok modelu '+(isNaN(st)?'—':(MC_STEP[st]||st))+' · worker_McMode '+(val('worker_mcMode.distep_Work_mcMode')??'—')+
-    ' · nośniki '+(val('ETH_PackMLToFl_FirstCarrierNr')??'—')+'..'+(val('ETH_PackMLToFl_LastCarrierNr')??'—')+' · Start '+[0,1,2].map(i=>b('ETH_MCToFl_SDI_In.Start['+i+']')).join('')+' · Done '+[0,1,2].map(i=>b('machine.filler_data_station.StationOut.Done['+i+']')).join('');
+    ' · nośniki '+(val('ETH_PackMLToFl_FirstCarrierNr')??'—')+'..'+(val('ETH_PackMLToFl_LastCarrierNr')??'—')+' · SafeToMove '+b('ETH_FLToMC_SDI_Out.xSafeToMoveCarriers')+' · Start '+[0,1,2].map(i=>b('ETH_MCToFl_SDI_In.Start['+i+']')).join('')+' · Done '+[0,1,2].map(i=>b('machine.filler_data_station.StationOut.Done['+i+']')).join('');
 }
 function renderSim(){
   if(!twinOk()){ $simHead.textContent='Brak GVL_Twin w PLC: skompiluj i wgraj FL1 z gałęzi twin-simulation.'; $sim.replaceChildren(); return; }
