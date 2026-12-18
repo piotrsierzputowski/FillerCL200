@@ -1,4 +1,6 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>[hidden]{display:none!important}body{margin:0}</style><title>Flexible Filler Simulation</title>
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>[hidden]{display:none!important}body{margin:0}.btn.live[aria-pressed="true"]{background:#1a8f3a;color:#fff;border-color:#1a8f3a}
+body.live3d #play,body.live3d #restart,body.live3d .stepctl,body.live3d #scrub{opacity:.4;pointer-events:none}
+</style><title>Flexible Filler Simulation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -197,6 +199,7 @@ input[type=file]::file-selector-button{font:inherit;font-weight:600;border:1px s
         <div class="seg" id="modeSeg" role="group" aria-label="Tryb symulacji"><span class="seg-l">Tryb</span><button type="button" data-m="prod" aria-pressed="true">Produkcja</button><button type="button" data-m="vent" aria-pressed="false">Odpowietrzanie</button><button type="button" data-m="cip" aria-pressed="false">Mycie CIP</button></div>
         <button class="btn primary" id="play" type="button">❚❚ Pauza</button>
         <button class="btn" id="restart" type="button">Od początku</button>
+        <button class="btn live" id="liveBtn" type="button" aria-pressed="false" title="Belka, centrownik, zawory dysz i nośniki według stanu sterownika FL1 (symulacja Machine Expert przez pośrednik twin_relay.py)">● Na żywo z PLC</button>
         <span class="stepctl" role="group" aria-label="Krok po kroku">
           <button class="btn" id="stepPrev" type="button" title="Poprzednia faza (←)">◀ Faza</button>
           <button class="btn" id="stepNext" type="button" title="Następna faza (→)">Faza ▶</button>
@@ -1603,6 +1606,7 @@ $('sqStages').addEventListener('change',e=>{ const no=e.target.dataset.st; if(!n
 $('sqVEmpty').addEventListener('change',e=>{ P.sqVEmpty=e.target.checked; seqRebuild(); });
 seqSchematic();
 function setMode(m){
+  if(m!=='prod'&&typeof LV!=='undefined'&&LV.on) setLive(false);
   SEQ.mode=m; document.querySelectorAll('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));
   const on=m!=='prod'; $('seqCard').hidden=!on; $('g-seqV').closest('.sqp').hidden=m!=='vent'; $('g-seqC').closest('.sqp').hidden=m!=='cip';
   $('seqTitle').textContent=m==='vent'?'Odpowietrzanie (auto venting)':'Mycie CIP (auto cleaning)';
@@ -2290,12 +2294,105 @@ function hud(st){
   $('cur').style.left=`calc(${(100*frac).toFixed(2)}% - 1px)`;
   const cc=$('chCur'); if(cc){const x=chartGeom.L+chartGeom.pw*st.tau/TM.T; cc.setAttribute('x1',x); cc.setAttribute('x2',x);}
 }
+/* ---------- live 3D: machine state from the PLC (Machine Expert simulation, read through the twin relay) ---------- */
+const LV={on:false,z:null,open:1,noz:new Array(NNOZ).fill(false),fill:new Array(NNOZ).fill(0),n:0,
+  moving:false,mvT:0,sConv:1,lastDone:false,state:'',seen:false};
+const LV_DONE=[0,1,2].map(i=>'machine.filler_data_station.StationOut.Done['+i+']');
+const LV_START=[0,1,2].map(i=>'machine.filler_data_station.StationIn.Start['+i+']');
+const LV_SUBS=['rActPosNozzle','machine.io.in.CentrOpenSensor','machine.io.in.CentrCloseSensor','twin_dwCmd',
+  'wMBDos_NozzleOut01_16','wMBDos_NozzleOut17_32','xMB_PackMLmodeState'].concat(LV_DONE,LV_START);
+const LV_STATES=['Undefined','Clearing','Stopped','Starting','Idle','Suspended','Execute','Stopping','Aborting','Aborted','Holding','Held','Unholding','Suspending','Unsuspending','Resetting','Completing','Complete'];
+const TP=()=>window.twinPLC;
+function setLive(on){
+  const tp=TP();
+  if(on&&!tp){ alert('Brak panelu PLC w tej stronie.'); return; }
+  LV.on=on; $('liveBtn').setAttribute('aria-pressed',String(on)); document.body.classList.toggle('live3d',on);
+  if(on){ if(SEQ.mode!=='prod') setMode('prod'); LV.seen=false; LV.z=null; LV.zT=null; LV.cTgt=null;
+    if(!LV.hooked){ LV.hooked=true; tp.onUpdate(lvSample); } }
+  if(tp) tp.setSubs('3d',on?LV_SUBS:[]);
+}
+$('liveBtn').addEventListener('click',()=>setLive(!LV.on));
+function lvNum(e){ const tp=TP(), n=tp?tp.num(tp.val(e)):NaN; return isNaN(n)?null:n; }
+function lvBool(e){ const tp=TP(), v=tp?tp.val(e):undefined; return v==null?null:tp.isT(v); }
+// sampled on every PLC data packet (also while the 3D loop is paused in a background tab), so no edge is lost
+function lvSample(){
+  if(!LV.on) return;
+  LV.seen=true;
+  // vertical axis of the nozzles: position in mm, down = + (same as the recipe positions)
+  const zt=lvNum('rActPosNozzle'); if(zt!=null) LV.zT=zt;
+  // centring device: command (twin model, bit 14 = close) moves it, the end sensors confirm
+  const cmd=lvNum('twin_dwCmd'); LV.oS=lvBool('machine.io.in.CentrOpenSensor'); LV.cS=lvBool('machine.io.in.CentrCloseSensor');
+  LV.cTgt=cmd!=null?((cmd>>>14)&1?0:1):LV.oS?1:LV.cS?0:null;
+  // nozzle valves (outputs machine.io.out.Nozzle[1..32] packed by worker_modbusMaster)
+  const w1=lvNum('wMBDos_NozzleOut01_16'), w2=lvNum('wMBDos_NozzleOut17_32');
+  for(let i=0;i<NNOZ;i++){ const w=i<16?w1:w2; LV.noz[i]=w!=null&&((w>>>(i%16))&1)===1; }
+  // carriers: the station reports Done -> Multicarrier moves the next batch in
+  const done=LV_DONE.some(e=>lvBool(e));
+  if(done&&!LV.lastDone){ LV.moving=true; LV.mvT=0; LV.n++; LV.fill.fill(0); }
+  LV.lastDone=done;
+  const ps=lvNum('xMB_PackMLmodeState'); LV.state=ps==null?'':(LV_STATES[ps&255]||String(ps&255));
+}
+function updateLive(dt){
+  const tp=TP(), live=tp&&tp.live();
+  if(LV.zT!=null){ if(LV.z==null||Math.abs(LV.zT-LV.z)>800) LV.z=LV.zT; else { const vm=2500*dt; LV.z+=Math.max(-vm,Math.min(vm,LV.zT-LV.z)); } }
+  if(LV.cTgt!=null){ const k=dt/0.4; LV.open+=Math.max(-k,Math.min(k,LV.cTgt-LV.open)); if(LV.cTgt===1&&LV.oS) LV.open=1; if(LV.cTgt===0&&LV.cS) LV.open=0; }
+  if(LV.moving){ LV.mvT+=dt; LV.sConv=posTrap(LV.mvT,IDX_DIST,P.vC,P.aC); if(LV.mvT>=tTrap(IDX_DIST,P.vC,P.aC)){ LV.moving=false; LV.sConv=1; } }
+  else LV.sConv=1;
+  for(let i=0;i<NNOZ;i++) if(LV.noz[i]) LV.fill[i]=Math.min(1,LV.fill[i]+dt/Math.max(0.3,(TM.tClose[i]||TM.T)-TM.tValve));
+  const z=LV.z==null?P.zWait:LV.z, h=P.zNeck-z;   // tip height above the neck top
+  const n=LV.n, act=P.head;
+  gA.position.z=act==='A'?DZ.A:0; gB.position.z=act==='B'?DZ.B:0;
+  const dyAct=TM.dyHome+(h-P.wait);
+  gAy.position.y=act==='A'?dyAct:TM.dyHome; gBy.position.y=act==='B'?dyAct:TM.dyHome;
+  const off=LV.open*P.cStroke; gC1.position.z=off; gC2.position.z=-off;
+  gCy.position.y=P.neckY-CENTR_SEL.topY;
+  const by=baseY(), tipZ=P.bottleH+h, lvl=bottleLiq.geometry.attributes.aLvl, Lfull=TM.sub.Lfin, lv=[]; let bi=0;
+  for(let i=0;i<NNOZ;i++) lv.push(levelFor(LV.fill[i]*Q.vol/P.rho,tipZ));
+  for(let m=n-2;m<n-2+NB;m++){
+    const slot=(n-m)-1+LV.sConv;
+    for(let r=0;r<2;r++)for(let c=0;c<NCOL;c++){
+      const level=m<n?Lfull:m>n?0:lv[r*NCOL+c];
+      const x=COLX0+PITCH*c-slot*IDX_DIST, zz=STZ+(r?ROWOFF:-ROWOFF), v=(x>MD.vis[0]&&x<MD.vis[1])?1:0;
+      dummy.position.set(x,by,zz); dummy.scale.set(v,v,v); dummy.updateMatrix(); bottleBody.setMatrixAt(bi,dummy.matrix);
+      const lvv=v&&level>0.3?1:0; dummy.scale.set(lvv,lvv,lvv); dummy.updateMatrix(); bottleLiq.setMatrixAt(bi,dummy.matrix);
+      const sc=secAt(level); lvl.setXYZW(bi,level,sc[0]/2*.985,sc[1]/2*.985,sc[2]*.985);
+      dummy.position.set(x,by-15,zz); dummy.scale.set(v,v,v); dummy.updateMatrix(); carriers.setMatrixAt(bi,dummy.matrix);
+      bi++;
+    }
+  }
+  bottleBody.instanceMatrix.needsUpdate=true; bottleLiq.instanceMatrix.needsUpdate=true; lvl.needsUpdate=true; carriers.instanceMatrix.needsUpdate=true;
+  const tipY=P.neckY+h; let si=0;
+  for(let r=0;r<2;r++)for(let c=0;c<NCOL;c++){
+    const i=r*NCOL+c, surf=by+lv[i], on=LV.noz[i]&&tipY>surf;
+    dummy.position.set(COLX0+PITCH*c,tipY,STZ+(r?ROWOFF:-ROWOFF));
+    dummy.scale.set(1,on?Math.max(1,tipY-surf):0.0001,1); dummy.updateMatrix(); streamMesh.setMatrixAt(si++,dummy.matrix);
+  }
+  streamMesh.instanceMatrix.needsUpdate=true;
+  return {live,z,h};
+}
+function hudLive(st){
+  const nOpen=LV.noz.filter(Boolean).length;
+  $('phName').textContent=st.live?('PLC: '+(LV.state||'—')):(LV.seen?'PLC: brak nowych danych':'PLC: czekam na dane z pośrednika');
+  $('phDot').style.background=st.live?'var(--ok, #1a8f3a)':'var(--warn, #c77700)';
+  $('phProg').style.width=(100*nOpen/NNOZ)+'%';
+  $('phHead').textContent='Na żywo z PLC · oś N1 '+(LV.z==null?'—':fmt(LV.z,1)+' mm');
+  $('sceneBeam').textContent='· na żywo';
+  $('beamProg').style.width=(100*Math.min(1,Math.max(0,(P.wait-st.h)/Math.max(1,P.wait+P.d1))))+'%';
+  $('posBadge').textContent=`końcówka ${fmt(st.h,0)} mm od krawędzi szyjki · centrownik ${LV.open>.99?'otwarty':LV.open<.01?'zamknięty':'w ruchu'}`;
+  $('taktProg').style.width=(LV.moving?100*LV.sConv:0)+'%';
+  $('tLbl').textContent=`partia #${LV.n} · zawory ${nOpen}/${NNOZ}`;
+  $('dockFoot').textContent='Stan z PLC FL1: belka (rActPosNozzle), centrownik, zawory dysz, nośniki po sygnale Done stacji'+(LV.moving?' · Multicarrier w ruchu':'');
+}
+
 let prev=performance.now(), bgKey='';
 function frame(now){
   const dt=Math.min(.1,(now-prev)/1000); prev=now;
   if(SEQ.mode!=='prod'){
     if(playing){ const b=stepOn()?seqNextB(SEQ.t):Infinity; SEQ.t+=dt*speed; if(SEQ.t>=b){ SEQ.t=b+1e-6; setPlay(false); } if(SEQ.t>=SEQ.T){ SEQ.t=SEQ.T-1e-6; setPlay(false); } }
     const d=seqDraw(); if(d){ seqUpdate3D(d,now); if(now-lastHud>60){lastHud=now;seqHud(d);} }
+  } else if(LV.on){
+    const st=updateLive(dt);
+    if(now-lastHud>60){lastHud=now;hudLive(st);}
   } else {
   if(playing){ const b=stepOn()?prodNextB(T_clock):Infinity; T_clock+=dt*speed; if(T_clock>=b){ T_clock=b+1e-6; setPlay(false); } }
   const st=update(T_clock);
