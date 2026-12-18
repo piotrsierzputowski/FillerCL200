@@ -52,7 +52,7 @@ const AXES=[['N1','N1_Axis','oś pionowa dysz','mm'],['P1','P1_Axis','napęd poz
   ['R2','Rotator2_Axis','rotator 2','°/10'],['R3','Rotator3_Axis','rotator 3','°/10'],['R4','Rotator4_Axis','rotator 4','°/10']];
 const AXV=['twin_xSimAxes','g_xSercos3SimulatedMode','twin_fbHomeN1.iStep','twin_fbHomeP1.iStep','MAN_INIT.distep_Work_MAN_INIT',
   'machine.state.nozzleSafetyPos','machine.state.axisYhomed','machine.state.axisPhomed','machine.state.initializationRunning']
-  .concat(...AXES.map(a=>[a[1]+'.Axis.etAxisState',a[1]+'.Axis.lrPosition']));
+  .concat(...AXES.map(a=>[a[1]+'.Axis.etAxisState',a[1]+'.Axis.lrPosition',a[1]+'.WorkingMode.CurrentState']));
 const TWIN_SUBS=['twin_xAlarmMask'].concat(ALW.map(a=>a[2]),ALW.map(a=>a[3]),SIMV,AXV);
 
 let subs=[].concat(
@@ -121,9 +121,10 @@ function renderAxes(){
     ' · krok MAN_INIT '+(val('MAN_INIT.distep_Work_MAN_INIT')??'—')+' · N1 zbazowana '+(isT(val('machine.state.axisYhomed'))?'tak':'nie')+
     ' · P1 zbazowana '+(isT(val('machine.state.axisPhomed'))?'tak':'nie')+' · czujnik bezp. dysz '+(isT(val('machine.state.nozzleSafetyPos'))?'tak':'nie');
   const hs=k=>{ const v=num(val('twin_fbHome'+k+'.iStep')); return isNaN(v)?'—':(HOME_STEP[v]||String(v)); };
-  $ax.replaceChildren(h('div',{class:'plc-simrow plc-simhd'},h('span',null,'Oś'),h('span',null,'Stan (DAL)'),h('span',null,'Pozycja'),h('span',null,'Homing (twin)')),
+  $ax.replaceChildren(h('div',{class:'plc-simrow plc-simhd'},h('span',null,'Oś · tryb'),h('span',null,'Stan (DAL)'),h('span',null,'Pozycja'),h('span',null,'Homing (twin)')),
     ...AXES.map(([k,ax,lbl,u])=>{ const p=num(val(ax+'.Axis.lrPosition'));
-      return h('div',{class:'plc-simrow'},h('span',null,k+' · '+lbl),h('span',{class:'mono'},String(val(ax+'.Axis.etAxisState')??'—')),
+      const wm=val(ax+'.WorkingMode.CurrentState'), wmt=wm==null?'':/sim|^0$/i.test(String(wm))?' · symulowana':' · '+String(wm);
+      return h('div',{class:'plc-simrow'},h('span',null,k+' · '+lbl+wmt),h('span',{class:'mono'},String(val(ax+'.Axis.etAxisState')??'—')),
         h('span',{class:'mono'},isNaN(p)?'—':p.toFixed(1)+' '+u),h('span',null,k==='N1'||k==='P1'?hs(k):'')); }));
 }
 function renderSim(){
@@ -173,7 +174,7 @@ $body.append(
       $sim,
       h('h3',null,'Osie (serwa Sercos, Lexium 32S)'),$axHead,
       h('div',{class:'plc-btns'},
-        h('button',{class:'btn primary',type:'button',title:'Wymaga osi w trybie Simulated working mode (parametr WorkingMode / DesiredState = 0 w ME)',onclick:()=>write({twin_xSimAxes:'TRUE'})},'Osie symulowane'),
+        h('button',{class:'btn primary',type:'button',title:'Bez rozruchu Sercos, homing N1/P1 przejazdem do czujnika zera (FB_TwinHome), czujnik bezpiecznej pozycji dysz z pozycji N1. W symulatorze ME osie są już w trybie Simulated (WorkingMode.CurrentState).',onclick:()=>write({twin_xSimAxes:'TRUE'})},'Osie symulowane'),
         h('button',{class:'btn',type:'button',onclick:()=>write({twin_xSimAxes:'FALSE'})},'Napędy Sercos')),
       $ax,
       h('h3',null,'Alarmy w symulacji (maska, tylko gałąź twin-simulation)'),$almHead,
