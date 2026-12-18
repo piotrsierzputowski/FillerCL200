@@ -72,3 +72,14 @@
 #hmiCard .hmi-edit{display:flex;gap:4px}
 #hmiCard .hmi-in{width:100%;min-width:0;border:1px solid #bbb;border-radius:4px;padding:4px 6px;font-size:12.5px;background:#fff;color:#222}
 #hmiCard .hmi-prow .hmi-mb{margin:0;justify-content:flex-end}
+/* recipe from SQLite */
+#hmiCard .hmi-mtile.rec{background:#e6f3fb;outline:1px solid #0a84c6}
+#hmiCard .hmi-rtop{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:6px;font-size:12.5px;font-weight:700;color:#334}
+#hmiCard .hmi-ropts{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12px;margin:4px 0 8px;color:#334}
+#hmiCard .hmi-ropts label{display:flex;gap:5px;align-items:center;cursor:pointer}
+#hmiCard .hmi-rcnt{margin-left:auto;color:#667}
+#hmiCard .hmi-rerr{background:#fde8e8;color:#a11;border-radius:4px;padding:6px 8px;font-size:12px;margin-bottom:6px}
+#hmiCard .hmi-prow.rec{grid-template-columns:22px minmax(0,1fr) 130px 160px}
+#hmiCard .hmi-prow.rec .hmi-pn small{display:block;color:#999;font-size:10.5px}
+#hmiCard .hmi-prow.rec .file{color:#7a4b00}
+#hmiCard .hmi-prow.rec.diff{background:#fff6df}

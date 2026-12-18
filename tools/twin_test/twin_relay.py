@@ -6,6 +6,8 @@ Browser side (HTTP, 127.0.0.1:8766, CORS open, so the simulator also works from 
   POST /subscribe   {"vars": [expr, ...]}   list of PLC expressions to read every cycle
   POST /write       {"expr": "value", ...}  values to write (ST literals: TRUE, 16#FF, 12, 'txt')
   GET  /status      relay state (bridge alive, last cycle)
+  GET  /recipes?path=<file.sqlite>   UniTouch recipe database (read-only): {"path", "current", "recipes":
+                    [{"id", "name", "values": {parameter Id: value}}]}; without path: def.sqlite in the repository root
 
 Bridge side (UDP): PLC data arrive on 5031, commands go to the bridge on 5030.
 Do not run twin_client.py at the same time (it also listens on 5031).
@@ -13,17 +15,52 @@ Do not run twin_client.py at the same time (it also listens on 5031).
 Run:  python twin_relay.py        (Ctrl+C to stop)
 """
 import json
+import os
 import queue
+import sqlite3
 import socket
 import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, quote, urlparse
 
 HTTP_ADDR = ("127.0.0.1", 8766)
 FROM_BRIDGE = ("127.0.0.1", 5031)
 TO_BRIDGE = ("127.0.0.1", 5030)
 RESUBSCRIBE_S = 3.0          # the bridge may be restarted - repeat the subscription
+
+DEFAULT_DB = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "def.sqlite"))
+META_COLS = {"ID", "ID_SORT", "NAME", "LEVEL", "GLOBAL", "PHOTO_NAME", "PDF_NAME", "DESCRIPTION_NAME", "TAGS_NAME"}
+
+
+def read_recipes(path):
+    """UniTouch def.sqlite: table PARAMETERS, one row per recipe, one column per parameter Id (display values)."""
+    path = os.path.normpath(path or DEFAULT_DB)
+    if os.path.splitext(path)[1].lower() not in (".sqlite", ".sqlite3", ".db"):
+        raise ValueError("expected a .sqlite / .db file")
+    if not os.path.isfile(path):
+        raise ValueError("file not found: " + path)
+    con = sqlite3.connect("file:%s?mode=ro" % quote(path.replace("\\", "/"), safe="/:"), uri=True)
+    try:
+        cols = [r[1] for r in con.execute("PRAGMA table_info(PARAMETERS)")]
+        if not cols:
+            raise ValueError("no PARAMETERS table (not a UniTouch recipe database)")
+        recipes = []
+        for row in con.execute("SELECT * FROM PARAMETERS ORDER BY ID_SORT, ID"):
+            r = dict(zip(cols, row))
+            recipes.append({"id": r.get("ID"), "name": r.get("NAME"),
+                            "values": {k: v for k, v in r.items() if k not in META_COLS and v is not None}})
+        current = None
+        try:
+            v = con.execute("SELECT CURRENT_RECIPE_ID FROM VOLATILE_PARAMETERS LIMIT 1").fetchone()
+            current = v[0] if v else None
+        except sqlite3.Error:
+            pass
+        return {"path": path, "current": current, "recipes": recipes}
+    finally:
+        con.close()
+
 
 udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 lock = threading.Lock()
@@ -137,6 +174,13 @@ class Handler(BaseHTTPRequestHandler):
                 with lock:
                     if q in clients:
                         clients.remove(q)
+            return
+        if self.path.startswith("/recipes"):
+            q = parse_qs(urlparse(self.path).query)
+            try:
+                self._json(read_recipes((q.get("path") or [""])[0].strip().strip('"')))
+            except (ValueError, sqlite3.Error) as ex:
+                self._json({"error": str(ex)}, 400)
             return
         if self.path.startswith("/status"):
             with lock:

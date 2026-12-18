@@ -148,22 +148,25 @@ function shown(it){
   if(typeof v==='boolean') return v?'1':'0';
   const d=delta(it); return d<1?(v*d).toFixed(decs(d)):String(v);
 }
-function writeParam(it,valStr){
-  const r=it.reg; if(!avail(r)) return;
+/* PLC writes for a parameter value as shown on the HMI (scaled number or enum index); throws a message if invalid */
+function paramWrites(it,valStr){
+  const r=it.reg; if(!avail(r)) throw 'brak zmiennej w PLC';
   if(it.Type==='enum'){
-    const i=parseInt(valStr,10);
-    if('bit' in r) return P.write({[r.e]:i?'TRUE':'FALSE'});
-    return P.write({[r.e]:String(i)});
+    const i=parseInt(valStr,10); if(!isFinite(i)) throw 'niepoprawna wartość '+valStr;
+    return 'bit' in r?{[r.e]:i?'TRUE':'FALSE'}:{[r.e]:String(i)};
   }
-  const v=parseFloat(String(valStr).replace(',','.')); if(!isFinite(v)) return alert('Niepoprawna wartość');
+  const v=parseFloat(String(valStr).replace(',','.')); if(!isFinite(v)) throw 'niepoprawna wartość '+valStr;
   const mn=parseFloat(it.ValueMin), mx=parseFloat(it.ValueMax);
-  if(isFinite(mn)&&v<mn||isFinite(mx)&&v>mx) return alert('Poza zakresem '+(it.ValueMin||'')+' … '+(it.ValueMax||''));
+  if(isFinite(mn)&&v<mn||isFinite(mx)&&v>mx) throw 'poza zakresem '+(it.ValueMin||'')+' … '+(it.ValueMax||'');
   const d=delta(it); let raw=Math.round(d<1?v/d:v);
-  if(r.e2){ const u=raw>>>0; return P.write({[r.e]:'16#'+(u&0xFFFF).toString(16).toUpperCase(),[r.e2]:'16#'+(u>>>16).toString(16).toUpperCase()}); }
-  if('bit' in r) return P.write({[r.e]:raw?'TRUE':'FALSE'});
-  if(r.t==='INT') return P.write({[r.e]:String(raw)});
+  if(r.e2){ const u=raw>>>0; return {[r.e]:'16#'+(u&0xFFFF).toString(16).toUpperCase(),[r.e2]:'16#'+(u>>>16).toString(16).toUpperCase()}; }
+  if('bit' in r) return {[r.e]:raw?'TRUE':'FALSE'};
+  if(r.t==='INT') return {[r.e]:String(raw)};
   if(raw<0) raw+=65536;
-  P.write({[r.e]:'16#'+(raw&0xFFFF).toString(16).toUpperCase()});
+  return {[r.e]:'16#'+(raw&0xFFFF).toString(16).toUpperCase()};
+}
+function writeParam(it,valStr){
+  try{ P.write(paramWrites(it,valStr)); }catch(msg){ alert(T(it)+': '+msg); }
 }
 function mechRow(it){
   const m=it.mech, st=m.status, st2=m.status2;
@@ -221,13 +224,136 @@ function listSubs(n){
   (n.items||[]).forEach(it=>{ add(it.reg); if(it.mech){ add(it.mech.status); add(it.mech.status2); } });
   return [...s];
 }
+/* ---------- recipe from a UniTouch database (def.sqlite, read by the relay) ---------- */
+const RECIPE={Id:'RECIPE',Name:'Receptura z pliku SQLite',recipe:true};
+const REC_KEY='hmiRecipe';                       // {path, id, auto}
+const recCfg=()=>{ try{ return JSON.parse(localStorage.getItem(REC_KEY))||{}; }catch(e){ return {}; } };
+const saveRec=o=>localStorage.setItem(REC_KEY,JSON.stringify(Object.assign(recCfg(),o)));
+let recDb=null, recErr='', onlyDiff=true, autoDone=false;
+const PARAMS=(()=>{                              // parameter Id -> {it, group} (first occurrence in the menu)
+  const m={};
+  let i=0;
+  (function walk(n,grp){ (n.items||[]).forEach(it=>{ if(!m[it.Id]) m[it.Id]={it,group:grp,ord:i++}; }); (n.kids||[]).forEach(k=>walk(k,grp?grp+' › '+T(k):T(k))); })(D.menu,'');
+  return m;
+})();
+const editable=it=>!it.mech&&avail(it.reg)&&!RO(it);
+function recRows(){
+  const rec=recDb&&recDb.recipes.find(r=>String(r.id)===String(recCfg().id)); if(!rec) return [];
+  return Object.keys(rec.values).filter(id=>PARAMS[id]&&editable(PARAMS[id].it)).map(id=>{
+    const {it,group,ord}=PARAMS[id]; return {id,it,group,ord,file:String(rec.values[id])};
+  }).sort((a,b)=>a.ord-b.ord);
+}
+function same(it,file){
+  const v=rawOf(it); if(v==null) return null;
+  if(it.Type==='enum') return parseInt(file,10)===(typeof v==='boolean'?(v?1:0):v);
+  const d=delta(it), f=parseFloat(String(file).replace(',','.'));
+  return isFinite(f)&&Math.abs((d<1?v*d:v)-f)<(d<1?d/2:0.5);
+}
+function recFileText(it,file){
+  if(it.Type==='enum'){ const t=(it.Values||'').split(';')[parseInt(file,10)]; return t!=null?t:file; }
+  return file+(it.Unit?' '+it.Unit:'');
+}
+async function loadRecipes(path){
+  recErr=''; recDb=null; built=null; render();
+  try{
+    const r=await fetch(P.relay+'/recipes?path='+encodeURIComponent(path||''));
+    const j=await r.json(); if(j.error) throw j.error;
+    recDb=j; const c=recCfg();
+    if(!j.recipes.some(x=>String(x.id)===String(c.id))) saveRec({id:j.current!=null?j.current:(j.recipes[0]||{}).id});
+    saveRec({path:path||''});
+  }catch(e){ recErr=String(e&&e.message||e); if(/fetch/i.test(recErr)) recErr='brak połączenia z pośrednikiem ('+P.relay+') - uruchom twin_relay.py'; }
+  built=null; render();
+}
+function applyRecipe(rows,why){
+  const o={}, bad=[];
+  rows.forEach(x=>{ try{ Object.assign(o,paramWrites(x.it,x.file)); }catch(msg){ bad.push(T(x.it)+': '+msg); } });
+  const n=Object.keys(o).length;
+  if(n) P.write(o);
+  const rec=recDb.recipes.find(r=>String(r.id)===String(recCfg().id));
+  if(P.log) P.log('Receptura „'+(rec?rec.name:'?')+'”'+(why?' ('+why+')':'')+': zapis '+n+' zmiennych'+(bad.length?', pominięte '+bad.length:''),bad.length>0);
+  if(bad.length) console.warn('Receptura - pominięte:',bad);
+  return bad;
+}
+function buildRecipe(){
+  const c=recCfg();
+  const $path=h('input',{class:'hmi-in',type:'text',value:c.path||'',placeholder:'pusta = def.sqlite w katalogu repozytorium, np. E:\\...\\def.sqlite'});
+  $path.addEventListener('keydown',e=>{ if(e.key==='Enter') loadRecipes($path.value.trim()); });
+  const top=h('div',{class:'hmi-rtop'},h('span',null,'Plik bazy UniTouch'),$path,h('button',{class:'hmi-btn on',type:'button',onclick:()=>loadRecipes($path.value.trim())},'Wczytaj plik'));
+  const kids=[top];
+  if(recErr) kids.push(h('div',{class:'hmi-rerr'},'⚠ '+recErr));
+  if(!recDb){ kids.push(h('div',{class:'note'},'Baza parametrów z panelu UniTouch (def.sqlite, tabela PARAMETERS: wiersz = receptura, kolumna = Id parametru z menu.xml). Plik czyta pośrednik twin_relay.py, tylko do odczytu.')); return kids; }
+  const $sel=h('select',{class:'hmi-in'},recDb.recipes.map(r=>h('option',{value:String(r.id)},r.name+(String(r.id)===String(recDb.current)?'  (aktywna na HMI)':''))));
+  $sel.value=String(c.id);
+  $sel.addEventListener('change',()=>{ saveRec({id:$sel.value}); built=null; render(); });
+  const $auto=h('input',{type:'checkbox'}); $auto.checked=!!c.auto;
+  $auto.addEventListener('change',()=>saveRec({auto:$auto.checked}));
+  const $diff=h('input',{type:'checkbox'}); $diff.checked=onlyDiff;
+  $diff.addEventListener('change',()=>{ onlyDiff=$diff.checked; built=null; render(); });
+  const rows=recRows();
+  const $cnt=h('span',{class:'hmi-rcnt'});
+  const $list=h('div',{class:'hmi-plist'});
+  const checks=new Map();
+  rows.forEach(x=>{
+    const $chk=h('input',{type:'checkbox'}); $chk.checked=true; checks.set(x,$chk);
+    const $plc=h('span',{class:'hmi-pv'},'—');
+    const row=h('div',{class:'hmi-prow rec',title:x.id+' · '+x.it.reg.e},$chk,h('span',{class:'hmi-pn'},T(x.it),h('small',null,x.group)),
+      h('span',{class:'hmi-pvw'},$plc),h('span',{class:'hmi-pvw file'},recFileText(x.it,x.file)));
+    $list.append(row);
+    rowUpd.push(()=>{
+      const s=shown(x.it); $plc.textContent=s==null?'—':s+(x.it.Unit&&x.it.Type!=='enum'?' '+x.it.Unit:'');
+      const eq=same(x.it,x.file);
+      row.classList.toggle('diff',eq===false); row.hidden=onlyDiff&&eq===true;
+      if(eq===true&&!row.dataset.touched) $chk.checked=false;
+    });
+    $chk.addEventListener('change',()=>{ row.dataset.touched='1'; });
+  });
+  rowUpd.push(()=>{ const vis=rows.filter(x=>!$list.children[rows.indexOf(x)].hidden);
+    const d=rows.filter(x=>same(x.it,x.file)===false).length, u=rows.filter(x=>same(x.it,x.file)==null).length;
+    $cnt.textContent=rows.length+' parametrów FL1 w recepturze · różnice: '+d+(u?' · bez odczytu: '+u:'')+' · pokazane: '+vis.length; });
+  const go=()=>{
+    const sel=rows.filter(x=>checks.get(x).checked);
+    if(!sel.length) return alert('Nic nie zaznaczono');
+    if(!P.live()&&!confirm('Brak połączenia z PLC - wysłać mimo to?')) return;
+    const bad=applyRecipe(sel,'');
+    if(bad.length) alert('Pominięte ('+bad.length+'):\n'+bad.slice(0,15).join('\n'));
+  };
+  kids.push(h('div',{class:'hmi-rtop'},h('span',null,'Receptura'),$sel,h('button',{class:'hmi-btn on',type:'button',onclick:go},'Zapisz zaznaczone do PLC')),
+    h('div',{class:'hmi-ropts'},h('label',null,$diff,' tylko różnice'),h('label',{title:'Po otwarciu symulatora, gdy most ME połączy się z PLC, wybrana receptura zapisze się sama (raz na otwarcie strony).'},$auto,' zapisz automatycznie po połączeniu z PLC'),$cnt),
+    $list);
+  return kids;
+}
+function recipeSubs(){
+  const s=new Set(); recRows().forEach(x=>{ s.add(base(x.it.reg)); if(x.it.reg.e2) s.add(x.it.reg.e2); }); return [...s];
+}
+// automatic load at start: once per page load, when the bridge is live
+(function autoRecipe(){
+  const c=recCfg(); if(!c.auto) return;
+  let loading=false;
+  P.onUpdate(()=>{
+    if(autoDone||loading||!P.live()) return;
+    loading=true;
+    (recDb?Promise.resolve():loadRecipes(c.path||'')).then(()=>{
+      loading=false; if(autoDone||!recDb) return;
+      autoDone=true; applyRecipe(recRows(),'automatycznie po połączeniu');
+    });
+  });
+})();
+
 function buildSettings(){
   rowUpd=[]; const n=node();
+  if(n.recipe){
+    const crumbs=[h('button',{class:'hmi-crumb',type:'button',onclick:()=>{ path=[D.menu]; built=null; render(); }},'Menu'),h('button',{class:'hmi-crumb',type:'button'},RECIPE.Name)];
+    $screen.replaceChildren(h('div',{class:'hmi-crumbs'},crumbs),...buildRecipe());
+    built=n; P.setSubs('hmi',baseSubs.concat(recipeSubs()));
+    return;
+  }
   const crumbs=path.map((p,i)=>h('button',{class:'hmi-crumb',type:'button',onclick:()=>{ path=path.slice(0,i+1); built=null; render(); }},i?T(p):'Menu'));
   let body;
   if(isList(n)) body=h('div',{class:'hmi-plist'},(n.items||[]).map(paramRow));
-  else body=h('div',{class:'hmi-mgrid'},(n.kids||[]).map(k=>h('button',{class:'hmi-mtile',type:'button',onclick:()=>{ path.push(k); built=null; render(); }},
-      h('b',null,T(k)),h('small',null,isList(k)?((k.items||[]).length+' pozycji'):((k.kids||[]).length+' grup')))));
+  else body=h('div',{class:'hmi-mgrid'},(path.length===1?[h('button',{class:'hmi-mtile rec',type:'button',onclick:()=>{ path.push(RECIPE); built=null; render(); if(!recDb&&!recErr) loadRecipes(recCfg().path||''); }},
+      h('b',null,'⤓ '+RECIPE.Name),h('small',null,recDb?recDb.recipes.length+' receptur · '+recDb.path.split(/[\\/]/).pop():'def.sqlite z panelu UniTouch'))]:[]).concat(
+    (n.kids||[]).map(k=>h('button',{class:'hmi-mtile',type:'button',onclick:()=>{ path.push(k); built=null; render(); }},
+      h('b',null,T(k)),h('small',null,isList(k)?((k.items||[]).length+' pozycji'):((k.kids||[]).length+' grup'))))));
   $screen.replaceChildren(h('div',{class:'hmi-crumbs'},crumbs),body);
   built=n;
   P.setSubs('hmi',baseSubs.concat(isList(n)?listSubs(n):[]));

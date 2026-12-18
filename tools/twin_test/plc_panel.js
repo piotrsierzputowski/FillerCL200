@@ -77,7 +77,8 @@ const subscribe=()=>post('/subscribe',{vars:allSubs().filter(s=>!missing.has(s))
 let subTimer=null;
 // shared access for other panels of the simulator (e.g. the HMI replica, hmi_panel.js)
 window.twinPLC={
-  val, write, isT, num,
+  val, write, isT, num, relay:RELAY,
+  log:(msg,err)=>log(msg,err),
   missing:e=>missing.has(e),
   live:()=>lastAt&&(Date.now()-lastAt)<3000,
   setSubs(owner,list){ extraSubs[owner]=list.slice(); clearTimeout(subTimer); subTimer=setTimeout(subscribe,150); },
