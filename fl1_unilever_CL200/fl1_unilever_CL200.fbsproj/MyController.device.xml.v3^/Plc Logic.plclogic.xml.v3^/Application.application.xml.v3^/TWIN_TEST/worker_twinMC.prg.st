@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 // Digital twin: Multicarrier model. The simulator has no MC, so with twin_xSimMC the MC inputs read from EtherNet/IP
 // (work_ethIP_mc_in) are replaced here: watchdog toggles, and the station handshake runs as the MC would do it -
-// Start[0] -> filler Done[0] -> Start[1] -> Done[1] -> Start[2] -> Done[2] -> starts cleared, batch transport
+// Start[0] -> filler Done[0] -> +Start[1] -> Done[1] -> +Start[2] -> Done[2] -> all starts cleared, batch transport
 // (twin_tMcTransport), next batch. Runs only with the MC interface on (machine.state.pickPlaceMCInterface) and the
 // machine active. Called from work_ethIP_mc_io after work_ethIP_mc_in.
 PROGRAM worker_twinMC
@@ -69,8 +69,9 @@ CASE iStep OF
 	END_IF
 END_CASE
 
-// starts written every cycle from the step (held while waiting for Done)
-ETH_MCToFl_SDI_In.Start[0]:= (iStep = 10);
-ETH_MCToFl_SDI_In.Start[1]:= (iStep = 20);
-ETH_MCToFl_SDI_In.Start[2]:= (iStep = 30);
+// starts written every cycle from the step; they add up (Start[0] stays on with Start[1], both with Start[2])
+// and all drop together after Done[2], when the batch leaves
+ETH_MCToFl_SDI_In.Start[0]:= (iStep >= 10);
+ETH_MCToFl_SDI_In.Start[1]:= (iStep >= 20);
+ETH_MCToFl_SDI_In.Start[2]:= (iStep >= 30);
 twin_iMcStep:= iStep;
