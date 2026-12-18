@@ -2295,7 +2295,8 @@ function hud(st){
   const cc=$('chCur'); if(cc){const x=chartGeom.L+chartGeom.pw*st.tau/TM.T; cc.setAttribute('x1',x); cc.setAttribute('x2',x);}
 }
 /* ---------- live 3D: machine state from the PLC (Machine Expert simulation, read through the twin relay) ---------- */
-const LV={on:false,z:null,open:1,noz:new Array(NNOZ).fill(false),fill:new Array(NNOZ).fill(0),n:0,
+const LV_HEAD=()=>BEAMZ.B!=null?'B':'A';   // FL1 = beam B of the CL200 model (beam A = FL2); CL100 has one beam
+const LV={bz:[],bp:[],on:false,z:null,open:1,noz:new Array(NNOZ).fill(false),fill:new Array(NNOZ).fill(0),n:0,
   moving:false,mvT:0,sConv:1,lastDone:false,state:'',seen:false};
 const LV_DONE=[0,1,2].map(i=>'machine.filler_data_station.StationOut.Done['+i+']');
 const LV_START=[0,1,2].map(i=>'machine.filler_data_station.StationIn.Start['+i+']');
@@ -2308,22 +2309,29 @@ function setLive(on){
   const tp=TP();
   if(on&&!tp){ alert('Brak panelu PLC w tej stronie.'); return; }
   LV.on=on; $('liveBtn').setAttribute('aria-pressed',String(on)); document.body.classList.toggle('live3d',on);
-  if(on){ if(SEQ.mode!=='prod') setMode('prod'); LV.seen=false; LV.z=null; LV.zT=null; LV.cTgt=null;
+  if(on){ if(SEQ.mode!=='prod') setMode('prod'); LV.seen=false; LV.z=null; LV.zT=null; LV.cTgt=null; LV.bz=[]; LV.bp=[]; LV.h=null; LV.tPk=null; LV.dtPk=null;
     if(!LV.hooked){ LV.hooked=true; tp.onUpdate(lvSample); } }
   if(tp) tp.setSubs('3d',on?LV_SUBS:[]);
 }
 $('liveBtn').addEventListener('click',()=>setLive(!LV.on));
+// PLC samples come in packets a few times per second: the 3D view shows them a little delayed (1.5 packet intervals)
+// and interpolates linearly between them, so the axes move smoothly and never overshoot
+function lvPush(b,v){ const t=performance.now(); if(v==null) return; b.push([t,v]); while(b.length>2&&b[1][0]<t-5000) b.shift(); }
+function lvAt(b,t){ if(!b.length) return null; if(t<=b[0][0]) return b[0][1];
+  for(let i=b.length-1;i>=0;i--) if(b[i][0]<=t){ if(i===b.length-1) return b[i][1]; const [t0,v0]=b[i],[t1,v1]=b[i+1]; return t1>t0?v0+(v1-v0)*(t-t0)/(t1-t0):v1; }
+  return b[0][1]; }
 function lvNum(e){ const tp=TP(), n=tp?tp.num(tp.val(e)):NaN; return isNaN(n)?null:n; }
 function lvBool(e){ const tp=TP(), v=tp?tp.val(e):undefined; return v==null?null:tp.isT(v); }
 // sampled on every PLC data packet (also while the 3D loop is paused in a background tab), so no edge is lost
 function lvSample(){
   if(!LV.on) return;
   LV.seen=true;
+  const tn=performance.now(); if(LV.tPk!=null){ const d=tn-LV.tPk; if(d>5&&d<3000) LV.dtPk=LV.dtPk==null?d:LV.dtPk*0.8+d*0.2; } LV.tPk=tn;
   // vertical axis of the nozzles: position in mm, down = + (same as the recipe positions)
-  const zt=lvNum('rActPosNozzle'); if(zt!=null) LV.zT=zt;
-  // horizontal drive P1: 0 = beam over the bottles (filling position), 1 = cleaning / wait position
-  const p1=lvNum('twin_lrPosP1'), pw=lvNum('wMB_ServoPush_PosWait'), pf=lvNum('wMB_ServoPush_PosFilling');
-  LV.p1=p1; LV.hT=(p1==null||pw==null||pf==null||Math.abs(pw-pf)<1)?null:Math.max(-0.5,Math.min(1.5,(p1-pf)/(pw-pf)));
+  const zt=lvNum('rActPosNozzle'); if(zt!=null){ LV.zT=zt; lvPush(LV.bz,zt); }
+  // horizontal drive P1 (0.1 mm): 0 = beam over the cleaning collectors, PosFilling = beam over the bottles
+  const p1=lvNum('twin_lrPosP1'), pf=lvNum('wMB_ServoPush_PosFilling');
+  LV.p1=p1; LV.pf=pf!=null&&pf>10?pf:null; lvPush(LV.bp,p1);
   const hn=lvNum('twin_aAx[1].iHomeStep'), hp=lvNum('twin_aAx[2].iHomeStep');
   LV.home=hn===10||hn===20?'homing N1 (przejazd do czujnika zera)':hp===10||hp===20?'homing P1 (przejazd do czujnika zera)':
     lvBool('machine.state.initializationRunning')?'inicjalizacja':'';
@@ -2341,15 +2349,19 @@ function lvSample(){
 }
 function updateLive(dt){
   const tp=TP(), live=tp&&tp.live();
-  if(LV.zT!=null){ if(LV.z==null||Math.abs(LV.zT-LV.z)>800) LV.z=LV.zT; else { const vm=2500*dt; LV.z+=Math.max(-vm,Math.min(vm,LV.zT-LV.z)); } }
+  const tShow=performance.now()-Math.max(60,Math.min(800,1.5*(LV.dtPk||200)));
+  const zs=lvAt(LV.bz,tShow); if(zs!=null) LV.z=zs;
+  const ps=lvAt(LV.bp,tShow), act=LV_HEAD(), cz=IS100?-2205-BEAMZ.A:0;
+  // P1 = 0 over the collectors (beam at its home, cz); without PosFilling the beam distance to the bottles in 0.1 mm
+  const pfill=LV.pf||Math.abs(DZ[act]-cz)*10;
+  LV.pShow=ps; LV.h=ps==null?null:Math.max(-0.2,Math.min(1.3,ps/pfill));
   if(LV.cTgt!=null){ const k=dt/0.4; LV.open+=Math.max(-k,Math.min(k,LV.cTgt-LV.open)); if(LV.cTgt===1&&LV.oS) LV.open=1; if(LV.cTgt===0&&LV.cS) LV.open=0; }
   if(LV.moving){ LV.mvT+=dt; LV.sConv=posTrap(LV.mvT,IDX_DIST,P.vC,P.aC); if(LV.mvT>=tTrap(IDX_DIST,P.vC,P.aC)){ LV.moving=false; LV.sConv=1; } }
   else LV.sConv=1;
   for(let i=0;i<NNOZ;i++) if(LV.noz[i]) LV.fill[i]=Math.min(1,LV.fill[i]+dt/Math.max(0.3,(TM.tClose[i]||TM.T)-TM.tValve));
   const z=LV.z==null?P.zWait:LV.z, h=P.zNeck-z;   // tip height above the neck top
-  const n=LV.n, act=P.head;
-  if(LV.hT!=null){ const k=Math.min(1,dt*4); LV.h=LV.h==null?LV.hT:LV.h+(LV.hT-LV.h)*k; }
-  const cz=IS100?-2205-BEAMZ.A:0, zH=LV.h==null?DZ[act]:DZ[act]+(cz-DZ[act])*LV.h;   // same horizontal path as in venting / CIP
+  const n=LV.n;
+  const zH=LV.h==null?DZ[act]:cz+(DZ[act]-cz)*LV.h;   // same horizontal path as in venting / CIP
   gA.position.z=act==='A'?zH:0; gB.position.z=act==='B'?zH:0;
   const dyAct=TM.dyHome+(h-P.wait);
   gAy.position.y=act==='A'?dyAct:TM.dyHome; gBy.position.y=act==='B'?dyAct:TM.dyHome;
@@ -2384,8 +2396,8 @@ function hudLive(st){
   $('phName').textContent=st.live?('PLC: '+(LV.state||'—')):(LV.seen?'PLC: brak nowych danych':'PLC: czekam na dane z pośrednika');
   $('phDot').style.background=st.live?'var(--ok, #1a8f3a)':'var(--warn, #c77700)';
   $('phProg').style.width=(100*nOpen/NNOZ)+'%';
-  $('phHead').textContent='Na żywo z PLC · oś N1 '+(LV.z==null?'—':fmt(LV.z,1)+' mm')+' · P1 '+(LV.p1==null?'—':fmt(LV.p1,1)+' mm')+(LV.home?' · '+LV.home:'');
-  $('sceneBeam').textContent='· na żywo';
+  $('phHead').textContent='Na żywo z PLC · oś N1 '+(LV.z==null?'—':fmt(LV.z,1)+' mm')+' · P1 '+(LV.pShow==null?'—':fmt(LV.pShow/10,1)+' mm')+(LV.home?' · '+LV.home:'');
+  $('sceneBeam').textContent='· na żywo · FL1'+(LV_HEAD()==='B'?' (belka B)':'');
   $('beamProg').style.width=(100*Math.min(1,Math.max(0,(P.wait-st.h)/Math.max(1,P.wait+P.d1))))+'%';
   $('posBadge').textContent=`końcówka ${fmt(st.h,0)} mm od krawędzi szyjki · centrownik ${LV.open>.99?'otwarty':LV.open<.01?'zamknięty':'w ruchu'}`;
   $('taktProg').style.width=(LV.moving?100*LV.sConv:0)+'%';
