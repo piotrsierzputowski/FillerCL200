@@ -165,6 +165,15 @@ function paramWrites(it,valStr){
   if(raw<0) raw+=65536;
   return {[r.e]:'16#'+(raw&0xFFFF).toString(16).toUpperCase()};
 }
+/* writes of a raw register value (as read from the PLC) to the parameter register */
+function rawWrites(it,raw){
+  const r=it.reg; if(!avail(r)) throw 'brak zmiennej w PLC';
+  if(r.e2){ const u=raw>>>0; return {[r.e]:'16#'+(u&0xFFFF).toString(16).toUpperCase(),[r.e2]:'16#'+(u>>>16).toString(16).toUpperCase()}; }
+  if('bit' in r) return {[r.e]:raw?'TRUE':'FALSE'};
+  if(r.t==='INT') return {[r.e]:String(raw)};
+  if(raw<0) raw+=65536;
+  return {[r.e]:'16#'+(raw&0xFFFF).toString(16).toUpperCase()};
+}
 function writeParam(it,valStr){
   try{ P.write(paramWrites(it,valStr)); }catch(msg){ alert(T(it)+': '+msg); }
 }
@@ -175,7 +184,7 @@ function mechRow(it){
     if(m.StatusVisu==='False'||m.StatusVisu==='false'||!st){ $st.textContent=''; return; }
     const a=rv(st), b=st2?rv(st2):null;
     if(a==null){ $st.textContent=avail(st)?'—':''; return; }
-    if(typeof a!=='boolean'){ $st.textContent=String(a); return; }
+    if(typeof a!=='boolean'){ const d=delta(it); $st.textContent=(m.Type==='MECH.POS'&&d<1?(a*d).toFixed(decs(d)):String(a))+(m.Type==='MECH.POS'&&it.Unit?' '+it.Unit:''); return; }
     if(st2&&b!=null){ $st.textContent=clean(a&&b?m.FullStatus:a?m.OnStatus:b?m.OffStatus:m.NoneStatus); }
     else $st.textContent=clean(a?m.OnStatus:m.OffStatus);
     $st.classList.toggle('on',a===true);
@@ -191,14 +200,22 @@ function mechRow(it){
     return b;
   };
   if(m.OnButtonVisu==='True'&&m.OnButton) btns.push(mk(m.OnButton,m.set,'on',m.Confirm==='True'?(m.ConfirmText||T(it)+'?'):null));
-  if(m.OffButtonVisu==='True'&&m.OffButton&&!(hold)) btns.push(mk(m.OffButton,m.clear,'off',null));
+  if(m.OffButtonVisu==='True'&&m.OffButton&&!(hold)){
+    if(/^copy$/i.test(m.OffButton)&&!m.clear&&it.reg&&st){   // Copy: actual value (StatusReg) -> parameter (Address)
+      const b=h('button',{class:'hmi-btn off',type:'button',disabled:!(avail(it.reg)&&avail(st)),title:'aktualna wartość → nastawa'},clean(m.OffButton));
+      b.addEventListener('click',()=>{ const a=rv(st); if(a==null||typeof a==='boolean') return;
+        try{ P.write(rawWrites(it,a)); }catch(msg){ alert(T(it)+': '+msg); } });
+      btns.push(b);
+    } else btns.push(mk(m.OffButton,m.clear,'off',null));
+  }
   if(m.ResetButtonVisu==='True'&&m.ResetButton) btns.push(mk(m.ResetButton,m.reset,'rst',null));
   rowUpd.push(upd);
-  const ok=avail(st)||m.set||m.clear;
-  return h('div',{class:'hmi-prow mech'+(ok?'':' na'),title:it.Id},h('span',{class:'hmi-lvl'},'L'+(it.Level||'0')),h('span',{class:'hmi-pn'},T(it)),$st,h('span',{class:'hmi-mb'},btns));
+  const ok=avail(st)||m.set||m.clear||avail(it.reg);
+  const c=it.reg?valueCells(it):null;   // the parameter itself (Address in menu.xml): value and input
+  return h('div',{class:'hmi-prow mech'+(c?' val':'')+(ok?'':' na'),title:c?c.title:it.Id},h('span',{class:'hmi-lvl'},'L'+(it.Level||'0')),h('span',{class:'hmi-pn'},T(it)),
+    ...(c?[c.$val,c.$in]:[]),$st,h('span',{class:'hmi-mb'},btns));
 }
-function paramRow(it){
-  if(it.mech) return mechRow(it);
+function valueCells(it){
   const r=it.reg, ok=avail(r), ro=RO(it)||!ok;
   const $v=h('span',{class:'hmi-pv'},'—');
   let $in=null;
@@ -215,9 +232,14 @@ function paramRow(it){
   }
   rowUpd.push(()=>{ const s=shown(it); $v.textContent=s==null?(ok?'—':''):s;
     if($in&&$in.tagName==='SELECT'&&document.activeElement!==$in){ const v=rawOf(it); if(v!=null) $in.value=String(typeof v==='boolean'?(v?1:0):v); } });
-  return h('div',{class:'hmi-prow'+(ok?'':' na'),title:it.Id+(r&&r.reg?' · ['+r.node+'] '+r.reg:'')+(r&&r.e?' · '+r.e:(r?' · '+why(r):''))},
-    h('span',{class:'hmi-lvl'},'L'+(it.Level||'0')),h('span',{class:'hmi-pn'},T(it)),
-    h('span',{class:'hmi-pvw'},$v,h('small',null,' '+(it.Unit||''))),$in||h('span'));
+  return {ok,$val:h('span',{class:'hmi-pvw'},$v,h('small',null,' '+(it.Unit||''))),$in:$in||h('span'),
+    title:it.Id+(r&&r.reg?' · ['+r.node+'] '+r.reg:'')+(r&&r.e?' · '+r.e:(r?' · '+why(r):''))};
+}
+function paramRow(it){
+  if(it.mech) return mechRow(it);
+  const c=valueCells(it);
+  return h('div',{class:'hmi-prow'+(c.ok?'':' na'),title:c.title},
+    h('span',{class:'hmi-lvl'},'L'+(it.Level||'0')),h('span',{class:'hmi-pn'},T(it)),c.$val,c.$in);
 }
 function listSubs(n){
   const s=new Set(); const add=r=>{ if(avail(r)){ s.add(base(r)); if(r.e2) s.add(r.e2); } };
@@ -234,9 +256,10 @@ const PARAMS=(()=>{                              // parameter Id -> {it, group} 
   const m={};
   let i=0;
   (function walk(n,grp){ (n.items||[]).forEach(it=>{ if(!m[it.Id]) m[it.Id]={it,group:grp,ord:i++}; }); (n.kids||[]).forEach(k=>walk(k,grp?grp+' › '+T(k):T(k))); })(D.menu,'');
+  (D.hidden||[]).forEach(it=>{ if(!m[it.Id]) m[it.Id]={it,group:'ukryte w menu HMI',ord:i++}; });
   return m;
 })();
-const editable=it=>!it.mech&&avail(it.reg)&&!RO(it);
+const editable=it=>avail(it.reg)&&!RO(it);
 function recRows(){
   const rec=recDb&&recDb.recipes.find(r=>String(r.id)===String(recCfg().id)); if(!rec) return [];
   return Object.keys(rec.values).filter(id=>PARAMS[id]&&editable(PARAMS[id].it)).map(id=>{

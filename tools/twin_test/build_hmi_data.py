@@ -7,7 +7,7 @@ Every register reference is resolved to a PLC expression (variable or variable.b
 belongs to the simulated FL1 controller (socket of node FL1) and an AT %MW variable exists.
 
 Usage:  python build_hmi_data.py [UniTouch config dir]
-        default: <repo>/UniTouchV12.8.2_dev_and_config_pdp_3792/config
+        default: <repo>/HMI config (current HMI configuration), else <repo>/UniTouchV12.8.2_dev_and_config_pdp_3792/config
 """
 import glob
 import io
@@ -123,7 +123,9 @@ def write_cmd(reg, val):
 
 
 def main():
-    cfg = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "UniTouchV12.8.2_dev_and_config_pdp_3792", "config")
+    cfg = sys.argv[1] if len(sys.argv) > 1 else next(
+        d for d in (os.path.join(ROOT, "HMI config"), os.path.join(ROOT, "UniTouchV12.8.2_dev_and_config_pdp_3792", "config"))
+        if os.path.isfile(os.path.join(d, "menu.xml")))
     mw = plc_mw_map()
     offs = sim_offsets(read(os.path.join(cfg, "comm.xml")))
     R = lambda ref: resolve(ref, offs, mw)
@@ -160,6 +162,7 @@ def main():
     menu_text = strip_comments(read(os.path.join(cfg, "menu.xml")))
     root = {"Name": "Menu", "Id": "ROOT", "kids": [], "items": []}
     stack = [root]
+    hidden = {}     # parameters of inactive menus / items with a register: only for loading recipes
     for m in re.finditer(r"<(/?)(node|Item)\b([^>]*?)(/?)>", menu_text, re.S):
         close, tag, body, selfclose = m.group(1), m.group(2), m.group(3), m.group(4)
         if tag == "node":
@@ -178,14 +181,17 @@ def main():
                 stack.append(n)
         elif not close:
             a = dict(re.findall(r'([A-Za-z_][\w.]*)\s*=\s*"([^"]*)"', body))
-            if stack[-1].get("skip") or a.get("Active", "true").lower() == "false":
-                continue
             it = {k: a.get(k, "") for k in ("Name", "Id", "Type", "Level", "Unit", "ValueMin", "ValueMax",
                                            "ValueDef", "ValueDelta", "Values", "Specials")}
+            # the value of a parameter is at Address; MECH.IO items have also buttons / status from mechsettings.xml
+            if a.get("Address") and a.get("Address") != "INTERNAL":
+                it["reg"] = R(a.get("Address"))
+            if stack[-1].get("skip") or a.get("Active", "true").lower() == "false":
+                if (it.get("reg") or {}).get("e") and a.get("Id") not in hidden:
+                    hidden[a.get("Id")] = it
+                continue
             if a.get("Specials") == "MECH.IO" and a.get("Id") in mset:
                 it["mech"] = mset[a["Id"]]
-            elif a.get("Address") and a.get("Address") != "INTERNAL":
-                it["reg"] = R(a.get("Address"))
             stack[-1]["items"].append(it)
 
     alarms = []
@@ -229,6 +235,18 @@ def main():
         for k in n["kids"]:
             walk(k)
     walk(root)
+    shown_ids = set()
+
+    def sids(n):
+        shown_ids.update(i["Id"] for i in n["items"])
+        for k in n["kids"]:
+            sids(k)
+    sids(root)
+    hidden = [it for k, it in hidden.items() if k not in shown_ids and it.get("Specials") not in ("COUNTER", "STATUS", "INFO")]
+    for it in hidden:
+        writes.add(it["reg"]["e"].split(".")[0])
+        if it["reg"].get("e2"):
+            writes.add(it["reg"]["e2"])
 
     used = set()
 
@@ -239,6 +257,7 @@ def main():
         for k in n.get("kids", []):
             ids(k)
     ids(root)
+    used.update(i["Id"] for i in hidden)
     used.update(i["Id"] for i in main_items + packml)
     tr = {k: v for k, v in tr.items() if k in used}
 
@@ -250,7 +269,7 @@ def main():
             return [prune(v) for v in o]
         return o
 
-    data = {"main": main_items, "grid": grid, "packml": packml, "alarms": alarms, "tr": tr, "menu": root,
+    data = {"main": main_items, "grid": grid, "packml": packml, "alarms": alarms, "tr": tr, "menu": root, "hidden": hidden,
             "info": {"source": os.path.basename(os.path.dirname(os.path.abspath(cfg))), "offsets": offs,
                      "mwVars": len(mw), "writeVars": sorted(writes)}}
     data = prune(data)
@@ -276,6 +295,7 @@ def main():
             count(k)
     count(root)
     print("menu: %(items)d items, %(resolved)d registers resolved, %(mech)d mechanical buttons" % cnt)
+    print("hidden parameters with an FL1 register (recipes only): %d" % len(hidden))
     print("write variables: %d (hmi_write_vars.txt)" % len(writes))
 
 
