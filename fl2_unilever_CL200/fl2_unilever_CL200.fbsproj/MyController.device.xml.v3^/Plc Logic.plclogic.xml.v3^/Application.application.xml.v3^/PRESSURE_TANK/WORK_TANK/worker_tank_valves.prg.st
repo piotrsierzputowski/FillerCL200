@@ -463,6 +463,7 @@ machine.io.out.A_MainInletValve:= machine.vA_MainInletValve.state.out;
 IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
 	R_TRIG_InletValve1O(CLK:= machine.vA_MainInletValve.state.outErr, Q=> );	IF R_TRIG_InletValve1O.Q THEN	xTank_MBErr_ProductFeedingValve_A_O:= TRUE;	END_IF
 	R_TRIG_InletValve1C(CLK:= machine.vA_MainInletValve.state.inErr, Q=> );	IF R_TRIG_InletValve1C.Q THEN	xTank_MBErr_ProductFeedingValve_A_C:= TRUE;	END_IF
+END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -547,3 +548,4 @@ machine.io.out.T_CIP_Valve:= machine.vT_CIPValve.state.out;
 IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
 	R_TRIG_CIPValveO(CLK:= machine.vT_CIPValve.state.outErr, Q=> );	IF R_TRIG_CIPValveO.Q THEN	xTank_MBErr_CIPValve_T_O:= TRUE;	END_IF
 	R_TRIG_CIPValveC(CLK:= machine.vT_CIPValve.state.inErr, Q=> );	IF R_TRIG_CIPValveC.Q THEN	xTank_MBErr_CIPValve_T_C:= TRUE;	END_IF
+END_IF
