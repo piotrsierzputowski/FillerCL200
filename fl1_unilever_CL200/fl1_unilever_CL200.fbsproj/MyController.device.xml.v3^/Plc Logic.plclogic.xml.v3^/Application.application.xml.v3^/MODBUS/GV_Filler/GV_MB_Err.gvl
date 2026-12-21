@@ -208,6 +208,7 @@ VAR_GLOBAL
 
 (* ######################################################################################### *)
 	wMBErr9								AT  %MW1011 : WORD;	// 41012
+	wMBWarn0							AT  %MW1012 : WORD;	// 41013 - FIL-52: warnings (no FAULT / globalAlarm)
 
 	xMBErr_CenterDeviceOpenSensor	: BOOL;
 	xMBErr_CenterDeviceCloseSensor	: BOOL;
@@ -259,6 +260,7 @@ VAR_GLOBAL
 
 (* ######################################################################################### *)
 	wErr0_CLR 		AT %MW9002 : WORD;
+	wWarn0_CLR 		AT %MW9012 : WORD;	// 49013 - FIL-52: clear warnings wMBWarn0
 	wErr0_SET 		AT %MW9001 : WORD;
 
 (* ######################################################################################### *)

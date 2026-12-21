@@ -79,6 +79,7 @@ distep_FB_NozzleDosing:= E_NozzleDosingStep.CHECK_PRESET;
 E_NozzleDosingStep.CHECK_PRESET:
 IF rPresetDose < 0 OR rPresetDose < rDoseDeficiency THEN
 	state.err_CalcCorrection:= TRUE;
+	state.doneNotOk:= TRUE;	// FIL-52: product NOT_OK, the other nozzles go on
 	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;	
 ELSIF xFirstDose THEN
 	distep_FB_NozzleDosing:= E_NozzleDosingStep.CALC_FIRST_DOSE;
@@ -93,6 +94,7 @@ rCalcDose := rPresetDose - rDoseDeficiency;
 IF (rCalcDose < 0) OR rPresetDose < rCorrectionDose THEN
 	rCalcDose:= 0;
 	state.err_CalcCorrection:= TRUE;
+	state.doneNotOk:= TRUE;	// FIL-52: product NOT_OK, the other nozzles go on
 	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;	
 END_IF
 rOldPresetDose := rPresetDose;
@@ -158,7 +160,11 @@ END_IF
 (* ################################################# *)
 E_NozzleDosingStep.SETTLE:
 TON_DelayCycle(IN:= TRUE, PT:= T#50MS, Q=> , ET=> );
-IF TON_DelayCycle.Q THEN
+IF xStopDosing THEN
+	// FIL-52: stopped by the dosing module before the valve opened
+	state.doneNotOk:= TRUE;
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;
+ELSIF TON_DelayCycle.Q THEN
 	distep_FB_NozzleDosing:= E_NozzleDosingStep.OPEN_VALVE;	
 END_IF
 
@@ -202,10 +208,17 @@ ELSIF (dwFlowCnt >= dwPresetDose) THEN
 ELSIF TON_CycleTimeout.Q THEN
  	nozzleValve:= FALSE;
 	state.err_DosingCycle:= TRUE;
+	state.doneNotOk:= TRUE;	// FIL-52: product NOT_OK, the other nozzles go on
 	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;
 ELSIF TON_FlowmeterCountError.Q THEN
  	nozzleValve:= FALSE;
 	state.err_FlowmeterCount:= TRUE;
+	state.doneNotOk:= TRUE;	// FIL-52: product NOT_OK, the other nozzles go on
+	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;
+ELSIF xStopDosing THEN
+	// FIL-52: stopped by the dosing module (cycle timeout) - product NOT_OK
+	nozzleValve:= FALSE;
+	state.doneNotOk:= TRUE;
 	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;
 ELSIF extError OR (NOT enable) THEN
 	nozzleValve:= FALSE;
@@ -267,6 +280,7 @@ ELSIF ((rCalcDose + rCorrectionCalc) <= 0 AND rCorrectionCalc < 0) OR
 	(rDoseAtCloseNozzle > rDoseAtEndCorrection)
 THEN
 	state.err_CalcCorrection:= TRUE;
+	state.doneNotOk:= TRUE;	// FIL-52: product NOT_OK, the other nozzles go on
 	distep_FB_NozzleDosing:= E_NozzleDosingStep.STOP;	
 ELSE
 	distep_FB_NozzleDosing:= E_NozzleDosingStep.APPLY_CORRECTION;

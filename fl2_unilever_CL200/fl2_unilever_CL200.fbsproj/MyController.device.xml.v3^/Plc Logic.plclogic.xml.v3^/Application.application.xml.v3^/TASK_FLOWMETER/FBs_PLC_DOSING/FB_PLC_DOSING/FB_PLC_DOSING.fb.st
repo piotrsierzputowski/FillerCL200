@@ -42,6 +42,8 @@ VAR
 	distep_FB_Dosing			: DINT:= 0;
 	timMaxTimeCycle				: TIME;
 	TON_CycleTimeout			: TON;
+	TON_StopNozzles				: TON;		// FIL-52: wait for the nozzles stopped after a cycle timeout
+	xNozzlesStopped				: BOOL;		// FIL-52
 	TON_CycleTimeMesurment		: TON;
 	timDosingTime				: TIME;	
 	
@@ -95,7 +97,7 @@ iNozzleWC_Count:= 0;
 
 FOR idxNozzle:= 1 TO param.numberOfNozzles DO
 	flow_Rdy := flow_Rdy AND (plcNozzleDosing[idxNozzle].state.flow_Rdy OR NOT(plcNozzleDosing[idxNozzle].param.nozzleON));
-	flow_End:= flow_End AND	(plcNozzleDosing[idxNozzle].state.done OR NOT(plcNozzleDosing[idxNozzle].param.nozzleON));
+	flow_End:= flow_End AND	(plcNozzleDosing[idxNozzle].state.done OR plcNozzleDosing[idxNozzle].state.doneNotOk OR NOT(plcNozzleDosing[idxNozzle].param.nozzleON));
 	flow_CycleON:= flow_CycleON AND (plcNozzleDosing[idxNozzle].state.inCycle OR NOT(plcNozzleDosing[idxNozzle].param.nozzleON));
 	flow_WC := flow_WC OR (plcNozzleDosing[idxNozzle].state.flowWC AND plcNozzleDosing[idxNozzle].param.nozzleON);
 	flow_NC := flow_NC OR (plcNozzleDosing[idxNozzle].state.flowNC OR NOT(plcNozzleDosing[idxNozzle].param.nozzleON));
@@ -132,7 +134,7 @@ END_FOR
 // FIL-07: all active valves closed - valid only after the nozzles were started in this cycle (steps 230..1020)
 state.allValvesClosed := param.dosingON AND (distep_FB_Dosing >= 230) AND (distep_FB_Dosing < 2000);
 FOR idxNozzle:= 1 TO param.numberOfNozzles DO
-	state.allValvesClosed := state.allValvesClosed AND (plcNozzleDosing[idxNozzle].state.valveClosed OR NOT(plcNozzleDosing[idxNozzle].param.nozzleON));
+	state.allValvesClosed := state.allValvesClosed AND (plcNozzleDosing[idxNozzle].state.valveClosed OR plcNozzleDosing[idxNozzle].state.doneNotOk OR NOT(plcNozzleDosing[idxNozzle].param.nozzleON));
 END_FOR
 
 state.distep_FB_Dosing:= distep_FB_Dosing;
@@ -280,8 +282,9 @@ IF flow_All_WC OR state.flowLatchWC OR flow_End THEN
 ELSIF xStopDosing THEN
 	distep_FB_Dosing:= 500;				
 ELSIF TON_CycleTimeout.Q THEN
-	state.err_DosingCycle:= TRUE;
-	distep_FB_Dosing:= 5000;
+	// FIL-52: cycle timeout is a warning - stop the unfinished nozzles (NOT_OK), end the cycle normally
+	state.warn_DosingCycle:= TRUE;
+	distep_FB_Dosing:= 260;
 ELSIF (NOT xStartDosing) THEN
 	distep_FB_Dosing:= 500;
 ELSIF (NOT enable) THEN
@@ -309,8 +312,9 @@ IF flow_End OR xPaxDosing THEN
 ELSIF xStopDosing THEN
 	distep_FB_Dosing:= 500;				
 ELSIF TON_CycleTimeout.Q THEN
-	state.err_DosingCycle:= TRUE;
-	distep_FB_Dosing:= 5000;
+	// FIL-52: cycle timeout is a warning - stop the unfinished nozzles (NOT_OK), end the cycle normally
+	state.warn_DosingCycle:= TRUE;
+	distep_FB_Dosing:= 260;
 ELSIF (NOT xStartDosing) THEN
 	distep_FB_Dosing:= 500;
 ELSIF (NOT enable) THEN
@@ -319,6 +323,27 @@ END_IF
 
 
 (* #################################################################################### *)
+(* ################################################# *)
+260: // FIL-52: cycle timeout - stop the unfinished nozzles, go to 270
+FOR idx:= 1 TO param.numberOfNozzles DO
+	IF plcNozzleDosing[idx].param.nozzleON AND (NOT plcNozzleDosing[idx].state.done) AND (NOT plcNozzleDosing[idx].state.doneNotOk) THEN
+		plcNozzleDosing[idx].drive.stop ();
+	END_IF
+END_FOR
+TON_StopNozzles(IN:= FALSE, PT:= T#2S, Q=> , ET=> );
+distep_FB_Dosing:= 270;
+
+(* ################################################# *)
+270: // FIL-52: wait (max 2 s) until the stopped nozzles are idle, then 300 (products of unfinished nozzles NOT_OK in 1000)
+TON_StopNozzles(IN:= TRUE, PT:= T#2S, Q=> , ET=> );
+xNozzlesStopped:= TRUE;
+FOR idx:= 1 TO param.numberOfNozzles DO
+	xNozzlesStopped:= xNozzlesStopped AND ((NOT plcNozzleDosing[idx].state.runing) OR NOT(plcNozzleDosing[idx].param.nozzleON));
+END_FOR
+IF xNozzlesStopped OR TON_StopNozzles.Q THEN
+	distep_FB_Dosing:= 300;
+END_IF
+
 (* ################################################# *)
 300: // Dosing finished: store dosing time, clear in-cycle, go to 310
 IF flow_End THEN
@@ -360,6 +385,10 @@ state.done:= TRUE;
 FOR idx:= 1 TO param.numberOfNozzles DO
 	IF (plcNozzleDosing[idx].state.done OR NOT(plcNozzleDosing[idx].param.nozzleON)) THEN
 		fl_ProductOk[idx]:=TRUE;	
+	END_IF
+	// FIL-52: nozzle stopped with an error (warning) -> product NOT_OK
+	IF plcNozzleDosing[idx].state.doneNotOk AND plcNozzleDosing[idx].param.nozzleON THEN
+		fl_ProductOk[idx]:= FALSE;
 	END_IF
 	IF param.checkMinMax AND param.dosingON THEN
 		IF (plcNozzleDosing[idx].state.rDosingEndValue < param.totalDoseMin) OR 

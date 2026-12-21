@@ -198,3 +198,20 @@ Gdy licznik przepływomierza jest między `LowFlow` a `HighFlow` zadanej dawki, 
 Różnice względem CL100:
 - Offset nie jest dopisywany do `correctionValves`, tylko trzymany osobno (`nozzleDosing[n].state.rPosValveOffset`) i dodawany do `workPosition` w `worker_positioner_valves`. Automatyczna korekcja go nie „uczy” i nie kasuje, a przy wyłączonej korekcji (`ClearCorrection` w każdym cyklu) funkcja nadal działa.
 - Offset jest liczony ze stanu, a nie ze zboczy. Nie zostaje na stałe, gdy dawka skończy się przed końcem zakresu albo dozowanie zostanie przerwane. Po przerwaniu (STOP) offset jest tylko zerowany, bez `setPosition`, bo Bürkert mógł zostać zamknięty przez obsługę błędów.
+
+## FIL-52: ostrzeżenia (Warning) zamiast alarmów (21.12.2026, FL1 = FL2)
+
+Sześć bitów przeniesiono ze słów alarmowych do nowego słowa ostrzeżeń `wMBWarn0` (%MW1012 → `[FL1]401013` / `[FL2]401013`). Kasowanie: `wWarn0_CLR` (%MW9012 → `[FL1]409013` / `[FL2]409013`), wartość = maska bitu. Ostrzeżenie jest zatrzaskiwane jak alarm (kasuje je bit kasowania, KeyReset i auto-kasowanie), ale **nie** ustawia `xMBErr_FAULT` / `globalAlarm`: maszyna pracuje dalej. Na starych adresach bity są teraz zawsze 0.
+
+| Bit `401013` | Zmienna PLC | Stary adres alarmu (do usunięcia / zmiany) | Tekst | ClearVal |
+|---|---|---|---|---|
+| .0 | `xMBErr_TampTime` | `401003.6` (ALARM.6) | Maximal dosing time exceeded | 1 |
+| .1 | `xMBErr_DosingCycle` | `401004.10` (ALARM.26) | Nozzles cycle time exceeded | 2 |
+| .2 | `xMBErr_FestoCPX` | `401012.3` (ALARM.147) | Festo CPX 380A1 sensors-valves error | 4 |
+| .3 | `xMBErr_FestoCPX_Burkert1` | `401012.4` (ALARM.148) | Festo CPX 392A1 Burkert 1-16 error | 8 |
+| .4 | `xMBErr_FestoCPX_Burkert2` | `401012.5` (ALARM.149) | Festo CPX 392A2 Burkert 17-32 error | 16 |
+| .5 | `xTank_MBErr_TempOvr` | `[PTANKn]400003.2` (PTANKn.ALARM.2) | Temperature too high | 32 |
+
+Do zrobienia w `alarms.xml` (**do zrobienia**): dla każdego wiersza wpis `Type="WARN"` z `StatusReg="[b:[FLn]401013.x]"`, `ClearReg="[w:[FLn]409013]"` i `ClearVal` z tabeli (teksty i `DynamicTextMode` można przenieść ze starych wpisów); stare wpisy alarmów wyłączyć. Sprawdzić, że `comm.xml` czyta %MW1012 i pisze %MW9012 (zakresy węzła FL).
+
+Skutek dla MC: błąd dozowania jednej dyszy (czas dozowania, brak impulsów przepływomierza, błąd korekcji) albo przekroczony czas cyklu nie zatrzymuje już maszyny. Cykl kończy się normalnie, a dysze z błędem i niedokończone dostają `ProductOk = NOT_OK`.

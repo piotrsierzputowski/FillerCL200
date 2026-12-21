@@ -41,7 +41,7 @@ Refr_1003(
 	B03:= xMBErr_NozzlePositioning, 
 	B04:= xMBErr_PumpPositioning, 
 	B05:= xMBErr_ExternalPump, 
-	B06:= xMBErr_TampTime, 
+	B06:= FALSE,	// FIL-52: xMBErr_TampTime -> warning wMBWarn0.0
 	B07:= xMBErr_LightCurtain, 
 	B08:= xMBErr_FillerDoor, 
 	B09:= xMBErr_TankFL1_AirPressure, 
@@ -67,7 +67,7 @@ Refr_1004(
 	B07:= xMBErr_CollCentrNozzle, 
 	B08:= xMBErr_CollCentrNozzle_Pos, 
 	B09:= xMBErr_NoLiquid, 
-	B10:= xMBErr_DosingCycle, 
+	B10:= FALSE,	// FIL-52: xMBErr_DosingCycle -> warning wMBWarn0.1
 	B11:= xMBErr_LiquidSpill, 
 	B12:= xMBErr_CentrLightCurtain, 
 	B13:= xMBErr_MainAirValveFault, 
@@ -231,9 +231,9 @@ Refr_1012(
 	B00:= xMBErr_CenterDeviceOpenSensor, 
 	B01:= xMBErr_CenterDeviceCloseSensor, 
 	B02:= xMBErr_LeakDetection, 
-	B03:= xMBErr_FestoCPX, 
-	B04:= xMBErr_FestoCPX_Burkert1, 
-	B05:= xMBErr_FestoCPX_Burkert2, 
+	B03:= FALSE,	// FIL-52: xMBErr_FestoCPX -> warning wMBWarn0.2
+	B04:= FALSE,	// FIL-52: xMBErr_FestoCPX_Burkert1 -> warning wMBWarn0.3
+	B05:= FALSE,	// FIL-52: xMBErr_FestoCPX_Burkert2 -> warning wMBWarn0.4
 	B06:= FALSE, 
 	B07:= FALSE, 
 	B08:= FALSE, 
@@ -245,6 +245,15 @@ Refr_1012(
 	B14:= FALSE, 
 	B15:= xMBErr_Tank_HHLevelSesnor, 
 	W=> wMBErr9);
+
+(* ##################################################### *)
+(* 41013 - FIL-52: warnings, they do not set xMBErr_FAULT / globalAlarm *)
+wMBWarn0.0:= xMBErr_TampTime;				// Maximal dosing time exceeded (nozzle)
+wMBWarn0.1:= xMBErr_DosingCycle;			// Nozzles cycle time exceeded
+wMBWarn0.2:= xMBErr_FestoCPX;				// Festo CPX 380A1 sensors-valves error
+wMBWarn0.3:= xMBErr_FestoCPX_Burkert1;		// Festo CPX 392A1 Burkert 1-16 error
+wMBWarn0.4:= xMBErr_FestoCPX_Burkert2;		// Festo CPX 392A2 Burkert 17-32 error
+wMBWarn0.5:= xTank_MBErr_TempOvr;			// Tank temperature too high
 
 (* ######################################################################################### *)
 (* ######################################################################################### *)

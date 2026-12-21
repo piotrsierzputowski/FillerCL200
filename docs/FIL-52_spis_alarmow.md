@@ -12,7 +12,7 @@ Stan kodu: 21.12.2026 (main). Źródła: `MB_StateAlarm_MFill` (słowa filler `w
 
 Podsumowanie: 211 bitów alarmowych; **140 ustawianych w kodzie** (FL1 lub FL2), **71 nigdy nieustawianych** (martwe – lista na końcu).
 
-Decyzja 21.12.2026: propozycje Warning przyjęte, poza `xTank_MBErr_TankLevelSensorOFF` i `xTank_MBErr_TankFull`, które zostają alarmami. Pozostałe aktywne alarmy zostają alarmami.
+Decyzja 21.12.2026: propozycje Warning przyjęte, poza `xTank_MBErr_TankLevelSensorOFF` i `xTank_MBErr_TankFull`, które zostają alarmami. Pozostałe aktywne alarmy zostają alarmami. Wdrożone: słowo `wMBWarn0` (%MW1012, HMI 401013), szczegóły w `HMI_zmiany.md`.
 
 Legenda propozycji: **W** – proponuję Warning, **W?** – kandydat, do decyzji, A – zostaje alarmem, A? – raczej alarm, do decyzji. Kolumna „Decyzja” – do wypełnienia.
 

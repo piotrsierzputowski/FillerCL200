@@ -33,5 +33,7 @@ STRUCT
 	err_DryState		: BOOL;
 	err_Tray			: BOOL;
 
+	warn_DosingCycle	: BOOL;		// FIL-52: dosing cycle timeout - warning, unfinished nozzles get NOT_OK and the cycle ends normally
+
 END_STRUCT
 END_TYPE

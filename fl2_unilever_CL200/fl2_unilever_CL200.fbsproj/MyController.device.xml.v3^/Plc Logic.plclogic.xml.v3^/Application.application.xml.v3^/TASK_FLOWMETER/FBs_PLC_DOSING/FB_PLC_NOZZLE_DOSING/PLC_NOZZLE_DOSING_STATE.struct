@@ -34,6 +34,7 @@ STRUCT
 	inCycle				: BOOL;
 	done				: BOOL;
 	doneCycle			: BOOL;
+	doneNotOk			: BOOL;		// FIL-52: nozzle stopped with an error in this cycle - product NOT_OK, the cycle goes on
 	cntReset			: BOOL;
 	
 	error				: BOOL;
