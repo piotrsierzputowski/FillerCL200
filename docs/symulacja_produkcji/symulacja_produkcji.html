@@ -598,9 +598,13 @@ const MODELS={
     fil:true,defaults:{zSafe:145,zDT:300,zRC:145},
     beamBottom:289,colX0:-809,pitch:160,ncol:16,stz:-1508,rowOff:80,beamZ:{A:-2333,B:-783},
     // process valves of FL1 found in the CAD model (centre of the parts [mm], radius): the parts inside go green while the valve is open.
-    // A, T, D, F at the tank (FL2: tank turned by 180 deg), O, R next to nozzles 1 and 17, P, S next to 16 and 32 (FL2: mirrored in Z)
+    // A, T, D, F at the tank (FL2: tank turned by 180 deg), O, R next to nozzles 1 and 17, P, S next to 16 and 32 (FL2: mirrored in Z),
+    // J1/J2 = J at the drain end of the two washing-collector pipes, Y, Z at their other end; N (feed of the flowmeter collector) only in the FL1 CAD.
+    // 5th value = layer (3 tanks and pipes, 6 washing collector), a digit after the letter = another part of the same valve
     valves:{tankC:[-1564,-1557.5],zMirror:-3115,tank:{A:[-1745,620,-28,120],T:[-1770,329,-60,120],D:[-1745,79,-360,120],F:[-1564,-397,-409,170]},
-      col:{O:[-1067,-235,-650,200],R:[-1067,-250,0,200],P:[1930,-235,-650,200],S:[1930,-250,0,200]}},
+      col:{O:[-1067,-235,-700,150,3],R:[-1067,-250,60,150,3],P:[1930,-235,-700,150,3],S:[1930,-250,60,150,3],
+        J1:[-1104,-180,-706,110,6],J2:[-1104,-180,-866,110,6],J3:[-1100,-410,-703,50,6],J4:[-1100,-410,-863,50,6],Y:[1591,-300,-703,45,6],Z:[1591,-300,-863,45,6]},
+      fl1:{N:[-1056,-560,-183,160,3]}},
     frameY:-1215,frame:{od:'dolnej powierzchni profilu ramy',nad:'dolną powierzchnią profilu ramy'},tipAtZero:1170,centr:{yMin:-320,zMin:-2200,zMax:-1250,topY:-65,colYMin:-615,colZMax:-2075,skip:[591],
       // two strip pairs (one per bottle row, movable sets 5 and 6): the strips of a pair close onto the necks from both sides
       pairZ:{5:-1432,6:-1592}},
@@ -2120,14 +2124,15 @@ function buildValves(){
   const V=MD.valves; if(!V) return;
   const M=new THREE.Matrix4(), p=new THREE.Vector3(), C=new THREE.Vector3(), W=new THREE.Color(1,1,1), all=[];
   scene.updateMatrixWorld(true);
-  [layerGroups[3],layerGroups[6]].forEach(g=>g.traverse(o=>{ if(!o.isInstancedMesh) return;
+  [3,6].forEach(l=>layerGroups[l].traverse(o=>{ if(!o.isInstancedMesh) return;
     if(!o.geometry.boundingBox) o.geometry.computeBoundingBox(); o.geometry.boundingBox.getCenter(C);
-    for(let i=0;i<o.count;i++){ o.getMatrixAt(i,M); all.push([o,i,p.copy(C).applyMatrix4(M).applyMatrix4(o.matrixWorld).clone()]); } }));
-  const pick=(line,id,x,y,z,r)=>{ const c=new THREE.Vector3(x,y,z), L=VLV[line][id]=[];
-    all.forEach(([o,i,q])=>{ if(q.distanceTo(c)<r){ if(!o.instanceColor){ for(let k=0;k<o.count;k++) o.setColorAt(k,W); o.material.needsUpdate=true; } L.push([o,i]); } }); };
+    for(let i=0;i<o.count;i++){ o.getMatrixAt(i,M); all.push([o,i,p.copy(C).applyMatrix4(M).applyMatrix4(o.matrixWorld).clone(),l]); } }));
+  const pick=(line,key,x,y,z,r,lay)=>{ const c=new THREE.Vector3(x,y,z), id=key.replace(/\d+$/,''), L=VLV[line][id]=VLV[line][id]||[];
+    all.forEach(([o,i,q,l])=>{ if((lay==null||l===lay)&&q.distanceTo(c)<r&&!L.some(e=>e[0]===o&&e[1]===i)){ if(!o.instanceColor){ for(let k=0;k<o.count;k++) o.setColorAt(k,W); o.material.needsUpdate=true; } L.push([o,i]); } }); };
   const [cx,cz]=V.tankC;
   for(const id in V.tank){ const [x,y,z,r]=V.tank[id]; pick('FL1',id,x,y,z,r); pick('FL2',id,2*cx-x,y,2*cz-z,r); }
-  for(const id in V.col){ const [x,y,z,r]=V.col[id]; pick('FL1',id,x,y,z,r); pick('FL2',id,x,y,V.zMirror-z,r); }
+  for(const id in V.col){ const [x,y,z,r,l]=V.col[id]; pick('FL1',id,x,y,z,r,l); pick('FL2',id,x,y,V.zMirror-z,r,l); }
+  for(const id in V.fl1||{}){ const [x,y,z,r,l]=V.fl1[id]; pick('FL1',id,x,y,z,r,l); }
 }
 // line: 'FL1' / 'FL2' / null (all closed), isOpen(valve letter)
 function paintValves(line,isOpen){
@@ -2399,7 +2404,7 @@ function hud(st){
 const LV_HEAD=()=>BEAMZ.B!=null?'B':'A';   // FL1 = beam B of the CL200 model (beam A = FL2); CL100 has one beam
 const LV={bz:[],bp:[],bc:[],on:false,z:null,open:1,noz:new Array(NNOZ).fill(false),fill:new Array(NNOZ).fill(0),n:0,
   moving:false,mvT:0,sConv:1,lastDone:false,state:'',seen:false,tray:0,tTgt:null};
-const LV_VBIT={A:0,D:1,T:2,N:5,O:6,P:7,R:8,S:9,J:10};   // bits of twin_dwCmd (worker_twinInputs); F has no twin model: output
+const LV_VBIT={A:0,D:1,T:2,Y:3,Z:4,N:5,O:6,P:7,R:8,S:9,J:10};   // bits of twin_dwCmd (worker_twinInputs); F has no twin model: output
 const LV_DONE=[0,1,2].map(i=>'machine.filler_data_station.StationOut.Done['+i+']');
 const LV_START=[0,1,2].map(i=>'machine.filler_data_station.StationIn.Start['+i+']');
 const LV_SUBS=['rActPosNozzle','twin_lrPosP1','wMB_ServoPush_PosWait','wMB_ServoPush_PosFilling',
