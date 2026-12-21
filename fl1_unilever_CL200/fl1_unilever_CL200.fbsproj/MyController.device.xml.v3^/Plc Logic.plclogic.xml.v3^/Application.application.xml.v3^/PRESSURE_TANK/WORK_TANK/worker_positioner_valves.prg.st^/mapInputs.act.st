@@ -52,7 +52,7 @@ IF twin_xSimInputs THEN
 	FOR inx:= 1 TO MAX_NR_NOZZLES DO
 		machine.vBurkPos[inx].actPosition1:= machine.vBurkPos[inx].outputPosition1;
 		machine.vBurkPos[inx].actPosition2:= machine.vBurkPos[inx].outputPosition2;
-		machine.vBurkPos[inx].statusWord:= 16#0101;
+		machine.vBurkPos[inx].statusWord:= 16#0400;	// NAMUR 0 = normal, state code 1 = position controlling (bits 10..15)
 		machine.vBurkPos[inx].PQI_Input:= 16#2020;
 	END_FOR
 END_IF
