@@ -33,6 +33,7 @@ VAR
 	aiSetpoint				: ARRAY [1..MAX_NR_NOZZLES] OF INT;	// wMB_Burkert<n>Setpoint (mapInputs)
 	axErrBurkert			: ARRAY [1..MAX_NR_NOZZLES] OF BOOL;	// error raised this scan -> xMBErr_Nozzle<nn>_Burkert (mapOutputs)
 	wMask					: WORD;
+	xAnyBurkertTuning		: BOOL;	// FIL-61
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
@@ -150,6 +151,13 @@ xAllBurkertPosOk:= TRUE;
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	xAllBurkertPosOk:= xAllBurkertPosOk AND machine.vBurkPos[inx].state.posOk;
 END_FOR
+
+// FIL-61: FL2 (worker_ethip_params) writes the Burkert parameters of FL1 again when the autotune is finished
+xAnyBurkertTuning:= FALSE;
+FOR inx:= 1 TO MAX_NR_NOZZLES DO
+	xAnyBurkertTuning:= xAnyBurkertTuning OR machine.vBurkPos[inx].sw.XTune;
+END_FOR
+ETH_FL1ToFL2_BurkertTuning:= xAnyBurkertTuning;
 
 (* ###################################################################################################################### *)
 FOR idx :=1 TO MAX_NR_NOZZLES DO
