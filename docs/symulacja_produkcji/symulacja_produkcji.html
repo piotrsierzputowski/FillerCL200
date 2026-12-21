@@ -38,6 +38,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font-ui);font-size:1
 .intro h1{font-size:26px;font-weight:800;line-height:1.15;margin:8px 0 10px;letter-spacing:-.01em}
 .intro p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
 .stage{display:flex;flex-direction:column;gap:14px;min-width:0;padding:22px 26px 32px}
+.scene-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:1500px){.scene-row{grid-template-columns:minmax(0,1fr)}}
 .scene{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .viewport{position:relative;background:var(--scene);height:min(62vh,700px);min-height:340px}
 .viewport canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -176,6 +178,7 @@ input[type=file]::file-selector-button{font:inherit;font-weight:600;border:1px s
 </header>
 <div class="app">
   <div class="stage">
+    <div class="scene-row">
     <div class="scene">
     <div class="viewport" id="vp">
       <canvas id="cv" aria-label="Model 3D napełniarki"></canvas>
@@ -213,13 +216,14 @@ input[type=file]::file-selector-button{font:inherit;font-weight:600;border:1px s
       <div class="dock-foot"><span id="dockFoot">—</span><span data-md="Partia 2 × {n} butelek">Partia</span></div>
     </div>
     </div>
+    <div class="card" id="hmiCard"></div>
+    </div>
     <div class="kpis">
       <div class="kpi main"><div class="l">Czas taktu (partia)</div><div class="v" id="kT">–<small>s</small></div></div>
       <div class="kpi"><div class="l">Wydajność</div><div class="v" id="kH">–<small>szt./min</small></div></div>
       <div class="kpi"><div class="l">Cykl maszyny (bez Multicarrier)</div><div class="v" id="kM">–<small>s</small></div></div>
       <div class="kpi"><div class="l">Czas dozowania (actDosingTime)</div><div class="v" id="kS">–<small>s</small></div></div>
     </div>
-    <div class="card" id="hmiCard"></div>
     <div class="card" id="plcCard"></div>
     <div class="card">
       <h2 data-md="Takt: fazy cyklu jednej partii (2 × {n} butelek)">Takt</h2>
