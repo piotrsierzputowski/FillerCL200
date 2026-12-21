@@ -23,6 +23,9 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 | FIL-06 | `wMB_NozzleDosingTriggerPos` | %MW128 | `[FL1]400129` / `[FL2]400129` | w config (niezacommitowane) | `*.MECH.NOZZLE.POS.DOSING.START.LOWERING`, „Filling pipes position to start dosing (during lowering)”, 0 = wył. |
 | FIL-08 | `wMB_NozzleReleaseCarrierPos` | %MW130 | `[FL1]400131` / `[FL2]400131` | w config (niezacommitowane) | `*.MECH.NOZZLE.POS.RELEASE.CARRIER`, „Filling pipes position to release the carrier (going up)”, 0 = wył. |
 | FIL-50 | `wMB_AutoClean_DrainTime` | %MW3110 | `[PTANK1]400111` / `[PTANK2]400111` | **do zrobienia** | Czas drenu po `CIP_End` [s], 0 = 30 s (szczegóły pod tabelą). |
+| FIL-60 | `wMB_TotalDosePercentageLowFlow` | %MW422 | `[FL1]400423` / `[FL2]400423` | **do zrobienia** | Początek zakresu „high flow” Bürkerta, 0,1 % dawki (np. 200 = 20 %). Te same adresy co w CL100. |
+| FIL-60 | `wMB_TotalDosePercentageHighFlow` | %MW423 | `[FL1]400424` / `[FL2]400424` | **do zrobienia** | Koniec zakresu „high flow”, 0,1 % dawki (np. 800 = 80 %). Musi być większy od początku. |
+| FIL-60 | `wMB_BurkertHighFlowOffset` | %MW424 | `[FL1]400425` / `[FL2]400425` | **do zrobienia** | O ile Bürkert jest bardziej otwarty w zakresie, 0,1 % skoku (np. 50 = 5 %), 0 = funkcja wyłączona. %MW422 zajmował wcześniej nieużywany `wMB_ServoPush_DelayFwd`. |
 | FIL-50 | `wMB_TankClean_EmptyingSectionTime` | %MW3111 | `[PTANK1]400112` / `[PTANK2]400112` | **do zrobienia** | Opróżnianie: czas jednej sekcji kolektora (N+O, N+P, N+R, N+S) [s], 0 = 5 s. Propozycja: `Id="FL1.MECH.PARAM.AUTO.CLEAN.TANK.EMPTYING.SECTION.TIME"`, „Time of emptying one manifold section”, 0–600 s, ValueDef 5, menu obok „Time of emptying the tank by nozzles”. |
 | FIL-50 | `rCipSplitBypass`, `rCipSplitTank` (VAR w `worker_autoCleaning`) | – | – | czeka | Podział czasu etapu CIP: przyłącze 30 %, zbiornik 30 %, dysze reszta. Na razie stałe w PLC; do HMI potrzebne dwa nowe rejestry. |
 
@@ -182,3 +185,11 @@ Zawory H i I (kule myjące) nie istnieją na maszynie. Kule zasila bezpośrednio
   - FL1: wyjścia `FL_Out2.11`, `FL_Out2.12` (H, I) i `FL_Out3.4` (J2), wejścia `FL_Center2.2/2.3` (J2);
   - FL2: wyjścia `FL_Out1.3`, `FL_Out1.4` (H, I) i `FL_Out1.12` (J2), wejścia `FL_Valves.2/3` (J2);
   - obie linie: wejścia `iwModule_11_IW0.4–0.7` (krańcówki H, I).
+
+## FIL-60: zmiana pozycji Bürkerta w trakcie dozowania (z CL100) (21.12.2026, FL1 = FL2)
+
+Gdy licznik przepływomierza jest między `LowFlow` a `HighFlow` zadanej dawki, Bürkert danej dyszy otwiera się dodatkowo o `HighFlowOffset`. Poza tym zakresem i po zamknięciu zaworu dyszy offset wraca do 0. Trzy parametry są opisane w tabeli na górze (400423–400425, te same adresy co w CL100). Przy wartościach 0 zachowanie jest jak dotąd.
+
+Różnice względem CL100:
+- Offset nie jest dopisywany do `correctionValves`, tylko trzymany osobno (`nozzleDosing[n].state.rPosValveOffset`) i dodawany do `workPosition` w `worker_positioner_valves`. Automatyczna korekcja go nie „uczy” i nie kasuje, a przy wyłączonej korekcji (`ClearCorrection` w każdym cyklu) funkcja nadal działa.
+- Offset jest liczony ze stanu, a nie ze zboczy. Nie zostaje na stałe, gdy dawka skończy się przed końcem zakresu albo dozowanie zostanie przerwane. Po przerwaniu (STOP) offset jest tylko zerowany, bez `setPosition`, bo Bürkert mógł zostać zamknięty przez obsługę błędów.

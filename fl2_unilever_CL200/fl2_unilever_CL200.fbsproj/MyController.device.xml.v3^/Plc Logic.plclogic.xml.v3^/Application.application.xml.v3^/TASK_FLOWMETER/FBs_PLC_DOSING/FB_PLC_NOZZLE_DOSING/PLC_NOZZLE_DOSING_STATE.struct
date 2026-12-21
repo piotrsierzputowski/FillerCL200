@@ -52,6 +52,7 @@ STRUCT
 	rNozzleOpenEndValue	: REAL;
 	rActNozzleOpenTime	: REAL;
 	rOpenNozzleTime		: REAL;
+	rPosValveOffset		: REAL;	// FIL-60: Burkert offset applied now (1000 = 100 %), added to workPosition in worker_positioner_valves
 	
 	distep_LeakDetection		: DINT:= 0;
 	dwLeakLevel					: DWORD;

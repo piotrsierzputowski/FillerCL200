@@ -27,11 +27,13 @@ END_VAR
 VAR_IN_OUT
 	HSCSimFlow					: HSCSimple_TM3;
 	nozzleValve					: BOOL;
+	pos_valve					: FB_POS_VALVE;	// FIL-60: Burkert of this nozzle
 END_VAR
 VAR_OUTPUT
 	state						: PLC_NOZZLE_DOSING_STATE;
 END_VAR
 VAR
+	rPosValveOffsetTarget		: REAL;	// FIL-60
 	distep_FB_NozzleDosing		: E_NozzleDosingStep:= E_NozzleDosingStep.IDLE;
 	
 	xFirstDose					: BOOL:= TRUE;
