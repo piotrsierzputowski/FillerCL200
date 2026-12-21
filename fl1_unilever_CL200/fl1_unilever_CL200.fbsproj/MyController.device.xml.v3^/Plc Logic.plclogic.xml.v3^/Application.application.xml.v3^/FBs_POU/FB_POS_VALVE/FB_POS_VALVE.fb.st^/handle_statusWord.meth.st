@@ -16,18 +16,46 @@ METHOD handle_statusWord : BOOL
 VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
-sw.Normal:=statusWord.0;
-sw.Diagnostics_active:=statusWord.1;
-sw.Maintenance_required:=statusWord.2;
-sw.Out_Of_specification:=statusWord.3;
-sw.Warning:=statusWord.4;
-sw.Error:=statusWord.5;
+// Burkert status word (as in CL100, FIL-61): bits 0..7 = NAMUR status code, bit 8 = closed, bit 9 = opened,
+// bits 10..15 = device state code. The codes are values, not single bits.
+bNamur:=WORD_TO_BYTE(statusWord);
+bStatus:=WORD_TO_BYTE(SHR(statusWord,10));
 
-sw.position_controlling:=statusWord.8;
-sw.Cutoff_position_up:=statusWord.9;
-sw.Cutoff_position_down:=statusWord.10;
-sw.Safepos_up:=statusWord.11;
-sw.Safepos_down:=statusWord.12;
-sw.Safepos_controlling:=statusWord.13;
-sw.Manual_mode:=statusWord.14;
-sw.XTune:=statusWord.15;
+sw.Opened:=statusWord.9;
+sw.Closed:=statusWord.8;
+
+sw.Normal:=FALSE;
+sw.Diagnostics_active:=FALSE;
+sw.Maintenance_required:=FALSE;
+sw.Out_Of_specification:=FALSE;
+sw.Warning:=FALSE;
+sw.Error:=FALSE;
+
+CASE bNamur OF
+	0: sw.Normal:=TRUE;
+	1: sw.Diagnostics_active:=TRUE;
+	2: sw.Maintenance_required:=TRUE;
+	3: sw.Out_Of_specification:=TRUE;
+	4: sw.Warning:=TRUE;
+	5: sw.Error:=TRUE;
+END_CASE
+
+sw.position_controlling:=FALSE;
+sw.Cutoff_position_up:=FALSE;
+sw.Cutoff_position_down:=FALSE;
+sw.Safepos_up:=FALSE;
+sw.Safepos_down:=FALSE;
+sw.Safepos_controlling:=FALSE;
+sw.Manual_mode:=FALSE;
+sw.XTune:=FALSE;
+
+CASE bStatus OF
+	1: sw.position_controlling:=TRUE;
+	2: sw.Cutoff_position_up:=TRUE;
+	3: sw.Cutoff_position_down:=TRUE;
+	4: sw.Safepos_up:=TRUE;
+	5: sw.Safepos_down:=TRUE;
+	6: sw.Safepos_controlling:=TRUE;
+	7: sw.Manual_mode:=TRUE;
+	8: sw.XTune:=TRUE;
+END_CASE

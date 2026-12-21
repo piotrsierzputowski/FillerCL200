@@ -47,6 +47,8 @@ VAR
 	
 	Delay					: TON;
 	sw				: POS_VALVE_statusWord;
+	bNamur			: BYTE;	// statusWord bits 0..7: NAMUR status code
+	bStatus			: BYTE;	// statusWord bits 10..15: device state code
 	xActive			: BOOL;
 	
 	TON_maxTime		: TON;
