@@ -60,6 +60,13 @@ VAR_GLOBAL
 	xHomeSetupFillerCentrR	 	: BOOL;
 	xStopFillerCentrR		 	: BOOL;
 
+	// FIL-54: zero setting of the centring PSE drives
+	xCentrZeroMode				: BOOL;					// zero setting mode active (jog below zero allowed)
+	rCentrZeroMargin			: REAL := 20.0;			// [mm] how far below the current zero the drives may go in this mode
+	iCentrZeroAllStep			: INT;					// 0 = idle, 10 = zero of all three drives running
+	TON_CentrZeroAll			: TON;
+	xCentrZeroCanSet			: BOOL;
+
 	xMoveHomePosRotatorAdj		: BOOL;
 	xMoveWorkPosRotatorAdj		: BOOL;
 	xHomeSetupRotatorAdj	 	: BOOL;

@@ -22,7 +22,12 @@ machine.pseFillerCentr_M.param.speedAuto				:= 500;
 machine.pseFillerCentr_M.param.ratioRotations			:= 1000;
 machine.pseFillerCentr_M.param.ratioMillimeters			:= 4026;
 machine.pseFillerCentr_M.param.direction				:= FALSE;
-machine.pseFillerCentr_M.param.negMoveLimit				:= 0; //setup according TO mode (work, homing) AND machine LIMIT;
+// zero setting mode (FIL-54): lower limit lowered by the margin, so the drive can be jogged below the current zero
+IF xCentrZeroMode THEN
+	machine.pseFillerCentr_M.param.negMoveLimit			:= -rCentrZeroMargin;
+ELSE
+	machine.pseFillerCentr_M.param.negMoveLimit			:= 0;
+END_IF
 machine.pseFillerCentr_M.param.posMoveLimit				:= 250; //setup according TO mode (work, homing) AND machine LIMIT;
 
 machine.pseFillerCentr_M.InSingleMot.StatusWord			:= iwPSE_FillerCentrM_status_word;
@@ -50,6 +55,7 @@ machine.pseFillerCentr_M.drive(
 	tMoveTimeout:= T#120S,	// = move timeout of FB_PSE_x3
 	enable:= machine.safetyStatus.fillerRDY, 
 	alarm:= machine.state.globalAlarm, 
+	bZeroSetup:= xCentrZeroMode, 
 	jogCw:= ,//xJogCwFillerCenterM, 
 	jogCcw:= ,//xJogCcwFillerCenterM, 
 	param:= machine.pseFillerCentr_M.param, 

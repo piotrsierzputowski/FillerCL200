@@ -113,6 +113,7 @@ E_PSE325_State.CFG_NEG_LIM:
     IF ParStep(MODIFY_PARAM_DWORD, LOWER_LIMIT_38, LimitInc(FALSE)) = 1 THEN
         stParSent   := param;
         bConfigDone := TRUE;
+        bZeroLimitsLow := bZeroSetup;
         eStep       := E_PSE325_State.IDLE;
     END_IF
 
@@ -208,6 +209,7 @@ E_PSE325_State.ZERO_NEG_LIM:
     IF ParStep(MODIFY_PARAM_DWORD, LOWER_LIMIT_38, LimitInc(FALSE)) = 1 THEN
         stParSent   := param;
         bConfigDone := TRUE;
+        bZeroLimitsLow := bZeroSetup;
         IF bSaveHome THEN
             eStep := E_PSE325_State.ZERO_SAVE;
         ELSE

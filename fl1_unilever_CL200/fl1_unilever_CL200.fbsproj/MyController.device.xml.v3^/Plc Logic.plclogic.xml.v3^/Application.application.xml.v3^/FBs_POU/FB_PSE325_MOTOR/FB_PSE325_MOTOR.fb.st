@@ -28,6 +28,8 @@ VAR_INPUT
 	bNoLoop: BOOL := TRUE;
 	///write pos/negMoveLimit to the drive (Par. 36/38)
 	bWriteLimits: BOOL := TRUE;
+	///zero setting mode (FIL-54): limits written and active also before homing
+	bZeroSetup: BOOL;
 	///homeSetup stores parameters in EEPROM (Par. 113)
 	bSaveHome: BOOL := TRUE;
 	///position-reached tolerance [inc]
@@ -82,6 +84,8 @@ VAR
 	bLimitsValid: BOOL;
 	///limits active only after homing
 	bLimitsActive: BOOL;
+	///the drive holds limits written in zero setting mode - write them again after the mode
+	bZeroLimitsLow: BOOL;
 	///copy of the sent configuration
 	stParSent: PSE_MOTOR_PARAM;
 	bParamChanged: BOOL;
@@ -211,7 +215,7 @@ bLimitsValid   := param.negMoveLimit < param.posMoveLimit;
 (* before homing, positions in mm do not match the machine - software
    limits and drive limits (Par. 36/38) work only after homeSetup.
    Until then only the factory drive limits protect. *)
-bLimitsActive  := bLimitsDefined AND state.AfterHoming;
+bLimitsActive  := bLimitsDefined AND (state.AfterHoming OR bZeroSetup OR bZeroLimitsLow);
 bParamChanged  := (param.direction        <> stParSent.direction)
                OR (param.posMoveLimit     <> stParSent.posMoveLimit)
                OR (param.negMoveLimit     <> stParSent.negMoveLimit)

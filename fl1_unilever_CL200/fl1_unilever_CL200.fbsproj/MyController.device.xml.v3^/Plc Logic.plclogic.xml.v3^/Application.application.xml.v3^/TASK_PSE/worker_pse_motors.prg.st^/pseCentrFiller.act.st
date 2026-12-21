@@ -104,6 +104,76 @@ IF xMBStop_Go_Step_FillerCentrR_Down	THEN	xFillerCentrR_Down:= FALSE;	xMBStop_Go
 
 
 (* ################################################################################################################################ *)
+(* FIL-54: zero setting of the centring drives - only in manual mode, machine not active.
+   wMBRun_CentrZero.0 / wMBStop_CentrZero.0: mode on / off. In the mode the lower limit is lowered by rCentrZeroMargin
+   (in the PLC and in the drive, Par. 38), so the drives can be jogged (wMBRun_CentrStep) below the current zero.
+   wMBRun_CentrZero.1: zero of all three drives at their actual positions; the mode ends when all three are done.
+   wMBRun_CentrZero.2 / .3 / .4: zero of drive L / M / R; the mode stays on.
+   After the mode the limits 0..posMoveLimit are written to the drives again. *)
+IF wMBRun_CentrZero.0 THEN
+	IF machine.state.manualMode AND (NOT machine.state.active) THEN
+		xCentrZeroMode:= TRUE;
+	END_IF
+	wMBRun_CentrZero.0:= FALSE;
+END_IF
+IF wMBStop_CentrZero.0 OR (NOT machine.state.manualMode) OR machine.state.active THEN
+	xCentrZeroMode:= FALSE;
+	wMBStop_CentrZero.0:= FALSE;
+END_IF
+IF NOT xCentrZeroMode THEN
+	iCentrZeroAllStep:= 0;
+END_IF
+
+// zero may be set only in the mode, with no drive moving and no group move
+xCentrZeroCanSet:= xCentrZeroMode AND (iCentrZeroAllStep = 0) AND (NOT machine.pseCentrFiller.state.runing)
+					AND (NOT machine.pseFillerCentr_L.state.moveActive)
+					AND (NOT machine.pseFillerCentr_M.state.moveActive)
+					AND (NOT machine.pseFillerCentr_R.state.moveActive);
+
+IF wMBRun_CentrZero.1 THEN
+	IF xCentrZeroCanSet AND machine.pseFillerCentr_L.drive.xReady AND machine.pseFillerCentr_M.drive.xReady AND machine.pseFillerCentr_R.drive.xReady THEN
+		machine.pseFillerCentr_L.drive.homeSetup();
+		machine.pseFillerCentr_M.drive.homeSetup();
+		machine.pseFillerCentr_R.drive.homeSetup();
+		iCentrZeroAllStep:= 10;
+	END_IF
+	wMBRun_CentrZero.1:= FALSE;
+END_IF
+IF wMBRun_CentrZero.2 THEN
+	IF xCentrZeroCanSet AND machine.pseFillerCentr_L.drive.xReady THEN
+		machine.pseFillerCentr_L.drive.homeSetup();
+	END_IF
+	wMBRun_CentrZero.2:= FALSE;
+END_IF
+IF wMBRun_CentrZero.3 THEN
+	IF xCentrZeroCanSet AND machine.pseFillerCentr_M.drive.xReady THEN
+		machine.pseFillerCentr_M.drive.homeSetup();
+	END_IF
+	wMBRun_CentrZero.3:= FALSE;
+END_IF
+IF wMBRun_CentrZero.4 THEN
+	IF xCentrZeroCanSet AND machine.pseFillerCentr_R.drive.xReady THEN
+		machine.pseFillerCentr_R.drive.homeSetup();
+	END_IF
+	wMBRun_CentrZero.4:= FALSE;
+END_IF
+
+// zero of all three drives: the drives leave IDLE in homeSetup, so IDLE again = zero sequence finished
+TON_CentrZeroAll(IN:= (iCentrZeroAllStep = 10), PT:= T#30S);
+IF iCentrZeroAllStep = 10 THEN
+	IF (machine.pseFillerCentr_L.drive.eStep = E_PSE325_State.FAULT) OR (machine.pseFillerCentr_M.drive.eStep = E_PSE325_State.FAULT)
+			OR (machine.pseFillerCentr_R.drive.eStep = E_PSE325_State.FAULT) OR TON_CentrZeroAll.Q THEN
+		iCentrZeroAllStep:= 0;			// failed - the mode stays on
+	ELSIF (machine.pseFillerCentr_L.drive.eStep = E_PSE325_State.IDLE) AND (machine.pseFillerCentr_M.drive.eStep = E_PSE325_State.IDLE)
+			AND (machine.pseFillerCentr_R.drive.eStep = E_PSE325_State.IDLE)
+			AND machine.pseFillerCentr_L.state.AfterHoming AND machine.pseFillerCentr_M.state.AfterHoming AND machine.pseFillerCentr_R.state.AfterHoming THEN
+		iCentrZeroAllStep:= 0;
+		xCentrZeroMode:= FALSE;			// zero set on all three drives - the mode ends
+	END_IF
+END_IF
+
+
+(* ################################################################################################################################ *)
 xMBRun_MoveTargetPos_FillerCentrL		:= wMBRun_CentrMove.1;
 xMBStop_MoveTargetPos_FillerCentrL		:= wMBStop_CentrMove.1;
 
@@ -232,10 +302,21 @@ machine.pseCentrFiller.drive(
 	state=> machine.pseCentrFiller.state);
 
 
-wMB_ActPosFillerCentr_PSE	:= REAL_TO_WORD (machine.pseCentrFiller.state.actualPos_mm) * 10;
-wMB_ActPosFillerCentrL_PSE	:= REAL_TO_WORD (machine.pseCentrFiller.state.actualPosL_mm) * 10;
-wMB_ActPosFillerCentrM_PSE	:= REAL_TO_WORD (machine.pseCentrFiller.state.actualPosM_mm) * 10;
-wMB_ActPosFillerCentrR_PSE	:= REAL_TO_WORD (machine.pseCentrFiller.state.actualPosR_mm) * 10;
+// [0.1 mm], signed: in the zero setting mode (FIL-54) the positions may be below 0
+wMB_ActPosFillerCentr_PSE	:= INT_TO_WORD (REAL_TO_INT (machine.pseCentrFiller.state.actualPos_mm * 10.0));
+wMB_ActPosFillerCentrL_PSE	:= INT_TO_WORD (REAL_TO_INT (machine.pseCentrFiller.state.actualPosL_mm * 10.0));
+wMB_ActPosFillerCentrM_PSE	:= INT_TO_WORD (REAL_TO_INT (machine.pseCentrFiller.state.actualPosM_mm * 10.0));
+wMB_ActPosFillerCentrR_PSE	:= INT_TO_WORD (REAL_TO_INT (machine.pseCentrFiller.state.actualPosR_mm * 10.0));
+
+// FIL-54: zero setting status
+wMB_StateCentrZero.0	:= xCentrZeroMode;
+wMB_StateCentrZero.1	:= machine.pseFillerCentr_L.state.AfterHoming;
+wMB_StateCentrZero.2	:= machine.pseFillerCentr_M.state.AfterHoming;
+wMB_StateCentrZero.3	:= machine.pseFillerCentr_R.state.AfterHoming;
+wMB_StateCentrZero.4	:= (iCentrZeroAllStep <> 0)
+						OR ((machine.pseFillerCentr_L.drive.eStep >= E_PSE325_State.ZERO_WRITE) AND (machine.pseFillerCentr_L.drive.eStep <= E_PSE325_State.ZERO_SAVE_POLL))
+						OR ((machine.pseFillerCentr_M.drive.eStep >= E_PSE325_State.ZERO_WRITE) AND (machine.pseFillerCentr_M.drive.eStep <= E_PSE325_State.ZERO_SAVE_POLL))
+						OR ((machine.pseFillerCentr_R.drive.eStep >= E_PSE325_State.ZERO_WRITE) AND (machine.pseFillerCentr_R.drive.eStep <= E_PSE325_State.ZERO_SAVE_POLL));
 
 IF machine.pseCentrFiller.state.err THEN
 	IF machine.pseCentrFiller.state.errDiff THEN
