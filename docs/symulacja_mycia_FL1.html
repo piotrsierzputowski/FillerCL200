@@ -218,7 +218,7 @@ const SEQ=[
  ST(3080,'NOZZLE_CLEAN_BACK_WAIT','Czeka na odjazd kolektora.',{nx:[[3090,'nozzlePosCleaning.doneBack'],[5000,'alarm / inicjalizacja']]}),
  ST(3090,'STOP_DONE','Koniec, powrót do IDLE.',{nx:[[0,'od razu']]}),
  ST(5000,'ERROR','Zamyka dysze i zawory A, D, F, K, N, O, P, R, S, T. Kasuje sygnały CIP, zatrzymuje FB.',{x:1,s:'n*- A- D- F- K- N- O- P- R- S- T-',c:'rdy- drn- blw-',nx:[[5010,'emergency OK i uszczelnienie załączone'],[0,'inaczej: J zamknięty i uszczelnienie wyłączone od razu']]}),
- ST(5010,'ERROR_COLLECTOR_RELEASE','Dysze zamknięte, J otwarty przez 10 s (zrzut ciśnienia kolektora myjącego), potem zamyka J i zwalnia uszczelnienie.',{x:1,s:'n*- J+',d:10,nx:[[0,'10 s (i FB bez collectorRelease) albo brak emergency: J1-, J2-, uszczelnienie-']]}),
+ ST(5010,'ERROR_COLLECTOR_RELEASE','Dysze zamknięte, J otwarty przez 10 s (zrzut ciśnienia kolektora myjącego), potem zamyka J i zwalnia uszczelnienie.',{x:1,s:'n*- J+',d:10,nx:[[0,'10 s (i FB bez collectorRelease) albo brak emergency: J-, uszczelnienie-']]}),
  ST(100,'EMPTYING_PREPARE','Opróżnianie zbiornika w mycie automatycznym. Żadne przejście tu nie prowadzi.',{dead:1,go:'emp',nx:[[110,'']]}),
  ST(110,'EMPTYING_START','Start FB_TANK_EMPTYING (nieosiągalny).',{dead:1,go:'emp',nx:[[120,'']]}),
  ST(120,'EMPTYING_WAIT','Czekanie na opróżnianie (nieosiągalny).',{dead:1,nx:[[130,'']]}),
