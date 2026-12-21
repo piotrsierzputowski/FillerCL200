@@ -213,6 +213,7 @@ Sześć bitów przeniesiono ze słów alarmowych do nowego słowa ostrzeżeń `w
 | .5 | `xTank_MBErr_TempOvr` | `[PTANKn]400003.2` (PTANKn.ALARM.2) | Temperature too high | 32 |
 
 Status HMI: **w config (niezacommitowane)**, 21.12.2026. Przegląd 21.12.2026: XML poprawny, adresy i `ClearVal` zgodne z PLC, stare wpisy FL1/FL2/PTANK1/PTANK2 `Active="false"`, tłumaczenia kompletne.
+- Replika HMI w symulatorze produkcji (gałąź twin-simulation) pokazuje ostrzeżenia osobno (lampka „Ostrzeżenie”, pomarańczowy licznik na zakładce Alarmy, lista z przyciskiem Kasuj).
 - Kandydaci na kolejne ostrzeżenia: `FIL-52_spis_alarmow.md`, sekcja 1a.
 - `alarms.xml`: wpisy `Type="WARN"` `FL1.WARN.0..5` i `FL2.WARN.0..5` (za `FLn.ALARM.159`), `StatusReg="[b:[FLn]401013.x]"`, `ClearReg="[w:[FLn]409013]"`, teksty i `DynamicTextMode` skopiowane ze starych wpisów. Stare wpisy (`FLn.ALARM.6/26/147/148/149`, `PTANKn.ALARM.2`) mają `Active="false"`.
 - `translations.xml`: dla nowych Id skopiowane wpisy starych alarmów (en Description, pl Name, pl Description).

@@ -68,17 +68,20 @@ try{ setFold(localStorage.getItem(FOLD_KEY)==='1'); }catch(e){}
 
 /* ---------- screens ---------- */
 function lamp(label,on,cls){ return h('span',{class:'hmi-lamp'+(on===null?' unk':on?' on '+(cls||''):'')},h('i'),label); }
-function activeAlarms(){ return D.alarms.filter(a=>a.Type==='ALARM'&&a.Active!=='false'&&rv(a.status)===true); }
+function activeOf(t){ return D.alarms.filter(a=>a.Type===t&&a.Active!=='false'&&rv(a.status)===true); }
+function activeAlarms(){ return activeOf('ALARM'); }
+function activeWarnings(){ return activeOf('WARN'); }   // FIL-52: Type="WARN" in alarms.xml, latched, no FAULT / globalAlarm
 
 function renderHeader(){
   const isT=e=>P.isT(P.val(e));
   $lamps.replaceChildren(
     lamp('Zasilanie',P.live()?isT('machine.state.emergencyDelayed'):null,'ok'),
     lamp('Praca',P.live()?isT('machine.state.active'):null,'ok'),
-    lamp('Alarm',P.live()?isT('machine.state.globalAlarm'):null,'bad'));
-  const n=activeAlarms().length;
-  const tb=(id,label,badge)=>h('button',{class:'hmi-tab'+(tab===id?' sel':''),type:'button',onclick:()=>{ tab=id; render(); }},label,badge?h('b',null,String(badge)):'');
-  $tabs.replaceChildren(tb('main','Praca'),tb('alarms','Alarmy',n),tb('settings','Ustawienia'));
+    lamp('Alarm',P.live()?isT('machine.state.globalAlarm'):null,'bad'),
+    lamp('Ostrzeżenie',P.live()?activeWarnings().length>0:null,'warn'));
+  const n=activeAlarms().length, nw=activeWarnings().length;
+  const tb=(id,label,badge,wb)=>h('button',{class:'hmi-tab'+(tab===id?' sel':''),type:'button',onclick:()=>{ tab=id; render(); }},label,badge?h('b',null,String(badge)):'',wb?h('b',{class:'warn',title:'Aktywne ostrzeżenia'},String(wb)):'');
+  $tabs.replaceChildren(tb('main','Praca'),tb('alarms','Alarmy',n,nw),tb('settings','Ustawienia'));
   if((D.interval||[]).some(i=>i.cmd)) $tabs.prepend(h('label',{class:'hmi-rdy',title:'fun.xml INTERVAL: '+(D.interval||[]).filter(i=>i.cmd).map(i=>i.cmd.map(w=>w.join(' := ')).join(', ')).join('; ')+' co 2 s'},
     h('input',{type:'checkbox',checked:hmiReady?'':null,onchange:e=>{ hmiReady=e.target.checked; localStorage.setItem(RDY_KEY,hmiReady?'1':'0'); }}),'HMI ready'));
   $lang.textContent=lang==='pl'?'PL':'EN';
@@ -109,14 +112,19 @@ function renderMain(){
 }
 
 function renderAlarms(){
-  const act=activeAlarms(), all=D.alarms.find(a=>a.Type==='AUTOCLEAR');
-  const rows=act.map(a=>h('div',{class:'hmi-al'},h('span',{class:'hmi-aid'},a.Id),h('span',null,clean(a.Header).replace(a.Id,'').trim()),
-    h('button',{class:'hmi-btn',type:'button',disabled:!a.clear,title:(a.clear||[]).map(w=>w.join(' := ')).join(', '),onclick:()=>send(a.clear)},'Kasuj')));
+  const act=activeAlarms(), warn=activeWarnings(), all=D.alarms.find(a=>a.Type==='AUTOCLEAR');
+  const row=(a,w)=>h('div',{class:'hmi-al'+(w?' warn':'')},h('span',{class:'hmi-aid'},a.Id),h('span',null,clean(a.Header).replace(a.Id,'').trim()),
+    h('button',{class:'hmi-btn',type:'button',disabled:!a.clear,title:(a.clear||[]).map(w=>w.join(' := ')).join(', '),onclick:()=>send(a.clear)},'Kasuj'));
+  const rows=act.map(a=>row(a,false)), wrows=warn.map(a=>row(a,true));
+  const nW=D.alarms.filter(a=>a.Type==='WARN'&&a.Active!=='false').length;
   $screen.replaceChildren(h('div',{class:'hmi-alhead'},h('span',null,act.length?('Aktywne alarmy: '+act.length):'Brak aktywnych alarmów'),
       all&&all.clearRaw&&all.clearRaw[0]?h('button',{class:'hmi-btn on',type:'button',title:all.clearRaw[0]+' := '+all.clearRaw[1],
         onclick:()=>P.write({[all.clearRaw[0]]:'16#'+(parseInt(all.clearRaw[1],10)&0xFFFF).toString(16).toUpperCase()})},'Kasuj wszystkie'):''),
     h('div',{class:'hmi-allist'},rows),
-    h('div',{class:'hmi-alnote'},'Alarmy FL1 i zbiornika 1 ('+D.alarms.filter(a=>avail(a.status)).length+' z '+D.alarms.length+'); pozostałe dotyczą FL2, zbiornika 2 i modułu dozowania.'));
+    nW?h('div',{class:'hmi-alhead warn'},h('span',null,warn.length?('Aktywne ostrzeżenia: '+warn.length):'Brak aktywnych ostrzeżeń'),
+      h('small',null,'maszyna pracuje dalej (bez FAULT / globalAlarm)')):'',
+    nW?h('div',{class:'hmi-allist'},wrows):'',
+    h('div',{class:'hmi-alnote'},'Alarmy i ostrzeżenia FL1 i zbiornika 1 ('+D.alarms.filter(a=>avail(a.status)).length+' z '+D.alarms.length+'); pozostałe dotyczą FL2, zbiornika 2 i modułu dozowania.'));
 }
 
 function renderFooter(){

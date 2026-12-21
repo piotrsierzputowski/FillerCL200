@@ -172,7 +172,6 @@ wMB_FillerCentrLPosition
 wMB_FillerCentrMPosition
 wMB_FillerCentrPosition
 wMB_FillerCentrRPosition
-wMB_HoldOilFlushTime
 wMB_LevelSensMaxOFF
 wMB_LevelSensMaxON
 wMB_LevelSensMinOFF
@@ -203,8 +202,6 @@ wMB_Nozzle_Acc_Down
 wMB_Nozzle_Acc_Up
 wMB_Nozzle_Dcc_Down
 wMB_Nozzle_Dcc_Up
-wMB_OilFlush_Volume
-wMB_OilFlushingSetPointPressureMeasureBuffertank
 wMB_PosValveCorrDeadband
 wMB_PosValveCorrDeltaPos
 wMB_PosValveCorrDosingTime
@@ -245,6 +242,7 @@ wMB_TimeForEmpty
 wMB_TimeOFF_AirpressureFeedingBuffertank_S
 wMB_TimeON_AirpressureFeedingBuffertank_S
 wMB_timeInLoopNozzleClean
+wWarn0_CLR
 xMB_CageConveyorAcc
 xMB_CageConveyorDcc
 xMB_CageConveyorPaxCount
