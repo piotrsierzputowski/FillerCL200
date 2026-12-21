@@ -12,20 +12,22 @@ Stan kodu: 21.12.2026 (main). Źródła: `MB_StateAlarm_MFill` (słowa filler `w
 
 Podsumowanie: 211 bitów alarmowych; **140 ustawianych w kodzie** (FL1 lub FL2), **71 nigdy nieustawianych** (martwe – lista na końcu).
 
+Decyzja 21.12.2026: propozycje Warning przyjęte, poza `xTank_MBErr_TankLevelSensorOFF` i `xTank_MBErr_TankFull`, które zostają alarmami. Pozostałe aktywne alarmy zostają alarmami.
+
 Legenda propozycji: **W** – proponuję Warning, **W?** – kandydat, do decyzji, A – zostaje alarmem, A? – raczej alarm, do decyzji. Kolumna „Decyzja” – do wypełnienia.
 
 ## 1. Kandydaci na Warning (skrót)
 
 | Adres HMI | Zmienna | Tekst HMI | Propozycja | Uzasadnienie | Decyzja |
 |---|---|---|---|---|---|
-| 401003.6 | `xMBErr_TampTime` | FL1.ALARM.6 Maximal dosing time exceeded | **W** | Błąd cyklu dozowania / zliczania jednej dyszy (`err_DosingCycle`, `err_FlowmeterCount`). Maszyna może pracować dalej, a produkt z tej dyszy oznaczyć jako nie-OK (`ProductOk`, podpunkt FIL-52). | |
-| 401004.10 | `xMBErr_DosingCycle` | FL1.ALARM.26 Nozzles cycle time exceeded | **W?** | Przekroczony czas cyklu modułu dozującego. Dziś przerywa start dozowania. Jako Warning tylko razem z oznaczeniem produktu jako nie-OK. | |
-| 401012.3 | `xMBErr_FestoCPX` | FL1.ALARM.147 Festo CPX 380A1 sensors-valves error | **W?** | Diagnostyka modułu Festo CPX (np. zwarcie kanału). Zależy od kodu diagnostyki – część to tylko ostrzeżenia. Do sprawdzenia w `worker_CPX_diagnosis`. | |
-| 401012.4 | `xMBErr_FestoCPX_Burkert1` | FL1.ALARM.148 Festo CPX 392A1 Burkert 1-16 error | **W?** | Jak wyżej, CPX Bürkertów 1–16. | |
-| 401012.5 | `xMBErr_FestoCPX_Burkert2` | FL1.ALARM.149 Festo CPX 392A2 Burkert 17-32 error | **W?** | Jak wyżej, CPX Bürkertów 17–32. | |
-| 400003.2 | `xTank_MBErr_TempOvr` | PTANK1.ALARM.2 Temperature too high | **W** | Temperatura w zbiorniku ≥ 50 °C przez 5 s. Informacja procesowa, nie zagrożenie dla maszyny. | |
-| 400003.5 | `xTank_MBErr_TankFull` | PTANK1.ALARM.5 Liquid level in the tank exceeded maximum level | A? | Przekroczony maksymalny poziom w zbiorniku. Jeśli reakcją jest tylko zamknięcie zasilania, może być W. | |
-| 400004.0 | `xTank_MBErr_TankLevelSensorOFF` | PTANK1.ALARM.16 Increasing level error - check supply flow or tank level sensor | **W** | Poziom w zbiorniku nie rośnie mimo podawania – sprawdzić zasilanie produktem. Produkcja może trwać, dopóki jest produkt; brak produktu i tak zatrzyma maszynę. | |
+| 401003.6 | `xMBErr_TampTime` | FL1.ALARM.6 Maximal dosing time exceeded | **W** | Błąd cyklu dozowania / zliczania jednej dyszy (`err_DosingCycle`, `err_FlowmeterCount`). Maszyna może pracować dalej, a produkt z tej dyszy oznaczyć jako nie-OK (`ProductOk`, podpunkt FIL-52). | **Warning** |
+| 401004.10 | `xMBErr_DosingCycle` | FL1.ALARM.26 Nozzles cycle time exceeded | **W?** | Przekroczony czas cyklu modułu dozującego. Dziś przerywa start dozowania. Jako Warning tylko razem z oznaczeniem produktu jako nie-OK. | **Warning** |
+| 401012.3 | `xMBErr_FestoCPX` | FL1.ALARM.147 Festo CPX 380A1 sensors-valves error | **W?** | Diagnostyka modułu Festo CPX (np. zwarcie kanału). Zależy od kodu diagnostyki – część to tylko ostrzeżenia. Do sprawdzenia w `worker_CPX_diagnosis`. | **Warning** |
+| 401012.4 | `xMBErr_FestoCPX_Burkert1` | FL1.ALARM.148 Festo CPX 392A1 Burkert 1-16 error | **W?** | Jak wyżej, CPX Bürkertów 1–16. | **Warning** |
+| 401012.5 | `xMBErr_FestoCPX_Burkert2` | FL1.ALARM.149 Festo CPX 392A2 Burkert 17-32 error | **W?** | Jak wyżej, CPX Bürkertów 17–32. | **Warning** |
+| 400003.2 | `xTank_MBErr_TempOvr` | PTANK1.ALARM.2 Temperature too high | **W** | Temperatura w zbiorniku ≥ 50 °C przez 5 s. Informacja procesowa, nie zagrożenie dla maszyny. | **Warning** |
+| 400003.5 | `xTank_MBErr_TankFull` | PTANK1.ALARM.5 Liquid level in the tank exceeded maximum level | A? | Przekroczony maksymalny poziom w zbiorniku. Jeśli reakcją jest tylko zamknięcie zasilania, może być W. | Alarm |
+| 400004.0 | `xTank_MBErr_TankLevelSensorOFF` | PTANK1.ALARM.16 Increasing level error - check supply flow or tank level sensor | **W** | Poziom w zbiorniku nie rośnie mimo podawania – sprawdzić zasilanie produktem. Produkcja może trwać, dopóki jest produkt; brak produktu i tak zatrzyma maszynę. | Alarm |
 
 Dodatkowo – nowe ostrzeżenia, których dziś nie ma, a dane już są w PLC:
 - **Bürkert: NAMUR „Maintenance required” / „Out of specification” / „Warning”** – od FIL-61 słowo statusowe jest dekodowane poprawnie (`vBurkPos[n].sw`), więc można je pokazać jako Warning na dyszę lub zbiorczo.
@@ -37,7 +39,7 @@ Dodatkowo – nowe ostrzeżenia, których dziś nie ma, a dane już są w PLC:
 |---|---|---|---|---|---|---|
 | 401003.2 | `xMBErr_NozzleAxis` | Filling pipes servodrive 52M1 error | `WORK_ALL`, `worker_filler`, `worker_nozzle_for_clean` | tak | A | |
 | 401003.3 | `xMBErr_NozzlePositioning` | Filling pipes servodrive 52M1 error. Initialization not possible. | `MAN_AX_PUSH_POS`, `MAN_INIT` | tak | A | |
-| 401003.6 | `xMBErr_TampTime` | Maximal dosing time exceeded | `errorHandling` | tak | **W** | |
+| 401003.6 | `xMBErr_TampTime` | Maximal dosing time exceeded | `errorHandling` | tak | **W** | **Warning** |
 | 401003.7 | `xMBErr_LightCurtain` | Nozzle raised | `MAN_AX_NOZZLES`, `MAN_WORK_MFILL`, `worker_filler`, `worker_nozzle_for_clean` | tak | A | |
 | 401003.9 | `xMBErr_TankFL1_AirPressure` | Tank filler 1 - air pressure out of range | `worker_machine` | nie (tylko FL1) | A | |
 | 401003.10 | `xMBErr_AirPressure` | Air pressure out of range | `resetting`, `worker_machine` | tak | A | |
@@ -50,7 +52,7 @@ Dodatkowo – nowe ostrzeżenia, których dziś nie ma, a dane już są w PLC:
 | 401004.5 | `xMBErr_PozCentr` | Positioner initialization error | `MAN_AX_NOZZLES`, `MAN_INIT` | tak | A | |
 | 401004.6 | `xMBErr_Centr` | Positioner drive error | `worker_nozzle_for_clean` | tak | A | |
 | 401004.9 | `xMBErr_NoLiquid` | No liquid in infeed pump | `WORK_TST_DOSING`, `worker_filler`, `worker_pump` | tak | A | |
-| 401004.10 | `xMBErr_DosingCycle` | Nozzles cycle time exceeded | `worker_filler` | tak | **W?** | |
+| 401004.10 | `xMBErr_DosingCycle` | Nozzles cycle time exceeded | `worker_filler` | tak | **W?** | **Warning** |
 | 401004.12 | `xMBErr_CentrLightCurtain` | Centring device not closed properly | `worker_filler` | tak | A | |
 | 401004.13 | `xMBErr_MainAirValveFault` | Main air valve fault. Check valve | `worker_machine` | nie (tylko FL1) | A | |
 | 401004.14 | `xMBErr_TankFL1AirValveFault` | Tank filler 1 air valve fault. Check valve | `worker_machine` | nie (tylko FL1) | A | |
@@ -82,13 +84,13 @@ Dodatkowo – nowe ostrzeżenia, których dziś nie ma, a dane już są w PLC:
 | 401012.0 | `xMBErr_CenterDeviceOpenSensor` | Center device - no signal from open sensors | `worker_actuators` | tak | A | |
 | 401012.1 | `xMBErr_CenterDeviceCloseSensor` | Center device - no signal from close sensors | `worker_actuators` | tak | A | |
 | 401012.2 | `xMBErr_LeakDetection` | Leak detection - please check all nozzles | `errorHandling` | tak | A | |
-| 401012.3 | `xMBErr_FestoCPX` | Festo CPX 380A1 sensors-valves error | `worker_CPX_diagnosis` | tak | **W?** | |
-| 401012.4 | `xMBErr_FestoCPX_Burkert1` | Festo CPX 392A1 Burkert 1-16 error | `worker_CPX_diagnosis` | tak | **W?** | |
-| 401012.5 | `xMBErr_FestoCPX_Burkert2` | Festo CPX 392A2 Burkert 17-32 error | `worker_CPX_diagnosis` | tak | **W?** | |
+| 401012.3 | `xMBErr_FestoCPX` | Festo CPX 380A1 sensors-valves error | `worker_CPX_diagnosis` | tak | **W?** | **Warning** |
+| 401012.4 | `xMBErr_FestoCPX_Burkert1` | Festo CPX 392A1 Burkert 1-16 error | `worker_CPX_diagnosis` | tak | **W?** | **Warning** |
+| 401012.5 | `xMBErr_FestoCPX_Burkert2` | Festo CPX 392A2 Burkert 17-32 error | `worker_CPX_diagnosis` | tak | **W?** | **Warning** |
 | 401012.15 | `xMBErr_Tank_HHLevelSesnor` | Tank overflowed - HH level sensor activated | `POU_Tank_Main` | tak | A | |
-| 400003.2 | `xTank_MBErr_TempOvr` | Temperature too high | `MB_StateTank` | tak | **W** | |
-| 400003.5 | `xTank_MBErr_TankFull` | Liquid level in the tank exceeded maximum level | `WORK_CTRL_LEVEL` | tak | A? | |
-| 400004.0 | `xTank_MBErr_TankLevelSensorOFF` | Increasing level error - check supply flow or tank level sensor | `ALARMS_TANK` | tak | **W** | |
+| 400003.2 | `xTank_MBErr_TempOvr` | Temperature too high | `MB_StateTank` | tak | **W** | **Warning** |
+| 400003.5 | `xTank_MBErr_TankFull` | Liquid level in the tank exceeded maximum level | `WORK_CTRL_LEVEL` | tak | A? | Alarm |
+| 400004.0 | `xTank_MBErr_TankLevelSensorOFF` | Increasing level error - check supply flow or tank level sensor | `ALARMS_TANK` | tak | **W** | Alarm |
 | 400004.6 | `xTank_MBErr_RinseValveY_O` | Rinse valve Y open error | `worker_tank_valves` | tak | A | |
 | 400004.7 | `xTank_MBErr_RinseValveY_C` | Rinse valve Y close error | `worker_tank_valves` | tak | A | |
 | 400005.0 | `xTank_MBErr_TankDrainValve_I_O` | Tank drain valve F open error | `worker_tank_valves` | tak | A | |
