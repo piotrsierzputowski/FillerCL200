@@ -84,14 +84,14 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:6px;pa
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
 .card h2,.panel h2{font-size:12px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.14em;color:#3a3c42;font-weight:800}
 .panel .card{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 0}
-/* collapsible parameter groups in the left panel */
-.panel .card>h2.ct{cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px}
-.panel .card>h2.ct::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transform:rotate(90deg);transition:transform .15s;flex:none}
-.panel .card>h2.ct:hover{color:var(--fg)}
-.panel .card>h2.ct:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px;border-radius:3px}
-.panel .card.coll>h2.ct{margin-bottom:0}
-.panel .card.coll>h2.ct::before{transform:none}
-.panel .card.coll>:not(h2.ct){display:none!important}
+/* collapsible cards: parameter groups in the left panel and the result cards (FIL-64) */
+.card>h2.ct{cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px}
+.card>h2.ct::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transform:rotate(90deg);transition:transform .15s;flex:none}
+.card>h2.ct:hover{color:var(--fg)}
+.card>h2.ct:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px;border-radius:3px}
+.card.coll>h2.ct{margin-bottom:0}
+.card.coll>h2.ct::before{transform:none}
+.card.coll>:not(h2.ct){display:none!important}
 .panel .ctall{display:flex;gap:8px;margin-top:10px}
 .panel .card:last-child{border-bottom:0}
 .bar{position:relative;display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--panel-2)}
@@ -2167,10 +2167,11 @@ window.simTM=()=>TM;  // test hook (the page code is block scoped)
   const KEY='fillerSim.collapsed';
   let st={}; try{ st=JSON.parse(localStorage.getItem(KEY))||{}; }catch(_){}
   const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(_){} };
-  const cards=[...document.querySelectorAll('.panel .card')].filter(c=>c.firstElementChild&&c.firstElementChild.tagName==='H2');
+  const cards=[...document.querySelectorAll('.card')].filter(c=>c.firstElementChild&&c.firstElementChild.tagName==='H2');
+  const panelCards=cards.filter(c=>c.closest('.panel'));
   const setC=(c,on)=>{ const h=c.firstElementChild; c.classList.toggle('coll',on); h.setAttribute('aria-expanded',String(!on)); st[h.dataset.ck]=on; };
   cards.forEach(c=>{
-    const h=c.firstElementChild; h.classList.add('ct'); h.dataset.ck=h.textContent.trim();
+    const h=c.firstElementChild; h.classList.add('ct'); h.dataset.ck=h.id?'#'+h.id:(h.dataset.md||h.textContent.trim());
     h.tabIndex=0; h.setAttribute('role','button');
     setC(c,!!st[h.dataset.ck]);
     const tg=()=>{ setC(c,!c.classList.contains('coll')); save(); };
@@ -2181,7 +2182,7 @@ window.simTM=()=>TM;  // test hook (the page code is block scoped)
   if(intro){
     const d=document.createElement('div'); d.className='ctall';
     d.innerHTML='<button class="btn" type="button" data-c="1">Zwiń wszystkie</button><button class="btn" type="button" data-c="0">Rozwiń wszystkie</button>';
-    d.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; cards.forEach(c=>setC(c,b.dataset.c==='1')); save(); });
+    d.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; panelCards.forEach(c=>setC(c,b.dataset.c==='1')); save(); });
     intro.appendChild(d);
   }
 })();
