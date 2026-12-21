@@ -47,11 +47,11 @@ const ALN={"E":[["FAULT","PLC","NozzleAxis","NozzlePositioning","PumpPositioning
 const COMM_MASK={E:{0:0x2002,2:0xF910,8:0x90E0,9:0x0038},T:{0:0x2002}};
 const ALW=[].concat([...Array(10).keys()].map(i=>['E',i,'twin_wErrRaw'+i,'twin_wErrMask'+i,'wMBErr'+i]),
                     [...Array(5).keys()].map(i=>['T',i,'twin_wTankRaw'+i,'twin_wTankMask'+i,'g_W_Tank_MBErr'+i]));
-// simulated feedback (PLC: TWIN_TEST/worker_twinInputs); index = bit in twin_dw*; [name, active end, idle end]
+// simulated feedback (PLC: TWIN_TEST/worker_twinInputs); index = bit in twin_dw*; [name, active end, idle end]; null = free bit (FIL-63)
 const ELM=[['Zawór A','otwarty','zamknięty'],['Zawór D','otwarty','zamknięty'],['Zawór T','otwarty','zamknięty'],['Zawór Y','otwarty','zamknięty'],
   ['Zawór Z','otwarty','zamknięty'],['Zawór N','otwarty','zamknięty'],['Zawór O','otwarty','zamknięty'],['Zawór P','otwarty','zamknięty'],
-  ['Zawór R','otwarty','zamknięty'],['Zawór S','otwarty','zamknięty'],['Zawór J1','otwarty','zamknięty'],['Zawór J2','otwarty','zamknięty'],
-  ['Zawór H','otwarty','zamknięty'],['Zawór I','otwarty','zamknięty'],['Centrownik','zamknięty','otwarty'],['Rynienka','wysunięta','schowana'],
+  ['Zawór R','otwarty','zamknięty'],['Zawór S','otwarty','zamknięty'],['Zawór J','otwarty','zamknięty'],null,
+  null,null,['Centrownik','zamknięty','otwarty'],['Rynienka','wysunięta','schowana'],
   ['Powietrze FL1 (fillerRDY)','ciśnienie','zawór zamkn. (Confirm)'],['Powietrze zbiornik 1','ciśnienie','zawór zamkn. (Confirm)'],['Powietrze zbiornik 2','ciśnienie','zawór zamkn. (Confirm)']];
 const SIMV=['twin_xSimInputs','twin_dwCmd','twin_dwFbActive','twin_dwFbIdle','twin_dwNoFbActive','twin_dwNoFbIdle','twin_xKeyReset','twin_xKeyUnlock'];
 const AXES=[['N1','N1_Axis','oś pionowa dysz','mm'],['P1','P1_Axis','napęd poziomy','mm'],['R1','Rotator1_Axis','rotator 1','°/10'],
@@ -159,7 +159,7 @@ function renderSim(){
   $simHead.replaceChildren(chip(on?'wejścia z MODELU':'wejścia z modułów I/O',on,'mode'),
     chip('klucz Reset',isT(val('twin_xKeyReset'))),chip('klucz Unlock',isT(val('twin_xKeyUnlock'))));
   $sim.replaceChildren(h('div',{class:'plc-simrow plc-simhd'},h('span',null,'Element'),h('span',null,'Wysterowanie'),h('span',null,'Potwierdzenie'),h('span',null,'Usterka (brak potwierdzenia)')),
-    ...ELM.map(([n,an,inn],i)=>{ const b=(1<<i)>>>0, c=!!(cmd&b), A=!!(fa&b), I=!!(fi&b);
+    ...ELM.map((e,i)=>{ if(!e) return ''; const [n,an,inn]=e, b=(1<<i)>>>0, c=!!(cmd&b), A=!!(fa&b), I=!!(fi&b);
       const st=A?an:(I&&inn?inn:'w ruchu / brak');
       const fb=(mask,name,label)=>h('button',{class:'btn'+((mask&b)?' on':''),type:'button',title:name+' bit '+i,
         onclick:()=>write({[name]:hex8(((mask&b)?(mask&~b):(mask|b))>>>0)})},label);

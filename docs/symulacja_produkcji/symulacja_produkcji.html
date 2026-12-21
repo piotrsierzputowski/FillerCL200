@@ -597,6 +597,10 @@ const MODELS={
     // closed (FIL-07), early centring open and carrier release (FIL-08); see runFil()
     fil:true,defaults:{zSafe:145,zDT:300,zRC:145},
     beamBottom:289,colX0:-809,pitch:160,ncol:16,stz:-1508,rowOff:80,beamZ:{A:-2333,B:-783},
+    // process valves of FL1 found in the CAD model (centre of the parts [mm], radius): the parts inside go green while the valve is open.
+    // A, T, D, F at the tank (FL2: tank turned by 180 deg), O, R next to nozzles 1 and 17, P, S next to 16 and 32 (FL2: mirrored in Z)
+    valves:{tankC:[-1564,-1557.5],zMirror:-3115,tank:{A:[-1745,620,-28,120],T:[-1770,329,-60,120],D:[-1745,79,-360,120],F:[-1564,-397,-409,170]},
+      col:{O:[-1067,-235,-650,200],R:[-1067,-250,0,200],P:[1930,-235,-650,200],S:[1930,-250,0,200]}},
     frameY:-1215,frame:{od:'dolnej powierzchni profilu ramy',nad:'dolną powierzchnią profilu ramy'},tipAtZero:1170,centr:{yMin:-320,zMin:-2200,zMax:-1250,topY:-65,colYMin:-615,colZMax:-2075,skip:[591],
       // two strip pairs (one per bottle row, movable sets 5 and 6): the strips of a pair close onto the necks from both sides
       pairZ:{5:-1432,6:-1592}},
@@ -1685,6 +1689,7 @@ function seqUpdate3D(d,now){
   const jf=[...d.act.entries()].find(([id])=>id.startsWith('br')); if(jf) streamMesh.material.color.set(fluidHex(jf[1]));
   // glow: tanks and piping when the tank or the product manifold carries flow, the cleaning manifold when the nozzles or rinse feed it
   const pulse=.16+.1*Math.sin(now/300);
+  paintValves(head==='B'?'FL1':'FL2',id=>d.stt.open.has(id));
   const tankF=['A','H','I','sbH','sbI','F','N','AIR','T'].map(k=>d.act.get(k)).find(Boolean), colF=[...d.act.entries()].find(([id])=>/^(br|X|Y|Z)/.test(id));
   flowMats.forEach(m=>{ const f=m.userData.flow==='col'?(colF&&colF[1]):tankF; if(f){ m.emissive.set(fluidHex(f)); m.emissive.multiplyScalar(pulse); } else m.emissive.setRGB(0,0,0); });
 }
@@ -2109,6 +2114,30 @@ const matCache={};
 const MOVE_TINT='#7f97b2';
 const NOZ_OFF=new THREE.Color(0xc9d1d8), NOZ_ON=new THREE.Color(0x2fb34a);   // nozzle: steel, green while its valve is open
 /* colour the schematic nozzles: green on the working beam while the nozzle valve is open */
+/* process valves (MD.valves): VLV.FL1 / VLV.FL2 = {valve: [[instanced mesh, index], ...]}; green while open */
+const VLV={FL1:{},FL2:{}}; let vlvKey='';
+function buildValves(){
+  const V=MD.valves; if(!V) return;
+  const M=new THREE.Matrix4(), p=new THREE.Vector3(), C=new THREE.Vector3(), W=new THREE.Color(1,1,1), all=[];
+  scene.updateMatrixWorld(true);
+  [layerGroups[3],layerGroups[6]].forEach(g=>g.traverse(o=>{ if(!o.isInstancedMesh) return;
+    if(!o.geometry.boundingBox) o.geometry.computeBoundingBox(); o.geometry.boundingBox.getCenter(C);
+    for(let i=0;i<o.count;i++){ o.getMatrixAt(i,M); all.push([o,i,p.copy(C).applyMatrix4(M).applyMatrix4(o.matrixWorld).clone()]); } }));
+  const pick=(line,id,x,y,z,r)=>{ const c=new THREE.Vector3(x,y,z), L=VLV[line][id]=[];
+    all.forEach(([o,i,q])=>{ if(q.distanceTo(c)<r){ if(!o.instanceColor){ for(let k=0;k<o.count;k++) o.setColorAt(k,W); o.material.needsUpdate=true; } L.push([o,i]); } }); };
+  const [cx,cz]=V.tankC;
+  for(const id in V.tank){ const [x,y,z,r]=V.tank[id]; pick('FL1',id,x,y,z,r); pick('FL2',id,2*cx-x,y,2*cz-z,r); }
+  for(const id in V.col){ const [x,y,z,r]=V.col[id]; pick('FL1',id,x,y,z,r); pick('FL2',id,x,y,V.zMirror-z,r); }
+}
+// line: 'FL1' / 'FL2' / null (all closed), isOpen(valve letter)
+function paintValves(line,isOpen){
+  if(!MD.valves) return;
+  const on=[]; ['FL1','FL2'].forEach(l=>{ for(const id in VLV[l]) if(l===line&&isOpen(id)) on.push(l+id); });
+  const key=on.join(); if(key===vlvKey) return; vlvKey=key;
+  const W=new THREE.Color(1,1,1), touched=new Set();
+  ['FL1','FL2'].forEach(l=>{ for(const id in VLV[l]) VLV[l][id].forEach(([o,i])=>{ o.setColorAt(i,on.includes(l+id)?NOZ_ON:W); touched.add(o); }); });
+  touched.forEach(o=>{ o.instanceColor.needsUpdate=true; });
+}
 function paintNozzles(head,isOpen){
   nozzleMeshes.forEach(n=>{ let k=0;
     for(let r=0;r<2;r++)for(let c=0;c<NCOL;c++){ const i=r*NCOL+c; n.im.setColorAt(k++,n.h===head&&isOpen(i)?NOZ_ON:NOZ_OFF); }
@@ -2345,6 +2374,7 @@ function update(t){
   }
   streamMesh.instanceMatrix.needsUpdate=true;
   paintNozzles(act,i=>nozOpen(i,tau));
+  paintValves(null);
   return {n,tau,pf,tipY};
 }
 let lastHud=0;
@@ -2369,11 +2399,12 @@ function hud(st){
 const LV_HEAD=()=>BEAMZ.B!=null?'B':'A';   // FL1 = beam B of the CL200 model (beam A = FL2); CL100 has one beam
 const LV={bz:[],bp:[],bc:[],on:false,z:null,open:1,noz:new Array(NNOZ).fill(false),fill:new Array(NNOZ).fill(0),n:0,
   moving:false,mvT:0,sConv:1,lastDone:false,state:'',seen:false,tray:0,tTgt:null};
+const LV_VBIT={A:0,D:1,T:2,N:5,O:6,P:7,R:8,S:9,J:10};   // bits of twin_dwCmd (worker_twinInputs); F has no twin model: output
 const LV_DONE=[0,1,2].map(i=>'machine.filler_data_station.StationOut.Done['+i+']');
 const LV_START=[0,1,2].map(i=>'machine.filler_data_station.StationIn.Start['+i+']');
 const LV_SUBS=['rActPosNozzle','twin_lrPosP1','wMB_ServoPush_PosWait','wMB_ServoPush_PosFilling',
   'twin_aAx[1].iHomeStep','twin_aAx[2].iHomeStep','machine.state.initializationRunning','machine.io.in.CentrOpenSensor','machine.io.in.CentrCloseSensor','twin_dwCmd',
-  'wMBDos_NozzleOut01_16','wMBDos_NozzleOut17_32','xMB_PackMLmodeState','wMB_ActPosFillerCentr_PSE','wMB_FillerCentrPosition','twin_xSimMC','twin_iMcStep','ETH_FLToMC_SDI_Out.xSafeToMoveCarriers'].concat(LV_DONE,LV_START);
+  'wMBDos_NozzleOut01_16','wMBDos_NozzleOut17_32','xMB_PackMLmodeState','wMB_ActPosFillerCentr_PSE','wMB_FillerCentrPosition','twin_xSimMC','twin_iMcStep','ETH_FLToMC_SDI_Out.xSafeToMoveCarriers','machine.io.out.F_TankDrainValve'].concat(LV_DONE,LV_START);
 const LV_STATES=['Undefined','Clearing','Stopped','Starting','Idle','Suspended','Execute','Stopping','Aborting','Aborted','Holding','Held','Unholding','Suspending','Unsuspending','Resetting','Completing','Complete'];
 const TP=()=>window.twinPLC;
 function setLive(on){
@@ -2410,6 +2441,7 @@ function lvSample(){
   // centring device: command (twin model, bit 14 = close) moves it, the end sensors confirm
   const cmd=lvNum('twin_dwCmd'); LV.oS=lvBool('machine.io.in.CentrOpenSensor'); LV.cS=lvBool('machine.io.in.CentrCloseSensor');
   LV.cTgt=cmd!=null?((cmd>>>14)&1?0:1):LV.oS?1:LV.cS?0:null;
+  LV.vCmd=cmd; LV.vF=lvBool('machine.io.out.F_TankDrainValve')===true;   // process valves (green in 3D)
   // drip tray: output Tray (twin model bit 15) = out
   LV.tTgt=cmd!=null?((cmd>>>15)&1):null;
   // centring height: PSE drives (0.1 mm, 0 = bottom); at the recipe position the strips are at the neck top
@@ -2474,6 +2506,7 @@ function updateLive(dt){
   }
   streamMesh.instanceMatrix.needsUpdate=true;
   paintNozzles(LV_HEAD(),i=>LV.noz[i]);
+  paintValves('FL1',id=>id==='F'?LV.vF:LV.vCmd!=null&&((LV.vCmd>>>LV_VBIT[id])&1)===1);
   return {live,z,h};
 }
 function hudLive(st){
@@ -2512,7 +2545,7 @@ function frame(now){
 compute(); renderPhases();
 try{
   buildScene();
-  loadModel().then(()=>{ $('loading').hidden=true; applyTint(); layerGroups.forEach((g,i)=>{const c=document.querySelector('[data-l="'+i+'"]'); if(c)g.visible=c.checked;}); requestAnimationFrame(frame); })
+  loadModel().then(()=>{ $('loading').hidden=true; applyTint(); buildValves(); layerGroups.forEach((g,i)=>{const c=document.querySelector('[data-l="'+i+'"]'); if(c)g.visible=c.checked;}); requestAnimationFrame(frame); })
    .catch(e=>{$('loading').textContent='Nie udało się wczytać modelu: '+e;});
 }catch(e){ $('loading').textContent='Ta przeglądarka nie obsługuje WebGL: '+e; }
 
@@ -2636,11 +2669,11 @@ const ALN={"E":[["FAULT","PLC","NozzleAxis","NozzlePositioning","PumpPositioning
 const COMM_MASK={E:{0:0x2002,2:0xF910,8:0x90E0,9:0x0038},T:{0:0x2002}};
 const ALW=[].concat([...Array(10).keys()].map(i=>['E',i,'twin_wErrRaw'+i,'twin_wErrMask'+i,'wMBErr'+i]),
                     [...Array(5).keys()].map(i=>['T',i,'twin_wTankRaw'+i,'twin_wTankMask'+i,'g_W_Tank_MBErr'+i]));
-// simulated feedback (PLC: TWIN_TEST/worker_twinInputs); index = bit in twin_dw*; [name, active end, idle end]
+// simulated feedback (PLC: TWIN_TEST/worker_twinInputs); index = bit in twin_dw*; [name, active end, idle end]; null = free bit (FIL-63)
 const ELM=[['Zawór A','otwarty','zamknięty'],['Zawór D','otwarty','zamknięty'],['Zawór T','otwarty','zamknięty'],['Zawór Y','otwarty','zamknięty'],
   ['Zawór Z','otwarty','zamknięty'],['Zawór N','otwarty','zamknięty'],['Zawór O','otwarty','zamknięty'],['Zawór P','otwarty','zamknięty'],
-  ['Zawór R','otwarty','zamknięty'],['Zawór S','otwarty','zamknięty'],['Zawór J1','otwarty','zamknięty'],['Zawór J2','otwarty','zamknięty'],
-  ['Zawór H','otwarty','zamknięty'],['Zawór I','otwarty','zamknięty'],['Centrownik','zamknięty','otwarty'],['Rynienka','wysunięta','schowana'],
+  ['Zawór R','otwarty','zamknięty'],['Zawór S','otwarty','zamknięty'],['Zawór J','otwarty','zamknięty'],null,
+  null,null,['Centrownik','zamknięty','otwarty'],['Rynienka','wysunięta','schowana'],
   ['Powietrze FL1 (fillerRDY)','ciśnienie','zawór zamkn. (Confirm)'],['Powietrze zbiornik 1','ciśnienie','zawór zamkn. (Confirm)'],['Powietrze zbiornik 2','ciśnienie','zawór zamkn. (Confirm)']];
 const SIMV=['twin_xSimInputs','twin_dwCmd','twin_dwFbActive','twin_dwFbIdle','twin_dwNoFbActive','twin_dwNoFbIdle','twin_xKeyReset','twin_xKeyUnlock'];
 const AXES=[['N1','N1_Axis','oś pionowa dysz','mm'],['P1','P1_Axis','napęd poziomy','mm'],['R1','Rotator1_Axis','rotator 1','°/10'],
@@ -2748,7 +2781,7 @@ function renderSim(){
   $simHead.replaceChildren(chip(on?'wejścia z MODELU':'wejścia z modułów I/O',on,'mode'),
     chip('klucz Reset',isT(val('twin_xKeyReset'))),chip('klucz Unlock',isT(val('twin_xKeyUnlock'))));
   $sim.replaceChildren(h('div',{class:'plc-simrow plc-simhd'},h('span',null,'Element'),h('span',null,'Wysterowanie'),h('span',null,'Potwierdzenie'),h('span',null,'Usterka (brak potwierdzenia)')),
-    ...ELM.map(([n,an,inn],i)=>{ const b=(1<<i)>>>0, c=!!(cmd&b), A=!!(fa&b), I=!!(fi&b);
+    ...ELM.map((e,i)=>{ if(!e) return ''; const [n,an,inn]=e, b=(1<<i)>>>0, c=!!(cmd&b), A=!!(fa&b), I=!!(fi&b);
       const st=A?an:(I&&inn?inn:'w ruchu / brak');
       const fb=(mask,name,label)=>h('button',{class:'btn'+((mask&b)?' on':''),type:'button',title:name+' bit '+i,
         onclick:()=>write({[name]:hex8(((mask&b)?(mask&~b):(mask|b))>>>0)})},label);
