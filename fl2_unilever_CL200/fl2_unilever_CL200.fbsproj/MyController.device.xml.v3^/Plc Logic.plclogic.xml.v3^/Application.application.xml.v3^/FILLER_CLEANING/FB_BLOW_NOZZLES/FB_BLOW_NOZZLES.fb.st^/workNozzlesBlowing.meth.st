@@ -76,9 +76,9 @@ E_NozzlesBlowingStep.INLET_BLOW_OPEN:
 vH_sprayBolls.fastStart ();
 vI_sprayBolls.fastStart ();
 vT_CIPValve.fastStart ();
-vD_tankDirectInput.fastStart ();
+vD_inletDrainValve.fastStart ();
 
-IF vH_sprayBolls.state.outOK AND vI_sprayBolls.state.outOK AND vT_CIPValve.state.outOK AND vD_tankDirectInput.state.outOK THEN
+IF vH_sprayBolls.state.outOK AND vI_sprayBolls.state.outOK AND vT_CIPValve.state.outOK AND vD_inletDrainValve.state.outOK THEN
 	TON_InletBlow(IN:= FALSE);
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.INLET_BLOW;
 ELSIF (NOT xStartNozzlesBlowing) OR xAlarm THEN
@@ -100,9 +100,9 @@ E_NozzlesBlowingStep.INLET_BLOW_CLOSE:
 vH_sprayBolls.fastStop ();
 vI_sprayBolls.fastStop ();
 vT_CIPValve.fastStop ();
-vD_tankDirectInput.fastStop ();
+vD_inletDrainValve.fastStop ();
 
-IF vH_sprayBolls.state.inOK AND vI_sprayBolls.state.inOK AND vT_CIPValve.state.inOK AND vD_tankDirectInput.state.inOK THEN
+IF vH_sprayBolls.state.inOK AND vI_sprayBolls.state.inOK AND vT_CIPValve.state.inOK AND vD_inletDrainValve.state.inOK THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.TANK_BLOW_OPEN_DRAIN;
 ELSIF (NOT xStartNozzlesBlowing) OR xAlarm THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_SET_BURKERT;
@@ -441,7 +441,7 @@ FOR idx:= 1 TO iNrNozzlesInMachine DO
 END_FOR
 
 vA_MainInletValve.fastStop ();
-vD_tankDirectInput.fastStop ();
+vD_inletDrainValve.fastStop ();
 vF_TankDrainValve.fastStop ();
 vH_sprayBolls.fastStop ();
 vI_sprayBolls.fastStop ();

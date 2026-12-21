@@ -85,7 +85,6 @@ VAR_GLOBAL
 	xMB_MZ_CylHead					(*AT  %MX8.10*) : BOOL;
 	xMB_RESET_DRIVES			 	 	 	(*AT  %MX8.11*) : BOOL:= FALSE;
 	xMB_SepSens_ON							(*AT  %MX8.12*) : BOOL;
-	xMB_MainValve1						(*AT  %MX8.13*) : BOOL;
 	xMB_Nozzle_Pos_Mid1				 	(*AT  %MX8.14*) : BOOL;
 	xMB_MainValve2						(*AT  %MX8.15*) : BOOL;
 

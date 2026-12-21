@@ -372,7 +372,7 @@ END_IF
 (* ################################################# *)
 E_TankEmptyingStep.END_STOP_VALVES:
 vA_MainInletValve.fastStop ();
-vD_tankDirectInput.fastStop ();
+vD_inletDrainValve.fastStop ();
 vF_TankDrainValve.fastStop ();
 vE_inletDrainValve.fastStop ();
 vH_sprayBolls.fastStop ();

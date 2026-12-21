@@ -24,7 +24,7 @@ __IMPLEMENTATION__
 g_W_PAX_CYCLE_COUNT:= wMB_NozzleCount;
 (* ###################################################################################### *)
 worker_filler ();
-worker_actuators ();	// FIL-03: tray, centring device, input valve (were in MAST)
+worker_actuators ();	// FIL-03: tray, centring device (were in MAST)
 
 worker_nozzle_for_clean ();
 (* ###################################################################################### *)

@@ -672,7 +672,6 @@ xMB_ConnectionTankAutoClean	:= FALSE;
 xMB_RefillingTank			:= FALSE;
 
 machine.vA_MainInletValve.faststop();
-machine.vD_tankDirectInput.faststop();	
 machine.vD_inletDrainValve.faststop();
 machine.vF_TankDrainValve.faststop();
 machine.vH_sprayBollsValve.faststop();

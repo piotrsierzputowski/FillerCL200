@@ -134,7 +134,6 @@ VAR_GLOBAL
 
 	//xMBRun_Zaw_Ssanie					(*AT  %MX56.5*) : BOOL;		(* Suction valve *)
 
-	xMBRun_MainValve						(*AT  %MX56.11*) : BOOL;	(* Capping head cylinder *)
 	xMBRun_Nozzle_Pos_Mid1					(*AT  %MX56.12*) : BOOL;		(* Move nozzles to Mid2 position *)
 	xMBRun_DosingTestMode			(*AT  %MX56.13*) : BOOL;
 	xMBRun_DosingCycleStart				(*AT  %MX56.14*) : BOOL;
@@ -149,7 +148,6 @@ VAR_GLOBAL
 
 	//xMBStop_Zaw_Ssanie					(*AT  %MX56.5*) : BOOL;		(* Suction valve *)
 
-	xMBStop_MainValve					(*AT  %MX56.11*) : BOOL;	(* Capping head cylinder *)
 	xMBStop_Nozzle_Pos_Mid1				(*AT  %MX56.12*) : BOOL;		(* Move nozzles to Mid2 position *)
 	xMBStop_DosingTestMode			(*AT  %MX56.13*) : BOOL;
 	xMBStop_DosingCycleStart				(*AT  %MX56.14*) : BOOL;

@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_actuators
 (*
-	Purpose     : FIL-03: tray, centring device and input valve actuators with sensor monitoring and their outputs;
+	Purpose     : FIL-03: tray and centring device actuators with sensor monitoring and their outputs;
 	              runs in task Faster right after worker_filler, so commands and end-position checks are not delayed by MAST (15 ms).
 	Called from : POU_Faster
 *)
@@ -71,26 +71,6 @@ IF machine.center.state.outErr THEN
 	xMBErr_CenterDeviceCloseSensor:= TRUE;
 	
 END_IF
-
-(* ############################################################################################################## *)
-(* Input valve *)
-machine.inputValve.param.initActive		:= FALSE;
-machine.inputValve.param.timStart		:= 0.0;
-machine.inputValve.param.timStop		:= 0.0;
-machine.inputValve.param.speed			:= 0.0;
-machine.inputValve.param.ctrl			:= TRUE;
-machine.inputValve.sens.disable			:= FALSE;
-machine.inputValve.sens.in				:= FALSE;
-		
-machine.inputValve(
-	sens:= machine.inputValve.sens, 
-	active:= machine.state.active OR xMB_FillerTestCycleRunning OR machine.state.manualMode, 
-	inEndSensor:= TRUE, 
-	outEndSensor:= TRUE, 
-	param:= machine.inputValve.param, 
-	state=> );		
-
-machine.io.out.PumpInput:= machine.inputValve.state.out;
 
 (* ############################################################################################################## *)
 (* Outputs: from FL2 when FL2 produces, otherwise from the actuators above *)

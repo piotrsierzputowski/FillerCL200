@@ -101,7 +101,6 @@ STRUCT
 	S_Manifold_25_32_DrainValveOpen				: BOOL;
 	J1_CollectorDrainValveOpen					: BOOL;
 	J2_CollectorDrainValveOpen					: BOOL;
-	J_CleaningManifoldValveOpen					: BOOL;
 	A_MainInletValveClose						: BOOL;
 	D_InletDrainValveClose						: BOOL;
 	F_TankDrainValveClose						: BOOL;
@@ -117,7 +116,6 @@ STRUCT
 	S_Manifold_25_32_DrainValveClose			: BOOL;
 	J1_CollectorDrainValveClose					: BOOL;
 	J2_CollectorDrainValveClose					: BOOL;
-	J_CleaningManifoldValveClose				: BOOL;
 	PowerOn										: BOOL;
 	Estop_OK									: BOOL;
 	Guard_OK									: BOOL;
@@ -157,8 +155,6 @@ STRUCT
 	CS40_PlatineDoor							: BOOL;
 	HIGH_MAX_LEVEL								: BOOL;
 	ExtPumpValveOpen							: BOOL;
-	InputValveOpen								: BOOL;
-	InputValveClose								: BOOL;
 	ExtPumpValveClose							: BOOL;
 	DrySensor									: BOOL;
 

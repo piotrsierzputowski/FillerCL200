@@ -96,7 +96,6 @@ IF g_b_Flag_MAN_Exit    THEN
 	machine.vS_ManifoldValve.fastStop ();	
 	machine.vJ1_collectorDrainValve.fastStop ();	
 	machine.vJ2_collectorDrainValve.fastStop ();	
-	machine.vJ_CleaningManifoldValve.fastStop ();	
 	machine.vK_cleaningValve.fastStop ();	
 	
 	
@@ -152,7 +151,6 @@ IF xMBStop_MANUAL THEN
 	machine.vS_ManifoldValve.fastStop ();	
 	machine.vJ1_collectorDrainValve.fastStop ();	
 	machine.vJ2_collectorDrainValve.fastStop ();	
-	machine.vJ_CleaningManifoldValve.fastStop ();	
 	machine.vK_cleaningValve.fastStop ();	
 	
 	xMBStop_MANUAL:= FALSE;
@@ -405,24 +403,6 @@ END_IF
 
 
 (* ###################################################################################################################### *)
-xMBRun_MainValve:= wMBRun_NozzleAxis.11;
-xMBStop_MainValve:= wMBStop_NozzleAxis.11;
-xMB_MainValve1:= machine.inputValve.state.out;
-(* ###################################### *)
-(* Inlet valve manual control  *)
-IF xMBRun_MainValve THEN
-	xMBRun_MainValve:= FALSE;
-	machine.inputValve.fastStart ();
-	wMBRun_NozzleAxis.11 := FALSE;
-END_IF
-
-IF  xMBStop_MainValve THEN
-	xMBStop_MainValve:= FALSE;
-	xMBRun_MainValve:= FALSE;
-	wMBStop_NozzleAxis.11 := FALSE;
-	wMBRun_NozzleAxis.11 := FALSE;
-END_IF
-
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -437,7 +417,6 @@ IF xMBRun_Cleaning THEN
 	xMBRun_Cleaning:= FALSE;
 	xMB_Cleaning:= TRUE;
 	xZnCleaning:= TRUE;
-	machine.inputValve.fastStart ();
 	wMBRun_Manual.12 := FALSE;
 END_IF
 
@@ -460,7 +439,6 @@ IF xMBRun_Vent THEN
 	xMB_Vent_Start:= TRUE;
 	xMB_Vent_Stop:= FALSE;
 	xZnVenting:= TRUE;
-	machine.inputValve.fastStart ();
 	wMBRun_Manual.1 := FALSE;
 END_IF
 

@@ -143,3 +143,12 @@ Zawór X (kolektor płukania) jest usunięty z PLC. Na HMI trzeba usunąć przyc
 - 403004 bity 4 i 5 (`g_W_Tank_MBErr1`, alarmy otwarcia / zamknięcia zaworu X): zawsze 0. Kasowanie bitów 4 i 5 z HMI nadal działa.
 
 Start produkcji, opróżniania i odpowietrzania nie jest już blokowany, gdy drugi filler myje albo odpowietrza (`ClnVentActive` usunięte). HMI nie musi o tym informować.
+
+## FIL-58 cz. 1: zawory K, J, zawór wejściowy pompy, D_TankDirectInput (21.12.2026, FL1 = FL2)
+
+- **Zawór wejściowy pompy (`inputValve`, „Main valve”)** jest usunięty (nie miał wyjścia ani krańcówek). Na HMI trzeba usunąć przycisk i wskazanie:
+  - 40057 bit 11 i 40058 bit 11 (`wMBRun/wMBStop_NozzleAxis.11`): otwórz / zamknij zawór, bez reakcji;
+  - 40009 bit 13 (`xMB_MainValve1`, zawór otwarty): zawsze 0.
+- **Zawór J (`vJ_CleaningManifoldValve`)** jest usunięty. Nie miał sterowania z HMI ani własnych alarmów. Jego błąd krańcówek ustawiał przez pomyłkę alarmy zaworu J1, więc alarmy J1 pochodzą teraz tylko z J1.
+- **Zawór K w FL1** ma teraz wyjście `qwModule_12_QW0.5`, tak jak w FL2. Na HMI nic się nie zmienia (wskazanie K: 403034 bit 7).
+- `vD_tankDirectInput`, `D_TankDirectInput` i `RefillPneumaticPump` są usunięte (nieużywane, bez wyjść). Bez wpływu na HMI.
