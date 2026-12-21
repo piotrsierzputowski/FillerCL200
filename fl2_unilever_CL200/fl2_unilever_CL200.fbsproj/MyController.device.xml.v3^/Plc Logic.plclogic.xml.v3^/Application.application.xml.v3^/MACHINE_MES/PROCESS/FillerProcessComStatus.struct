@@ -12,46 +12,13 @@ __METADATA__
 }
 __DECLARATION__
 TYPE FillerProcessComStatus :
+(* filler -> CIP station (Filler_Integration.xlsx, "From Filler"); written by worker_CIP_Comm *)
 STRUCT
-	Heartbeat : BOOL;
-	SideBowlLevelHiHi : BOOL;
-	SpeedBPM : DINT;
-	FillerReadyForCIP : BOOL;
-	FillerReadyForFlush : BOOL;
-	FillerReadyForPig : BOOL;
-	FillerReadyForProduct : BOOL;
-	EStopActive : BOOL;
-	SprayballValveOpen : BOOL;
-	SprayballValveClosed : BOOL;
-	MainInletValveOpen : BOOL;
-	MainInletValveClosed : BOOL;
-	InletDrainValveOpen : BOOL;
-	InletDrainValveClosed : BOOL;
-	CIPValveOpen : BOOL;
-	CIPValveClosed : BOOL;
-	SideSprayballValveOpen : BOOL;
-	SideSprayballValveClosed : BOOL;
-	SprayballValveFaulted : BOOL;
-	MainInletValveFaulted : BOOL;
-	InletDrainValveFaulted : BOOL;
-	CIPValveFaulted : BOOL;
-	SideSprayballValveFaulted : BOOL;
-	RequestToPurgeToTote : BOOL;
-	RequestToOpenDrainValve : BOOL;
-	ProductCodeConfirmation : DINT;
-	ConfirmationCodeRequestAcknowledged : BOOL;
-	RunPermissive : BOOL;
-	TankLevel : DINT;
-	VentingWay1 : BOOL;
-	VentingWay2 : BOOL;
-	VentingDrain : BOOL;
-	RequestToBlowing : BOOL;
-	ProductionSetpoint	: DINT;
-	CIP_Stage_running	: BOOL;
-	TankPressure	: DINT;
-	CIPStage	: DINT;
-	OilFlushInProgress	: BOOL;
-	OilFlushComplete	: BOOL;
-	OilFlush_Drain	: BOOL;
+	Heartbeat					: BOOL;		// communication check, toggles every 1 s
+	FillerReadyForCIP			: BOOL;		// CIP station can run cleaning of this filler
+	FillerReadyForPig			: BOOL;		// pig can be pushed to this filler
+	FillerReadyForProduct		: BOOL;		// filler ready for filling - product request
+	RunPermissive				: BOOL;		// run permissive during CIP (tank level control)
+	RequestToPurgeToTote		: BOOL;		// emptying / venting request - product on the drain
 END_STRUCT
 END_TYPE

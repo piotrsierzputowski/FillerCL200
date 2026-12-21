@@ -123,3 +123,10 @@ Nowy tryb „ustawianie zera”, tylko w trybie ręcznym (Mechanical settings) i
 - `FL1.MECH.CENTR.L/M/R.PSE.ZERO.SET`: jak wyżej, `SetVal="4"` / `"8"` / `"16"`, status zbazowania `[b:[FL1]401284.1]` / `.2` / `.3`.
 
 **Zmiana znaczenia:** pozycje aktualne centrownika `wMB_ActPosFillerCentr*_PSE` (%MW1240–1243, `[FL1]401241`–`401244`) mają teraz rozdzielczość 0,1 mm (wcześniej pełne mm × 10) i są ze znakiem (INT). W HMI muszą być typu „signed int” z jednym miejscem po przecinku, żeby w trybie zera pokazać wartości ujemne.
+
+## FIL-55: sygnały CIP w wizualizacji zbiornika (21.12.2026, FL1 = FL2)
+
+Rejestry `GV_Tank_MB_State_Outfeed_visu` wypełniane w `MB_REFRESH_Tank`:
+- `FL_CIP_remaining_time` (%MW19011) i `FL_CIP_total_stage_time` (%MW19014): zawsze czasy CIP (`TimeRemainingInCIP`, `TotalCIPStageTime`). Wcześniej przełączane flagą `CIP_Flush` z `RequestToCIP`/`RequestToFlush`; bez `RequestToCIP` pokazywały czasy Flush, czyli 0.
+- `FL_CIP_actual_stage` (%MW19012) i `FL_CIP_actual_state` (%MW19015): zawsze 0 – pola `CurrentCIPStage` i `CIPProcessState` usunięte. Do usunięcia z wizualizacji.
+- `FL_CIP_signals` (%MW19013): bit 2 = CIP in progress (bez zmian), **nowy bit 6 = CIP End**. Bity 0 (RequestToCIP), 1 (RequestToFlush), 3 (FlushInProgress), 4 i 5 (oil flush ready / in progress) zawsze 0 – do usunięcia z wizualizacji.

@@ -12,61 +12,16 @@ __METADATA__
 }
 __DECLARATION__
 TYPE FillerProcessComCommand :
+(* CIP station -> filler (Filler_Integration.xlsx, "To Filler"); zeroed by worker_CIP_Comm on communication loss *)
 STRUCT
-	Heartbeat : BOOL;
-	CIPInProgress : BOOL;
-	FlushInProgress : BOOL;
-	PigInProgress : BOOL;
-	PigInProductTranferLine : BOOL;
-	ProductDeliveryInProgress : BOOL;
-	RequestToCIP : BOOL;
-	RequestToFlush : BOOL;
-	RequestToPig : BOOL;
-	SprayballValveRequestToOpen : BOOL;
-	InletValveRequestToOpen : BOOL;
-	InletDrainValveRequestToOpen : BOOL;
-	RelayTankSelectedProductLevel : DINT;
-	ProductTransferRelayTankSelected : DINT;
-	CurrentCIPStage : DINT;
-	CurrentFlushStage : DINT;
-	TimeRemainingInCIP : DINT;
-	CIPDestination : DINT;
-	CIPProcessState : DINT;
-	FlushingProcessState : DINT;
-	PiggingProcessState : DINT;
-	FeedPumpRun : BOOL;
-	FeedPumpFault : BOOL;
-	FeedPumpSpeed : DINT;
-	PigwWaterSideSelected : DINT;
-	TimeRemainingFlushing : DINT;
-	TimeRemainingPigging : DINT;
-	TotalCIPStageTime : DINT;
-	TotalFlushStageTime : DINT;
-	DischargePressure : DINT;
-	ProductLevel : DINT;
-	FlushDestination : DINT;
-	ProductCodeTagRead : DINT;
-	RelayTankBatchID1 : DINT;
-	RelayTankBatchID2 : DINT;
-	ConfirmationCodeRequest : BOOL;
-	CommunicationStructure : DINT;
-	PurgeToToteFillerRequestAcknowledged : BOOL;
-	HotFlush_Bypass	: DINT;
-	HotFlush_Sprayballs : DINT;
-	ColdFlush_Bypass	: DINT;
-	ColdFlush_Sprayballs : DINT;
-	HotCIP_Bypass	: DINT;
-	HotCIP_Sprayballs : DINT;
-	ColdCIP_Bypass	: DINT;
-	ColdCIP_Sprayballs : DINT;
-	CIPSanitizer_Bypass	: DINT;
-	CIPSanitizer_Sprayballs : DINT;
-	CIPWash_Bypass	: DINT;
-	CIPWash_Sprayballs : DINT;
-	CIPBlow_Bypass	: DINT;
-	CIPBlow_Sprayballs : DINT;	
-	ReadyToBlow	: BOOL;
-	HandshakeConuter :DINT; // incremented value 0-10000
-	OilFlushReadyToStart	: BOOL;
+	Heartbeat								: BOOL;		// communication check, must change at least every 5 s
+	CIPInProgress							: BOOL;		// CIP running - starts the cleaning sequence
+	CIP_End									: BOOL;		// CIP finished - filler drains and blows (-> CIP_Inputs.CIP_End)
+	RequestToPig							: BOOL;		// pigging requested - prepare to finish production
+	PigInProgress							: BOOL;		// pigging running; RequestToPig and PigInProgress both FALSE = pigging finished
+	ProductDeliveryInProgress				: BOOL;		// product transfer to the filler acknowledged (tank level should rise)
+	TimeRemainingInCIP						: DINT;		// [s] remaining time of the actual CIP stage
+	TotalCIPStageTime						: DINT;		// [s] static total time of the actual CIP stage
+	PurgeToToteFillerRequestAcknowledged	: BOOL;		// ready for purge: line control ready to receive product from the drain (-> CIP_Inputs.CIP_Purge_ready)
 END_STRUCT
 END_TYPE

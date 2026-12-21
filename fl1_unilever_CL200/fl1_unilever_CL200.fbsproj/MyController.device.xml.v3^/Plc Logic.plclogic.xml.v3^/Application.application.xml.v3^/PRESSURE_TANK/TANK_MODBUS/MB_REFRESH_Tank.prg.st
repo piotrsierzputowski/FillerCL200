@@ -23,7 +23,6 @@ VAR
 	g_WORD_CycleTime_StepN_Act: WORD;
 	g_DINT_CycleTime_StepALL_Act: DINT;
 	g_WORD_CycleTime_StepALL_Act: WORD;
-	CIP_Flush	: BOOL;
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
@@ -157,31 +156,15 @@ FL_tank_cleaning_step	:= DINT_TO_WORD(machine.tankCleaning.state.distep);
 FL_nozzles_cleaning_step	:= DINT_TO_WORD(machine.nozzlesCleaning.state.distep);
 FL_blowing_step	:= DINT_TO_WORD(machine.nozzlesBlowing.state.distep);
 
-IF FillerProcessCom.Command.RequestToCIP THEN
-	CIP_Flush := TRUE;
-END_IF
-IF FillerProcessCom.Command.RequestToFlush THEN
-	CIP_Flush := FALSE;
-END_IF
+// FIL-55: CIP stage times always shown (Flush removed); stage / state / request / oil flush signals removed from FillerProcessCom
+FL_CIP_remaining_time	:= DINT_TO_WORD(FillerProcessCom.Command.TimeRemainingInCIP);
+FL_CIP_total_stage_time := DINT_TO_WORD(FillerProcessCom.Command.TotalCIPStageTime);
+FL_CIP_actual_stage		:= 0;
+FL_CIP_actual_state		:= 0;
 
-IF CIP_Flush THEN
-	FL_CIP_remaining_time	:= DINT_TO_WORD(FillerProcessCom.Command.TimeRemainingInCIP);
-	FL_CIP_total_stage_time := DINT_TO_WORD(FillerProcessCom.Command.TotalCIPStageTime);
-	FL_CIP_actual_stage	:= DINT_TO_WORD(FillerProcessCom.Command.CurrentCIPStage);
-	FL_CIP_actual_state	:= DINT_TO_WORD(FillerProcessCom.Command.CIPProcessState);
-ELSE
-	FL_CIP_remaining_time	:= DINT_TO_WORD(FillerProcessCom.Command.TimeRemainingFlushing);
-	FL_CIP_total_stage_time := DINT_TO_WORD(FillerProcessCom.Command.TotalFlushStageTime);
-	FL_CIP_actual_stage	:= DINT_TO_WORD(FillerProcessCom.Command.CurrentFlushStage);
-	FL_CIP_actual_state	:= DINT_TO_WORD(FillerProcessCom.Command.FlushingProcessState);
-END_IF
-
-FL_CIP_signals.0:=FillerProcessCom.Command.RequestToCIP;
-FL_CIP_signals.1:=FillerProcessCom.Command.RequestToFlush;
+FL_CIP_signals:= 0;
 FL_CIP_signals.2:=FillerProcessCom.Command.CIPInProgress;
-FL_CIP_signals.3:=FillerProcessCom.Command.FlushInProgress;
-FL_CIP_signals.4:=FillerProcessCom.Command.OilFlushReadyToStart;
-FL_CIP_signals.5:=FillerProcessCom.Status.OilFlushInProgress;
+FL_CIP_signals.6:=FillerProcessCom.Command.CIP_End;
 
 IF machine.oilFlushing.state.HoldTimer > 0.5 THEN
 	FL_OilFlush_HoldTimer:=REAL_TO_WORD(machine.oilFlushing.state.HoldTimer-0.5);
