@@ -43,6 +43,12 @@ VAR
 	WriteEthip				: EipDataExch;
 	
 	Comm_delay			: TON;
+	
+	// FIL-61 (from CL100): after the autotune the parameters are written again
+	inx					: USINT;
+	xTuningDone			: BOOL;
+	TON_TuneMinWait		: TON;	// tuning flags (sw.XTune / NVL) need time to come up
+	TON_TuneTimeout		: TON;	// tuning not finished -> give up, parameters not written (errorstep 120 / 1120)
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
@@ -86,6 +92,8 @@ IF xMBRun_BurkertAll_TuneFl1 THEN
 END_IF
 
 Comm_delay(IN:= NOT WriteEthip.i_xExecute, PT:=T#200MS);
+TON_TuneMinWait(IN:= (comm_step = 120) OR (comm_step = 1120), PT:= T#5S);
+TON_TuneTimeout(IN:= (comm_step = 120) OR (comm_step = 1120), PT:= T#10M);
 
 //Parameter write queue
 
@@ -150,7 +158,7 @@ CASE comm_step OF
 			comm_step := 20;
 		END_IF
 			
-	20: 	//Write Control Bit 8 i 9 - true - UI32 - 384=0x1 1000 0000
+	20: 	//Write Control Bits - UI32 - 16#0000_0C80 (as in CL100)
 	
 		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
 		
@@ -158,7 +166,7 @@ CASE comm_step OF
 		WriteArr[2]:=0;
 		WriteArr[3]:=0;
 		WriteArr[4]:=12;
-		WriteArr[5]:=0;
+		WriteArr[5]:=128;
 		
 		dwInstanceNr:=11281;
 		dwAttributeNr:=1;
@@ -243,10 +251,10 @@ CASE comm_step OF
 			comm_step := 60;
 		END_IF
 
-	60:	//Write Insensitivity range - 0,1 - FL32
+	60:	//Write Insensitivity range - 0,2 - FL32
 		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
 		WriteArr[1]:=0;
-		RealToBytes.rRealValue:=0.2; //Write Control Deviation - 0,1
+		RealToBytes.rRealValue:=0.2; //Insensitivity range - 0,2
 		WriteArr[2]:=RealToBytes.abyte[3];
 		WriteArr[3]:=RealToBytes.abyte[2];
 		WriteArr[4]:=RealToBytes.abyte[1];
@@ -267,10 +275,10 @@ CASE comm_step OF
 		END_IF
 
 
-	70:	//Write amplification factor 1 - 1 - FL32
+	70:	//Write amplification factor - 10 - FL32
 		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
 		WriteArr[1]:=0;
-		RealToBytes.rRealValue:=1; //Write Control Deviation - 0,1
+		RealToBytes.rRealValue:=10; //amplification factor - 10 (CL100)
 		WriteArr[2]:=RealToBytes.abyte[3];
 		WriteArr[3]:=RealToBytes.abyte[2];
 		WriteArr[4]:=RealToBytes.abyte[1];
@@ -291,10 +299,10 @@ CASE comm_step OF
 		END_IF
 
 
-	80:	//Write amplification factor 1 - 1 - FL32
+	80:	//Write amplification factor - 10 - FL32
 		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
 		WriteArr[1]:=0;
-		RealToBytes.rRealValue:=1; //Write Control Deviation - 0,1
+		RealToBytes.rRealValue:=10; //amplification factor - 10 (CL100)
 		WriteArr[2]:=RealToBytes.abyte[3];
 		WriteArr[3]:=RealToBytes.abyte[2];
 		WriteArr[4]:=RealToBytes.abyte[1];
@@ -357,7 +365,7 @@ CASE comm_step OF
 		WriteEthip.i_xExecute	:=FALSE;
 		
 		IF idx >= NumberOfValves THEN
-			comm_step := 0;
+			comm_step := 120;	// FIL-61
 			idx:=1;
 		ELSE
 			idx:=idx+1;
@@ -367,6 +375,21 @@ CASE comm_step OF
 				IPAddress.D:=84;
 			END_IF
 			comm_step := 100;
+		END_IF
+
+	120: // FIL-61 (from CL100): wait until the autotune of all FL2 valves is finished, then write the parameters again
+		xTuningDone:= TRUE;
+		FOR inx:= 1 TO INT_TO_USINT(NumberOfValves) DO
+			IF machine.vBurkPos[inx].sw.XTune THEN
+				xTuningDone:= FALSE;
+			END_IF
+		END_FOR
+		IF TON_TuneMinWait.Q AND xTuningDone THEN
+			xStartParamsFl2:= TRUE;
+			comm_step := 0;
+		ELSIF TON_TuneTimeout.Q THEN
+			errorstep:= 120;
+			comm_step := 0;
 		END_IF
 	
 	1010:	//Write Control Deviation - 0,1 - FL32
@@ -392,7 +415,7 @@ CASE comm_step OF
 			comm_step := 1020;
 		END_IF
 			
-	1020: 	//Write Control Bit 8 i 9 - true - UI32 - 384=0x1 1000 0000
+	1020: 	//Write Control Bits - UI32 - 16#0000_0C80 (as in CL100)
 	
 		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
 		
@@ -400,7 +423,7 @@ CASE comm_step OF
 		WriteArr[2]:=0;
 		WriteArr[3]:=0;
 		WriteArr[4]:=12;
-		WriteArr[5]:=0;
+		WriteArr[5]:=128;
 		
 		dwInstanceNr:=11281;
 		dwAttributeNr:=1;
@@ -444,7 +467,7 @@ CASE comm_step OF
 		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
 		WriteArr[1]:=0;
 		WriteArr[2]:=16;
-		WriteArr[3]:=128;
+		WriteArr[3]:=0;
 		WriteArr[4]:=0;
 		WriteArr[5]:=1;
 		
@@ -486,10 +509,10 @@ CASE comm_step OF
 		END_IF
 
 
-	1060:	//Write Insensitivity range - 0,1 - FL32
+	1060:	//Write Insensitivity range - 0,2 - FL32
 		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
 		WriteArr[1]:=0;
-		RealToBytes.rRealValue:=0.2; //Write Control Deviation - 0,1
+		RealToBytes.rRealValue:=0.2; //Insensitivity range - 0,2
 		WriteArr[2]:=RealToBytes.abyte[3];
 		WriteArr[3]:=RealToBytes.abyte[2];
 		WriteArr[4]:=RealToBytes.abyte[1];
@@ -510,10 +533,10 @@ CASE comm_step OF
 		END_IF
 
 
-	1070:	//Write amplification factor 1 - 1 - FL32
+	1070:	//Write amplification factor - 10 - FL32
 		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
 		WriteArr[1]:=0;
-		RealToBytes.rRealValue:=1; //Write Control Deviation - 0,1
+		RealToBytes.rRealValue:=10; //amplification factor - 10 (CL100)
 		WriteArr[2]:=RealToBytes.abyte[3];
 		WriteArr[3]:=RealToBytes.abyte[2];
 		WriteArr[4]:=RealToBytes.abyte[1];
@@ -534,10 +557,10 @@ CASE comm_step OF
 		END_IF
 
 
-	1080:	//Write amplification factor 1 - 1 - FL32
+	1080:	//Write amplification factor - 10 - FL32
 		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
 		WriteArr[1]:=0;
-		RealToBytes.rRealValue:=1; //Write Control Deviation - 0,1
+		RealToBytes.rRealValue:=10; //amplification factor - 10 (CL100)
 		WriteArr[2]:=RealToBytes.abyte[3];
 		WriteArr[3]:=RealToBytes.abyte[2];
 		WriteArr[4]:=RealToBytes.abyte[1];
@@ -600,7 +623,7 @@ CASE comm_step OF
 		WriteEthip.i_xExecute	:=FALSE;
 		
 		IF idx >= NumberOfValves THEN
-			comm_step := 0;
+			comm_step := 1120;	// FIL-61
 			idx:=1;
 		ELSE
 			idx:=idx+1;
@@ -610,6 +633,16 @@ CASE comm_step OF
 				IPAddress.D:=82;
 			END_IF
 			comm_step := 1100;
+		END_IF
+
+	1120: // FIL-61 (from CL100): wait until the autotune of all FL1 valves is finished, then write the parameters again
+		xTuningDone:= NOT ETH_FL1ToFL2_BurkertTuning;	// OR of sw.XTune of all FL1 Burkerts, from FL1 (NVL)
+		IF TON_TuneMinWait.Q AND xTuningDone THEN
+			xStartParamsFl1:= TRUE;
+			comm_step := 0;
+		ELSIF TON_TuneTimeout.Q THEN
+			errorstep:= 1120;
+			comm_step := 0;
 		END_IF
 	
 END_CASE

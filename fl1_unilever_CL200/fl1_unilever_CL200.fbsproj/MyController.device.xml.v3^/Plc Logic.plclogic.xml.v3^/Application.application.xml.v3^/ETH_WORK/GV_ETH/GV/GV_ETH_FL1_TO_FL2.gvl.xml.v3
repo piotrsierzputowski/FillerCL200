@@ -36,6 +36,7 @@ __V3_CONTENT__
 	ETH_FL1ToFL2_xIn_MainValveAirPressureSensor		: BOOL;
 	ETH_FL1ToFL2_xIn_TankFL1AirPressure				: BOOL;
 	ETH_FL1ToFL2_xIn_TankFL2AirPressure				: BOOL;
+	ETH_FL1ToFL2_BurkertTuning				: BOOL;	// FIL-61: a Burkert of FL1 is in autotune (sw.XTune)
 
 	ETH_FL1ToFL2_Cnt				: INT;
 	
