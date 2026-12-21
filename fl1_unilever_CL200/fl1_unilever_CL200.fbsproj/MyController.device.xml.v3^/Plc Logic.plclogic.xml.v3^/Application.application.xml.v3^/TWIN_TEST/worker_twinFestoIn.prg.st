@@ -62,8 +62,6 @@ END_IF
 // valves without position sensors (as in worker_festo_in)
 machine.io.in.F_TankDrainValveClose:= TRUE;
 machine.io.in.F_TankDrainValveOpen:= TRUE;
-machine.io.in.J_CleaningManifoldValveClose:= TRUE;
-machine.io.in.J_CleaningManifoldValveOpen:= TRUE;
 // nozzles present on the beam
 FOR i:= 1 TO 32 DO
 	machine.io.in.NozzlePresent[i]:= TRUE;
