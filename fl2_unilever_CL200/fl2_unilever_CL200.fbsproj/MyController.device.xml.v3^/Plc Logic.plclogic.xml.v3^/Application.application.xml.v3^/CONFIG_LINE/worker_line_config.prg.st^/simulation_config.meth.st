@@ -20,8 +20,6 @@ machine.config.factorySim 								:= TRUE;
 machine.config.nozzlesPos_Clean							:= 2700;
 machine.config.enableValveT								:= FALSE;
 
-machine.lineConfig.rotator1Cam_IP				:= '172.16.111.226';
-
 machine.lineConfig.BottleSorter_serverPLC_IPAdr	:= '172.16.111.245';
 machine.lineConfig.CapSorter_serverPLC_IPAdr	:= '172.16.111.246';
 machine.lineConfig.Outfeed_serverPLC_IPAdr		:= '172.16.111.239';

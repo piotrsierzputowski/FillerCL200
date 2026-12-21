@@ -25,7 +25,6 @@ wMB_RotatorDcc						AT %MW5159 : WORD;
 wMB_RotatorJerk						AT %MW5160 : WORD;
 wMB_RotatorPump12Speed				AT %MW5161 : WORD;
 wMB_RotatorPump34Speed				AT %MW5162 : WORD;
-wMB_RotatorCamProg					AT %MW5163 : WORD;
 wMB_RotatorDelay					AT %MW5164 : WORD;
 wMB_VacumLevRotator1				AT %MW5165 : WORD;
 wMB_VacumLevRotator2				AT %MW5166 : WORD;

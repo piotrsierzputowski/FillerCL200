@@ -13,8 +13,6 @@ __METADATA__
 __DECLARATION__
 TYPE LINE_CONFIG :
 STRUCT
-	rotator1Cam_IP					: STRING;
-	
 	BottleSorter_serverPLC_IPAdr	: STRING;
 	CapSorter_serverPLC_IPAdr		: STRING;
 	Outfeed_serverPLC_IPAdr			: STRING;

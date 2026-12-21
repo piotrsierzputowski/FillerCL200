@@ -60,8 +60,5 @@ STRUCT
 	R2_errorCode				: FB_Axis_ErrorCode;
 	R3_errorCode				: FB_Axis_ErrorCode;
 	R4_errorCode				: FB_Axis_ErrorCode;
-	
-	rotator1Cam					: CAM_TCP;
-	rotator2Cam					: CAM_TCP;
 END_STRUCT
 END_TYPE

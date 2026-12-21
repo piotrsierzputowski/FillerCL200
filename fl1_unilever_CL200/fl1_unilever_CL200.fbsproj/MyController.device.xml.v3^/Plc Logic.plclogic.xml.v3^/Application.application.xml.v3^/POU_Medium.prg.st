@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM POU_Medium
 (*
-	Purpose     : Medium-priority task body: calls printf, PSE motor/rotator, rotator camera, OPC UA, PackOS workers and MES simulation if configured.
+	Purpose     : Medium-priority task body: calls printf, PSE motor/rotator, OPC UA, PackOS workers and MES simulation if configured.
 	Task        : Task_Modbus (cyclic)
 *)
 VAR
@@ -28,8 +28,6 @@ worker_twinUdpTest ();
 (* ###################################################################################################################### *)
 worker_pse_motors ();
 worker_pse_rotator ();
-
-worker_rotatorCamera ();
 
 (* ###################################################################################################################### *)
 worker_OpcUA ();
