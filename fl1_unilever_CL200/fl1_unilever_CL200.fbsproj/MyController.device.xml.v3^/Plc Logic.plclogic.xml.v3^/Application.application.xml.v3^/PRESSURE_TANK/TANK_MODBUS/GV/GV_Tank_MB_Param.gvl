@@ -150,7 +150,6 @@ wMB_CleanSetPointPressureMeasureBuffertank		AT %MW3158 : WORD; 		(* [ 0.01 Bar] 
 (* ###################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################### *)
-wMB_OilFlushingSetPointPressureMeasureBuffertank		AT %MW3159 : WORD; 		(* [ 0.01 Bar] *)
 
 xMBPar_TankVolumeCalc_Mode			: BOOL; 		(* [] *)
 xMBPar_TankVolumeMin_Stop			: BOOL;

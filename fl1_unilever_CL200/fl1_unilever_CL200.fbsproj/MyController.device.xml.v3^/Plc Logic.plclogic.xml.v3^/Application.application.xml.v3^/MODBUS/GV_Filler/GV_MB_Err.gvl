@@ -216,7 +216,6 @@ VAR_GLOBAL
 	xMBErr_FestoCPX					: BOOL;
 	xMBErr_FestoCPX_Burkert1		: BOOL;
 	xMBErr_FestoCPX_Burkert2		: BOOL;
-	xMBErr_OilFlushingTmeOut		: BOOL;
 
 	xMBErr_Tank_HHLevelSesnor		: BOOL;
 

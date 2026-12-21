@@ -25,7 +25,7 @@ PROGRAM VALVE_OFF
 	              worker_ethip_params, worker_festo_in, worker_festo_out, worker_filler, worker_flowmeter,
 	              worker_machine, worker_mc_filler, worker_modbusMaster, worker_nozzle_for_clean,
 	              worker_packTagStCtrl, worker_positioner_valves, worker_production, worker_safety_hmi,
-	              worker_tank_emptying, worker_tank_oilFlush
+	              worker_tank_emptying
 *)
 VAR
 END_VAR

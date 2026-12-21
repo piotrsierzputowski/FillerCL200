@@ -167,11 +167,6 @@ FL_CIP_signals:= 0;
 FL_CIP_signals.2:=FillerProcessCom.Command.CIPInProgress;
 FL_CIP_signals.6:=FillerProcessCom.Command.CIP_End;
 
-IF machine.oilFlushing.state.HoldTimer > 0.5 THEN
-	FL_OilFlush_HoldTimer:=REAL_TO_WORD(machine.oilFlushing.state.HoldTimer-0.5);
-ELSE
-	FL_OilFlush_HoldTimer:=REAL_TO_WORD(machine.oilFlushing.state.HoldTimer);
-END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

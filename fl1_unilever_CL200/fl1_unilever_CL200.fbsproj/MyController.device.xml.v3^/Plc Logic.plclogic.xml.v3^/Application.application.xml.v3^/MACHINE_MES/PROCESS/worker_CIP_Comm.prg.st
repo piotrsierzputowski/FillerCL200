@@ -17,8 +17,8 @@ PROGRAM worker_CIP_Comm
 	Purpose     : FIL-50c: communication check with the CIP station (Filler_Integration.xlsx, signal Heartbeat).
 	              Filler -> CIP: FillerProcessCom.Status.Heartbeat toggles every timHeartbeatOut; the other Status signals
 	              are written here from CIP_Outputs and the machine state (FIL-55, also outside SIMULATION).
-	              CIP -> filler: FillerProcessCom.Command.CIP_End and PurgeToToteFillerRequestAcknowledged are copied
-	              to CIP_Inputs.CIP_End and CIP_Inputs.CIP_Purge_ready (FIL-55).
+	              CIP -> filler: FillerProcessCom.Command is copied to CIP_Inputs (CIP_End, CIP_running = CIPInProgress,
+	              CIP_Purge_ready, CIP_remaining_time, CIP_total_time) (FIL-55).
 	              CIP -> filler: FillerProcessCom.Command.Heartbeat must change at least every timHeartbeatTimeout,
 	              otherwise the communication is lost: CIP_CommOk = FALSE and all signals from the CIP station are zeroed
 	              (FillerProcessCom.Command, CIP_Inputs, CIP_DrainValveOpen) - the cleaning waits (SELECT_STAGE) until
@@ -65,6 +65,7 @@ END_IF
 
 // CIP_Inputs from the CIP station signals
 CIP_Inputs.CIP_End:= FillerProcessCom.Command.CIP_End;
+CIP_Inputs.CIP_running:= FillerProcessCom.Command.CIPInProgress;
 CIP_Inputs.CIP_Purge_ready:= FillerProcessCom.Command.PurgeToToteFillerRequestAcknowledged;
 CIP_Inputs.CIP_remaining_time:= FillerProcessCom.Command.TimeRemainingInCIP;
 CIP_Inputs.CIP_total_time:= FillerProcessCom.Command.TotalCIPStageTime;

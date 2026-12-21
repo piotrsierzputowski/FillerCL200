@@ -21,8 +21,7 @@ PROGRAM CLR_MAN_GO_POS
 	              WORK_TANK_AUTO, WORK_TST_DOSING, worker_Filler_PML_station_ctrl, worker_Filler_packTagStCtrl,
 	              worker_MES_Sim, worker_PackOS, worker_Rotator_PML_station_ctrl, worker_Rotator_packTagStCtrl,
 	              worker_autoVenting, worker_flowmeter, worker_mc_filler, worker_nozzle_for_clean,
-	              worker_positioner_valves, worker_pse_motors, worker_pse_rotator, worker_tank_emptying,
-	              worker_tank_oilFlush
+	              worker_positioner_valves, worker_pse_motors, worker_pse_rotator, worker_tank_emptying
 *)
 VAR
 END_VAR

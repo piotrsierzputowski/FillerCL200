@@ -22,7 +22,7 @@ PROGRAM AlarmAutoClear
 	              worker_PML_station_ctrl, worker_PackOS, worker_alrArray, worker_autoVenting, worker_ethip_params,
 	              worker_festo_in, worker_festo_out, worker_filler, worker_flowmeter, worker_machine,
 	              worker_modbusMaster, worker_nozzle_for_clean, worker_packTagStCtrl, worker_positioner_valves,
-	              worker_production, worker_safety_hmi, worker_tank_oilFlush
+	              worker_production, worker_safety_hmi
 *)
 VAR
 END_VAR
@@ -213,7 +213,6 @@ xMBErr_LeakDetection			:= FALSE;
 xMBErr_FestoCPX					:= FALSE;
 xMBErr_FestoCPX_Burkert1		:= FALSE;
 xMBErr_FestoCPX_Burkert2		:= FALSE;
-xMBErr_OilFlushingTmeOut		:= FALSE;
 (* ###################################################################################################################### *)
 xMBErr_Tank_HHLevelSesnor		:= FALSE;
 

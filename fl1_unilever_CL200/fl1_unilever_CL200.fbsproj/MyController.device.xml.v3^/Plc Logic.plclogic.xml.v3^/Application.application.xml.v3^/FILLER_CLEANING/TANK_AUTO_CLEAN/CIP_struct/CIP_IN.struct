@@ -15,7 +15,7 @@ TYPE CIP_IN :
 (* CIP station -> filler cleaning sequences; written by worker_CIP_Comm from FillerProcessCom.Command (FIL-55) *)
 STRUCT
 	CIP_End					: BOOL;		// CIP finished (Command.CIP_End)
-	CIP_running				: BOOL;		// CIP running; FALSE during cleaning -> ERROR of the cleaning FBs
+	CIP_running				: BOOL;		// CIP running (Command.CIPInProgress); FALSE during cleaning -> ERROR of the cleaning FBs
 	CIP_remaining_time		: DINT;		// [s] remaining time of the actual CIP stage (Command.TimeRemainingInCIP)
 	CIP_Purge_ready			: BOOL;		// ready for purge (Command.PurgeToToteFillerRequestAcknowledged)
 	CIP_total_time			: DINT;		// [s] total time of the actual CIP stage (Command.TotalCIPStageTime)

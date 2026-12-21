@@ -125,3 +125,12 @@ Rejestry `GV_Tank_MB_State_Outfeed_visu` wypełniane w `MB_REFRESH_Tank`:
 - `FL_CIP_remaining_time` (%MW19011) i `FL_CIP_total_stage_time` (%MW19014): zawsze czasy CIP (`TimeRemainingInCIP`, `TotalCIPStageTime`). Wcześniej przełączane flagą `CIP_Flush` z `RequestToCIP`/`RequestToFlush`; bez `RequestToCIP` pokazywały czasy Flush, czyli 0.
 - `FL_CIP_actual_stage` (%MW19012) i `FL_CIP_actual_state` (%MW19015): zawsze 0 – pola `CurrentCIPStage` i `CIPProcessState` usunięte. Do usunięcia z wizualizacji.
 - `FL_CIP_signals` (%MW19013): bit 2 = CIP in progress (bez zmian), **nowy bit 6 = CIP End**. Bity 0 (RequestToCIP), 1 (RequestToFlush), 3 (FlushInProgress), 4 i 5 (oil flush ready / in progress) zawsze 0 – do usunięcia z wizualizacji.
+
+## FIL-55: usunięty oil flush (21.12.2026, FL1 = FL2)
+
+Funkcja oil flush jest usunięta z PLC: `FB_OIL_FLUSH`, `worker_tank_oilFlush`, `machine.oilFlushing`. Na HMI trzeba usunąć ekran / przyciski oil flush. Rejestry, które przestały działać:
+- 40081 bit 6 (`wMBRun_Cleaning.6`) i 40082 bit 6 (`wMBStop_Cleaning.6`): start / stop oil flush, bez reakcji.
+- 40045 bit 14 (`wMB_StateCleaning`, oil flush w toku): zawsze 0.
+- 41012 bit 6 (`wMBErr9`, alarm timeout oil flush): zawsze 0.
+- %MW123 (40124, `wMB_OilFlush_Volume`), %MW129 (40130, `wMB_HoldOilFlushTime`), %MW3159 (43160, `wMB_OilFlushingSetPointPressureMeasureBuffertank`): zmienne usunięte, rejestry wolne.
+- %MW19016 (`FL_OilFlush_HoldTimer`, wizualizacja zbiornika): zmienna usunięta, rejestr wolny.

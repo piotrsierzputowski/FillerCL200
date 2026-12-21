@@ -31,7 +31,6 @@ FL_CIP_actual_stage			AT	%MW19012: WORD;
 FL_CIP_signals				AT	%MW19013: WORD;
 FL_CIP_total_stage_time		AT	%MW19014: WORD;
 FL_CIP_actual_state			AT	%MW19015: WORD;
-FL_OilFlush_HoldTimer		AT	%MW19016: WORD;
 (* ######################################################################################### *)
 
 

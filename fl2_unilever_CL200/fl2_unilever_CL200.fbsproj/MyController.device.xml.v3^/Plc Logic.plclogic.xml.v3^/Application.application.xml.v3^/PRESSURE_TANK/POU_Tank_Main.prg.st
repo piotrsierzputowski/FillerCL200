@@ -95,7 +95,6 @@ worker_tank_cleaning ();
 worker_blowing ();
 worker_autoCleaning ();
 
-worker_tank_oilFlush();
 
 worker_autoVenting ();
 

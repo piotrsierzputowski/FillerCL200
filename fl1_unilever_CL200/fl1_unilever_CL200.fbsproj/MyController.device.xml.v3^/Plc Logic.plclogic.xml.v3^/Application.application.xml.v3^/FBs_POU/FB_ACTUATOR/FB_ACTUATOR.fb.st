@@ -21,7 +21,7 @@ FUNCTION_BLOCK FB_ACTUATOR
 	              worker_autoCleaning, worker_autoVenting, worker_blowing, worker_cip_ds, worker_drives,
 	              worker_filler, worker_flowmeter, worker_mcMode, worker_mc_filler, worker_nozzle_for_clean,
 	              worker_nozzles_cleaning, worker_pump, worker_tank_cleaning, worker_tank_emptying,
-	              worker_tank_oilFlush, worker_tank_valves, worker_tank_valves_AL_OP_RST,
+	              worker_tank_valves, worker_tank_valves_AL_OP_RST,
 	              worker_tank_valves_sprayballs
 	Inputs      : sens, active, inEndSensor, outEndSensor, param
 	Outputs     : state

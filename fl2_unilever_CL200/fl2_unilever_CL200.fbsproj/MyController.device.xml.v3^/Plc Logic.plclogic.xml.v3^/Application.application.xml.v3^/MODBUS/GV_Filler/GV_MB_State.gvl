@@ -307,7 +307,6 @@ VAR_GLOBAL
 	xMB_SimpleTestCleaning						: BOOL;
 	xMB_NozzlesState							: BOOL;
 	xMB_DrainAutoClean							: BOOL;
-	xMB_OilFlush								: BOOL;
 	
 	xMB_In_DS_FillingActive						: BOOL;
 	xMB_In_DS_CipActive							: BOOL;

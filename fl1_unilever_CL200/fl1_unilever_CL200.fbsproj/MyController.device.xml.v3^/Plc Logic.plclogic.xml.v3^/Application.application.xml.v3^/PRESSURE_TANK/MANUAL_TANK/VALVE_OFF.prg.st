@@ -28,7 +28,7 @@ PROGRAM VALVE_OFF
 	              worker_filler, worker_flowmeter, worker_machine, worker_mc_filler, worker_modbusMaster,
 	              worker_nozzle_for_clean, worker_positioner_valves, worker_printf, worker_production,
 	              worker_pse_motors, worker_pse_rotator, worker_rotatorCamera, worker_rotatorStation1,
-	              worker_rotatorStation2, worker_safety_hmi, worker_tank_emptying, worker_tank_oilFlush
+	              worker_rotatorStation2, worker_safety_hmi, worker_tank_emptying
 *)
 VAR
 END_VAR

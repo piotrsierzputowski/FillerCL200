@@ -29,7 +29,7 @@ xMBRun_EmptyingTankAutoClean	:= wMBRun_Cleaning.0;
 xMBStop_EmptyingTankAutoClean	:= wMBStop_Cleaning.0;
 
 IF xMBRun_EmptyingTankAutoClean THEN
-	IF (NOT xMB_AutoVentingStart) AND (NOT xMB_AutoCleaning) AND NOT (xMB_OilFlush) AND (NOT ETH_OtherFL_ClnVentActive) THEN
+	IF (NOT xMB_AutoVentingStart) AND (NOT xMB_AutoCleaning) AND (NOT ETH_OtherFL_ClnVentActive) THEN
 		xMB_EmptyingTankAutoClean:= TRUE;
 	END_IF
 	xMBRun_EmptyingTankAutoClean:= FALSE;
