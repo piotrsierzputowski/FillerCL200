@@ -71,6 +71,7 @@ VAR
 	R_TRIG_CIPValveC				: R_TRIG;
 
 	xSafetyOff		: BOOL;
+	xAlarmEnable	: BOOL;	// valve position alarms only with power (PowerOn) and air pressure OK; R_TRIGs called every cycle
 	xSafetyOffTank1	: BOOL;	// valve A: air valve of tank 1 (as in the former worker_tank_valves_AL_OP_RST)
 END_VAR
 __IMPLEMENTATION__
@@ -79,6 +80,7 @@ xSafetyOff:= NOT (machine.safetyStatus.fillerRDY AND machine.airPressure.xAirPre
 					machine.state.mainAirValve_fl AND mainAirValve_tank);
 xSafetyOffTank1:= NOT (machine.safetyStatus.fillerRDY AND machine.airPressure.xAirPressureOK AND
 					machine.state.mainAirValve_fl AND machine.state.mainAirValve_tank1);
+xAlarmEnable:= machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK;
 
 
 (* ###################################################################################################################### *)
@@ -104,10 +106,8 @@ machine.vD_inletDrainValve(
 	
 machine.io.out.D_InletDrainValve:= machine.vD_inletDrainValve.state.out;
 
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_InletDrainValveO(CLK:= machine.vD_inletDrainValve.state.outErr, Q=> );	IF R_TRIG_InletDrainValveO.Q THEN	xTank_MBErr_InletDrainValve_D_O:= TRUE;	END_IF
-	R_TRIG_InletDrainValveC(CLK:= machine.vD_inletDrainValve.state.inErr, Q=> );	IF R_TRIG_InletDrainValveC.Q THEN	xTank_MBErr_InletDrainValve_D_C:= TRUE;	END_IF
-END_IF
+R_TRIG_InletDrainValveO(CLK:= xAlarmEnable AND machine.vD_inletDrainValve.state.outErr, Q=> );	IF R_TRIG_InletDrainValveO.Q THEN	xTank_MBErr_InletDrainValve_D_O:= TRUE;	END_IF
+R_TRIG_InletDrainValveC(CLK:= xAlarmEnable AND machine.vD_inletDrainValve.state.inErr, Q=> );	IF R_TRIG_InletDrainValveC.Q THEN	xTank_MBErr_InletDrainValve_D_C:= TRUE;	END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -132,10 +132,8 @@ machine.vF_TankDrainValve(
 	
 machine.io.out.F_TankDrainValve:= machine.vF_TankDrainValve.state.out;
 
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_TankDrainValveO(CLK:= machine.vF_TankDrainValve.state.outErr, Q=> );	IF R_TRIG_TankDrainValveO.Q THEN	xTank_MBErr_TankDrainValve_I_O:= TRUE;	END_IF
-	R_TRIG_TankDrainValveC(CLK:= machine.vF_TankDrainValve.state.inErr, Q=> );	IF R_TRIG_TankDrainValveC.Q THEN	xTank_MBErr_TankDrainValve_I_C:= TRUE;	END_IF
-END_IF
+R_TRIG_TankDrainValveO(CLK:= xAlarmEnable AND machine.vF_TankDrainValve.state.outErr, Q=> );	IF R_TRIG_TankDrainValveO.Q THEN	xTank_MBErr_TankDrainValve_I_O:= TRUE;	END_IF
+R_TRIG_TankDrainValveC(CLK:= xAlarmEnable AND machine.vF_TankDrainValve.state.inErr, Q=> );	IF R_TRIG_TankDrainValveC.Q THEN	xTank_MBErr_TankDrainValve_I_C:= TRUE;	END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -160,10 +158,8 @@ machine.vN_ManifoldValve(
 	
 machine.io.out.N_ManifoldValve:= machine.vN_ManifoldValve.state.out;
 
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_ManifoldValveO(CLK:= machine.vN_ManifoldValve.state.outErr, Q=> );	IF R_TRIG_ManifoldValveO.Q THEN	xTank_MBErr_ManifoldValve_N_O:= TRUE;	END_IF
-	R_TRIG_ManifoldValveC(CLK:= machine.vN_ManifoldValve.state.inErr, Q=> );	IF R_TRIG_ManifoldValveC.Q THEN	xTank_MBErr_ManifoldValve_N_C:= TRUE;	END_IF
-END_IF
+R_TRIG_ManifoldValveO(CLK:= xAlarmEnable AND machine.vN_ManifoldValve.state.outErr, Q=> );	IF R_TRIG_ManifoldValveO.Q THEN	xTank_MBErr_ManifoldValve_N_O:= TRUE;	END_IF
+R_TRIG_ManifoldValveC(CLK:= xAlarmEnable AND machine.vN_ManifoldValve.state.inErr, Q=> );	IF R_TRIG_ManifoldValveC.Q THEN	xTank_MBErr_ManifoldValve_N_C:= TRUE;	END_IF
 
 
 (* ###################################################################################################################### *)
@@ -189,10 +185,8 @@ machine.vO_ManifoldValve(
 	
 machine.io.out.O_Manifold_1_8_DrainValve:= machine.vO_ManifoldValve.state.out;
 
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_O_CleaningValveO(CLK:= machine.vO_ManifoldValve.state.outErr, Q=> );	IF R_TRIG_O_CleaningValveO.Q THEN	xTank_MBErr_CleaningValve_O_O:= TRUE;	END_IF
-	R_TRIG_O_CleaningValveC(CLK:= machine.vO_ManifoldValve.state.inErr, Q=> );	IF R_TRIG_O_CleaningValveC.Q THEN	xTank_MBErr_CleaningValve_O_C:= TRUE;	END_IF
-END_IF
+R_TRIG_O_CleaningValveO(CLK:= xAlarmEnable AND machine.vO_ManifoldValve.state.outErr, Q=> );	IF R_TRIG_O_CleaningValveO.Q THEN	xTank_MBErr_CleaningValve_O_O:= TRUE;	END_IF
+R_TRIG_O_CleaningValveC(CLK:= xAlarmEnable AND machine.vO_ManifoldValve.state.inErr, Q=> );	IF R_TRIG_O_CleaningValveC.Q THEN	xTank_MBErr_CleaningValve_O_C:= TRUE;	END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -217,10 +211,8 @@ machine.vP_ManifoldValve(
 	
 machine.io.out.P_Manifold_9_16_DrainValve:= machine.vP_ManifoldValve.state.out;
 
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_P_CleaningValveO(CLK:= machine.vP_ManifoldValve.state.outErr, Q=> );	IF R_TRIG_P_CleaningValveO.Q THEN	xTank_MBErr_CleaningValve_P_O:= TRUE;	END_IF
-	R_TRIG_P_CleaningValveC(CLK:= machine.vP_ManifoldValve.state.inErr, Q=> );	IF R_TRIG_P_CleaningValveC.Q THEN	xTank_MBErr_CleaningValve_P_C:= TRUE;	END_IF
-END_IF
+R_TRIG_P_CleaningValveO(CLK:= xAlarmEnable AND machine.vP_ManifoldValve.state.outErr, Q=> );	IF R_TRIG_P_CleaningValveO.Q THEN	xTank_MBErr_CleaningValve_P_O:= TRUE;	END_IF
+R_TRIG_P_CleaningValveC(CLK:= xAlarmEnable AND machine.vP_ManifoldValve.state.inErr, Q=> );	IF R_TRIG_P_CleaningValveC.Q THEN	xTank_MBErr_CleaningValve_P_C:= TRUE;	END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -245,10 +237,8 @@ machine.vR_ManifoldValve(
 	
 machine.io.out.R_Manifold_17_24_DrainValve:= machine.vR_ManifoldValve.state.out;
 
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_R_CleaningValveO(CLK:= machine.vR_ManifoldValve.state.outErr, Q=> );	IF R_TRIG_R_CleaningValveO.Q THEN	xTank_MBErr_CleaningValve_R_O:= TRUE;	END_IF
-	R_TRIG_R_CleaningValveC(CLK:= machine.vR_ManifoldValve.state.inErr, Q=> );	IF R_TRIG_R_CleaningValveC.Q THEN	xTank_MBErr_CleaningValve_R_C:= TRUE;	END_IF
-END_IF
+R_TRIG_R_CleaningValveO(CLK:= xAlarmEnable AND machine.vR_ManifoldValve.state.outErr, Q=> );	IF R_TRIG_R_CleaningValveO.Q THEN	xTank_MBErr_CleaningValve_R_O:= TRUE;	END_IF
+R_TRIG_R_CleaningValveC(CLK:= xAlarmEnable AND machine.vR_ManifoldValve.state.inErr, Q=> );	IF R_TRIG_R_CleaningValveC.Q THEN	xTank_MBErr_CleaningValve_R_C:= TRUE;	END_IF
 
 
 (* ###################################################################################################################### *)
@@ -274,10 +264,8 @@ machine.vS_ManifoldValve(
 	
 machine.io.out.S_Manifold_25_32_DrainValve:= machine.vS_ManifoldValve.state.out;
 
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_S_CleaningValveO(CLK:= machine.vS_ManifoldValve.state.outErr, Q=> );	IF R_TRIG_S_CleaningValveO.Q THEN	xTank_MBErr_CleaningValve_S_O:= TRUE;	END_IF
-	R_TRIG_S_CleaningValveC(CLK:= machine.vS_ManifoldValve.state.inErr, Q=> );	IF R_TRIG_S_CleaningValveC.Q THEN	xTank_MBErr_CleaningValve_S_C:= TRUE;	END_IF
-END_IF
+R_TRIG_S_CleaningValveO(CLK:= xAlarmEnable AND machine.vS_ManifoldValve.state.outErr, Q=> );	IF R_TRIG_S_CleaningValveO.Q THEN	xTank_MBErr_CleaningValve_S_O:= TRUE;	END_IF
+R_TRIG_S_CleaningValveC(CLK:= xAlarmEnable AND machine.vS_ManifoldValve.state.inErr, Q=> );	IF R_TRIG_S_CleaningValveC.Q THEN	xTank_MBErr_CleaningValve_S_C:= TRUE;	END_IF
 
 
 
@@ -309,10 +297,8 @@ machine.vJ1_collectorDrainValve(
 	
 machine.io.out.J1_CollectorDrainValve:= machine.vJ1_collectorDrainValve.state.out;
 
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_J1CollectorDrainValveO(CLK:= machine.vJ1_collectorDrainValve.state.outErr, Q=> );	IF R_TRIG_J1CollectorDrainValveO.Q THEN	xTank_MBErr_CollectorDrainValve_J1_O:= TRUE;	END_IF
-	R_TRIG_J1CollectorDrainValveC(CLK:= machine.vJ1_collectorDrainValve.state.inErr, Q=> );	IF R_TRIG_J1CollectorDrainValveC.Q THEN	xTank_MBErr_CollectorDrainValve_J1_C:= TRUE;	END_IF
-END_IF
+R_TRIG_J1CollectorDrainValveO(CLK:= xAlarmEnable AND machine.vJ1_collectorDrainValve.state.outErr, Q=> );	IF R_TRIG_J1CollectorDrainValveO.Q THEN	xTank_MBErr_CollectorDrainValve_J1_O:= TRUE;	END_IF
+R_TRIG_J1CollectorDrainValveC(CLK:= xAlarmEnable AND machine.vJ1_collectorDrainValve.state.inErr, Q=> );	IF R_TRIG_J1CollectorDrainValveC.Q THEN	xTank_MBErr_CollectorDrainValve_J1_C:= TRUE;	END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -337,10 +323,8 @@ machine.vJ2_collectorDrainValve(
 	
 machine.io.out.J2_CollectorDrainValve:= machine.vJ2_collectorDrainValve.state.out;
 
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_J2CollectorDrainValveO(CLK:= machine.vJ2_collectorDrainValve.state.outErr, Q=> );	IF R_TRIG_J2CollectorDrainValveO.Q THEN	xTank_MBErr_CollectorDrainValve_J2_O:= TRUE;	END_IF
-	R_TRIG_J2CollectorDrainValveC(CLK:= machine.vJ2_collectorDrainValve.state.inErr, Q=> );	IF R_TRIG_J2CollectorDrainValveC.Q THEN	xTank_MBErr_CollectorDrainValve_J2_C:= TRUE;	END_IF
-END_IF
+R_TRIG_J2CollectorDrainValveO(CLK:= xAlarmEnable AND machine.vJ2_collectorDrainValve.state.outErr, Q=> );	IF R_TRIG_J2CollectorDrainValveO.Q THEN	xTank_MBErr_CollectorDrainValve_J2_O:= TRUE;	END_IF
+R_TRIG_J2CollectorDrainValveC(CLK:= xAlarmEnable AND machine.vJ2_collectorDrainValve.state.inErr, Q=> );	IF R_TRIG_J2CollectorDrainValveC.Q THEN	xTank_MBErr_CollectorDrainValve_J2_C:= TRUE;	END_IF
 
 
 
@@ -386,17 +370,15 @@ machine.vY_RinsingCollectorValve.sens.in					:= FALSE;
 machine.vY_RinsingCollectorValve(
 	sens:= machine.vY_RinsingCollectorValve.sens, 
 	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean OR xMB_AutoVentingProcedure, 
-	inEndSensor:= machine.io.in.Y_Rinse_ValveClose, 
-	outEndSensor:= machine.io.in.Y_Rinse_ValveOpen, 
+	inEndSensor:= machine.io.in.Y_Rinse_ValveClose OR xSafetyOff, 
+	outEndSensor:= machine.io.in.Y_Rinse_ValveOpen OR xSafetyOff, 
 	param:= machine.vY_RinsingCollectorValve.param, 
 	state=> );
 	
 machine.io.out.Y_RinsingValve:= machine.vY_RinsingCollectorValve.state.out;
 (* ###################################################################################################################### *)
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_Y_RinseValveO(CLK:= machine.vY_RinsingCollectorValve.state.outErr, Q=> );	IF R_TRIG_Y_RinseValveO.Q THEN	xTank_MBErr_RinseValveY_O:= TRUE;	END_IF
-	R_TRIG_Y_RinseValveC(CLK:= machine.vY_RinsingCollectorValve.state.inErr, Q=> );	IF R_TRIG_Y_RinseValveC.Q THEN	xTank_MBErr_RinseValveY_C:= TRUE;	END_IF
-END_IF
+R_TRIG_Y_RinseValveO(CLK:= xAlarmEnable AND machine.vY_RinsingCollectorValve.state.outErr, Q=> );	IF R_TRIG_Y_RinseValveO.Q THEN	xTank_MBErr_RinseValveY_O:= TRUE;	END_IF
+R_TRIG_Y_RinseValveC(CLK:= xAlarmEnable AND machine.vY_RinsingCollectorValve.state.inErr, Q=> );	IF R_TRIG_Y_RinseValveC.Q THEN	xTank_MBErr_RinseValveY_C:= TRUE;	END_IF
 
 
 machine.vZ_RinsingCollectorValve.param.initActive			:= FALSE;
@@ -413,17 +395,15 @@ machine.vZ_RinsingCollectorValve.sens.in					:= FALSE;
 machine.vZ_RinsingCollectorValve(
 	sens:= machine.vZ_RinsingCollectorValve.sens, 
 	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean OR xMB_AutoVentingProcedure, 
-	inEndSensor:= machine.io.in.Z_Rinse_ValveClose, 
-	outEndSensor:= machine.io.in.Z_Rinse_ValveOpen, 
+	inEndSensor:= machine.io.in.Z_Rinse_ValveClose OR xSafetyOff, 
+	outEndSensor:= machine.io.in.Z_Rinse_ValveOpen OR xSafetyOff, 
 	param:= machine.vZ_RinsingCollectorValve.param, 
 	state=> );
 
 machine.io.out.Z_RinsingValve:= machine.vZ_RinsingCollectorValve.state.out;
 
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_Z_RinseValveO(CLK:= machine.vZ_RinsingCollectorValve.state.outErr, Q=> );	IF R_TRIG_Z_RinseValveO.Q THEN	xTank_MBErr_RinseValveZ_O:= TRUE;	END_IF
-	R_TRIG_Z_RinseValveC(CLK:= machine.vZ_RinsingCollectorValve.state.inErr, Q=> );	IF R_TRIG_Z_RinseValveC.Q THEN	xTank_MBErr_RinseValveZ_C:= TRUE;	END_IF
-END_IF
+R_TRIG_Z_RinseValveO(CLK:= xAlarmEnable AND machine.vZ_RinsingCollectorValve.state.outErr, Q=> );	IF R_TRIG_Z_RinseValveO.Q THEN	xTank_MBErr_RinseValveZ_O:= TRUE;	END_IF
+R_TRIG_Z_RinseValveC(CLK:= xAlarmEnable AND machine.vZ_RinsingCollectorValve.state.inErr, Q=> );	IF R_TRIG_Z_RinseValveC.Q THEN	xTank_MBErr_RinseValveZ_C:= TRUE;	END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -457,10 +437,8 @@ machine.vA_MainInletValve(
 	
 machine.io.out.A_MainInletValve:= machine.vA_MainInletValve.state.out;
 
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_InletValve1O(CLK:= machine.vA_MainInletValve.state.outErr, Q=> );	IF R_TRIG_InletValve1O.Q THEN	xTank_MBErr_ProductFeedingValve_A_O:= TRUE;	END_IF
-	R_TRIG_InletValve1C(CLK:= machine.vA_MainInletValve.state.inErr, Q=> );	IF R_TRIG_InletValve1C.Q THEN	xTank_MBErr_ProductFeedingValve_A_C:= TRUE;	END_IF
-END_IF
+R_TRIG_InletValve1O(CLK:= xAlarmEnable AND machine.vA_MainInletValve.state.outErr, Q=> );	IF R_TRIG_InletValve1O.Q THEN	xTank_MBErr_ProductFeedingValve_A_O:= TRUE;	END_IF
+R_TRIG_InletValve1C(CLK:= xAlarmEnable AND machine.vA_MainInletValve.state.inErr, Q=> );	IF R_TRIG_InletValve1C.Q THEN	xTank_MBErr_ProductFeedingValve_A_C:= TRUE;	END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -479,17 +457,15 @@ machine.vH_sprayBollsValve.sens.in					:= FALSE;
 machine.vH_sprayBollsValve(
 	sens:= machine.vH_sprayBollsValve.sens, 
 	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
-	inEndSensor:= machine.io.in.H_SprayballValveClose,
-	outEndSensor:= machine.io.in.H_SprayballValveOpen, 
+	inEndSensor:= machine.io.in.H_SprayballValveClose OR xSafetyOff,
+	outEndSensor:= machine.io.in.H_SprayballValveOpen OR xSafetyOff, 
 	param:= machine.vH_sprayBollsValve.param, 
 	state=> );
 	
 machine.io.out.H_SprayballValve:= machine.vH_sprayBollsValve.state.out;
 
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_SprayballValveH_O(CLK:= machine.vH_sprayBollsValve.state.outErr, Q=> );	IF R_TRIG_SprayballValveH_O.Q THEN	xTank_MBErr_CollectorDrainValve_H_O:= TRUE;	END_IF
-	R_TRIG_SprayballValveH_C(CLK:= machine.vH_sprayBollsValve.state.inErr, Q=> );	IF R_TRIG_SprayballValveH_C.Q THEN	xTank_MBErr_CollectorDrainValve_H_C:= TRUE;	END_IF
-END_IF
+R_TRIG_SprayballValveH_O(CLK:= xAlarmEnable AND machine.vH_sprayBollsValve.state.outErr, Q=> );	IF R_TRIG_SprayballValveH_O.Q THEN	xTank_MBErr_CollectorDrainValve_H_O:= TRUE;	END_IF
+R_TRIG_SprayballValveH_C(CLK:= xAlarmEnable AND machine.vH_sprayBollsValve.state.inErr, Q=> );	IF R_TRIG_SprayballValveH_C.Q THEN	xTank_MBErr_CollectorDrainValve_H_C:= TRUE;	END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -507,17 +483,15 @@ machine.vI_sprayBollsValve.sens.in					:= FALSE;
 machine.vI_sprayBollsValve(
 	sens:= machine.vI_sprayBollsValve.sens, 
 	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
-	inEndSensor:= machine.io.in.I_SprayballValveClose,
-	outEndSensor:= machine.io.in.I_SprayballValveOpen, 
+	inEndSensor:= machine.io.in.I_SprayballValveClose OR xSafetyOff,
+	outEndSensor:= machine.io.in.I_SprayballValveOpen OR xSafetyOff, 
 	param:= machine.vI_sprayBollsValve.param, 
 	state=> );
 	
 machine.io.out.I_SprayballValve:= machine.vI_sprayBollsValve.state.out;
 
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_SprayballValveI_O(CLK:= machine.vI_sprayBollsValve.state.outErr, Q=> );	IF R_TRIG_SprayballValveI_O.Q THEN	xTank_MBErr_CollectorDrainValve_I_O:= TRUE;	END_IF
-	R_TRIG_SprayballValveI_C(CLK:= machine.vI_sprayBollsValve.state.inErr, Q=> );	IF R_TRIG_SprayballValveI_C.Q THEN	xTank_MBErr_CollectorDrainValve_I_C:= TRUE;	END_IF
-END_IF
+R_TRIG_SprayballValveI_O(CLK:= xAlarmEnable AND machine.vI_sprayBollsValve.state.outErr, Q=> );	IF R_TRIG_SprayballValveI_O.Q THEN	xTank_MBErr_CollectorDrainValve_I_O:= TRUE;	END_IF
+R_TRIG_SprayballValveI_C(CLK:= xAlarmEnable AND machine.vI_sprayBollsValve.state.inErr, Q=> );	IF R_TRIG_SprayballValveI_C.Q THEN	xTank_MBErr_CollectorDrainValve_I_C:= TRUE;	END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -535,14 +509,12 @@ machine.vT_CIPValve.sens.in						:= FALSE;
 machine.vT_CIPValve(
 	sens:= machine.vT_CIPValve.sens, 
 	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
-	inEndSensor:= machine.io.in.T_CIP_ValveClose OR (NOT machine.config.enableValveT),
-	outEndSensor:= machine.io.in.T_CIP_ValveOpen OR (NOT machine.config.enableValveT), 
+	inEndSensor:= machine.io.in.T_CIP_ValveClose OR xSafetyOff OR (NOT machine.config.enableValveT),
+	outEndSensor:= machine.io.in.T_CIP_ValveOpen OR xSafetyOff OR (NOT machine.config.enableValveT), 
 	param:= machine.vT_CIPValve.param, 
 	state=> );
 	
 machine.io.out.T_CIP_Valve:= machine.vT_CIPValve.state.out;
 
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_CIPValveO(CLK:= machine.vT_CIPValve.state.outErr, Q=> );	IF R_TRIG_CIPValveO.Q THEN	xTank_MBErr_CIPValve_T_O:= TRUE;	END_IF
-	R_TRIG_CIPValveC(CLK:= machine.vT_CIPValve.state.inErr, Q=> );	IF R_TRIG_CIPValveC.Q THEN	xTank_MBErr_CIPValve_T_C:= TRUE;	END_IF
-END_IF
+R_TRIG_CIPValveO(CLK:= xAlarmEnable AND machine.vT_CIPValve.state.outErr, Q=> );	IF R_TRIG_CIPValveO.Q THEN	xTank_MBErr_CIPValve_T_O:= TRUE;	END_IF
+R_TRIG_CIPValveC(CLK:= xAlarmEnable AND machine.vT_CIPValve.state.inErr, Q=> );	IF R_TRIG_CIPValveC.Q THEN	xTank_MBErr_CIPValve_T_C:= TRUE;	END_IF
