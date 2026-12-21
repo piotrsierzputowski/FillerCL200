@@ -104,3 +104,22 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 
 - `worker_twinAlarmMask` (FL1, `TWIN_TEST`) zeruje wybrane bity słów alarmów `wMBErr0..9` i `g_W_Tank_MBErr0..4` przed `ALARMS` / `ALARMS_TANK`. Działa tylko, gdy `twin_xAlarmMask = TRUE`; ustawia to panel „PLC na żywo” w symulatorze produkcji przez most ME.
 - Gdy maska jest włączona, zamaskowane alarmy nie są widoczne na HMI. Domyślnie maska jest wyłączona, a na prawdziwym sterowniku nikt jej nie ustawia, więc w HMI nie trzeba nic zmieniać.
+
+## FIL-54: ustawianie zera napędów PSE centrownika (21.12.2026, FL1)
+
+Nowy tryb „ustawianie zera”, tylko w trybie ręcznym (Mechanical settings) i gdy maszyna nie pracuje. W trybie dolny limit napędów jest obniżony o 20 mm (`rCentrZeroMargin`) w PLC i w napędzie (Par. 38). Dzięki temu istniejące przyciski Up/Down (400490) zjeżdżają poniżej obecnego zera. „Ustaw 0” zapisuje bieżącą pozycję jako 0 i zapisuje do EEPROM napędu. Po wyjściu z trybu limity 0..250 mm wracają do napędów.
+
+**Nowe rejestry (FL1, do zrobienia w `mechsettings.xml` i `menu.xml`):**
+
+| Zmienna PLC | %MW | Adres | Znaczenie |
+|---|---|---|---|
+| `wMBRun_CentrZero` | %MW498 | `[FL1]400499` | ustaw (PLC kasuje bit): bit 0 = tryb wł., bit 1 = zero L+M+R (tryb kończy się sam po udanym zerowaniu), bit 2/3/4 = zero L/M/R (tryb zostaje) |
+| `wMBStop_CentrZero` | %MW499 | `[FL1]400500` | kasuj: bit 0 = tryb wył. |
+| `wMB_StateCentrZero` | %MW1283 | `[FL1]401284` | status: bit 0 = tryb aktywny, bit 1/2/3 = napęd L/M/R zbazowany, bit 4 = zerowanie w toku |
+
+**Propozycja wpisów w `mechsettings.xml`** (obok `FL1.MECH.CENTR.*.PSE.*`):
+- `FL1.MECH.CENTR.PSE.ZERO.MODE`: `Type="MECH.BIN"`, OnButton „On”, OffButton „Off”, `StatusReg="[b:[FL1]401284.0]"`, `SetReg="[w:[FL1]400499]" SetVal="1"`, `ClearReg="[w:[FL1]400500]" ClearVal="1"`, `Confirm="True"`, np. „Zero setting mode: the drives can be moved below the current zero. Continue?”;
+- `FL1.MECH.CENTR.PSE.ZERO.SET` (wszystkie trzy): `Type="MECH.BIN"`, OnButton „Set 0”, `SetReg="[w:[FL1]400499]" SetVal="2"`, `Confirm="True"`, np. „Set the actual position of all centring drives as 0?”;
+- `FL1.MECH.CENTR.L/M/R.PSE.ZERO.SET`: jak wyżej, `SetVal="4"` / `"8"` / `"16"`, status zbazowania `[b:[FL1]401284.1]` / `.2` / `.3`.
+
+**Zmiana znaczenia:** pozycje aktualne centrownika `wMB_ActPosFillerCentr*_PSE` (%MW1240–1243, `[FL1]401241`–`401244`) mają teraz rozdzielczość 0,1 mm (wcześniej pełne mm × 10) i są ze znakiem (INT). W HMI muszą być typu „signed int” z jednym miejscem po przecinku, żeby w trybie zera pokazać wartości ujemne.
