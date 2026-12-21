@@ -113,21 +113,14 @@ distep_AutoClean:= E_NozzlesWorkerStep.CHECK_TIME_REMAINING;
 (* #################################################################### *)
 E_NozzlesWorkerStep.CHECK_TIME_REMAINING:
 
-IF FillerProcessCom.Command.TimeRemainingFlushing = 0 OR FillerProcessCom.Command.TimeRemainingInCIP = 0 THEN
-	distep_AutoClean:= E_NozzlesWorkerStep.CHECK_CIP_END;
-ELSIF (NOT xMB_ConnectionTankAutoClean) THEN
-	distep_AutoClean:= E_NozzlesWorkerStep.END;
-ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_AutoClean:= E_NozzlesWorkerStep.END;
-ELSIF machine.state.globalAlarm THEN
-	distep_AutoClean:= E_NozzlesWorkerStep.END;	
-END_IF
+// FIL-55: TimeRemainingFlushing (Flush removed) was always 0, so this step always went on to CHECK_CIP_END
+distep_AutoClean:= E_NozzlesWorkerStep.CHECK_CIP_END;
 
 (* ################################################# *)
 E_NozzlesWorkerStep.CHECK_CIP_END:
 IF CIP_Inputs.CIP_End THEN 
 	distep_AutoClean:= E_NozzlesWorkerStep.SEALING_VALVE_CLOSE;
-ELSIF (FillerProcessCom.Command.TimeRemainingFlushing > 0 OR FillerProcessCom.Command.TimeRemainingInCIP > 0) AND  CIP_Inputs.CIP_running THEN
+ELSIF FillerProcessCom.Command.TimeRemainingInCIP > 0 AND  CIP_Inputs.CIP_running THEN
 	distep_AutoClean:= E_NozzlesWorkerStep.CLEAN_START;
 ELSIF (NOT xMB_ConnectionTankAutoClean) THEN
 	distep_AutoClean:= E_NozzlesWorkerStep.END;

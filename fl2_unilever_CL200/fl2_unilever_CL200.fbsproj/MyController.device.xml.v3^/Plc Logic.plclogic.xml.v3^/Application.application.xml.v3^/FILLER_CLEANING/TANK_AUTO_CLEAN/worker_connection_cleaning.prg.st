@@ -105,21 +105,14 @@ distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.CHECK_TIME_REMAINING;
 (* #################################################################### *)
 E_ConnectionWorkerStep.CHECK_TIME_REMAINING:
 
-IF FillerProcessCom.Command.TimeRemainingFlushing = 0 OR FillerProcessCom.Command.TimeRemainingInCIP = 0 THEN
-	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.CHECK_CIP_END;
-ELSIF (NOT xMB_ConnectionTankAutoClean) THEN
-	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;
-ELSIF (NOT machine.state.emergencyDelayed) THEN
-	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;
-ELSIF machine.state.globalAlarm THEN
-	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;	
-END_IF
+// FIL-55: TimeRemainingFlushing (Flush removed) was always 0, so this step always went on to CHECK_CIP_END
+distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.CHECK_CIP_END;
 
 (* ################################################# *)
 E_ConnectionWorkerStep.CHECK_CIP_END:
 IF CIP_Inputs.CIP_End THEN 
 	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.PASS_310;
-ELSIF (FillerProcessCom.Command.TimeRemainingFlushing > 0 OR FillerProcessCom.Command.TimeRemainingInCIP > 0) AND  CIP_Inputs.CIP_running THEN
+ELSIF FillerProcessCom.Command.TimeRemainingInCIP > 0 AND  CIP_Inputs.CIP_running THEN
 	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.CLEAN_START;
 ELSIF (NOT xMB_ConnectionTankAutoClean) THEN
 	distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;

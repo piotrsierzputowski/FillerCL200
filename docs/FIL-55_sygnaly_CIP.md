@@ -45,9 +45,22 @@ Porównanie pól `FillerProcessComCommand` (CIP → filler) i `FillerProcessComS
 | – | `CIPDestination` | tylko symulacja | usunąć |
 | – | pozostałe 30 pól (Pig/RelayTank/FeedPump/ProductCode/receptury `*_Bypass/Sprayballs`, `ReadyToBlow`, `HandshakeConuter` …) | brak odwołań | usunąć |
 
-## Otwarte pytania
+## Otwarte pytania (stan przed decyzjami)
 
 1. PIG: jak sygnały „PIG in Progress” i „PIG finished” mają się do `RequestToPig` i `PigInProgress` w `worker_production`?
 2. Skąd w produkcji mają się brać `CIP_Inputs` (`CIP_End`, `CIP_Ready`, `CIP_running`, `CIP_Purge_ready`, `CIP_BlowReady`, `CIP_Route_ok`)? Specyfikacja ich nie ma. Propozycja: liczyć je z `Command` w `worker_CIP_Comm` (np. `CIP_End` = `CurrentCIPStage = 7`, `CIP_Purge_ready` = `PurgeToToteFillerRequestAcknowledged`).
 3. Oil flush, `RequestToCIP`, `CIPProcessState`: zostają (HMI) czy usuwamy?
 4. Specyfikacja ma osobne sygnały Filler 1 / Filler 2. Czy każdy filler ma własną `FillerProcessCom` (FL2 nie ma jej w symbolach OPC UA)?
+
+## Decyzje i wykonanie (21.12.2026)
+
+1. PIG: na razie bez pola „PIG finished”; zostają `RequestToPig` i `PigInProgress` (koniec = oba FALSE).
+2. `CurrentCIPStage` usunięty. Nowe pole `Command.CIP_End`, przepisywane w `worker_CIP_Comm` na `CIP_Inputs.CIP_End`. Tam też `PurgeToToteFillerRequestAcknowledged` → `CIP_Inputs.CIP_Purge_ready`.
+3. Oil flush (`OilFlushReadyToStart`, `OilFlushInProgress`), `RequestToCIP`, `CIPProcessState`: usunięte.
+4. Medium komunikacji ze stacją CIP (OPC UA / NVL / EtherNet/IP) ustalone zostanie przy integracji; symbole OPC UA bez zmian.
+
+**Command po zmianach (9 pól):** `Heartbeat`, `CIPInProgress`, `CIP_End`, `RequestToPig`, `PigInProgress`, `ProductDeliveryInProgress`, `TimeRemainingInCIP`, `TotalCIPStageTime`, `PurgeToToteFillerRequestAcknowledged`.
+
+**Status po zmianach (6 pól):** `Heartbeat`, `FillerReadyForCIP`, `FillerReadyForPig`, `FillerReadyForProduct`, `RunPermissive`, `RequestToPurgeToTote` – wypełniane w `worker_CIP_Comm` (także poza SIMULATION), formuły przeniesione z symulacji bez zmian. `RunPermissive` nadal wg formuły z symulacji (produkt podawany lub filler gotowy do CIP), a nie wg opisu ze specyfikacji (niski poziom podczas CIP) – do ustalenia.
+
+**Pozostaje otwarte:** `CIP_Inputs.CIP_Ready`, `CIP_running`, `CIP_BlowReady`, `CIP_Route_ok`, `CIP_Return_pump_running` nadal ustawia tylko symulacja (stałe TRUE); w produkcji nie mają źródła, a specyfikacja ich nie ma.

@@ -11,25 +11,8 @@ __METADATA__
   }
 }
 __IMPLEMENTATION__
-IF machine.tankVolume.state.tankActlevel > rSetPointHighMAX_VolumeMeasureBuffertank THEN
-	FillerProcessCom.Status.SideBowlLevelHiHi := FALSE;
-ELSE
-	FillerProcessCom.Status.SideBowlLevelHiHi := TRUE;
-END_IF
-
-FillerProcessCom.Status.SpeedBPM:=REAL_TO_DINT(machine.performanceFiller.status.tenCycles);
-
-IF (*machine.tankVolume.state.outProductFeeding AND*) FillerProcessCom.Command.RequestToPig THEN
-	FillerProcessCom.Status.FillerReadyForPig:=TRUE;
-ELSE
-	FillerProcessCom.Status.FillerReadyForPig:=FALSE;
-END_IF
-
-FillerProcessCom.Status.FillerReadyForProduct:= machine.tankVolume.state.outProductFeeding AND
-												machine.vA_MainInletValve.state.out AND machine.vA_MainInletValve.state.outOK;
-
-FillerProcessCom.Status.EStopActive:=machine.safetyStatus.fillerRDY;
-
+(* FIL-55: the filler -> CIP signals (FillerProcessCom Status) and CIP_Inputs.CIP_End / CIP_Purge_ready are written by
+   worker_CIP_Comm (also outside SIMULATION); this action only simulates the CIP station. *)
 CIP_DrainValveOpen := TRUE;
 (* ########################################################################### *)
 // CIP station heartbeat, toggles every 1 s; xSimHeartbeatLost = test of the communication loss
@@ -40,12 +23,7 @@ END_IF
 FillerProcessCom.Command.Heartbeat:= xSimHeartbeat;
 
 (* ###################################################################################################################### *)
-FillerProcessCom.Command.CIPDestination := 1;
-IF FillerProcessCom.Command.CIPDestination = 1 THEN
-	CIP_Inputs.CIP_Ready:=TRUE;
-ELSE
-	CIP_Inputs.CIP_Ready:=FALSE;
-END_IF
+CIP_Inputs.CIP_Ready:=TRUE;
 
 (* CIP station simulator - test of the auto cleaning without the CIP station.
    Answers ReadyForCIP of the filler with the CIP -> Filler signals of Filler_Integration.xlsx:
@@ -129,55 +107,15 @@ END_CASE
 
 // CIP station -> filler, every cycle
 FillerProcessCom.Command.CIPInProgress := xSimCipInProgress;
-FillerProcessCom.Command.CIPProcessState := diSimCipState;
-FillerProcessCom.Command.CurrentCIPStage := diSimCipStage;
 FillerProcessCom.Command.TotalCIPStageTime := diSimStageTotal;
 FillerProcessCom.Command.TimeRemainingInCIP := diSimTimeRemaining;
-CIP_Inputs.CIP_End := xSimCipEnd;
+FillerProcessCom.Command.CIP_End := xSimCipEnd;
 CIP_Inputs.CIP_BlowReady := TRUE; //always: FB_CLEAN_NOZZLES (end of every CIP stage) and FB_BLOW_NOZZLES wait for it
 
-CIP_Inputs.CIP_Purge_ready := TRUE;
+FillerProcessCom.Command.PurgeToToteFillerRequestAcknowledged := TRUE;
 CIP_Inputs.CIP_running:= TRUE;
 CIP_Inputs.CIP_Return_pump_running:=TRUE; //CIP_TKR_TO_FLL_1.RT_CIP_RETURN_PUMP_RUNNING
 CIP_Inputs.CIP_Route_ok:=TRUE; //CIP_TKR_TO_FLL_1.RT_ROUTE_OK
-CIP_Inputs.CIP_State := FillerProcessCom.Command.CIPProcessState;
-	CIP_Inputs.CIP_total_time:=FillerProcessCom.Command.TotalCIPStageTime;
-	CIP_Inputs.CIP_remaining_time_stage:=FillerProcessCom.Command.TimeRemainingInCIP;
 
 (* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
-
-FillerProcessCom.Status.FillerReadyForCIP:= CIP_Outputs.CIP_ready;
-FillerProcessCom.Status.FillerReadyForFlush:= CIP_Outputs.CIP_ready;
-FillerProcessCom.Status.RequestToPurgeToTote:= CIP_Outputs.CIP_purge_request;
-FillerProcessCom.Status.RequestToOpenDrainValve:= CIP_Outputs.CIP_open_drain;
-
-FillerProcessCom.Status.RunPermissive := (machine.tankVolume.state.outProductFeeding AND 
-											machine.vA_MainInletValve.state.out AND	machine.vA_MainInletValve.state.outOK) OR
-												CIP_Outputs.CIP_Ready;
-
-FillerProcessCom.Status.TankLevel := REAL_TO_DINT(machine.tankVolume.state.tankActlevel);
-
-FillerProcessCom.Status.ProductionSetpoint:=REAL_TO_DINT(rSetPointMIN_VolumeMeasureBuffertank)*100;
-(* ###################################################################################################################### *)
-
-FillerProcessCom.Status.InletDrainValveOpen:=machine.vD_inletDrainValve.state.outOK;
-FillerProcessCom.Status.InletDrainValveClosed:=machine.vD_inletDrainValve.state.inOK;
-FillerProcessCom.Status.InletDrainValveFaulted:=machine.vD_inletDrainValve.state.inErr OR machine.vD_inletDrainValve.state.outErr ;
-
-FillerProcessCom.Status.MainInletValveOpen:=machine.vA_MainInletValve.state.outOK;
-FillerProcessCom.Status.MainInletValveClosed:=machine.vA_MainInletValve.state.inOK;
-FillerProcessCom.Status.MainInletValveFaulted:=machine.vA_MainInletValve.state.inErr OR machine.vA_MainInletValve.state.outErr ;
-
-FillerProcessCom.Status.SideSprayballValveOpen:=machine.vI_sprayBollsValve.state.outOK;
-FillerProcessCom.Status.SideSprayballValveClosed:=machine.vI_sprayBollsValve.state.inOK;
-FillerProcessCom.Status.SideSprayballValveFaulted:=machine.vI_sprayBollsValve.state.inErr OR machine.vI_sprayBollsValve.state.outErr ;
-
-FillerProcessCom.Status.SprayballValveOpen:=machine.vH_sprayBollsValve.state.outOK;
-FillerProcessCom.Status.SprayballValveClosed:=machine.vH_sprayBollsValve.state.inOK;
-FillerProcessCom.Status.SprayballValveFaulted:=machine.vH_sprayBollsValve.state.inErr OR machine.vH_sprayBollsValve.state.outErr ;
-
-FillerProcessCom.Status.CIPValveOpen:=machine.vT_CIPValve.state.outOK;
-FillerProcessCom.Status.CIPValveClosed:=machine.vT_CIPValve.state.inOK;
-FillerProcessCom.Status.CIPValveFaulted:=machine.vT_CIPValve.state.inErr OR machine.vT_CIPValve.state.outErr ;
 
