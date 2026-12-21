@@ -73,8 +73,6 @@ machine.io.out.ProductFeedingBuffertank:= TOF_ProductFeeding.Q;
 (* ###################################################################################################################### *)
 WORK_TANK_DRIVES ();
 worker_tank_valves ();
-worker_tank_valves_AL_OP_RST ();
-worker_tank_valves_sprayballs ();
 worker_positioner_valves();
 
 WORK_TANK_AUTO ();
