@@ -155,7 +155,6 @@ STRUCT
 	CS40_PlatineDoor							: BOOL;
 	HIGH_MAX_LEVEL								: BOOL;
 	ExtPumpValveOpen							: BOOL;
-	ExtPumpValveClose							: BOOL;
 	DrySensor									: BOOL;
 
 	//status bits

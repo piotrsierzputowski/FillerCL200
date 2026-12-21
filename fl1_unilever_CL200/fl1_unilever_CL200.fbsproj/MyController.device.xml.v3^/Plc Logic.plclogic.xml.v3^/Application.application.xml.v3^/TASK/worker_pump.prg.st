@@ -25,7 +25,6 @@ END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-machine.io.in.ExtPumpValveClose		:= TRUE;
 
 (* ############################################################################################################## *)
 
@@ -101,8 +100,6 @@ machine.TankBuffer.drive(
 	param:= machine.TankBuffer.param, 
 	state=> machine.TankBuffer.state);
 
-	
-machine.io.out.ExtPump_Valve:= machine.TankBuffer.state.outValvePump;
 	
 IF machine.TankBuffer.state.errMaxTimePump THEN
 	machine.TankBuffer.drive.clearError ();	

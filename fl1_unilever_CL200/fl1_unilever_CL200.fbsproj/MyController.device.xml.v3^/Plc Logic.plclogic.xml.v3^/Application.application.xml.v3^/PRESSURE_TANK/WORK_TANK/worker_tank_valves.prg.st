@@ -82,9 +82,6 @@ xSafetyOffTank1:= NOT (machine.safetyStatus.fillerRDY AND machine.airPressure.xA
 
 
 (* ###################################################################################################################### *)
-machine.io.out.DrainPneumaticPump:= machine.io.out.F_TankDrainValve OR machine.io.out.I_TankDrainValve OR machine.io.out.J1_CollectorDrainValve;
-
-(* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 machine.vD_inletDrainValve.param.initActive			:= FALSE;
 machine.vD_inletDrainValve.param.ctrl				:= MainValveAirPressureSensor;

@@ -41,11 +41,7 @@ STRUCT
 	I_SprayballValve							: BOOL;
 	J1_CollectorDrainValve						: BOOL; // 1709
 	K_cleaningValve								: BOOL; // 1710
-	R_ColdWaterCleaningValve					: BOOL; // 1711
-	S_MixedWaterCleaningValve					: BOOL; // 1712
-	I_TankDrainValve							: BOOL; // 1713
 	D_InletDrainValve							: BOOL; // 1714
-	DrainPneumaticPump							: BOOL; // 1716
 	T_CIP_Valve									: BOOL;
 	N_ManifoldValve								: BOOL;
 	O_Manifold_1_8_DrainValve					: BOOL;
@@ -60,7 +56,6 @@ STRUCT
 	Nozzle										: ARRAY[1..32] OF BOOL;
 
 	(* TM5C12D8T *)
-	MainSavetyValve								: BOOL;
 	SafetyLED									: BOOL;
 
 	(* TM5SDO12T_1 *)
@@ -98,16 +93,12 @@ STRUCT
 
 	(* TM5SDO12T 1 *)
 	ProductFeedingBuffertank					: BOOL;
-	O_CleaningInLoopValve1						: BOOL;
-	P_CleaningInLoopValve2						: BOOL;
 
 	(* TM5SDO12T 2 *)
-	L_ProductFeedingContainer					: BOOL; // 755
 
 	(* TM5SDI12D 4 *)
 	CentrEN										: BOOL;
 	CentrDIR									: BOOL;
-	ExtPump_Valve								: BOOL;
 	ExternalPump								: BOOL;
 	RefillingPump								: BOOL;
 END_STRUCT
