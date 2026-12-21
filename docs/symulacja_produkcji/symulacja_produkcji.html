@@ -2106,6 +2106,14 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
 }));
 
 const matCache={};
+const MOVE_TINT='#7f97b2';
+const NOZ_OFF=new THREE.Color(0xc9d1d8), NOZ_ON=new THREE.Color(0x2fb34a);   // nozzle: steel, green while its valve is open
+/* colour the schematic nozzles: green on the working beam while the nozzle valve is open */
+function paintNozzles(head,isOpen){
+  nozzleMeshes.forEach(n=>{ let k=0;
+    for(let r=0;r<2;r++)for(let c=0;c<NCOL;c++){ const i=r*NCOL+c; n.im.setColorAt(k++,n.h===head&&isOpen(i)?NOZ_ON:NOZ_OFF); }
+    n.im.instanceColor.needsUpdate=true; });
+}
 function matFor(c,mot){
   const key=c.map(x=>Math.round(x*40)).join(',')+'|'+(mot?1:0);
   if(!matCache[key]){ const m=new THREE.MeshStandardMaterial({color:new THREE.Color(c[0],c[1],c[2]),flatShading:true,metalness:.25,roughness:.55});
@@ -2113,8 +2121,8 @@ function matFor(c,mot){
   return matCache[key];
 }
 function applyTint(){
-  const acc=new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#d4480a');
-  tintables.forEach(m=>{ m.color.copy(m.userData.base); if(hlOn) m.color.lerp(acc,.45); });
+  const acc=new THREE.Color(MOVE_TINT);   // muted blue-grey: moving parts stand out without the magenta accent
+  tintables.forEach(m=>{ m.color.copy(m.userData.base); if(hlOn) m.color.lerp(acc,.3); });
 }
 
 // model geometry lives in models/<key>.js next to the page and is loaded only for the selected model
@@ -2178,9 +2186,10 @@ function buildScene(){
   gAy=new THREE.Group(); gBy=new THREE.Group(); gA.add(gAy); gB.add(gBy);
   gC1=new THREE.Group(); gC2=new THREE.Group(); gC1b=new THREE.Group(); gC2b=new THREE.Group(); gTa=new THREE.Group(); gTb=new THREE.Group();
   gCy=new THREE.Group(); gCy.add(gC1,gC2,gC1b,gC2b,gTa,gTb); layerGroups[6].add(gCy);
-  const steel=new THREE.MeshStandardMaterial({color:0xc9d1d8,metalness:.6,roughness:.35});
   if(!MD.cadNozzles) [['A',gAy],['B',gBy]].forEach(([h,grp])=>{  // schematic nozzles only where the CAD file has none
-    const im=new THREE.InstancedMesh(new THREE.CylinderGeometry(7,5,1,14),steel,NCOL*2); im.frustumCulled=false; grp.add(im); nozzleMeshes.push({im,h});
+    const im=new THREE.InstancedMesh(new THREE.CylinderGeometry(7,5,1,14),new THREE.MeshStandardMaterial({color:0xffffff,metalness:.6,roughness:.35}),NCOL*2);
+    for(let k=0;k<NCOL*2;k++) im.setColorAt(k,NOZ_OFF);
+    im.frustumCulled=false; grp.add(im); nozzleMeshes.push({im,h});
   });
   trackBar=new THREE.Mesh(new THREE.BoxGeometry(MD.track[1],26,230),new THREE.MeshStandardMaterial({color:0x26272c,roughness:.6,metalness:.2}));
   scene.add(trackBar);
@@ -2335,6 +2344,7 @@ function update(t){
     dummy.scale.set(1,on?Math.max(1,tipY-surf):0.0001,1); dummy.updateMatrix(); streamMesh.setMatrixAt(si++,dummy.matrix);
   }
   streamMesh.instanceMatrix.needsUpdate=true;
+  paintNozzles(act,i=>nozOpen(i,tau));
   return {n,tau,pf,tipY};
 }
 let lastHud=0;
@@ -2463,6 +2473,7 @@ function updateLive(dt){
     dummy.scale.set(1,on?Math.max(1,tipY-surf):0.0001,1); dummy.updateMatrix(); streamMesh.setMatrixAt(si++,dummy.matrix);
   }
   streamMesh.instanceMatrix.needsUpdate=true;
+  paintNozzles(LV_HEAD(),i=>LV.noz[i]);
   return {live,z,h};
 }
 function hudLive(st){

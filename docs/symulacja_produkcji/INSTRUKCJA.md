@@ -49,7 +49,7 @@ Otwórz `docs\symulacja_produkcji\symulacja_produkcji.html`, np. dwuklikiem. Pli
    - Recepturę wczytasz w zakładce **Ustawienia → Receptura z pliku SQLite**.
    - Popupy, np. e-stopy i osłony, zwiniesz przyciskiem **▾** w nagłówku okna.
 4. Wykonaj inicjalizację, a potem start produkcji, z panelu HMI albo przyciskami w panelu PLC.
-5. Przycisk **Na żywo z PLC** pod widokiem 3D przełącza animację na stan z PLC: belka N1/P1, centrownik (wysokość i listwy), rynienki, zawory dysz i nośniki MC.
+5. Przycisk **Na żywo z PLC** pod widokiem 3D przełącza animację na stan z PLC: belka N1/P1, centrownik (wysokość i listwy), rynienki, zawory dysz i nośniki MC. Dysza pracującej belki jest zielona, gdy jej zawór jest otwarty (w symulacji i na żywo).
 
 ## Zatrzymanie
 
