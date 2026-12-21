@@ -491,9 +491,7 @@ distep_FB_ConnectionClean:= E_ConnectionCleaningStep.END_CLOSE_VALVES;
 E_ConnectionCleaningStep.END_CLOSE_VALVES:
 vA_MainInletValve.fastStop ();
 vF_TankDrainValve.fastStop ();
-vH_sprayBolls.fastStop ();
-vJ1_collectorDrainValve.fastStop ();
-vJ2_collectorDrainValve.fastStop ();
+vJ_collectorDrainValve.fastStop ();
 vK_cleaningValve.fastStop();
 vN_ManifoldValve.fastStop();
 vO_ManifoldValve.fastStop();

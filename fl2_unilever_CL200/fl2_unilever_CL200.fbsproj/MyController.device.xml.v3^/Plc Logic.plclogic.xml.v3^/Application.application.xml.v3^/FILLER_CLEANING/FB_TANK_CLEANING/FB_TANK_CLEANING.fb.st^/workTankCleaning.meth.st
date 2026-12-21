@@ -114,7 +114,6 @@ E_TankCleaningStep.SPRAY_I_STOP:
 TON_Sprayball(IN:=TRUE,PT:=T#200MS);
 IF TON_Sprayball.Q THEN
 	TON_Sprayball(IN:=FALSE);
-	vI_sprayBolls.fastStop();
 	distep_FB_TankCleaning:= E_TankCleaningStep.SPRAY_VENTING_VALVE;
 ELSIF xAlarm  THEN
 	TON_Sprayball(IN:= FALSE);
@@ -153,9 +152,8 @@ ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
 END_IF
 (* ################################################# *)
 E_TankCleaningStep.SPRAY_H_OPEN:
-vH_sprayBolls.fastStart();
 
-IF vT_CIPValve.state.outOK AND vH_sprayBolls.state.outOK THEN
+IF vT_CIPValve.state.outOK THEN
 	distep_FB_TankCleaning:= E_TankCleaningStep.SPRAY_K_STOP;
 ELSIF NOT(xStartTankCleaning) THEN
 	TON_Sprayball(IN:= FALSE);
@@ -222,9 +220,8 @@ ELSIF xAlarm  THEN
 END_IF
 (* ################################################# *)
 E_TankCleaningStep.SPRAY_I_OPEN:
-vI_sprayBolls.fastStart();
 
-IF vT_CIPValve.state.outOK AND vI_sprayBolls.state.outOK THEN
+IF vT_CIPValve.state.outOK THEN
 	CIP_output.CIP_ready:=TRUE;
 	distep_FB_TankCleaning:= E_TankCleaningStep.SPRAY_H_STOP;
 ELSIF NOT(xStartTankCleaning) THEN
@@ -247,7 +244,6 @@ E_TankCleaningStep.SPRAY_H_STOP:
 TON_Sprayball(IN:=TRUE,PT:=T#1S);
 IF TON_Sprayball.Q THEN
 	TON_Sprayball(IN:=FALSE);
-	vH_sprayBolls.fastStop();
 	distep_FB_TankCleaning:= E_TankCleaningStep.SPRAY_I;
 ELSIF xAlarm  THEN
 	TON_Sprayball(IN:= FALSE);
@@ -307,10 +303,8 @@ E_TankCleaningStep.SPRAYBALLS_CLEAN:
 
 vN_ManifoldValve.fastStop();
 vF_TankDrainValve.fastStart();
-vH_sprayBolls.fastStart();
-vI_sprayBolls.fastStart();
 vT_CIPValve.fastStart();
-IF vT_CIPValve.state.outOK AND vF_TankDrainValve.state.outOK AND vH_sprayBolls.state.outOK AND vI_sprayBolls.state.outOK AND vN_ManifoldValve.state.inOK THEN
+IF vT_CIPValve.state.outOK AND vF_TankDrainValve.state.outOK AND vN_ManifoldValve.state.inOK THEN
 	CIP_output.CIP_ready:=TRUE;
 	vD_tankInletDrain.fastStop();
 END_IF
@@ -359,8 +353,6 @@ END_IF
 (* ################################################# *)
 E_TankCleaningStep.CLOSE_SPRAY_VALVES:
 
-vH_sprayBolls.fastStop();
-vI_sprayBolls.fastStop();
 vK_cleaningValve.fastStop();
 vT_CIPValve.fastStop();
 
@@ -375,8 +367,6 @@ E_TankCleaningStep.PASS_500:
 
 (* ################################################# *)
 E_TankCleaningStep.CLOSE_SPRAY_VALVES_2:
-vH_sprayBolls.fastStop();
-vI_sprayBolls.fastStop();
 vK_cleaningValve.fastStop ();
 vT_CIPValve.fastStop();
 distep_FB_TankCleaning:= E_TankCleaningStep.SET_PRESSURE;
@@ -416,7 +406,7 @@ E_TankCleaningStep.STOP_PRESSURE:
 tankPressure.drive.stop();
 tankPressure.drive.releasePressure();
 vF_TankDrainValve.fastStop();
-vJ1_collectorDrainValve.fastStop();
+vJ_collectorDrainValve.fastStop();
 FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;
 	nozzles[idx].close:= TRUE;	
@@ -452,14 +442,9 @@ distep_FB_TankCleaning:= E_TankCleaningStep.END_CLOSE_VALVES;
 (* ################################################# *)
 E_TankCleaningStep.END_CLOSE_VALVES:
 vA_MainInletValve.fastStop ();
-vH_sprayBolls.fastStop();
-vI_sprayBolls.fastStop();
 vF_TankDrainValve.fastStop ();
-vH_sprayBolls.fastStop ();
-vI_sprayBolls.fastStop ();
 vT_CIPValve.fastStop();
-vJ1_collectorDrainValve.fastStop ();
-vJ2_collectorDrainValve.fastStop ();
+vJ_collectorDrainValve.fastStop ();
 vK_cleaningValve.fastStop();
 vN_ManifoldValve.fastStop();
 tankPressure.drive.stop();

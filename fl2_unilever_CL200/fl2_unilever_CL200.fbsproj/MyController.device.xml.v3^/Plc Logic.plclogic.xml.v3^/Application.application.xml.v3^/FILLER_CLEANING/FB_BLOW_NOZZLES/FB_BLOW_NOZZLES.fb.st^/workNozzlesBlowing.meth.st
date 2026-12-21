@@ -73,12 +73,10 @@ END_IF
 (* Blowing of the tank inlets with tank pressure: sprayballs H, I, CIP valve T and inlet drain D open for timInletBlow (30 s),
    then closed, next tank blowing by the drain F *)
 E_NozzlesBlowingStep.INLET_BLOW_OPEN:
-vH_sprayBolls.fastStart ();
-vI_sprayBolls.fastStart ();
 vT_CIPValve.fastStart ();
 vD_inletDrainValve.fastStart ();
 
-IF vH_sprayBolls.state.outOK AND vI_sprayBolls.state.outOK AND vT_CIPValve.state.outOK AND vD_inletDrainValve.state.outOK THEN
+IF vT_CIPValve.state.outOK AND vD_inletDrainValve.state.outOK THEN
 	TON_InletBlow(IN:= FALSE);
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.INLET_BLOW;
 ELSIF (NOT xStartNozzlesBlowing) OR xAlarm THEN
@@ -97,12 +95,10 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesBlowingStep.INLET_BLOW_CLOSE:
-vH_sprayBolls.fastStop ();
-vI_sprayBolls.fastStop ();
 vT_CIPValve.fastStop ();
 vD_inletDrainValve.fastStop ();
 
-IF vH_sprayBolls.state.inOK AND vI_sprayBolls.state.inOK AND vT_CIPValve.state.inOK AND vD_inletDrainValve.state.inOK THEN
+IF vT_CIPValve.state.inOK AND vD_inletDrainValve.state.inOK THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.TANK_BLOW_OPEN_DRAIN;
 ELSIF (NOT xStartNozzlesBlowing) OR xAlarm THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_SET_BURKERT;
@@ -266,12 +262,11 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesBlowingStep.NOZZLES_OPEN_COLLECTOR:
-vJ1_collectorDrainValve.fastStart ();
-vJ2_collectorDrainValve.fastStart ();
+vJ_collectorDrainValve.fastStart ();
 
 
 TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
-IF NOT(TON_NozzleOpen.Q) AND vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK THEN
+IF NOT(TON_NozzleOpen.Q) AND vJ_collectorDrainValve.state.outOK THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.NOZZLE_OPEN;
 END_IF
 
@@ -443,8 +438,6 @@ END_FOR
 vA_MainInletValve.fastStop ();
 vD_inletDrainValve.fastStop ();
 vF_TankDrainValve.fastStop ();
-vH_sprayBolls.fastStop ();
-vI_sprayBolls.fastStop ();
 vT_CIPValve.fastStop ();
 vK_cleaningValve.fastStop();
 vN_ManifoldValve.fastStop();
@@ -472,8 +465,7 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesBlowingStep.END_CLOSE_VALVES:
-vJ1_collectorDrainValve.fastStop ();
-vJ2_collectorDrainValve.fastStop ();
+vJ_collectorDrainValve.fastStop ();
 FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;
 	nozzles[idx].close:= TRUE;	

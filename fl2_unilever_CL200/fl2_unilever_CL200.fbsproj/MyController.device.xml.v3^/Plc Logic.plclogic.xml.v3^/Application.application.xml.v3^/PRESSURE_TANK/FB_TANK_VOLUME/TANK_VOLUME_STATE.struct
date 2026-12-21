@@ -19,7 +19,6 @@ STRUCT
 	tankMinLevel			: BOOL;
 		
 	outProductFeeding		: BOOL;
-	outSprayBall			: BOOL;
 	done					: BOOL;
 	running					: BOOL;
 

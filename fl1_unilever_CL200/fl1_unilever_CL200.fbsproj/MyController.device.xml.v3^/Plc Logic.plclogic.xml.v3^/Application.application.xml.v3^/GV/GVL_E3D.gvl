@@ -28,13 +28,7 @@ xOut_F_TankDrainValve				: BOOL;
 xIn_F_TankDrainValveOpen			: BOOL;	//FL1-B1811		
 xIn_F_TankDrainValveClose			: BOOL;	//FL1-B1812
 
-xOut_H_SprayballValve				: BOOL;			
-xIn_H_SprayballValveOpen			: BOOL;	//FL1-B1809	
-xIn_H_SprayballValveClose			: BOOL;	//FL1-B1810
 
-xOut_I_SprayballValve				: BOOL;			
-xIn_I_SprayballValveOpen			: BOOL;	//FL1-B1809	
-xIn_I_SprayballValveClose			: BOOL;	//FL1-B1810
 
 xOut_T_CIP_Valve					: BOOL;	
 xIn_T_CIP_ValveOpen					: BOOL;	
@@ -60,13 +54,10 @@ xOut_S_ManifoldValve				: BOOL;
 xIn_S_ManifoldValveOpen				: BOOL;	
 xIn_S_ManifoldValveClose			: BOOL;	
 
-xOut_J1_CollectorDrainValve			: BOOL;
-xOut_J1_CollectorDrainValveOpen		: BOOL;
-xOut_J1_CollectorDrainValveClose	: BOOL;
+xOut_J_CollectorDrainValve			: BOOL;
+xOut_J_CollectorDrainValveOpen		: BOOL;
+xOut_J_CollectorDrainValveClose	: BOOL;
 
-xOut_J2_CollectorDrainValve			: BOOL;
-xOut_J2_CollectorDrainValveOpen		: BOOL;
-xOut_J2_CollectorDrainValveClose	: BOOL;
 
 xOut_J_CleaningManifoldValve		: BOOL;	
 xIn_J_ManifoldValveOpen				: BOOL;	

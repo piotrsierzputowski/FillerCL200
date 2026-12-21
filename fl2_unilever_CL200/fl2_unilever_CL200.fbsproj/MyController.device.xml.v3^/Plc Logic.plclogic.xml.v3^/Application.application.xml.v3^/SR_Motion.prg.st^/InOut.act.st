@@ -64,10 +64,6 @@ qiModule_10_QW0				:= iAdjValvePressureControl;		//
 
 (* ################################################################################################################################ *)
 (* TM3DI16G_1 *)
-machine.io.in.H_SprayballValveClose		:= iwModule_11_IW0.4;			//1813
-machine.io.in.H_SprayballValveOpen		:= iwModule_11_IW0.5;			//1814
-machine.io.in.I_SprayballValveClose		:= iwModule_11_IW0.6;			//1815
-machine.io.in.I_SprayballValveOpen		:= iwModule_11_IW0.7;			//1816
 
 qwModule_12_QW0.0:=machine.io.out.ExternalPump;
 qwModule_12_QW0.1:=FALSE;

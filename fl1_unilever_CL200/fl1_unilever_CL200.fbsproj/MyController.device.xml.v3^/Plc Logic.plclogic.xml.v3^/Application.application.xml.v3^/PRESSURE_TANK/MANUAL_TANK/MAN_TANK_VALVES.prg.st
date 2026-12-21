@@ -60,25 +60,6 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_SprayballValve_I	:= wMBRun_TankValves.2;
-xMBStop_SprayballValve_I	:= wMBStop_TankValves.2;
-
-xMB_SprayballValve_I:= machine.vI_sprayBollsValve.state.out;
-(* ##################################################################################### *)
-IF xMBRun_SprayballValve_I THEN
-	xMBRun_SprayballValve_I:= FALSE;
-	 machine.vI_sprayBollsValve.fastStart ();
-	wMBRun_TankValves.2 := FALSE;
-END_IF
-IF xMBStop_SprayballValve_I THEN
-	xMBStop_SprayballValve_I:= FALSE;
-	 machine.vI_sprayBollsValve.fastStop ();
-	wMBStop_TankValves.2 := FALSE;
-END_IF 
-
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
 xMBRun_ManifoldValve_O	:= wMBRun_TankValves.3;
 xMBStop_ManifoldValve_O	:= wMBStop_TankValves.3;
 
@@ -133,24 +114,6 @@ END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_SprayballManifoldValve_H		:= wMBRun_TankValves.6;
-xMBStop_SprayballManifoldValve_H	:= wMBStop_TankValves.6;
-
-xMB_SprayballManifoldValve_H:= machine.vH_sprayBollsValve.state.out;
-(* ##################################################################################### *)
-IF xMBRun_SprayballManifoldValve_H THEN
-	xMBRun_SprayballManifoldValve_H:= FALSE;
-	machine.vH_sprayBollsValve.fastStart ();
-	wMBRun_TankValves.6 := FALSE;
-END_IF
-IF xMBStop_SprayballManifoldValve_H THEN
-	xMBStop_SprayballManifoldValve_H:= FALSE;
-	machine.vH_sprayBollsValve.fastStop ();
-	wMBStop_TankValves.6 := FALSE;
-END_IF
-
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 
@@ -159,37 +122,19 @@ END_IF
 xMBRun_CleaningManifoldValve_J1		:= wMBRun_TankValves.11;
 xMBStop_CleaningManifoldValve_J1		:= wMBStop_TankValves.11;
 
-xMB_CleaningManifoldValve_J1:= machine.vJ1_collectorDrainValve.state.out;
+xMB_CleaningManifoldValve_J1:= machine.vJ_collectorDrainValve.state.out;
 (* ##################################################################################### *)
 IF xMBRun_CleaningManifoldValve_J1 THEN
 	xMBRun_CleaningManifoldValve_J1:= FALSE;
-	machine.vJ1_collectorDrainValve.fastStart ();
+	machine.vJ_collectorDrainValve.fastStart ();
 	wMBRun_TankValves.11 := FALSE;
 END_IF
 IF xMBStop_CleaningManifoldValve_J1 THEN
 	xMBStop_CleaningManifoldValve_J1:= FALSE;
-	machine.vJ1_collectorDrainValve.fastStop ();
+	machine.vJ_collectorDrainValve.fastStop ();
 	wMBStop_TankValves.11 := FALSE;
 END_IF
 
-
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
-xMBRun_AddValveForCleaning_J2		:= wMBRun_TankValves.12;
-xMBStop_AddValveForCleaning_J2		:= wMBStop_TankValves.12;
-
-xMB_AddValveForCleaning_J2:= machine.vJ2_collectorDrainValve.state.out;
-(* ##################################################################################### *)
-IF xMBRun_AddValveForCleaning_J2 THEN
-	xMBRun_AddValveForCleaning_J2:= FALSE;
-	machine.vJ2_collectorDrainValve.fastStart ();
-	wMBRun_TankValves.12 := FALSE;
-END_IF
-IF xMBStop_AddValveForCleaning_J2 THEN
-	xMBStop_AddValveForCleaning_J2:= FALSE;
-	machine.vJ2_collectorDrainValve.fastStop ();
-	wMBStop_TankValves.12 := FALSE;
-END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

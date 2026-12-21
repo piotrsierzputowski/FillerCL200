@@ -171,10 +171,9 @@ END_IF
 E_TankEmptyingStep.OPEN_MANIFOLD_VALVES:
 vF_TankDrainValve.fastStop();
 vN_ManifoldValve.fastStart();
-vJ1_collectorDrainValve.fastStart ();
-vJ2_collectorDrainValve.fastStart ();
+vJ_collectorDrainValve.fastStart ();
 
-IF vF_TankDrainValve.state.inOK AND vJ1_collectorDrainValve.state.outOk AND vJ2_collectorDrainValve.state.outOk AND vN_ManifoldValve.state.outOK THEN
+IF vF_TankDrainValve.state.inOK AND vJ_collectorDrainValve.state.outOk AND vN_ManifoldValve.state.outOK THEN
 	iDrainSection := 1;
 	distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_SECTION_OPEN;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
@@ -375,7 +374,6 @@ vA_MainInletValve.fastStop ();
 vD_inletDrainValve.fastStop ();
 vF_TankDrainValve.fastStop ();
 vE_inletDrainValve.fastStop ();
-vH_sprayBolls.fastStop ();
 vK_cleaningValve.fastStop();
 vN_ManifoldValve.fastStop();
 vO_ManifoldValve.fastStop();
@@ -389,12 +387,11 @@ tankPressure.drive.releasePressure();
 CIP_output.CIP_purge_request:=FALSE;
 
 TON_CollectorRelease(IN:= FALSE);
-IF xEmergencyOk AND ((NOT xTankStartEmptying) OR xAlarm) AND (vJ1_collectorDrainValve.state.out OR vJ2_collectorDrainValve.state.out) THEN
+IF xEmergencyOk AND ((NOT xTankStartEmptying) OR xAlarm) AND (vJ_collectorDrainValve.state.out) THEN
 	// stop / alarm while the collector is in use
 	distep_FB_TankEmptying:= E_TankEmptyingStep.COLLECTOR_RELEASE;
 ELSE
-	vJ1_collectorDrainValve.fastStop ();
-	vJ2_collectorDrainValve.fastStop ();
+	vJ_collectorDrainValve.fastStop ();
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_CLOSE_NOZZLES;
 END_IF
 
@@ -406,16 +403,14 @@ FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;
 	nozzles[idx].close:= TRUE;	
 END_FOR
-vJ1_collectorDrainValve.fastStart ();
-vJ2_collectorDrainValve.fastStart ();
+vJ_collectorDrainValve.fastStart ();
 state.collectorRelease:= TRUE;
 
 TON_CollectorRelease(IN:= TRUE, PT:= T#10S);
 IF TON_CollectorRelease.Q OR (NOT xEmergencyOk) THEN
 	TON_CollectorRelease(IN:= FALSE);
 	state.collectorRelease:= FALSE;
-	vJ1_collectorDrainValve.fastStop ();
-	vJ2_collectorDrainValve.fastStop ();
+	vJ_collectorDrainValve.fastStop ();
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_CLOSE_NOZZLES;
 END_IF
 

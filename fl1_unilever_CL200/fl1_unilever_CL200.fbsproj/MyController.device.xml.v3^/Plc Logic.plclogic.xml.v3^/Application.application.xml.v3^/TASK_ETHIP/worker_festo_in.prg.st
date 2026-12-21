@@ -178,8 +178,7 @@ machine.io.in.O_Manifold_1_8_DrainValveClose			:= FL_Center2.8 OR (NOT machine.c
 machine.io.in.P_Manifold_9_16_DrainValveClose			:= FL_Center2.10 OR (NOT machine.config.festoEn);
 machine.io.in.R_Manifold_17_24_DrainValveClose		:= FL_Center2.12 OR (NOT machine.config.festoEn);
 machine.io.in.S_Manifold_25_32_DrainValveClose		:= FL_Center2.14 OR (NOT machine.config.festoEn);
-machine.io.in.J1_CollectorDrainValveClose				:= FL_Center2.0 OR (NOT machine.config.festoEn);		
-machine.io.in.J2_CollectorDrainValveClose				:= FL_Center2.2 OR (NOT machine.config.festoEn);
+machine.io.in.J_CollectorDrainValveClose				:= FL_Center2.0 OR (NOT machine.config.festoEn);		
 
 
 machine.io.in.A_MainInletValveOpen					:= FL_Center2.5 OR (NOT machine.config.festoEn);			
@@ -193,8 +192,7 @@ machine.io.in.O_Manifold_1_8_DrainValveOpen			:= FL_Center2.9 OR (NOT machine.co
 machine.io.in.P_Manifold_9_16_DrainValveOpen			:= FL_Center2.11 OR (NOT machine.config.festoEn);
 machine.io.in.R_Manifold_17_24_DrainValveOpen			:= FL_Center2.13 OR (NOT machine.config.festoEn);
 machine.io.in.S_Manifold_25_32_DrainValveOpen			:= FL_Center2.15 OR (NOT machine.config.festoEn);
-machine.io.in.J1_CollectorDrainValveOpen				:= FL_Center2.1 OR (NOT machine.config.festoEn);	
-machine.io.in.J2_CollectorDrainValveOpen				:= FL_Center2.3 OR (NOT machine.config.festoEn);
+machine.io.in.J_CollectorDrainValveOpen				:= FL_Center2.1 OR (NOT machine.config.festoEn);	
 					
 (* ############################################################################################################## *)
 ELSE

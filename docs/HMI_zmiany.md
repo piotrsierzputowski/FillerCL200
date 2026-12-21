@@ -157,3 +157,33 @@ Start produkcji, opróżniania i odpowietrzania nie jest już blokowany, gdy dru
 - **Zawór J (`vJ_CleaningManifoldValve`)** jest usunięty. Nie miał sterowania z HMI ani własnych alarmów. Jego błąd krańcówek ustawiał przez pomyłkę alarmy zaworu J1, więc alarmy J1 pochodzą teraz tylko z J1.
 - **Zawór K w FL1** ma teraz wyjście `qwModule_12_QW0.5`, tak jak w FL2. Na HMI nic się nie zmienia (wskazanie K: 403042 bit 7, `wMB_TankStateValves`).
 - `vD_tankDirectInput`, `D_TankDirectInput` i `RefillPneumaticPump` są usunięte (nieużywane, bez wyjść). Bez wpływu na HMI.
+
+## FIL-63: usunięte zawory H i I, jeden zawór J zamiast J1 i J2 (21.12.2026, FL1 = FL2)
+
+Zawory H i I (kule myjące) nie istnieją na maszynie. Kule zasila bezpośrednio zawór T. Zamiast zaworów J1 i J2 jest jeden zawór J (`vJ_collectorDrainValve`), podłączony do wyjścia i krańcówek dawnego J1. Na HMI trzeba usunąć te przyciski, wskazania i alarmy, które od teraz nic nie robią:
+
+- **Przyciski bez reakcji** (otwórz / zamknij):
+  - 403072 / 403073 (`wMBRun/wMBStop_TankValves`): bit 2 (I), bit 6 (H), bit 12 (J2);
+  - 403070 / 403071 (`wMBRun/wMBStop_BufferValves`): bit 5 („Sanitation sprayball”, H);
+  - 403076 / 403077 (`wMBRun/wMBStop_TankAuxValves`): bit 2 („Washing pear valve”, H).
+- **Wskazania zawsze 0:**
+  - 403042 (`wMB_TankStateValves`): bit 2 (I), bit 6 (H), bit 12 (J2);
+  - 403014 (`wMB_TankStateAuxValves`): bit 9 (washing pear valve, H).
+- **Alarmy, które nie wystąpią** (403006, `g_W_Tank_MBErr3`):
+  - bity 4/5 (ALARM.52/53, J2);
+  - bity 8/9 (ALARM.56/57, H);
+  - bity 10/11 (ALARM.58/59, I).
+
+  Teksty tych alarmów w `AlarmsTank_403006` / `worker_alrArray` zostały bez zmian.
+- **Zawór J na HMI:** przejmuje przyciski, wskazania i alarmy J1 bez zmiany adresów:
+  - przyciski 403072/403073 bit 11;
+  - wskazanie 403042 bit 11;
+  - przycisk „Collector drain” 403070/403071 bit 9;
+  - alarmy 403005 bity 12/13 (ALARM.44/45, tekst nadal „J1”).
+
+  Do zmiany na HMI są tylko etykiety: „J1” → „J”.
+- **Wizualizacja PLC `Visu_PID_Tank`:** elementy zaworów H, I i J2 straciły zmienną (puste pole koloru). Można je usunąć w ME.
+- **Wolne IO:**
+  - FL1: wyjścia `FL_Out2.11`, `FL_Out2.12` (H, I) i `FL_Out3.4` (J2), wejścia `FL_Center2.2/2.3` (J2);
+  - FL2: wyjścia `FL_Out1.3`, `FL_Out1.4` (H, I) i `FL_Out1.12` (J2), wejścia `FL_Valves.2/3` (J2);
+  - obie linie: wejścia `iwModule_11_IW0.4–0.7` (krańcówki H, I).
