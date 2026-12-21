@@ -241,10 +241,11 @@ IF twin_xSimInputs THEN
         state.AfterHoming := TRUE;
         eStep := E_PSE325_State.IDLE;
     E_PSE325_State.IDLE, E_PSE325_State.JOG:
-        IF jogCcw AND NOT jogCw THEN
+        (* jog stops 0.5 mm before the software limits, as on the real drive (limits after homing / in zero setting mode) *)
+        IF jogCcw AND NOT jogCw AND (NOT (state.AfterHoming OR bZeroSetup) OR (twin_rPos < param.posMoveLimit - 0.5)) THEN
             twin_rPos := twin_rPos + twin_rPseSpeed * twin_rDt;
             eStep := E_PSE325_State.JOG;
-        ELSIF jogCw AND NOT jogCcw THEN
+        ELSIF jogCw AND NOT jogCcw AND (NOT (state.AfterHoming OR bZeroSetup) OR (twin_rPos > param.negMoveLimit + 0.5)) THEN
             twin_rPos := twin_rPos - twin_rPseSpeed * twin_rDt;
             eStep := E_PSE325_State.JOG;
         ELSE
