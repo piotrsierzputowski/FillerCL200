@@ -642,7 +642,7 @@ END_IF
 
 (* ################################################# *)
 (* Stop / alarm with emergency OK: release the pressure of the cleaning collector (between J valves and nozzles)
-   before the sealing is released - nozzles closed, J1 and J2 open for 10 s. No emergency: close at once. *)
+   before the sealing is released - nozzles closed, J open for 10 s. No emergency: close at once. *)
 E_NozzlesCleaningStep.COLLECTOR_RELEASE:
 FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;

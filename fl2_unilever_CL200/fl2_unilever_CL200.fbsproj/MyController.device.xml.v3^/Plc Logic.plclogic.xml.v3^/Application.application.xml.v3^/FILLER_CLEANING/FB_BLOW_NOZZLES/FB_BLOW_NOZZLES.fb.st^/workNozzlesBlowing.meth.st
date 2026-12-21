@@ -70,7 +70,7 @@ ELSIF xAlarm THEN
 END_IF
 
 (* ################################################# *)
-(* Blowing of the tank inlets with tank pressure: sprayballs H, I, CIP valve T and inlet drain D open for timInletBlow (30 s),
+(* Blowing of the tank inlets with tank pressure: CIP valve T (sprayballs) and inlet drain D open for timInletBlow (30 s),
    then closed, next tank blowing by the drain F *)
 E_NozzlesBlowingStep.INLET_BLOW_OPEN:
 vT_CIPValve.fastStart ();

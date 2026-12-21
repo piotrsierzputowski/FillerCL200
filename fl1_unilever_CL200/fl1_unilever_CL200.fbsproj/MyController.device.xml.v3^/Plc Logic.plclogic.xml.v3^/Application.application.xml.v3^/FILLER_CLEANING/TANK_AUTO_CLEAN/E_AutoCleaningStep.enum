@@ -42,10 +42,10 @@ TYPE E_AutoCleaningStep :
 	DRAIN_OPEN_ALL         := 600,   // drain after CIP_End: open all valves and nozzles for wMB_AutoClean_DrainTime
 	DRAIN_CLOSE_ALL        := 605,   // close all valves and nozzles, then blowing
 	FINISH_RESET           := 2000,  // clear cleaning flags, close valves (no transition leads here)
-	STOP                   := 3000,  // stop: release pressure, close valves (J1, J2 stay), stop cleaning FBs
+	STOP                   := 3000,  // stop: release pressure, close valves (J stays), stop cleaning FBs
 	STOP_TIMER_RESET       := 3010,  // reset timer
-	STOP_WAIT_PRESSURE     := 3020,  // open drain valves, J1, J2 10 s (collector pressure); no emergency: at once
-	STOP_SEALING_VALVE     := 3030,  // close sealing clean valve, J1, J2
+	STOP_WAIT_PRESSURE     := 3020,  // open drain valves, J 10 s (collector pressure); no emergency: at once
+	STOP_SEALING_VALVE     := 3030,  // close sealing clean valve, J
 	STOP_CLOSE_NOZZLES     := 3040,  // close nozzles
 	STOP_WAIT_NOZZLES      := 3050,  // wait 2 s
 	NOZZLE_CLEAN_BACK_INIT := 3060,  // nozzle cleaning device init
@@ -53,6 +53,6 @@ TYPE E_AutoCleaningStep :
 	NOZZLE_CLEAN_BACK_WAIT := 3080,  // wait for nozzle cleaning device back
 	STOP_DONE              := 3090,  // back to IDLE
 	ERROR                  := 5000,  // error: close valves, stop cleaning FBs; sealing on + emergency OK -> ERROR_COLLECTOR_RELEASE, else IDLE
-	ERROR_COLLECTOR_RELEASE := 5010   // error: nozzles closed, J1, J2 open 10 s, then sealing and J off, back to IDLE
+	ERROR_COLLECTOR_RELEASE := 5010   // error: nozzles closed, J open 10 s, then sealing and J off, back to IDLE
 ) DINT;
 END_TYPE

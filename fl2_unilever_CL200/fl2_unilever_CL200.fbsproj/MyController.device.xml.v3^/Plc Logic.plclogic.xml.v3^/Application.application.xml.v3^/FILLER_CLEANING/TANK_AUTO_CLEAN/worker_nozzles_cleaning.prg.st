@@ -171,7 +171,7 @@ xMB_TankPressure_OFF:= FALSE;
 xMB_NozzlesAutoClean:= FALSE;
 machine.nozzlesCleaning.drive.stop();
 
-// Stop / alarm: FB_CLEAN_NOZZLES keeps J1, J2 open 10 s (state.collectorRelease) - the sealing is released after it.
+// Stop / alarm: FB_CLEAN_NOZZLES keeps J open 10 s (state.collectorRelease) - the sealing is released after it.
 // 0.5 s for the FB to start the release, max. 20 s. No emergency: at once.
 TON_WaitCollectorRelease(IN:= TRUE, PT:= T#20S);
 IF ((TON_WaitCollectorRelease.ET >= T#500MS) AND (NOT machine.nozzlesCleaning.state.collectorRelease))

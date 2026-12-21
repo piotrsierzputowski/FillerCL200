@@ -19,9 +19,9 @@ TYPE E_NozzlesBlowingStep :
 	RESET_TIMERS           := 10,    // reset timers
 	SET_PRESSURE           := 20,    // start pressure or release it
 	WAIT_PRESSURE_OK       := 30,    // wait for pressure OK
-	INLET_BLOW_OPEN        := 40,    // open H, I, T, D
-	INLET_BLOW             := 50,    // blowing through H, I, T, D (timInletBlow 30 s)
-	INLET_BLOW_CLOSE       := 60,    // close H, I, T, D, then TANK_BLOW_OPEN_DRAIN
+	INLET_BLOW_OPEN        := 40,    // open T, D
+	INLET_BLOW             := 50,    // blowing through T, D (timInletBlow 30 s)
+	INLET_BLOW_CLOSE       := 60,    // close T, D, then TANK_BLOW_OPEN_DRAIN
 	TANK_BLOW_OPEN_DRAIN   := 100,   // tank blowing: open F
 	TANK_BLOW_TIMER_RESET  := 110,   // reset timer
 	TANK_BLOW_OPEN         := 120,   // F open time
@@ -35,7 +35,7 @@ TYPE E_NozzlesBlowingStep :
 	MANIFOLD_CLOSE         := 230,   // close O, P, R, S
 	MANIFOLD_NEXT          := 240,   // next manifold valve
 	NOZZLES_WAIT_PRESSURE  := 250,   // wait for pressure OK
-	NOZZLES_OPEN_COLLECTOR := 300,   // open collector drain valves J1, J2
+	NOZZLES_OPEN_COLLECTOR := 300,   // open collector drain valve J
 	NOZZLE_OPEN            := 310,   // open nozzle
 	NOZZLE_NEXT            := 320,   // close previous nozzle, next nozzle
 	NOZZLE_NEXT_CYCLE      := 330,   // next nozzle blow cycle
