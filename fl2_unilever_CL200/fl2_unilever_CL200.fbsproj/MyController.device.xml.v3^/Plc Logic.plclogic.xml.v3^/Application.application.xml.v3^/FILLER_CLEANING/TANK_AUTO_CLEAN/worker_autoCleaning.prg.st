@@ -92,9 +92,6 @@ ELSE
 	xMB_PressureNotOk := FALSE;
 END_IF
 
-IF distep_AutoCleaning = E_AutoCleaningStep.IDLE OR distep_AutoCleaning = E_AutoCleaningStep.SELECT_STAGE OR distep_AutoCleaning = E_AutoCleaningStep.DRAIN_OPEN_ALL OR distep_AutoCleaning = E_AutoCleaningStep.DRAIN_CLOSE_ALL THEN
-	CIP_Outputs.CIP_ready_next_stage:=TRUE;
-END_IF
 
 (* ###################################################################################################################### *)
 (* Filler cleaning stage from CIP stage time: elapsed part of the stage = (CipStageTotalTime - CipTimeRemaining) / CipStageTotalTime.
@@ -130,7 +127,6 @@ CASE distep_AutoCleaning OF
 (* ################################################# *)
 E_AutoCleaningStep.IDLE:
 CIP_Outputs.CIP_ready:=FALSE;
-CIP_Outputs.CIP_open_drain:=FALSE;
 
 IF xMB_AutoCleaning THEN
 	//??
@@ -461,8 +457,6 @@ machine.tankPressure.drive.stop();
 machine.tankPressure.drive.releasePressure();
 
 CIP_Outputs.CIP_ready:=FALSE;
-CIP_Outputs.CIP_open_drain:=FALSE;
-CIP_Outputs.CIP_blow_request:=FALSE;
 
 xMB_EmptyingTankAutoClean	:= FALSE;
 xMB_PressureTankAutoClean	:= FALSE;
@@ -518,8 +512,6 @@ machine.tankPressure.drive.releasePressure();
 
 CIP_Outputs.CIP_purge_request:=FALSE;
 CIP_Outputs.CIP_ready:=FALSE;
-CIP_Outputs.CIP_open_drain:=FALSE;
-CIP_Outputs.CIP_blow_request:=FALSE;
 
 xMB_EmptyingTankAutoClean	:= FALSE;
 xMB_PressureTankAutoClean	:= FALSE;
@@ -695,8 +687,6 @@ machine.vS_ManifoldValve.fastStop();
 machine.vT_CIPValve.fastStop();
 
 CIP_Outputs.CIP_ready:=FALSE;
-CIP_Outputs.CIP_open_drain:=FALSE;
-CIP_Outputs.CIP_blow_request:=FALSE;
 
 machine.tankEmptying.drive.stop ();
 machine.connectionCleaning.drive.stop ();

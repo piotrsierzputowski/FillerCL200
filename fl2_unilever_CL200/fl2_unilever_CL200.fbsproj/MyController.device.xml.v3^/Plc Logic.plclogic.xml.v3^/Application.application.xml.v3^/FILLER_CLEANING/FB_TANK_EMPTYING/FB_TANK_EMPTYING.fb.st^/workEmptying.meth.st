@@ -34,9 +34,8 @@ END_IF
 
 (* ################################################# *)
 E_TankEmptyingStep.WAIT_CIP_PURGE_READY:
-CIP_output.CIP_return_pump_cmd:=TRUE;
 CIP_output.CIP_purge_request:=TRUE;
-IF CIP_input.CIP_Route_ok  AND CIP_input.CIP_Purge_ready THEN
+IF CIP_input.CIP_Purge_ready THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.WAIT_PRESSURE_LOW;
 ELSIF NOT(xTankStartEmptying) THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;	
@@ -330,8 +329,6 @@ END_IF
 
 (* ################################################# *)
 E_TankEmptyingStep.CIP_OFF:
-CIP_output.CIP_supply:=FALSE;
-CIP_output.CIP_return_pump_cmd:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
 TON_WaitForPressurInManifoldOff (IN:= FALSE, PT:= T#1S, Q=> , ET=> );
 IF (NOT TON_WaitForPressurInManifoldOff.Q) THEN
@@ -389,8 +386,6 @@ vS_ManifoldValve.fastStop();
 tankPressure.drive.stop();
 tankPressure.drive.releasePressure();
 
-CIP_output.CIP_supply:=FALSE;
-CIP_output.CIP_return_pump_cmd:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
 
 TON_CollectorRelease(IN:= FALSE);
@@ -435,8 +430,6 @@ distep_FB_TankEmptying:= E_TankEmptyingStep.END_CIP_OFF;
 
 (* ################################################# *)
 E_TankEmptyingStep.END_CIP_OFF:
-CIP_output.CIP_supply:=FALSE;
-CIP_output.CIP_return_pump_cmd:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
 TON_WaitForPressurInManifoldOff (IN:= FALSE, PT:= T#1S, Q=> , ET=> );
 IF (NOT TON_WaitForPressurInManifoldOff.Q) THEN

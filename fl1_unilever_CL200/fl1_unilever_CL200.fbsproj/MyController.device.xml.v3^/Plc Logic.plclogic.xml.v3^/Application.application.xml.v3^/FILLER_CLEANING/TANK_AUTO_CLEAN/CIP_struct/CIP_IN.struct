@@ -12,22 +12,12 @@ __METADATA__
 }
 __DECLARATION__
 TYPE CIP_IN :
+(* CIP station -> filler cleaning sequences; written by worker_CIP_Comm from FillerProcessCom.Command (FIL-55) *)
 STRUCT
-	CIP_Ready				: BOOL;
-	CIP_End					: BOOL;
-	CIP_Route_ok			: BOOL;
-	CIP_running				: BOOL;
-	CIP_Return_pump_running	: BOOL;
-	CIP_remaining_time		: DINT;
-	CIP_remaining_time_stage: DINT;
-	CIP_Purge_ready			: BOOL;
-	CIP_State				: DINT;
-	CIP_Stage				: DINT;
-	CIP_total_time			: DINT;
-	CIP_BypassStage			: BOOL;
-	CIP_TankStage			: BOOL;
-	CIP_NozzlesStage		: BOOL;
-	CIP_BlowReady			: BOOL;
-	CIP_OilFlushStarted		: BOOL;
+	CIP_End					: BOOL;		// CIP finished (Command.CIP_End)
+	CIP_running				: BOOL;		// CIP running; FALSE during cleaning -> ERROR of the cleaning FBs
+	CIP_remaining_time		: DINT;		// [s] remaining time of the actual CIP stage (Command.TimeRemainingInCIP)
+	CIP_Purge_ready			: BOOL;		// ready for purge (Command.PurgeToToteFillerRequestAcknowledged)
+	CIP_total_time			: DINT;		// [s] total time of the actual CIP stage (Command.TotalCIPStageTime)
 END_STRUCT
 END_TYPE

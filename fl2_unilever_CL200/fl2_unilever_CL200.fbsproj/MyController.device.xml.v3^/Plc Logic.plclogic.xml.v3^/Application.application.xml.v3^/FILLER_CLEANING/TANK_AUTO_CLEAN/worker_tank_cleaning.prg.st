@@ -153,7 +153,6 @@ distep_TankAutoCleaning:= E_TankCleaningWorkerStep.END;
 (* ################################################# *)
 E_TankCleaningWorkerStep.END:
 CIP_Outputs.CIP_ready:=FALSE;
-CIP_Outputs.CIP_open_drain:=FALSE;
 
 xMB_TankPressure_OFF:= FALSE;
 xMB_PressureTankAutoClean:= FALSE;

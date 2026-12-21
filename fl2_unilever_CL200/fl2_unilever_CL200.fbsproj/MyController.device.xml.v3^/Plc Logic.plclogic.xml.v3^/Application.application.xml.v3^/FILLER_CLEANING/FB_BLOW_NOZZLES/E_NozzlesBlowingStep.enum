@@ -54,10 +54,6 @@ TYPE E_NozzlesBlowingStep :
 	END_WAIT               := 1220,  // wait 5 s
 	END_CLOSE_VALVES       := 1230,  // close collector valves and nozzles
 	END_DONE               := 1240,  // done, back to IDLE
-	PAUSE_RELEASE_PRESSURE := 2000,  // pause (CIP blow ready lost): release pressure
-	PAUSE_WAIT_BLOW_READY  := 2010,  // wait for CIP blow ready
-	PAUSE_SET_PRESSURE     := 2020,  // start pressure or release it
-	PAUSE_WAIT_PRESSURE    := 2030,  // wait for pressure OK, back to the paused step
 	ERROR                  := 5000   // error, go to END_SET_BURKERT
 ) DINT;
 END_TYPE

@@ -201,8 +201,6 @@ distep_oilFlushing:= 1000;
 1000: // end: reset CIP flags, close valves, stop drives, pressure PLC min
 
 CIP_Outputs.CIP_purge_request:=FALSE;
-CIP_Outputs.CIP_OilFlush_Completed:=FALSE;
-CIP_Outputs.CIP_Ready_for_OilFlush:=FALSE;
 
 xMB_TankPressure_OFF:= FALSE;
 xMB_OilFlush:= FALSE;

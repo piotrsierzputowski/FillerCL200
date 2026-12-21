@@ -90,9 +90,6 @@ timAfterEmptying	:= REAL_TO_TIME(param.timeAfterEmptying * 1000);
 state.drain:= vF_TankDrainValve.state.out;
 state.distep := distep_FB_TankEmptying;
 (* ################################################################################################################################ *)
-IF xTankStartEmptying THEN
-	CIP_output.CIP_return_pump_speed:=param.CIPreturnPumpSpeed;
-END_IF
 (* ################################################################################################################################ *)
 IF (volumeMeasureBuffertank <= param.tankEmptyLevel) THEN
 	xCheckTankEmpty:= TRUE;	

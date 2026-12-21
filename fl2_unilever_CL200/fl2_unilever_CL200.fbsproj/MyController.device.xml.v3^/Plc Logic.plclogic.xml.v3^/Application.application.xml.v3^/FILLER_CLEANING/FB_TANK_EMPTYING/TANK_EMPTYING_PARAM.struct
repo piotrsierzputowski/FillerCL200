@@ -19,6 +19,5 @@ STRUCT
 	timeTankEmptying		: REAL;
 	timeAfterEmptying		: REAL;
 	tankEmptyLevel			: REAL;
-	CIPreturnPumpSpeed		: WORD;
 END_STRUCT
 END_TYPE

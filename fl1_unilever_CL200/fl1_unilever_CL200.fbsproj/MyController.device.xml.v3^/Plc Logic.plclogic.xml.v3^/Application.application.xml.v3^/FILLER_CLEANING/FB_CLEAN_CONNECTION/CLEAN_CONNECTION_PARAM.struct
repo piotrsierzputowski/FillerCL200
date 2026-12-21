@@ -18,7 +18,5 @@ STRUCT
 	setTankLvlMin		: REAL;
 	inletDrainCleaningDuration : REAL;
 	mainInletValveCleaningDuration : REAL;
-	CIPreturnPumpSpeed		: WORD;
-	CIPsupplyPumpSpeed		: WORD;
 END_STRUCT
 END_TYPE
