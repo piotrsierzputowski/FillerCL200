@@ -41,11 +41,11 @@ IF xStartHMI THEN
 	xStartHMI := FALSE;
 	IF machine.packML_u2.state.workState.idle THEN
 		IF machine.packML_u2.state.workMode.cleaning THEN
-			IF (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_AutoVentingStart)AND NOT (xMB_OilFlush) AND (NOT ETH_FL2ToFL1_ClnVentActive) THEN
+			IF (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_AutoVentingStart) AND (NOT ETH_FL2ToFL1_ClnVentActive) THEN
 			xMB_AutoCleaning:= TRUE;
 			END_IF 
 		ELSIF machine.packML_u2.state.workMode.venting THEN
-			IF (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_AutoCleaning)AND NOT (xMB_OilFlush) AND (NOT ETH_FL2ToFL1_ClnVentActive) THEN
+			IF (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_AutoCleaning) AND (NOT ETH_FL2ToFL1_ClnVentActive) THEN
 			xMB_AutoVentingStart:= TRUE;
 		END_IF
 	END_IF

@@ -59,7 +59,6 @@ wMB_QueueTime_MFILL_ON 		AT %MW119 : WORD;
 wMB_QueueTime_MFILL_OFF		AT %MW120 : WORD;
 wMB_GapTime_MFILL_ON 		AT %MW121 : WORD;
 wMB_GapTime_MFILL_OFF		AT %MW122 : WORD;
-wMB_OilFlush_Volume				AT %MW123 : WORD;
 (*
 g_W_Wyl_Acc 								AT %MW124 : WORD;
 g_W_Wyl_Dcc 								AT %MW125 : WORD;
@@ -80,7 +79,6 @@ wMB_NozzleDosingTriggerPos		AT %MW128 : WORD;		(* FIL-06: N1 position during low
 
 (* ###################################################################### *)
 (* DV1 *)	
-wMB_HoldOilFlushTime				AT %MW129 : WORD;
 wMB_NozzleReleaseCarrierPos		AT %MW130 : WORD;		(* FIL-08: N1 position going up above which the carrier may be released, 0 = off (release at Wait) *)
 
 

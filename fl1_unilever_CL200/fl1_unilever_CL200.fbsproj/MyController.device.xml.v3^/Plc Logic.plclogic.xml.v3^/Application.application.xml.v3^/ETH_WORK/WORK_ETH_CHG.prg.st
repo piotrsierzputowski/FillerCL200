@@ -133,7 +133,7 @@ ETH_FillerToPDP.recepNr									:= 1;
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
-ETH_FL1ToFL2_ClnVentActive:= xMB_EmptyingTankAutoClean OR xMB_AutoVentingStart OR xMB_AutoCleaning OR xMB_OilFlush;
+ETH_FL1ToFL2_ClnVentActive:= xMB_EmptyingTankAutoClean OR xMB_AutoVentingStart OR xMB_AutoCleaning;
 	
 
 worker_Filler_mapping();

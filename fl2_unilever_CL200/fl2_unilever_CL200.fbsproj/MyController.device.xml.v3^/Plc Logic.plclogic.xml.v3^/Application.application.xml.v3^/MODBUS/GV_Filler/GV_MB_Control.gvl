@@ -335,7 +335,6 @@ VAR_GLOBAL
 	xMBRun_NozzlesAutoClean							: BOOL;		// 3
 	xMBRun_BlowingAutoClean							: BOOL;		// 4
 	xMBRun_AutoCleaning								: BOOL;		// 5
-	xMBRun_OilFlush									: BOOL;		// 6
 
 	xMBRun_SlowConveyorsAll							: BOOL;		// 7
 	
@@ -354,7 +353,6 @@ VAR_GLOBAL
 	xMBStop_NozzlesAutoClean						: BOOL;
 	xMBStop_BlowingAutoClean						: BOOL;
 	xMBStop_AutoCleaning							: BOOL;
-	xMBStop_OilFlush								: BOOL;		// 
 
 	xMBStop_SlowConveyorsAll						: BOOL;
 	

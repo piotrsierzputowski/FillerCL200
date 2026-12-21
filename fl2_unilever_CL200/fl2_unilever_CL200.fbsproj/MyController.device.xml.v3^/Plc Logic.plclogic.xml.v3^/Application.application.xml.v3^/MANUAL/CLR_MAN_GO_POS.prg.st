@@ -19,7 +19,7 @@ PROGRAM CLR_MAN_GO_POS
 	              MAN_WORK_MFILL, MB_REFRESH_Tank, MB_SendAlarm, MB_StateTank, MOTIONS_DRIVES, MOTIONS_INIT, WORK_ALL,
 	              WORK_ALL_TANK, WORK_TANK_AUTO, WORK_TST_DOSING, worker_MES_Sim, worker_PML_station_ctrl,
 	              worker_PackOS, worker_autoVenting, worker_flowmeter, worker_mc_filler, worker_nozzle_for_clean,
-	              worker_packTagStCtrl, worker_positioner_valves, worker_tank_emptying, worker_tank_oilFlush
+	              worker_packTagStCtrl, worker_positioner_valves, worker_tank_emptying
 *)
 VAR
 END_VAR

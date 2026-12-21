@@ -16,7 +16,7 @@ FUNCTION_BLOCK FB_POS_VALVE
 (*
 	Purpose     : Controls a Burkert positioning dosing valve: set/open/close/dose commands, 13-100% limits, status decode, position and comm errors.
 	Called from : MAN_INIT, worker_Filler_PML_station_ctrl, worker_autoVenting, worker_flowmeter,
-	              worker_positioner_valves, worker_tank_oilFlush
+	              worker_positioner_valves
 	Inputs      : active, param, actPosition1, actPosition2, statusWord, PQI_Input, port, actDose
 	Outputs     : state, outputPosition1, outputPosition2
 *)

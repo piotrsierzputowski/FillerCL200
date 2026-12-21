@@ -234,7 +234,7 @@ Refr_1012(
 	B03:= xMBErr_FestoCPX, 
 	B04:= xMBErr_FestoCPX_Burkert1, 
 	B05:= xMBErr_FestoCPX_Burkert2, 
-	B06:= xMBErr_OilFlushingTmeOut, 
+	B06:= FALSE, 
 	B07:= FALSE, 
 	B08:= FALSE, 
 	B09:= FALSE, 

@@ -320,32 +320,22 @@ machine.nozzlesCleaning.drive(
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-IF xMB_OilFlush THEN
+IF (NOT xMBParam_CleaningParamLatch) THEN
 	machine.nozzlesBlowing.param.timeAfterEmptying		:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
-	machine.nozzlesBlowing.param.iCntNozzleCycleBlow	:= 1;
-	machine.nozzlesBlowing.param.timeNozzlesOpen		:= 10;	
-	machine.nozzlesBlowing.param.timeManifoldBlow		:= 5;
-	machine.nozzlesBlowing.param.timeTankBlowClose		:= 10;
-	machine.nozzlesBlowing.param.timeTankBlowOpen		:= 60;
-	machine.nozzlesBlowing.param.iCntTankCycleBlow		:= 1;
+	machine.nozzlesBlowing.param.iCntNozzleCycleBlow	:= WORD_TO_INT(wMB_BlowingReapeatCycle);
+	machine.nozzlesBlowing.param.timeNozzlesOpen		:= WORD_TO_REAL(wMB_BlowingTimeOpenNozzle);	
+	machine.nozzlesBlowing.param.timeManifoldBlow		:= WORD_TO_REAL(wMB_CleaingManifoldBlow);
+	machine.nozzlesBlowing.param.timeTankBlowClose		:= WORD_TO_REAL(wMB_CleaingTankBlowClose);
+	machine.nozzlesBlowing.param.timeTankBlowOpen		:= WORD_TO_REAL(wMB_CleaingTankBlowOpen);
+	machine.nozzlesBlowing.param.iCntTankCycleBlow		:= WORD_TO_INT(wMB_CleaingTankBlowCycles);
 ELSE
-	IF (NOT xMBParam_CleaningParamLatch) THEN
-		machine.nozzlesBlowing.param.timeAfterEmptying		:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
-		machine.nozzlesBlowing.param.iCntNozzleCycleBlow	:= WORD_TO_INT(wMB_BlowingReapeatCycle);
-		machine.nozzlesBlowing.param.timeNozzlesOpen		:= WORD_TO_REAL(wMB_BlowingTimeOpenNozzle);	
-		machine.nozzlesBlowing.param.timeManifoldBlow		:= WORD_TO_REAL(wMB_CleaingManifoldBlow);
-		machine.nozzlesBlowing.param.timeTankBlowClose		:= WORD_TO_REAL(wMB_CleaingTankBlowClose);
-		machine.nozzlesBlowing.param.timeTankBlowOpen		:= WORD_TO_REAL(wMB_CleaingTankBlowOpen);
-		machine.nozzlesBlowing.param.iCntTankCycleBlow		:= WORD_TO_INT(wMB_CleaingTankBlowCycles);
-	ELSE
-		machine.nozzlesBlowing.param.timeAfterEmptying		:= machine.param.cleaning_param.nozzlesBlowing_timeAfterEmptying;
-		machine.nozzlesBlowing.param.iCntNozzleCycleBlow	:= machine.param.cleaning_param.nozzlesBlowing_iCntNozzleCycleBlow;
-		machine.nozzlesBlowing.param.timeNozzlesOpen		:= machine.param.cleaning_param.nozzlesBlowing_timeNozzlesOpen;	
-		machine.nozzlesBlowing.param.timeManifoldBlow		:= machine.param.cleaning_param.nozzlesBlowing_timeManifoldBlow;
-		machine.nozzlesBlowing.param.timeTankBlowClose		:= machine.param.cleaning_param.nozzlesBlowing_timeTankBlowClose;
-		machine.nozzlesBlowing.param.timeTankBlowOpen		:= machine.param.cleaning_param.nozzlesBlowing_timeTankBlowOpen;
-		machine.nozzlesBlowing.param.iCntTankCycleBlow		:= machine.param.cleaning_param.nozzlesBlowing_iCntTankCycleBlow;
-	END_IF
+	machine.nozzlesBlowing.param.timeAfterEmptying		:= machine.param.cleaning_param.nozzlesBlowing_timeAfterEmptying;
+	machine.nozzlesBlowing.param.iCntNozzleCycleBlow	:= machine.param.cleaning_param.nozzlesBlowing_iCntNozzleCycleBlow;
+	machine.nozzlesBlowing.param.timeNozzlesOpen		:= machine.param.cleaning_param.nozzlesBlowing_timeNozzlesOpen;	
+	machine.nozzlesBlowing.param.timeManifoldBlow		:= machine.param.cleaning_param.nozzlesBlowing_timeManifoldBlow;
+	machine.nozzlesBlowing.param.timeTankBlowClose		:= machine.param.cleaning_param.nozzlesBlowing_timeTankBlowClose;
+	machine.nozzlesBlowing.param.timeTankBlowOpen		:= machine.param.cleaning_param.nozzlesBlowing_timeTankBlowOpen;
+	machine.nozzlesBlowing.param.iCntTankCycleBlow		:= machine.param.cleaning_param.nozzlesBlowing_iCntTankCycleBlow;
 END_IF
 
 machine.nozzlesBlowing.drive(

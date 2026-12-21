@@ -180,7 +180,6 @@ xMBErr_LeakDetection			:= FALSE;
 xMBErr_FestoCPX					:= FALSE;
 xMBErr_FestoCPX_Burkert1		:= FALSE;
 xMBErr_FestoCPX_Burkert2		:= FALSE;
-xMBErr_OilFlushingTmeOut		:= FALSE;
 
 xMBErr_Tank_HHLevelSesnor		:= FALSE;
 

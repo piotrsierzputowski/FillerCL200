@@ -26,8 +26,8 @@ machine.tankPressure.param.rMaxPressure:= 5;
 
 
 IF (NOT xMB_AutoCleaning) AND (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_PressureTankAutoClean) AND (NOT xMB_NozzlesAutoClean) AND 
-	(NOT xMB_BlowingAutoClean) AND NOT (xMB_OilFlush)  AND NOT(machine.tankEmptying.state.running) AND NOT(machine.connectionCleaning.state.running) AND NOT(machine.tankCleaning.state.running) AND
-	NOT(machine.nozzlesCleaning.state.running) AND NOT(machine.nozzlesBlowing.state.running) AND NOT (machine.oilFlushing.state.runing)
+	(NOT xMB_BlowingAutoClean)  AND NOT(machine.tankEmptying.state.running) AND NOT(machine.connectionCleaning.state.running) AND NOT(machine.tankCleaning.state.running) AND
+	NOT(machine.nozzlesCleaning.state.running) AND NOT(machine.nozzlesBlowing.state.running)
 THEN
 	machine.tankPressure.param.rSetPressure:= WORD_TO_REAL (wMB_SetPointPressureMeasureBuffertank)/100;	
 ELSE
@@ -42,13 +42,6 @@ ELSE
 	THEN
 		machine.tankPressure.param.rSetPressure:= WORD_TO_REAL (wMB_CleanSetPointPressureMeasureBuffertank)/100;
 	END_IF 
-	IF  xMB_OilFlush OR machine.oilFlushing.state.runing THEN
-		IF machine.nozzlesBlowing.state.running THEN
-			machine.tankPressure.param.rSetPressure:= 0.8;
-		ELSE
-			machine.tankPressure.param.rSetPressure:= WORD_TO_REAL (wMB_OilFlushingSetPointPressureMeasureBuffertank)/100;
-		END_IF
-	END_IF
 END_IF
 
 machine.tankPressure.param.rPressureToleranceForWork 	:= WORD_TO_REAL (wMB_PressureTolerance)/100;

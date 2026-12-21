@@ -110,7 +110,6 @@ FillerProcessCom.Command.TimeRemainingInCIP := diSimTimeRemaining;
 FillerProcessCom.Command.CIP_End := xSimCipEnd;
 
 FillerProcessCom.Command.PurgeToToteFillerRequestAcknowledged := TRUE;
-CIP_Inputs.CIP_running:= TRUE;
 
 (* ###################################################################################################################### *)
 

@@ -82,4 +82,6 @@ Usunięte i co to zmienia w kodzie (FL1 = FL2):
 - `CIP_OilFlushStarted`: nikt go nie zapisywał, więc oil flush stał w kroku 105. Teraz krok 105 czeka tylko na `CIP_Purge_ready`, a timeout kroku 200 (2 min na dyszę) liczy zawsze. **Zmiana działania**: oil flush przechodzi dalej po potwierdzeniu purge.
 - Trace_Cleaning: usunięte zmienne z nieistniejącymi polami (13 zmiennych, 12 wykresów).
 
-**Do ustalenia:** `CIP_running` nadal nie ma źródła poza symulacją. Gdy jest FALSE w trakcie mycia, FB mycia przechodzą do kroku ERROR, czyli mycie kończy się błędem, a nie pauzą.
+**`CIP_running`** = `Command.CIPInProgress` (`worker_CIP_Comm`, decyzja 21.12.2026). Gdy jest FALSE w trakcie mycia, FB mycia przechodzą do kroku ERROR, czyli mycie kończy się błędem, a nie pauzą. Symulacja trzyma CIPInProgress = TRUE od startu pierwszego etapu do zdjęcia ReadyForCIP przez filler, także w przerwach między etapami.
+
+**Oil flush usunięty w całości** (decyzja 21.12.2026): `FB_OIL_FLUSH` ze strukturami, `worker_tank_oilFlush`, `machine.oilFlushing`, zmienne Modbus i ich użycia (blokady startu, opróżniania i ClnVentActive, ciśnienie zadane, parametry dmuchania dla oil flush, człon pompy zewnętrznej). Rejestry HMI opisane w `HMI_zmiany.md`.

@@ -158,7 +158,6 @@ STRUCT
 	connectionCleaning			: CLEAN_CONNECTION;
 	nozzlesCleaning				: CLEAN_NOZZLES;
 	nozzlesBlowing				: BLOW_NOZZLES;
-	oilFlushing					: OIL_FLUSH;
 	
 	leakDetectionModule			: LEAK_DETECTION;
 	
