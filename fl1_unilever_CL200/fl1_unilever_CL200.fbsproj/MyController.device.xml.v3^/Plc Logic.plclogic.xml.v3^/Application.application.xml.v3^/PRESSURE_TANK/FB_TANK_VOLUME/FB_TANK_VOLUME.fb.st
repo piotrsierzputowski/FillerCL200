@@ -16,7 +16,6 @@ FUNCTION_BLOCK FB_TANK_VOLUME
 VAR_INPUT
 	volumeMeasureBuffertank		: REAL;
 	pressureMeasureBuffertank	: REAL;
-	xFeedingBySprayball			: BOOL;
 	xEndCycleMode				: BOOL;
 	xAlarm						: BOOL;
 
@@ -68,7 +67,6 @@ state.alarm				:= xAlarm;
 (* ################################################################################################################################ *)
 IF (xTankRunRefillInLoop OR xTankRunClean OR xTankRunVenting OR xTankRunRinsing OR xTankRunAuto) THEN
 	IF xRunPause THEN
-		sprayball.fastStop ();
 		prodFeeding.fastStop ();
 		xFeedRequest:= FALSE;
 		distep_FB_TankVolume:= 2000;
