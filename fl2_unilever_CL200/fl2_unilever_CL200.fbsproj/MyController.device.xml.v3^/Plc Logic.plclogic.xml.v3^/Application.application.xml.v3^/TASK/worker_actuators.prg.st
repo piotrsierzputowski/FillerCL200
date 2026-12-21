@@ -42,7 +42,7 @@ machine.tray(
 		param:= machine.tray.param, 
 		state=> );
 		
-machine.io.out.Tray:= machine.tray.state.out;
+// FL2 has no physical tray: machine.tray.state.out goes to FL1 as ETH_FL2ToFL1_Tray (worker_mc_filler), FIL-59
 
 (* ############################################################################################################## *)
 (* Center *)
@@ -64,7 +64,7 @@ machine.center(
 		param:= machine.center.param, 
 		state=> );
 
-machine.io.out.CentringDevice:= machine.center.state.out;
+// FL2 has no physical centring device: machine.center.state.out goes to FL1 as ETH_FL2ToFL1_Center (worker_mc_filler), FIL-59
 
 IF machine.center.state.inErr THEN
 	xMBErr_CenterDeviceOpenSensor:= TRUE;
