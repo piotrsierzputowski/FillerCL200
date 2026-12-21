@@ -93,7 +93,7 @@ let subTimer=null;
 // shared access for other panels of the simulator (e.g. the HMI replica, hmi_panel.js)
 window.twinPLC={
   val, write, isT, num, relay:RELAY,
-  writeQuiet:obj=>post('/write',obj),          // no log line (periodic writes, e.g. HMI ready)
+  writeQuiet:obj=>post('/write?quiet=1',obj),          // no log line (periodic writes, e.g. HMI ready)
   log:(msg,err)=>log(msg,err),
   missing:e=>missing.has(e),
   live:()=>lastAt&&(Date.now()-lastAt)<3000,

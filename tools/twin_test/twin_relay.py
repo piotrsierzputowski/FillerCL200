@@ -217,7 +217,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.startswith("/write"):
             writes = {str(k): str(v) for k, v in body.items()}
             to_bridge({"write": writes})
-            print("write: " + ", ".join(f"{k}={v}" for k, v in writes.items()))
+            if "quiet" not in self.path:      # /write?quiet: periodic writes (HMI ready), no terminal line
+                print("write: " + ", ".join(f"{k}={v}" for k, v in writes.items()))
             self._json({"ok": True, "count": len(writes)})
             return
         self._json({"error": "unknown path"}, 404)
