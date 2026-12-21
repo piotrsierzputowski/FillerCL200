@@ -72,14 +72,11 @@ VAR
 
 	xSafetyOff		: BOOL;
 	xAlarmEnable	: BOOL;	// valve position alarms only with power (PowerOn) and air pressure OK; R_TRIGs called every cycle
-	xSafetyOffTank1	: BOOL;	// valve A: air valve of tank 1 (as in the former worker_tank_valves_AL_OP_RST)
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 xSafetyOff:= NOT (machine.safetyStatus.fillerRDY AND machine.airPressure.xAirPressureOK AND
 					machine.state.mainAirValve_fl AND mainAirValve_tank);
-xSafetyOffTank1:= NOT (machine.safetyStatus.fillerRDY AND machine.airPressure.xAirPressureOK AND
-					machine.state.mainAirValve_fl AND machine.state.mainAirValve_tank1);
 xAlarmEnable:= machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK;
 
 
@@ -430,8 +427,8 @@ machine.vA_MainInletValve.sens.in					:= FALSE;
 machine.vA_MainInletValve(
 	sens:= machine.vA_MainInletValve.sens, 
 	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
-	inEndSensor:= machine.io.in.A_MainInletValveClose OR xSafetyOffTank1, 
-	outEndSensor:= machine.io.in.A_MainInletValveOpen OR xSafetyOffTank1,
+	inEndSensor:= machine.io.in.A_MainInletValveClose OR xSafetyOff, 
+	outEndSensor:= machine.io.in.A_MainInletValveOpen OR xSafetyOff,
 	param:= machine.vA_MainInletValve.param, 
 	state=> );
 	
