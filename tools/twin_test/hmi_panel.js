@@ -300,12 +300,12 @@ function listSubs(n){
   (n.items||[]).forEach(it=>{ add(it.reg); if(it.mech){ add(it.mech.status); add(it.mech.status2); } });
   return [...s];
 }
-/* ---------- recipe: one shared store with the simulator (window.simRecipe, card "1. Receptura" on the left) ----------
-   FIL-64: the database and the recipe are chosen once, in the simulator; this screen shows the resulting parameter set
-   (recipe values with the simulator edits on top, mapped to FL1) against the PLC and writes the selected ones. */
-const RECIPE={Id:'RECIPE',Name:'Receptura (z symulatora)',recipe:true};
-const RS=()=>window.simRecipe||null;
-let onlyDiff=true;
+/* ---------- recipe from a UniTouch database (def.sqlite, read by the relay) ---------- */
+const RECIPE={Id:'RECIPE',Name:'Receptura z pliku SQLite',recipe:true};
+const REC_KEY='hmiRecipe';                       // {path, id, auto}
+const recCfg=()=>{ try{ return JSON.parse(localStorage.getItem(REC_KEY))||{}; }catch(e){ return {}; } };
+const saveRec=o=>localStorage.setItem(REC_KEY,JSON.stringify(Object.assign(recCfg(),o)));
+let recDb=null, recErr='', onlyDiff=true, autoDone=false;
 const PARAMS=(()=>{                              // parameter Id -> {it, group} (first occurrence in the menu)
   const m={};
   let i=0;
@@ -315,10 +315,9 @@ const PARAMS=(()=>{                              // parameter Id -> {it, group} 
 })();
 const editable=it=>avail(it.reg)&&!RO(it);
 function recRows(){
-  const rs=RS(); if(!rs) return [];
-  const v=rs.values();
-  return Object.keys(v).filter(id=>PARAMS[id]&&editable(PARAMS[id].it)).map(id=>{
-    const {it,group,ord}=PARAMS[id]; return {id,it,group,ord,file:String(v[id])};
+  const rec=recDb&&recDb.recipes.find(r=>String(r.id)===String(recCfg().id)); if(!rec) return [];
+  return Object.keys(rec.values).filter(id=>PARAMS[id]&&editable(PARAMS[id].it)).map(id=>{
+    const {it,group,ord}=PARAMS[id]; return {id,it,group,ord,file:String(rec.values[id])};
   }).sort((a,b)=>a.ord-b.ord);
 }
 function same(it,file){
@@ -331,23 +330,40 @@ function recFileText(it,file){
   if(it.Type==='enum'){ const t=(it.Values||'').split(';')[parseInt(file,10)]; return t!=null?t:file; }
   return file+(it.Unit?' '+it.Unit:'');
 }
+async function loadRecipes(path){
+  recErr=''; recDb=null; built=null; render();
+  try{
+    const r=await fetch(P.relay+'/recipes?path='+encodeURIComponent(path||''));
+    const j=await r.json(); if(j.error) throw (j.error==='unknown path'?'pośrednik twin_relay.py jest w starej wersji - zatrzymaj go (Ctrl+C) i uruchom ponownie':j.error);
+    recDb=j; const c=recCfg();
+    if(!j.recipes.some(x=>String(x.id)===String(c.id))) saveRec({id:j.current!=null?j.current:(j.recipes[0]||{}).id});
+    saveRec({path:path||''});
+  }catch(e){ recErr=String(e&&e.message||e); if(/fetch/i.test(recErr)) recErr='brak połączenia z pośrednikiem ('+P.relay+') - uruchom twin_relay.py'; }
+  built=null; render();
+}
 function applyRecipe(rows,why){
   const o={}, bad=[];
   rows.forEach(x=>{ try{ Object.assign(o,paramWrites(x.it,x.file)); }catch(msg){ bad.push(T(x.it)+': '+msg); } });
   const n=Object.keys(o).length;
   if(n) P.write(o);
-  const rs=RS(), nm=rs&&rs.info().name;
-  if(P.log) P.log('Parametry '+(nm?'receptury „'+nm+'”':'symulatora')+(why?' ('+why+')':'')+': zapis '+n+' zmiennych'+(bad.length?', pominięte '+bad.length:''),bad.length>0);
-  if(bad.length) console.warn('Parametry - pominięte:',bad);
+  const rec=recDb.recipes.find(r=>String(r.id)===String(recCfg().id));
+  if(P.log) P.log('Receptura „'+(rec?rec.name:'?')+'”'+(why?' ('+why+')':'')+': zapis '+n+' zmiennych'+(bad.length?', pominięte '+bad.length:''),bad.length>0);
+  if(bad.length) console.warn('Receptura - pominięte:',bad);
   return bad;
 }
 function buildRecipe(){
-  const rs=RS(), inf=rs?rs.info():{};
-  const kids=[h('div',{class:'hmi-rtop'},h('span',null,'Receptura'),
-    h('span',{class:'hmi-rsrc'},inf.name?('„'+inf.name+'” · '+inf.fl+(inf.db?' · '+inf.db:'')+(inf.changed?' · zmienione w symulatorze: '+inf.changed:'')):'nie wczytano receptury (parametry symulatora)'),
-    h('button',{class:'hmi-btn',type:'button',onclick:()=>{ const c=document.getElementById('rcpCard'); if(c) c.scrollIntoView({behavior:'smooth',block:'start'}); }},'Wybór receptury ←'))];
-  if(!rs){ kids.push(h('div',{class:'hmi-rerr'},'⚠ Brak magazynu receptur symulatora (window.simRecipe).')); return kids; }
-  kids.push(h('div',{class:'note'},'Baza receptur i receptura są wybierane w lewym panelu symulatora (karta „1. Receptura”). Tu: ten sam zestaw parametrów (receptura + zmiany z kart symulatora, przypisane do FL1) w porównaniu z PLC.'));
+  const c=recCfg();
+  const $path=h('input',{class:'hmi-in',type:'text',value:c.path||'',placeholder:'pusta = def.sqlite w katalogu repozytorium, np. E:\\...\\def.sqlite'});
+  $path.addEventListener('keydown',e=>{ if(e.key==='Enter') loadRecipes($path.value.trim()); });
+  const top=h('div',{class:'hmi-rtop'},h('span',null,'Plik bazy UniTouch'),$path,h('button',{class:'hmi-btn on',type:'button',onclick:()=>loadRecipes($path.value.trim())},'Wczytaj plik'));
+  const kids=[top];
+  if(recErr) kids.push(h('div',{class:'hmi-rerr'},'⚠ '+recErr));
+  if(!recDb){ kids.push(h('div',{class:'note'},'Baza parametrów z panelu UniTouch (def.sqlite, tabela PARAMETERS: wiersz = receptura, kolumna = Id parametru z menu.xml). Plik czyta pośrednik twin_relay.py, tylko do odczytu.')); return kids; }
+  const $sel=h('select',{class:'hmi-in'},recDb.recipes.map(r=>h('option',{value:String(r.id)},r.name+(String(r.id)===String(recDb.current)?'  (aktywna na HMI)':''))));
+  $sel.value=String(c.id);
+  $sel.addEventListener('change',()=>{ saveRec({id:$sel.value}); built=null; render(); });
+  const $auto=h('input',{type:'checkbox'}); $auto.checked=!!c.auto;
+  $auto.addEventListener('change',()=>saveRec({auto:$auto.checked}));
   const $diff=h('input',{type:'checkbox'}); $diff.checked=onlyDiff;
   $diff.addEventListener('change',()=>{ onlyDiff=$diff.checked; built=null; render(); });
   const rows=recRows();
@@ -370,7 +386,7 @@ function buildRecipe(){
   });
   rowUpd.push(()=>{ const vis=rows.filter(x=>!$list.children[rows.indexOf(x)].hidden);
     const d=rows.filter(x=>same(x.it,x.file)===false).length, u=rows.filter(x=>same(x.it,x.file)==null).length;
-    $cnt.textContent=rows.length+' parametrów FL1 · różnice z PLC: '+d+(u?' · bez odczytu: '+u:'')+' · pokazane: '+vis.length; });
+    $cnt.textContent=rows.length+' parametrów FL1 w recepturze · różnice: '+d+(u?' · bez odczytu: '+u:'')+' · pokazane: '+vis.length; });
   const go=()=>{
     const sel=rows.filter(x=>checks.get(x).checked);
     if(!sel.length) return alert('Nic nie zaznaczono');
@@ -378,31 +394,27 @@ function buildRecipe(){
     const bad=applyRecipe(sel,'');
     if(bad.length) alert('Pominięte ('+bad.length+'):\n'+bad.slice(0,15).join('\n'));
   };
-  kids.push(h('div',{class:'hmi-ropts'},h('label',null,$diff,' tylko różnice z PLC'),$cnt,
-      h('button',{class:'hmi-btn on',type:'button',onclick:go},'Zapisz zaznaczone do PLC')),
+  kids.push(h('div',{class:'hmi-rtop'},h('span',null,'Receptura'),$sel,h('button',{class:'hmi-btn on',type:'button',onclick:go},'Zapisz zaznaczone do PLC')),
+    h('div',{class:'hmi-ropts'},h('label',null,$diff,' tylko różnice'),h('label',{title:'Po otwarciu symulatora, gdy most ME połączy się z PLC, wybrana receptura zapisze się sama (raz na otwarcie strony).'},$auto,' zapisz automatycznie po połączeniu z PLC'),$cnt),
     $list);
   return kids;
 }
 function recipeSubs(){
   const s=new Set(); recRows().forEach(x=>{ s.add(base(x.it.reg)); if(x.it.reg.e2) s.add(x.it.reg.e2); }); return [...s];
 }
-if(RS()) RS().onChange(()=>{ if(tab==='settings'&&(node().recipe||path.length===1)){ built=null; render(); } });
-
-/* ---------- API for the simulator: FL1 parameters by HMI Id, values in engineering units as in the recipe file ---------- */
-const watchSubs={};
-window.twinHMI={
-  has:id=>!!(PARAMS[id]&&editable(PARAMS[id].it)),
-  // write {Id: value}; returns the list of skipped parameters
-  write(map,why){ const ids=Object.keys(map), ok=ids.filter(id=>PARAMS[id]&&editable(PARAMS[id].it));
-    const skipped=ids.filter(id=>!ok.includes(id)).map(id=>id+': brak w PLC FL1');
-    return skipped.concat(applyRecipe(ok.map(id=>({id,it:PARAMS[id].it,file:String(map[id])})),why)); },
-  // value read from the PLC (enum and bit: 0/1), null when not read yet
-  eng(id){ const p=PARAMS[id]; if(!p) return null; const it=p.it, v=rawOf(it); if(v==null) return null;
-    if(typeof v==='boolean') return v?1:0; const d=delta(it); return d<1?v*d:v; },
-  // keep these parameters subscribed (owner: any key)
-  watch(owner,ids){ const s=new Set(); ids.forEach(id=>{ const p=PARAMS[id]; if(p&&avail(p.it.reg)){ s.add(base(p.it.reg)); if(p.it.reg.e2) s.add(p.it.reg.e2); } });
-    watchSubs[owner]=[...s]; P.setSubs('hmiWatch',[].concat(...Object.values(watchSubs))); },
-};
+// automatic load at start: once per page load, when the bridge is live
+(function autoRecipe(){
+  const c=recCfg(); if(!c.auto) return;
+  let loading=false;
+  P.onUpdate(()=>{
+    if(autoDone||loading||!P.live()) return;
+    loading=true;
+    (recDb?Promise.resolve():loadRecipes(c.path||'')).then(()=>{
+      loading=false; if(autoDone||!recDb) return;
+      autoDone=true; applyRecipe(recRows(),'automatycznie po połączeniu');
+    });
+  });
+})();
 
 function buildSettings(){
   rowUpd=[]; const n=node();
@@ -415,8 +427,8 @@ function buildSettings(){
   const crumbs=path.map((p,i)=>h('button',{class:'hmi-crumb',type:'button',onclick:()=>{ path=path.slice(0,i+1); built=null; render(); }},i?T(p):'Menu'));
   let body;
   if(isList(n)) body=h('div',{class:'hmi-plist'},(n.items||[]).map(paramRow));
-  else body=h('div',{class:'hmi-mgrid'},(path.length===1?[h('button',{class:'hmi-mtile rec',type:'button',onclick:()=>{ path.push(RECIPE); built=null; render(); }},
-      h('b',null,'⤓ '+RECIPE.Name),h('small',null,(RS()&&RS().info().name)?'„'+RS().info().name+'” · '+RS().info().fl:'wybór w lewym panelu symulatora'))]:[]).concat(
+  else body=h('div',{class:'hmi-mgrid'},(path.length===1?[h('button',{class:'hmi-mtile rec',type:'button',onclick:()=>{ path.push(RECIPE); built=null; render(); if(!recDb&&!recErr) loadRecipes(recCfg().path||''); }},
+      h('b',null,'⤓ '+RECIPE.Name),h('small',null,recDb?recDb.recipes.length+' receptur · '+recDb.path.split(/[\\/]/).pop():'def.sqlite z panelu UniTouch'))]:[]).concat(
     (n.kids||[]).map(k=>h('button',{class:'hmi-mtile',type:'button',onclick:()=>{ path.push(k); built=null; render(); }},
       h('b',null,T(k)),h('small',null,isList(k)?((k.items||[]).length+' pozycji'):((k.kids||[]).length+' grup'))))));
   $screen.replaceChildren(h('div',{class:'hmi-crumbs'},crumbs),body);
