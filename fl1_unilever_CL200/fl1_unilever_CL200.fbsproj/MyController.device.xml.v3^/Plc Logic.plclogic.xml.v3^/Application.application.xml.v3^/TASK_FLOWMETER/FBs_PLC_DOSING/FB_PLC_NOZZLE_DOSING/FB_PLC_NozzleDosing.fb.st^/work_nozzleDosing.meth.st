@@ -35,8 +35,8 @@ END_IF
 // The offset is kept apart from correctionValves, so the automatic correction neither learns nor clears it.
 // After an abort (STOP) only the offset is zeroed - no setPosition, the Burkert may have been closed by errorHandling.
 IF (distep_FB_NozzleDosing = E_NozzleDosingStep.DOSING) AND (param.posValveOffset <> 0) AND (param.posValveHighFlow > param.posValveLowFlow) AND
-	(DWORD_TO_REAL(HSCSimFlow.CurrentValue) >= rPresetDose * param.posValveLowFlow) AND
-	(DWORD_TO_REAL(HSCSimFlow.CurrentValue) <= rPresetDose * param.posValveHighFlow) THEN
+	(DWORD_TO_REAL(dwFlowCnt) >= rPresetDose * param.posValveLowFlow) AND
+	(DWORD_TO_REAL(dwFlowCnt) <= rPresetDose * param.posValveHighFlow) THEN
 	rPosValveOffsetTarget:= param.posValveOffset;
 ELSE
 	rPosValveOffsetTarget:= 0;
