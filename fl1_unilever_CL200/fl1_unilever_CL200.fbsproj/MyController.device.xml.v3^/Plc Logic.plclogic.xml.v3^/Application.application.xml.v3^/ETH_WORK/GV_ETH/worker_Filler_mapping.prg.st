@@ -20,7 +20,6 @@ PROGRAM worker_Filler_mapping
 VAR
 END_VAR
 __IMPLEMENTATION__
-ETH_OtherFL_ClnVentActive := ETH_FL2ToFL1_ClnVentActive;
 ETH_PDPToFl_estopStatus:=ETH_PDPToFl1.estopStatus;
 ETH_PDPToFl_guardStatus:=ETH_PDPToFl1.guardStatus;
 ETH_PDPToFl_SafetyOff:=ETH_PDPToFl1_SafetyOff;

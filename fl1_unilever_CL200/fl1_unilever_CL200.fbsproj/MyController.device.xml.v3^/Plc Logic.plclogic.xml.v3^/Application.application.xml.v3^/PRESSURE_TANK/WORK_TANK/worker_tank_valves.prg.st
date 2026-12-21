@@ -54,10 +54,6 @@ VAR
 	R_TRIG_S_CleaningValveO			: R_TRIG;
 	R_TRIG_S_CleaningValveC			: R_TRIG;
 	
-	R_TRIG_X_RinseValveO			: R_TRIG;
-	R_TRIG_X_RinseValveC			: R_TRIG;
-	R_TRIG_X_RinseValveStart		: R_TRIG;
-	F_TRIG_X_RinseValveStart		: F_TRIG;
 	
 	R_TRIG_Y_RinseValveO			: R_TRIG;
 	R_TRIG_Y_RinseValveC			: R_TRIG;
@@ -393,29 +389,6 @@ machine.vK_cleaningValve(
 	
 machine.io.out.K_cleaningValve:= machine.vK_cleaningValve.state.out;
 
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
-machine.vX_RinsingCollectorValve.param.initActive			:= FALSE;
-machine.vX_RinsingCollectorValve.param.ctrl					:= FALSE;
-machine.vX_RinsingCollectorValve.param.maxTimeIn			:= 4.0;
-machine.vX_RinsingCollectorValve.param.maxTimeOut			:= 4.0;
-machine.vX_RinsingCollectorValve.param.timStart				:= 0.0;
-machine.vX_RinsingCollectorValve.param.timStop				:= 0.0;
-
-machine.vX_RinsingCollectorValve.param.speed				:= 0.0;
-machine.vX_RinsingCollectorValve.sens.disable				:= FALSE;
-machine.vX_RinsingCollectorValve.sens.in					:= FALSE;
-
-machine.vX_RinsingCollectorValve(
-	sens:= machine.vX_RinsingCollectorValve.sens, 
-	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean OR xMB_AutoVentingProcedure, 
-	inEndSensor:= TRUE, 
-	outEndSensor:= TRUE, 
-	param:= machine.vX_RinsingCollectorValve.param, 
-	state=> );
-	
-machine.io.out.X_RinsingValve:= machine.vX_RinsingCollectorValve.state.out;
-ETH_FL1ToFL2_OpenValveX:=machine.vX_RinsingCollectorValve.state.out;
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 machine.vY_RinsingCollectorValve.param.initActive			:= FALSE;

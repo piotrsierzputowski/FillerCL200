@@ -33,7 +33,6 @@ __V3_CONTENT__
 	ETH_FL1ToFL2_NozzleH_WaitPos	: BOOL;
 	ETH_FL1ToFL2_NozzleH_FillingPos	: BOOL;
 	ETH_FL1ToFL2_CenterPseSafetyPos	: BOOL;
-	ETH_FL1ToFL2_OpenValveX			: BOOL;
 	ETH_FL1ToFL2_xIn_MainValveAirPressureSensor		: BOOL;
 	ETH_FL1ToFL2_xIn_TankFL1AirPressure				: BOOL;
 	ETH_FL1ToFL2_xIn_TankFL2AirPressure				: BOOL;
@@ -42,7 +41,6 @@ __V3_CONTENT__
 	
 	ETH_FL1ToFL2_Cmd				: ETH_PACKML_CMD;
 	
-	ETH_FL1ToFL2_ClnVentActive		: BOOL;
 END_VAR</Single>
       <Single Name="LineInfoPersistence" Type="string">6d6b1335-2838-4677-adfa-c1ae22302b39_Decl_LineIds</Single>
     </Single>

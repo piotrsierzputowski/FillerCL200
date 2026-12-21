@@ -47,8 +47,6 @@ xTank_MBErr_SafetyValveCleaning_O			: BOOL;
 xTank_MBErr_SafetyValveCleaning_C			: BOOL;
 xTank_MBErr_RinsewaterPressureControlBuffertank_O	: BOOL;
 xTank_MBErr_RinsewaterPressureControlBuffertank_C	: BOOL;
-xTank_MBErr_RinseValveX_O					: BOOL;
-xTank_MBErr_RinseValveX_C					: BOOL;
 xTank_MBErr_RinseValveY_O					: BOOL;
 xTank_MBErr_RinseValveY_C					: BOOL;
 

@@ -137,7 +137,6 @@ STRUCT
 	vJ_CleaningManifoldValve	: FB_ACTUATOR;
 	vK_cleaningValve			: FB_ACTUATOR;
 	
-	vX_RinsingCollectorValve	: FB_ACTUATOR;
 	vY_RinsingCollectorValve	: FB_ACTUATOR;
 	vZ_RinsingCollectorValve	: FB_ACTUATOR;
 

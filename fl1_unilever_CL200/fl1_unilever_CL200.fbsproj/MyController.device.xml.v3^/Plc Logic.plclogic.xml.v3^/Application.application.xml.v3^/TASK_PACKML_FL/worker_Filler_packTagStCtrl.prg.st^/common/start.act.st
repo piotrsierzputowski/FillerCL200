@@ -38,16 +38,16 @@ IF xStartHMI THEN
 	xStartHMI := FALSE;
 	IF machine.packML_u2.state.workState.idle THEN
 		IF machine.packML_u2.state.workMode.cleaning THEN
-			IF (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_AutoVentingStart) AND (NOT ETH_FL2ToFL1_ClnVentActive) THEN
+			IF (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_AutoVentingStart) THEN
 			xMB_AutoCleaning:= TRUE;
 			END_IF 
 		ELSIF machine.packML_u2.state.workMode.venting THEN
-			IF (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_AutoCleaning) AND (NOT ETH_FL2ToFL1_ClnVentActive) THEN
+			IF (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_AutoCleaning) THEN
 			xMB_AutoVentingStart:= TRUE;
 		END_IF
 	END_IF
 		IF machine.packML_u2.state.workMode.cleaning OR machine.packML_u2.state.workMode.venting THEN
-			IF (xMB_AutoCleaning OR xMB_AutoVentingStart) AND (NOT xMB_EmptyingTankAutoClean) AND (NOT ETH_FL2ToFL1_ClnVentActive) THEN
+			IF (xMB_AutoCleaning OR xMB_AutoVentingStart) AND (NOT xMB_EmptyingTankAutoClean) THEN
 				machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Start);
 			END_IF
 		END_IF

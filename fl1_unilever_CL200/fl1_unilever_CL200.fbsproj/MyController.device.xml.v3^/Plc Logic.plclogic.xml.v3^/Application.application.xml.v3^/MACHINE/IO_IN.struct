@@ -92,7 +92,6 @@ STRUCT
 	H_SprayballValveOpen						: BOOL;
 	I_SprayballValveOpen						: BOOL;
 	T_CIP_ValveOpen								: BOOL;
-	X_Rinse_ValveOpen							: BOOL;
 	Y_Rinse_ValveOpen							: BOOL;
 	Z_Rinse_ValveOpen							: BOOL;
 	N_ManifoldValveOpen							: BOOL;
@@ -109,7 +108,6 @@ STRUCT
 	H_SprayballValveClose						: BOOL;
 	I_SprayballValveClose						: BOOL;
 	T_CIP_ValveClose							: BOOL;
-	X_Rinse_ValveClose							: BOOL;
 	Y_Rinse_ValveClose							: BOOL;
 	Z_Rinse_ValveClose							: BOOL;
 	N_ManifoldValveClose						: BOOL;

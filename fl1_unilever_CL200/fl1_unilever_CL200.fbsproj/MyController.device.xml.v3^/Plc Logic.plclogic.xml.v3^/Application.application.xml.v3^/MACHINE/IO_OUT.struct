@@ -56,7 +56,6 @@ STRUCT
 	S_Manifold_25_32_DrainValve					: BOOL;
 	J2_CollectorDrainValve						: BOOL;
 	J_CleaningManifoldValve						: BOOL;
-	X_RinsingValve								: BOOL;
 	Y_RinsingValve								: BOOL;
 	Z_RinsingValve								: BOOL;
 

@@ -483,7 +483,7 @@ xMBStop_AutoVenting	:= wMBStop_Manual.2;
 (* ###################################### *)
 (* Venting *)
 IF xMBRun_AutoVenting THEN
-	IF (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_AutoCleaning) AND (NOT ETH_FL2ToFL1_ClnVentActive) THEN
+	IF (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_AutoCleaning) THEN
 		xMB_AutoVentingStart:= TRUE;
 	END_IF
 	xMBRun_AutoVenting:= FALSE;

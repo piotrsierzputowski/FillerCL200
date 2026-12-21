@@ -139,3 +139,12 @@ Funkcja oil flush jest usunięta z PLC: `FB_OIL_FLUSH`, `worker_tank_oilFlush`, 
 - 41012 bit 6 (`wMBErr9`, alarm timeout oil flush): zawsze 0.
 - %MW123 (40124, `wMB_OilFlush_Volume`), %MW129 (40130, `wMB_HoldOilFlushTime`), %MW3159 (43160, `wMB_OilFlushingSetPointPressureMeasureBuffertank`): zmienne usunięte, rejestry wolne.
 - %MW19016 (`FL_OilFlush_HoldTimer`, wizualizacja zbiornika): zmienna usunięta, rejestr wolny.
+
+## FIL-56: dreny osobne, bez blokad między fillerami, bez zaworu X (21.12.2026, FL1 = FL2)
+
+Zawór X (kolektor płukania) jest usunięty z PLC. Na HMI trzeba usunąć przycisk i wskazanie zaworu X oraz alarmy X. Rejestry, które przestały działać:
+- 403070 bit 12 (`wMBRun_BufferValves.12`) i 403071 bit 12 (`wMBStop_BufferValves.12`): otwórz / zamknij zawór X, bez reakcji.
+- 403033 bit 12 (`wMB_TankStateRinseValves`, zawór X otwarty): zawsze 0.
+- 403004 bity 4 i 5 (`g_W_Tank_MBErr1`, alarmy otwarcia / zamknięcia zaworu X): zawsze 0. Kasowanie bitów 4 i 5 z HMI nadal działa.
+
+Start produkcji, opróżniania i odpowietrzania nie jest już blokowany, gdy drugi filler myje albo odpowietrza (`ClnVentActive` usunięte). HMI nie musi o tym informować.

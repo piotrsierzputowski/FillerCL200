@@ -33,7 +33,6 @@ VAR_IN_OUT
 	collectorDrainValve2			: FB_ACTUATOR;
 	vF_TankDrainValve			: FB_ACTUATOR;
 	sealingCleanValve			: FB_ACTUATOR;
-	waterRinsingValveX			: FB_ACTUATOR;
 	waterRinsingValveY			: FB_ACTUATOR;
 	waterRinsingValveZ			: FB_ACTUATOR;
 	manifoldvalveO				: FB_ACTUATOR;
@@ -689,13 +688,11 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.RINSE_START:
-waterRinsingValveX.fastStart();
 waterRinsingValveY.fastStart();
 waterRinsingValveZ.fastStart();
 
 TON_RinseOn(IN:=CIP_input.CIP_Purge_ready,PT:=timFinalRinse);
 IF TON_RinseOn.Q THEN
-	waterRinsingValveX.fastStop();
 	waterRinsingValveY.fastStop();
 	waterRinsingValveZ.fastStop();
 	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
@@ -710,7 +707,7 @@ END_IF
 (* ################################################# *)
 E_VentingStep.RINSE_WAIT_VALVES:
 TON_RinseOn(IN:=TRUE,PT:=T#3S);
-IF TON_RinseOn.Q AND waterRinsingValveX.state.inOK AND waterRinsingValveY.state.inOK AND waterRinsingValveZ.state.inOK THEN
+IF TON_RinseOn.Q AND waterRinsingValveY.state.inOK AND waterRinsingValveZ.state.inOK THEN
 	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_RinseOn(IN:=FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.WAIT_DRAIN_VALVE;
@@ -762,7 +759,6 @@ END_IF
 E_VentingStep.CLOSE_VALVES:
 collectorDrainValve1.fastStop ();
 collectorDrainValve2.fastStop ();
-waterRinsingValveX.fastStop();
 waterRinsingValveY.fastStop();
 waterRinsingValveZ.fastStop();
 CIP_output.CIP_purge_request:=FALSE;
@@ -778,7 +774,6 @@ TON_NozzleOpen(IN:= FALSE);
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
 vN_ManifoldValve.fastStop();
-waterRinsingValveX.fastStop();
 waterRinsingValveY.fastStop();
 waterRinsingValveZ.fastStop();
 manifoldvalveO.fastStop();
@@ -806,7 +801,6 @@ E_VentingStep.END_STOP_VALVES:
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
 vN_ManifoldValve.fastStop();
-waterRinsingValveX.fastStop();
 waterRinsingValveY.fastStop();
 waterRinsingValveZ.fastStop();
 manifoldvalveO.fastStop();
@@ -843,7 +837,6 @@ tankPressure.drive.stop ();
 vN_ManifoldValve.fastStop();
 collectorDrainValve1.fastStop ();
 collectorDrainValve2.fastStop ();
-waterRinsingValveX.fastStop();
 waterRinsingValveY.fastStop();
 waterRinsingValveZ.fastStop();
 manifoldvalveO.fastStop();
@@ -872,7 +865,6 @@ TON_NozzleOpen(IN:= FALSE);
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
 vN_ManifoldValve.fastStop();
-waterRinsingValveX.fastStop();
 waterRinsingValveY.fastStop();
 waterRinsingValveZ.fastStop();
 manifoldvalveO.fastStop();
@@ -899,7 +891,6 @@ E_VentingStep.ERROR_END_STOP_VALVES:
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
 vN_ManifoldValve.fastStop();
-waterRinsingValveX.fastStop();
 waterRinsingValveY.fastStop();
 waterRinsingValveZ.fastStop();
 manifoldvalveO.fastStop();
@@ -936,7 +927,6 @@ tankPressure.drive.stop ();
 vN_ManifoldValve.fastStop();
 collectorDrainValve1.fastStop ();
 collectorDrainValve2.fastStop ();
-waterRinsingValveX.fastStop();
 waterRinsingValveY.fastStop();
 waterRinsingValveZ.fastStop();
 manifoldvalveO.fastStop();

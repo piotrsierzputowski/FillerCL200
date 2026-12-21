@@ -147,7 +147,6 @@ wMB_TankStateRinseValves 		AT 		%MW3032:WORD;	// 403033: rinse valves X / Y / Z,
 
 xMB_CLEAN_AUTO_TANK_ONLY						: BOOL;
 xMB_CIPValve_T									: BOOL;
-xMB_RinseValve_X								: BOOL;
 xMB_RinseValve_Y								: BOOL;
 xMB_RinseValve_Z								: BOOL;
 (* ######################################################################################### *)

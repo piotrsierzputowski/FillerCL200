@@ -245,7 +245,7 @@ Refr_033(
 	B09:= FALSE, 
 	B10:= FALSE, 
 	B11:= FALSE, 
-	B12:= xMB_RinseValve_X,//xMB_CLEAN_AUTO_TANK_ONLY, 
+	B12:= FALSE,//xMB_CLEAN_AUTO_TANK_ONLY, 
 	B13:= xMB_RinseValve_Y, 
 	B14:= xMB_RinseValve_Z, 
 	B15:= xMB_CIPValve_T, 
