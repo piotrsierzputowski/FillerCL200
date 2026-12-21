@@ -36,7 +36,7 @@ VAR
 	rCipStageElapsed	: REAL;			// [%] elapsed part of the current CIP stage
 
 	TON_DrainAfterCipEnd	: TON;		// drain after CIP_End, time from HMI (wMB_AutoClean_DrainTime)
-	TON_CollectorRelease	: TON;		// alarm: J1, J2 open 10 s before the sealing is released
+	TON_CollectorRelease	: TON;		// alarm: J open 10 s before the sealing is released
 	timDrainAfterCipEnd		: TIME;
 END_VAR
 __IMPLEMENTATION__
@@ -516,7 +516,7 @@ xMB_RefillingTank			:= FALSE;
 machine.vA_MainInletValve.faststop();
 machine.vD_inletDrainValve.faststop();
 machine.vF_TankDrainValve.faststop();
-// J1, J2 stay open: collector pressure release in STOP_WAIT_PRESSURE before the sealing is released
+// J stays open: collector pressure release in STOP_WAIT_PRESSURE before the sealing is released
 machine.vN_ManifoldValve.fastStop();
 machine.vK_cleaningValve.faststop();
 machine.vT_CIPValve.fastStop();
@@ -558,7 +558,7 @@ machine.vP_ManifoldValve.fastStart();
 machine.vR_ManifoldValve.fastStart();
 machine.vS_ManifoldValve.fastStart();
 
-// collector pressure release: J1, J2 open 10 s and until the cleaning FBs finished their own release; no emergency: at once
+// collector pressure release: J open 10 s and until the cleaning FBs finished their own release; no emergency: at once
 TON_WaitForPressureOff (IN:= TRUE, PT:= T#10S, Q=> , ET=> );
 IF (TON_WaitForPressureOff.Q AND (NOT machine.nozzlesCleaning.state.collectorRelease) AND (NOT machine.tankEmptying.state.collectorRelease))
 	OR (NOT machine.state.emergencyDelayed) THEN
@@ -694,7 +694,7 @@ END_IF
 
 (* ################################################# *)
 E_AutoCleaningStep.ERROR_COLLECTOR_RELEASE:
-// nozzles closed, J1, J2 open 10 s and until the cleaning FBs finished their own release, then sealing and J off
+// nozzles closed, J open 10 s and until the cleaning FBs finished their own release, then sealing and J off
 FOR inx:= 1 TO 32 DO
 	fillerMachine.nozzles[inx].open:= FALSE;
 	fillerMachine.nozzles[inx].close:= TRUE;	

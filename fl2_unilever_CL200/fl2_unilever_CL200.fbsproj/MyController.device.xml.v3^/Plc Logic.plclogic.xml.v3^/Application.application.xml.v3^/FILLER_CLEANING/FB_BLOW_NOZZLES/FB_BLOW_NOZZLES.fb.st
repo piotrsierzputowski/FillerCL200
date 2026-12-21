@@ -60,7 +60,7 @@ VAR
 	timTankBlowOpen			: TIME;
 	timTankBlowClose		: TIME;
 	timManifoldBlow			: TIME;
-	timInletBlow			: TIME := T#30S;	// blowing through H, I, T, D before the tank blowing by F
+	timInletBlow			: TIME := T#30S;	// blowing through T, D before the tank blowing by F
 
 	idx						: INT;
 	iActBlowCycle			: INT;

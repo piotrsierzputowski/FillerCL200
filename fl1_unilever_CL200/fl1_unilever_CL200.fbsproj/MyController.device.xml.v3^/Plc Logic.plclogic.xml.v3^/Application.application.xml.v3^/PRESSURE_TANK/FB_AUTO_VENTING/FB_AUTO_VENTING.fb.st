@@ -15,7 +15,7 @@ __DECLARATION__
 FUNCTION_BLOCK FB_AUTO_VENTING
 (*
 	Purpose     : Auto venting by dose: tank level and pressure, purge request to the CIP station, short opening of manifold ends O, P, R, S,
-	              all nozzles dose ventingDose into the nozzle cleaning collector (drain J1, J2), test cycles with Burkert correction, final rinse X, Y, Z.
+	              all nozzles dose ventingDose into the nozzle cleaning collector (drain J), test cycles with Burkert correction, final rinse Y, Z.
 	Called from : worker_autoVenting
 *)
 VAR_INPUT
