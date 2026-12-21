@@ -23,7 +23,7 @@ const VALUES=[
   ['MOTIONS_DOSING.distep_WorkDosing','Krok dozowania'],
   ['rActPosNozzle','Oś belki N1 – pozycja'],
   ['twin_aAx[1].etState','Oś belki N1 – stan (model twin)'],
-  ['twin_rTankLevel','Zbiornik – poziom symulowany [%] (napływ przy otwartym A)'],
+  ['twin_rTankLevel','Zbiornik – poziom symulowany [%] (napływ przy otwartym A; spadek przy otwartym F lub N i O/P/R/S lub dyszach)'],
   ['rVolumeMeasureBuffertank_L','Zbiornik – poziom w PLC [%]'],
   ['machine.tankPressure.state.xStart','Zbiornik – regulacja ciśnienia aktywna'],
   ['machine.tankPressure.state.rPressureValue','Zbiornik – ciśnienie w PLC [bar] (symulowane = zadane)'],

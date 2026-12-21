@@ -62,7 +62,8 @@ VAR_GLOBAL
 	// ---- simulated buffer tank level (worker_twinInputs, analog input VolumeMeasureBuffertank)
 	twin_rTankLevel		: REAL:= 20;	// level [%] (0..100), may be set from the twin
 	twin_rTankInflow	: REAL:= 2.0;	// inflow [%/s] while main inlet valve A is open (feedback)
-	twin_rTankOutflow	: REAL:= 0.3;	// product consumption [%/s] while manifold valve N is open (feedback)
+	twin_rTankOutflow	: REAL:= 0.3;	// outflow [%/s] while F or N AND a manifold drain O, P, R or S are open (FIL-67)
+	twin_rTankCapacity	: REAL:= 100.0;	// product [kg] at 100 % level: consumption of open nozzles (twin_rFlowRate) in % (FIL-67)
 	// ---- simulated Multicarrier (worker_twinMC)
 	twin_xSimMC			: BOOL;			// TRUE: MC inputs (watchdog, station Start[0..2]) from the model instead of EtherNet/IP
 	twin_tMcTransport	: TIME:= T#2S;	// batch transport time between the cycles

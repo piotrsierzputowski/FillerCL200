@@ -52,6 +52,10 @@ VAR
 	tLast		: TIME;
 	xFirst		: BOOL:= TRUE;
 	rDt			: REAL;
+	k			: INT;
+	iNozOpen	: INT;		// FIL-67: open nozzle valves
+	xOutlet		: BOOL;		// FIL-67: tank outlet open (F or N)
+	xManifold	: BOOL;		// FIL-67: manifold drain open (O, P, R or S)
 END_VAR
 __IMPLEMENTATION__
 // simulated servo axes: the M262 simulator cannot bring Sercos up (DAL axes in ErrorStop), so SR_Main skips its
@@ -98,7 +102,10 @@ twin_dwCmd:= dwCmd;
 twin_dwFbActive:= dwActive;
 twin_dwFbIdle:= dwIdle;
 
-// buffer tank level: inflow through main inlet valve A, consumption through manifold valve N
+// buffer tank level (FIL-67): inflow through main inlet valve A; the level falls only while the tank outlet is open
+// (F command - F has no simulated feedback - or N feedback) AND something takes the product: open manifold drain
+// O, P, R or S (fixed rate twin_rTankOutflow) and/or open nozzles (twin_rFlowRate pulses/s of 0.1 g per nozzle,
+// the flow model of FB_PLC_NozzleDosing, so one dosing cycle takes dose x 32 nozzles)
 tNow:= TIME();
 IF xFirst THEN
 	tLast:= tNow;
@@ -112,8 +119,21 @@ END_IF
 IF aAct[0].xActive THEN
 	twin_rTankLevel:= twin_rTankLevel + twin_rTankInflow * rDt;
 END_IF
-IF aAct[5].xActive THEN
-	twin_rTankLevel:= twin_rTankLevel - twin_rTankOutflow * rDt;
+iNozOpen:= 0;
+FOR k:= 1 TO 32 DO
+	IF machine.io.out.Nozzle[k] THEN
+		iNozOpen:= iNozOpen + 1;
+	END_IF
+END_FOR
+xOutlet:= machine.io.out.F_TankDrainValve OR aAct[5].xActive;
+xManifold:= aAct[6].xActive OR aAct[7].xActive OR aAct[8].xActive OR aAct[9].xActive;
+IF xOutlet THEN
+	IF xManifold THEN
+		twin_rTankLevel:= twin_rTankLevel - twin_rTankOutflow * rDt;
+	END_IF
+	IF iNozOpen > 0 AND twin_rTankCapacity > 0.0 THEN	// pulses * 0.1 g -> kg -> % of the tank capacity
+		twin_rTankLevel:= twin_rTankLevel - INT_TO_REAL(iNozOpen) * twin_rFlowRate * rDt * 0.0001 / twin_rTankCapacity * 100.0;
+	END_IF
 END_IF
 twin_rTankLevel:= LIMIT(0.0, twin_rTankLevel, 100.0);
 
