@@ -127,7 +127,8 @@ FOR inx:= 1 TO MAX_NR_NOZZLES DO
 
 	machine.vBurkPos[inx].param.maxTime:= 10.0;
 	IF machine.safetyStatus.fillerRDY THEN
-		machine.vBurkPos[inx].param.workPosition:= (aiSetpoint[inx] + wMB_BurkertAllSetPoint + machine.correctionValves[inx]) / 10.0;
+		machine.vBurkPos[inx].param.workPosition:= (aiSetpoint[inx] + wMB_BurkertAllSetPoint + machine.correctionValves[inx]
+			+ fillerMachine.nozzleDosing[inx].state.rPosValveOffset) / 10.0;	// FIL-60: offset during dosing
 	ELSE
 		machine.vBurkPos[inx].param.workPosition:= 0;
 	END_IF

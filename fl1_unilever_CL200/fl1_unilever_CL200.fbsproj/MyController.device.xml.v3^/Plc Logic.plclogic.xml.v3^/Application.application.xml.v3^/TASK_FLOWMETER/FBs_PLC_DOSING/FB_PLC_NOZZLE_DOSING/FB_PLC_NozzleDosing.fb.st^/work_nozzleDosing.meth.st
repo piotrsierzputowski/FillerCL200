@@ -28,6 +28,26 @@ IF TON_CntReset.Q THEN
 	state.cntReset:= FALSE;	
 END_IF
 
+(* ################################################################################################################# *)
+// FIL-60 (from CL100): Burkert position change during dosing. While the counter is between posValveLowFlow and
+// posValveHighFlow of the preset dose, the Burkert is opened more by posValveOffset (worker_positioner_valves adds
+// state.rPosValveOffset to workPosition). Outside the band and after the valve closed the offset is 0 again.
+// The offset is kept apart from correctionValves, so the automatic correction neither learns nor clears it.
+// After an abort (STOP) only the offset is zeroed - no setPosition, the Burkert may have been closed by errorHandling.
+IF (distep_FB_NozzleDosing = E_NozzleDosingStep.DOSING) AND (param.posValveOffset <> 0) AND (param.posValveHighFlow > param.posValveLowFlow) AND
+	(DWORD_TO_REAL(HSCSimFlow.CurrentValue) >= rPresetDose * param.posValveLowFlow) AND
+	(DWORD_TO_REAL(HSCSimFlow.CurrentValue) <= rPresetDose * param.posValveHighFlow) THEN
+	rPosValveOffsetTarget:= param.posValveOffset;
+ELSE
+	rPosValveOffsetTarget:= 0;
+END_IF
+IF rPosValveOffsetTarget <> state.rPosValveOffset THEN
+	state.rPosValveOffset:= rPosValveOffsetTarget;
+	IF (distep_FB_NozzleDosing = E_NozzleDosingStep.DOSING) OR (distep_FB_NozzleDosing = E_NozzleDosingStep.CLOSE_VALVE) THEN
+		pos_valve.setPosition();
+	END_IF
+END_IF
+
 
 (* ################################################################################################################# *)
 (* ################################################################################################################# *)

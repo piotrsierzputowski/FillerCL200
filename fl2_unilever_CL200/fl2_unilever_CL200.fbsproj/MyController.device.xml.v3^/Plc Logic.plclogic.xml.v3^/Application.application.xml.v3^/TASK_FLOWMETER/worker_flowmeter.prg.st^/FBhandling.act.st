@@ -89,6 +89,10 @@ FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.nozzleDosing[idxNozzle].param.maxTimeCycle			:= WORD_TO_REAL (wMB_Plc_DosMaxTimeCycle) / 100;
 	fillerMachine.nozzleDosing[idxNozzle].param.leakDetectionLevel		:= 15000;
 	fillerMachine.nozzleDosing[idxNozzle].param.leakDetectionFlow		:= 1500;
+	// FIL-60: Burkert position change during dosing (HMI: band in 0.1 % of the dose, offset in 0.1 % of the stroke)
+	fillerMachine.nozzleDosing[idxNozzle].param.posValveLowFlow			:= WORD_TO_REAL(wMB_TotalDosePercentageLowFlow) / 1000;
+	fillerMachine.nozzleDosing[idxNozzle].param.posValveHighFlow		:= WORD_TO_REAL(wMB_TotalDosePercentageHighFlow) / 1000;
+	fillerMachine.nozzleDosing[idxNozzle].param.posValveOffset			:= WORD_TO_REAL(wMB_BurkertHighFlowOffset);
 
 	fillerMachine.nozzleDosing[idxNozzle].drive(
 	enable:= machine.state.emergencyDelayed, 
@@ -104,6 +108,7 @@ FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	param:= fillerMachine.nozzleDosing[idxNozzle].param, 
 	HSCSimFlow:= fillerMachine.HSCSimFlow[idxNozzle], 
 	nozzleValve:= machine.io.out.Nozzle[idxNozzle], 
+	pos_valve:= machine.vBurkPos[idxNozzle],
 	state=> fillerMachine.nozzleDosing[idxNozzle].state);
 
 END_FOR

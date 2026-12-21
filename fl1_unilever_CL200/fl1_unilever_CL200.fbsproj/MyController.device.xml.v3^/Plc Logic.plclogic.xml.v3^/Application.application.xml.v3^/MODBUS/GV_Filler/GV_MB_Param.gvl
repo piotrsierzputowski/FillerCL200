@@ -433,7 +433,10 @@ wMB_ServoPush_Acc				AT %MW418 : WORD;
 wMB_ServoPush_Dcc				AT %MW419 : WORD;
 wMB_ServoPush_PosWait				AT %MW420 : WORD;
 wMB_ServoPush_PosFilling			AT %MW421 : WORD;			
-wMB_ServoPush_DelayFwd			AT %MW422 : WORD;
+// FIL-60 (from CL100, same addresses): Burkert position change during dosing; %MW422 was wMB_ServoPush_DelayFwd (unused)
+wMB_TotalDosePercentageLowFlow		AT %MW422 : WORD;	// 400423: start of the high-flow band, 0.1 % of the dose
+wMB_TotalDosePercentageHighFlow		AT %MW423 : WORD;	// 400424: end of the high-flow band, 0.1 % of the dose
+wMB_BurkertHighFlowOffset			AT %MW424 : WORD;	// 400425: Burkert opening offset in the band, 0.1 % (0 = off)
 
 
 (* ###################################################################### *)

@@ -37,6 +37,11 @@ STRUCT
 	leakDetectionLevel			: REAL;
 	leakDetectionFlow			: REAL;
 	
+	// FIL-60 (from CL100): Burkert position change during dosing
+	posValveLowFlow				: REAL;	// start of the high-flow band, fraction of the preset dose (0.2 = 20 %)
+	posValveHighFlow			: REAL;	// end of the high-flow band, fraction of the preset dose
+	posValveOffset				: REAL;	// Burkert opened more by this inside the band (1000 = 100 %), 0 = off
+	
 	
 	
 END_STRUCT
