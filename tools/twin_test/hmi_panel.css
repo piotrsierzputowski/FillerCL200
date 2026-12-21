@@ -103,3 +103,4 @@
 #hmiCard .hmi-rdy{display:flex;align-items:center;gap:4px;font-size:11.5px;color:#ccd;margin-right:8px;cursor:pointer}
 #hmiCard .hmi-pop.min{inset:auto 8px 8px auto;background:transparent}
 #hmiCard .hmi-popchip{background:#0a84c6;color:#fff;border:0;border-radius:6px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 2px 8px #0005}
+#hmiCard .hmi-rsrc{font-weight:600;color:#556;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

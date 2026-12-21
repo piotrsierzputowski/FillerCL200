@@ -39,14 +39,18 @@ W ME wybierz **Tools → Scripting → Execute Script File…** i wskaż `tools\
 Otwórz `docs\symulacja_produkcji\symulacja_produkcji.html`, np. dwuklikiem. Plik działa także z `file://`, ale musi mieć obok siebie folder `models\`.
 
 1. Wybierz **Model CL200**.
-2. W panelu **PLC na żywo** status powinien zmienić się na połączony. Następnie:
+2. Status połączenia widać w górnym pasku i w panelu **PLC na żywo**: czerwony – rozłączony (brak `twin_relay.py`), pomarańczowy – pośrednik OK, brak danych z ME (most nie działa albo aplikacja niezalogowana), zielony – połączony. Klik w znacznik w górnym pasku przewija do panelu. Sekcje panelu PLC zwijają się (stan jest zapamiętywany). Następnie:
    - **Safety: wszystko OK** – wpisuje stany bezpieczeństwa z PDP.
    - **Wejścia z modelu** – potwierdzenia zaworów, centrownika i rynienki, poziom i ciśnienie w zbiorniku.
    - **Osie symulowane** – N1, P1 i rotatory liczone w PLC, bo symulator nie podnosi Sercos.
    - **Maskuj komunikację** – ukrywa alarmy braku PSE, PDP, FL2, MC i CPX.
    - **Model MC + interfejs MC** – symulowany Multicarrier: Start/Done, numery nośników, `xSafeToMoveCarriers`.
 3. W panelu **HMI** zostaw zaznaczone **HMI ready**. Panel co 2 s zapisuje gotowość HMI, tak jak prawdziwy UniTouch.
-   - Recepturę wczytasz w zakładce **Ustawienia → Receptura z pliku SQLite**.
+   - Parametry i receptura (jeden system dla symulacji i PLC), lewy panel:
+     1. **1. Receptura**: baza z dysku albo przez pośrednik (ścieżka, pusta = `def.sqlite` w repozytorium; zapamiętywana), wybór nalewarki FL1/FL2 i receptury, **Wczytaj recepturę**.
+     2. **2. Butelka: profil i dobór nastaw**: profil wnętrza i **Zalecane nastawy** (pozycje i prędkości dozowania dopasowane do butelki).
+     3. **3. Parametry**: liczba zmian względem receptury (zmienione suwaki mają pomarańczowe oznaczenie), **Przywróć wartości receptury**, **Wyślij do PLC** (receptura + zmiany; parametry FL2 trafiają do rejestrów FL1), **Odczytaj z PLC** (do suwaków), opcja wysyłki automatycznej po połączeniu.
+   - Panel HMI → **Ustawienia → Receptura (z symulatora)** pokazuje ten sam zestaw parametrów w porównaniu z PLC i zapisuje zaznaczone.
    - Popupy, np. e-stopy i osłony, zwiniesz przyciskiem **▾** w nagłówku okna.
 4. Wykonaj inicjalizację, a potem start produkcji, z panelu HMI albo przyciskami w panelu PLC.
 5. Przycisk **Na żywo z PLC** pod widokiem 3D przełącza animację na stan z PLC: belka N1/P1, centrownik (wysokość i listwy), rynienki, zawory dysz i nośniki MC.

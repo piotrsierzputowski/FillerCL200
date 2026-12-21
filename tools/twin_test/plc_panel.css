@@ -1,8 +1,24 @@
 #plcCard .plc-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 #plcCard .plc-head h2{margin:0}
 #plcCard h3{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:14px 0 6px;font-weight:800}
-#plcCard .plc-pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px;background:var(--panel-2);border:1px solid var(--line);color:var(--muted)}
-#plcCard .plc-pill.ok{background:var(--accent-soft);color:var(--fg);border-color:var(--accent)}
+/* FIL-64: connection state - green connected, amber relay without data from ME, red disconnected */
+#plcCard .plc-pill{font-size:14px;font-weight:800;padding:5px 14px;border-radius:16px;border:2px solid;letter-spacing:.01em}
+#plcCard .plc-pill.ok{background:#e3f5e8;color:#11612a;border-color:#1a8f3a}
+#plcCard .plc-pill.mid{background:#fff1d6;color:#8a4b00;border-color:#f29100}
+#plcCard .plc-pill.bad{background:#fde3e3;color:#a11616;border-color:#d93030}
+#plcCard{border-top:4px solid #d93030}
+#plcCard[data-conn="ok"]{border-top-color:#1a8f3a}
+#plcCard[data-conn="mid"]{border-top-color:#f29100}
+.top .plc-top{font:inherit;font-size:13px;font-weight:800;padding:7px 14px;border-radius:18px;border:2px solid;cursor:pointer;white-space:nowrap}
+.top .plc-top.ok{background:#1a8f3a;border-color:#1a8f3a;color:#fff}
+.top .plc-top.mid{background:#f29100;border-color:#f29100;color:#fff}
+.top .plc-top.bad{background:#d93030;border-color:#d93030;color:#fff;animation:plcBlink 1.6s ease-in-out infinite}
+@keyframes plcBlink{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.top .plc-top.bad{animation:none}}
+#plcCard .plc-sec{border-top:1px solid var(--line);padding-top:4px;margin-top:8px}
+#plcCard .plc-sec>summary{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:800;padding:4px 0;margin:0;list-style-position:inside}
+#plcCard .plc-sec[open]>summary{margin-bottom:6px}
+#plcCard .plc-sec>summary:hover{color:var(--fg)}
 #plcCard .plc-info{color:var(--muted)}
 #plcCard .plc-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 @media (max-width:900px){#plcCard .plc-cols{grid-template-columns:1fr}}

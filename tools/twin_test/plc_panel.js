@@ -102,7 +102,12 @@ window.twinPLC={
 };
 
 /* ---------- layout ---------- */
-const $stat=h('span',{class:'plc-pill'},'rozłączony');
+const $stat=h('span',{class:'plc-pill bad'},'● rozłączony');
+// FIL-64: the same state in the sticky top bar of the simulator, always visible
+const $top=h('button',{class:'plc-top bad',type:'button',title:'Status połączenia z symulacją PLC FL1 (pośrednik twin_relay.py + most me_bridge_bg.py w ME). Klik: przewiń do panelu PLC.',
+  onclick:()=>{ setFold(false); card.scrollIntoView({behavior:'smooth',block:'start'}); }},'PLC: rozłączony');
+{ const bar=document.querySelector('header.top'); if(bar) bar.append($top); }
+const STATE={ok:['połączony','PLC: połączony'],mid:['pośrednik OK, brak danych z ME','PLC: brak danych z ME'],bad:['rozłączony','PLC: rozłączony']};
 const $info=h('span',{class:'mono plc-info'},'');
 const $log=h('pre',{class:'plc-log'},'');
 const $pack=h('div',{class:'plc-chips'});
@@ -171,7 +176,15 @@ function safFill(o){ for(const k in o){ const i=safInputs[k]; if(!i) continue; i
 function safForm(){ const o={}; SAF_BOOL.forEach(b=>o[SAF+b]=safInputs[b].checked?'TRUE':'FALSE'); SAF_WORD.forEach(w=>o[SAF+w]='16#'+(safInputs[w].value.trim()||'0')); return o; }
 safFill(SAF_OK);
 
-const FOLD_KEY='plcCardFolded';
+const FOLD_KEY='plcCardFolded', SEC_KEY='plcCardSections';
+// FIL-64: collapsible sections (open state per title, remembered in the browser)
+const secState=(()=>{ try{ return JSON.parse(localStorage.getItem(SEC_KEY))||{}; }catch(e){ return {}; } })();
+function sec(title,...kids){
+  const d=h('details',{class:'plc-sec'},h('summary',null,title),...kids);
+  d.open=secState[title]!==false;
+  d.addEventListener('toggle',()=>{ secState[title]=d.open; try{ localStorage.setItem(SEC_KEY,JSON.stringify(secState)); }catch(e){} });
+  return d;
+}
 const $body=h('div',{class:'plc-body'});
 const $fold=h('button',{class:'plc-fold',type:'button',title:'Zwiń / rozwiń','aria-expanded':'true',onclick:()=>setFold(!card.classList.contains('folded'))},'▾');
 function setFold(f){ card.classList.toggle('folded',f); $fold.setAttribute('aria-expanded',String(!f)); try{ localStorage.setItem(FOLD_KEY,f?'1':'0'); }catch(e){} }
@@ -179,48 +192,50 @@ card.append(h('div',{class:'plc-head'},$fold,h('h2',{onclick:()=>setFold(!card.c
 $body.append(
   h('div',{class:'note'},'Wymaga: symulacji w ME z zalogowaną aplikacją, skryptu me_bridge_bg.py uruchomionego w ME i pośrednika ',h('code',null,'python tools/twin_test/twin_relay.py'),'. Odczyt co ok. 0,4 s.'),
   h('div',{class:'plc-cols'},
-    h('div',null,h('h3',null,'HMI'),hmi,
-      h('h3',null,'Safety (PDP → FL1, zmienne sieciowe NVL)'),$saf,
+    h('div',null,sec('HMI',hmi),
+      sec('Safety (PDP → FL1, zmienne sieciowe NVL)',$saf,
       h('div',{class:'plc-btns'},
         h('button',{class:'btn primary',type:'button',onclick:()=>{safFill(SAF_OK);write(safForm());}},'Safety: wszystko OK'),
         h('button',{class:'btn',type:'button',onclick:()=>write(safForm())},'Zapisz formularz'),
-        h('button',{class:'btn',type:'button',onclick:()=>{safFill({estopComplete:'FALSE',fillerRDY:'FALSE'});write(safForm());}},'E-stop')),
-      h('h3',null,'Wejścia: potwierdzenia z modelu w PLC'),$simHead,
+        h('button',{class:'btn',type:'button',onclick:()=>{safFill({estopComplete:'FALSE',fillerRDY:'FALSE'});write(safForm());}},'E-stop'))),
+      sec('Wejścia: potwierdzenia z modelu w PLC',$simHead,
       h('div',{class:'plc-btns'},
         h('button',{class:'btn primary',type:'button',onclick:()=>write({twin_xSimInputs:'TRUE'})},'Wejścia z modelu'),
         h('button',{class:'btn',type:'button',onclick:()=>write({twin_xSimInputs:'FALSE'})},'Wejścia z modułów'),
         h('button',{class:'btn',type:'button',onclick:()=>write({twin_dwNoFbActive:'16#0',twin_dwNoFbIdle:'16#0'})},'Usuń usterki'),
         h('button',{class:'btn',type:'button',title:'twin_xKeyReset, trzymaj min. 2 s dla auto-inicjalizacji',onclick:()=>write({twin_xKeyReset:isT(val('twin_xKeyReset'))?'FALSE':'TRUE'})},'Klucz Reset wł./wył.'),
         h('button',{class:'btn',type:'button',onclick:()=>write({twin_xKeyUnlock:isT(val('twin_xKeyUnlock'))?'FALSE':'TRUE'})},'Klucz Unlock wł./wył.')),
-      $sim,
-      h('h3',null,'Osie (serwa Sercos, Lexium 32S)'),$axHead,
+      $sim),
+      sec('Osie (serwa Sercos, Lexium 32S)',$axHead,
       h('div',{class:'plc-btns'},
         h('button',{class:'btn primary',type:'button',title:'Symulator M262 nie podnosi Sercos: bloki TW_MC_* liczą ruch osi N1, P1 i R1..R4 w modelu w PLC (worker_twinAxes), homing to przejazd do czujnika zera, czujnik bezpiecznej pozycji dysz z pozycji N1.',onclick:()=>write({twin_xSimAxes:'TRUE'})},'Osie symulowane'),
         h('button',{class:'btn',type:'button',onclick:()=>write({twin_xSimAxes:'FALSE'})},'Napędy Sercos')),
-      $ax,
-      h('h3',null,'Multicarrier (model w PLC: worker_twinMC)'),$mcHead,
+      $ax),
+      sec('Multicarrier (model w PLC: worker_twinMC)',$mcHead,
       h('div',{class:'plc-btns'},
         h('button',{class:'btn primary',type:'button',title:'twin_xSimMC := TRUE i interfejs MC wł. (wMBRun_StartReset.9): model podaje Start[0..2] po kolei na Done stacji, watchdog MC przełącza się',
           onclick:()=>write({twin_xSimMC:'TRUE','wMBRun_StartReset.9':'TRUE'})},'Model MC + interfejs MC'),
         h('button',{class:'btn',type:'button',onclick:()=>write({twin_xSimMC:'FALSE'})},'Model MC wył.'),
         h('button',{class:'btn',type:'button',onclick:()=>write({'wMBRun_StartReset.9':'TRUE'})},'Interfejs MC wł.'),
-        h('button',{class:'btn',type:'button',onclick:()=>write({'wMBStop_StartReset.9':'TRUE'})},'Interfejs MC wył.')),
-      h('h3',null,'Alarmy w symulacji (maska, tylko gałąź twin-simulation)'),$almHead,
+        h('button',{class:'btn',type:'button',onclick:()=>write({'wMBStop_StartReset.9':'TRUE'})},'Interfejs MC wył.'))),
+      sec('Alarmy w symulacji (maska, tylko gałąź twin-simulation)',$almHead,
       h('div',{class:'plc-btns'},
         h('button',{class:'btn primary',type:'button',title:'PSE, PDP, FL2, MC, CPX, inne CPU, HMI',onclick:()=>almWrite(a=>maskOf(a)|((COMM_MASK[a[0]]||{})[a[1]]||0),true)},'Maskuj komunikację'),
         h('button',{class:'btn',type:'button',onclick:()=>almWrite(a=>maskOf(a)|(rawOf(a)&(a[1]===0?0xFFFE:0xFFFF)),true)},'Maskuj wszystkie aktywne'),
         h('button',{class:'btn',type:'button',onclick:()=>almWrite(()=>0,false)},'Wyłącz maskę')),
-      $alm),
-    h('div',null,h('h3',null,'PackML'),$pack,h('h3',null,'machine.state'),$flags,h('h3',null,'Wartości'),$vals,h('h3',null,'Słowa stanu HMI'),$words)),
-  h('h3',null,'Komunikaty'),$log);
+      $alm)),
+    h('div',null,sec('PackML',$pack),sec('machine.state',$flags),sec('Wartości',$vals),sec('Słowa stanu HMI',$words))),
+  sec('Komunikaty',$log));
 
 /* ---------- render ---------- */
 function chip(label,on,cls){ return h('span',{class:'plc-chip'+(on?' on':'')+(cls?' '+cls:'')},label); }
 function render(){
   const age=lastAt?(Date.now()-lastAt)/1000:null;
   const live=age!=null&&age<3;
-  $stat.textContent=live?'połączony':(es&&es.readyState===1?'pośrednik OK, brak danych z ME':'rozłączony');
-  $stat.className='plc-pill'+(live?' ok':'');
+  const st=live?'ok':(es&&es.readyState===1?'mid':'bad');
+  $stat.textContent='● '+STATE[st][0]; $stat.className='plc-pill '+st;
+  $top.textContent=STATE[st][1]; $top.className='plc-top '+st;
+  card.dataset.conn=st;
   $info.textContent=last?`cykl #${last.seq} · ${Math.round(last.dt_ms)} ms`+(age!=null?` · ${age.toFixed(1)} s temu`:''):'';
   if(!last) return;
   $pack.replaceChildren(...PACK.map(p=>chip(p,isT(val('machine.packML_u2.state.workState.'+p)),p==='execute'?'go':(p==='aborted'||p==='stopped')?'bad':'')),
