@@ -54,10 +54,6 @@ VAR
 	R_TRIG_S_CleaningValveO			: R_TRIG;
 	R_TRIG_S_CleaningValveC			: R_TRIG;
 	
-		R_TRIG_X_RinseValveO			: R_TRIG;
-	R_TRIG_X_RinseValveC			: R_TRIG;
-	R_TRIG_X_RinseValveStart		: R_TRIG;
-	F_TRIG_X_RinseValveStart		: F_TRIG;
 	
 	R_TRIG_Y_RinseValveO			: R_TRIG;
 	R_TRIG_Y_RinseValveC			: R_TRIG;
@@ -392,37 +388,6 @@ machine.vK_cleaningValve(
 	state=> );
 	
 machine.io.out.K_cleaningValve:= machine.vK_cleaningValve.state.out;
-
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
-machine.vX_RinsingCollectorValve.param.initActive			:= FALSE;
-machine.vX_RinsingCollectorValve.param.ctrl					:= MainValveAirPressureSensor;
-machine.vX_RinsingCollectorValve.param.maxTimeIn			:= 2.5;
-machine.vX_RinsingCollectorValve.param.maxTimeOut			:= 2.5;
-machine.vX_RinsingCollectorValve.param.timStart				:= 0.0;
-machine.vX_RinsingCollectorValve.param.timStop				:= 0.0;
-
-machine.vX_RinsingCollectorValve.param.speed				:= 0.0;
-machine.vX_RinsingCollectorValve.sens.disable				:= FALSE;
-machine.vX_RinsingCollectorValve.sens.in					:= FALSE;
-
-R_TRIG_X_RinseValveStart(CLK:= ETH_FL1ToFL2_OpenValveX);IF R_TRIG_X_RinseValveStart.Q THEN	machine.vX_RinsingCollectorValve.fastStart();	END_IF
-F_TRIG_X_RinseValveStart(CLK:= ETH_FL1ToFL2_OpenValveX);IF F_TRIG_X_RinseValveStart.Q THEN	machine.vX_RinsingCollectorValve.fastStop();	END_IF
-
-machine.vX_RinsingCollectorValve(
-	sens:= machine.vX_RinsingCollectorValve.sens, 
-	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean OR xMB_AutoVentingProcedure, 
-	inEndSensor:= machine.io.in.X_Rinse_ValveClose, 
-	outEndSensor:= machine.io.in.X_Rinse_ValveOpen, 
-	param:= machine.vX_RinsingCollectorValve.param, 
-	state=> );
-	
-machine.io.out.X_RinsingValve:= machine.vX_RinsingCollectorValve.state.out;
-(* ###################################################################################################################### *)
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_X_RinseValveO(CLK:= machine.vX_RinsingCollectorValve.state.outErr, Q=> );	IF R_TRIG_X_RinseValveO.Q THEN	xTank_MBErr_RinseValveX_O:= TRUE;	END_IF
-	R_TRIG_X_RinseValveC(CLK:= machine.vX_RinsingCollectorValve.state.inErr, Q=> );	IF R_TRIG_X_RinseValveC.Q THEN	xTank_MBErr_RinseValveX_C:= TRUE;	END_IF
-END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

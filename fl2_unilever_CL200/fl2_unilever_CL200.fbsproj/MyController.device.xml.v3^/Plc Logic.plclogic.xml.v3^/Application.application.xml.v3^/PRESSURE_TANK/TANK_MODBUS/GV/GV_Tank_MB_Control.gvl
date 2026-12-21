@@ -112,7 +112,6 @@ xMBRun_CollectorDrainValve					: BOOL;
 xMBRun_SprayballH11							: BOOL;
 xMBRun_SprayballH12							: BOOL;
 xMBRun_SprayballH13							: BOOL;
-xMBRun_XRinsing								: BOOL;
 xMBRun_YRinsing								: BOOL;
 xMBRun_ZRinsing								: BOOL;
 xMBRun_CIPValve_T							: BOOL;				// 15
@@ -132,7 +131,6 @@ xMBStop_CollectorDrainValve					: BOOL;
 xMBStop_SprayballH11						: BOOL;
 xMBStop_SprayballH12						: BOOL;
 xMBStop_SprayballH13						: BOOL;
-xMBStop_XRinsing							: BOOL;
 xMBStop_YRinsing							: BOOL;
 xMBStop_ZRinsing							: BOOL;
 xMBStop_CIPValve_T							: BOOL;				// 15

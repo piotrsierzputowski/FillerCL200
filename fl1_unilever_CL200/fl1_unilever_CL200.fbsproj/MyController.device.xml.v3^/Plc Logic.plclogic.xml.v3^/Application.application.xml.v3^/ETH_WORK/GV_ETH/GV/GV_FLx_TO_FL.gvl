@@ -12,7 +12,6 @@ __METADATA__
 }
 __DECLARATION__
 VAR_GLOBAL
-	ETH_OtherFL_ClnVentActive	: BOOL;
 	ETH_PDPToFl_estopStatus		: BOOL; 
 	ETH_PDPToFl_guardStatus		: BOOL;
 	ETH_PDPToFl_SafetyOff		: BOOL;

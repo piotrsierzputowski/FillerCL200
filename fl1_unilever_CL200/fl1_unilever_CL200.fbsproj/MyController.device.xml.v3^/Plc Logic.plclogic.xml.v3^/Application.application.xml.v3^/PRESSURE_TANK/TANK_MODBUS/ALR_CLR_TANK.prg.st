@@ -49,8 +49,8 @@ IF (g_W_Tank_Err1_CLR <>0) THEN
 	IF (g_W_Tank_Err1_CLR.1) THEN																g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1111_1111_1111_1101);		END_IF
 	IF (g_W_Tank_Err1_CLR.2) THEN	xTank_MBErr_MAX_LEVEL_RINSE_WATERTANK:= FALSE;				g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1111_1111_1111_1011);		END_IF
 	IF (g_W_Tank_Err1_CLR.3) THEN	xTank_MBErr_Alcohol_Over:= FALSE;							g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1111_1111_1111_0111);		END_IF
-	IF (g_W_Tank_Err1_CLR.4) THEN	xTank_MBErr_RinseValveX_O:=FALSE;							g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1111_1111_1110_1111);		END_IF
-	IF (g_W_Tank_Err1_CLR.5) THEN	xTank_MBErr_RinseValveX_C:=FALSE;							g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1111_1111_1101_1111);		END_IF
+	IF (g_W_Tank_Err1_CLR.4) THEN								g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1111_1111_1110_1111);		END_IF
+	IF (g_W_Tank_Err1_CLR.5) THEN								g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1111_1111_1101_1111);		END_IF
 	IF (g_W_Tank_Err1_CLR.6) THEN	xTank_MBErr_RinseValveY_O:=FALSE;							g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1111_1111_1011_1111);		END_IF
 	IF (g_W_Tank_Err1_CLR.7) THEN	xTank_MBErr_RinseValveY_C:=FALSE;							g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1111_1111_0111_1111);		END_IF
 	IF (g_W_Tank_Err1_CLR.8) THEN		xTank_MBErr_ProductFeedingBuffertank_O:= FALSE;			g_W_Tank_Err1_CLR:= g_W_Tank_Err1_CLR AND ( 2#1111_1110_1111_1111);		END_IF

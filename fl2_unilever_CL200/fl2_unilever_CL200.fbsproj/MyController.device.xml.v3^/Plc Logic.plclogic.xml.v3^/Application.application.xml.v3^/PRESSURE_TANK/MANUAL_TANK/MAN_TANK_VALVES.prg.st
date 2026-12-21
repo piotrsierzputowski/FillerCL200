@@ -248,22 +248,6 @@ END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_XRinsing		:= wMBRun_BufferValves.12;
-xMBStop_XRinsing		:= wMBStop_BufferValves.12;
-
-xMB_RinseValve_X:= machine.vX_RinsingCollectorValve.state.out;
-(* ##################################################################################### *)
-IF xMBRun_XRinsing THEN
-	xMBRun_XRinsing:= FALSE;
-	machine.vX_RinsingCollectorValve.fastStart ();
-	wMBRun_BufferValves.12 := FALSE;
-END_IF
-IF xMBStop_XRinsing THEN
-	xMBStop_XRinsing:= FALSE;
-	machine.vX_RinsingCollectorValve.fastStop ();
-	wMBStop_BufferValves.12 := FALSE;
-END_IF
-(* ###################################################################################################################### *)
 xMBRun_YRinsing		:= wMBRun_BufferValves.13;
 xMBStop_YRinsing		:= wMBStop_BufferValves.13;
 

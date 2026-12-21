@@ -67,7 +67,7 @@ FL_Out1.11:=machine.io.out.J1_CollectorDrainValve;						//
 FL_Out1.12:=machine.io.out.J2_CollectorDrainValve;						// 
 FL_Out1.13:=machine.io.out.NozzleSealingCleanValve;						// 
 FL_Out1.14:=TRUE;//FALSE;//horizontal brake								// 
-FL_Out1.15:=machine.io.out.X_RinsingValve;							// 	
+FL_Out1.15:= FALSE;	// spare (valve X removed, FIL-56)
 FL_Out2.0:=machine.io.out.Y_RinsingValve;								// 
 FL_Out2.1:=machine.io.out.Z_RinsingValve;								// 
 

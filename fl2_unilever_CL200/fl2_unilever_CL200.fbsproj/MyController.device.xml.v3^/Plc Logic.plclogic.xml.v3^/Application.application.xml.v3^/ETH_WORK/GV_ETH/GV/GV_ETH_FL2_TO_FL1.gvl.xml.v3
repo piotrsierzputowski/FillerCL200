@@ -40,7 +40,6 @@ __V3_CONTENT__
 	ETH_FL2ToFL1_UserCounter		: DINT;
 	ETH_FL2ToFL1_wFillerPerformance : WORD;
 	
-	ETH_FL2ToFL1_ClnVentActive		: BOOL;
 END_VAR</Single>
       <Single Name="LineInfoPersistence" Type="string">707f07fb-5a2f-4fbd-917b-6017e2934158_Decl_LineIds</Single>
     </Single>
