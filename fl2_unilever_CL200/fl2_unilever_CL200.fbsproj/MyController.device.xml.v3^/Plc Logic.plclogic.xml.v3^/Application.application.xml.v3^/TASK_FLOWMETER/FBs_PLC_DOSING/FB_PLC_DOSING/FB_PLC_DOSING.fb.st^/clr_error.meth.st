@@ -20,3 +20,4 @@ state.err_DosingModule		:= FALSE;
 state.err_DosingCycle		:= FALSE;
 state.err_DryState			:= FALSE;
 state.err_Tray				:= FALSE;
+state.warn_DosingCycle		:= FALSE;	// FIL-52

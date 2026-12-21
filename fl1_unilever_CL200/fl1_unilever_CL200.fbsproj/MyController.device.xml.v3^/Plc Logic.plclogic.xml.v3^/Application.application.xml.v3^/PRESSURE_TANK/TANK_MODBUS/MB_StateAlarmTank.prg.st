@@ -34,7 +34,7 @@ __IMPLEMENTATION__
 Refr_03(
 	B00:= xTank_MBErr_FAULT, 
 	B01:= xTank_MBErr_PLC, 
-	B02:= xTank_MBErr_TempOvr, 
+	B02:= FALSE,	// FIL-52: xTank_MBErr_TempOvr -> warning wMBWarn0.5
 	B03:= xTank_MBErr_HeatingTime, 
 	B04:= xTank_MBErr_CycleTime, 
 	B05:= xTank_MBErr_TankFull, 

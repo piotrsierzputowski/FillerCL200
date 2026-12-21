@@ -231,6 +231,18 @@ IF (wErr9_CLR <>0) THEN
 END_IF
 
 (* ######################################################################################################### *)
+(* FIL-52: warnings wMBWarn0 *)
+IF (wWarn0_CLR <>0) THEN
+	IF (wWarn0_CLR.0) THEN		xMBErr_TampTime:= FALSE;				wWarn0_CLR:= wWarn0_CLR AND ( 2#1111_1111_1111_1110);	END_IF
+	IF (wWarn0_CLR.1) THEN		xMBErr_DosingCycle:= FALSE;				wWarn0_CLR:= wWarn0_CLR AND ( 2#1111_1111_1111_1101);	END_IF
+	IF (wWarn0_CLR.2) THEN		xMBErr_FestoCPX:= FALSE;				wWarn0_CLR:= wWarn0_CLR AND ( 2#1111_1111_1111_1011);	END_IF
+	IF (wWarn0_CLR.3) THEN		xMBErr_FestoCPX_Burkert1:= FALSE;		wWarn0_CLR:= wWarn0_CLR AND ( 2#1111_1111_1111_0111);	END_IF
+	IF (wWarn0_CLR.4) THEN		xMBErr_FestoCPX_Burkert2:= FALSE;		wWarn0_CLR:= wWarn0_CLR AND ( 2#1111_1111_1110_1111);	END_IF
+	IF (wWarn0_CLR.5) THEN		xTank_MBErr_TempOvr:= FALSE;			wWarn0_CLR:= wWarn0_CLR AND ( 2#1111_1111_1101_1111);	END_IF
+	wWarn0_CLR:= 0;
+END_IF
+
+(* ######################################################################################################### *)
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)

@@ -24,6 +24,7 @@ state.inCycle			:= FALSE;
 state.runing			:= FALSE;
 state.dosing			:= FALSE;
 state.valveClosed		:= FALSE;
+state.doneNotOk			:= FALSE;	// FIL-52
 xStopDosing				:= FALSE;
 state.cntReset			:= FALSE;
 xShowAwgFlow			:= FALSE;

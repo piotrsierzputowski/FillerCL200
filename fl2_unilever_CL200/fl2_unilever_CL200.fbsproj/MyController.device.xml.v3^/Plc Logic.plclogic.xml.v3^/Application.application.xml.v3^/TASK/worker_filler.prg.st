@@ -217,6 +217,12 @@ fillerMachine.dosingModule.drive(
 	fl_ProductOk:= fl_ProductOk,
 	state=> fillerMachine.dosingModule.state);
 	
+// FIL-52: dosing cycle timeout is a warning - the cycle ends normally, unfinished nozzles get ProductOk NOT_OK
+IF fillerMachine.dosingModule.state.warn_DosingCycle THEN
+	xMBErr_DosingCycle:= TRUE;
+	fillerMachine.dosingModule.drive.clr_error ();
+END_IF
+
 IF fillerMachine.dosingModule.state.error THEN
 	IF fillerMachine.dosingModule.state.err_DosingCycle THEN
 		xMBErr_DosingCycle:= TRUE;	
