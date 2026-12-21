@@ -27,10 +27,10 @@ __DECLARATION__
 //    7 P_Manifold_9_16_DrainValve
 //    8 R_Manifold_17_24_DrainValve
 //    9 S_Manifold_25_32_DrainValve
-//   10 J1_CollectorDrainValve
-//   11 J2_CollectorDrainValve
-//   12 H_SprayballValve
-//   13 I_SprayballValve
+//   10 J_CollectorDrainValve
+//   11 (free, FIL-63: J2_CollectorDrainValve removed)
+//   12 (free, FIL-63: H_SprayballValve removed)
+//   13 (free, FIL-63: I_SprayballValve removed)
 //   14 CentringDevice
 //   15 Tray
 //   16 AirFL1
@@ -70,10 +70,7 @@ axCmd[6]:= machine.io.out.O_Manifold_1_8_DrainValve;	// 6 O_Manifold_1_8_DrainVa
 axCmd[7]:= machine.io.out.P_Manifold_9_16_DrainValve;	// 7 P_Manifold_9_16_DrainValve
 axCmd[8]:= machine.io.out.R_Manifold_17_24_DrainValve;	// 8 R_Manifold_17_24_DrainValve
 axCmd[9]:= machine.io.out.S_Manifold_25_32_DrainValve;	// 9 S_Manifold_25_32_DrainValve
-axCmd[10]:= machine.io.out.J1_CollectorDrainValve;	// 10 J1_CollectorDrainValve
-axCmd[11]:= machine.io.out.J2_CollectorDrainValve;	// 11 J2_CollectorDrainValve
-axCmd[12]:= machine.io.out.H_SprayballValve;	// 12 H_SprayballValve
-axCmd[13]:= machine.io.out.I_SprayballValve;	// 13 I_SprayballValve
+axCmd[10]:= machine.io.out.J_CollectorDrainValve;	// 10 J_CollectorDrainValve
 axCmd[14]:= machine.io.out.CentringDevice;	// 14 CentringDevice
 axCmd[15]:= machine.io.out.Tray;	// 15 Tray
 axCmd[16]:= machine.safetyStatus.fillerRDY;	// 16 AirFL1
@@ -136,10 +133,6 @@ IF twin_xSimInputs THEN
 	machine.io.in.KeyUnlockCoverES12:= twin_xKeyUnlock;
 	machine.io.in.KeyUnlockCoverES13:= twin_xKeyUnlock;
 	machine.io.in.KeyUnlockCoverES14:= twin_xKeyUnlock;
-	machine.io.in.H_SprayballValveOpen:= aAct[12].xActive;
-	machine.io.in.H_SprayballValveClose:= aAct[12].xIdle;
-	machine.io.in.I_SprayballValveOpen:= aAct[13].xActive;
-	machine.io.in.I_SprayballValveClose:= aAct[13].xIdle;
 	machine.io.in.MainValveConfirm1:= aAct[16].xIdle;	// confirm = valve de-energised (FALSE while fillerRDY)
 	machine.io.in.MainValveConfirm2:= aAct[16].xIdle;	// confirm = valve de-energised (FALSE while fillerRDY)
 	machine.io.in.MainValveAirPressureSensor:= aAct[16].xActive;
