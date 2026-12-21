@@ -150,5 +150,5 @@ Start produkcji, opróżniania i odpowietrzania nie jest już blokowany, gdy dru
   - 40057 bit 11 i 40058 bit 11 (`wMBRun/wMBStop_NozzleAxis.11`): otwórz / zamknij zawór, bez reakcji;
   - 40009 bit 13 (`xMB_MainValve1`, zawór otwarty): zawsze 0.
 - **Zawór J (`vJ_CleaningManifoldValve`)** jest usunięty. Nie miał sterowania z HMI ani własnych alarmów. Jego błąd krańcówek ustawiał przez pomyłkę alarmy zaworu J1, więc alarmy J1 pochodzą teraz tylko z J1.
-- **Zawór K w FL1** ma teraz wyjście `qwModule_12_QW0.5`, tak jak w FL2. Na HMI nic się nie zmienia (wskazanie K: 403034 bit 7).
+- **Zawór K w FL1** ma teraz wyjście `qwModule_12_QW0.5`, tak jak w FL2. Na HMI nic się nie zmienia (wskazanie K: 403042 bit 7, `wMB_TankStateValves`).
 - `vD_tankDirectInput`, `D_TankDirectInput` i `RefillPneumaticPump` są usunięte (nieużywane, bez wyjść). Bez wpływu na HMI.
