@@ -23,7 +23,5 @@ STRUCT
 	
 	timeManifoldBlow		: REAL;
 	
-	CIPreturnPumpSpeed		: WORD;
-	CIPsupplyPumpSpeed		: WORD;
 END_STRUCT
 END_TYPE

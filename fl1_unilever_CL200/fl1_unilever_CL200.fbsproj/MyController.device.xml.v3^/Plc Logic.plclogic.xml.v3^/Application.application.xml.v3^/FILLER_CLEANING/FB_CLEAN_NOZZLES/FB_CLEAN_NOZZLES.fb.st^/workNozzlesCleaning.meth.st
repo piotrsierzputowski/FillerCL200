@@ -40,16 +40,7 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesCleaningStep.WAIT_CIP_READY:
-IF CIP_input.CIP_Stage <> 1 THEN
-	CIP_Output.CIP_open_drain := TRUE;
-	CIP_output.CIP_blow_request:= FALSE;
-ELSE
-	CIP_Output.CIP_open_drain := FALSE;
-	CIP_output.CIP_blow_request:= TRUE;
-END_IF
-	
-IF CIP_input.CIP_Route_ok AND CIP_input.CIP_Ready AND ((CIP_input.CIP_Stage <> 1 AND CIP_DrainValveOpen) OR (CIP_input.CIP_Stage = 1 AND CIP_input.CIP_BlowReady)) THEN
-	CIP_output.CIP_ready_next_stage:=FALSE;
+IF CIP_DrainValveOpen THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.WAIT_PRESSURE_LOW;
 ELSIF NOT(xStartNozzlesCleaning) THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.END;	
@@ -108,12 +99,10 @@ IF vA_MainInletValve.state.outOK THEN
 END_IF
 
 IF vA_MainInletValve.state.outOK THEN
-	CIP_output.CIP_supply:=TRUE;
 	CIP_output.CIP_ready:=TRUE;
 	vD_tankInletDrain.fastStop();
 	
 	IF CIP_input.CIP_running THEN
-		CIP_output.CIP_return_pump_cmd:=TRUE;
 		iManifoldSection := 1;
 		timManifoldDone := T#0S;
 		TON_ManifoldClean(IN:=FALSE);
@@ -256,7 +245,6 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesCleaningStep.CIP_SUPPLY_OFF:
-	CIP_output.CIP_supply:=FALSE;
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.OPEN_MANIFOLD_VALVES;
 IF (NOT xStartNozzlesCleaning) THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.ERROR;
@@ -340,7 +328,7 @@ END_IF
 E_NozzlesCleaningStep.SELECT_NOZZLE_MODE:
 TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_NozzleCloseDelay(IN:= FALSE, PT:= , Q=> , ET=> );
-IF NOT(TON_NozzleOpen.Q) AND NOT(TON_NozzleCloseDelay.Q) AND (volumeMeasureBuffertank >= param.setTankLvlMin OR CIP_input.CIP_Stage=1) THEN
+IF NOT(TON_NozzleOpen.Q) AND NOT(TON_NozzleCloseDelay.Q) AND (volumeMeasureBuffertank >= param.setTankLvlMin) THEN
 	IF param.CleaningNozzlesGroup = 1 THEN //Cleaning in group of 8 nozzles
 		distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.BY_8_OPEN;
 	ELSIF param.CleaningNozzlesGroup = 2 THEN //Cleaning All nozzles at once
@@ -552,19 +540,16 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesCleaningStep.STAGE_END_OPEN_INLET_DRAIN:
-CIP_Output.CIP_open_drain := FALSE;
-CIP_output.CIP_blow_request:= TRUE;
 
 vD_tankInletDrain.fastStart();
 TON_NozzleOpen(IN:=TRUE,PT:=T#1S);
-IF CIP_input.CIP_BlowReady AND TON_NozzleOpen.Q THEN
+IF TON_NozzleOpen.Q THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.CLOSE_INLET_VALVE;
 END_IF
 
 (* ################################################# *)
 E_NozzlesCleaningStep.CLOSE_INLET_VALVE:
 vA_MainInletValve.fastStop();
-CIP_output.CIP_supply:=FALSE;
 distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.EMPTY_OPEN_NOZZLES;
 
 (* ################################################# *)
@@ -619,8 +604,6 @@ vS_ManifoldValve.fastStop();
 tankPressure.drive.stop();
 tankPressure.drive.releasePressure();
 
-CIP_output.CIP_supply:=FALSE;
-CIP_output.CIP_return_pump_cmd:=FALSE;
 
 distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.END_CLOSE_NOZZLES;
 

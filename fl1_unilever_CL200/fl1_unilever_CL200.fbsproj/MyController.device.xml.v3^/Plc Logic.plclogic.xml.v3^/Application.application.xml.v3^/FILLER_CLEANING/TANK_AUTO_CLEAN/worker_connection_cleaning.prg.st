@@ -144,7 +144,6 @@ distep_ConnectonTankAutoClean:= E_ConnectionWorkerStep.END;
 (* ################################################# *)
 E_ConnectionWorkerStep.END:
 CIP_Outputs.CIP_ready:=FALSE;
-CIP_Outputs.CIP_open_drain:=FALSE;
 
 xMB_TankPressure_OFF:= FALSE;
 xMB_ConnectionTankAutoClean:= FALSE;

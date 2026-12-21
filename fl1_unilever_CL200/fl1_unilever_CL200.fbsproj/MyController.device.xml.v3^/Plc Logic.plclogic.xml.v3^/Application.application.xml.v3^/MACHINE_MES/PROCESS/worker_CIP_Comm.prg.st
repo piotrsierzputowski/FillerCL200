@@ -66,5 +66,7 @@ END_IF
 // CIP_Inputs from the CIP station signals
 CIP_Inputs.CIP_End:= FillerProcessCom.Command.CIP_End;
 CIP_Inputs.CIP_Purge_ready:= FillerProcessCom.Command.PurgeToToteFillerRequestAcknowledged;
+CIP_Inputs.CIP_remaining_time:= FillerProcessCom.Command.TimeRemainingInCIP;
+CIP_Inputs.CIP_total_time:= FillerProcessCom.Command.TotalCIPStageTime;
 
 (* ###################################################################################################################### *)

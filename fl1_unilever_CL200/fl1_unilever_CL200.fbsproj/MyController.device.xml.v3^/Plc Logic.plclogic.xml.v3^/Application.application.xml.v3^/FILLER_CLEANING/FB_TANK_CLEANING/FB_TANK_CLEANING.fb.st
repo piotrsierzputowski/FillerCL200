@@ -78,10 +78,6 @@ timAirReleaseValveDuration	:= REAL_TO_TIME (param.airReleaseValveDuration * 1000
 state.drain:= vF_TankDrainValve.state.out;
 state.distep:= distep_FB_TankCleaning;
 (* ################################################################################################################################ *)
-IF xStartTankCleaning THEN
-	CIP_output.CIP_pump_speed:=param.CIPsupplyPumpSpeed;
-	CIP_output.CIP_return_pump_speed:=param.CIPreturnPumpSpeed;
-END_IF
 (* ################################################################################################################################ *)
 IF (volumeMeasureBuffertank <= 10) THEN
 	xCheckTankEmpty:= TRUE;	

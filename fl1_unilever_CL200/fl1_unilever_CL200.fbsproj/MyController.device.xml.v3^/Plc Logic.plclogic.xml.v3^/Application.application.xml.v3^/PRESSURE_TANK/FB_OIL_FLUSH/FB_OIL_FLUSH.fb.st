@@ -137,8 +137,8 @@ END_IF
 (* ################################################# *)
 105: // Request CIP purge, wait purge ready: 110, or 320 if holding phase
 CIP_output.CIP_purge_request:=TRUE;
-CIP_output.CIP_Ready_for_OilFlush:=TRUE;
-IF CIP_input.CIP_Purge_ready AND CIP_input.CIP_OilFlushStarted THEN
+state.pumpRequest:=TRUE;
+IF CIP_input.CIP_Purge_ready THEN
 	IF NOT state.holdingPhase THEN
 		distep_FB_OilFlush:= 110;
 	ELSE
@@ -164,7 +164,7 @@ END_IF
 ////////////////////////////////////////////////////////////////////// One by one
 (* ################################################# *)
 200: // Flush nozzle inx open until flushDose counted; 2 min timeout -> 5000
-TON_ErrTimeOut(IN:=CIP_input.CIP_OilFlushStarted, PT:=T#2M);
+TON_ErrTimeOut(IN:=TRUE, PT:=T#2M);	// reset in 110 and after every nozzle
 
 IF CIP_input.CIP_Purge_ready THEN
 	nozzles[inx].open:= TRUE;
@@ -177,10 +177,10 @@ IF NOT CIP_input.CIP_Purge_ready THEN
 END_IF
 
 IF tankVolume.state.tankActlevel > 30 THEN
-	CIP_output.CIP_Ready_for_OilFlush:=FALSE;
+	state.pumpRequest:=FALSE;
 END_IF
 IF tankVolume.state.tankActlevel < 20 THEN
-	CIP_output.CIP_Ready_for_OilFlush:=TRUE;
+	state.pumpRequest:=TRUE;
 END_IF
 
 TON_NozzleCloseDelay(IN:= TRUE, PT:= timNozzlesDelayClose, Q=> , ET=> );
@@ -224,7 +224,7 @@ END_IF
 ////////////////////////////////////////////////////////////////////// Holding oil phase
 (* ################################################# *)
 300: // Holding phase prep: close all nozzles, CIP ready for oil flush, 310
-CIP_output.CIP_Ready_for_OilFlush:=TRUE;
+state.pumpRequest:=TRUE;
 FOR inx :=1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= FALSE;
 	nozzles[inx].close:= TRUE;
@@ -235,7 +235,7 @@ distep_FB_OilFlush:= 310;
 (* ################################################# *)
 310: // Wait tank level above 30 %, reset timers, go to 320 (holding)
 IF tankVolume.state.tankActlevel > 30 THEN
-	CIP_output.CIP_Ready_for_OilFlush:=FALSE;
+	state.pumpRequest:=FALSE;
 	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_NozzleCloseDelay(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_ErrTimeOut(IN:=FALSE);
@@ -271,8 +271,7 @@ END_IF
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 (* ################################################# *)
 400: // Request CIP blow, open all nozzles; wait tank empty (<1 %), go to 410
-CIP_output.CIP_blow_request := TRUE;
-CIP_output.CIP_Ready_for_OilFlush:=FALSE;
+state.pumpRequest:=FALSE;
 FOR inx :=1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= TRUE;
 	nozzles[inx].close:= FALSE;
@@ -343,7 +342,6 @@ FOR inx :=1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= FALSE;
 	nozzles[inx].close:= TRUE;
 END_FOR
-CIP_output.CIP_OilFlush_Completed:=TRUE;
 tankPressure.drive.releasePressure();
 TON_PressureRelease(IN:=TRUE,PT:=T#15S);
 IF tankPressure.state.rPressureValue<0.2 OR TON_PressureRelease.Q THEN
@@ -366,10 +364,8 @@ collectorDrainValve2.fastStop ();
 vT_CIPValve.fastStop();
 vI_sprayball.fastStop();
 vH_Sprayball.fastStop();
-CIP_output.CIP_Ready_for_OilFlush:=FALSE;
+state.pumpRequest:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
-CIP_output.CIP_OilFlush_Completed:=FALSE;
-CIP_output.CIP_blow_request := FALSE;
 state.runing:= FALSE;
 state.done:= TRUE;
 distep_FB_OilFlush:= 1000;
@@ -377,10 +373,8 @@ distep_FB_OilFlush:= 1000;
 
 (* ################################################# *)
 1000: // Stop: clear CIP signals, close valves and nozzles, stop pressure, 1010
-CIP_output.CIP_Ready_for_OilFlush:=FALSE;
+state.pumpRequest:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
-CIP_output.CIP_OilFlush_Completed:=FALSE;
-CIP_output.CIP_blow_request := FALSE;
 vT_CIPValve.fastStop();
 vI_sprayball.fastStop();
 vH_Sprayball.fastStop();
@@ -408,10 +402,8 @@ collectorDrainValve2.fastStop ();
 vT_CIPValve.fastStop();
 vI_sprayball.fastStop();
 vH_Sprayball.fastStop();
-CIP_output.CIP_Ready_for_OilFlush:=FALSE;
-CIP_output.CIP_OilFlush_Completed:=FALSE;
+state.pumpRequest:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
-CIP_output.CIP_blow_request := FALSE;
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].close:= TRUE;
 END_FOR
@@ -436,10 +428,8 @@ collectorDrainValve2.fastStop ();
 vT_CIPValve.fastStop();
 vI_sprayball.fastStop();
 vH_Sprayball.fastStop();
-CIP_output.CIP_Ready_for_OilFlush:=FALSE;
-CIP_output.CIP_OilFlush_Completed:=FALSE;
+state.pumpRequest:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
-CIP_output.CIP_blow_request := FALSE;
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].close:= TRUE;
 END_FOR
@@ -450,10 +440,8 @@ distep_FB_OilFlush:= 0;
 (* ################################################# *)
 (* ################################################# *)
 5000: // Error: clear CIP signals, stop pressure, close all nozzles, 5010
-CIP_output.CIP_Ready_for_OilFlush:=FALSE;
-CIP_output.CIP_OilFlush_Completed:=FALSE;
+state.pumpRequest:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
-CIP_output.CIP_blow_request := FALSE;
 TON_NozzleOpen(IN:= FALSE);
 tankPressure.drive.stop ();
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
@@ -478,10 +466,8 @@ collectorDrainValve2.fastStop ();
 vT_CIPValve.fastStop();
 vI_sprayball.fastStop();
 vH_Sprayball.fastStop();
-CIP_output.CIP_Ready_for_OilFlush:=FALSE;
-CIP_output.CIP_OilFlush_Completed:=FALSE;
+state.pumpRequest:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
-CIP_output.CIP_blow_request := FALSE;
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].close:= TRUE;
 END_FOR
@@ -506,10 +492,8 @@ collectorDrainValve2.fastStop ();
 vT_CIPValve.fastStop();
 vI_sprayball.fastStop();
 vH_Sprayball.fastStop();
-CIP_output.CIP_Ready_for_OilFlush:=FALSE;
-CIP_output.CIP_OilFlush_Completed:=FALSE;
+state.pumpRequest:=FALSE;
 CIP_output.CIP_purge_request:=FALSE;
-CIP_output.CIP_blow_request := FALSE;
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].close:= TRUE;
 END_FOR

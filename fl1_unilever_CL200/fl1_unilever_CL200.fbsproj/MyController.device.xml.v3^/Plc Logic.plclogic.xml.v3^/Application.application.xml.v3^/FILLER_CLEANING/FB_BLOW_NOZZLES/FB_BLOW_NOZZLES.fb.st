@@ -46,7 +46,6 @@ VAR_OUTPUT
 END_VAR
 VAR
 	distep_FB_NozzlesBlowing	: E_NozzlesBlowingStep:= E_NozzlesBlowingStep.IDLE;
-	distep_prev_step		: E_NozzlesBlowingStep;
 	
 	xStartNozzlesBlowing	: BOOL;
 	xCheckTankEmpty			: BOOL;
@@ -86,10 +85,6 @@ timManifoldBlow				:= REAL_TO_TIME (param.timeManifoldBlow * 1000);
 state.drain:= vF_TankDrainValve.state.out;
 state.distep:= distep_FB_NozzlesBlowing;
 (* ################################################################################################################################ *)
-IF xStartNozzlesBlowing THEN
-	CIP_output.CIP_pump_speed:=param.CIPsupplyPumpSpeed;
-	CIP_output.CIP_return_pump_speed:=param.CIPreturnPumpSpeed;
-END_IF
 (* ################################################################################################################################ *)
 IF (volumeMeasureBuffertank <= 5) THEN
 	xCheckTankEmpty:= TRUE;	

@@ -165,7 +165,6 @@ distep_AutoClean:= E_NozzlesWorkerStep.END;
 E_NozzlesWorkerStep.END:
 
 CIP_Outputs.CIP_ready:=FALSE;
-CIP_Outputs.CIP_open_drain:=FALSE;
 
 
 xMB_TankPressure_OFF:= FALSE;

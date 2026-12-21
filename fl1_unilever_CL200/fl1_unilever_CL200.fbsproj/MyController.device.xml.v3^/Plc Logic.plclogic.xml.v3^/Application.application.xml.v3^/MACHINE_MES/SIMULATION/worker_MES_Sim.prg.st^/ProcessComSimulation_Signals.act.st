@@ -23,11 +23,9 @@ END_IF
 FillerProcessCom.Command.Heartbeat:= xSimHeartbeat;
 
 (* ###################################################################################################################### *)
-CIP_Inputs.CIP_Ready:=TRUE;
-
 (* CIP station simulator - test of the auto cleaning without the CIP station.
    Answers ReadyForCIP of the filler with the CIP -> Filler signals of Filler_Integration.xlsx:
-   CipInProgress, CipStageTotalTime, CipTimeRemaining (counts down), CIP_End after the last CIP stage; CIP_BlowReady always TRUE.
+   CipInProgress, CipStageTotalTime, CipTimeRemaining (counts down), CIP_End after the last CIP stage.
    The filler splits every CIP stage time into connection / tank / nozzles cleaning (worker_autoCleaning).
    Stage time: the nozzles share of the stage must hold the whole nozzles cleaning from HMI (x rSimNozzleReserve), at least tSimCipStageTimeMin.
    Settings (online): tSimCipStageTimeMin, rSimNozzleReserve, iSimCipStages, tSimCipStageGap.
@@ -110,12 +108,9 @@ FillerProcessCom.Command.CIPInProgress := xSimCipInProgress;
 FillerProcessCom.Command.TotalCIPStageTime := diSimStageTotal;
 FillerProcessCom.Command.TimeRemainingInCIP := diSimTimeRemaining;
 FillerProcessCom.Command.CIP_End := xSimCipEnd;
-CIP_Inputs.CIP_BlowReady := TRUE; //always: FB_CLEAN_NOZZLES (end of every CIP stage) and FB_BLOW_NOZZLES wait for it
 
 FillerProcessCom.Command.PurgeToToteFillerRequestAcknowledged := TRUE;
 CIP_Inputs.CIP_running:= TRUE;
-CIP_Inputs.CIP_Return_pump_running:=TRUE; //CIP_TKR_TO_FLL_1.RT_CIP_RETURN_PUMP_RUNNING
-CIP_Inputs.CIP_Route_ok:=TRUE; //CIP_TKR_TO_FLL_1.RT_ROUTE_OK
 
 (* ###################################################################################################################### *)
 

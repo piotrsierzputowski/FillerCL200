@@ -38,15 +38,7 @@ END_IF
 
 (* ################################################# *)
 E_ConnectionCleaningStep.WAIT_CIP_READY:
-IF CIP_input.CIP_Stage <> 1 THEN
-	CIP_Output.CIP_open_drain := TRUE;
-	CIP_output.CIP_blow_request:= FALSE;
-ELSE
-	CIP_Output.CIP_open_drain := FALSE;
-	CIP_output.CIP_blow_request:= TRUE;
-END_IF
-	
-IF CIP_input.CIP_Route_ok AND CIP_input.CIP_Ready AND ((CIP_input.CIP_Stage <> 1 AND CIP_DrainValveOpen) OR (CIP_input.CIP_Stage = 1 AND CIP_input.CIP_BlowReady)) THEN
+IF CIP_DrainValveOpen THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.RESET_TIMERS;
 ELSIF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.END;	
@@ -122,12 +114,8 @@ END_IF
 (* ################################################# *)
 E_ConnectionCleaningStep.WAIT_CIP_RUNNING:
 CIP_output.CIP_ready:=TRUE;
-CIP_output.CIP_supply:=TRUE;
-CIP_output.CIP_open_drain:=FALSE;
 
-IF CIP_input.CIP_running AND CIP_input.CIP_remaining_time_stage > 0 THEN
-	CIP_output.CIP_ready_next_stage:=FALSE;
-	CIP_output.CIP_return_pump_cmd:=TRUE;
+IF CIP_input.CIP_running AND CIP_input.CIP_remaining_time > 0 THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.INLET_DRAIN_TIMER_RESET;
 ELSIF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.END;
@@ -467,7 +455,6 @@ END_IF;
 (* ################################################# *)
 E_ConnectionCleaningStep.STAGE_END_OPEN_INLET_DRAIN:
 vD_tankInletDrain.fastStart();
-CIP_output.CIP_open_drain:=FALSE;
 
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.STAGE_END_DELAY;
 
@@ -516,8 +503,6 @@ vS_ManifoldValve.fastStop();
 tankPressure.drive.stop();
 tankPressure.drive.releasePressure();
 
-CIP_output.CIP_supply:=FALSE;
-CIP_output.CIP_return_pump_cmd:=FALSE;
 
 distep_FB_ConnectionClean:= E_ConnectionCleaningStep.END_CLOSE_NOZZLES;
 
