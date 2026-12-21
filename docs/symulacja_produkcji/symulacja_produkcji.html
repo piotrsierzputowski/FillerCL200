@@ -710,7 +710,7 @@ const SPECS=[
 SPECS.push(
  {k:'sqVCyc',g:'g-seqV',l:'Liczba powtórzeń odpowietrzania (%MW488)',u:'–',min:1,max:50,step:1,def:5},
  {k:'sqVTest',g:'g-seqV',l:'Liczba cykli testowych (%MW470)',u:'–',min:0,max:50,step:1,def:5},
- {k:'sqVFinal',g:'g-seqV',l:'Czas płukania końcowego X, Y, Z (%MW483)',u:'s',min:0,max:60,step:1,def:3,m:'200'},
+ {k:'sqVFinal',g:'g-seqV',l:'Czas płukania końcowego (%MW483)',u:'s',min:0,max:60,step:1,def:3,m:'200'},
  {k:'sqCByp',g:'g-seqC',l:'Okno obejścia (bypass) w etapie CIP',u:'s',min:10,max:1200,step:5,def:60},
  {k:'sqCTank',g:'g-seqC',l:'Okno mycia zbiornika w etapie CIP',u:'s',min:10,max:1200,step:5,def:60},
  {k:'sqCNoz',g:'g-seqC',l:'Okno mycia nalewaków w etapie CIP',u:'s',min:10,max:1800,step:5,def:MD.key==='cl100'?180:120},
@@ -718,7 +718,7 @@ SPECS.push(
  {k:'sqCD',g:'g-seqC',l:'Czas mycia spustów D, F (%MW3129)',u:'s',min:1,max:600,step:1,def:10},
  {k:'sqCM',g:'g-seqC',l:'Czas mycia spustów kolektora O, P, R, S (%MW474)',u:'s',min:1,max:600,step:1,def:3,m:'200'},
  {k:'sqCAF',g:'g-seqC',l:'Czas mycia wlotu zbiornika A + F (%MW474)',u:'s',min:1,max:600,step:1,def:10,m:'100'},
- {k:'sqCMan',g:'g-seqC',l:'Czas mycia kolektora przez R, S (%MW475)',u:'s',min:1,max:600,step:1,def:5,m:'100'},
+ {k:'sqCMan',g:'g-seqC',l:'Czas mycia sekcji kolektora (%MW475)',u:'s',min:1,max:600,step:1,def:5,m:'100 c200'},
  {k:'sqCK',g:'g-seqC',l:'Przerwa między impulsami zaworu K (%MW3170)',u:'s',min:1,max:600,step:1,def:5},
  {k:'sqCEmpty',g:'g-seqC',l:'Opróżnianie zbiornika po braku medium (%MW3128)',u:'s',min:0,max:600,step:1,def:10},
  {k:'sqCNozT',g:'g-seqC',l:'Czas mycia każdej grupy nalewaków (%MW486)',u:'s',min:1,max:600,step:1,def:10},
@@ -876,15 +876,18 @@ function hydroFor(Q){
 /* ---------- maintenance sequences: venting and CIP ----------
    Built from the PLC programs: worker_autoVenting + FB_AUTO_VENTING (venting), worker_autoCleaning + FB_CLEAN_CONNECTION,
    FB_TANK_CLEANING, FB_CLEAN_NOZZLES, FB_BLOW_NOZZLES (CIP), FB_NOZZLE_POS_CLEAN (beam to the cleaning manifold).
-   CL170/CL200 run fl1_unilever, CL100 runs fl1_CL100 (one filler with 16 nozzles, CIP signals simulated by signalsSim_MAV).
+   CL170 runs fl1_unilever, CL200 runs fl1_unilever_CL200 (FIL-56/63: no X, H, I; J instead of J1, J2), CL100 runs fl1_CL100 (one filler with 16 nozzles, CIP signals simulated by signalsSim_MAV).
    Each step lists the open valves; the flow path is found from them on the piping graph of the schematic. */
 const IS100=MD.key==='cl100';
 const SEGV=NNOZ>16?['O','P','R','S']:['R','S'];          // manifold drain valve per 8 nozzles
-const JV=IS100?['J']:['J1','J2'];                         // drains of the cleaning collector under the nozzles
+const IS200=MD.key==='cl200';                             // fl1_unilever_CL200 (symulacja_mycia_FL1 / symulacja_odpowietrzania_FL1): FIL-63 no sprayball valves H, I; one drain J instead of J1, J2
+const JV=IS100||IS200?['J']:['J1','J2'];                   // drains of the cleaning collector under the nozzles
+const HI=IS200?[]:['H','I'];                               // sprayball valves (CL200: T feeds the sprayballs directly)
+const RV=IS200?['Y','Z']:['X','Y','Z'];                    // final rinse of the cleaning collector (CL200: valve X removed, FIL-56)
 const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);   // nozzle numbers (1-based)
 const ALLN=rng(1,NNOZ);
 const FLUID={prod:['Produkt','var(--accent)'],hot:['Woda gorąca (HOT_RINSE)','#e07b24'],wash:['Roztwór myjący (WASH)','#8a5cd6'],
-  cold:['Woda zimna (COLD_RINSE)','#1f8fb5'],san:['Środek dezynfekujący (SANITIZE)','#2a9d63'],water:['Woda płucząca (X/Y/Z)','#4a9fe0'],air:['Powietrze','#8d96a0']};
+  cold:['Woda zimna (COLD_RINSE)','#1f8fb5'],san:['Środek dezynfekujący (SANITIZE)','#2a9d63'],water:['Woda płucząca ('+RV.join('/')+')','#4a9fe0'],air:['Powietrze','#8d96a0']};
 const CIP_STAGES=[[2,'Płukanie gorące','HOT_RINSE','hot'],[3,'Mycie','WASH','wash'],[4,'Płukanie zimne','COLD_RINSE','cold'],
   [5,'Dezynfekcja','SANITIZE','san'],[6,'Spuszczenie','DRAIN','cold'],[7,'Przedmuch powietrzem','END_PROCESS','air']];
 const SEQ={mode:'prod',t:0,steps:[],T:1,iCur:0,warn:''};
@@ -906,15 +909,26 @@ function buildVenting(){
   st({plc:'100',ph:'Przygotowanie',n:'Start FB_AUTO_VENTING (runVenting)',d:0.5});
   st({plc:'50–70',ph:'Przygotowanie',n:'Wszystkie Bürkert 100 %, regulacja poziomu (zasilanie A) i ciśnienia w zbiorniku'+(IS100?' (nastawa odpowietrzania %MW3160)':''),d:3,open:['A'],src:tank});
   if(!IS100&&q.sqVEmpty) st({plc:'80–90',ph:'Przygotowanie',n:'Zbiornik był pusty: pierwsza zmieszana faza produktu spuszczana zaworem F (poziom >3 % → <1 %)',d:25,open:['A','F'],src:tank});
-  st({plc:'100–105',ph:'Przygotowanie',n:'Ciśnienie w tolerancji, żądanie „purge to tote” do linii i czekanie na potwierdzenie'+(IS100?' (symulowane TRUE)':''),d:2,open:['A'],src:tank});
-  st({plc:'110',ph:'Przygotowanie',n:`Otwarte ${JV.join(', ')} (spust kolektora myjącego) i zasilanie produktu`,d:1,open:['A',...JV],src:tank});
+  st({plc:'100–105',ph:'Przygotowanie',n:(IS200?'Otwarty N (zbiornik → kolektor); c':'C')+'iśnienie w tolerancji, żądanie „purge to tote” do linii i czekanie na potwierdzenie'+(IS100?' (symulowane TRUE)':''),d:2,open:['A',...(IS200?['N']:[])],src:tank});
+  st({plc:'110',ph:'Przygotowanie',n:`Otwarte ${JV.join(', ')} (spust kolektora myjącego) i zasilanie produktu`,d:1,open:['A',...(IS200?['N']:[]),...JV],src:tank});
   const doseMl=IS100?1000:2000, nCyc=Math.max(1,Math.round(q.sqVCyc));
   for(let c=1;c<=nCyc;c++){
     const cy=nCyc>1?` (cykl ${c}/${nCyc})`:'';
     SEGV.forEach(v=>st({plc:IS100?(v==='R'?'260':'265'):({O:'250',P:'255',R:'260',S:'265'})[v],ph:'Spust sekcji kolektora'+cy,
       n:`Impuls zaworu ${v}: wypchnięcie powietrza i zmieszanej fazy z końca sekcji kolektora (otwarty do zgaszenia czujnika zamknięcia + 200 ms)`,d:1,open:['A','N',v,...JV],src:tank}));
-    st({plc:'270',ph:'Odpowietrzanie nalewaków'+cy,n:'Zamknięte '+SEGV.join(', ')+', zerowanie liczników impulsów przepływomierzy',d:0.5,open:['A',...JV],src:tank});
-    if(!IS100){
+    st({plc:IS200?'270–274':'270',ph:'Odpowietrzanie nalewaków'+cy,n:'Zamknięte '+SEGV.join(', ')+', zerowanie liczników impulsów przepływomierzy',d:0.5,open:['A',...(IS200?['N']:[]),...JV],src:tank});
+    if(IS200){                                         // FB_AUTO_VENTING 275-290: all nozzles open, each closes at its dose
+      const f=ventFlows(ALLN), ts=ALLN.map(i=>doseMl*q.rho/Math.max(0.1,f[i-1])), tt=Math.max(...ts), iS=ts.indexOf(tt);
+      if(tt>180){
+        st({plc:'275–280',ph:'Odpowietrzanie nalewaków'+cy,n:`Wszystkie nalewaki (${NNOZ}) otwarte do 20000 imp. (${doseMl} g); najwolniejszy nalewak ${iS+1} potrzebowałby ${fmt(tt,1)} s`,d:180,open:['A','N',...JV],noz:ALLN,src:tank});
+        st({plc:'1000',ph:'Alarm',n:'Przekroczony czas odpowietrzania 180 s (TON_MaxTimeVenting): errDosingTime, sekwencja przerwana',d:3,open:[],alarm:true});
+        SEQ.warn=`Odpowietrzanie CL200 przerwane alarmem: przy obecnych nastawach hydrauliki najwolniejszy nalewak (${iS+1}) przelewa ${doseMl} g w ${fmt(tt,1)} s, a program daje na to 180 s.`;
+        return finishVenting(L,st,true);
+      }
+      st({plc:'275–280',ph:'Odpowietrzanie nalewaków'+cy,n:`Wszystkie nalewaki (${NNOZ}) otwarte; każdy zamyka się po 20000 imp. (${doseMl} g). Najwolniejszy nalewak ${iS+1}: ${fmt(tt,1)} s (limit 180 s)`,
+        d:tt,open:['A','N',...JV],noz:{each:ALLN.map((i,k)=>[i,ts[k]])},src:tank});
+      st({plc:'290–410',ph:'Odpowietrzanie nalewaków'+cy,n:'Nalewaki zamknięte, 2 s; licznik cykli − 1',d:2,open:['A','N',...JV],src:tank});
+    } else if(!IS100){
       [[1,8,'Y','380','382'],[17,24,'Z','384','386'],[9,16,'Y','388','390'],[25,32,'Z','392','394']].forEach(([a,b,r,s1,s2])=>{
         const nz=rng(a,b), f=ventFlows(nz), tt=Math.max(...nz.map(i=>doseMl*q.rho/Math.max(0.1,f[i-1])));
         st({plc:s1,ph:'Odpowietrzanie nalewaków'+cy,n:`Nalewaki ${a}–${b} otwarte, aż licznik każdego przekroczy 20000 imp. (${doseMl} ml); płukanie kolektora zaworem ${r}. Przepływ ${fmt(Math.min(...nz.map(i=>f[i-1])),0)}–${fmt(Math.max(...nz.map(i=>f[i-1])),0)} g/s`,
@@ -951,12 +965,12 @@ function finishVenting(L,st,aborted){
     for(let k=1;k<=nT;k++) st({plc:'500–540',ph:'Cykle testowe',n:`Cykl testowy ${k}/${nT}: wszystkie nalewaki ≈${dml} ml z korektą`+(IS100?'':', płukanie kolektora Y i Z'),
       d:(IS100?1:6)+Math.max(...fl.map(f=>dml*q.rho/Math.max(1,f))),burk:'work',open:['A','N',...JV,...(IS100?[]:['Y','Z'])],noz:ALLN,src:IS100?tank:['sup','tank','air','water'],seal:!IS100});
     if(!IS100){
-      st({plc:'700',ph:'Zakończenie',n:`Płukanie końcowe kolektora zaworami X, Y, Z (${fmt(q.sqVFinal,0)} s, %MW483)`,d:q.sqVFinal,burk:'work',open:[...JV,'X','Y','Z'],src:['water']});
-      st({plc:'710',ph:'Zakończenie',n:'Odczekanie 3 s, potwierdzenie zamknięcia X, Y, Z',d:3,burk:'work',open:[...JV]});
+      st({plc:'700',ph:'Zakończenie',n:`Płukanie końcowe kolektora zaworami ${RV.join(', ')} (${fmt(q.sqVFinal,0)} s, %MW483)`,d:q.sqVFinal,burk:'work',open:[...JV,...RV],src:['water']});
+      st({plc:'710',ph:'Zakończenie',n:'Odczekanie 3 s, potwierdzenie zamknięcia '+RV.join(', '),d:3,burk:'work',open:[...JV]});
     } else st({plc:'700–710',ph:'Zakończenie',n:'Odczekanie 2 × 1 s',d:2,burk:'work',open:[...JV],seal:false});
     st({plc:'720–740',ph:'Zakończenie',n:'Czekanie na otwarty zawór spustowy linii (CIP_DrainValveOpen) i 10 s spływu',d:10,burk:'work',open:[...JV],seal:!IS100});
   }
-  st({plc:aborted?'1000':'800–850',ph:'Zakończenie',n:'Uszczelnienie OFF, zamknięcie '+JV.join(', ')+(IS100?'':', X, Y, Z')+', koniec żądania purge',d:aborted?1:9,burk:'work',seal:false});
+  st({plc:aborted?'1000':'800–850',ph:'Zakończenie',n:'Uszczelnienie OFF, zamknięcie '+JV.join(', ')+(IS100?'':', '+RV.join(', '))+', koniec żądania purge',d:aborted?1:9,burk:'work',seal:false});
   st({plc:'200 (worker)',ph:'Powrót belki',n:'Stop FB, uszczelnienie OFF, 2 s',d:2,burk:'work',seal:false});
   st({plc:'210–220',ph:'Powrót belki',n:IS100?'Belka do góry i do pozycji napełniania (backProduction)':'Belka do góry i do pozycji oczekiwania (back)',d:bt.back,beam:'rise',burk:'work',seal:false});
   return L;
@@ -974,15 +988,15 @@ function buildCip(){
   stages.forEach(([no,nm,en,fl])=>{
     const ph=`${nm} (${en})`;
     if(no===6){ // DRAIN: every drain and every nozzle open for the stage time
-      st({plc:IS100?'700':'600',ph,n:`Spuszczenie: CIP_open_drain = 1; otwarte F, D, N, ${SEGV.join(', ')}, ${JV.join(', ')}`+(IS100?', X1–X7':'')+' i wszystkie nalewaki',d:q.sqCDrain,open:['F','D','N',...SEGV,...JV],noz:ALLN,src:['tank','sup'],fl,tf:fl});
-      st({plc:IS100?'705':'605',ph,n:'Zamknięcie zaworów spuszczenia',d:1,fl}); return;
+      st({plc:IS100?'700':'600',ph,n:`Spuszczenie: CIP_open_drain = 1; otwarte F, D, N, ${SEGV.join(', ')}, ${JV.join(', ')}`+(IS100?', X1–X7':'')+(IS200?', A, T':'')+' i wszystkie nalewaki',d:q.sqCDrain,open:['F','D','N',...SEGV,...JV,...(IS200?['A','T']:[])],noz:ALLN,src:['tank','sup'],fl,tf:fl});
+      st({plc:IS100?'705':'605',ph,n:'Zamknięcie zaworów spuszczenia'+(IS200?' (D zostaje otwarty do STOP)':''),d:1,fl,open:IS200?['D']:[]}); return;
     }
     if(no===7){ blowing(st,ph); return; }
     wetStage(st,ph,fl);
     st({plc:IS100?'600–605':'500–505',ph,n:'Koniec etapu: czas pozostały = 0, odczekanie 1,2 s na odświeżenie komunikacji',d:1.2,fl});
   });
   // end of CIP: drain relief, sealing off, beam back
-  if(!IS100) st({plc:'3000–3020',ph:'Zakończenie',n:`Odciążenie ciśnienia: F, ${JV.join(', ')}, N, ${SEGV.join(', ')} otwarte 5 s`,d:5,open:['F',...JV,'N',...SEGV],src:['tank'],fl:'air',tf:'air'});
+  if(!IS100) st({plc:'3000–3020',ph:'Zakończenie',n:`Odciążenie ciśnienia: F, ${JV.join(', ')}, N, ${SEGV.join(', ')} otwarte ${IS200?10:5} s`,d:IS200?10:5,open:['F',...JV,'N',...SEGV],src:['tank'],fl:'air',tf:'air'});
   st({plc:IS100?'3000–3030':'3030–3060',ph:'Zakończenie',n:'Uszczelnienie OFF, nalewaki zamknięte, 2 s, zamknięcie spustów',d:3,seal:false,burk:'work'});
   st({plc:IS100?'3040–3050':'3070–3090',ph:'Powrót belki',n:'Belka do góry i do pozycji wyjściowej',d:bt.back,beam:'rise',seal:false,burk:'work'});
   return L;
@@ -1001,6 +1015,7 @@ function wetStage(st,ph,fl){
       add({plc:'230–310',ph,n:'D otwarty, po 1 s zamknięte A i F',d:1,open:['D'],src:['sup']});
     } else {
       add({plc:'120–130',ph,n:`Płukanie spustu wlotu: CIP → D → powrót (${fmt(q.sqCD,0)} s, %MW3129)`,d:q.sqCD,open:['D'],src:['sup']});
+      if(IS200){ add({plc:'200–310',ph,n:`Wlot zbiornika: CIP → A → zbiornik → F → powrót (${fmt(q.sqCM,0)} s, %MW474); poziom > max zamyka A, < min + 2 otwiera A; sekcje kolektora myte w oknie nalewaków`,d:q.sqCM+1,open:['A','F'],src:['sup']}); continue; }
       add({plc:'200–220',ph,n:`Wlot i spust zbiornika: CIP → A → zbiornik → F → powrót (${fmt(q.sqCD,0)} s); poziom >max → D`,d:q.sqCD+1,open:['A','F'],src:['sup']});
       SEGV.forEach((v,k)=>add({plc:['240','250–265','270–285','290–305'][k],ph,n:`Sekcja kolektora nalewaków ${k*8+1}–${k*8+8}: CIP → A → zbiornik → N → kolektor → spust ${v} (${fmt(q.sqCM,0)} s, %MW474)`,d:q.sqCM+1,open:['A','N',v],src:['sup']}));
     }
@@ -1008,8 +1023,8 @@ function wetStage(st,ph,fl){
   add({plc:'500–510',ph,n:'Koniec obejścia: D otwarty 1 s, zamknięcie A, F, N, spustów',d:1,open:['D'],src:['sup']});
   // tank window: both sprayballs, K pulses 400 ms every %MW3170
   add({plc:'5–110',ph,n:'Mycie zbiornika: CIP_supply, pompa powrotna',d:2,src:['air'],tf:'air'});
-  add({plc:'300',ph,n:`Mycie zbiornika: CIP → T → kule natryskowe H i I → zbiornik → F → powrót; zawór K impulsy 0,4 s co ${fmt(q.sqCK,0)} s (%MW3170)`,d:Math.max(2,T1-c),open:['T','H','I','F'],pulse:{v:'K',on:0.4,off:q.sqCK},src:['sup']});
-  add({plc:'470–480',ph,n:'D otwarty 1 s, zamknięcie A, H, I, K, T',d:1,open:['D','F'],src:['tank']});
+  add({plc:'300',ph,n:`Mycie zbiornika: CIP → T → kule natryskowe${IS200?'':' H i I'} → zbiornik → F → powrót; zawór K impulsy 0,4 s co ${fmt(q.sqCK,0)} s (%MW3170)`,d:Math.max(2,T1-c),open:['T',...HI,'F'],pulse:{v:'K',on:0.4,off:q.sqCK},src:['sup']});
+  add({plc:'470–480',ph,n:'D otwarty 1 s, zamknięcie A, '+(IS200?'':'H, I, ')+'K, T',d:1,open:['D','F'],src:['tank']});
   add({plc:'505–530',ph,n:`Wypchnięcie resztek powietrzem: zbiornik pod ciśnieniem → F, potem ${fmt(q.sqCEmpty,0)} s (%MW3128)`,d:5+q.sqCEmpty,open:['F'],src:['air','tank'],tf:'air'});
   // nozzle window
   add({plc:'0–40',ph,n:'Mycie nalewaków: obsługa spustu do CIP, ciśnienie w zbiorniku',d:3,src:['air'],tf:'air'});
@@ -1021,14 +1036,26 @@ function wetStage(st,ph,fl){
     for(let r=1;r<=Math.max(1,Math.round(q.sqCRep))&&c<T2;r++) [[1,8],[9,16]].forEach(([a,b])=>{ if(c<T2) add({plc:'410–420',ph,n:`Cykl ${r}/${Math.round(q.sqCRep)} (%MW353): nalewaki ${a}–${b} otwarte ${fmt(q.sqCNozT,0)} s: CIP → A → zbiornik → N → węże → przepływomierze → Bürkert 100 % → nalewaki → kolektor myjący → J`,d:q.sqCNozT,open:['A','N','J'],noz:rng(a,b),src:['sup']}); });
     add({plc:'440–460',ph,n:'Koniec mycia nalewaków: N i D otwarte, zamknięcie A, CIP_supply = 0',d:1,open:['N','D'],src:['tank']});
     add({plc:'470–500',ph,n:`Opróżnienie zbiornika (≤3 %) i ${fmt(q.sqCEmpty,0)} s`,d:5+q.sqCEmpty,open:['N','D'],src:['tank']});
-  } else {
-    add({plc:'110',ph,n:'H, I, T, N, A otwarte; CIP_supply, pompa powrotna',d:2,open:['A','T','H','I','N'],src:['sup']});
-    add({plc:'230',ph,n:'Zamknięte H, I, T i spusty O–S; otwarte J1, J2',d:1,open:['A','N',...JV],src:['sup']});
+  } else if(IS200){
+    add({plc:'110',ph,n:'A otwarty, D zamknięty; CIP_supply, CIP_ready, pompa powrotna',d:2,open:['A'],src:['sup']});
+    SEGV.forEach((v,k)=>add({plc:'150–180',ph,n:`Sekcja kolektora nalewaków ${k*8+1}–${k*8+8}: CIP → A → zbiornik → N → kolektor → spust ${v} (${fmt(q.sqCMan,0)} s, %MW475); poziom < min zamyka N do odbudowy poziomu`,d:q.sqCMan+1,open:['A','N',v],src:['sup']}));
+    add({plc:'230',ph,n:'Zamknięte O, P, R, S; otwarty J, N zostaje otwarty',d:1,open:['A','N',...JV],src:['sup']});
     let r=0;
     while(c<T2){ r++; for(const [a,b] of [[1,8],[9,16],[17,24],[25,32]]){ if(c>=T2) break;
-      add({plc:'410–420',ph,n:`Grupa ${a}–${b} (cykl ${r}) otwarta ${fmt(q.sqCNozT,0)} s (%MW486): CIP → A → zbiornik → N → węże → przepływomierze → Bürkert 100 % → nalewaki → kolektor myjący → J1, J2`,d:Math.min(q.sqCNozT,Math.max(0.5,T2-c)),open:['A','N',...JV],noz:rng(a,b),src:['sup']});
+      add({plc:'410',ph,n:`Grupa ${a}–${b} (cykl ${r}) otwarta ${fmt(q.sqCNozT,0)} s (%MW486, grupowanie po 8): CIP → A → zbiornik → N → węże → przepływomierze → Bürkert 100 % → nalewaki → kolektor myjący → J`,d:Math.min(q.sqCNozT,Math.max(0.5,T2-c)),open:['A','N',...JV],noz:rng(a,b),src:['sup']});
+      add({plc:'415–420',ph,n:'Nalewaki zamknięte 0,5 s',d:0.5,open:['A','N',...JV],src:['sup']}); } }
+    add({plc:'435',ph,n:'Koniec etapu: Blow request = 1, D otwarty, 1 s i czekanie na CIP_BlowReady',d:1,open:['A','N','D',...JV],src:['sup']});
+    add({plc:'440',ph,n:'Zamknięty A, CIP_supply = 0',d:0.5,open:['N','D',...JV],src:['tank']});
+    add({plc:'450–470',ph,n:'Wszystkie nalewaki otwarte do opróżnienia zbiornika (≤ 5 %) + 5 s',d:10,open:['N','D',...JV],noz:ALLN,src:['air','tank'],tf:'air'});
+    add({plc:'1000–1030',ph,n:'Zamknięcie A, F, J, K, N, O, P, R, S i nalewaków, CIP_supply i pompa powrotna OFF; D zostaje otwarty',d:1,open:['D']});
+  } else {
+    add({plc:'110',ph,n:(IS200?'':'H, I, ')+'T, N, A otwarte; CIP_supply, pompa powrotna',d:2,open:['A','T',...HI,'N'],src:['sup']});
+    add({plc:'230',ph,n:'Zamknięte '+(IS200?'':'H, I, ')+'T i spusty O–S; otwarte '+JV.join(', '),d:1,open:['A','N',...JV],src:['sup']});
+    let r=0;
+    while(c<T2){ r++; for(const [a,b] of [[1,8],[9,16],[17,24],[25,32]]){ if(c>=T2) break;
+      add({plc:'410–420',ph,n:`Grupa ${a}–${b} (cykl ${r}) otwarta ${fmt(q.sqCNozT,0)} s (%MW486): CIP → A → zbiornik → N → węże → przepływomierze → Bürkert 100 % → nalewaki → kolektor myjący → ${JV.join(', ')}`,d:Math.min(q.sqCNozT,Math.max(0.5,T2-c)),open:['A','N',...JV],noz:rng(a,b),src:['sup']});
       add({plc:'415',ph,n:'Nalewaki zamknięte 0,5 s',d:0.5,open:['A','N',...JV],src:['sup']}); } }
-    add({plc:'500–520',ph,n:'Koniec okna nalewaków: żądanie przedmuchu, D otwarty, J zamknięte; zamknięcie H, I, T, A; 15 s',d:16,open:['D'],src:['tank']});
+    add({plc:'500–520',ph,n:'Koniec okna nalewaków: żądanie przedmuchu, D otwarty, '+JV.join(', ')+' zamknięte; zamknięcie '+(IS200?'':'H, I, ')+'T, A; 15 s',d:16,open:['D'],src:['tank']});
     add({plc:'530–540',ph,n:'Wydmuch zbiornika i kolektora: F i O, P, R, S otwarte do opróżnienia zbiornika',d:8,open:['F','N',...SEGV],src:['air','tank'],tf:'air'});
     [[1,8],[9,16],[17,24],[25,32]].forEach(([a,b])=>add({plc:'550–620',ph,n:`Wydmuch nalewaków ${a}–${b} do kolektora (5 s)`,d:5,open:['N',...JV],noz:rng(a,b),src:['air','tank'],tf:'air'}));
     add({plc:'1000–1050',ph,n:'Zamknięcie zaworów, 10 s, CIP_supply i pompa powrotna OFF',d:10});
@@ -1039,6 +1066,7 @@ function blowing(st,ph){
   if(IS100) st(Object.assign({plc:'100–110',ph,n:`Przedmuch wlotu: A i F otwarte (${fmt(q.sqBIn,0)} s, %MW3133)`,d:q.sqBIn,open:['A','F'],src:['sup']},a));
   else st(Object.assign({plc:'5',ph,n:'Żądanie przedmuchu (CIP_blow_request), czekanie na ReadyToBlow',d:2},a));
   st(Object.assign({plc:IS100?'200–210':'20–30',ph,n:'Napełnienie zbiornika sprężonym powietrzem do nastawy (%MW3135)',d:3,src:['air']},a));
+  if(IS200) st(Object.assign({plc:'40–60',ph,n:'Przedmuch wlotu: zbiornik → kule myjące → T → linia wlotu → D (30 s, stała timInletBlow)',d:30,open:['T','D'],src:['air']},a));
   for(let k=1;k<=Math.round(q.sqBTN);k++){
     st(Object.assign({plc:IS100?'220–270':'100–150',ph,n:`Przedmuch zbiornika ${k}/${Math.round(q.sqBTN)}: F otwarty ${fmt(q.sqBTO,0)} s (%MW3142)`,d:q.sqBTO,open:['F'],src:['air']},a));
     st(Object.assign({plc:IS100?'220–270':'100–150',ph,n:`Przerwa ${fmt(q.sqBTC,0)} s (%MW3141)`,d:q.sqBTC,src:['air']},a));
@@ -1046,11 +1074,15 @@ function blowing(st,ph){
   SEGV.forEach(v=>st(Object.assign({plc:IS100?'310–350':'200–240',ph,n:`Przedmuch sekcji kolektora: N + ${v} (${fmt(q.sqBM,0)} s, %MW3140)`,d:q.sqBM,open:['N',v],src:['air']},a)));
   for(let k=1;k<=Math.round(q.sqBNN);k++) st(Object.assign({plc:IS100?'400–430':'300–330',ph,n:`Przedmuch nalewaków po kolei, ${fmt(q.sqBN,0)} s każdy (%MW3136), cykl ${k}/${Math.round(q.sqBNN)} (%MW3138)`,
     d:q.sqBN*NNOZ,open:IS100?['N']:['N',...JV],noz:{seq:ALLN,each:q.sqBN},src:['air']},a));
-  st(Object.assign({plc:IS100?'440–450':'340–370',ph,n:'A zamknięty, wszystkie nalewaki otwarte do opróżnienia zbiornika + 10 s',d:15,open:IS100?['N']:['N',...JV],noz:ALLN,src:['air']},a));
+  st(Object.assign({plc:IS100?'440–450':'340–370',ph,n:'A zamknięty, wszystkie nalewaki otwarte do opróżnienia zbiornika + '+(IS200?`${fmt(q.sqCEmpty,0)} s (%MW3128)`:'10 s'),d:IS200?5+q.sqCEmpty:15,open:IS100?['N']:['N',...JV],noz:ALLN,src:['air']},a));
   if(IS100){
     st(Object.assign({plc:'510–520',ph,n:`N zamknięty, A otwarty: przedmuch wstecz przez wlot (${fmt(q.sqBLoop,0)} s, %MW3147)`,d:q.sqBLoop,open:['A'],src:['air']},a));
     st(Object.assign({plc:'610–620',ph,n:`N otwarty (${fmt(q.sqBPump,0)} s, %MW3137)`,d:q.sqBPump,open:['N'],src:['air']},a));
     st(Object.assign({plc:'1100–1130',ph,n:'Zrzut ciśnienia: Bürkert 100 %, R i S otwarte 5 s; Bürkert do nastawy',d:5,open:['N','R','S'],src:['tank']},a));
+  } else if(IS200){
+    st(Object.assign({plc:'400–410',ph,n:'Zrzut ciśnienia, nalewaki zamknięte; O, P, R, S otwarte do spadku ciśnienia < 0,1 bar (5 s)',d:5,open:['N',...SEGV],src:['tank']},a));
+    st(Object.assign({plc:'420–430',ph,n:'O, P, R, S zamknięte, 15 s',d:15},a));
+    st(Object.assign({plc:'1000–1240',ph,n:'Bürkert do nastawy, zamknięcie zaworów i nalewaków, J otwarty jeszcze 5 s, potem zamknięty; CIP_supply, pompa i Blow request OFF',d:5,open:[...JV]},a));
   } else st(Object.assign({plc:'400–430',ph,n:'Zrzut ciśnienia, nalewaki zamknięte, 5 s + 15 s; Bürkert do nastawy',d:20},a));
 }
 
@@ -1063,8 +1095,8 @@ function seqGraph(){
   e('A',[[120,95],[220,95]],'n1','tank','A',[172,95],'h');
   e('D',[[120,95],[120,352],[14,352]],'n1','ret','D',[120,228],'v');
   e('T',[[120,95],[120,30],[282,30]],'n1','sb','T',[165,30],'h');
-  e('H',[[245,30],[245,62]],'sb','tank','H',[245,46],'v');
-  e('I',[[282,30],[282,62]],'sb','tank','I',[282,46],'v');
+  if(IS200){ e('sbH',[[245,30],[245,62]],'sb','tank'); e('sbI',[[282,30],[282,62]],'sb','tank'); }   // sprayballs fed by T directly
+  else { e('H',[[245,30],[245,62]],'sb','tank','H',[245,46],'v'); e('I',[[282,30],[282,62]],'sb','tank','I',[282,46],'v'); }
   e('AIR',[[306,10],[306,62]],'air','tank','AIR',[306,34],'v');
   e('K',[[320,80],[366,80]],'tank','vent','K',[343,80],'h');
   e('F',[[250,200],[250,352],[14,352]],'tank','ret','F',[250,290],'v');
@@ -1077,7 +1109,7 @@ function seqGraph(){
     e(SEGV[k],[[xd,PIPE_Y],[xd,204],[728,204]],'d'+k,'dh',SEGV[k],[xd,218],'v');
   }
   e('dh',[[728,204],[728,352],[14,352]],'dh','ret');
-  if(!IS100) [['X',298],['Y',308],['Z',318]].forEach(([v,y])=>e(v,[[756,264],[748,264],[748,y],[COL[1],y]],'water','col',v,[724,y],'h'));
+  if(!IS100) [['X',298],['Y',308],['Z',318]].filter(([v])=>RV.includes(v)).forEach(([v,y])=>e(v,[[756,264],[748,264],[748,y],[COL[1],y]],'water','col',v,[724,y],'h'));
   JV.forEach((v,k)=>{ const x=IS100?430:(k?650:430); e(v,[[x,322],[x,352],[14,352]],'col','ret',v,[x,337],'v'); });
   return E;
 }
@@ -1138,7 +1170,7 @@ function seqRebuild(){
   SEQ.steps=SEQ.mode==='vent'?buildVenting():buildCip();
   let t=0; SEQ.steps.forEach(s=>{ s.t0=t; t+=s.d; }); SEQ.T=t||1; SEQ.t=Math.min(frac*SEQ.T,SEQ.T);
   const mm=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;
-  $('seqSum').innerHTML=(SEQ.mode==='vent'?`Odpowietrzanie wg ${IS100?'fl1_CL100':'fl1_unilever'}: ${SEQ.steps.length} kroków, łącznie ${mm(SEQ.T)} min.`:`Mycie CIP wg ${IS100?'fl1_CL100':'fl1_unilever'}: ${SEQ.steps.length} kroków, łącznie ${mm(SEQ.T)} min (czasy okien etapów jak w symulatorze CIP z programu).`)
+  $('seqSum').innerHTML=(SEQ.mode==='vent'?`Odpowietrzanie wg ${IS100?'fl1_CL100':IS200?'fl1_unilever_CL200':'fl1_unilever'}: ${SEQ.steps.length} kroków, łącznie ${mm(SEQ.T)} min.`:`Mycie CIP wg ${IS100?'fl1_CL100':IS200?'fl1_unilever_CL200':'fl1_unilever'}: ${SEQ.steps.length} kroków, łącznie ${mm(SEQ.T)} min (czasy okien etapów jak w symulatorze CIP z programu).`)
     +(SEQ.warn?` <span class="hwarn">${SEQ.warn}</span>`:'');
   $('seqList').innerHTML=`<table class="rt seqt"><thead><tr><th>Start</th><th>Krok PLC</th><th>Etap</th><th>Co się dzieje</th><th>Czas</th></tr></thead><tbody>`
     +SEQ.steps.map((s,i)=>`<tr data-i="${i}"${s.alarm?' class="alarm"':''}><td>${mm(s.t0)}</td><td>${s.plc}</td><td>${s.ph}</td><td>${s.n}${s.open.length?`<div class="sv">otwarte: ${s.open.join(', ')}${s.pulse?', '+s.pulse.v+' (impulsy)':''}</div>`:''}</td><td>${fmt(s.d,1)} s</td></tr>`).join('')+'</tbody></table>';
@@ -1607,7 +1639,7 @@ function drawHydro(){
 }
 
 /* ---------- UI: venting and CIP ---------- */
-SPECS.filter(s=>s.m&&s.m!==(IS100?'100':'200')).forEach(s=>{ $('r_'+s.k).closest('.p').hidden=true; });
+SPECS.filter(s=>s.m&&!s.m.split(' ').some(t=>t===(IS100?'100':'200')||(IS200&&t==='c200'))).forEach(s=>{ $('r_'+s.k).closest('.p').hidden=true; });
 if(IS100) $('sqVEmptyL').hidden=true;
 $('sqStages').innerHTML=CIP_STAGES.map(([no,nm,en])=>`<label class="chk"><input type="checkbox" data-st="${no}"${P.sqSt[no]?' checked':''}> ${nm} <span class="u">(${no} ${en})</span></label>`).join('');
 $('sqStages').addEventListener('change',e=>{ const no=e.target.dataset.st; if(!no) return; P.sqSt[no]=e.target.checked; seqRebuild(); });
@@ -1653,7 +1685,7 @@ function seqUpdate3D(d,now){
   const jf=[...d.act.entries()].find(([id])=>id.startsWith('br')); if(jf) streamMesh.material.color.set(fluidHex(jf[1]));
   // glow: tanks and piping when the tank or the product manifold carries flow, the cleaning manifold when the nozzles or rinse feed it
   const pulse=.16+.1*Math.sin(now/300);
-  const tankF=['A','H','I','F','N','AIR','T'].map(k=>d.act.get(k)).find(Boolean), colF=[...d.act.entries()].find(([id])=>/^(br|X|Y|Z)/.test(id));
+  const tankF=['A','H','I','sbH','sbI','F','N','AIR','T'].map(k=>d.act.get(k)).find(Boolean), colF=[...d.act.entries()].find(([id])=>/^(br|X|Y|Z)/.test(id));
   flowMats.forEach(m=>{ const f=m.userData.flow==='col'?(colF&&colF[1]):tankF; if(f){ m.emissive.set(fluidHex(f)); m.emissive.multiplyScalar(pulse); } else m.emissive.setRGB(0,0,0); });
 }
 function seqHud(d){
