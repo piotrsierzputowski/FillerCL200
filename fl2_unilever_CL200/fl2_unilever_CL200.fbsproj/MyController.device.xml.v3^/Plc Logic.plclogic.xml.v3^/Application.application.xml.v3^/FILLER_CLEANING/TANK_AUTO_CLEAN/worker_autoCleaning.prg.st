@@ -392,12 +392,9 @@ machine.vO_ManifoldValve.fastStart();
 machine.vP_ManifoldValve.fastStart();
 machine.vR_ManifoldValve.fastStart();
 machine.vS_ManifoldValve.fastStart();
-machine.vJ1_collectorDrainValve.fastStart();
-machine.vJ2_collectorDrainValve.fastStart();
+machine.vJ_collectorDrainValve.fastStart();
 machine.vA_MainInletValve.fastStart();
 machine.vT_CIPValve.fastStart();
-machine.vH_sprayBollsValve.fastStart();
-machine.vI_sprayBollsValve.fastStart();
 FOR inx:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.nozzles[inx].open:= TRUE;
 	fillerMachine.nozzles[inx].close:= FALSE;	
@@ -426,12 +423,9 @@ machine.vO_ManifoldValve.fastStop();
 machine.vP_ManifoldValve.fastStop();
 machine.vR_ManifoldValve.fastStop();
 machine.vS_ManifoldValve.fastStop();
-machine.vJ1_collectorDrainValve.fastStop();
-machine.vJ2_collectorDrainValve.fastStop();
+machine.vJ_collectorDrainValve.fastStop();
 machine.vA_MainInletValve.fastStop();
 machine.vT_CIPValve.fastStop();
-machine.vH_sprayBollsValve.fastStop();
-machine.vI_sprayBollsValve.fastStop();
 FOR inx:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.nozzles[inx].open:= FALSE;
 	fillerMachine.nozzles[inx].close:= TRUE;	
@@ -472,10 +466,7 @@ xCleaningProcedureDone:= TRUE;
 machine.vA_MainInletValve.faststop();
 machine.vD_inletDrainValve.faststop();
 machine.vF_TankDrainValve.faststop();
-machine.vH_sprayBollsValve.faststop();
-machine.vI_sprayBollsValve.fastStop();
-machine.vJ1_collectorDrainValve.faststop();
-machine.vJ2_collectorDrainValve.fastStop();
+machine.vJ_collectorDrainValve.faststop();
 machine.vN_ManifoldValve.fastStop();
 
 machine.vK_cleaningValve.faststop();
@@ -525,8 +516,6 @@ xMB_RefillingTank			:= FALSE;
 machine.vA_MainInletValve.faststop();
 machine.vD_inletDrainValve.faststop();
 machine.vF_TankDrainValve.faststop();
-machine.vH_sprayBollsValve.faststop();
-machine.vI_sprayBollsValve.fastStop();
 // J1, J2 stay open: collector pressure release in STOP_WAIT_PRESSURE before the sealing is released
 machine.vN_ManifoldValve.fastStop();
 machine.vK_cleaningValve.faststop();
@@ -561,8 +550,7 @@ END_IF
 (* ################################################# *)
 E_AutoCleaningStep.STOP_WAIT_PRESSURE:
 machine.vF_TankDrainValve.fastStart();
-machine.vJ1_collectorDrainValve.fastStart();
-machine.vJ2_collectorDrainValve.fastStart();
+machine.vJ_collectorDrainValve.fastStart();
 machine.vN_ManifoldValve.fastStart();
 
 machine.vO_ManifoldValve.fastStart();
@@ -580,8 +568,7 @@ END_IF
 (* ################################################# *)
 E_AutoCleaningStep.STOP_SEALING_VALVE:
 machine.sealingCleanValve.fastStop ();
-machine.vJ1_collectorDrainValve.fastStop();
-machine.vJ2_collectorDrainValve.fastStop();
+machine.vJ_collectorDrainValve.fastStop();
 distep_AutoCleaning:= E_AutoCleaningStep.STOP_CLOSE_NOZZLES;	
 
 
@@ -618,8 +605,7 @@ FOR inx:= 1 TO machine.config.iNozzleNumbers DO
 END_FOR
 
 machine.vF_TankDrainValve.fastStop();
-machine.vJ1_collectorDrainValve.fastStop();
-machine.vJ2_collectorDrainValve.fastStop();
+machine.vJ_collectorDrainValve.fastStop();
 machine.vN_ManifoldValve.fastStop();
 
 machine.vO_ManifoldValve.fastStop();
@@ -674,8 +660,6 @@ xMB_RefillingTank			:= FALSE;
 machine.vA_MainInletValve.faststop();
 machine.vD_inletDrainValve.faststop();
 machine.vF_TankDrainValve.faststop();
-machine.vH_sprayBollsValve.faststop();
-machine.vI_sprayBollsValve.fastStop();
 machine.vN_ManifoldValve.fastStop();
 machine.vK_cleaningValve.faststop();
 
@@ -703,8 +687,7 @@ TON_CollectorRelease(IN:= FALSE);
 IF machine.state.emergencyDelayed AND machine.sealingCleanValve.state.out THEN
 	distep_AutoCleaning:= E_AutoCleaningStep.ERROR_COLLECTOR_RELEASE;
 ELSE
-	machine.vJ1_collectorDrainValve.faststop();
-	machine.vJ2_collectorDrainValve.fastStop();
+	machine.vJ_collectorDrainValve.faststop();
 	machine.sealingCleanValve.fastStop();
 	distep_AutoCleaning:= E_AutoCleaningStep.IDLE;
 END_IF
@@ -716,15 +699,13 @@ FOR inx:= 1 TO 32 DO
 	fillerMachine.nozzles[inx].open:= FALSE;
 	fillerMachine.nozzles[inx].close:= TRUE;	
 END_FOR
-machine.vJ1_collectorDrainValve.fastStart();
-machine.vJ2_collectorDrainValve.fastStart();
+machine.vJ_collectorDrainValve.fastStart();
 
 TON_CollectorRelease(IN:= TRUE, PT:= T#10S);
 IF (TON_CollectorRelease.Q AND (NOT machine.nozzlesCleaning.state.collectorRelease) AND (NOT machine.tankEmptying.state.collectorRelease))
 	OR (NOT machine.state.emergencyDelayed) THEN
 	TON_CollectorRelease(IN:= FALSE);
-	machine.vJ1_collectorDrainValve.faststop();
-	machine.vJ2_collectorDrainValve.fastStop();
+	machine.vJ_collectorDrainValve.faststop();
 	machine.sealingCleanValve.fastStop();
 	distep_AutoCleaning:= E_AutoCleaningStep.IDLE;
 END_IF

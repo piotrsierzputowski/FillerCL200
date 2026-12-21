@@ -24,8 +24,6 @@ VAR_INPUT
 END_VAR
 VAR_IN_OUT
 	prodFeeding					: FB_ACTUATOR;
-	sprayball					: FB_ACTUATOR;
-	sprayball2					: FB_ACTUATOR;
 END_VAR
 VAR_OUTPUT
 	state						: TANK_VOLUME_STATE;	
@@ -138,7 +136,6 @@ END_IF
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-state.outSprayBall		:= sprayball.state.out OR sprayball2.state.out;
 state.outProductFeeding	:= xFeedRequest;
 
 state.distep_FB_TankVolume:= distep_FB_TankVolume;

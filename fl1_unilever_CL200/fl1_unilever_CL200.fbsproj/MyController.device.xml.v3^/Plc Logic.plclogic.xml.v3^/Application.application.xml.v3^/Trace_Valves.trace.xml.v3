@@ -133,7 +133,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.io.out.J1_CollectorDrainValve</Single>
+          <Single Name="VariableName" Type="string">machine.io.out.J_CollectorDrainValve</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-10496</Single>
           <Single Name="GraphName" Type="string"></Single>

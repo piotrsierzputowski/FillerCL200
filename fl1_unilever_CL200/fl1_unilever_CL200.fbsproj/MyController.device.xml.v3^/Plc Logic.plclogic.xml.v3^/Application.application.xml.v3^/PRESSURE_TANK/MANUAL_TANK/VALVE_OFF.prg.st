@@ -46,7 +46,6 @@ machine.tankPressure.drive.manualPressureFeedOff();
 machine.tankVolume.drive.closeInputValve ();
 machine.vF_TankDrainValve.fastStop ();
 machine.vK_cleaningValve.fastStop ();
-machine.vH_sprayBollsValve.fastStop ();
 machine.io.out.AirpressureFeedingWaterpump:= FALSE;
 
 machine.vN_ManifoldValve.fastStop();

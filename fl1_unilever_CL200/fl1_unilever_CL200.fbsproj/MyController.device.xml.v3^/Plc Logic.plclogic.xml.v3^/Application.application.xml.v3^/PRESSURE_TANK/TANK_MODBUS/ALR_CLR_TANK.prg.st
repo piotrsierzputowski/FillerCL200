@@ -78,8 +78,8 @@ IF (g_W_Tank_Err2_CLR <>0) THEN
 	IF (g_W_Tank_Err2_CLR.9) THEN	xTank_MBErr_CleaningValve_R_C:= FALSE;		g_W_Tank_Err2_CLR:= g_W_Tank_Err2_CLR AND ( 2#1111_1101_1111_1111);	END_IF
 	IF (g_W_Tank_Err2_CLR.10) THEN	xTank_MBErr_CleaningValve_S_O:= FALSE;	g_W_Tank_Err2_CLR:= g_W_Tank_Err2_CLR AND ( 2#1111_1011_1111_1111);	END_IF
 	IF (g_W_Tank_Err2_CLR.11) THEN	xTank_MBErr_CleaningValve_S_C:= FALSE;	g_W_Tank_Err2_CLR:= g_W_Tank_Err2_CLR AND ( 2#1111_0111_1111_1111);	END_IF
-	IF (g_W_Tank_Err2_CLR.12) THEN	xTank_MBErr_CollectorDrainValve_J1_O:= FALSE;		g_W_Tank_Err2_CLR:= g_W_Tank_Err2_CLR AND ( 2#1110_1111_1111_1111);	END_IF
-	IF (g_W_Tank_Err2_CLR.13) THEN	xTank_MBErr_CollectorDrainValve_J1_C:= FALSE;		g_W_Tank_Err2_CLR:= g_W_Tank_Err2_CLR AND ( 2#1101_1111_1111_1111);	END_IF
+	IF (g_W_Tank_Err2_CLR.12) THEN	xTank_MBErr_CollectorDrainValve_J_O:= FALSE;		g_W_Tank_Err2_CLR:= g_W_Tank_Err2_CLR AND ( 2#1110_1111_1111_1111);	END_IF
+	IF (g_W_Tank_Err2_CLR.13) THEN	xTank_MBErr_CollectorDrainValve_J_C:= FALSE;		g_W_Tank_Err2_CLR:= g_W_Tank_Err2_CLR AND ( 2#1101_1111_1111_1111);	END_IF
 	IF (g_W_Tank_Err2_CLR.14) THEN	xTank_MBErr_ProductFeedingValve_A_O:= FALSE;		g_W_Tank_Err2_CLR:= g_W_Tank_Err2_CLR AND ( 2#1011_1111_1111_1111);	END_IF
 	IF (g_W_Tank_Err2_CLR.15) THEN	xTank_MBErr_ProductFeedingValve_A_C:= FALSE;		g_W_Tank_Err2_CLR:= g_W_Tank_Err2_CLR AND ( 2#0111_1111_1111_1111);	END_IF
 END_IF
@@ -91,14 +91,8 @@ IF (g_W_Tank_Err3_CLR <>0) THEN
 	IF (g_W_Tank_Err3_CLR.1) THEN	xTank_MBErr_ProductFeedingValve_L_C:= FALSE;		g_W_Tank_Err3_CLR:= g_W_Tank_Err3_CLR AND ( 2#1111_1111_1111_1101);	END_IF
 	IF (g_W_Tank_Err3_CLR.2) THEN	xTank_MBErr_InletDrainValve_D_O:= FALSE;			g_W_Tank_Err3_CLR:= g_W_Tank_Err3_CLR AND ( 2#1111_1111_1111_1011);	END_IF
 	IF (g_W_Tank_Err3_CLR.3) THEN	xTank_MBErr_InletDrainValve_D_C:= FALSE;			g_W_Tank_Err3_CLR:= g_W_Tank_Err3_CLR AND ( 2#1111_1111_1111_0111);	END_IF
-	IF (g_W_Tank_Err3_CLR.4) THEN	xTank_MBErr_CollectorDrainValve_J2_O:=FALSE;		g_W_Tank_Err3_CLR:= g_W_Tank_Err3_CLR AND ( 2#1111_1111_1110_1111);	END_IF
-	IF (g_W_Tank_Err3_CLR.5) THEN	xTank_MBErr_CollectorDrainValve_J2_C:=FALSE;		g_W_Tank_Err3_CLR:= g_W_Tank_Err3_CLR AND ( 2#1111_1111_1101_1111);	END_IF
 	IF (g_W_Tank_Err3_CLR.6) THEN	xTank_MBErr_ManifoldValve_N_O:=FALSE;				g_W_Tank_Err3_CLR:= g_W_Tank_Err3_CLR AND ( 2#1111_1111_1011_1111);	END_IF
 	IF (g_W_Tank_Err3_CLR.7) THEN	xTank_MBErr_ManifoldValve_N_C:=FALSE;				g_W_Tank_Err3_CLR:= g_W_Tank_Err3_CLR AND ( 2#1111_1111_0111_1111);	END_IF
-	IF (g_W_Tank_Err3_CLR.8) THEN	xTank_MBErr_CollectorDrainValve_H_O:=FALSE;			g_W_Tank_Err3_CLR:= g_W_Tank_Err3_CLR AND ( 2#1111_1110_1111_1111);	END_IF
-	IF (g_W_Tank_Err3_CLR.9) THEN	xTank_MBErr_CollectorDrainValve_H_C:=FALSE;			g_W_Tank_Err3_CLR:= g_W_Tank_Err3_CLR AND ( 2#1111_1101_1111_1111);	END_IF
-	IF (g_W_Tank_Err3_CLR.10) THEN	xTank_MBErr_CollectorDrainValve_I_O:=FALSE;			g_W_Tank_Err3_CLR:= g_W_Tank_Err3_CLR AND ( 2#1111_1011_1111_1111);	END_IF
-	IF (g_W_Tank_Err3_CLR.11) THEN	xTank_MBErr_CollectorDrainValve_I_C:=FALSE;			g_W_Tank_Err3_CLR:= g_W_Tank_Err3_CLR AND ( 2#1111_0111_1111_1111);	END_IF
 	IF (g_W_Tank_Err3_CLR.12) THEN	xTank_MBErr_RinseValveZ_O:=FALSE;					g_W_Tank_Err3_CLR:= g_W_Tank_Err3_CLR AND ( 2#1110_1111_1111_1111);	END_IF
 	IF (g_W_Tank_Err3_CLR.13) THEN	xTank_MBErr_RinseValveZ_C:=FALSE;					g_W_Tank_Err3_CLR:= g_W_Tank_Err3_CLR AND ( 2#1101_1111_1111_1111);	END_IF
 	IF (g_W_Tank_Err3_CLR.14) THEN														g_W_Tank_Err3_CLR:= g_W_Tank_Err3_CLR AND ( 2#1011_1111_1111_1111);	END_IF

@@ -37,9 +37,7 @@ STRUCT
 	RunPermissive								: BOOL;
 	A_MainInletValve							: BOOL; // 1705
 	F_TankDrainValve							: BOOL; // 1707
-	H_SprayballValve							: BOOL; // 1708
-	I_SprayballValve							: BOOL;
-	J1_CollectorDrainValve						: BOOL; // 1709
+	J_CollectorDrainValve						: BOOL; // 1709
 	K_cleaningValve								: BOOL; // 1710
 	D_InletDrainValve							: BOOL; // 1714
 	T_CIP_Valve									: BOOL;
@@ -48,7 +46,6 @@ STRUCT
 	P_Manifold_9_16_DrainValve					: BOOL;
 	R_Manifold_17_24_DrainValve					: BOOL;
 	S_Manifold_25_32_DrainValve					: BOOL;
-	J2_CollectorDrainValve						: BOOL;
 	Y_RinsingValve								: BOOL;
 	Z_RinsingValve								: BOOL;
 

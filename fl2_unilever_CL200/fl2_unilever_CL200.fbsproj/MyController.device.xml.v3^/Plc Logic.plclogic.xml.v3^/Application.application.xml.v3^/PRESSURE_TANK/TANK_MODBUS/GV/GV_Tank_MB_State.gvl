@@ -77,7 +77,6 @@ wMB_TankStateAuxValves					AT	%MW3013:WORD;	// 403014: dosing speed, refill pump
 
 xMB_DosingSpeedValve							: BOOL;
 xMB_RefillPumpValve								: BOOL;
-xMB_WashingPearValve							: BOOL;
 xMB_PropCleaningValve							: BOOL;
 
 xMB_SprayballH11								: BOOL;
@@ -175,17 +174,14 @@ wMB_TankStateValves 		AT 		%MW3041:WORD;	// 403042: tank valves A ... S
 
 xMB_InletValve1_A						: BOOL;
 xMB_ManifoldValve_N						: BOOL;
-xMB_SprayballValve_I					: BOOL;
 xMB_ManifoldValve_O						: BOOL;
 xMB_DrainInletValve_D				: BOOL;
 xMB_OverpressureValve_F					: BOOL;
-xMB_SprayballManifoldValve_H			: BOOL;
 xMB_SprayballValve_H11					: BOOL;
 xMB_SprayballValve_H12					: BOOL;
 xMB_SprayballValve_H13					: BOOL;
 xMB_MainDrainValve_I					: BOOL;
 xMB_CleaningManifoldValve_J1			: BOOL;
-xMB_AddValveForCleaning_J2				: BOOL;
 xMB_ManifoldValve_P						: BOOL;
 xMB_ManifoldValve_R						: BOOL;
 xMB_ManifoldValve_S						: BOOL;

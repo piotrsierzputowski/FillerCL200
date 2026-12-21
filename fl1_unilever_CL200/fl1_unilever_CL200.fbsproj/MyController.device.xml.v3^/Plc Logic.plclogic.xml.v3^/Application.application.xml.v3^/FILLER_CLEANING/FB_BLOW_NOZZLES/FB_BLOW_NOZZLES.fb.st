@@ -25,11 +25,8 @@ VAR_IN_OUT
 	vA_MainInletValve			: FB_ACTUATOR;
 	vD_inletDrainValve		: FB_ACTUATOR;	
 	vF_TankDrainValve		: FB_ACTUATOR;
-	vH_sprayBolls			: FB_ACTUATOR;
-	vI_sprayBolls			: FB_ACTUATOR;
 	vT_CIPValve				: FB_ACTUATOR;
-	vJ1_collectorDrainValve	: FB_ACTUATOR;
-	vJ2_collectorDrainValve	: FB_ACTUATOR;
+	vJ_collectorDrainValve	: FB_ACTUATOR;
 	vK_cleaningValve		: FB_ACTUATOR;
 	vN_ManifoldValve		: FB_ACTUATOR;
 	vO_ManifoldValve			: FB_ACTUATOR;

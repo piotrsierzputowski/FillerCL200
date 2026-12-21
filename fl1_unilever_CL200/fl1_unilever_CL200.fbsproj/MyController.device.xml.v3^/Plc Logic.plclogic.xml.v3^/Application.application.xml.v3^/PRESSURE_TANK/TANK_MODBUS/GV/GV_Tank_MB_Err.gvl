@@ -66,8 +66,8 @@ xTank_MBErr_CleaningValve_R_C		: BOOL;
 xTank_MBErr_CleaningValve_S_O		: BOOL;
 xTank_MBErr_CleaningValve_S_C		: BOOL;
 
-xTank_MBErr_CollectorDrainValve_J1_O			: BOOL;
-xTank_MBErr_CollectorDrainValve_J1_C			: BOOL;
+xTank_MBErr_CollectorDrainValve_J_O			: BOOL;
+xTank_MBErr_CollectorDrainValve_J_C			: BOOL;
 
 xTank_MBErr_ProductFeedingValve_A_O			: BOOL;
 xTank_MBErr_ProductFeedingValve_A_C			: BOOL;
@@ -85,14 +85,8 @@ xTank_MBErr_ManifoldValve_N_C			: BOOL;
 xTank_MBErr_InletDrainValve_D_O		: BOOL;
 xTank_MBErr_InletDrainValve_D_C		: BOOL;
 
-xTank_MBErr_CollectorDrainValve_J2_O			: BOOL;
-xTank_MBErr_CollectorDrainValve_J2_C			: BOOL;
 
-xTank_MBErr_CollectorDrainValve_H_O			: BOOL;
-xTank_MBErr_CollectorDrainValve_H_C			: BOOL;
 
-xTank_MBErr_CollectorDrainValve_I_O			: BOOL;
-xTank_MBErr_CollectorDrainValve_I_C			: BOOL;
 
 xTank_MBErr_RinseValveZ_O					: BOOL;
 xTank_MBErr_RinseValveZ_C					: BOOL;

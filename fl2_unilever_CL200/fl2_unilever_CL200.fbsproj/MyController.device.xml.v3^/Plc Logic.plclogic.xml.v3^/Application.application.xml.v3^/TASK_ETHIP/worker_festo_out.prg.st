@@ -55,16 +55,13 @@ __IMPLEMENTATION__
 FL_Out1.0:=	machine.io.out.A_MainInletValve;						 	//
 FL_Out1.1:=	machine.io.out.D_InletDrainValve;							 	//
 FL_Out1.2:=machine.io.out.F_TankDrainValve;						// 
-FL_Out1.3:=machine.io.out.H_SprayballValve;							// 
-FL_Out1.4:=machine.io.out.I_SprayballValve;								// 
 FL_Out1.5:=machine.io.out.T_CIP_Valve;									// 
 FL_Out1.6:=machine.io.out.N_ManifoldValve;								// 
 FL_Out1.7:=machine.io.out.O_Manifold_1_8_DrainValve;						// 
 FL_Out1.8:=	machine.io.out.P_Manifold_9_16_DrainValve;					// 
 FL_Out1.9:=	machine.io.out.R_Manifold_17_24_DrainValve;					// 
 FL_Out1.10:=machine.io.out.S_Manifold_25_32_DrainValve;					// 
-FL_Out1.11:=machine.io.out.J1_CollectorDrainValve;						// 
-FL_Out1.12:=machine.io.out.J2_CollectorDrainValve;						// 
+FL_Out1.11:=machine.io.out.J_CollectorDrainValve;						// 
 FL_Out1.13:=machine.io.out.NozzleSealingCleanValve;						// 
 FL_Out1.14:=TRUE;//FALSE;//horizontal brake								// 
 FL_Out1.15:= FALSE;	// spare (valve X removed, FIL-56)

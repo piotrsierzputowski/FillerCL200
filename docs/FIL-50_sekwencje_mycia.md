@@ -3,6 +3,8 @@
 Stan kodu na 2026-12-16 (FL1 wzorzec; logika mycia FL1 i FL2 jest identyczna, różnią się tylko `nozzlesPos_Clean` 2850/2700, podłączenie zaworu K i blokada `ClnVentActive`).
 
 > **Aktualizacja 21.12.2026 (FIL-56):** blokada FL1↔FL2 `ClnVentActive` i zawór X są usunięte z kodu (dreny osobne, fillery odseparowane). Opisy `ClnVentActive` i zaworu X poniżej dotyczą stanu sprzed zmiany.
+>
+> **Aktualizacja 21.12.2026 (FIL-63):** zawory H i I usunięte (kule zasila sam T), J1 i J2 zastąpione jednym zaworem J. Kroki z H/I poniżej działają teraz tylko przez T.
 Opis stanu obecnego powstał z czytania kodu, nie z testów na maszynie. Szczegóły każdej sekwencji (tabele wszystkich kroków) są w załącznikach S1–S3 na końcu.
 
 Legenda zaworów (pełna w S3 §0.2): **A** wlot główny zbiornika, **D** spust przyłącza wlotowego, **F** spust dna zbiornika, **H/I** kule myjące, **K** mycie odpowietrzenia (pulsowany), **N** zbiornik → rozdzielacz dysz, **O/P/R/S** spusty sekcji rozdzielacza (dysze 1–8 … 25–32), **J1/J2** spust kolektora pod dyszami, **T** zasilanie CIP kul, **sealing** uszczelnienie dysz w pozycji mycia, **dysze 1–32**, **ciśnienie** powietrza w zbiorniku.
