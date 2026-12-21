@@ -212,6 +212,9 @@ Sześć bitów przeniesiono ze słów alarmowych do nowego słowa ostrzeżeń `w
 | .4 | `xMBErr_FestoCPX_Burkert2` | `401012.5` (ALARM.149) | Festo CPX 392A2 Burkert 17-32 error | 16 |
 | .5 | `xTank_MBErr_TempOvr` | `[PTANKn]400003.2` (PTANKn.ALARM.2) | Temperature too high | 32 |
 
-Do zrobienia w `alarms.xml` (**do zrobienia**): dla każdego wiersza wpis `Type="WARN"` z `StatusReg="[b:[FLn]401013.x]"`, `ClearReg="[w:[FLn]409013]"` i `ClearVal` z tabeli (teksty i `DynamicTextMode` można przenieść ze starych wpisów); stare wpisy alarmów wyłączyć. Sprawdzić, że `comm.xml` czyta %MW1012 i pisze %MW9012 (zakresy węzła FL).
+Status HMI: **w config (niezacommitowane)**, 21.12.2026.
+- `alarms.xml`: wpisy `Type="WARN"` `FL1.WARN.0..5` i `FL2.WARN.0..5` (za `FLn.ALARM.159`), `StatusReg="[b:[FLn]401013.x]"`, `ClearReg="[w:[FLn]409013]"`, teksty i `DynamicTextMode` skopiowane ze starych wpisów. Stare wpisy (`FLn.ALARM.6/26/147/148/149`, `PTANKn.ALARM.2`) mają `Active="false"`.
+- `translations.xml`: dla nowych Id skopiowane wpisy starych alarmów (en Description, pl Name, pl Description).
+- `comm.xml` bez zmian: węzeł FL czyta blok od %MW1000, długość 90, więc %MW1012 jest w zakresie.
 
 Skutek dla MC: błąd dozowania jednej dyszy (czas dozowania, brak impulsów przepływomierza, błąd korekcji) albo przekroczony czas cyklu nie zatrzymuje już maszyny. Cykl kończy się normalnie, a dysze z błędem i niedokończone dostają `ProductOk = NOT_OK`.
