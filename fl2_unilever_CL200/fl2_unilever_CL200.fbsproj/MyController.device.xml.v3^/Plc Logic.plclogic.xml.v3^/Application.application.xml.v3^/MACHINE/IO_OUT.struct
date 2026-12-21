@@ -36,7 +36,6 @@ STRUCT
 	FL2_LampBlue								: BOOL;
 	RunPermissive								: BOOL;
 	A_MainInletValve							: BOOL; // 1705
-	D_TankDirectInput							: BOOL; // 1706
 	F_TankDrainValve							: BOOL; // 1707
 	H_SprayballValve							: BOOL; // 1708
 	I_SprayballValve							: BOOL;
@@ -47,7 +46,6 @@ STRUCT
 	I_TankDrainValve							: BOOL; // 1713
 	D_InletDrainValve							: BOOL; // 1714
 	DrainPneumaticPump							: BOOL; // 1716
-	RefillPneumaticPump							: BOOL; // 1718
 	T_CIP_Valve									: BOOL;
 	N_ManifoldValve								: BOOL;
 	O_Manifold_1_8_DrainValve					: BOOL;
@@ -55,7 +53,6 @@ STRUCT
 	R_Manifold_17_24_DrainValve					: BOOL;
 	S_Manifold_25_32_DrainValve					: BOOL;
 	J2_CollectorDrainValve						: BOOL;
-	J_CleaningManifoldValve						: BOOL;
 	Y_RinsingValve								: BOOL;
 	Z_RinsingValve								: BOOL;
 
@@ -110,7 +107,6 @@ STRUCT
 	(* TM5SDI12D 4 *)
 	CentrEN										: BOOL;
 	CentrDIR									: BOOL;
-	PumpInput									: BOOL;
 	ExtPump_Valve								: BOOL;
 	ExternalPump								: BOOL;
 	RefillingPump								: BOOL;

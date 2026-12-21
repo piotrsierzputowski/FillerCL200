@@ -37,7 +37,6 @@ VAR_IN_OUT
 	center						: FB_ACTUATOR;
 	dosingModule				: PLC_DOSING;	
 	pumpDryControl				: PUMP_CONTROL;
-	inputValve					: FB_ACTUATOR;
 	vN_ManifoldValve			: FB_ACTUATOR;	
 	tankBuffer					: TANK;
 	tankPressureLevel			: TANK_VOLUME;	
@@ -194,7 +193,6 @@ IF enable AND (NOT extError) AND xStartFiller  THEN
 	state.runing:= TRUE;
 	tray.activate ();
 	center.activate ();
-	inputValve.activate ();
 	
 	IF param.centrON AND (center.param.timStart = 0)  THEN
 		center.fastStart ();	
@@ -839,7 +837,6 @@ state.inCycle:= FALSE;
 state.runing:= FALSE;
 state.inCycle:= FALSE;
 tray.deactive ();
-inputValve.deactive ();
 dosingModule.drive.stop ();
 tankBuffer.drive.stop ();
 dosingModule.drive.stopModule ();

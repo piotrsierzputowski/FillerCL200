@@ -53,7 +53,6 @@ STRUCT
 	
 	// #############################################################
 	// #############################################################
-	inputValve					: FB_ACTUATOR;
 	pumpDryControl				: PUMP_CONTROL;	
 	TankBuffer					: TANK;
 	
@@ -132,7 +131,6 @@ STRUCT
 	vS_ManifoldValve			: FB_ACTUATOR;
 	vJ1_collectorDrainValve		: FB_ACTUATOR;	
 	vJ2_collectorDrainValve		: FB_ACTUATOR;	
-	vJ_CleaningManifoldValve	: FB_ACTUATOR;
 	vK_cleaningValve			: FB_ACTUATOR;
 	
 	vY_RinsingCollectorValve	: FB_ACTUATOR;
@@ -147,7 +145,6 @@ STRUCT
 	// #############################################################
 	
 	// #############################################################
-	vD_tankDirectInput			: FB_ACTUATOR;	
 	
 	// #############################################################
 	tankVolume					: TANK_VOLUME;

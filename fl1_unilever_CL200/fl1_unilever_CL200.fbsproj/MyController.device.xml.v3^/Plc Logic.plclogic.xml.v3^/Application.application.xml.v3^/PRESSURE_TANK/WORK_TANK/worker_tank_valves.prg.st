@@ -30,8 +30,6 @@ VAR
 	R_TRIG_ManifoldValveO: R_TRIG;
 	R_TRIG_ManifoldValveC: R_TRIG;
 
-	R_TRIG_TankDirectInputO: R_TRIG;
-	R_TRIG_TankDirectInputC: R_TRIG;
 
 	R_TRIG_J1CollectorDrainValveO	: R_TRIG;
 	R_TRIG_J1CollectorDrainValveC	: R_TRIG;
@@ -39,8 +37,6 @@ VAR
 	R_TRIG_J2CollectorDrainValveO	: R_TRIG;
 	R_TRIG_J2CollectorDrainValveC	: R_TRIG;
 		
-	R_TRIG_J_CleaningValveO			: R_TRIG;
-	R_TRIG_J_CleaningValveC			: R_TRIG;
 		
 	R_TRIG_O_CleaningValveO			: R_TRIG;
 	R_TRIG_O_CleaningValveC			: R_TRIG;
@@ -70,7 +66,6 @@ xSafetyOff:= NOT (machine.safetyStatus.fillerRDY AND machine.airPressure.xAirPre
 
 
 (* ###################################################################################################################### *)
-machine.io.out.RefillPneumaticPump:= machine.io.out.D_TankDirectInput;
 machine.io.out.DrainPneumaticPump:= machine.io.out.F_TankDrainValve OR machine.io.out.I_TankDrainValve OR machine.io.out.J1_CollectorDrainValve;
 
 (* ###################################################################################################################### *)
@@ -334,33 +329,6 @@ IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
 	R_TRIG_J2CollectorDrainValveC(CLK:= machine.vJ2_collectorDrainValve.state.inErr, Q=> );	IF R_TRIG_J2CollectorDrainValveC.Q THEN	xTank_MBErr_CollectorDrainValve_J2_C:= TRUE;	END_IF
 END_IF
 
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
-machine.vJ_CleaningManifoldValve.param.initActive			:= FALSE;
-machine.vJ_CleaningManifoldValve.param.ctrl					:= MainValveAirPressureSensor;
-machine.vJ_CleaningManifoldValve.param.maxTimeIn			:= 2.5;
-machine.vJ_CleaningManifoldValve.param.maxTimeOut			:= 2.5;
-machine.vJ_CleaningManifoldValve.param.timStart				:= 0.0;
-machine.vJ_CleaningManifoldValve.param.timStop				:= 0.0;
-
-machine.vJ_CleaningManifoldValve.param.speed				:= 0.0;
-machine.vJ_CleaningManifoldValve.sens.disable				:= FALSE;
-machine.vJ_CleaningManifoldValve.sens.in					:= FALSE;
-
-machine.vJ_CleaningManifoldValve(
-	sens:= machine.vJ_CleaningManifoldValve.sens, 
-	active:= machine.state.manualMode OR machine.state.active OR xMB_EmptyingTankAutoClean OR xMB_EmptyingTankAutoClean OR xMB_NozzlesAutoClean, 
-	inEndSensor:= machine.io.in.J_CleaningManifoldValveClose OR xSafetyOff, 
-	outEndSensor:= machine.io.in.J_CleaningManifoldValveOpen OR xSafetyOff, 
-	param:= machine.vJ_CleaningManifoldValve.param, 
-	state=> );
-	
-machine.io.out.J_CleaningManifoldValve:= machine.vJ_CleaningManifoldValve.state.out;
-
-IF machine.state.emergencyDelayed AND machine.airPressure.xAirPressureOK THEN
-	R_TRIG_J_CleaningValveO(CLK:= machine.vJ_CleaningManifoldValve.state.outErr, Q=> );	IF R_TRIG_J_CleaningValveO.Q THEN	xTank_MBErr_CollectorDrainValve_J1_O:= TRUE;	END_IF
-	R_TRIG_J_CleaningValveC(CLK:= machine.vJ_CleaningManifoldValve.state.inErr, Q=> );	IF R_TRIG_J_CleaningValveC.Q THEN	xTank_MBErr_CollectorDrainValve_J1_C:= TRUE;	END_IF
-END_IF
 
 
 

@@ -125,14 +125,11 @@ distep_Work_ALL:= 400;
 (* ######################################################################################### *)
 (* ######################################################################################### *)
 (* ###################################### *)
-400: // Production: open input valve; stop->500, not ready/E-stop->2000
+400: // Production: stop->500, not ready/E-stop->2000
 IF machine.state.transparentMode THEN
 	machine.state.startDosing:= FALSE;
 	machine.state.runningDosing:= FALSE;	
 	machine.state.doneDosing:= TRUE;
-END_IF
-IF xMBPar_DosingON THEN
-	machine.inputValve.fastStart ();	
 END_IF
 IF machine.state.stoping OR ((NOT machine.state.active) AND (NOT machine.state.transparentMode)) THEN
 	distep_Work_ALL:= 500;

@@ -23,7 +23,7 @@ VAR_INPUT
 END_VAR
 VAR_IN_OUT
 	vA_MainInletValve			: FB_ACTUATOR;
-	vD_tankDirectInput		: FB_ACTUATOR;	
+	vD_inletDrainValve		: FB_ACTUATOR;	
 	vF_TankDrainValve		: FB_ACTUATOR;
 	vH_sprayBolls			: FB_ACTUATOR;
 	vI_sprayBolls			: FB_ACTUATOR;

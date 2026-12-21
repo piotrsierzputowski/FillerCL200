@@ -23,7 +23,6 @@ VAR_INPUT
 	param						: PLC_DOSING_PARAM;
 END_VAR
 VAR_IN_OUT
-	inputValve					: FB_ACTUATOR;
 	tray						: FB_ACTUATOR;
 	TankBuffer					: TANK;
 	xSpillwayPressureDownTrig	: BOOL;
@@ -200,10 +199,9 @@ ELSE
 END_IF
 
 (* ################################################# *)
-20: // Enable module and open input valve, reset module wait timer, go to 30
+20: // Enable module, reset module wait timer, go to 30
 IF param.dosingON THEN
 	xRunModule:= TRUE;
-	inputValve.fastStart ();
 END_IF
 
 TON_WaitForModule(IN:= FALSE, PT:= , Q=> , ET=> );
@@ -212,18 +210,8 @@ IF (NOT TON_WaitForModule.Q) THEN
 END_IF
 
 (* ################################################# *)
-30: // Wait for input valve open and OK; on stop/error/dry go to 5000
-IF param.dosingON THEN
-	inputValve.fastStart ();
-END_IF
-IF (inputValve.state.out AND inputValve.state.outOK) OR (NOT param.dosingON) THEN
-	distep_FB_Dosing:= 40;
-ELSIF (NOT enable) OR xStopDosing OR extError THEN
-	distep_FB_Dosing:= 5000;
-ELSIF dryState AND param.dosingON THEN
-	state.err_DryState:= TRUE;
-	distep_FB_Dosing:= 5000;
-END_IF
+30: // Go to 40 (input valve removed, FIL-58)
+distep_FB_Dosing:= 40;
 
 (* ################################################# *)
 40: // Wait up to 2 s for all flowmeters ready, else module error -> 5000
@@ -506,8 +494,7 @@ distep_FB_Dosing:= 0;
 
 (* #################################################################################### *)
 (* ################################################# *)
-5000: // Error/abort: close input valve, disable module, clear flags, 5010
-inputValve.fastStop ();
+5000: // Error/abort: disable module, clear flags, 5010
 state.inCycle:= FALSE;
 state.runing:= FALSE;
 xRunModule:= FALSE;
