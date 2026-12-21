@@ -8,7 +8,7 @@ Stan kodu: 21.12.2026 (main). Źródła: `MB_StateAlarm_MFill` (słowa filler `w
 - `machine.state.globalAlarm := xMBErr_FAULT OR xTank_MBErr_FAULT` (`worker_machine`). To zatrzymuje produkcję (WORK_ALL, PackML), przerywa sekwencje mycia/odpowietrzania, napędy zbiornika i pompę, a do MC12 i PDP idzie `globalAlarm`.
 - Bity zbiorcze (nie są osobnymi alarmami, pominięte w tabelach): `xMBErr_FAULT` (401003.0), `xTank_MBErr_FAULT` (400003.0), `xMBErr_Ext_Err` (401003.15) i `xTank_MBErr_Ext_Err` (400003.15) – ustawiane przez `ALR_SET` z `wErr0_SET.15`.
 - Bity są zatrzaskiwane i kasowane przyciskiem Reset / `wErrN_CLR` z HMI.
-- Klasy Warning dziś nie ma. Ustalenia z 16.12: na HMI `Type="WARN"`; Warning ma taką samą budowę jak alarm (bit statusu + kasowanie, zatrzaskiwany), ale **nie** wchodzi do `xMBErr_FAULT` / `globalAlarm`; potrzebne nowe słowa Modbus (wolne od %MW1012, HMI 401013+).
+- Klasa Warning (od 21.12.2026): słowo `wMBWarn0` (%MW1012, HMI 401013), kasowanie `wWarn0_CLR` (%MW9012, HMI 409013). Na HMI `Type="WARN"`. Warning ma taką samą budowę jak alarm (bit statusu + kasowanie, zatrzaskiwany), ale **nie** wchodzi do `xMBErr_FAULT` / `globalAlarm`. Wolne bity: `wMBWarn0.6`–`.15`.
 
 Podsumowanie: 211 bitów alarmowych; **140 ustawianych w kodzie** (FL1 lub FL2), **71 nigdy nieustawianych** (martwe – lista na końcu).
 
@@ -29,9 +29,22 @@ Legenda propozycji: **W** – proponuję Warning, **W?** – kandydat, do decyzj
 | 400003.5 | `xTank_MBErr_TankFull` | PTANK1.ALARM.5 Liquid level in the tank exceeded maximum level | A? | Przekroczony maksymalny poziom w zbiorniku. Jeśli reakcją jest tylko zamknięcie zasilania, może być W. | Alarm |
 | 400004.0 | `xTank_MBErr_TankLevelSensorOFF` | PTANK1.ALARM.16 Increasing level error - check supply flow or tank level sensor | **W** | Poziom w zbiorniku nie rośnie mimo podawania – sprawdzić zasilanie produktem. Produkcja może trwać, dopóki jest produkt; brak produktu i tak zatrzyma maszynę. | Alarm |
 
-Dodatkowo – nowe ostrzeżenia, których dziś nie ma, a dane już są w PLC:
-- **Bürkert: NAMUR „Maintenance required” / „Out of specification” / „Warning”** – od FIL-61 słowo statusowe jest dekodowane poprawnie (`vBurkPos[n].sw`), więc można je pokazać jako Warning na dyszę lub zbiorczo.
-- **PSE: `sWarningText`** w `FB_PSE325_MOTOR` (centrownik, rotator) – dziś nieużywane.
+## 1a. Kandydaci na nowe ostrzeżenia (do decyzji, bez zmian w PLC)
+
+Dane są już w PLC, brakuje tylko bitu w `wMBWarn0` (wolne `.6`–`.15`) i wpisu `Type="WARN"` w `alarms.xml`. Stan analizy: 21.12.2026.
+
+| # | Ostrzeżenie (propozycja tekstu) | Źródło w PLC | Co dziś | Propozycja | Decyzja |
+|---|---|---|---|---|---|
+| 1 | No communication with CIP station | `CIP_CommOk = FALSE` (`worker_CIP_Comm`, FIL-50c: brak heartbeatu stacji CIP) | Sygnały CIP są zerowane, na HMI nic nie widać. Mycie stoi bez komunikatu. | **W**: ostrzeżenie zawsze, gdy brak heartbeatu (także poza myciem). Zatrzaskiwane; kasowanie dopiero po powrocie komunikacji. | |
+| 2 | Burkert n: out of specification / warning | `vBurkPos[n].sw.Out_Of_specification` (NAMUR 3), `sw.Warning` (NAMUR 4); od FIL-61 dekodowane poprawnie | Nieużywane. | **W**: jeden bit zbiorczy „Burkert warning” + numer dyszy w tekście dynamicznym (jak `DynamicTextNumber`). | |
+| 3 | Burkert n: maintenance required | `sw.Maintenance_required` (NAMUR 2) | Blokuje komendy zaworu (`openValve`, `setPosition`, `startDosing`, `closeValve`) tak jak `sw.Error`, ale bez komunikatu. Dysza po cichu nie dozuje. | **W?** albo alarm: do decyzji, czy NAMUR 2 ma dalej blokować zawór. Jeśli tak, potrzebny komunikat (dziś go nie ma). | |
+| 4 | Burkert n: dose correction at limit | `correctionValves[n] = CorrectPositions.param.maxCorr` (`worker_positioner_valves`) | Korekta przestaje rosnąć, dysza nie osiąga czasu docelowego. Bez komunikatu. | **W**: bit zbiorczy + numer dyszy. Wskazuje zużycie / zatkanie dyszy, zanim dojdzie do `Maximal dosing time exceeded`. | |
+| 5 | PSE drive warning (centring, camera motor) | `FB_PSE325_MOTOR.sWarningText`: temperatura, brak zasilania, alarm zewnętrzny, komenda poza limitami | Tekst nieużywany. Błędy napędu idą jako alarmy `xMBErr_pseFillerCentr_*`. | **W?**: tylko stany, które nie zatrzymują ruchu (np. „Command rejected - target outside limits”). Pozostałe zostają alarmami. Mała wartość, do decyzji. | |
+| 6 | HMI not ready | `xMBErr_HMI_No_RDY` (martwy, sekcja 3); HMI co 2 s zapisuje `wMBStr_ClearAck.4` (fun.xml INTERVAL) | Bit nigdy nie jest ustawiany. | **W?**: ostrzeżenie (na PDP / MC), gdy HMI przestaje odświeżać `ClearAck.4`. Na samym HMI niewidoczne, więc sens tylko z przekazaniem dalej. | |
+
+Uwagi:
+- Alarmy z błędami pojedynczych dysz (`wMBDos_Err1/2_Nxx`, ekran dozowania) są osobne i nie wchodzą do `xMBErr_FAULT`, więc już działają jak ostrzeżenia.
+- Brak produktu w zbiorniku (`xMBHoldUp_TankLowLevel`) jest pokazywany jako blokada (`FUN.WINDOW.BLOCK`), nie jako alarm. Bez zmian.
 
 ## 2. Wszystkie aktywne alarmy
 
@@ -105,7 +118,7 @@ Dodatkowo – nowe ostrzeżenia, których dziś nie ma, a dane już są w PLC:
 | 400005.9 | `xTank_MBErr_CleaningValve_R_C` | Manifold cleaning valve R close error | `worker_tank_valves` | tak | A | |
 | 400005.10 | `xTank_MBErr_CleaningValve_S_O` | Manifold cleaning valve S open error | `worker_tank_valves` | tak | A | |
 | 400005.11 | `xTank_MBErr_CleaningValve_S_C` | Manifold cleaning valve S close error | `worker_tank_valves` | tak | A | |
-| 400005.12 | `xTank_MBErr_CollectorDrainValve_J_O` | Colector drain valve J1 open error | `worker_tank_valves` | tak | A | |
+| 400005.12 | `xTank_MBErr_CollectorDrainValve_J_O` | Colector drain valve J1 open error (od FIL-63 zawór J; tekst HMI bez zmian) | `worker_tank_valves` | tak | A | |
 | 400005.13 | `xTank_MBErr_CollectorDrainValve_J_C` | Colector drain valve J1 close error | `worker_tank_valves` | tak | A | |
 | 400005.14 | `xTank_MBErr_ProductFeedingValve_A_O` | Inlet valve A open error | `worker_tank_valves` | tak | A | |
 | 400005.15 | `xTank_MBErr_ProductFeedingValve_A_C` | Inlet valve A close error | `worker_tank_valves` | tak | A | |

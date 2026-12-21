@@ -52,7 +52,7 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 
 | Zadanie | Co | Status HMI | Uwagi |
 |---|---|---|---|
-| FIL-52 | Ostrzeżenia (Warning) w tej samej strukturze co alarmy, z bitem kasującym | czeka (zadanie „Odrzucone” tymczasowo) | W `alarms.xml` będzie `Type="WARN"`. |
+| FIL-52 | Ostrzeżenia (Warning) w tej samej strukturze co alarmy, z bitem kasującym | zrobione w PLC (21.12.2026), config HMI gotowy, niezacommitowany | `Type="WARN"`, `[FLn]401013` / `409013`; szczegóły w sekcji FIL-52 niżej. |
 
 ## 4. Czeka na decyzje (wpływ na HMI)
 
@@ -73,7 +73,7 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 ## FIL-50c: komunikacja ze stacją CIP (16.12.2026)
 
 - `CIP_CommOk` (GV_CIP_Signals) mówi, czy jest komunikacja ze stacją CIP. Na razie nie ma go na HMI.
-- Do rozważenia: komunikat lub ostrzeżenie „Brak komunikacji ze stacją CIP” (razem z FIL-52 WARN) i lampka stanu na ekranie mycia.
+- Do rozważenia: ostrzeżenie „Brak komunikacji ze stacją CIP” i lampka stanu na ekranie mycia. Kandydat nr 1 w `FIL-52_spis_alarmow.md`, sekcja 1a.
 
 ## Przedmuch: dmuchanie przez H, I, T, D (16.12.2026)
 
@@ -207,7 +207,8 @@ Sześć bitów przeniesiono ze słów alarmowych do nowego słowa ostrzeżeń `w
 | .4 | `xMBErr_FestoCPX_Burkert2` | `401012.5` (ALARM.149) | Festo CPX 392A2 Burkert 17-32 error | 16 |
 | .5 | `xTank_MBErr_TempOvr` | `[PTANKn]400003.2` (PTANKn.ALARM.2) | Temperature too high | 32 |
 
-Status HMI: **w config (niezacommitowane)**, 21.12.2026.
+Status HMI: **w config (niezacommitowane)**, 21.12.2026. Przegląd 21.12.2026: XML poprawny, adresy i `ClearVal` zgodne z PLC, stare wpisy FL1/FL2/PTANK1/PTANK2 `Active="false"`, tłumaczenia kompletne.
+- Kandydaci na kolejne ostrzeżenia: `FIL-52_spis_alarmow.md`, sekcja 1a.
 - `alarms.xml`: wpisy `Type="WARN"` `FL1.WARN.0..5` i `FL2.WARN.0..5` (za `FLn.ALARM.159`), `StatusReg="[b:[FLn]401013.x]"`, `ClearReg="[w:[FLn]409013]"`, teksty i `DynamicTextMode` skopiowane ze starych wpisów. Stare wpisy (`FLn.ALARM.6/26/147/148/149`, `PTANKn.ALARM.2`) mają `Active="false"`.
 - `translations.xml`: dla nowych Id skopiowane wpisy starych alarmów (en Description, pl Name, pl Description).
 - `comm.xml` bez zmian: węzeł FL czyta blok od %MW1000, długość 90, więc %MW1012 jest w zakresie.
