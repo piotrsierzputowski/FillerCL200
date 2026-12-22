@@ -40,10 +40,10 @@ __IMPLEMENTATION__
 // Port setting "Mapping PDIN" = "Swap 16 bit" (default of the EDS), the decoding below is written for it.
 // In ME map the first input word of each module to IwFlowIOL_1..4, set "Always update variables" of the module to
 // "Enabled 2 (always in bus cycle task)" and then activate the 4 lines below.
-//pbyFlowIOL[1]:= ADR(IwFlowIOL_1);	xFlowIOL_ModuleOk[1]:= (FEN20_8IOL_FT1_8_status.Status <> 4);		// 315A1, nozzles 1-8
-//pbyFlowIOL[2]:= ADR(IwFlowIOL_2);	xFlowIOL_ModuleOk[2]:= (FEN20_8IOL_FT9_16_status.Status <> 4);		// 325A1, nozzles 9-16
-//pbyFlowIOL[3]:= ADR(IwFlowIOL_3);	xFlowIOL_ModuleOk[3]:= (FEN20_8IOL_FT17_24_status.Status <> 4);		// 335A1, nozzles 17-24
-//pbyFlowIOL[4]:= ADR(IwFlowIOL_4);	xFlowIOL_ModuleOk[4]:= (FEN20_8IOL_FT25_32_status.Status <> 4);		// 345A1, nozzles 25-32
+pbyFlowIOL[1]:= ADR(IwFlowIOL_1);	xFlowIOL_ModuleOk[1]:= (FEN20_8IOL_FT1_8_status.Status <> 4);		// 315A1, nozzles 1-8
+pbyFlowIOL[2]:= ADR(IwFlowIOL_2);	xFlowIOL_ModuleOk[2]:= (FEN20_8IOL_FT9_16_status.Status <> 4);		// 325A1, nozzles 9-16
+pbyFlowIOL[3]:= ADR(IwFlowIOL_3);	xFlowIOL_ModuleOk[3]:= (FEN20_8IOL_FT17_24_status.Status <> 4);		// 335A1, nozzles 17-24
+pbyFlowIOL[4]:= ADR(IwFlowIOL_4);	xFlowIOL_ModuleOk[4]:= (FEN20_8IOL_FT25_32_status.Status <> 4);		// 345A1, nozzles 25-32
 
 (* ###################################################################################################################### *)
 timNow:= TIME();

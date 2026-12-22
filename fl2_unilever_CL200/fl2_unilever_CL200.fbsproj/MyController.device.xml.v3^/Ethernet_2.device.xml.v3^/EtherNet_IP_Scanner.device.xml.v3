@@ -214,6 +214,10 @@ __V3_CONTENT__
                 <Single Type="System.Guid">155e05a0-60f0-4db0-9e2b-c1a1c0959a44</Single>
                 <Single Type="System.Guid">a3b7fa64-2d96-4d9a-a697-db51f9a5fd95</Single>
                 <Single Type="System.Guid">a25f1601-2459-4a5a-a220-2e7980f47652</Single>
+                <Single Type="System.Guid">fc84a2fa-b048-414d-a698-24e2d90cca54</Single>
+                <Single Type="System.Guid">dd2ab46f-9c5c-4acf-b032-49ed2a76906c</Single>
+                <Single Type="System.Guid">debd60fb-6f0b-4539-bdca-fdf0ad1bb85f</Single>
+                <Single Type="System.Guid">57f02018-b76d-484e-9aa5-eaeaf5c9a599</Single>
               </List>
               <Single Name="MaxDevices" Type="int">64</Single>
               <Single Name="SupportPlaceholderObjects" Type="bool">False</Single>
