@@ -2427,6 +2427,7 @@ function hud(st){
   const cc=$('chCur'); if(cc){const x=chartGeom.L+chartGeom.pw*st.tau/TM.T; cc.setAttribute('x1',x); cc.setAttribute('x2',x);}
 }
 /* ---------- live 3D: machine state from the PLC (Machine Expert simulation, read through the twin relay) ---------- */
+const JET_FLOOR=IS100?0:-1350;   // floor level, end of a jet between the bottles and the collectors
 const LV_HEAD=()=>BEAMZ.B!=null?'B':'A';   // FL1 = beam B of the CL200 model (beam A = FL2); CL100 has one beam
 const LV={bz:[],bp:[],bc:[],on:false,z:null,open:1,noz:new Array(NNOZ).fill(false),fill:new Array(NNOZ).fill(0),n:0,
   moving:false,mvT:0,sConv:1,lastDone:false,state:'',seen:false,tray:0,tTgt:null};
@@ -2504,10 +2505,12 @@ function updateLive(dt){
   if(LV.cTgt!=null){ const k=dt/0.4; LV.open+=Math.max(-k,Math.min(k,LV.cTgt-LV.open)); if(LV.cTgt===1&&LV.oS) LV.open=1; if(LV.cTgt===0&&LV.cS) LV.open=0; }
   if(LV.moving){ LV.mvT+=dt; LV.sConv=posTrap(LV.mvT,IDX_DIST,P.vC,P.aC); if(LV.mvT>=tTrap(IDX_DIST,P.vC,P.aC)){ LV.moving=false; LV.sConv=1; } }
   else LV.sConv=1;
-  for(let i=0;i<NNOZ;i++) if(LV.noz[i]) LV.fill[i]=Math.min(1,LV.fill[i]+dt/Math.max(0.3,(TM.tClose[i]||TM.T)-TM.tValve));
   const z=LV.z==null?P.zWait:LV.z, h=P.zNeck-z;   // tip height above the neck top
   const n=LV.n;
   const zH=LV.h==null?DZ[act]:cz+(DZ[act]-cz)*LV.h;   // same horizontal path as in venting / CIP
+  // nozzles over the bottles / over the cleaning collectors; the bottles fill only with the nozzles over them
+  const dzNoz=zH-DZ[act], overBot=Math.abs(dzNoz)<15, overCol=Math.abs(zH-cz)<30;
+  if(overBot) for(let i=0;i<NNOZ;i++) if(LV.noz[i]) LV.fill[i]=Math.min(1,LV.fill[i]+dt/Math.max(0.3,(TM.tClose[i]||TM.T)-TM.tValve));
   gA.position.z=act==='A'?zH:0; gB.position.z=act==='B'?zH:0;
   const dyAct=TM.dyHome+(h-P.wait);
   gAy.position.y=act==='A'?dyAct:TM.dyHome; gBy.position.y=act==='B'?dyAct:TM.dyHome;
@@ -2532,10 +2535,12 @@ function updateLive(dt){
   bottleBody.instanceMatrix.needsUpdate=true; bottleLiq.instanceMatrix.needsUpdate=true; lvl.needsUpdate=true; carriers.instanceMatrix.needsUpdate=true;
   // PLC twin: water (1 mPa·s), nozzle flow twin_rFlowRate [pulses/s of 0.1 g]
   const tipY=P.neckY+h, reL=reNoz(LV.flowRate!=null?LV.flowRate/10:0,P.dNoz,1); let si=0, nOn=0;
+  // the jets travel with the beam: into the bottle, 60 mm into the cleaning collector, in between down to the floor
+  const yCol=P.neckY+P.zNeck-BEAM_CLEAN;
   for(let r=0;r<2;r++)for(let c=0;c<NCOL;c++){
-    const i=r*NCOL+c, surf=by+lv[i], on=LV.noz[i]&&tipY>surf&&LV.flowRate!==0;
+    const i=r*NCOL+c, surf=overBot?by+lv[i]:overCol?Math.min(tipY,yCol)-60:JET_FLOOR, on=LV.noz[i]&&tipY>surf&&LV.flowRate!==0;
     if(on) nOn++;
-    setJet(si++,COLX0+PITCH*c,tipY,STZ+(r?ROWOFF:-ROWOFF),on?Math.max(1,tipY-surf):0,reL);
+    setJet(si++,COLX0+PITCH*c,tipY,STZ+dzNoz+(r?ROWOFF:-ROWOFF),on?Math.max(1,tipY-surf):0,reL);
   }
   streamMesh.instanceMatrix.needsUpdate=true; streamTurb.instanceMatrix.needsUpdate=true;
   LV.jet=nOn&&reL>0?jetInfo([reL]):'';
