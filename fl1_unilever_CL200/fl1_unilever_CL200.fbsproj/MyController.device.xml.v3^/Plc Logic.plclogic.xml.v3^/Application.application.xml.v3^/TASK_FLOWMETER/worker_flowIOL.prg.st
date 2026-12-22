@@ -82,6 +82,14 @@ FOR inx:= 1 TO UINT_TO_INT(MAX_NR_NOZZLES) DO
 			END_IF
 		END_IF
 	END_IF
+	IF twin_xSimInputs THEN	// digital twin: no Turck modules in the simulator
+		flowIOL[inx].xComm:= NOT twin_xFlowIOL_NoComm;
+		flowIOL[inx].xDensityOk:= flowIOL[inx].xComm;
+		flowIOL[inx].rDensity:= SEL(inx = twin_iAirNozzle, twin_rDensity, twin_rDensityAir);
+		flowIOL[inx].rTemperature:= 20.0;
+		flowIOL[inx].rMassFlow:= SEL(machine.io.out.Nozzle[inx], 0.0, twin_rNozDrive * TW_BurkertK(machine.vBurkPos[inx].state.actPosition) / 10.0);
+		flowIOL[inx].byStatus:= 128;
+	END_IF
 	IF (NOT flowIOL[inx].xComm) THEN
 		flowIOL[inx].rMassFlow:= 0.0;
 		flowIOL[inx].rDensity:= 0.0;

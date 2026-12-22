@@ -92,6 +92,10 @@ VAR_GLOBAL
 	twin_rFlowAfter		: REAL:= 20;	// after-flow once the nozzle valve closes [pulses]
 	twin_iLeakNozzle	: INT:= 0;		// FIL-68 test: nozzle (1..32) that leaks while closed, 0 = none
 	twin_rLeakFlow		: REAL:= 20;	// FIL-68 test: leak of that nozzle [pulses/s], 1 pulse = 0.1 g; flows only with N open
+	twin_iAirNozzle		: INT:= 0;		// FIL-69 test: nozzle (1..32) with air in the product, 0 = none
+	twin_rDensity		: REAL:= 998;	// FIL-69: density of the product [kg/m3] (water)
+	twin_rDensityAir	: REAL:= 850;	// FIL-69 test: density read at twin_iAirNozzle [kg/m3]
+	twin_xFlowIOL_NoComm: BOOL;			// FIL-69 test: TRUE = no IO-Link data from the flowmeters
 	twin_rPseSpeed		: REAL:= 20;	// speed of the simulated PSE325 drives (centring height) [mm/s], FB_PSE325_MOTOR
 	twin_rTankPressure	: REAL;			// status: simulated tank pressure [bar] = setpoint while pressure control is active, else 0
 	// ---- simulated servo axes: model in the PLC (worker_twinAxes), the motion blocks are TW_MC_* (PLCO.MC_* when FALSE)

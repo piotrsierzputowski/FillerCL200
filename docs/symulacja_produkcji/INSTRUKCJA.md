@@ -65,6 +65,14 @@ Zmienne wpisuje się online w ME:
    - `wMB_LeakNozzleNR` pokazuje numer dyszy.
 4. Zakończ: `twin_iLeakNozzle` = 0 i skasuj alarmy.
 
+## Test zapowietrzenia na podstawie gęstości (FIL-69)
+
+1. Ustaw próg gęstości: `wMB_DensityLimit` = 950 (`400426`). 0 wyłącza funkcję.
+2. Uruchom produkcję i ustaw `twin_iAirNozzle` = numer dyszy (gęstość 850 zamiast 998 kg/m³).
+3. Po 3 s dozowania (sumowane przez cykle): ostrzeżenie `wMBWarn0.7`, numer dyszy w `wMB_LowDensityNozzleNR`. Poza dozowaniem i w odpowietrzaniu ostrzeżenie się nie pojawia.
+4. `twin_xFlowIOL_NoComm` = TRUE: po 10 s ostrzeżenie `wMBWarn0.8`.
+5. Zakończ: `twin_iAirNozzle` = 0, `twin_xFlowIOL_NoComm` = FALSE, `wMB_DensityLimit` = 0 i skasuj ostrzeżenia.
+
 ## Zatrzymanie
 
 1. Uruchom ponownie `me_bridge_bg.py` w ME, co zatrzyma most.
