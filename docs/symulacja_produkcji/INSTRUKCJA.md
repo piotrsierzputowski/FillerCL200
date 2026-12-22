@@ -53,6 +53,18 @@ Otwórz `docs\symulacja_produkcji\symulacja_produkcji.html`, np. dwuklikiem. Pli
 5. Przycisk **Na żywo z PLC** pod widokiem 3D przełącza animację na stan z PLC: belka N1/P1, centrownik (wysokość i listwy), rynienki, zawory dysz i nośniki MC. Dysza pracującej belki jest zielona, gdy jej zawór jest otwarty (w symulacji i na żywo). W modelu CL200 na zielono świecą też otwarte zawory A, T, D, F (przy zbiorniku), N (zasilanie kolektora przepływomierzy, tylko FL1 – w modelu FL2 go nie ma), O, P, R, S (spusty sekcji kolektora), J (oba zawory spustu kolektora myjącego do drenu) oraz Y, Z (płukanie, drugi koniec kolektora myjącego; Y przyjęty na rurze bliżej zbiornika): na żywo dla FL1 (polecenia z `twin_dwCmd`, F z wyjścia `F_TankDrainValve`), w zakładkach Odpowietrzanie i Mycie CIP według kroku sekwencji dla linii myjącej belki. Warstwy „Zbiorniki i rurociągi” oraz „Centrownik i kolektor myjący” muszą być włączone.
    Strumień z dyszy pokazuje charakter przepływu według liczby Reynoldsa w rurce wylewki (Re = 4·ṁ/(π·d·μ)). Poniżej 2300 strumień jest laminarny: gładki, turkusowy. Od 2300 do 4000 jest przejściowy: lekko rozszerzony. Powyżej 4000 jest turbulentny: jasny, rozstrzelony stożek. W symulacji liczba Reynoldsa wynika z przepływu dyszy, średnicy wylewki i lepkości z parametrów. Na żywo przyjmowana jest woda i przepływ z modelu twin (`twin_rFlowRate`). Charakter strumienia i Re widać w polu „Pozycja i centrownik”.
 
+## Test wykrywania wycieków (FIL-68)
+
+Zmienne wpisuje się online w ME:
+
+1. Włącz „Leak detection” (HMI, `400100.15`) i uruchom zbiornik (otwarty N, woda w zbiorniku > 5 l).
+2. Na czas testu obniż progi w `worker_flowmeter`, np. `rLeakLevel` = 50 i `rLeakFlow` = 200 (domyślne 15000 i 1500 są za wysokie na mały wyciek).
+3. Ustaw `twin_iLeakNozzle` = numer dyszy.
+   - `twin_rLeakFlow` = 20 (2 g/s): po ok. 4 s ostrzeżenie `wMBWarn0.6`, maszyna pracuje dalej.
+   - `twin_rLeakFlow` = 300 (30 g/s): po ok. 2 s alarm 146, zamknięty zawór N.
+   - `wMB_LeakNozzleNR` pokazuje numer dyszy.
+4. Zakończ: `twin_iLeakNozzle` = 0 i skasuj alarmy. Progi wracają do domyślnych po resecie aplikacji.
+
 ## Zatrzymanie
 
 1. Uruchom ponownie `me_bridge_bg.py` w ME, co zatrzyma most.

@@ -105,6 +105,7 @@ FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	pressureMeasureBuffertank	:= rPressureMeasureBuffertank_Bar,
 	venting:= xMB_AutoVentingStart,
 	param:= fillerMachine.nozzleDosing[idxNozzle].param, 
+	twin_rLeak:= SEL(idxNozzle = twin_iLeakNozzle, 0.0, twin_rLeakFlow),
 	HSCSimFlow:= fillerMachine.HSCSimFlow[idxNozzle], 
 	nozzleValve:= machine.io.out.Nozzle[idxNozzle], 
 	pos_valve:= machine.vBurkPos[idxNozzle],

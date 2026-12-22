@@ -22,6 +22,7 @@ VAR_INPUT
 	pressureMeasureBuffertank	: REAL;
 	venting						: BOOL;
 	param						: PLC_NOZZLE_DOSING_PARAM;
+	twin_rLeak					: REAL;		// digital twin: leak of this nozzle while it is closed [pulses/s]
 END_VAR
 VAR_IN_OUT
 	HSCSimFlow					: HSCSimple_TM3;
@@ -153,6 +154,9 @@ IF twin_xSimInputs THEN
 		twin_rStep:= MIN(twin_rAfter, twin_rRate * twin_rDt);
 		twin_rCnt:= twin_rCnt + twin_rStep;
 		twin_rAfter:= twin_rAfter - twin_rStep;
+		IF twin_rNozDrive > 0 THEN	// N open and pressure at the nozzle
+			twin_rCnt:= twin_rCnt + twin_rLeak * twin_rDt;
+		END_IF
 	END_IF
 	twin_xValveOld:= nozzleValve;
 	dwFlowCnt:= REAL_TO_DWORD(twin_rCnt);

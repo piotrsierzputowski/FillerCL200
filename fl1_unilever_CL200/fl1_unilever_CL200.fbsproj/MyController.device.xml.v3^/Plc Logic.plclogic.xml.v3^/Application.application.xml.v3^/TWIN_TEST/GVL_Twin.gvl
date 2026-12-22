@@ -90,6 +90,8 @@ VAR_GLOBAL
 	twin_iMcBatch		: INT:= 4;		// carriers per batch (First..Last)
 	twin_rFlowRate		: REAL;			// status: mean flow of the open nozzles [flowmeter pulses/s], 1 pulse = 0.1 g = 0.1 ml of water (3D view)
 	twin_rFlowAfter		: REAL:= 20;	// after-flow once the nozzle valve closes [pulses]
+	twin_iLeakNozzle	: INT:= 0;		// FIL-68 test: nozzle (1..32) that leaks while closed, 0 = none
+	twin_rLeakFlow		: REAL:= 20;	// FIL-68 test: leak of that nozzle [pulses/s], 1 pulse = 0.1 g; flows only with N open
 	twin_rPseSpeed		: REAL:= 20;	// speed of the simulated PSE325 drives (centring height) [mm/s], FB_PSE325_MOTOR
 	twin_rTankPressure	: REAL;			// status: simulated tank pressure [bar] = setpoint while pressure control is active, else 0
 	// ---- simulated servo axes: model in the PLC (worker_twinAxes), the motion blocks are TW_MC_* (PLCO.MC_* when FALSE)
