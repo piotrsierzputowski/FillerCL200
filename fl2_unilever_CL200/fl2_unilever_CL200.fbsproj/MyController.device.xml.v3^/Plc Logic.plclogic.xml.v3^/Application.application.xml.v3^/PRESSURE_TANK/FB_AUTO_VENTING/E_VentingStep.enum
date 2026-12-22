@@ -32,8 +32,8 @@ TYPE E_VentingStep :
 	MANIFOLD_CLOSE          := 270,   // close manifold valves
 	HSC_SYNC                := 272,   // reset flow counters
 	HSC_SYNC_WAIT           := 274,   // wait for counter reset (50 ms)
-	ALL_BY_DOSE_OPEN        := 275,   // open all nozzles
-	ALL_BY_DOSE_WAIT        := 280,   // wait for dose
+	ALL_BY_DOSE_OPEN        := 275,   // open the nozzles of the active group (4 groups of 8, aiNozzleGroup)
+	ALL_BY_DOSE_WAIT        := 280,   // wait for dose, then next group (275) or 290
 	ALL_BY_DOSE_CLOSE       := 290,   // close all nozzles
 	DEC_CYCLE_COUNT         := 400,   // decrement cycle counter
 	CHECK_CYCLES            := 410,   // next cycle or test cycles

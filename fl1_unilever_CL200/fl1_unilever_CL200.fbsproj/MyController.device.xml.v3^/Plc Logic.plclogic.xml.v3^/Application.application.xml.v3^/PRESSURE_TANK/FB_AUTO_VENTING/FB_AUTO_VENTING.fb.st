@@ -15,7 +15,7 @@ __DECLARATION__
 FUNCTION_BLOCK FB_AUTO_VENTING
 (*
 	Purpose     : Auto venting by dose: tank level and pressure, purge request to the CIP station, short opening of manifold ends O, P, R, S,
-	              all nozzles dose ventingDose into the nozzle cleaning collector (drain J), test cycles with Burkert correction, final rinse Y, Z.
+	              nozzles dose ventingDose in 4 groups of 8 (aiNozzleGroup) into the nozzle cleaning collector (drain J), test cycles with Burkert correction, final rinse Y, Z.
 	Called from : worker_autoVenting
 *)
 VAR_INPUT
@@ -69,7 +69,8 @@ VAR
 	xDosingTimeErr				: BOOL;
 	TON_tankLowLevel			: TON;
 
-	ventingByDosingDone		: BOOL;
+	ventingByDosingDone		: BOOL;	// all nozzles of the active group have the dose
+	iVentingGroup			: INT;	// active nozzle group 1..4 (aiNozzleGroup)
 
 	ventingFlowChanging		: BOOL;	// FALSE: an open nozzle below the dose had no flow pulses since the last sample
 	FlowOldValue			: ARRAY [1..MAX_NR_NOZZLES] OF DWORD;
@@ -349,6 +350,7 @@ distep_FB_AutoVenting:= E_VentingStep.HSC_SYNC;
 
 (* ################################################# *)
 E_VentingStep.HSC_SYNC:
+iVentingGroup:= 1;
 FOR inx := 1 TO MAX_NR_NOZZLES DO
 	HSCSimFlow[inx].Sync:= TRUE;
 	FlowOldValue[inx]:= 0;
@@ -374,8 +376,8 @@ END_IF
 E_VentingStep.ALL_BY_DOSE_OPEN:
 IF tankVolume.state.tankMinLevel THEN
 	FOR inx :=1 TO MAX_NR_NOZZLES DO
-		nozzles[inx].open:= TRUE;
-		nozzles[inx].close:= FALSE;
+		nozzles[inx].open:= (aiNozzleGroup[inx] = iVentingGroup);
+		nozzles[inx].close:= (aiNozzleGroup[inx] <> iVentingGroup);
 	END_FOR
 END_IF
 distep_FB_AutoVenting:= E_VentingStep.ALL_BY_DOSE_WAIT;
@@ -389,11 +391,11 @@ END_IF
 
 ventingByDosingDone:=TRUE;
 
-TON_MaxTimeVenting(IN:=CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLevel AND collectorDrainValve.state.outOK,PT:=T#180S);
+TON_MaxTimeVenting(IN:=CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLevel AND collectorDrainValve.state.outOK,PT:=T#180S);	// per group
 
 IF tankVolume.state.tankLowLevel THEN
 	FOR inx :=1 TO MAX_NR_NOZZLES DO
-		IF adwFlowCnt[inx] < param.ventingDose THEN
+		IF (aiNozzleGroup[inx] = iVentingGroup) AND (adwFlowCnt[inx] < param.ventingDose) THEN
 		nozzles[inx].open:= TRUE;
 		nozzles[inx].close:= FALSE;
 		END_IF
@@ -401,7 +403,7 @@ IF tankVolume.state.tankLowLevel THEN
 END_IF
 
 FOR inx := 1 TO MAX_NR_NOZZLES DO
-	IF adwFlowCnt[inx] > param.ventingDose THEN
+	IF (aiNozzleGroup[inx] <> iVentingGroup) OR (adwFlowCnt[inx] > param.ventingDose) THEN
 		nozzles[inx].open:= FALSE;
 		nozzles[inx].close:= TRUE;
 	ELSE
@@ -432,7 +434,7 @@ END_IF
 TON_NoFlow(IN:= NOT ventingFlowChanging AND CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLevel AND
 	collectorDrainValve.state.outOK, PT:= timNoFlow);
 
-IF ventingByDosingDone THEN
+IF ventingByDosingDone AND iVentingGroup >= NR_NOZZLE_GROUPS THEN
 	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_RinseOn(IN:=FALSE);
 	TON_NoFlow(IN:=FALSE);
@@ -448,6 +450,13 @@ ELSIF (NOT xStartVenting) THEN
 	distep_FB_AutoVenting:= E_VentingStep.END;
 ELSIF xAlarm THEN
 	distep_FB_AutoVenting:= E_VentingStep.END;
+ELSIF ventingByDosingDone THEN	// next group: time limit and flow check start from zero
+	TON_MaxTimeVenting(IN:=FALSE);
+	TON_NoFlow(IN:=FALSE);
+	TON_FlowSample(IN:=FALSE);
+	ventingFlowChanging:=TRUE;
+	iVentingGroup:= iVentingGroup + 1;
+	distep_FB_AutoVenting:= E_VentingStep.ALL_BY_DOSE_OPEN;
 END_IF
 
 (* ################################################# *)

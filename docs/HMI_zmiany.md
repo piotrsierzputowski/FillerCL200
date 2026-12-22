@@ -257,3 +257,17 @@ Dane z przepływomierzy po IO-Link. Sprzęt i konfiguracja: `docs/FIL-69_przeply
 - Tłumaczenia PL i EN w `translations.xml`.
 - Do sprawdzenia w UniTouch: wyświetlanie wartości ze znakiem (`signed int`) w temperaturze i przepływie. W konfiguracji nie było wcześniej takiego pola tylko do odczytu.
 - Totalizer jest tylko w PLC (`flowIOL[n].rTotalizer`).
+
+## FIL-70: grupy wylewek w myciu i odpowietrzaniu (22.12.2026, FL1 = FL2)
+
+Mycie po 8 wylewek i odpowietrzanie dawką używają tego samego podziału na 4 grupy (stała `aiNozzleGroup` w GVL, nie w HMI):
+
+| Grupa | Wylewki |
+|---|---|
+| 1 | 1, 5, 9, 13, 19, 23, 27, 31 |
+| 2 | 2, 6, 10, 14, 20, 24, 28, 32 |
+| 3 | 3, 7, 11, 15, 17, 21, 25, 29 |
+| 4 | 4, 8, 12, 16, 18, 22, 26, 30 |
+
+- Bez zmian w konfiguracji HMI: adresy, parametr grupowania (`[FLn]400486`) i numery kroków zostają.
+- Odpowietrzanie: kroki 275 i 280 powtarzają się teraz 4 razy, po jednym razie dla grupy (wcześniej wszystkie 32 wylewki naraz). Limit czasu 180 s i kontrola braku przepływu liczą się dla każdej grupy osobno.
