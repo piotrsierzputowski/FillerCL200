@@ -98,6 +98,11 @@ END_VAR
 
 VAR_GLOBAL CONSTANT
 	MAX_NR_NOZZLES			: UINT:=32;
+	NR_NOZZLE_GROUPS		: INT:=4;
+	// group (1..4) of each nozzle, 8 nozzles per group: nozzles cleaning by 8 (FB_CLEAN_NOZZLES) and venting by dose (FB_AUTO_VENTING)
+	// group 1: 1,5,9,13,19,23,27,31   group 2: 2,6,10,14,20,24,28,32   group 3: 3,7,11,15,17,21,25,29   group 4: 4,8,12,16,18,22,26,30
+	aiNozzleGroup			: ARRAY [1..MAX_NR_NOZZLES] OF INT:= [	1,2,3,4, 1,2,3,4, 1,2,3,4, 1,2,3,4,		// nozzles 1..16
+																	3,4,1,2, 3,4,1,2, 3,4,1,2, 3,4,1,2];	// nozzles 17..32
 END_VAR
 
 VAR_GLOBAL RETAIN

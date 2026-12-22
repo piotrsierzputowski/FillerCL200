@@ -429,48 +429,11 @@ END_IF
 /////////////////////////////////////////////////////////////////////////////////////// prepared opening nozzles by 8
 (* ################################################# *)
 E_NozzlesCleaningStep.BY_8_OPEN:
-CASE iActOpenNozzle OF
-	1: 	FOR idx := 1 TO 8 DO
-			nozzles[idx].open:= TRUE;
-			nozzles[idx].close:= FALSE;
-		END_FOR
-		FOR idx := 9 TO 32 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-	2: 	FOR idx := 1 TO 8 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-		FOR idx := 9 TO 16 DO
-			nozzles[idx].open:= TRUE;
-			nozzles[idx].close:= FALSE;
-		END_FOR
-		FOR idx := 17 TO 32 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-	3: 	FOR idx := 1 TO 16 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-		FOR idx := 17 TO 24 DO
-			nozzles[idx].open:= TRUE;
-			nozzles[idx].close:= FALSE;
-		END_FOR
-		FOR idx := 25 TO 32 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-	4: 	FOR idx := 1 TO 24 DO
-			nozzles[idx].open:= FALSE;
-			nozzles[idx].close:= TRUE;
-		END_FOR
-		FOR idx := 25 TO 32 DO
-			nozzles[idx].open:= TRUE;
-			nozzles[idx].close:= FALSE;
-		END_FOR
-END_CASE
+// iActOpenNozzle = group number 1..4, nozzles of the group: aiNozzleGroup
+FOR idx := 1 TO 32 DO
+	nozzles[idx].open:= (aiNozzleGroup[idx] = iActOpenNozzle);
+	nozzles[idx].close:= (aiNozzleGroup[idx] <> iActOpenNozzle);
+END_FOR
 	
 TON_NozzleOpen(IN:=TRUE, PT:=timNozzlesOpen);
 IF TON_NozzleOpen.Q THEN
@@ -506,7 +469,7 @@ IF TON_NozzleCloseDelay.Q THEN
 	IF StageEnd THEN //CIP_input.CIP_End THEN
 		iActNozzleCleanCycle := 1;
 		distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.STAGE_END_OPEN_INLET_DRAIN;
-	ELSIF iActOpenNozzle > 4 THEN
+	ELSIF iActOpenNozzle > NR_NOZZLE_GROUPS THEN
 		iActOpenNozzle := 1;
 		distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.NEXT_CLEAN_CYCLE;
 	ELSIF NOT CIP_input.CIP_running THEN

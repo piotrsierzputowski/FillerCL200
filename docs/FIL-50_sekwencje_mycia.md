@@ -704,7 +704,7 @@ Stałe:
 | BY_ONE_OPEN 310 | dysza `iActOpenNozzle` open przez `timNozzlesOpen`; maintainTankLevel | Q → `iActOpenNozzle+1` → 320; stop/alarm/`NOT CIP_running` → ERROR | – | `wMB_NozzleCleanTime` (%MW486) [s] |
 | BY_ONE_NEXT 320 | poprzednia dysza close, czeka `timNozzlesDelayClose` | `StageEnd` → 435; `iActOpenNozzle > iNr` → reset=1 → 430; inaczej → 300; stop/alarm → ERROR | – | – |
 | ALL_OPEN 350 | dysze **1..32** open (stałe 32, nie `iNr`); `TON_NozzleCloseDelay` liczy, ale nie jest używany | `StageEnd` → close 1..32 → 435; `NOT CIP_running` / stop / alarm → ERROR. **Brak innego wyjścia**: dysze otwarte cały czas do końca etapu | – | – |
-| BY_8_OPEN 410 | grupa `iActOpenNozzle` (1: 1–8, 2: 9–16, 3: 17–24, 4: 25–32) open, reszta close, przez `timNozzlesOpen` | Q → `iActOpenNozzle+1` → 415; stop/alarm → ERROR (brak sprawdzenia CIP_running) | – | `wMB_NozzleCleanTime` |
+| BY_8_OPEN 410 | grupa `iActOpenNozzle` 1–4 według `aiNozzleGroup` (FIL-70; 1: 1, 5, 9, 13, 19, 23, 27, 31; 2: 2, 6, 10, 14, 20, 24, 28, 32; 3: 3, 7, 11, 15, 17, 21, 25, 29; 4: 4, 8, 12, 16, 18, 22, 26, 30) open, reszta close, przez `timNozzlesOpen` | Q → `iActOpenNozzle+1` → 415; stop/alarm → ERROR (brak sprawdzenia CIP_running) | – | `wMB_NozzleCleanTime` |
 | BY_8_CLOSE_ALL 415 | wszystkie 1..32 close | → 420 | – | – |
 | BY_8_CLOSE_DELAY 420 | `timNozzlesDelayClose` | `StageEnd` → 435; `iActOpenNozzle>4` → =1 → 430; `NOT CIP_running` → ERROR; inaczej → 300; stop/alarm → ERROR | – | – |
 | NEXT_CLEAN_CYCLE 430 | `iActNozzleCleanCycle+1` | `StageEnd` → 435; inaczej → 300 (pętla bez końca do StageEnd) | – | `wMB_CntNozzleCycleClean` (%MW353) – **nie używany w FB** |
