@@ -58,12 +58,12 @@ Otwórz `docs\symulacja_produkcji\symulacja_produkcji.html`, np. dwuklikiem. Pli
 Zmienne wpisuje się online w ME:
 
 1. Włącz „Leak detection” (HMI, `400100.15`) i uruchom zbiornik (otwarty N, woda w zbiorniku > 5 l).
-2. Na czas testu obniż progi w `worker_flowmeter`, np. `rLeakLevel` = 50 i `rLeakFlow` = 200 (domyślne 15000 i 1500 są za wysokie na mały wyciek).
+2. Poczekaj, aż ciśnienie w zbiorniku będzie w tolerancji od co najmniej 3 s (`TON_LeakPressureOk.Q` w `worker_flowmeter`). Progi `rLeakLevel` = 50 i `rLeakFlow` = 200 są już ustawione.
 3. Ustaw `twin_iLeakNozzle` = numer dyszy.
    - `twin_rLeakFlow` = 20 (2 g/s): po ok. 4 s ostrzeżenie `wMBWarn0.6`, maszyna pracuje dalej.
    - `twin_rLeakFlow` = 300 (30 g/s): po ok. 2 s alarm 146, zamknięty zawór N.
    - `wMB_LeakNozzleNR` pokazuje numer dyszy.
-4. Zakończ: `twin_iLeakNozzle` = 0 i skasuj alarmy. Progi wracają do domyślnych po resecie aplikacji.
+4. Zakończ: `twin_iLeakNozzle` = 0 i skasuj alarmy.
 
 ## Zatrzymanie
 
