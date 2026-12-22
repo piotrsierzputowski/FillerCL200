@@ -1940,13 +1940,13 @@ __V3_CONTENT__
           <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
             <List2 Name="Variables">
               <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
-                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="Visible" Type="bool">False</Single>
                 <Single Name="ReferencedVarGuid" Type="System.Guid">d89348da-8ea4-473a-8e58-396e04a6e30d</Single>
               </Single>
             </List2>
           </Single>
           <Single Name="Name" Type="string">Diagram 1</Single>
-          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="Visible" Type="bool">False</Single>
           <Single Name="DiagramGuid" Type="System.Guid">d6344e37-86e9-48c9-b56e-6c45b804318e</Single>
         </Single>
         <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
@@ -2320,13 +2320,13 @@ __V3_CONTENT__
           <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
             <List2 Name="Variables">
               <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
-                <Single Name="Visible" Type="bool">False</Single>
+                <Single Name="Visible" Type="bool">True</Single>
                 <Single Name="ReferencedVarGuid" Type="System.Guid">e3a933db-8164-4dbb-baa8-dda891268fdf</Single>
               </Single>
             </List2>
           </Single>
           <Single Name="Name" Type="string">Diagram 10</Single>
-          <Single Name="Visible" Type="bool">False</Single>
+          <Single Name="Visible" Type="bool">True</Single>
           <Single Name="DiagramGuid" Type="System.Guid">f5e25c01-46cf-41a3-ad3f-22bee564796a</Single>
         </Single>
         <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
@@ -2358,13 +2358,13 @@ __V3_CONTENT__
           <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
             <List2 Name="Variables">
               <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
-                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="Visible" Type="bool">False</Single>
                 <Single Name="ReferencedVarGuid" Type="System.Guid">bad085d4-fb61-4b49-81c6-836d62622acf</Single>
               </Single>
             </List2>
           </Single>
           <Single Name="Name" Type="string">Diagram 12</Single>
-          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="Visible" Type="bool">False</Single>
           <Single Name="DiagramGuid" Type="System.Guid">ddab3250-d6a5-4727-8c70-55f86b3f955c</Single>
         </Single>
         <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">
@@ -2510,13 +2510,13 @@ __V3_CONTENT__
           <Single Name="Variables" Type="{732a698e-182d-4c08-be90-b42c1a34ebae}" Method="IArchivable">
             <List2 Name="Variables">
               <Single Type="{8d42fb88-c20c-44ee-9563-111d64032744}" Method="IArchivable">
-                <Single Name="Visible" Type="bool">True</Single>
+                <Single Name="Visible" Type="bool">False</Single>
                 <Single Name="ReferencedVarGuid" Type="System.Guid">03fdec4f-d9a3-4f53-a9c7-9a630885a058</Single>
               </Single>
             </List2>
           </Single>
           <Single Name="Name" Type="string">Diagram 16</Single>
-          <Single Name="Visible" Type="bool">True</Single>
+          <Single Name="Visible" Type="bool">False</Single>
           <Single Name="DiagramGuid" Type="System.Guid">e1af2bd5-16cc-4814-9fa5-34404697e3ca</Single>
         </Single>
         <Single Type="{528b663d-e04a-446a-80df-13e5dea35f57}" Method="IArchivable">

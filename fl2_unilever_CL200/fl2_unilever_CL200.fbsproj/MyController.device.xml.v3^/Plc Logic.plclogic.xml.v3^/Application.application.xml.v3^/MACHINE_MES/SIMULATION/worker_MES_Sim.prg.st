@@ -28,7 +28,7 @@ VAR
 	tSimCipStageTime	: TIME;			// time of one CIP stage, set at the stage start (filler splits it: connection / tank / nozzles)
 	rSimNozzleCleanTime	: REAL;			// [s] whole nozzles cleaning from HMI: manifold sections + nozzles
 	rSimNozzleShare		: REAL;			// [%] nozzles share of the CIP stage (100 - bypass - tank)
-	iSimCipStages		: INT := 2;		// number of CIP stages (1..4)
+	iSimCipStages		: INT := 1;		// number of CIP stages (1..4)
 	tSimCipStageGap		: TIME := T#5S;	// pause between CIP stages
 	iSimCipStageAct		: INT;			// current CIP stage
 	xSimHeartbeatLost	: BOOL;			// test: TRUE = the CIP station heartbeat stops (communication loss, worker_CIP_Comm)
