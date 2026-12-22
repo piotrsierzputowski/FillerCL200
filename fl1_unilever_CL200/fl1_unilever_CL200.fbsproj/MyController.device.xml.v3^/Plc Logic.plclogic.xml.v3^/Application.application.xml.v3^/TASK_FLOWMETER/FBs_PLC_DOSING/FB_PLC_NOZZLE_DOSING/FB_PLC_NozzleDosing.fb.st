@@ -102,11 +102,12 @@ VAR
 	// FIL-68: leak detection of the closed nozzle (work_leakDetection)
 	distep_LeakDetection		: DINT:= 0;
 	xLeakMeasure				: BOOL;		// nozzle closed, no dose running, counter usable
-	TON_DelayLeakDetection		: TON;		// after-flow of the closed nozzle
+	TON_DelayLeakDetection		: TON;		// after-flow and pressure rise behind the closed nozzle
 	TON_CheckFlowLeak			: TON;		// one window (1 s)
 	dwLeakWindowStart			: DWORD;	// counter at the start of the window
 	dwDeltaLeak					: DWORD;	// pulses in this window
 	dwLeakSum					: DWORD;	// pulses since the nozzle closed
+	dwLeakWindowMax				: DWORD;	// biggest window of the current sum, to recognise a fading flow
 	iLeakWindows				: INT;		// windows with pulses in a row
 	iLeakQuiet					: INT;		// windows without pulses in a row
 	dwLeakLevel					: DWORD;	// small leak: limit of dwLeakSum
