@@ -18,85 +18,80 @@ END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################# *)
 (* ################################################################################################################# *)
-CASE distep_LeakDetection OF
-
-(* ################################################################ *)
-(* ################################################# *)
-0:
-IF (NOT nozzleValve) AND (NOT dosingCycle) AND param.leakDetectionON AND
-	(volumeMeasureBuffertank > 5) AND (NOT disableLeakDetection) THEN
-	TON_DelayLeakDetection(IN:= FALSE, PT:= , Q=> , ET=> );
-	IF (NOT TON_DelayLeakDetection.Q) THEN
-		distep_LeakDetection:= 10;	
-	END_IF
-END_IF
-
-(* ################################################# *)
-10:
-TON_DelayLeakDetection(IN:= TRUE, PT:= T#2S, Q=> , ET=> );
-IF TON_DelayLeakDetection.Q THEN
-	distep_LeakDetection:= 30;
-ELSIF nozzleValve OR xStartDosing OR disableLeakDetection OR (volumeMeasureBuffertank < 4) THEN
+// FIL-68: flowmeter pulses while the nozzle is closed = leak. Measured from the end of a dose to the start of the next one.
+// Big leak:   dwLeakFlowLevel pulses within one window (1 s) -> state.err_LeakDetection, at once.
+// Small leak: dwLeakLevel pulses since the nozzle closed and pulses in the last 3 windows -> state.warn_LeakDetection.
+// 10 windows without a pulse: the flow has stopped, the sum starts from 0 (single pulses do not add up for hours).
+// A limit of 0 switches its check off.
+xLeakMeasure:= param.leakDetectionON AND (NOT disableLeakDetection) AND (NOT extError) AND
+	(NOT nozzleValve) AND (NOT xStartDosing) AND (distep_FB_NozzleDosing = E_NozzleDosingStep.IDLE) AND (NOT state.cntReset) AND
+	((volumeMeasureBuffertank > 5) OR ((distep_LeakDetection <> 0) AND (volumeMeasureBuffertank >= 4)));
+IF (NOT xLeakMeasure) THEN
 	distep_LeakDetection:= 0;
 END_IF
 
+(* ################################################################################################################# *)
+CASE distep_LeakDetection OF
+
 (* ################################################# *)
-30:
-dwInitLeakValue:= dwFlowCnt;
-oldLeakValue:= dwFlowCnt;
+0: // Wait until the nozzle is closed and no dose is running, go to 10
+IF xLeakMeasure THEN
+	TON_DelayLeakDetection(IN:= FALSE, PT:= , Q=> , ET=> );
+	distep_LeakDetection:= 10;
+END_IF
+
+(* ################################################# *)
+10: // Wait for the end of the after-flow, go to 20
+TON_DelayLeakDetection(IN:= TRUE, PT:= T#1S, Q=> , ET=> );
+IF TON_DelayLeakDetection.Q THEN
+	distep_LeakDetection:= 20;
+END_IF
+
+(* ################################################# *)
+20: // Start of the measurement: clear the sum, go to 30
+dwLeakWindowStart:= dwFlowCnt;
+dwDeltaLeak:= 0;
+dwLeakSum:= 0;
+iLeakWindows:= 0;
+iLeakQuiet:= 0;
+distep_LeakDetection:= 30;
+
+(* ################################################# *)
+30: // Reset the window timer, go to 40
+TON_CheckFlowLeak(IN:= FALSE, PT:= , Q=> , ET=> );
 distep_LeakDetection:= 40;
 
 (* ################################################# *)
-40:
-TON_CheckFlowLeak(IN:= FALSE, PT:= , Q=> , ET=> );
-IF (NOT TON_CheckFlowLeak.Q) THEN
-	distep_LeakDetection:= 50;	
-END_IF
-
-(* ################################################# *)
-50:
+40: // Window: big leak -> error, go to 0; end of the window -> add to the sum, check the small leak, go to 30
 TON_CheckFlowLeak(IN:= TRUE, PT:= T#1S, Q=> , ET=> );
-IF TON_CheckFlowLeak.Q THEN
-	distep_LeakDetection:= 60;	
-ELSIF nozzleValve OR xStartDosing OR disableLeakDetection OR (volumeMeasureBuffertank < 4) THEN
-	distep_LeakDetection:= 0;
-END_IF
-
-(* ################################################# *)
-60:
-diHSCActValue:= DWORD_TO_DINT (dwFlowCnt);
-diInitLeakValue:= DWORD_TO_DINT (dwInitLeakValue);
-diDeltaLeak:= diHSCActValue - diInitLeakValue;
-IF diDeltaLeak < 0 THEN
-	diDeltaLeak:= 0;
-END_IF
-dwDeltaLeak:= DINT_TO_DWORD (diDeltaLeak);
-
-IF (dwDeltaLeak >= dwLeakFlowLevel) THEN
-	distep_LeakDetection:= 70;
+IF dwFlowCnt < dwLeakWindowStart THEN
+	distep_LeakDetection:= 20;	// counter was reset
 ELSE
-	distep_LeakDetection:= 30;
+	dwDeltaLeak:= dwFlowCnt - dwLeakWindowStart;
+	IF (dwLeakFlowLevel > 0) AND (dwDeltaLeak >= dwLeakFlowLevel) THEN
+		state.err_LeakDetection:= TRUE;
+		distep_LeakDetection:= 0;
+	ELSIF TON_CheckFlowLeak.Q THEN
+		dwLeakWindowStart:= dwLeakWindowStart + dwDeltaLeak;
+		dwLeakSum:= dwLeakSum + dwDeltaLeak;
+		IF dwDeltaLeak > 0 THEN
+			iLeakWindows:= MIN(iLeakWindows + 1, 3);
+			iLeakQuiet:= 0;
+		ELSE
+			iLeakWindows:= 0;
+			iLeakQuiet:= MIN(iLeakQuiet + 1, 10);
+		END_IF
+		IF (dwLeakLevel > 0) AND (dwLeakSum >= dwLeakLevel) AND (iLeakWindows >= 3) THEN
+			state.warn_LeakDetection:= TRUE;
+			dwLeakSum:= 0;
+			iLeakWindows:= 0;
+		ELSIF iLeakQuiet >= 10 THEN
+			dwLeakSum:= 0;
+		END_IF
+		distep_LeakDetection:= 30;
+	END_IF
 END_IF
-
-(* ################################################# *)
-70:
-IF param.leakDetectionON THEN
-	state.err_LeakDetection:= TRUE;
-	distep_LeakDetection:= 80;
-ELSE
-	distep_LeakDetection:= 0;
-END_IF
-	
-
-(* ################################################# *)
-80:
-nozzleValve:= FALSE;
-IF (NOT state.error) AND (NOT extError) THEN
-	distep_LeakDetection:= 0;
-END_IF
-
 
 END_CASE
 (* ################################################################################################################# *)
 (* ################################################################################################################# *)
-

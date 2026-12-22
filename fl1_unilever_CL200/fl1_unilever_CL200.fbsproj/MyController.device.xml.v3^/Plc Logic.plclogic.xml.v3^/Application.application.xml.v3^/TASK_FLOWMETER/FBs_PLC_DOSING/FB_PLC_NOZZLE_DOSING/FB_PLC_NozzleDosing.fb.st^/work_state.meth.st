@@ -48,6 +48,10 @@ END_IF
 state.rNozzleOpenActValue	:= DWORD_TO_REAL (dwFlowCnt);
 state.rActNozzleOpenTime	:= TIME_TO_REAL(TON_NozzleOpenTimeMesurment.ET) / 1000;
 
+state.distep_LeakDetection	:= distep_LeakDetection;
+state.dwDeltaLeak			:= dwDeltaLeak;
+state.dwLeakSum				:= dwLeakSum;
+
 
 (* ################################################################################################################# *)
 (* ################################################################################################################# *)

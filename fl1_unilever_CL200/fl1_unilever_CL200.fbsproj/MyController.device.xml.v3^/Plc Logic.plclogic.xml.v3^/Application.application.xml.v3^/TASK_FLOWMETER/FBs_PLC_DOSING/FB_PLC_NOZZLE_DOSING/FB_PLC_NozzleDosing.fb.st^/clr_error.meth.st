@@ -20,5 +20,6 @@ state.err_DosingCycle		:= FALSE;
 state.err_CalcCorrection	:= FALSE;
 state.err_FlowmeterCount	:= FALSE;
 state.err_LeakDetection		:= FALSE;
+state.warn_LeakDetection	:= FALSE;
 
 

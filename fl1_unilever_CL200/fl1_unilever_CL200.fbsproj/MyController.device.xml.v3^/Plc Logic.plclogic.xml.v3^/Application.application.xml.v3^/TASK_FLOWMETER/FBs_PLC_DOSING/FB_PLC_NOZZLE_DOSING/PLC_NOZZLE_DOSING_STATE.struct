@@ -41,7 +41,8 @@ STRUCT
 	err_DosingCycle		: BOOL;
 	err_CalcCorrection	: BOOL;
 	err_FlowmeterCount	: BOOL;
-	err_LeakDetection	: BOOL;
+	err_LeakDetection	: BOOL;		// FIL-68: big leak of the closed nozzle
+	warn_LeakDetection	: BOOL;		// FIL-68: small leak of the closed nozzle
 	
 	distep_FB_Dosing	: E_NozzleDosingStep;
 	
@@ -56,10 +57,8 @@ STRUCT
 	rPosValveOffset		: REAL;	// FIL-60: Burkert offset applied now (1000 = 100 %), added to workPosition in worker_positioner_valves
 	
 	distep_LeakDetection		: DINT:= 0;
-	dwLeakLevel					: DWORD;
-	oldLeakValue				: DWORD;
-	dwInitLeakValue				: DWORD;
-	dwDeltaLeak					: DWORD;
+	dwDeltaLeak					: DWORD;	// FIL-68: pulses in the current window
+	dwLeakSum					: DWORD;	// FIL-68: pulses since the nozzle closed
 	
 END_STRUCT
 END_TYPE

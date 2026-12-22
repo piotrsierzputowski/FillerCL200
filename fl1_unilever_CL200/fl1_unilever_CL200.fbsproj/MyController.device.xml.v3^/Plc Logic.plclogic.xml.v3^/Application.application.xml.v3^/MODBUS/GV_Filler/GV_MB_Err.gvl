@@ -209,11 +209,13 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 	wMBErr9								AT  %MW1011 : WORD;	// 41012
 	wMBWarn0							AT  %MW1012 : WORD;	// 41013 - FIL-52: warnings (no FAULT / globalAlarm)
+	wMB_LeakNozzleNR					AT  %MW1013 : WORD;	// 41014 - FIL-68: number of the leaking nozzle (ALARM.146 / WARN.6), 0 = none
 
 	xMBErr_CenterDeviceOpenSensor	: BOOL;
 	xMBErr_CenterDeviceCloseSensor	: BOOL;
 
 	xMBErr_LeakDetection			: BOOL;
+	xMBErr_LeakSmall				: BOOL;	// FIL-68: small leak, warning wMBWarn0.6
 	xMBErr_FestoCPX					: BOOL;
 	xMBErr_FestoCPX_Burkert1		: BOOL;
 	xMBErr_FestoCPX_Burkert2		: BOOL;

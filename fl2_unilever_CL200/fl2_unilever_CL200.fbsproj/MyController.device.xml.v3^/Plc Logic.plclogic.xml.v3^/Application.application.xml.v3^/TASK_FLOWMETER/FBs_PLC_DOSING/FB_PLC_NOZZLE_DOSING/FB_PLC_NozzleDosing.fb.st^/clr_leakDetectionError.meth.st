@@ -17,3 +17,4 @@ VAR_INPUT
 END_VAR
 __IMPLEMENTATION__
 state.err_LeakDetection		:= FALSE;
+state.warn_LeakDetection	:= FALSE;

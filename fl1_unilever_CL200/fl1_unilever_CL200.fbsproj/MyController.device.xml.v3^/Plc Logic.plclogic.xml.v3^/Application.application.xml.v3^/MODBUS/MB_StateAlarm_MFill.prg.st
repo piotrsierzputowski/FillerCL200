@@ -254,6 +254,7 @@ wMBWarn0.2:= xMBErr_FestoCPX;				// Festo CPX 380A1 sensors-valves error
 wMBWarn0.3:= xMBErr_FestoCPX_Burkert1;		// Festo CPX 392A1 Burkert 1-16 error
 wMBWarn0.4:= xMBErr_FestoCPX_Burkert2;		// Festo CPX 392A2 Burkert 17-32 error
 wMBWarn0.5:= xTank_MBErr_TempOvr;			// Tank temperature too high
+wMBWarn0.6:= xMBErr_LeakSmall;				// FIL-68: small leak of a closed nozzle (number in wMB_LeakNozzleNR)
 
 (* ######################################################################################### *)
 (* ######################################################################################### *)
