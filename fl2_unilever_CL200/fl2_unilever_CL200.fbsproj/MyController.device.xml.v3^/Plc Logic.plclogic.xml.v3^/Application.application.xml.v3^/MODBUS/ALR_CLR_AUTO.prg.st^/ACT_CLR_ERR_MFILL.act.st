@@ -177,6 +177,7 @@ xMBErr_PSERotatorCamera			:= FALSE;
 xMBErr_CenterDeviceOpenSensor	:= FALSE;
 xMBErr_CenterDeviceCloseSensor	:= FALSE;
 xMBErr_LeakDetection			:= FALSE;
+xMBErr_LeakSmall				:= FALSE;
 xMBErr_FestoCPX					:= FALSE;
 xMBErr_FestoCPX_Burkert1		:= FALSE;
 xMBErr_FestoCPX_Burkert2		:= FALSE;

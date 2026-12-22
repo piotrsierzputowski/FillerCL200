@@ -164,7 +164,9 @@ distep_WorkTankAuto:= 220;
 IF machine.config.factorySim AND machine.packML_u2.state.workMode.auto AND (wMB_ServoPush_PosFilling = wMB_ServoPush_PosWait) THEN
 	machine.vJ_collectorDrainValve.fastStart();
 END_IF
-machine.vN_ManifoldValve.fastStart ();
+IF (NOT xMBErr_LeakDetection) THEN	// FIL-68: do not reopen N after a leak
+	machine.vN_ManifoldValve.fastStart ();
+END_IF
 machine.tankVolume.drive.runWork ();
 machine.tankPressure.drive.releasePressure();
 
@@ -280,7 +282,9 @@ distep_WorkTankAuto:= 1120;
 IF machine.config.factorySim AND machine.packML_u2.state.workMode.auto AND (wMB_ServoPush_PosFilling = wMB_ServoPush_PosWait) THEN
 	machine.vJ_collectorDrainValve.fastStart();
 END_IF
-machine.vN_ManifoldValve.fastStart ();
+IF (NOT xMBErr_LeakDetection) THEN	// FIL-68: do not reopen N after a leak
+	machine.vN_ManifoldValve.fastStart ();
+END_IF
 machine.tankVolume.drive.runWork ();
 machine.tankPressure.drive.releasePressure();
 distep_WorkTankAuto:= 1130;

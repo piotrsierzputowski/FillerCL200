@@ -13,13 +13,23 @@ __METADATA__
 __IMPLEMENTATION__
 
 FOR idxErr:=1 TO machine.config.iNozzleNumbers DO
-	IF fillerMachine.nozzleDosing[idxErr].state.err_LeakDetection THEN
-		leakNozzleNR:= idxErr;
+	// FIL-68: big leak (or small leak with "Leak detection error" on) -> alarm, valves closed; small leak -> warning only
+	IF fillerMachine.nozzleDosing[idxErr].state.err_LeakDetection OR
+		(fillerMachine.nozzleDosing[idxErr].state.warn_LeakDetection AND xMBPar_LeakErrON) THEN
+		IF (NOT xMBErr_LeakDetection) THEN
+			leakNozzleNR:= idxErr;
+		END_IF
 		xMBErr_LeakDetection:= TRUE;
-		fillerMachine.nozzleDosing[idxErr].drive.clr_error ();
+		fillerMachine.nozzleDosing[idxErr].drive.clr_leakDetectionError ();
 		machine.vBurkPos[idxErr].closeValve ();
 		machine.vN_ManifoldValve.fastStop ();
 		machine.tankPressure.drive.releasePressure ();
+	ELSIF fillerMachine.nozzleDosing[idxErr].state.warn_LeakDetection THEN
+		IF (NOT xMBErr_LeakDetection) AND (NOT xMBErr_LeakSmall) THEN
+			leakNozzleNR:= idxErr;
+		END_IF
+		xMBErr_LeakSmall:= TRUE;
+		fillerMachine.nozzleDosing[idxErr].drive.clr_leakDetectionError ();
 	END_IF
 	
 	IF fillerMachine.nozzleDosing[idxErr].state.err_DosingCycle OR fillerMachine.nozzleDosing[idxErr].state.err_FlowmeterCount THEN
@@ -28,6 +38,12 @@ FOR idxErr:=1 TO machine.config.iNozzleNumbers DO
 		fillerMachine.nozzleDosing[idxErr].drive.clr_error ();
 	END_IF
 END_FOR
+
+// FIL-68: number of the leaking nozzle for the HMI, 0 after the alarm / warning is cleared
+IF (NOT xMBErr_LeakDetection) AND (NOT xMBErr_LeakSmall) THEN
+	leakNozzleNR:= 0;
+END_IF
+wMB_LeakNozzleNR:= INT_TO_WORD(leakNozzleNR);
 
 
 

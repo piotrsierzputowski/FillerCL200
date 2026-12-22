@@ -214,3 +214,18 @@ Status HMI: **w config (niezacommitowane)**, 21.12.2026. Przegląd 21.12.2026: X
 - `comm.xml` bez zmian: węzeł FL czyta blok od %MW1000, długość 90, więc %MW1012 jest w zakresie.
 
 Skutek dla MC: błąd dozowania jednej dyszy (czas dozowania, brak impulsów przepływomierza, błąd korekcji) albo przekroczony czas cyklu nie zatrzymuje już maszyny. Cykl kończy się normalnie, a dysze z błędem i niedokończone dostają `ProductOk = NOT_OK`.
+
+## FIL-68: wykrywanie wycieków z zamkniętych dysz (22.12.2026, FL1 = FL2)
+
+Blok liczy impulsy przepływomierza od końca dozowania do początku następnego (także w trakcie cyklu fillera). Działa, gdy „Leak detection” (`400100.15`) = On.
+
+| Co | Adres | Status HMI | Opis |
+|---|---|---|---|
+| Ostrzeżenie „mały wyciek” (`xMBErr_LeakSmall`) | `[FLn]401013.6`, kasowanie `[FLn]409013`, ClearVal 64 | **do zrobienia** | `Type="WARN"`, `Id="FLn.WARN.6"`, tekst np. „Small leak - please check nozzle”. Maszyna pracuje dalej. |
+| Alarm 146 (`xMBErr_LeakDetection`) | `[FLn]401012.2`, bez zmian adresu | bez zmian | Duży wyciek: alarm, zamknięty Bürkert dyszy i zawór N, zrzut ciśnienia. |
+| Numer cieknącej dyszy (`wMB_LeakNozzleNR`) | %MW1013, `[FLn]401014` | **do zrobienia** | 1–32, 0 = brak. Pierwsza wykryta dysza; zeruje się po skasowaniu alarmu i ostrzeżenia. |
+| „Leak detection error” (`PARAM.LEAK.ERROR`) | `[FLn]400100.14`, bez zmian adresu | opis do zmiany | Wcześniej bez działania. Off: mały wyciek = ostrzeżenie. On: mały wyciek = alarm 146 i zamknięcie zaworów. |
+
+- `comm.xml` bez zmian: %MW1013 mieści się w bloku od %MW1000 (długość 90).
+- Progi są w `worker_flowmeter` (nie w HMI): `rLeakFlow` = 1500 imp. w 1 s (duży), `rLeakLevel` = 15000 imp. od zamknięcia dyszy (mały), 1 imp. = 0,1 g. Wartości do dobrania po pomiarach na maszynie.
+- Kontrola braku impulsów przy dozowaniu działa od teraz (wcześniej timer nigdy nie startował): 500 ms bez impulsu przy otwartej dyszy zamyka tę dyszę, produkt dostaje NOT_OK i pojawia się ostrzeżenie `401013.0` (WARN.0). Bity dysz 1–16: `wMBDos_Err1_*` .4–.9.

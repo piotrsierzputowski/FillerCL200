@@ -87,8 +87,8 @@ FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.nozzleDosing[idxNozzle].param.delayCalcCorrection		:= rDosDelayCalcCorrection;
 	fillerMachine.nozzleDosing[idxNozzle].param.delayCycle				:= rDosDelayCycle;
 	fillerMachine.nozzleDosing[idxNozzle].param.maxTimeCycle			:= WORD_TO_REAL (wMB_Plc_DosMaxTimeCycle) / 100;
-	fillerMachine.nozzleDosing[idxNozzle].param.leakDetectionLevel		:= 15000;
-	fillerMachine.nozzleDosing[idxNozzle].param.leakDetectionFlow		:= 1500;
+	fillerMachine.nozzleDosing[idxNozzle].param.leakDetectionLevel		:= rLeakLevel;
+	fillerMachine.nozzleDosing[idxNozzle].param.leakDetectionFlow		:= rLeakFlow;
 	// FIL-60: Burkert position change during dosing (HMI: band in 0.1 % of the dose, offset in 0.1 % of the stroke)
 	fillerMachine.nozzleDosing[idxNozzle].param.posValveLowFlow			:= WORD_TO_REAL(wMB_TotalDosePercentageLowFlow) / 1000;
 	fillerMachine.nozzleDosing[idxNozzle].param.posValveHighFlow		:= WORD_TO_REAL(wMB_TotalDosePercentageHighFlow) / 1000;
@@ -98,7 +98,6 @@ FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	enable:= machine.state.emergencyDelayed, 
 	extError:= machine.state.globalAlarm, 
 	initStatus:= machine.state.initializationStatus, 
-	dosingCycle:= fillerMachine.fillerModule.state.inCycle,
 	disableLeakDetection:= (machine.packML_u2.state.workMode.cleaning AND machine.packML_u2.state.workState.execute) OR
 								(machine.packML_u2.state.workMode.venting AND machine.packML_u2.state.workState.execute) OR
 									machine.state.clearing OR xMB_AutoVentingStart OR xMBRun_EmptyingTankAutoClean,

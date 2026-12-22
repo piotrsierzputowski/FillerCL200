@@ -183,7 +183,7 @@ E_NozzleDosingStep.DOSING:
 TON_CycleTimeout (IN:= TRUE, PT:= timMaxTimeCycle, Q=> , ET=> );
 
 IF HSCSimFlow.CurrentValue = oldHSCSimFlowCurrentValue THEN
-	TON_FlowmeterCountError (IN:= FALSE, PT:= T#500MS, Q=> , ET=> );
+	TON_FlowmeterCountError (IN:= TRUE, PT:= T#500MS, Q=> , ET=> );	// FIL-68: no pulses with the nozzle open -> err_FlowmeterCount
 ELSE
 	TON_FlowmeterCountError (IN:= FALSE, PT:= , Q=> , ET=> );	
 END_IF

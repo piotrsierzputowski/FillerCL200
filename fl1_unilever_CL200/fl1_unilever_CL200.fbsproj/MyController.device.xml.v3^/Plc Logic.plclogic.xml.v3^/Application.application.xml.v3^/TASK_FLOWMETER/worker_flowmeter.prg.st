@@ -46,7 +46,9 @@ VAR
 	distep_checkDoseChange	: DINT:= 0;
 	rOldTotalDose			: REAL;
 	
-	leakNozzleNR			: INT;
+	leakNozzleNR			: INT;		// FIL-68: leaking nozzle, 0 = none -> wMB_LeakNozzleNR
+	rLeakLevel				: REAL:= 15000;	// FIL-68: small leak [pulses since the nozzle closed], 1 pulse = 0.1 g; to be set after tests on the machine
+	rLeakFlow				: REAL:= 1500;	// FIL-68: big leak [pulses in 1 s]; to be set after tests on the machine
 	
 	xClrLeakError	: BOOL;
 END_VAR
