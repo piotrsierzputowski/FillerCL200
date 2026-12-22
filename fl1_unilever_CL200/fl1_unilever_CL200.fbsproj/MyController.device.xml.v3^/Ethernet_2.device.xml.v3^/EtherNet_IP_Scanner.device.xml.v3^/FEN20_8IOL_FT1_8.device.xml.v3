@@ -701,7 +701,7 @@ __V3_CONTENT__
                   <Single Name="Default" Type="string">Object Input1</Single>
                 </Single>
                 <Single Name="Identifier" Type="string">4000</Single>
-                <Single Name="Value" Type="string">[20, 344, 268500992, 267]</Single>
+                <Single Name="Value" Type="string">[6, 344, 268500992, 267]</Single>
                 <Single Name="Type" Type="string">ARRAY[0..3] OF DWORD</Single>
               </Single>
               <Single Name="ParamType" Type="string">std:ARRAY[0..3] OF DWORD</Single>
@@ -719,7 +719,7 @@ __V3_CONTENT__
                   <Single Name="Default" Type="string">Object Output1</Single>
                 </Single>
                 <Single Name="Identifier" Type="string">4001</Single>
-                <Single Name="Value" Type="string">[21, 260, 268566528, 267]</Single>
+                <Single Name="Value" Type="string">[7, 260, 268566528, 267]</Single>
                 <Single Name="Type" Type="string">ARRAY[0..3] OF DWORD</Single>
               </Single>
               <Single Name="ParamType" Type="string">std:ARRAY[0..3] OF DWORD</Single>
