@@ -55,10 +55,6 @@ IF xTank_MBStr_START OR g_b_StartTankWithMFill THEN
 	xMB_TankAirpressureFeedingWaterpump_MaxTime:= FALSE;
 	xFlag_MaxTime_Pump_STOP:= FALSE;
 	
-	IF machine.config.factorySim THEN
-		machine.vJ_collectorDrainValve.fastStart ();
-	END_IF
-	
 	xTank_Flag_MANUAL:= FALSE;
 	xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
 	xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
