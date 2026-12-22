@@ -227,10 +227,10 @@ Blok liczy impulsy przepływomierza od końca dozowania do początku następnego
 
 | Co | Adres | Status HMI | Opis |
 |---|---|---|---|
-| Ostrzeżenie „mały wyciek” (`xMBErr_LeakSmall`) | `[FLn]401013.6`, kasowanie `[FLn]409013`, ClearVal 64 | **do zrobienia** | `Type="WARN"`, `Id="FLn.WARN.6"`, tekst np. „Small leak - please check nozzle”. Maszyna pracuje dalej. |
+| Ostrzeżenie „mały wyciek” (`xMBErr_LeakSmall`) | `[FLn]401013.6`, kasowanie `[FLn]409013`, ClearVal 64 | zrobione 22.12.2026 | `alarms.xml`: `Type="WARN"`, `Id="FLn.WARN.6"`, opisy EN/PL w `translations.xml`. Maszyna pracuje dalej. |
 | Alarm 146 (`xMBErr_LeakDetection`) | `[FLn]401012.2`, bez zmian adresu | bez zmian | Duży wyciek: alarm, zamknięty Bürkert dyszy i zawór N, zrzut ciśnienia. |
-| Numer cieknącej dyszy (`wMB_LeakNozzleNR`) | %MW1013, `[FLn]401014` | **do zrobienia** | 1–32, 0 = brak. Pierwsza wykryta dysza; zeruje się po skasowaniu alarmu i ostrzeżenia. |
-| „Leak detection error” (`PARAM.LEAK.ERROR`) | `[FLn]400100.14`, bez zmian adresu | opis do zmiany | Wcześniej bez działania. Off: mały wyciek = ostrzeżenie. On: mały wyciek = alarm 146 i zamknięcie zaworów. |
+| Numer cieknącej dyszy (`wMB_LeakNozzleNR`) | %MW1013, `[FLn]401014` | zrobione 22.12.2026 | `menu.xml`: „Leaking nozzle” (`FLn.MECH.LEAK.NOZZLE.CNT`, tylko odczyt), Filler n > Dosing, pod „Leak detection error”. 1–32, 0 = brak. Pierwsza wykryta dysza; zeruje się po skasowaniu alarmu i ostrzeżenia. |
+| „Leak detection error” (`PARAM.LEAK.ERROR`) | `[FLn]400100.14`, bez zmian adresu | opis zmieniony 22.12.2026 | Wcześniej bez działania. Off: mały wyciek = ostrzeżenie. On: mały wyciek = alarm 146 i zamknięcie zaworów. |
 
 - `comm.xml` bez zmian: %MW1013 mieści się w bloku od %MW1000 (długość 90).
 - Progi są w `worker_flowmeter` (nie w HMI): `rLeakFlow` = 1500 imp. w 1 s (duży), `rLeakLevel` = 15000 imp. od zamknięcia dyszy (mały), 1 imp. = 0,1 g. Wartości do dobrania po pomiarach na maszynie.
