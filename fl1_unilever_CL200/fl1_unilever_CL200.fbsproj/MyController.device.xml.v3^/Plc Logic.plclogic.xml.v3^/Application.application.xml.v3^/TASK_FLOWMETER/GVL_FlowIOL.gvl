@@ -1,0 +1,22 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "9611606f-94af-48d3-b0b1-64c23df56b41",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+VAR_GLOBAL
+	// FIL-69: flowmeters Endress+Hauser Dosimass D8AB15 over IO-Link, 4 x Turck FEN20-8IOL (nozzles 1-8, 9-16, 17-24, 25-32)
+	flowIOL					: ARRAY[1..MAX_NR_NOZZLES] OF FLOWMETER_IOL;
+	pbyFlowIOL				: ARRAY[1..4] OF POINTER TO BYTE;	// first input byte of the module (assembly 103), 0 = module not in the hardware tree
+	xFlowIOL_ModuleOk		: ARRAY[1..4] OF BOOL;				// EtherNet/IP connection of the module OK
+	iFlowIOL_LowNozzle		: INT;		// first nozzle with low density, 0 = none -> wMB_LowDensityNozzleNR
+	timFlowIOL_LowDensity	: TIME:= T#3S;	// low density for this time of dosing (summed over the cycles) -> warning
+	timFlowIOL_NoComm		: TIME:= T#10S;	// no valid data for this time -> warning
+END_VAR

@@ -239,6 +239,8 @@ IF (wWarn0_CLR <>0) THEN
 	IF (wWarn0_CLR.4) THEN		xMBErr_FestoCPX_Burkert2:= FALSE;		wWarn0_CLR:= wWarn0_CLR AND ( 2#1111_1111_1110_1111);	END_IF
 	IF (wWarn0_CLR.5) THEN		xTank_MBErr_TempOvr:= FALSE;			wWarn0_CLR:= wWarn0_CLR AND ( 2#1111_1111_1101_1111);	END_IF
 	IF (wWarn0_CLR.6) THEN		xMBErr_LeakSmall:= FALSE;				wWarn0_CLR:= wWarn0_CLR AND ( 2#1111_1111_1011_1111);	END_IF
+	IF (wWarn0_CLR.7) THEN		xMBErr_LowDensity:= FALSE;				wWarn0_CLR:= wWarn0_CLR AND ( 2#1111_1111_0111_1111);	END_IF
+	IF (wWarn0_CLR.8) THEN		xMBErr_FlowIOL_Comm:= FALSE;			wWarn0_CLR:= wWarn0_CLR AND ( 2#1111_1110_1111_1111);	END_IF
 	wWarn0_CLR:= 0;
 END_IF
 

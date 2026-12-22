@@ -519,4 +519,9 @@ wMB_vacumPumpRotator_THR_34		AT %MW1333:WORD;
 
 
 	
+
+	// FIL-69: flowmeters 1..32 over IO-Link
+	awMB_FlowDensity					AT %MW1334 : ARRAY[1..32] OF WORD;	// 401335..401366: density [g/l]
+	aiMB_FlowTemperature				AT %MW1400 : ARRAY[1..32] OF INT;	// 401401..401432: temperature [0.1 deg C]
+	aiMB_FlowRate						AT %MW1432 : ARRAY[1..32] OF INT;	// 401433..401464: mass flow [0.1 g/s]
 END_VAR
