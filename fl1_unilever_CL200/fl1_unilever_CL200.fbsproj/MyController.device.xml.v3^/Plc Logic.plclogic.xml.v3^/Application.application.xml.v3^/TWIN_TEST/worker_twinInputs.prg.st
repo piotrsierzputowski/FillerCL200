@@ -53,9 +53,17 @@ VAR
 	xFirst		: BOOL:= TRUE;
 	rDt			: REAL;
 	k			: INT;
-	iNozOpen	: INT;		// FIL-67: open nozzle valves
-	xOutlet		: BOOL;		// FIL-67: tank outlet open (F or N)
-	xManifold	: BOOL;		// FIL-67: manifold drain open (O, P, R or S)
+	iNozOpen	: INT;		// open nozzle valves
+	iDrains		: INT;		// open manifold drains O, P, R, S
+	rLevelM		: REAL;		// water height above the tank bottom [m]
+	rPNoz		: REAL;		// pressure at the nozzle tips [bar]
+	rPMan		: REAL;		// pressure at the manifold [bar]
+	rPF			: REAL;		// pressure at the outlet of F [bar]
+	rQNoz		: REAL;		// all open nozzles [l/s]
+	rQDrain		: REAL;		// all open manifold drains [l/s]
+	rQNmax		: REAL;		// what valve N lets through [l/s]
+	rScale		: REAL;		// < 1 when N limits the manifold flow
+	rQF			: REAL;		// drain valve F [l/s]
 END_VAR
 __IMPLEMENTATION__
 // simulated servo axes: the M262 simulator cannot bring Sercos up (DAL axes in ErrorStop), so SR_Main skips its
@@ -102,10 +110,11 @@ twin_dwCmd:= dwCmd;
 twin_dwFbActive:= dwActive;
 twin_dwFbIdle:= dwIdle;
 
-// buffer tank level (FIL-67): inflow through main inlet valve A; the level falls only while the tank outlet is open
-// (F command - F has no simulated feedback - or N feedback) AND something takes the product: open manifold drain
-// O, P, R or S (fixed rate twin_rTankOutflow) and/or open nozzles (twin_rFlowRate pulses/s of 0.1 g per nozzle,
-// the flow model of FB_PLC_NozzleDosing, so one dosing cycle takes dose x 32 nozzles)
+// buffer tank level, water: the tank fills while A is open AND the external pump runs (twin_rPumpFlow) and empties
+// a) through drain valve F, b) through N and a manifold drain O, P, R or S, c) through N and the open nozzles.
+// Flow from the pressure at each outlet p = tank pressure + water column: nozzles K*SQRT(p) (calibrated: 500 ml in 3 s
+// at 0.2 bar), valves Cd*A*SQRT(2*p/rho) = Cd * 7.854E-4 * d[mm]^2 * SQRT(200*p[bar]) [l/s]; N limits the manifold.
+// The nozzle flow goes to the flowmeter model of FB_PLC_NozzleDosing (twin_rFlowRate, 1 pulse = 0.1 ml).
 tNow:= TIME();
 IF xFirst THEN
 	tLast:= tNow;
@@ -116,24 +125,52 @@ tLast:= tNow;
 IF rDt > 0.1 THEN		// breakpoint / stop of the simulator
 	rDt:= 0.1;
 END_IF
-IF aAct[0].xActive THEN
-	twin_rTankLevel:= twin_rTankLevel + twin_rTankInflow * rDt;
-END_IF
 iNozOpen:= 0;
 FOR k:= 1 TO 32 DO
 	IF machine.io.out.Nozzle[k] THEN
 		iNozOpen:= iNozOpen + 1;
 	END_IF
 END_FOR
-xOutlet:= machine.io.out.F_TankDrainValve OR aAct[5].xActive;
-xManifold:= aAct[6].xActive OR aAct[7].xActive OR aAct[8].xActive OR aAct[9].xActive;
-IF xOutlet THEN
-	IF xManifold THEN
-		twin_rTankLevel:= twin_rTankLevel - twin_rTankOutflow * rDt;
+iDrains:= 0;
+FOR k:= 6 TO 9 DO
+	IF aAct[k].xActive THEN
+		iDrains:= iDrains + 1;
 	END_IF
-	IF iNozOpen > 0 AND twin_rTankCapacity > 0.0 THEN	// pulses * 0.1 g -> kg -> % of the tank capacity
-		twin_rTankLevel:= twin_rTankLevel - INT_TO_REAL(iNozOpen) * twin_rFlowRate * rDt * 0.0001 / twin_rTankCapacity * 100.0;
+END_FOR
+rLevelM:= twin_rTankLevel / 100.0 * twin_rTankHeight;
+rPNoz:= MAX(0.0, twin_rTankPressure + (rLevelM + twin_rHeadNozzle) * 0.0981);
+rPMan:= MAX(0.0, twin_rTankPressure + (rLevelM + twin_rHeadManifold) * 0.0981);
+rPF:= MAX(0.0, twin_rTankPressure + (rLevelM + twin_rHeadDrain) * 0.0981);
+IF twin_rTankLevel > 0.0 AND aAct[5].xActive THEN		// water in the tank and N open
+	twin_rNozFlow:= twin_rNozK * SQRT(rPNoz);
+	rQNoz:= INT_TO_REAL(iNozOpen) * twin_rNozFlow / 1000.0;
+	rQDrain:= INT_TO_REAL(iDrains) * twin_rCd * 7.854E-4 * twin_rDiaDrain * twin_rDiaDrain * SQRT(200.0 * rPMan);
+	rQNmax:= twin_rCd * 7.854E-4 * twin_rDiaN * twin_rDiaN * SQRT(200.0 * rPMan);
+	IF rQNoz + rQDrain > rQNmax AND rQNmax > 0.0 THEN
+		rScale:= rQNmax / (rQNoz + rQDrain);
+	ELSE
+		rScale:= 1.0;
 	END_IF
+ELSE
+	twin_rNozFlow:= 0.0;
+	rQNoz:= 0.0;
+	rQDrain:= 0.0;
+	rScale:= 1.0;
+END_IF
+twin_rFlowRate:= twin_rNozFlow * rScale * 10.0;		// ml/s -> flowmeter pulses/s
+IF twin_rTankLevel > 0.0 AND machine.io.out.F_TankDrainValve THEN		// F has no simulated feedback: output
+	rQF:= twin_rCd * 7.854E-4 * twin_rDiaF * twin_rDiaF * SQRT(200.0 * rPF);
+ELSE
+	rQF:= 0.0;
+END_IF
+IF aAct[0].xActive AND machine.io.out.ExternalPump THEN
+	twin_rTankQin:= twin_rPumpFlow;
+ELSE
+	twin_rTankQin:= 0.0;
+END_IF
+twin_rTankQout:= (rQNoz + rQDrain) * rScale + rQF;
+IF twin_rTankVolume > 0.0 THEN
+	twin_rTankLevel:= twin_rTankLevel + (twin_rTankQin - twin_rTankQout) * rDt / twin_rTankVolume * 100.0;
 END_IF
 twin_rTankLevel:= LIMIT(0.0, twin_rTankLevel, 100.0);
 

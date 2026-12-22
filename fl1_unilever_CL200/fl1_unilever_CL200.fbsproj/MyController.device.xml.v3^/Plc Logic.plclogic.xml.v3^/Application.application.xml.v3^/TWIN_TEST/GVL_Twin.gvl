@@ -61,16 +61,29 @@ VAR_GLOBAL
 	twin_xKeyUnlock		: BOOL;		// key switches ES12..ES14 (Unlock cover)
 	// ---- simulated buffer tank level (worker_twinInputs, analog input VolumeMeasureBuffertank)
 	twin_rTankLevel		: REAL:= 20;	// level [%] (0..100), may be set from the twin
-	twin_rTankInflow	: REAL:= 2.0;	// inflow [%/s] while main inlet valve A is open (feedback)
-	twin_rTankOutflow	: REAL:= 0.3;	// outflow [%/s] while F or N AND a manifold drain O, P, R or S are open (FIL-67)
-	twin_rTankCapacity	: REAL:= 100.0;	// product [kg] at 100 % level: consumption of open nozzles (twin_rFlowRate) in % (FIL-67)
+	// water model: flow from the pressure at each outlet = tank pressure + water column above it (1 m = 0.0981 bar);
+	// geometry measured in the CL200 CAD model, diameters estimated from the flanges (Cd = discharge coefficient)
+	twin_rTankVolume	: REAL:= 650;	// [l] at 100 % level (cylinder about 1.0 m dia. x 0.84 m)
+	twin_rTankHeight	: REAL:= 0.84;	// [m] water height at 100 % level
+	twin_rHeadNozzle	: REAL:= 0.40;	// [m] tank bottom (0 %) above the nozzle tips while filling
+	twin_rHeadManifold	: REAL:= 0.42;	// [m] tank bottom above the manifold (valve N, drains O, P, R, S)
+	twin_rHeadDrain		: REAL:= 0.58;	// [m] tank bottom above the outlet of drain valve F
+	twin_rNozK			: REAL:= 314.7;	// nozzle flow [ml/s] = K * SQRT(p [bar]): 500 ml in 3 s at 0.2 bar and 50 % level
+	twin_rCd			: REAL:= 0.6;	// discharge coefficient of an open valve with its short pipe
+	twin_rDiaF			: REAL:= 50;	// [mm] drain valve F (DN50)
+	twin_rDiaN			: REAL:= 50;	// [mm] manifold valve N (DN50): limits the total flow through the manifold
+	twin_rDiaDrain		: REAL:= 40;	// [mm] manifold drains O, P, R, S (DN40)
+	twin_rPumpFlow		: REAL:= 4.0;	// [l/s] external pump through A (assumed; average use at 200 pcs/min x 0.5 l = 1.7 l/s)
+	twin_rTankQin		: REAL;			// status: inflow [l/s] (A open AND ExternalPump)
+	twin_rTankQout		: REAL;			// status: outflow [l/s] (F; N with O, P, R, S and nozzles)
+	twin_rNozFlow		: REAL;			// status: flow of one open nozzle [ml/s] (0 while N is closed)
 	// ---- simulated Multicarrier (worker_twinMC)
 	twin_xSimMC			: BOOL;			// TRUE: MC inputs (watchdog, station Start[0..2]) from the model instead of EtherNet/IP
 	twin_tMcTransport	: TIME:= T#2S;	// batch transport time between the cycles
 	twin_iMcStep		: INT;			// status: step of the MC model
 	twin_iMcCarriers	: INT:= 40;		// carriers on the MC track (numbers 1..n)
 	twin_iMcBatch		: INT:= 4;		// carriers per batch (First..Last)
-	twin_rFlowRate		: REAL:= 500;	// flow of an open nozzle [flowmeter pulses/s], 1 pulse = 0.1 g (FB_PLC_NozzleDosing)
+	twin_rFlowRate		: REAL:= 1667;	// status: flow of an open nozzle [flowmeter pulses/s], 1 pulse = 0.1 g = 0.1 ml of water (worker_twinInputs, FB_PLC_NozzleDosing)
 	twin_rFlowAfter		: REAL:= 20;	// after-flow once the nozzle valve closes [pulses]
 	twin_rPseSpeed		: REAL:= 20;	// speed of the simulated PSE325 drives (centring height) [mm/s], FB_PSE325_MOTOR
 	twin_rTankPressure	: REAL;			// status: simulated tank pressure [bar] = setpoint while pressure control is active, else 0
