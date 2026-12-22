@@ -59,6 +59,9 @@ VAR
 	rPNoz		: REAL;		// pressure at the nozzle tips [bar]
 	rPMan		: REAL;		// pressure at the manifold [bar]
 	rPF			: REAL;		// pressure at the outlet of F [bar]
+	rK			: REAL;		// flow factor of one nozzle (TW_BurkertK)
+	rKOpen		: REAL;		// sum of K of the open nozzles
+	rKAll		: REAL;		// sum of K of all nozzles
 	rQNoz		: REAL;		// all open nozzles [l/s]
 	rQDrain		: REAL;		// all open manifold drains [l/s]
 	rQNmax		: REAL;		// what valve N lets through [l/s]
@@ -112,9 +115,9 @@ twin_dwFbIdle:= dwIdle;
 
 // buffer tank level, water: the tank fills while A is open AND the external pump runs (twin_rPumpFlow) and empties
 // a) through drain valve F, b) through N and a manifold drain O, P, R or S, c) through N and the open nozzles.
-// Flow from the pressure at each outlet p = tank pressure + water column: nozzles K*SQRT(p) (calibrated: 500 ml in 3 s
-// at 0.2 bar), valves Cd*A*SQRT(2*p/rho) = Cd * 7.854E-4 * d[mm]^2 * SQRT(200*p[bar]) [l/s]; N limits the manifold.
-// The nozzle flow goes to the flowmeter model of FB_PLC_NozzleDosing (twin_rFlowRate, 1 pulse = 0.1 ml).
+// Flow from the pressure at each outlet p = tank pressure + water column: nozzles K*SQRT(p), K from the actual position of
+// the Burkert valve of each nozzle (TW_BurkertK), valves Cd*A*SQRT(2*p/rho) = Cd * 7.854E-4 * d[mm]^2 * SQRT(200*p[bar]) [l/s]; N limits the manifold.
+// The flowmeter model of FB_PLC_NozzleDosing uses the same flow (twin_rNozDrive * TW_BurkertK, 1 pulse = 0.1 ml).
 tNow:= TIME();
 IF xFirst THEN
 	tLast:= tNow;
@@ -126,9 +129,14 @@ IF rDt > 0.1 THEN		// breakpoint / stop of the simulator
 	rDt:= 0.1;
 END_IF
 iNozOpen:= 0;
+rKOpen:= 0.0;
+rKAll:= 0.0;
 FOR k:= 1 TO 32 DO
+	rK:= TW_BurkertK(machine.vBurkPos[k].state.actPosition);
+	rKAll:= rKAll + rK;
 	IF machine.io.out.Nozzle[k] THEN
 		iNozOpen:= iNozOpen + 1;
+		rKOpen:= rKOpen + rK;
 	END_IF
 END_FOR
 iDrains:= 0;
@@ -142,8 +150,7 @@ rPNoz:= MAX(0.0, twin_rTankPressure + (rLevelM + twin_rHeadNozzle) * 0.0981);
 rPMan:= MAX(0.0, twin_rTankPressure + (rLevelM + twin_rHeadManifold) * 0.0981);
 rPF:= MAX(0.0, twin_rTankPressure + (rLevelM + twin_rHeadDrain) * 0.0981);
 IF twin_rTankLevel > 0.0 AND aAct[5].xActive THEN		// water in the tank and N open
-	twin_rNozFlow:= twin_rNozK * SQRT(rPNoz);
-	rQNoz:= INT_TO_REAL(iNozOpen) * twin_rNozFlow / 1000.0;
+	rQNoz:= rKOpen * SQRT(rPNoz) / 1000.0;
 	rQDrain:= INT_TO_REAL(iDrains) * twin_rCd * 7.854E-4 * twin_rDiaDrain * twin_rDiaDrain * SQRT(200.0 * rPMan);
 	rQNmax:= twin_rCd * 7.854E-4 * twin_rDiaN * twin_rDiaN * SQRT(200.0 * rPMan);
 	IF rQNoz + rQDrain > rQNmax AND rQNmax > 0.0 THEN
@@ -151,13 +158,19 @@ IF twin_rTankLevel > 0.0 AND aAct[5].xActive THEN		// water in the tank and N op
 	ELSE
 		rScale:= 1.0;
 	END_IF
+	twin_rNozDrive:= SQRT(rPNoz) * rScale * 10.0;		// * 10: ml/s -> flowmeter pulses/s
 ELSE
-	twin_rNozFlow:= 0.0;
+	twin_rNozDrive:= 0.0;
 	rQNoz:= 0.0;
 	rQDrain:= 0.0;
 	rScale:= 1.0;
 END_IF
-twin_rFlowRate:= twin_rNozFlow * rScale * 10.0;		// ml/s -> flowmeter pulses/s
+IF iNozOpen > 0 THEN
+	twin_rFlowRate:= twin_rNozDrive * rKOpen / INT_TO_REAL(iNozOpen);
+ELSE		// all nozzles closed: the flow they would have
+	twin_rFlowRate:= twin_rNozDrive * rKAll / 32.0;
+END_IF
+twin_rNozFlow:= twin_rFlowRate / 10.0;
 IF twin_rTankLevel > 0.0 AND machine.io.out.F_TankDrainValve THEN		// F has no simulated feedback: output
 	rQF:= twin_rCd * 7.854E-4 * twin_rDiaF * twin_rDiaF * SQRT(200.0 * rPF);
 ELSE

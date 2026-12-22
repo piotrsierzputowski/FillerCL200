@@ -68,7 +68,11 @@ VAR_GLOBAL
 	twin_rHeadNozzle	: REAL:= 0.40;	// [m] tank bottom (0 %) above the nozzle tips while filling
 	twin_rHeadManifold	: REAL:= 0.42;	// [m] tank bottom above the manifold (valve N, drains O, P, R, S)
 	twin_rHeadDrain		: REAL:= 0.58;	// [m] tank bottom above the outlet of drain valve F
-	twin_rNozK			: REAL:= 314.7;	// nozzle flow [ml/s] = K * SQRT(p [bar]): 500 ml in 3 s at 0.2 bar and 50 % level
+	// nozzle flow [ml/s] = K * SQRT(p [bar]), K from the Burkert position (TW_BurkertK): valve in series with hose, flowmeter and tube
+	// calibrated: 500 ml in 3 s at 0.2 bar, 50 % level and Burkert at 50 % (position assumed, to be confirmed by a test)
+	twin_rBurkClosed	: REAL:= 12.0;	// [%] Burkert position at and below which nothing flows (machine tests)
+	twin_rBurkKvs		: REAL:= 4.1;	// [m3/h] Kv of the Burkert valve at 100 % (linear from twin_rBurkClosed), from the calibration
+	twin_rNozKRest		: REAL:= 409;	// [ml/s per SQRT(bar)] hose, flowmeter and nozzle tube without the Burkert valve
 	twin_rCd			: REAL:= 0.6;	// discharge coefficient of an open valve with its short pipe
 	twin_rDiaF			: REAL:= 50;	// [mm] drain valve F (DN50)
 	twin_rDiaN			: REAL:= 50;	// [mm] manifold valve N (DN50): limits the total flow through the manifold
@@ -76,14 +80,15 @@ VAR_GLOBAL
 	twin_rPumpFlow		: REAL:= 4.0;	// [l/s] external pump through A (assumed; average use at 200 pcs/min x 0.5 l = 1.7 l/s)
 	twin_rTankQin		: REAL;			// status: inflow [l/s] (A open AND ExternalPump)
 	twin_rTankQout		: REAL;			// status: outflow [l/s] (F; N with O, P, R, S and nozzles)
-	twin_rNozFlow		: REAL;			// status: flow of one open nozzle [ml/s] (0 while N is closed)
+	twin_rNozFlow		: REAL;			// status: mean flow of the open nozzles [ml/s] (0 while N is closed)
+	twin_rNozDrive		: REAL;			// status: SQRT(p) * 10 (0 while N is closed); * TW_BurkertK = flowmeter pulses/s of one nozzle
 	// ---- simulated Multicarrier (worker_twinMC)
 	twin_xSimMC			: BOOL;			// TRUE: MC inputs (watchdog, station Start[0..2]) from the model instead of EtherNet/IP
 	twin_tMcTransport	: TIME:= T#2S;	// batch transport time between the cycles
 	twin_iMcStep		: INT;			// status: step of the MC model
 	twin_iMcCarriers	: INT:= 40;		// carriers on the MC track (numbers 1..n)
 	twin_iMcBatch		: INT:= 4;		// carriers per batch (First..Last)
-	twin_rFlowRate		: REAL:= 1667;	// status: flow of an open nozzle [flowmeter pulses/s], 1 pulse = 0.1 g = 0.1 ml of water (worker_twinInputs, FB_PLC_NozzleDosing)
+	twin_rFlowRate		: REAL;			// status: mean flow of the open nozzles [flowmeter pulses/s], 1 pulse = 0.1 g = 0.1 ml of water (3D view)
 	twin_rFlowAfter		: REAL:= 20;	// after-flow once the nozzle valve closes [pulses]
 	twin_rPseSpeed		: REAL:= 20;	// speed of the simulated PSE325 drives (centring height) [mm/s], FB_PSE325_MOTOR
 	twin_rTankPressure	: REAL;			// status: simulated tank pressure [bar] = setpoint while pressure control is active, else 0

@@ -26,7 +26,7 @@ const VALUES=[
   ['twin_rTankLevel','Zbiornik – poziom symulowany [%] (woda; napływ: A i pompa zewnętrzna; odpływ: F, N z O/P/R/S lub z dyszami)'],
   ['twin_rTankQin','Zbiornik – napływ [l/s] (model twin)'],
   ['twin_rTankQout','Zbiornik – odpływ [l/s] (model twin)'],
-  ['twin_rNozFlow','Dysza – przepływ [ml/s] (model twin; 0 przy zamkniętym N)'],
+  ['twin_rNozFlow','Dysza – średni przepływ [ml/s] (model twin: ciśnienie i pozycja Bürkerta; 0 przy zamkniętym N)'],
   ['rVolumeMeasureBuffertank_L','Zbiornik – poziom w PLC [%]'],
   ['machine.tankPressure.state.xStart','Zbiornik – regulacja ciśnienia aktywna'],
   ['machine.tankPressure.state.rPressureValue','Zbiornik – ciśnienie w PLC [bar] (symulowane = zadane)'],

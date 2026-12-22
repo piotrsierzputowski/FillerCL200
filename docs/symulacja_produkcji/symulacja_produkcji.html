@@ -367,7 +367,7 @@ input[type=file]::file-selector-button{font:inherit;font-weight:600;border:1px s
       <p data-model="cl200">Warianty optymalizacji: B1–B3 są już w programie (B2 jako FIL-05, B3 jako FIL-08; B1 częściowo jako FIL-07: belka rusza po zamknięciu zaworów, ale zwolnienie nośnika nadal czeka na koniec korekty dawki). A zmienia tylko parametry HMI, C skraca czas docelowy korekty Bürkert i proporcjonalnie przyspiesza podnoszenie, D to podnoszenie śledzące lustro (zmiana programu, której nie ma).</p>
       <p data-model="cl100">Model CL100 (4172.00.000.00 During CL100 DR Filler) przekonwertowano z pliku STEP (OpenCascade, tolerancja 3 mm, uproszczenie siatki co 3 mm; pominięte elementy złączne, uszczelki, przewody i moduły elektryczne). Maszyna ma jedną belkę z 2 × 8 nalewakami co 160 mm (rzędy 160 mm w osi Z); belka z nalewakami i prowadnicami Ø50 jedzie w pionie, a rama przesuwna z głowicą stoi w pozycji napełniania (przejazd nad kolektor myjący nie jest animowany). Nalewaki pochodzą z pliku CAD, więc długość nalewaka nie jest parametrem. Centrownik CL DR 304 ma własny napęd pionowy (śruba trapezowa) i w scenie górna krawędź jego szczęk (w CAD Y = 1290 mm) jest na wysokości szyjki; szczęki z 16 palcami przesuwają się w osi Z. Profile dolnej ramy leżą na Y = 140–240 mm.</p>
       <p data-model="cl100">Wysokości CL100 liczone są od górnej powierzchni dolnej ramy (w CAD Y = 240 mm), tak jak mierzone na maszynie: końcówka przy zerze osi 1040 mm, najniższa pozycja ślizgu 600 mm. Napęd pionowy zjeżdża najwyżej do pozycji 400 mm (końcówka 640 mm nad ramą); pozycje z receptur większe niż 400 mm są ograniczane do 400 mm z informacją przy wczytaniu. <b>Wartość przyjęta, do potwierdzenia:</b> najwyższa pozycja ślizgu 780 mm (tor Multicarrier nie występuje w pliku; szacunek z poz. 1 receptur). Sekwencja CL100 pochodzi z programu fl1_CL100. Różnice względem CL170: (1) w trakcie dozowania belka jedzie do trzeciego punktu 3/3 (%MW162); z poz. 1 jedzie z prędkością 1/3 (%MW150), po minięciu punktu 2/3 (%MW110) z prędkością 2/3 (%MW113), po minięciu punktu 1/3 (%MW151) z prędkością 3/3 (%MW161); krok 410 sprawdza punkt 2/3 przed 1/3, więc prędkość 2/3 działa tylko wtedy, gdy punkt 2/3 leży niżej niż 1/3; (2) moduł dozowania startuje już w trakcie zjazdu, gdy oś jest 50 mm nad poz. 1 (krok 310, StartDosing − 500 w jednostkach 0,1 mm), o ile poz. 1 różni się od punktów 1/3, 2/3 i 3/3; opóźnienie %MW155 liczy się od dojazdu do poz. 1. Nie jest modelowane dwustopniowe dławienie zaworów Bürkert (mniejsze otwarcie o „High flow position difference” poza oknem dawki %MW422–%MW423), bo program nie określa, jak zmiana otwarcia przekłada się na przepływ.</p>
-      <p>Model hydrauliczny liczy przepływ ustalony płynu newtonowskiego od zbiornika (nadciśnienie + słup cieczy) przez kolektor, wąż, przepływomierz, zawór proporcjonalny Bürkert i rurkę wylewki do wypływu. Straty w rurach liczone są wg Darcy–Weisbacha (laminarnie 64/Re, burzliwie Swamee–Jain, płynne przejście 2000–4000), lokalne jako ΣK·ρv²/2. Zawór opisuje Kv zależne od pozycji (charakterystyka stałoprocentowa Kvs·R^(x−1) lub liniowa) z dodatkowym oporem lepkim przez zastępczą szczelinę. Kolektor rozdziela przepływ na 16 odejść po dwa nalewaki, więc nalewaki dalej od zasilania widzą niższe ciśnienie. Kvs zaworu, wymiary przepływomierza i współczynniki K są szacunkowe (do skorygowania wg kart katalogowych i pomiarów); nie modelujemy płynów rozrzedzanych ścinaniem, stanów nieustalonych przy otwieraniu ani przełączania strumienia dużego i małego. W trybie korekty pozycjonerów model dobiera pozycję każdego zaworu (13–100 %) tak, aby uzyskać czas docelowy, tak jak robi to PLC po kilku cyklach.</p>
+      <p>Model hydrauliczny liczy przepływ ustalony płynu newtonowskiego od zbiornika (nadciśnienie + słup cieczy) przez kolektor, wąż, przepływomierz, zawór proporcjonalny Bürkert i rurkę wylewki do wypływu. Straty w rurach liczone są wg Darcy–Weisbacha (laminarnie 64/Re, burzliwie Swamee–Jain, płynne przejście 2000–4000), lokalne jako ΣK·ρv²/2. Zawór opisuje Kv zależne od pozycji (do pozycji zaniku przepływu, z testów 12 %, Kv = 0; dalej charakterystyka liniowa albo stałoprocentowa Kvs·(R^x−1)/(R−1)) z dodatkowym oporem lepkim przez zastępczą szczelinę. Kolektor rozdziela przepływ na 16 odejść po dwa nalewaki, więc nalewaki dalej od zasilania widzą niższe ciśnienie. Kvs zaworu, wymiary przepływomierza i współczynniki K są szacunkowe (do skorygowania wg kart katalogowych i pomiarów); nie modelujemy płynów rozrzedzanych ścinaniem, stanów nieustalonych przy otwieraniu ani przełączania strumienia dużego i małego. W trybie korekty pozycjonerów model dobiera pozycję każdego zaworu (13–100 %) tak, aby uzyskać czas docelowy, tak jak robi to PLC po kilku cyklach.</p>
       <p data-model="cl170 cl200">Butelka stoi na ślizgu: dno butelki leży na wysokości „pozycji ślizgu” liczonej od dolnej powierzchni profili ramy podstawy (w modelu CAD Y = −1215 mm). Najwyższa pozycja ślizgu to 812 mm, regulacja w dół maks. 130 mm. Przy zerze osi pionowej końcówka nalewaka jest 1170 mm nad tą powierzchnią, a oś rośnie w dół, więc wysokość końcówki nad ramą = 1170 − pozycja osi. Pozycja osi, w której końcówka jest na wysokości szyjki, wynosi 1170 − ślizg − wysokość butelki; z niej liczone są głębokości poz. 1–3 i prześwit w poz. 4.</p>
       <p>Profil butelki: średnica wewnętrzna między punktami zmienia się liniowo, objętość liczona jest warstwami co 0,5 mm. Poziom lustra wynika z nalanej masy / gęstość plus objętości wypartej przez zanurzoną część nalewaka (walec o podanej średnicy). Lustro traktowane jest jako płaskie i spokojne: piana, zawirowania od strugi i tolerancja objętości butelek nie są uwzględnione, dlatego wymagane zanurzenie warto przyjąć z zapasem. Profil zapisuje się w przeglądarce, osobno dla każdej wczytanej receptury.</p>
       <p data-model="cl170 cl100">Warianty optymalizacji: A zmienia tylko parametry HMI. B1–B3 to proponowane zmiany programu, których w PLC dziś nie ma: B1 zgłasza koniec nalewaka zaraz po zamknięciu zaworu (pomiar dopływu liczy się w tle, korekta dotyczy następnego cyklu), B2 startuje zjazd razem z centrowaniem i czeka na centrownik dopiero przed wejściem końcówek w szyjki, B3 otwiera centrownik i zwalnia Multicarrier, gdy końcówki są 10 mm nad szyjkami, a belka kończy wyjazd do poz. 4 w trakcie transportu. C skraca czas docelowy korekty Bürkert i proporcjonalnie przyspiesza podnoszenie; czy produkt to zniesie (piana, chlapanie), symulator nie ocenia.</p>
@@ -610,7 +610,8 @@ const MODELS={
       pairZ:{5:-1432,6:-1592}},
     // drip trays (CAD = apart, Tray off: room for the nozzles): plates, side and end walls; with Tray on (out) they slide together to the middle (z)
     tray:{bases:[494,872,786,126,595,962,1257,212,1258,596,785,1157,210,873,966],z:-1542,stroke:81},slide:{max:812,travel:130},
-    hyd:{lHose:1.8,dFm:10,lFm:0.6,kFm:3,lMan:2.5},  // Manichem U1 hoses (~1.8 m), Dosimass 8BE15 Coriolis DN15, DN65 manifold rails
+    // Bürkert: linear, Kvs from the calibration 500 ml of water in 3 s at 0.2 bar (position 50 % assumed)
+    vChar:'lin',hyd:{lHose:1.8,dFm:10,lFm:0.6,kFm:3,lMan:2.5,kvs:4.2},  // Manichem U1 hoses (~1.8 m), Dosimass 8BE15 Coriolis DN15, DN65 manifold rails
     cam:[450,-50,-1500],dist:4200,track:[500,8800],vis:[-3900,4900]},
   // CL100 (During): one beam 2 × 8 nozzles, nozzles and centrownik are in the CAD file; model Y = 0 is the floor.
   // tipY: nozzle tip in the CAD position (used only to place the beam geometry). tipAtZero, frameY and the slide are
@@ -707,6 +708,7 @@ const SPECS=[
  {k:'lFm',g:'g-hyd',l:'Przepływomierz: długość przelotu',u:'m',min:0,max:2,step:0.05,def:0.2},
  {k:'kFm',g:'g-hyd',l:'Przepływomierz: opory miejscowe ΣK',u:'–',min:0,max:20,step:0.5,def:0.5},
  {k:'kvs',g:'g-hyd',l:'Zawór Bürkert: Kvs (przy 100 %)',u:'m³/h',min:0.1,max:20,step:0.05,def:3},
+ {k:'vClosed',g:'g-hyd',l:'Zawór Bürkert: pozycja, przy której przepływ zanika (testy: 12 %)',u:'%',min:0,max:50,step:0.5,def:12},
  {k:'vRange',g:'g-hyd',l:'Zawór: zakres regulacji R (charakterystyka stałoprocentowa)',u:'–',min:5,max:100,step:1,def:50},
  {k:'dNoz',g:'g-hyd',l:'Rurka wylewki: średnica wewnętrzna',u:'mm',min:4,max:30,step:0.5,def:16},
  {k:'lNoz',g:'g-hyd',l:'Rurka wylewki: długość',u:'m',min:0.05,max:1,step:0.01,def:0.3},
@@ -741,7 +743,7 @@ SPECS.push(
  {k:'sqBLoop',g:'g-seqC',l:'Przedmuch: pętla (%MW3147)',u:'s',min:1,max:600,step:1,def:10,m:'100'},
  {k:'sqBPump',g:'g-seqC',l:'Przedmuch: pompa (%MW3137)',u:'s',min:1,max:600,step:1,def:10,m:'100'}
 );
-const P={optOld:false,sqSt:MD.key==='cl100'?{2:true}:{2:true,4:true,6:true,7:true},sqVEmpty:false,head:'A',flowSrc:'manual',vChar:'eq',feedC:true,vpos:[],burk:false,cChk:true,cOn:true,optA:false,optB1:false,optB2:false,optB3:false,optC:false,optD:false};
+const P={optOld:false,sqSt:MD.key==='cl100'?{2:true}:{2:true,4:true,6:true,7:true},sqVEmpty:false,head:'A',flowSrc:'manual',vChar:MD.vChar||'eq',feedC:true,vpos:[],burk:false,cChk:true,cOn:true,optA:false,optB1:false,optB2:false,optB3:false,optC:false,optD:false};
 if(MD.hyd) SPECS.forEach(s=>{ if(MD.hyd[s.k]!==undefined) s.def=MD.hyd[s.k]; });  // hydraulic geometry read from the CAD file
 if(MD.defaults) SPECS.forEach(s=>{ if(MD.defaults[s.k]!==undefined) s.def=MD.defaults[s.k]; }); // model-specific starting values
 SPECS.forEach(s=>P[s.k]=s.def);
@@ -831,7 +833,9 @@ const G=9.81, ROUGH=1.5e-6;
 function fricF(Re,D){ if(Re<=0) return 0; const fl=64/Re; if(Re<2000) return fl;
   const ft=0.25/Math.pow(Math.log10(ROUGH/(3.7*D)+5.74/Math.pow(Re,0.9)),2); if(Re>4000) return ft; const w=(Re-2000)/2000; return fl*(1-w)+ft*w; }
 function pipeDp(q,dmm,L,K,rho,mu){ const D=dmm/1000, A=Math.PI*D*D/4, v=q/A, Re=rho*v*D/mu; return {dp:(fricF(Re,D)*L/D+K)*rho*v*v/2, v, Re, d:dmm}; }
-function kvAt(pos,Q){ if(pos<=0) return 0; const x=Math.min(1,pos/100); return Q.vChar==='lin'?Q.kvs*x:Q.kvs*Math.pow(Q.vRange,x-1); }
+// Bürkert 8694: no flow at and below vClosed (machine tests: 12 %), from there to 100 % linear or equal-percentage, starting at 0
+function kvAt(pos,Q){ const x=(Math.min(100,pos)-Q.vClosed)/(100-Q.vClosed); if(!(x>0)) return 0;
+  return Q.vChar==='lin'?Q.kvs*x:Q.kvs*(Math.pow(Q.vRange,x)-1)/(Q.vRange-1); }
 function valveDp(q,pos,Q,rho,mu){ const kv=kvAt(pos,Q); if(kv<=0) return {dp:Infinity,v:0,Re:0,d:0};
   const dpT=(rho/1000)*Math.pow(q*3600/kv,2)*1e5;
   const CdA=kv/3600*Math.sqrt(1000/1e5)/Math.SQRT2, A=CdA/0.7, d=Math.sqrt(4*A/Math.PI), v=q/A;
@@ -872,7 +876,7 @@ function hydroSolve(Q,pos,targets){
   return {flows:qs.map(q=>q*rho*1000), pos:ps, M, rho, mu, lim, branch:i=>branchDp(qs[i],ps[i],Q,rho,mu)};
 }
 // cached per parameter set (run() is called for the plain and the variant parameters)
-const HYD_KEYS=["pTank","hHead","rho","mu","dMan","lMan","kMan","dHose","lHose","kHose","dFm","lFm","kFm","kvs","vRange","vChar","dNoz","lNoz","kNoz","feedC","burk","tTgt","db","vol","ovf"];
+const HYD_KEYS=["pTank","hHead","rho","mu","dMan","lMan","kMan","dHose","lHose","kHose","dFm","lFm","kFm","kvs","vClosed","vRange","vChar","dNoz","lNoz","kNoz","feedC","burk","tTgt","db","vol","ovf"];
 let hydCache={};
 function hydroFor(Q){
   const key=JSON.stringify(HYD_KEYS.map(k=>Q[k]))+(Q.burk?"":Q.vpos.join(","));
@@ -1583,7 +1587,7 @@ function syncFlowInputs(){
 $('reset').addEventListener('click',()=>{
   SPECS.forEach(s=>{P[s.k]=s.def;$('r_'+s.k).value=s.def;$('n_'+s.k).value=s.def;});
   P.burk=false; P.cChk=true; P.cOn=true; if(MD.flags) Object.assign(P,MD.flags); $('burk').checked=P.burk; $('cChk').checked=P.cChk;
-  P.flowSrc='manual'; P.vChar='eq'; P.feedC=true; P.vpos=Array(NNOZ).fill(P.vposAll); $('flowSrc').value=P.flowSrc; $('vChar').value=P.vChar; $('feedC').checked=P.feedC;
+  P.flowSrc='manual'; P.vChar=MD.vChar||'eq'; P.feedC=true; P.vpos=Array(NNOZ).fill(P.vposAll); $('flowSrc').value=P.flowSrc; $('vChar').value=P.vChar; $('feedC').checked=P.feedC;
   ['optA','optB1','optB2','optB3','optC','optD'].forEach(k=>{P[k]=false;$(k).checked=false;}); syncFlowInputs();
   document.querySelectorAll('.p.fromRcp').forEach(e=>e.classList.remove('fromRcp'));
   onParams();
@@ -1595,7 +1599,7 @@ $('vposGrid').innerHTML=[...Array(NNOZ)].map((_,i)=>`<label>N${i+1}<input type="
 $('vposGrid').addEventListener('change',e=>{ const m=/^vp_(\d+)$/.exec(e.target.id); if(!m) return;
   const v=Math.min(100,Math.max(0,Number(e.target.value)||0)); P.vpos[+m[1]]=v; e.target.value=v; onParams(); });
 $('flowSrc').addEventListener('change',e=>{P.flowSrc=e.target.value; syncFlowInputs(); onParams();});
-$('vChar').addEventListener('change',e=>{P.vChar=e.target.value; onParams();});
+$('vChar').value=P.vChar; $('vChar').addEventListener('change',e=>{P.vChar=e.target.value; onParams();});
 $('feedC').addEventListener('change',e=>{P.feedC=e.target.checked; onParams();});
 const hydActive=()=>P.flowSrc==='hydro';
 const regime=Re=>Re<2000?'laminarny':Re>4000?'burzliwy':'przejściowy';
@@ -1619,7 +1623,7 @@ function drawHydro(){
     e.parentNode.classList.toggle('lim',corr&&(h.pos[i]>=h.lim[1]-1e-6||h.pos[i]<=h.lim[0]+1e-6)); e.title=`przepływ ${fmt(fl[i],1)} g/s, ciśnienie przed wężem ${fmt(M.p[i]/1e5,3)} bar`; }
   [$('r_vposAll'),$('n_vposAll')].forEach(e=>e.disabled=corr);
   $('vposNote').textContent=corr?'Pozycje dobrane przez korektę (zakres pozycjonera 13…100 %); obramowanie oznacza zawór na granicy zakresu.'
-    :'Pozycja 0 % = zawór zamknięty, 100 % = pełne Kvs. Suwak „wszystkie” nadpisuje pozycje poniżej; każdą można zmienić osobno.';
+    :`Do ${fmt(P.vClosed,1)} % brak przepływu, 100 % = pełne Kvs.`+' Suwak „wszystkie” nadpisuje pozycje poniżej; każdą można zmienić osobno.';
   // flow vs valve position for the nozzles with the lowest, median and highest pressure before the hose
   const W=640,H=200,L=48,R=14,T=12,B=30, pw=W-L-R, ph=H-T-B, srt=M.p.slice().sort((a,c)=>a-c);
   const curves=[srt[0],srt[srt.length>>1],srt[srt.length-1]].map(pp=>[...Array(41)].map((_,k)=>[k*2.5,branchQ(pp,k*2.5,P,h.rho,h.mu)*h.rho*1000]));
@@ -2394,7 +2398,7 @@ function update(t){
   bottleBody.instanceMatrix.needsUpdate=true; bottleLiq.instanceMatrix.needsUpdate=true; lvl.needsUpdate=true; carriers.instanceMatrix.needsUpdate=true;
   const tipY=P.neckY+pf.h, res=[]; let si=0;
   for(let r=0;r<2;r++)for(let c=0;c<NCOL;c++){
-    const i=r*NCOL+c, surf=by+lv[i], on=nozOpen(i,tau)&&tipY>surf, re=reNoz(TM.flows?TM.flows[i]:0,P.dNoz,P.mu);
+    const i=r*NCOL+c, surf=by+lv[i], on=nozOpen(i,tau)&&tipY>surf&&!(TM.hyd&&TM.hyd.flows[i]<1), re=reNoz(TM.flows?TM.flows[i]:0,P.dNoz,P.mu);
     if(on) res.push(re);
     setJet(si++,COLX0+PITCH*c,tipY,STZ+(r?ROWOFF:-ROWOFF),on?Math.max(1,tipY-surf):0,re);
   }
@@ -2528,7 +2532,7 @@ function updateLive(dt){
   // PLC twin: water (1 mPa·s), nozzle flow twin_rFlowRate [pulses/s of 0.1 g]
   const tipY=P.neckY+h, reL=reNoz(LV.flowRate!=null?LV.flowRate/10:0,P.dNoz,1); let si=0, nOn=0;
   for(let r=0;r<2;r++)for(let c=0;c<NCOL;c++){
-    const i=r*NCOL+c, surf=by+lv[i], on=LV.noz[i]&&tipY>surf;
+    const i=r*NCOL+c, surf=by+lv[i], on=LV.noz[i]&&tipY>surf&&LV.flowRate!==0;
     if(on) nOn++;
     setJet(si++,COLX0+PITCH*c,tipY,STZ+(r?ROWOFF:-ROWOFF),on?Math.max(1,tipY-surf):0,reL);
   }
@@ -2677,7 +2681,7 @@ const VALUES=[
   ['twin_rTankLevel','Zbiornik – poziom symulowany [%] (woda; napływ: A i pompa zewnętrzna; odpływ: F, N z O/P/R/S lub z dyszami)'],
   ['twin_rTankQin','Zbiornik – napływ [l/s] (model twin)'],
   ['twin_rTankQout','Zbiornik – odpływ [l/s] (model twin)'],
-  ['twin_rNozFlow','Dysza – przepływ [ml/s] (model twin; 0 przy zamkniętym N)'],
+  ['twin_rNozFlow','Dysza – średni przepływ [ml/s] (model twin: ciśnienie i pozycja Bürkerta; 0 przy zamkniętym N)'],
   ['rVolumeMeasureBuffertank_L','Zbiornik – poziom w PLC [%]'],
   ['machine.tankPressure.state.xStart','Zbiornik – regulacja ciśnienia aktywna'],
   ['machine.tankPressure.state.rPressureValue','Zbiornik – ciśnienie w PLC [bar] (symulowane = zadane)'],
