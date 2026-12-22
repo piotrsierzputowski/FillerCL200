@@ -899,6 +899,8 @@ const HI=IS200?[]:['H','I'];                               // sprayball valves (
 const RV=IS200?['Y','Z']:['X','Y','Z'];                    // final rinse of the cleaning collector (CL200: valve X removed, FIL-56)
 const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);   // nozzle numbers (1-based)
 const ALLN=rng(1,NNOZ);
+// CL200 nozzle groups of 8: aiNozzleGroup in the PLC (FIL-70), the same for cleaning by 8 and venting by dose
+const GRP200=[[1,5,9,13,19,23,27,31],[2,6,10,14,20,24,28,32],[3,7,11,15,17,21,25,29],[4,8,12,16,18,22,26,30]];
 const FLUID={prod:['Produkt','var(--accent)'],hot:['Woda gorąca (HOT_RINSE)','#e07b24'],wash:['Roztwór myjący (WASH)','#8a5cd6'],
   cold:['Woda zimna (COLD_RINSE)','#1f8fb5'],san:['Środek dezynfekujący (SANITIZE)','#2a9d63'],water:['Woda płucząca ('+RV.join('/')+')','#4a9fe0'],air:['Powietrze','#8d96a0']};
 const CIP_STAGES=[[2,'Płukanie gorące','HOT_RINSE','hot'],[3,'Mycie','WASH','wash'],[4,'Płukanie zimne','COLD_RINSE','cold'],
@@ -930,16 +932,18 @@ function buildVenting(){
     SEGV.forEach(v=>st({plc:IS100?(v==='R'?'260':'265'):({O:'250',P:'255',R:'260',S:'265'})[v],ph:'Spust sekcji kolektora'+cy,
       n:`Impuls zaworu ${v}: wypchnięcie powietrza i zmieszanej fazy z końca sekcji kolektora (otwarty do zgaszenia czujnika zamknięcia + 200 ms)`,d:1,open:['A','N',v,...JV],src:tank}));
     st({plc:IS200?'270–274':'270',ph:'Odpowietrzanie nalewaków'+cy,n:'Zamknięte '+SEGV.join(', ')+', zerowanie liczników impulsów przepływomierzy',d:0.5,open:['A',...(IS200?['N']:[]),...JV],src:tank});
-    if(IS200){                                         // FB_AUTO_VENTING 275-290: all nozzles open, each closes at its dose
-      const f=ventFlows(ALLN), ts=ALLN.map(i=>doseMl*q.rho/Math.max(0.1,f[i-1])), tt=Math.max(...ts), iS=ts.indexOf(tt);
+    if(IS200){                                         // FB_AUTO_VENTING 275-290: 4 groups of 8, each nozzle closes at its dose, the next group starts when the whole group is done
+      for(let g=0;g<GRP200.length;g++){ const nz=GRP200[g], gn=`Grupa ${g+1}/4 (nalewaki ${nz.join(', ')})`;
+      const f=ventFlows(nz), ts=nz.map(i=>doseMl*q.rho/Math.max(0.1,f[i-1])), tt=Math.max(...ts), iS=nz[ts.indexOf(tt)];
       if(tt>180){
-        st({plc:'275–280',ph:'Odpowietrzanie nalewaków'+cy,n:`Wszystkie nalewaki (${NNOZ}) otwarte do 20000 imp. (${doseMl} g); najwolniejszy nalewak ${iS+1} potrzebowałby ${fmt(tt,1)} s`,d:180,open:['A','N',...JV],noz:ALLN,src:tank});
+        st({plc:'275–280',ph:'Odpowietrzanie nalewaków'+cy,n:`${gn} otwarta do 20000 imp. (${doseMl} g); najwolniejszy nalewak ${iS} potrzebowałby ${fmt(tt,1)} s`,d:180,open:['A','N',...JV],noz:nz,src:tank});
         st({plc:'1000',ph:'Alarm',n:'Przekroczony czas odpowietrzania 180 s (TON_MaxTimeVenting): errDosingTime, sekwencja przerwana',d:3,open:[],alarm:true});
-        SEQ.warn=`Odpowietrzanie CL200 przerwane alarmem: przy obecnych nastawach hydrauliki najwolniejszy nalewak (${iS+1}) przelewa ${doseMl} g w ${fmt(tt,1)} s, a program daje na to 180 s.`;
+        SEQ.warn=`Odpowietrzanie CL200 przerwane alarmem: przy obecnych nastawach hydrauliki najwolniejszy nalewak (${iS}) grupy ${g+1} przelewa ${doseMl} g w ${fmt(tt,1)} s, a program daje na grupę 180 s.`;
         return finishVenting(L,st,true);
       }
-      st({plc:'275–280',ph:'Odpowietrzanie nalewaków'+cy,n:`Wszystkie nalewaki (${NNOZ}) otwarte; każdy zamyka się po 20000 imp. (${doseMl} g). Najwolniejszy nalewak ${iS+1}: ${fmt(tt,1)} s (limit 180 s)`,
-        d:tt,open:['A','N',...JV],noz:{each:ALLN.map((i,k)=>[i,ts[k]])},src:tank});
+      st({plc:'275–280',ph:'Odpowietrzanie nalewaków'+cy,n:`${gn} otwarta; każdy nalewak zamyka się po 20000 imp. (${doseMl} g). Najwolniejszy nalewak ${iS}: ${fmt(tt,1)} s (limit 180 s na grupę)`,
+        d:tt,open:['A','N',...JV],noz:{each:nz.map((i,k)=>[i,ts[k]])},src:tank});
+      }
       st({plc:'290–410',ph:'Odpowietrzanie nalewaków'+cy,n:'Nalewaki zamknięte, 2 s; licznik cykli − 1',d:2,open:['A','N',...JV],src:tank});
     } else if(!IS100){
       [[1,8,'Y','380','382'],[17,24,'Z','384','386'],[9,16,'Y','388','390'],[25,32,'Z','392','394']].forEach(([a,b,r,s1,s2])=>{
@@ -1054,8 +1058,8 @@ function wetStage(st,ph,fl){
     SEGV.forEach((v,k)=>add({plc:'150–180',ph,n:`Sekcja kolektora nalewaków ${k*8+1}–${k*8+8}: CIP → A → zbiornik → N → kolektor → spust ${v} (${fmt(q.sqCMan,0)} s, %MW475); poziom < min zamyka N do odbudowy poziomu`,d:q.sqCMan+1,open:['A','N',v],src:['sup']}));
     add({plc:'230',ph,n:'Zamknięte O, P, R, S; otwarty J, N zostaje otwarty',d:1,open:['A','N',...JV],src:['sup']});
     let r=0;
-    while(c<T2){ r++; for(const [a,b] of [[1,8],[9,16],[17,24],[25,32]]){ if(c>=T2) break;
-      add({plc:'410',ph,n:`Grupa ${a}–${b} (cykl ${r}) otwarta ${fmt(q.sqCNozT,0)} s (%MW486, grupowanie po 8): CIP → A → zbiornik → N → węże → przepływomierze → Bürkert 100 % → nalewaki → kolektor myjący → J`,d:Math.min(q.sqCNozT,Math.max(0.5,T2-c)),open:['A','N',...JV],noz:rng(a,b),src:['sup']});
+    while(c<T2){ r++; for(const [g,nz] of GRP200.entries()){ if(c>=T2) break;
+      add({plc:'410',ph,n:`Grupa ${g+1} (nalewaki ${nz.join(', ')}; cykl ${r}) otwarta ${fmt(q.sqCNozT,0)} s (%MW486, grupowanie po 8): CIP → A → zbiornik → N → węże → przepływomierze → Bürkert 100 % → nalewaki → kolektor myjący → J`,d:Math.min(q.sqCNozT,Math.max(0.5,T2-c)),open:['A','N',...JV],noz:nz,src:['sup']});
       add({plc:'415–420',ph,n:'Nalewaki zamknięte 0,5 s',d:0.5,open:['A','N',...JV],src:['sup']}); } }
     add({plc:'435',ph,n:'Koniec etapu: Blow request = 1, D otwarty, 1 s i czekanie na CIP_BlowReady',d:1,open:['A','N','D',...JV],src:['sup']});
     add({plc:'440',ph,n:'Zamknięty A, CIP_supply = 0',d:0.5,open:['N','D',...JV],src:['tank']});
