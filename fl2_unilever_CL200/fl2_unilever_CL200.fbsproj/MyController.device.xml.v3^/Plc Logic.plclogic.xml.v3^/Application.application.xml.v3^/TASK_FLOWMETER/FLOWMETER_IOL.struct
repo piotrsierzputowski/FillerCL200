@@ -1,0 +1,26 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "64619447-559b-413e-8037-e1335db246fd",
+    "objectTypeGuid": "2db5746d-d284-4425-9f7f-2663a34b0ebc",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+TYPE FLOWMETER_IOL :
+STRUCT
+	xComm				: BOOL;		// IO-Link data valid (DVS of the Turck port)
+	xDensityOk			: BOOL;		// density usable: xComm, no device failure, plausible value
+	rMassFlow			: REAL;		// [g/s]
+	rDensity			: REAL;		// [kg/m3] = [g/l]
+	rTemperature		: REAL;		// [deg C]
+	rTotalizer			: REAL;		// [kg]
+	byStatus			: BYTE;		// extended device status: 36/37 failure, 60/61 function check, 120 out of specification, 128 good, 164 maintenance
+	timLowDensity		: TIME;		// time of dosing with the density below the limit
+	timNoComm			: TIME;		// time without valid data
+END_STRUCT
+END_TYPE

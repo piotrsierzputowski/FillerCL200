@@ -230,3 +230,21 @@ Blok liczy impulsy przepływomierza od końca dozowania do początku następnego
 - Progi startowe są w `worker_flowmeter` (nie w HMI): `rLeakFlow` = 200 imp. w 1 s (duży), `rLeakLevel` = 50 imp. od zamknięcia dyszy (mały), 1 imp. = 0,1 g. Do sprawdzenia i poprawienia po pomiarach na maszynie.
 - Ściskanie produktu, powietrza i węży po zamknięciu dyszy też daje impulsy. Dlatego pomiar rusza po `timLeakDelay` (1 s), tylko gdy N jest otwarty i ciśnienie w zbiorniku jest w tolerancji od `timLeakPressure` (3 s). Przepływ, który zanika (okno poniżej 3/4 największego), nie jest liczony jako mały wyciek.
 - Kontrola braku impulsów przy dozowaniu działa od teraz (wcześniej timer nigdy nie startował): 500 ms bez impulsu przy otwartej dyszy zamyka tę dyszę, produkt dostaje NOT_OK i pojawia się ostrzeżenie `401013.0` (WARN.0). Bity dysz 1–16: `wMBDos_Err1_*` .4–.9.
+
+
+## FIL-69: zapowietrzenie na podstawie gęstości (22.12.2026, FL1 = FL2)
+
+Dane z przepływomierzy po IO-Link. Sprzęt i konfiguracja: `docs/FIL-69_przeplywomierze_IO-Link.md`.
+
+| Co | Adres | Status HMI | Opis |
+|---|---|---|---|
+| Próg gęstości (`wMB_DensityLimit`) | %MW425, `[FLn]400426` | **do zrobienia** | Parametr receptury [g/l], 0–5000, domyślnie 0 = funkcja wyłączona. |
+| Ostrzeżenie „możliwe zapowietrzenie” (`xMBErr_LowDensity`) | `[FLn]401013.7`, kasowanie `[FLn]409013`, ClearVal 128 | **do zrobienia** | `Type="WARN"`, `Id="FLn.WARN.7"`. Maszyna pracuje dalej. |
+| Ostrzeżenie „brak danych z przepływomierza” (`xMBErr_FlowIOL_Comm`) | `[FLn]401013.8`, kasowanie `[FLn]409013`, ClearVal 256 | **do zrobienia** | `Type="WARN"`, `Id="FLn.WARN.8"`. Tylko przy progu > 0. |
+| Numer dyszy z niską gęstością (`wMB_LowDensityNozzleNR`) | %MW1014, `[FLn]401015` | **do zrobienia** | 1–32, 0 = brak. |
+| Gęstość dysz 1–32 (`awMB_FlowDensity`) | %MW1334–1365, `[FLn]401335–401366` | **do zrobienia** | [g/l], tylko odczyt. |
+| Temperatura dysz 1–32 (`aiMB_FlowTemperature`) | %MW1400–1431, `[FLn]401401–401432` | **do zrobienia** | [0,1 °C], ze znakiem. |
+| Przepływ dysz 1–32 (`aiMB_FlowRate`) | %MW1432–1463, `[FLn]401433–401464` | **do zrobienia** | [0,1 g/s], ze znakiem. |
+
+- `comm.xml`: temperatura i przepływ wymagają dodania bloku `1400` do `Offset` węzłów FL1 i FL2. Pozostałe adresy mieszczą się w obecnych blokach.
+- Totalizer jest tylko w PLC (`flowIOL[n].rTotalizer`).
