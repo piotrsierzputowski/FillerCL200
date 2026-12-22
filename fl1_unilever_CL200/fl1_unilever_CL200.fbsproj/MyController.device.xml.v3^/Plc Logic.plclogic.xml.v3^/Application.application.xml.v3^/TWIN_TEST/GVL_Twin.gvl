@@ -69,7 +69,7 @@ VAR_GLOBAL
 	twin_rHeadManifold	: REAL:= 0.42;	// [m] tank bottom above the manifold (valve N, drains O, P, R, S)
 	twin_rHeadDrain		: REAL:= 0.58;	// [m] tank bottom above the outlet of drain valve F
 	// nozzle flow [ml/s] = K * SQRT(p [bar]), K from the Burkert position (TW_BurkertK): valve in series with hose, flowmeter and tube
-	// calibrated: 500 ml in 3 s at 0.2 bar, 50 % level and Burkert at 50 % (position assumed, to be confirmed by a test)
+	// calibrated: 500 ml in 3 s at 0.2 bar, 50 % level and Burkert at 50 %
 	twin_rBurkClosed	: REAL:= 12.0;	// [%] Burkert position at and below which nothing flows (machine tests)
 	twin_rBurkKvs		: REAL:= 4.1;	// [m3/h] Kv of the Burkert valve at 100 % (linear from twin_rBurkClosed), from the calibration
 	twin_rNozKRest		: REAL:= 409;	// [ml/s per SQRT(bar)] hose, flowmeter and nozzle tube without the Burkert valve
