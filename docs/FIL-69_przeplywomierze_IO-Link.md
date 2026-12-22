@@ -13,19 +13,31 @@
 - Schemat obejmuje FL1. Numerację modułów i adresy FL2 trzeba potwierdzić.
 - Moduł Turck: `FEN20-8IOL`, nr 200011348, EtherNet/IP.
 
-## Co zrobić w Machine Expert (FL1 i FL2)
+## Konfiguracja w Machine Expert
 
-1. Zainstaluj plik EDS modułu (Turck: `FEN20_ETHERNETIP.zip`, strona produktu 200011348).
-2. Dodaj 4 moduły pod `EtherNet_IP_Scanner` i nadaj im adresy IP.
-3. Połączenie **Exclusive Owner**: wejście 103 (344 bajty), wyjście 104 (260 bajtów), konfiguracja 106 (146 bajtów). Mniejsze połączenia (4, 6, 8 bajtów na port) nie wystarczą, bo Dosimass wysyła 18 bajtów.
-4. Porty 1–8: tryb IO-Link, „Mapping PDIN” = **Direct**.
-5. Wejścia po utracie komunikacji mają się **zerować**. Zachowanie ostatniej wartości ukryłoby awarię.
-6. W mapowaniu I/O włącz stałe odświeżanie zmiennych (Always update variables), bo program czyta wejścia przez wskaźnik.
-7. Wpisz adresy pierwszych bajtów wejść w `worker_flowIOL` (przykład jest na początku programu): `pbyFlowIOL[1..4]` i `xFlowIOL_ModuleOk[1..4]`.
+Stan po dodaniu modułów (22.12.2026), sprawdzony w plikach projektu:
 
-Bez kroku 7 program się kompiluje i nic nie odczytuje.
+| Moduł | Dysze | IP FL1 | IP FL2 |
+|---|---|---|---|
+| `FEN20_8IOL_FT1_8` | 1–8 | 172.16.111.120 | 172.16.111.130 |
+| `FEN20_8IOL_FT9_16` | 9–16 | 172.16.111.121 | 172.16.111.131 |
+| `FEN20_8IOL_FT17_24` | 17–24 | 172.16.111.122 | 172.16.111.132 |
+| `FEN20_8IOL_FT25_32` | 25–32 | 172.16.111.123 | 172.16.111.133 |
+
+- Połączenie Exclusive Owner: wejście 103 (344 bajty), wyjście 104 (260 bajtów), konfiguracja 106 (146 bajtów).
+- Porty: IO-Link bez sprawdzania typu urządzenia, „Mapping PDIN” = **Swap 16 bit** (domyślne z EDS). Program jest napisany pod to ustawienie, nie zmieniaj go.
+
+Do zrobienia w FL1 i FL2:
+
+1. W każdym module, zakładka mapowania I/O: pierwsze słowo wejść (`Input Exclusive Owner`, pierwszy wiersz) = `IwFlowIOL_1` (dysze 1–8), `IwFlowIOL_2` (9–16), `IwFlowIOL_3` (17–24), `IwFlowIOL_4` (25–32).
+2. W tej samej zakładce „Always update variables” = **Enabled 2 (always in bus cycle task)**. Bez tego odświeża się tylko pierwsze słowo.
+3. W `worker_flowIOL` odkomentuj 4 linie `pbyFlowIOL[1..4]`.
+
+Bez tych kroków program się kompiluje i nic nie odczytuje.
 
 ## Dane z przepływomierza (18 bajtów, najstarszy bajt pierwszy)
+
+Kolejność przed zamianą w module. Przy „Swap 16 bit” bajty w każdym słowie są zamienione (status jest w bajcie 17).
 
 | Bajty | Wartość | Jednostka |
 |---|---|---|
@@ -50,5 +62,6 @@ W ramce 103: bajty 0–1 status modułu, 2–3 wejścia, 4–5 ważność danych
 
 - Gęstość wody około 998 g/l przy 20 °C. Wartości bezsensowne oznaczają złe „Mapping PDIN” albo zły adres.
 - Odłączenie jednego przewodu: `xComm` = FALSE tylko dla tej dyszy.
+- Odłączenie kabla Ethernet modułu: `xFlowIOL_ModuleOk` = FALSE. Warunek `Status <> 4` jest wzięty z `worker_festo_io` i trzeba go potwierdzić na maszynie.
 
 Źródła: Turck FEN20-8IOL Instructions for Use V01.00, Endress+Hauser SD03250D i TI01785D.

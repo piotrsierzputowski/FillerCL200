@@ -36,13 +36,14 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
-// Hardware: after adding the 4 modules in ME fill in here the first input byte (%IB) and the connection status of each module.
-// Module: input assembly 103 (344 bytes, with status word), IO-Link mapping PDIN = "Direct", inputs reset on a communication error.
-// Example (address from the I/O mapping of the module):
-//   pbyFlowIOL[1]:= ADR(%IB1000);	xFlowIOL_ModuleOk[1]:= TRUE;	// 315A1, nozzles 1-8
-//   pbyFlowIOL[2]:= ADR(%IB1344);	xFlowIOL_ModuleOk[2]:= TRUE;	// 325A1, nozzles 9-16
-//   pbyFlowIOL[3]:= ADR(%IB1688);	xFlowIOL_ModuleOk[3]:= TRUE;	// 335A1, nozzles 17-24
-//   pbyFlowIOL[4]:= ADR(%IB2032);	xFlowIOL_ModuleOk[4]:= TRUE;	// 345A1, nozzles 25-32
+// Hardware: modules FEN20_8IOL_FT1_8 ... FT25_32 (EtherNet/IP Scanner), input assembly 103 (344 bytes, with status word).
+// Port setting "Mapping PDIN" = "Swap 16 bit" (default of the EDS), the decoding below is written for it.
+// In ME map the first input word of each module to IwFlowIOL_1..4, set "Always update variables" of the module to
+// "Enabled 2 (always in bus cycle task)" and then activate the 4 lines below.
+//pbyFlowIOL[1]:= ADR(IwFlowIOL_1);	xFlowIOL_ModuleOk[1]:= (FEN20_8IOL_FT1_8_status.Status <> 4);		// 315A1, nozzles 1-8
+//pbyFlowIOL[2]:= ADR(IwFlowIOL_2);	xFlowIOL_ModuleOk[2]:= (FEN20_8IOL_FT9_16_status.Status <> 4);		// 325A1, nozzles 9-16
+//pbyFlowIOL[3]:= ADR(IwFlowIOL_3);	xFlowIOL_ModuleOk[3]:= (FEN20_8IOL_FT17_24_status.Status <> 4);		// 335A1, nozzles 17-24
+//pbyFlowIOL[4]:= ADR(IwFlowIOL_4);	xFlowIOL_ModuleOk[4]:= (FEN20_8IOL_FT25_32_status.Status <> 4);		// 345A1, nozzles 25-32
 
 (* ###################################################################################################################### *)
 timNow:= TIME();
@@ -65,17 +66,18 @@ FOR inx:= 1 TO UINT_TO_INT(MAX_NR_NOZZLES) DO
 			pbyPort:= pbyFlowIOL[iModule] + 4;
 			flowIOL[inx].xComm:= (SHR(pbyPort^, iPort) AND 16#01) = 16#01;
 			IF flowIOL[inx].xComm THEN
-				// Dosimass: 4 x REAL, most significant byte first (mass flow, density, temperature, totalizer), then the device status
+				// Dosimass: 4 x REAL, most significant byte first (mass flow, density, temperature, totalizer), then the device status.
+				// Swap 16 bit: the two bytes of each word are swapped, received order 2-1-4-3
 				pbyPort:= pbyFlowIOL[iModule] + 6 + iPort * 32;
 				FOR iVal:= 0 TO 3 DO
-					dwRaw[iVal]:= SHL(BYTE_TO_DWORD(pbyPort[iVal * 4]), 24) OR SHL(BYTE_TO_DWORD(pbyPort[iVal * 4 + 1]), 16) OR
-						SHL(BYTE_TO_DWORD(pbyPort[iVal * 4 + 2]), 8) OR BYTE_TO_DWORD(pbyPort[iVal * 4 + 3]);
+					dwRaw[iVal]:= SHL(BYTE_TO_DWORD(pbyPort[iVal * 4 + 1]), 24) OR SHL(BYTE_TO_DWORD(pbyPort[iVal * 4]), 16) OR
+						SHL(BYTE_TO_DWORD(pbyPort[iVal * 4 + 3]), 8) OR BYTE_TO_DWORD(pbyPort[iVal * 4 + 2]);
 				END_FOR
 				flowIOL[inx].rMassFlow:= prRaw^[0] * 1000.0;	// kg/s -> g/s
 				flowIOL[inx].rDensity:= prRaw^[1];
 				flowIOL[inx].rTemperature:= prRaw^[2];
 				flowIOL[inx].rTotalizer:= prRaw^[3];
-				flowIOL[inx].byStatus:= pbyPort[16];
+				flowIOL[inx].byStatus:= pbyPort[17];	// byte 16 of the device
 				// 3.3e38 = no measurement, +-2.65e38 = out of range
 				flowIOL[inx].xDensityOk:= (flowIOL[inx].rDensity >= 0.0) AND (flowIOL[inx].rDensity < 5000.0) AND
 					(flowIOL[inx].byStatus <> 36) AND (flowIOL[inx].byStatus <> 37) AND (flowIOL[inx].byStatus <> 60) AND (flowIOL[inx].byStatus <> 61);
