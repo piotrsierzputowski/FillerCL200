@@ -103,7 +103,7 @@ textarea{width:100%;min-height:70px;font-size:16px;border:1px solid var(--line);
 <body>
 <header>
 <h1>Symulacja odpowietrzania FL1, krok po kroku</h1>
-<p>Zbiornik ciśnieniowy, 32 dysze i kolektor myjący według P&amp;ID „Pressure Tank v3.0” (schemat uproszczony). Kroki odczytano z kodu PLC FL1 po zmianach z 17.12.2026 (worker_autoVenting, FB_AUTO_VENTING; FL2 jest identyczny). Kolorem zaznaczono zawory otwarte i drogi przepływu: niebieski produkt, zielony woda. Czerwona obwódka oznacza zawór zmieniony w tym kroku. Domyślne parametry pochodzą z receptury 55 „2. SUNDIAL 12z PET 89-40” (def.sqlite).</p>
+<p>Zbiornik ciśnieniowy, 32 dysze i kolektor myjący według P&amp;ID „Pressure Tank v3.0” (schemat uproszczony). Kroki odczytano z kodu PLC FL1 po zmianach z 22.12.2026 (worker_autoVenting, FB_AUTO_VENTING; FL2 jest identyczny). Kolorem zaznaczono zawory otwarte i drogi przepływu: niebieski produkt, zielony woda. Czerwona obwódka oznacza zawór zmieniony w tym kroku. Domyślne parametry pochodzą z receptury 55 „2. SUNDIAL 12z PET 89-40” (def.sqlite).</p>
 </header>
 <nav class="tabs" id="tabs" aria-label="Sekwencje"></nav>
 <div class="play" id="play"><button id="pl" title="Przechodzi kolejno przez kroki zwykłego przebiegu, z wejściem do sekwencji wywoływanych FB">▶ Odtwarzaj całość</button><button id="plx" disabled>■ Stop</button><label for="plv" style="font-size:14px;color:var(--mut)">Tempo</label><select id="plv"><option value="2">2 s / krok</option><option value="1">1 s / krok</option><option value="0.5" selected>0,5 s / krok</option><option value="0.2">0,2 s / krok</option><option value="0.05">0,05 s / krok</option></select><div class="pb" aria-hidden="true"><i id="plb"></i></div><span id="plm">Na zakładce głównej: cały przebieg. Na innej zakładce: tylko ta sekwencja.</span></div>
@@ -136,7 +136,7 @@ const PAR=[
 ['only','Odpowietrzanie (HMI)','Tylko cykle testowe (0 wył., 1 zał.)','',0,'FL1 400416.3','wMBPar_Venting.3',1],
 ['dosT','Odpowietrzanie (HMI)','Czas dozowania, cel korekty Burkert (do szacunku cyklu testowego)','s',3,'FL1 400944','wMB_PosValveCorrDosingTime',1],
 ['dose','Stałe w worker_autoVenting','Dawka odpowietrzania na dyszę [imp. przepływomierza, 0,1 g]','imp',20000,'worker_autoVenting','ventingDose := 20000',1],
-['maxT','Stałe w FB_AUTO_VENTING','Limit czasu odpowietrzania dawką','s',180,'FB_AUTO_VENTING','TON_MaxTimeVenting PT := T#180S',1],
+['maxT','Stałe w FB_AUTO_VENTING','Limit czasu odpowietrzania dawką (na grupę)','s',180,'FB_AUTO_VENTING','TON_MaxTimeVenting PT := T#180S',1],
 ['nof','Stałe w FB_AUTO_VENTING','Brak przepływu na otwartej dyszy do alarmu','s',10,'FB_AUTO_VENTING','timNoFlow',1],
 ['flow','Założenia symulacji','Przepływ przez jedną dyszę','g/s',100,'założenie','do szacunku czasu dawki',1],
 ['mv','Założenia symulacji','Czas dojazdu / odjazdu kolektora myjącego','s',5,'założenie','FB_NOZZLE_POS_CLEAN',1]];
@@ -159,6 +159,7 @@ const CIPN={prg:'Purge request',prdy:'Purge ready (wejście)',dv:'Drain valve op
 const ST=(n,id,t,o={})=>({n,id,t,...o});
 const ERRX='Stop / alarm';
 const CY=p=>[p.cyc,'cykli odpowietrzania (400489)'];
+const CYG=p=>[4*p.cyc,'4 grupy × cykle odpowietrzania (400489)'];
 const T5=()=>[5,'cykli na dyszy 1 (stała w kodzie)'];
 const TN=p=>[p.tst,'cykli testowych (400471)'];
 
@@ -182,7 +183,7 @@ const SEQ=[
   note:'Krok 1000 nie zamyka uszczelnienia i nie odsuwa kolektora myjącego. Po przerwaniu w krokach 50–110 uszczelnienie zostaje załączone, a kolektor stoi pod dyszami. Tak zostaje (decyzja 17.12.2026). Normalny koniec idzie przez 200–220.'})]},
 
 {k:'vent',name:'Odpowietrzanie dawką',fb:'FB_AUTO_VENTING 0–410',seal0:true,lv0:30,
- desc:'Przygotowanie zbiornika (N, poziom, ciśnienie), żądanie Purge do stacji CIP, potem cykle odpowietrzania: krótkie otwarcie końców kolektora O, P, R, S i dozowanie stałej dawki 2000 g przez każdą z 32 dysz do kolektora myjącego. Odpowietrzanie zawsze idzie dawką.',
+ desc:'Przygotowanie zbiornika (N, poziom, ciśnienie), żądanie Purge do stacji CIP, potem cykle odpowietrzania: krótkie otwarcie końców kolektora O, P, R, S i dozowanie stałej dawki 2000 g przez każdą z 32 dysz do kolektora myjącego, po kolei w 4 grupach po 8 dysz. Odpowietrzanie zawsze idzie dawką.',
  steps:[
  ST(0,'IDLE','Czeka na runVenting. Przy starcie: kasuje błędy i sumę produktu, licznik cykli = liczba cykli z HMI.',{nx:[[50,'xStartVenting']]}),
  ST(50,'OPEN_POSITIONER_VALVES','Otwiera wszystkie 32 zawory proporcjonalne Burkert (openValve). Zawór N zostaje zamknięty (otwiera się dopiero w kroku 100). Start regulacji poziomu zbiornika (runWork, napełnianie przez A). Zwalnia ciśnienie.',{p:'rel',lv:30,nx:[[60,'od razu']]}),
@@ -202,9 +203,9 @@ const SEQ=[
  ST(270,'MANIFOLD_CLOSE','Zamyka O, P, R, S. Reset timerów, init modułu dozowania.',{s:'S-',nx:[[272,'od razu']]}),
  ST(272,'HSC_SYNC','Zeruje liczniki przepływomierzy wszystkich dysz (Sync).',{nx:[[274,'od razu']]}),
  ST(274,'HSC_SYNC_WAIT','Czeka 50 ms.',{d:0.05,r:CY,nx:[[275,'50 ms']]}),
- ST(275,'ALL_BY_DOSE_OPEN','Otwiera wszystkie 32 dysze, jeśli jest poziom minimalny.',{s:'n*+',nx:[[280,'od razu']]}),
- ST(280,'ALL_BY_DOSE_WAIT','Każda dysza zamyka się po przepływie dawki (20000 imp. = 2000 g). Gdy brak poziomu niskiego lub Purge ready dłużej niż 6 s, albo J nie jest otwarty, zamykają się wszystkie dysze. Po powrocie warunków dysze, które nie mają dawki, otwierają się znowu. Co 1 s FB sprawdza, czy każda otwarta dysza poniżej dawki dostała impulsy przepływomierza.',
-  {s:'n*+',lv:30,d:p=>[doseT(p),`dawka ${p.dose*0.1} g / ${p.flow} g/s (limit ${p.maxT} s)`],r:CY,nx:[[290,'wszystkie dysze mają dawkę'],[1000,p=>`${p.maxT} s → errDosingTime`],[1000,p=>`otwarta dysza bez przepływu ${p.nof} s (Purge ready, poziom niski, J) → errNoFlow, alarm No flow during venting`],[1000,ERRX]],
+ ST(275,'ALL_BY_DOSE_OPEN','Otwiera 8 dysz aktywnej grupy (aiNozzleGroup), jeśli jest poziom minimalny. Pozostałe dysze zamknięte.',{ix:'grp',s:'g$+',nx:[[280,'od razu']]}),
+ ST(280,'ALL_BY_DOSE_WAIT','Każda dysza grupy zamyka się po przepływie dawki (20000 imp. = 2000 g). Gdy cała grupa ma dawkę, startuje następna (krok 275), a limit czasu i kontrola przepływu liczą się od nowa. Gdy brak poziomu niskiego lub Purge ready dłużej niż 6 s, albo J nie jest otwarty, zamykają się wszystkie dysze. Po powrocie warunków dysze grupy, które nie mają dawki, otwierają się znowu. Co 1 s FB sprawdza, czy każda otwarta dysza poniżej dawki dostała impulsy przepływomierza.',
+  {ix:'grp',s:'g$+',lv:30,d:p=>[doseT(p),`dawka ${p.dose*0.1} g / ${p.flow} g/s (limit ${p.maxT} s na grupę)`],r:CYG,nx:[[275,'grupa ma dawkę, grupa < 4'],[290,'po grupie 4'],[1000,p=>`${p.maxT} s → errDosingTime`],[1000,p=>`otwarta dysza bez przepływu ${p.nof} s (Purge ready, poziom niski, J) → errNoFlow, alarm No flow during venting`],[1000,ERRX]],
   note:'Parametry maxTimeWork, delayStartVenting, setPointSTOP, deltaLevel i deltaModeStop są ustawiane w worker_autoVenting, ale FB ich nie używa.'}),
  ST(290,'ALL_BY_DOSE_CLOSE','Zamyka dysze oraz O, P, R, S. Czeka 2 s.',{s:'n*-',d:2,r:CY,nx:[[400,'2 s'],[1000,ERRX]]}),
  ST(400,'DEC_CYCLE_COUNT','Licznik cykli − 1.',{nx:[[410,'od razu']]}),
@@ -258,7 +259,9 @@ const rinseT=p=>p.fin+3+10;
 const ventTot=p=>(p.only?0:sumSeq('vent',p))+testT(p)+rinseT(p);
 
 const SQ=Object.fromEntries(SEQ.map(s=>[s.k,s]));
-const IXD={noz:{l:'Dysza',max:32,f:i=>i},grp:{l:'Grupa',max:4,f:i=>`${i} (dysze ${i*8-7}–${i*8})`},ord:{l:'Pozycja w kolejności',max:32,f:i=>`→ dysza ${ORD[i-1]}`}};
+/* nozzle groups of 8: aiNozzleGroup in the PLC (FIL-70), the same for cleaning by 8 and venting by dose */
+const GRP=[[1,5,9,13,19,23,27,31],[2,6,10,14,20,24,28,32],[3,7,11,15,17,21,25,29],[4,8,12,16,18,22,26,30]];
+const IXD={noz:{l:'Dysza',max:32,f:i=>i},grp:{l:'Grupa',max:4,f:i=>`${i} (dysze ${GRP[i-1].join(', ')})`},ord:{l:'Pozycja w kolejności',max:32,f:i=>`→ dysza ${ORD[i-1]}`}};
 
 /* ---------- state ---------- */
 let S={q:'auto',k:{},ix:{noz:1,grp:1,ord:1},p:{...DEF},chk:{},cm:{}};
@@ -343,7 +346,7 @@ function apply(st,step,ix){
   const on=t.endsWith('+'),k=t.slice(0,-1);
   if(k==='n*'){st.noz=on?new Set(Array.from({length:32},(_,i)=>i+1)):new Set()}
   else if(k==='n$'){st.noz=new Set(on?[ix.noz]:[])}
-  else if(k==='g$'){st.noz=new Set(on?Array.from({length:8},(_,i)=>(ix.grp-1)*8+i+1):[])}
+  else if(k==='g$'){st.noz=new Set(on?GRP[ix.grp-1]:[])}
   else if(k==='o$'){st.noz=new Set(on?[ORD[ix.ord-1]]:[])}
   else st.v[k]=on;
  }
@@ -390,7 +393,7 @@ function renderSum(){
   const prep=2+p.mv,v=p.only?0:sumSeq('vent',p),t=testT(p),r=rinseT(p),back=2+p.mv,T=prep+v+t+r+back,pc=x=>(x/T*100).toFixed(2)+'%';
   const seg=(x,c,l,tt)=>x>0?`<div style="width:${pc(x)};background:${c}" title="${tt}">${l}</div>`:'';
   h+=`<div class="tl" aria-label="Oś czasu odpowietrzania">${seg(prep,'#5f6b75','dojazd','Kasowanie korekt i dojazd kolektora myjącego')}${seg(v,'#0b63ce','odpowietrzanie','Odpowietrzanie dawką')}${seg(t,'#073f84','cykle testowe','Cykle testowe')}${seg(r,'#0a7d55','płukanie','Płukanie końcowe i odciek')}${seg(back,'#111417','odjazd','Zamknięcie uszczelnienia i odjazd')}</div>
-  <div class="legend"><span>dojazd ${fmt(prep)}</span><span>odpowietrzanie ${p.only?'pominięte (tylko cykle testowe)':`${p.cyc} × (4 × 0,2 s + ${fmt(doseT(p))} + 2 s) = ${fmt(v)}`}</span><span>cykle testowe ${p.tst>0?`5 × (6 s + ${fmt(p.dosT)}) + ${p.tst} × (6 s + ${fmt(p.dosT)}) = ${fmt(t)}`:'brak'}</span><span>płukanie ${fmt(p.fin)} + 3 s + odciek 10 s</span><span>razem ≈ ${fmt(T)}</span></div>
+  <div class="legend"><span>dojazd ${fmt(prep)}</span><span>odpowietrzanie ${p.only?'pominięte (tylko cykle testowe)':`${p.cyc} × (4 × 0,2 s + 4 grupy × ${fmt(doseT(p))} + 2 s) = ${fmt(v)}`}</span><span>cykle testowe ${p.tst>0?`5 × (6 s + ${fmt(p.dosT)}) + ${p.tst} × (6 s + ${fmt(p.dosT)}) = ${fmt(t)}`:'brak'}</span><span>płukanie ${fmt(p.fin)} + 3 s + odciek 10 s</span><span>razem ≈ ${fmt(T)}</span></div>
   <p>Bez czasu oczekiwania na poziom, ciśnienie, Purge ready i ruch zaworów. Produkt zużyty na odpowietrzanie: ${p.only?0:p.cyc} × 32 × ${p.dose*0.1} g ≈ ${((p.only?0:p.cyc)*32*p.dose*0.1/1000).toFixed(1).replace('.',',')} kg plus dawki cykli testowych.</p>`;
  }else{const t=s.k==='vent'?(p.only?0:sumSeq('vent',p)):s.k==='test'?testT(p):sumSeq('end',p);h+=`<p>Suma czasów z timerów ≈ <b>${fmt(t)}</b> (bez czasu ruchu zaworów i oczekiwania na warunki${s.k==='vent'?'; ścieżka zrzutu 80–90 pominięta':''}).</p>`}
  $('sum').innerHTML=h;
@@ -484,6 +487,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))re
 function RULE(q,n,ix,vis,p){
  const v=k=>vis[q+':'+k]||0;
  if(q==='vent'&&n===120)return +p.only?(p.tst>0?[450,'test']:[700,'end']):250;
+ if(q==='vent'&&n===280){if(ix.grp<4){ix.grp++;return 275}ix.grp=1;return 290}
  if(q==='vent'&&n===410)return v(410)<p.cyc?120:p.tst>0?[450,'test']:[700,'end'];
  if(q==='test'&&n===490)return v(490)<5?450:p.tst>0?500:[700,'end'];
  if(q==='test'&&n===540)return v(540)<p.tst?500:[700,'end'];
