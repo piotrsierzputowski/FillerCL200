@@ -238,13 +238,16 @@ Dane z przepływomierzy po IO-Link. Sprzęt i konfiguracja: `docs/FIL-69_przeply
 
 | Co | Adres | Status HMI | Opis |
 |---|---|---|---|
-| Próg gęstości (`wMB_DensityLimit`) | %MW425, `[FLn]400426` | **do zrobienia** | Parametr receptury [g/l], 0–5000, domyślnie 0 = funkcja wyłączona. |
-| Ostrzeżenie „możliwe zapowietrzenie” (`xMBErr_LowDensity`) | `[FLn]401013.7`, kasowanie `[FLn]409013`, ClearVal 128 | **do zrobienia** | `Type="WARN"`, `Id="FLn.WARN.7"`. Maszyna pracuje dalej. |
-| Ostrzeżenie „brak danych z przepływomierza” (`xMBErr_FlowIOL_Comm`) | `[FLn]401013.8`, kasowanie `[FLn]409013`, ClearVal 256 | **do zrobienia** | `Type="WARN"`, `Id="FLn.WARN.8"`. Tylko przy progu > 0. |
-| Numer dyszy z niską gęstością (`wMB_LowDensityNozzleNR`) | %MW1014, `[FLn]401015` | **do zrobienia** | 1–32, 0 = brak. |
-| Gęstość dysz 1–32 (`awMB_FlowDensity`) | %MW1334–1365, `[FLn]401335–401366` | **do zrobienia** | [g/l], tylko odczyt. |
-| Temperatura dysz 1–32 (`aiMB_FlowTemperature`) | %MW1400–1431, `[FLn]401401–401432` | **do zrobienia** | [0,1 °C], ze znakiem. |
-| Przepływ dysz 1–32 (`aiMB_FlowRate`) | %MW1432–1463, `[FLn]401433–401464` | **do zrobienia** | [0,1 g/s], ze znakiem. |
+| Próg gęstości (`wMB_DensityLimit`) | %MW425, `[FLn]400426` | dodane 22.12.2026 | Parametr receptury [g/l], 0–5000, domyślnie 0 = funkcja wyłączona. |
+| Ostrzeżenie „możliwe zapowietrzenie” (`xMBErr_LowDensity`) | `[FLn]401013.7`, kasowanie `[FLn]409013`, ClearVal 128 | dodane 22.12.2026 | `Type="WARN"`, `Id="FLn.WARN.7"`. Maszyna pracuje dalej. |
+| Ostrzeżenie „brak danych z przepływomierza” (`xMBErr_FlowIOL_Comm`) | `[FLn]401013.8`, kasowanie `[FLn]409013`, ClearVal 256 | dodane 22.12.2026 | `Type="WARN"`, `Id="FLn.WARN.8"`. Tylko przy progu > 0. |
+| Numer dyszy z niską gęstością (`wMB_LowDensityNozzleNR`) | %MW1014, `[FLn]401015` | dodane 22.12.2026 | 1–32, 0 = brak. |
+| Gęstość dysz 1–32 (`awMB_FlowDensity`) | %MW1334–1365, `[FLn]401335–401366` | dodane 22.12.2026 | [g/l], tylko odczyt. |
+| Temperatura dysz 1–32 (`aiMB_FlowTemperature`) | %MW1400–1431, `[FLn]401401–401432` | dodane 22.12.2026 | [0,1 °C], ze znakiem. |
+| Przepływ dysz 1–32 (`aiMB_FlowRate`) | %MW1432–1463, `[FLn]401433–401464` | dodane 22.12.2026 | [0,1 g/s], ze znakiem. |
 
-- `comm.xml`: temperatura i przepływ wymagają dodania bloku `1400` do `Offset` węzłów FL1 i FL2. Pozostałe adresy mieszczą się w obecnych blokach.
+- `comm.xml`: do `Offset` węzłów FL1 i FL2 dodany blok `1400` (temperatura i przepływ).
+- `menu.xml`: próg `FLn.PARAM.DENSITY.LIMIT` i numer dyszy `FLn.MECH.LOWDENSITY.NOZZLE.CNT` w „Dosing”, pod „Leaking nozzle”. Podgląd w nowym menu „Flowmeters” (`FLn.FLOWMETERS`): trzy listy po 32 dysze, `FLn.STS.FLOWM.n.DENSITY/TEMP/FLOW`.
+- Tłumaczenia PL i EN w `translations.xml`.
+- Do sprawdzenia w UniTouch: wyświetlanie wartości ze znakiem (`signed int`) w temperaturze i przepływie. W konfiguracji nie było wcześniej takiego pola tylko do odczytu.
 - Totalizer jest tylko w PLC (`flowIOL[n].rTotalizer`).
