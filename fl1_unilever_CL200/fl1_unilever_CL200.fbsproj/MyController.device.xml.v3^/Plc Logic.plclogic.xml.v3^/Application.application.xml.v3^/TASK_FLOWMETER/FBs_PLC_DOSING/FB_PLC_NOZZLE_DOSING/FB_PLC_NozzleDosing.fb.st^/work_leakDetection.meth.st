@@ -22,6 +22,8 @@ __IMPLEMENTATION__
 // Big leak:   dwLeakFlowLevel pulses within one window (1 s) -> state.err_LeakDetection, at once.
 // Small leak: dwLeakLevel pulses since the nozzle closed and pulses in the last 3 windows -> state.warn_LeakDetection.
 // 10 windows without a pulse: the flow has stopped, the sum starts from 0 (single pulses do not add up for hours).
+// Fading flow (window below 3/4 of the biggest one) = liquid, air and hoses compressed after the nozzle closed, not a leak: the sum starts from 0.
+// Pressure rise (N just opened, tank not at pressure): blocked by disableLeakDetection, see FBhandling.
 // A limit of 0 switches its check off.
 xLeakMeasure:= param.leakDetectionON AND (NOT disableLeakDetection) AND (NOT extError) AND
 	(NOT nozzleValve) AND (NOT xStartDosing) AND (distep_FB_NozzleDosing = E_NozzleDosingStep.IDLE) AND (NOT state.cntReset) AND
@@ -42,7 +44,7 @@ END_IF
 
 (* ################################################# *)
 10: // Wait for the end of the after-flow, go to 20
-TON_DelayLeakDetection(IN:= TRUE, PT:= T#1S, Q=> , ET=> );
+TON_DelayLeakDetection(IN:= TRUE, PT:= param.leakDetectionDelay, Q=> , ET=> );
 IF TON_DelayLeakDetection.Q THEN
 	distep_LeakDetection:= 20;
 END_IF
@@ -52,6 +54,7 @@ END_IF
 dwLeakWindowStart:= HSCSimFlow.CurrentValue;
 dwDeltaLeak:= 0;
 dwLeakSum:= 0;
+dwLeakWindowMax:= 0;
 iLeakWindows:= 0;
 iLeakQuiet:= 0;
 distep_LeakDetection:= 30;
@@ -73,9 +76,16 @@ ELSE
 		distep_LeakDetection:= 0;
 	ELSIF TON_CheckFlowLeak.Q THEN
 		dwLeakWindowStart:= dwLeakWindowStart + dwDeltaLeak;
-		dwLeakSum:= dwLeakSum + dwDeltaLeak;
-		IF dwDeltaLeak > 0 THEN
+		IF (dwDeltaLeak * 4 + 8) < (dwLeakWindowMax * 3) THEN	// + 8: 2 pulses of tolerance for very small flows
+			dwLeakSum:= 0;		// fading flow
+			iLeakWindows:= 0;
+			dwLeakWindowMax:= dwDeltaLeak;
+		ELSE
+			dwLeakSum:= dwLeakSum + dwDeltaLeak;
+			dwLeakWindowMax:= MAX(dwLeakWindowMax, dwDeltaLeak);
 			iLeakWindows:= MIN(iLeakWindows + 1, 3);
+		END_IF
+		IF dwDeltaLeak > 0 THEN
 			iLeakQuiet:= 0;
 		ELSE
 			iLeakWindows:= 0;
@@ -87,6 +97,7 @@ ELSE
 			iLeakWindows:= 0;
 		ELSIF iLeakQuiet >= 10 THEN
 			dwLeakSum:= 0;
+			dwLeakWindowMax:= 0;
 		END_IF
 		distep_LeakDetection:= 30;
 	END_IF

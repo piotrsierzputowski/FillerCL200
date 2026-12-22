@@ -54,6 +54,9 @@ fillerMachine.HSCSimFlow[32]( HSC_REF_TM3:= HscSimple_37,	Enable:= xCntEnable,	S
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
+// FIL-68: no leak detection while the pressure rises - the liquid, the air and the hoses are being compressed and the flowmeters count
+TON_LeakPressureOk(IN:= machine.vN_ManifoldValve.state.outOK AND machine.tankPressure.state.xPressureValueOk, PT:= timLeakPressure, Q=> , ET=> );
+
 FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	IF machine.fillerAutoVenting.state.firstNozzleTestCycles THEN
 		IF idxNozzle = 1 THEN
@@ -89,6 +92,7 @@ FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.nozzleDosing[idxNozzle].param.maxTimeCycle			:= WORD_TO_REAL (wMB_Plc_DosMaxTimeCycle) / 100;
 	fillerMachine.nozzleDosing[idxNozzle].param.leakDetectionLevel		:= rLeakLevel;
 	fillerMachine.nozzleDosing[idxNozzle].param.leakDetectionFlow		:= rLeakFlow;
+	fillerMachine.nozzleDosing[idxNozzle].param.leakDetectionDelay		:= timLeakDelay;
 	// FIL-60: Burkert position change during dosing (HMI: band in 0.1 % of the dose, offset in 0.1 % of the stroke)
 	fillerMachine.nozzleDosing[idxNozzle].param.posValveLowFlow			:= WORD_TO_REAL(wMB_TotalDosePercentageLowFlow) / 1000;
 	fillerMachine.nozzleDosing[idxNozzle].param.posValveHighFlow		:= WORD_TO_REAL(wMB_TotalDosePercentageHighFlow) / 1000;
@@ -100,7 +104,7 @@ FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	initStatus:= machine.state.initializationStatus, 
 	disableLeakDetection:= (machine.packML_u2.state.workMode.cleaning AND machine.packML_u2.state.workState.execute) OR
 								(machine.packML_u2.state.workMode.venting AND machine.packML_u2.state.workState.execute) OR
-									machine.state.clearing OR xMB_AutoVentingStart OR xMBRun_EmptyingTankAutoClean,
+									machine.state.clearing OR xMB_AutoVentingStart OR xMBRun_EmptyingTankAutoClean OR (NOT TON_LeakPressureOk.Q),
 	volumeMeasureBuffertank		:= rVolumeMeasureBuffertank_L,
 	pressureMeasureBuffertank	:= rPressureMeasureBuffertank_Bar,
 	venting:= xMB_AutoVentingStart,

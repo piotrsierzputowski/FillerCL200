@@ -36,6 +36,7 @@ STRUCT
 	
 	leakDetectionLevel			: REAL;	// small leak: pulses since the nozzle closed, 0 = off
 	leakDetectionFlow			: REAL;	// big leak: pulses in 1 s, 0 = off
+	leakDetectionDelay			: TIME:= T#1S;	// from the closed nozzle to the start of the measurement
 	
 	// FIL-60 (from CL100): Burkert position change during dosing
 	posValveLowFlow				: REAL;	// start of the high-flow band, fraction of the preset dose (0.2 = 20 %)

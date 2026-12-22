@@ -47,8 +47,12 @@ VAR
 	rOldTotalDose			: REAL;
 	
 	leakNozzleNR			: INT;		// FIL-68: leaking nozzle, 0 = none -> wMB_LeakNozzleNR
-	rLeakLevel				: REAL:= 15000;	// FIL-68: small leak [pulses since the nozzle closed], 1 pulse = 0.1 g; to be set after tests on the machine
-	rLeakFlow				: REAL:= 1500;	// FIL-68: big leak [pulses in 1 s]; to be set after tests on the machine
+	rLeakLevel				: REAL:= 50;	// FIL-68: small leak [pulses since the nozzle closed], 1 pulse = 0.1 g; to be set after tests on the machine
+	rLeakFlow				: REAL:= 200;	// FIL-68: big leak [pulses in 1 s]; to be set after tests on the machine
+	
+	timLeakDelay			: TIME:= T#1S;	// FIL-68: from the closed nozzle to the start of the measurement
+	timLeakPressure			: TIME:= T#3S;	// FIL-68: N open and pressure in tolerance for this long before the measurement
+	TON_LeakPressureOk		: TON;
 	
 	xClrLeakError	: BOOL;
 END_VAR

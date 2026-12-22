@@ -227,5 +227,6 @@ Blok liczy impulsy przepływomierza od końca dozowania do początku następnego
 | „Leak detection error” (`PARAM.LEAK.ERROR`) | `[FLn]400100.14`, bez zmian adresu | opis zmieniony 22.12.2026 | Wcześniej bez działania. Off: mały wyciek = ostrzeżenie. On: mały wyciek = alarm 146 i zamknięcie zaworów. |
 
 - `comm.xml` bez zmian: %MW1013 mieści się w bloku od %MW1000 (długość 90).
-- Progi są w `worker_flowmeter` (nie w HMI): `rLeakFlow` = 1500 imp. w 1 s (duży), `rLeakLevel` = 15000 imp. od zamknięcia dyszy (mały), 1 imp. = 0,1 g. Wartości do dobrania po pomiarach na maszynie.
+- Progi startowe są w `worker_flowmeter` (nie w HMI): `rLeakFlow` = 200 imp. w 1 s (duży), `rLeakLevel` = 50 imp. od zamknięcia dyszy (mały), 1 imp. = 0,1 g. Do sprawdzenia i poprawienia po pomiarach na maszynie.
+- Ściskanie produktu, powietrza i węży po zamknięciu dyszy też daje impulsy. Dlatego pomiar rusza po `timLeakDelay` (1 s), tylko gdy N jest otwarty i ciśnienie w zbiorniku jest w tolerancji od `timLeakPressure` (3 s). Przepływ, który zanika (okno poniżej 3/4 największego), nie jest liczony jako mały wyciek.
 - Kontrola braku impulsów przy dozowaniu działa od teraz (wcześniej timer nigdy nie startował): 500 ms bez impulsu przy otwartej dyszy zamyka tę dyszę, produkt dostaje NOT_OK i pojawia się ostrzeżenie `401013.0` (WARN.0). Bity dysz 1–16: `wMBDos_Err1_*` .4–.9.
