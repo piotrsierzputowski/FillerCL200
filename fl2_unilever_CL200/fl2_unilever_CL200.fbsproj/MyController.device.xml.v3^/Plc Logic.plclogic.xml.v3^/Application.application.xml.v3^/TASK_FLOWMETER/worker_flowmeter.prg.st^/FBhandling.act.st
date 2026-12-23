@@ -60,13 +60,13 @@ TON_LeakPressureOk(IN:= machine.vN_ManifoldValve.state.outOK AND machine.tankPre
 FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	IF machine.fillerAutoVenting.state.firstNozzleTestCycles THEN
 		IF idxNozzle = 1 THEN
-			fillerMachine.nozzleDosing[idxNozzle].param.nozzleON				:= xMBPar_DosingON;
+	fillerMachine.nozzleDosing[idxNozzle].param.nozzleON				:= xMBPar_DosingON;
 		ELSE
-			fillerMachine.nozzleDosing[idxNozzle].param.nozzleON := FALSE;
-		END_IF	
+			fillerMachine.nozzleDosing[idxNozzle].param.nozzleON				:= FALSE;
+		END_IF
 	ELSE
-		fillerMachine.nozzleDosing[idxNozzle].param.nozzleON			:= xMBPar_DosingON;
-	END_IF
+		fillerMachine.nozzleDosing[idxNozzle].param.nozzleON				:= xMBPar_DosingON;
+	END_IF	
 	
 	fillerMachine.nozzleDosing[idxNozzle].param.simON					:= FALSE;
 	fillerMachine.nozzleDosing[idxNozzle].param.leakDetectionON			:= xMBPar_LeakDetection;
@@ -123,6 +123,6 @@ fillermachine.HSCDensity (F_Enable:=TRUE,	HSC_REF_TM3:=FrequencyMeter_0);
 // NEW density ...CurrentValue); 		-- FlowMeater (max freq = 5000, value max = 5,0) check at line L2, L3, L4, L6, L10, L12 
 fillermachine.Density := DINT_TO_REAL(fillerMachine.HSCDensity.CurrentValue);
 xMB_Density:=REAL_TO_WORD(fillermachine.Density);
-
 (* ###################################################################################################################### *)
 
+(* ###################################################################################################################### *)

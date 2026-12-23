@@ -74,8 +74,8 @@ VAR
 	
 	dosingDone					: ARRAY [1..MAX_NR_NOZZLES] OF BOOL;
 	idx							: INT;
-	
 	iNozzleWC_Count				: INT;
+	
 END_VAR
 
 
@@ -84,6 +84,8 @@ __IMPLEMENTATION__
 (* ################################################################################################################# *)
 work_state ();
 work_pulse ();
+
+
 (* ################################################################################################################# *)
 (* ################################################################################################################# *)
 flow_Rdy := TRUE;
@@ -257,7 +259,7 @@ xPaxDosing:= FALSE;
 IF param.dosingON THEN
 	FOR idx:= 1 TO param.numberOfNozzles DO
 		IF plcNozzleDosing[idx].param.nozzleON THEN
-			plcNozzleDosing[idx].drive.start();
+		plcNozzleDosing[idx].drive.start();
 		END_IF
 	END_FOR
 	distep_FB_Dosing:= 220;
@@ -503,7 +505,6 @@ FOR idx:= 1 TO param.numberOfNozzles DO
  		END_IF
 	END_IF
 END_FOR
-
 // dosing end
 state.inCycle:= FALSE;
 state.runing:= FALSE;

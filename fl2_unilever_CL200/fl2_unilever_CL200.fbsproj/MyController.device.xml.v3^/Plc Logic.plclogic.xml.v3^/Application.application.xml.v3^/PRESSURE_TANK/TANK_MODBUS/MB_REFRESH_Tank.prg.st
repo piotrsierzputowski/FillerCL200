@@ -58,7 +58,6 @@ IF xTank_MBStr_START OR g_b_StartTankWithMFill THEN
 	xTank_Flag_MANUAL:= FALSE;
 	xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
 	xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
-
 	
 	wMBStr_TankClearAck.14 := FALSE;
 END_IF
@@ -73,9 +72,9 @@ IF xTank_MBStr_STOP OR xStopTank THEN
 	xMB_TankAirpressureFeedingWaterpump_MaxTime:= FALSE;
 	xFlag_MaxTime_Pump_STOP:= FALSE;
 	xTank_Flag_MANUAL:= FALSE;
-
+	
 	machine.vJ_collectorDrainValve.fastStop ();
-
+	
 	xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
 	xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;
 	

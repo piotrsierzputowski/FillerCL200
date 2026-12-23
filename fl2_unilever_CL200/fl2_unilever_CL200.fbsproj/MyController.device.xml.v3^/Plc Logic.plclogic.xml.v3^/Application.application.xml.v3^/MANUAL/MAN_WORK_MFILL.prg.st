@@ -68,7 +68,7 @@ IF g_b_Flag_MAN_Exit    THEN
 	wMBStop_NozzleAxis.13 := FALSE;
 	xMBStop_DosingCycleStart:= FALSE;
 	wMBStop_NozzleAxis.14 := FALSE;
-		
+
 	wMBRun_NozzleValves:= wMBRun_NozzleValves AND ( 2#1111_0000_0000_0000);
 	wMBStop_NozzleValves:= wMBStop_NozzleValves AND ( 2#1111_0000_0000_0000);
 	wMBRun_Valves:= wMBRun_Valves AND ( 2#1111_1111_1110_0001);
@@ -94,7 +94,7 @@ IF g_b_Flag_MAN_Exit    THEN
 	machine.vS_ManifoldValve.fastStop ();	
 	machine.vJ_collectorDrainValve.fastStop ();	
 	machine.vK_cleaningValve.fastStop ();	
-	
+
 	
 	machine.state.convSlowModeForCleaning:= FALSE;
 	fillerMachine.dosingModule.drive.stopModule ();

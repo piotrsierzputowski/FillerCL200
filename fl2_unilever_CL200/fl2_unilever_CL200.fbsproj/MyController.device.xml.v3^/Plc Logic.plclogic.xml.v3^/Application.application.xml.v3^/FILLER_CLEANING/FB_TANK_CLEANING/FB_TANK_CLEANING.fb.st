@@ -30,7 +30,7 @@ VAR_IN_OUT
 	vJ_collectorDrainValve		: FB_ACTUATOR;
 	vK_cleaningValve			: FB_ACTUATOR;
 	vT_CIPValve					: FB_ACTUATOR;
-	vN_ManifoldValve			: FB_ACTUATOR;
+	vN_ManifoldValve		: FB_ACTUATOR;
 	
 	tankPressure			: TANK_PRESSURE;
 	nozzles					: ARRAY [1..MAX_NR_NOZZLES] OF ETH_NOZZLE;

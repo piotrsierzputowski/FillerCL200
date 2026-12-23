@@ -11,7 +11,7 @@ __METADATA__
   }
 }
 __DECLARATION__
-TYPE ETH_NOZZLE :
+TYPE  ETH_NOZZLE:
 STRUCT
 	open		: BOOL;
 	close		: BOOL;

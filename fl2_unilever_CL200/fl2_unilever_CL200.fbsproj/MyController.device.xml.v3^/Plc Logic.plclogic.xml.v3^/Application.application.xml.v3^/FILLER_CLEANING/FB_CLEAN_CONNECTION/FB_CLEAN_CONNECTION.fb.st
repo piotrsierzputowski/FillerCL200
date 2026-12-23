@@ -23,17 +23,16 @@ VAR_INPUT
 	StageEnd				: BOOL;
 END_VAR
 VAR_IN_OUT
-	vA_MainInletValve		: FB_ACTUATOR;
+	vA_MainInletValve			: FB_ACTUATOR;
 	vD_tankInletDrain		: FB_ACTUATOR;	
 	vF_TankDrainValve		: FB_ACTUATOR;
 	vJ_collectorDrainValve	: FB_ACTUATOR;
 	vK_cleaningValve		: FB_ACTUATOR;
 	vN_ManifoldValve		: FB_ACTUATOR;
-	vO_ManifoldValve		: FB_ACTUATOR;
-	vP_ManifoldValve		: FB_ACTUATOR;
-	vR_ManifoldValve		: FB_ACTUATOR;
-	vS_ManifoldValve		: FB_ACTUATOR;
-
+	vO_ManifoldValve			: FB_ACTUATOR;
+	vP_ManifoldValve			: FB_ACTUATOR;
+	vR_ManifoldValve			: FB_ACTUATOR;
+	vS_ManifoldValve			: FB_ACTUATOR;
 
 	tankPressure			: TANK_PRESSURE;
 	nozzles					: ARRAY [1..MAX_NR_NOZZLES] OF ETH_NOZZLE;

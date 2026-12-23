@@ -82,11 +82,12 @@ END_FOR
 rInitialDose := WORD_TO_REAL(wMB_Plc_InitialDose)/rTotalDose;
 rMainDose := WORD_TO_REAL(wMB_Plc_MainDose)/rTotalDose;
 
-
 rDosDelayCalcCorrection := WORD_TO_REAL(wMB_Plc_DosDelayCalcCorrection)/1000;
 rDosingCorrFactor := WORD_TO_REAL(wMB_Plc_DosingCorrFactor)/10;
 rDosDelayCycle := WORD_TO_REAL(wMB_Plc_DosDelayCycle)/1000;
 rDosMaxTimeCycle := WORD_TO_REAL(wMB_Plc_DosMaxTimeCycle)/100;
+
+
 
 
 CASE distep_checkDoseChange  OF
@@ -109,6 +110,7 @@ distep_checkDoseChange:= 500;
 rOldTotalDose:= rTotalDose;
 distep_checkDoseChange:= 0;
 
-END_CASE
 
+
+END_CASE
 

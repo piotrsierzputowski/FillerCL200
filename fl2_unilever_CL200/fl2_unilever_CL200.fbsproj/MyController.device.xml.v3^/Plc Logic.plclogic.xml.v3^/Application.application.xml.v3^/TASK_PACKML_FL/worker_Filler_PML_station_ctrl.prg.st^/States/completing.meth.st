@@ -53,11 +53,13 @@ CASE stationPML.distep_Completing OF
 		g_b_StartTankWithMFill:= FALSE;
 		stationPML.timeout(IN:=FALSE, PT:=T#0S);
 		IF (NOT stationPML.timeout.Q) THEN
-		stationPML.distep_Completing := 510;
+			stationPML.distep_Completing := 510;
 		END_IF
 		IF stateChangeAborted THEN
 			stationPML.distep_Completing := 5000;
+
 		END_IF
+		
 		
 	510:
 		stationPML.timeout(IN:=TRUE, PT:=T#45S);

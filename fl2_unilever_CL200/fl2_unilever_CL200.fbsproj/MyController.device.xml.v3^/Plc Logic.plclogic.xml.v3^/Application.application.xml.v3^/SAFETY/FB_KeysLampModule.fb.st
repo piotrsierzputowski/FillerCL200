@@ -12,7 +12,7 @@ __METADATA__
   }
 }
 __DECLARATION__
-FUNCTION_BLOCK FB_KeysLampModule
+ FUNCTION_BLOCK FB_KeysLampModule
 VAR_INPUT
 	es_Active		: BOOL;
 	stoping			: BOOL;

@@ -16,7 +16,7 @@ STRUCT
 	safetySim			: BOOL;	
 	festoEn				: BOOL;
 	burkertEn			: BOOL;
-	
+
 	iNozzleNumbers		: INT;
 	axisN1En			: BOOL;
 	axisP1En			: BOOL;

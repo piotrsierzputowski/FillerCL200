@@ -45,7 +45,7 @@ VAR_GLOBAL
 	xStopTank					: BOOL;
 	xPressureContinuousRelease 	: BOOL;
 	xNoSignalFromPressureSensor	: BOOL;
-	
+
 	xMan_AirpressureFeedingBuffertank : BOOL;
 
 (* ###################################################################### *)
@@ -58,7 +58,7 @@ VAR_GLOBAL
 	xPositionerValvesOpenAll							: BOOL;
 	xPositionerValvesCloseAll							: BOOL;
 	xPositionerValvesSetoPositionAll					: BOOL;
-
+(* ###################################################################### *)
 (* ###################################################################### *)
 (* ###################################################################### *)
 (* ###################################################################### *)

@@ -256,7 +256,7 @@ IF volumeMeasureBuffertank > param.setTankLvlMax THEN
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
 	vD_tankInletDrain.fastStop();
 END_IF
-(* ################################################# *)
+
 E_TankCleaningStep.SPRAY_I:
 TON_Sprayball(IN:= TRUE, PT:= timSprayballDuration);
 
@@ -369,7 +369,7 @@ E_TankCleaningStep.PASS_500:
 E_TankCleaningStep.CLOSE_SPRAY_VALVES_2:
 vK_cleaningValve.fastStop ();
 vT_CIPValve.fastStop();
-distep_FB_TankCleaning:= E_TankCleaningStep.SET_PRESSURE;
+distep_FB_TankCleaning:= E_TankCleaningStep.SET_PRESSURE;//attempt to blow out condensate 530;//505; skip emptying tank because next step is nozzle cleaning
 
 (* ################################################# *)
 E_TankCleaningStep.SET_PRESSURE:

@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM worker_stacklight
+(*
+	Purpose     : Empty placeholder; no logic (stacklight handled in worker_machine).
+	Called from : worker_machine
+*)
 VAR
 	starved : BOOL;
 	blocked : BOOL;

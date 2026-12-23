@@ -26,7 +26,7 @@ VAR
 	
 	TON_LevelSensorSignalMiss		:TON;	
 	TON_PressureSensorSignalMiss	:TON;
-	   
+	
     // Monitoring variables
                      
     LastLevel : REAL;                    // Previous level
@@ -70,7 +70,7 @@ END_IF
 
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
-(* ######################################################################################################### *)
+
 machine.io.in.xLevelSensorPowerON_1	:= ibModule_9_IBStatusIW1>0 ;
 TON_LevelSensorSignalMiss(IN:=(machine.io.in.xLevelSensorPowerON_1),PT:= T#10S, Q=> , ET=> );
 IF TON_LevelSensorSignalMiss.Q OR LevelSensorError THEN

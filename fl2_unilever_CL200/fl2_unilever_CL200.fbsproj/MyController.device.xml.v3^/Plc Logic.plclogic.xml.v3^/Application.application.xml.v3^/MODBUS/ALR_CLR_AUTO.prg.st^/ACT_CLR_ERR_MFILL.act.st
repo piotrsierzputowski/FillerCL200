@@ -46,7 +46,7 @@ xMBErr_MainAirValveFault			:= FALSE;
 xMBErr_TankFL1AirValveFault			:= FALSE;
 xMBErr_TankFL2AirValveFault			:= FALSE;
 
-(* ######################################################################################### *)
+
 
 (* ######################################################################################### *)
 xMBErr_BreakValveAirPressureFL1	:= FALSE;
@@ -56,7 +56,7 @@ xMBErr_NoLiquid_AutoClean	:= FALSE;
 xMBErr_pseFillerCentr_L			:= FALSE;
 xMBErr_pseFillerCentr_M				:= FALSE;
 xMBErr_pseFillerCentr_R				:= FALSE;
-xMBErr_FestoCPXCommError 		:= FALSE;
+xMBErr_FestoCPXCommError		:= FALSE;
 xMBErr_RotatorAxisError			:= FALSE;
 xMBErr_RotatorTimeoutError		:= FALSE;
 xMBErr_RotatorTorqueError		:= FALSE;
@@ -173,7 +173,7 @@ xMBErr_BurkerInitFault			:= FALSE;
 xMBErr_WorkModeSetFault			:= FALSE;
 xMBErr_PSERotatorCamera			:= FALSE;
 
-
+(* ######################################################################################### *)
 xMBErr_CenterDeviceOpenSensor	:= FALSE;
 xMBErr_CenterDeviceCloseSensor	:= FALSE;
 xMBErr_LeakDetection			:= FALSE;
@@ -187,4 +187,3 @@ xMBErr_FestoCPX_Burkert2		:= FALSE;
 xMBErr_Tank_HHLevelSesnor		:= FALSE;
 
 (* ######################################################################################### *)
-

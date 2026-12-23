@@ -50,9 +50,10 @@ IF 	CHECK_POSITION(machine.movePos_Nozzle.state.actPos, machine.nozzlePosCleanin
 ELSE
 	machine.state.nozzleOnCleaningPos:= FALSE;
 END_IF
-(* ############################################################################################################## *)
-(* ############################################################################################################## *)
 
+
+(* ############################################################################################################## *)
+(* ############################################################################################################## *)
 machine.nozzlePosCleaning.param.delayCentrDown		:= 0.0;
 machine.nozzlePosCleaning.param.delayNozzlesDown	:= 0.0;
 machine.nozzlePosCleaning.param.NozzlesDownSpeed	:= 500.0;

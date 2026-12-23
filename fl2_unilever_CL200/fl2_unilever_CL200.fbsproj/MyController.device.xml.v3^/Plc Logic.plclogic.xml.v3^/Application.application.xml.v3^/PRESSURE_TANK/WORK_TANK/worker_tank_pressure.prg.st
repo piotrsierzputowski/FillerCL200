@@ -26,8 +26,8 @@ machine.tankPressure.param.rMaxPressure:= 5;
 
 
 IF (NOT xMB_AutoCleaning) AND (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_PressureTankAutoClean) AND (NOT xMB_NozzlesAutoClean) AND 
-	(NOT xMB_BlowingAutoClean)  AND NOT(machine.tankEmptying.state.running) AND NOT(machine.connectionCleaning.state.running) AND NOT(machine.tankCleaning.state.running) AND
-	NOT(machine.nozzlesCleaning.state.running) AND NOT(machine.nozzlesBlowing.state.running)
+	(NOT xMB_BlowingAutoClean) AND NOT(machine.tankEmptying.state.running) AND NOT(machine.connectionCleaning.state.running) AND NOT(machine.tankCleaning.state.running) AND
+	NOT(machine.nozzlesCleaning.state.running) AND NOT(machine.nozzlesBlowing.state.running) 
 THEN
 	machine.tankPressure.param.rSetPressure:= WORD_TO_REAL (wMB_SetPointPressureMeasureBuffertank)/100;	
 ELSE
@@ -57,14 +57,10 @@ machine.tankPressure.drive(
 	param:= machine.tankPressure.param, 
 	state=> machine.tankPressure.state);
 
-machine.io.out.AirpressureFeedingBuffertank:= machine.tankPressure.state.xPressureIncreaseValve OR (machine.state.manualMode AND xMan_AirpressureFeedingBuffertank AND machine.tankPressure.state.safety);
-iAdjValvePressureControl:= machine.tankPressure.state.iAdjValvePressureRelease;
+machine.io.out.AirpressureFeedingBuffertank	:= machine.tankPressure.state.xPressureIncreaseValve OR (machine.state.manualMode AND xMan_AirpressureFeedingBuffertank AND machine.tankPressure.state.safety);
+iAdjValvePressureControl			:= machine.tankPressure.state.iAdjValvePressureRelease;
 
 (* ###################################################################################################################### *)
-
-
-
-
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 
