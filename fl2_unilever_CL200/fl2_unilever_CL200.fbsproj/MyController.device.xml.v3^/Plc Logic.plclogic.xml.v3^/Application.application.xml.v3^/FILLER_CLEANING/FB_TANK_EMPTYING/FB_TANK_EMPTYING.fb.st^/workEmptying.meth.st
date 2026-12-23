@@ -45,7 +45,7 @@ END_IF
 
 (* ################################################# *)
 E_TankEmptyingStep.WAIT_PRESSURE_LOW:
-IF tankPressure.state.rPressureValue < 10 THEN
+IF tankPressure.state.rPressureValue < TANK_PRESSURE_RELEASED THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.SET_PRESSURE;
 ELSIF NOT(xTankStartEmptying) THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;	
@@ -298,7 +298,7 @@ distep_FB_TankEmptying:= E_TankEmptyingStep.WAIT_PRESSURE_RELEASED;
 
 (* ################################################# *)
 E_TankEmptyingStep.WAIT_PRESSURE_RELEASED:
-IF tankPressure.state.rPressureValue < 10 THEN
+IF tankPressure.state.rPressureValue < TANK_PRESSURE_RELEASED THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.MANIFOLD_TIMER_RESET;
 ELSIF NOT(xTankStartEmptying) THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;	

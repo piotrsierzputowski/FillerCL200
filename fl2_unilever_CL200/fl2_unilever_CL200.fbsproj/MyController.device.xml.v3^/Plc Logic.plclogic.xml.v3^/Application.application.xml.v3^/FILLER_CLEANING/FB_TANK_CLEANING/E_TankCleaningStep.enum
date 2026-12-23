@@ -17,7 +17,7 @@ TYPE E_TankCleaningStep :
 	IDLE                 := 0,     // wait for start
 	WAIT_CIP_READY       := 5,     // set drain / blow request, wait for CIP route and ready
 	PASS_10              := 10,    // pass-through
-	WAIT_PRESSURE_LOW    := 20,    // wait for tank pressure < 10
+	WAIT_PRESSURE_LOW    := 20,    // wait for tank pressure < TANK_PRESSURE_RELEASED
 	RESET_TIMERS         := 30,    // reset timers
 	CIP_SUPPLY_ON        := 110,   // CIP supply and return pump on
 	SPRAY_START          := 200,   // sprayball cycle: open F, K, T (no transition leads here)

@@ -379,7 +379,7 @@ vO_ManifoldValve.fastStart();	// manifold ends open: pressure drops faster
 vP_ManifoldValve.fastStart();
 vR_ManifoldValve.fastStart();
 vS_ManifoldValve.fastStart();
-IF tankPressure.state.rPressureValue < PRESSURE_RELEASED THEN
+IF tankPressure.state.rPressureValue < TANK_PRESSURE_RELEASED THEN
 	TON_EmptyingTank(IN:=FALSE);
 	vO_ManifoldValve.fastStop();
 	vP_ManifoldValve.fastStop();
