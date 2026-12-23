@@ -2,6 +2,8 @@
 
 Stan na 2026-12-16 (commit c67c514). **Wzorzec: FL1.** Porównanie: deklaracja + implementacja, bez GUID i pustych linii.
 
+> Tabela szczegółów opisuje kod z 2026-12-16. Późniejsze zadania (FIL-54 do FIL-71) zamknęły część pozycji. Przed wdrożeniem każdą pozycję sprawdzić w aktualnym kodzie i w historii commitów.
+
 | | Liczba |
 |---|---|
 | Wspólne pliki z różnicami | 96 (ok. 2550 linii) |
@@ -21,7 +23,7 @@ Rozszerzona lista różnic zamierzonych (dopisać do FIL-30a): FL1 jest masterem
 Sprawdzone przeze mnie w kodzie (poprawiają raporty cząstkowe):
 - `safetyStatus.estopComplete` w FL2 jest zasilane: cała struktura `machine.safetyStatus:= ETH_PDPToFl2_safetyStatus`. Przejście FL2 na enable napędów jak w FL1 (G1 #27) jest więc możliwe.
 - FL2: `containerOK:= TRUE` na sztywno w `worker_filler`, `worker_container` nie jest wywoływany (potwierdzone). **Usunięte 2026-12-23 z obu projektów.**
-- FL2 nie przypisuje nigdzie `ETH_FL2ToFL1_ClnVentActive` – blokada mycia/odpowietrzania w kierunku FL2→FL1 nie działa (potwierdzone; FL1 ma przypisanie w `WORK_ETH_CHG`).
+- FL2 nie przypisuje nigdzie `ETH_FL2ToFL1_ClnVentActive` – blokada mycia/odpowietrzania w kierunku FL2→FL1 nie działa (potwierdzone; FL1 ma przypisanie w `WORK_ETH_CHG`). **Nieaktualne: blokada usunięta w FIL-56 (22a49ee), dreny są osobne.**
 - FL1: `iwEthernetIP_IW9` czytane jednocześnie jako sygnały Rotator2 i jako `ProductOk[1..8]` (potwierdzone).
 - `worker_ethip_params` (strojenie Burkertów, IP na sztywno .81 i .83) istnieje i jest wywoływany tylko w FL2.
 
@@ -33,9 +35,9 @@ Sprawdzone przeze mnie w kodzie (poprawiają raporty cząstkowe):
 | D4 | MAN_INIT FL2: `CLOSE_NOZZLES` na końcu init, brak `TRAY_WAIT` i `CLEANING_OFF`, timeout N1 60 vs 120 s | dozowanie | wziąć FL1, ale sprawdzić, czy zamykanie dysz to poprawka |
 | D5 | Dozowanie FL2: kontrola dawki min/max, `centerOnlyCheck`, pojemnik | dozowanie | **zrobione 2026-12-23**: `checkMinMax` TRUE i limity /10 jak w FL1, `centerOnlyCheck` FALSE jak w FL1, obsługa pojemnika usunięta z FL1 i FL2 |
 | D6 | Centrownik FL2: sprawdzanie zamknięcia wyłączone | ruch | wziąć FL1 (czujniki z FL1 przez ETH) |
-| D7 | `ETH_FL2ToFL1_ClnVentActive` nie wysyłany przez FL2 | blokada | dodać do FL2 (jak FL1) |
-| D8 | Zawór K mycia: w FL1 wyjście `qwModule_12_QW0.5:= FALSE`, w FL2 sterowany | mycie | do schematu (Y1710 na FL1) |
-| D9 | Zawór X kolektora płukania: krańcówki i alarmy tylko w FL2 | mycie | do schematu; ew. dopisać jako zasób wspólny |
+| D7 | Blokada mycia i odpowietrzania między fillerami (`ClnVentActive`) | – | **nieaktualne**: usunięta z obu projektów w FIL-56 (22a49ee), fillery mają osobne dreny i są rozdzielone hydraulicznie. Nie przywracać |
+| D8 | Zawór K mycia | mycie | **zrobione w FIL-58** (0df312e): FL1 i FL2 sterują K przez `qwModule_12_QW0.5` |
+| D9 | Zawór X kolektora płukania | mycie | **nieaktualne**: zawór usunięty w FIL-56 (22a49ee) |
 | D10 | Mapowanie Festo dysz/zaworów przesunięte | I/O | nie ujednolicać; zostawić, potwierdzić ze schematem |
 | D11 | `nozzlesPos_Clean` 2850 vs 2700 | ruch | potwierdzić na maszynie, czy to różnica mechaniczna |
 | D12 | `worker_ethip_params` tylko w FL2 (może pisać do zaworów FL1) | dozowanie | przenieść do obu z IP własnego CPX albo usunąć |
@@ -231,7 +233,7 @@ FL1 = wzorzec. Ścieżki względem `Application`.
 | 13 | worker_Filler_mapping | Mapowanie FL1/FL2: `ClnVentActive`, `ETH_PDPToFl1/2.*`, `fl1/fl2_production`, `mainAirValve_tank1/2`, czujnik ciśnienia lokalny vs z NVL FL1 | zamierzona | zostawić (to jest punkt odcięcia różnic stacji) | brak |
 | 14 | WORK_ETH_CHG | FL1 wysyła do FL2 `ETH_FL1ToFL2_*` (Push, Tray, Centr sensory, PSE, NozzleH, Cnt, ClnVentActive); FL2 wysyła `ETH_FL2ToFL1_*` (Push, NozzleH, Cnt, State, UserCounter, wFillerPerformance) i czyta Tray/Centr z FL1 (`TrayInSens` zależny od `fl2_production`) | zamierzona | zostawić, oznaczyć `// FL1 master` / `// FL2 slave` | brak |
 | 15 | WORK_ETH_CHG | FL2 `ETH_FL2ToFL1_StartDosingPump := FALSE` (stała, FL1 deklaruje w NVL) | martwe | usunąć lub zostawić z komentarzem (sprawdzić użycie w FL1) | brak |
-| 16 | WORK_ETH_CHG | FL2 nie ustawia `ETH_FL2ToFL1_ClnVentActive` w tym POU (FL1 ustawia swoje `ETH_FL1ToFL2_ClnVentActive` tutaj) | rozjazd | sprawdzić, czy FL2 ustawia go gdzie indziej; jeśli nie – dodać analogicznie do FL1 | UWAGA: FL1 może nie widzieć mycia/odpowietrzania FL2 (blokada wspólnego zbiornika) |
+| 16 | WORK_ETH_CHG | `ClnVentActive` między fillerami | – | nieaktualne: usunięte w FIL-56 | brak |
 | 17 | WORK_ETH_CHG | `ETH_FillerToPDP` (FL1) vs `ETH_FLToPDP` (FL2) | kosmetyka (nazwa) | ujednolicić nazwę na FL1, sprawdzić mapowanie I/O/NVL do PDP | brak (jeśli zmienna nie jest zmapowana po nazwie po stronie PDP) |
 | 18 | WORK_ETH_CHG | Wcięcia, liczba linii `(* ### *)`, `;;` w FL2 | kosmetyka | wziąć FL1 | brak |
 | 19 | worker_OpcUA | FL1 wypełnia `opcUA_machine.*ChangeOver`, `completingState`, `completeState`; FL2 nie | rozjazd (zależny od #7) | wziąć FL1 razem z #7 | FL2 OPC UA pokaże stan przezbrojenia |
@@ -314,7 +316,7 @@ FL1 = wzorzec. Ścieżki względem `Application`.
 - **#3 `nozzlesPos_Clean` 2850/2700** – to może być realna różnica mechaniczna (pozycja mycia dysz), a nie dryf; trzeba potwierdzić na maszynie, zanim FL2 dostanie 2850.
 - **#6/#10 układ słów EtherNet/IP z MC** – różny przez brak rotatora w FL2; ujednolicenie wymaga zmiany konfiguracji MC, inaczej zostawić.
 - **#7/#19 bity przezbrojenia IW16 w FL2** – nie wiadomo, czy MC wysyła je do FL2.
-- **#16 `ETH_FL2ToFL1_ClnVentActive`** – nie znaleziono przypisania w FL2 (tylko deklaracja i odczyty); jeśli FL2 tego nie wysyła, blokada wzajemna mycia nie działa w kierunku FL2→FL1.
+- **#16 `ETH_FL2ToFL1_ClnVentActive`** – nie znaleziono przypisania w FL2 (tylko deklaracja i odczyty); jeśli FL2 tego nie wysyła, blokada wzajemna mycia nie działa w kierunku FL2→FL1. **Nieaktualne: blokada usunięta w FIL-56 (22a49ee), dreny są osobne.**
 - **#28 pętla wysyłania szczegółów alarmów** – wersja FL2 jest ogólniejsza; w FL1 pomija R1..ATV_R3R4, nie wiadomo, czy celowo.
 - **#29 drugie połączenie do HMI PDP** – czy FL2 też powinien wysyłać szczegóły alarmów do panelu PDP.
 - **#34 `firstCycle` po włączeniu trybu transparentnego (FL2)** – nowsza logika FL2, związana z ostatnimi zmianami pierwszego cyklu; potwierdzić, czy przenieść do FL1.
