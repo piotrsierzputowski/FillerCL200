@@ -31,7 +31,7 @@ CASE stationPML.distep_Clearing OF
 		END_IF
 		
 	10:
-		IF ABS (wMB_ActPosRotatorCam_PSE - wMB_RotatorCamPosition) > 1 THEN
+		IF (NOT rotatorMachine.pseRotatorCamera.state.inWorkPosition) THEN
 			rotatormachine.rotator_packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Abort);	
 		END_IF
 		stationPML.timeout(IN:=FALSE, PT:=T#0S);
