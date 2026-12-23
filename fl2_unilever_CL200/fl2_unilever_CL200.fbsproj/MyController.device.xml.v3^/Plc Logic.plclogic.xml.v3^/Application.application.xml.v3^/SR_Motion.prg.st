@@ -26,12 +26,6 @@ VAR
 	TON_NozzleClose				: ARRAY[1..8] OF TON;	
 	ix							: INT;
 	
-	xTest1: BOOL;
-	xTest2: BOOL;
-	xTest5: BOOL;
-	xCTest1: BOOL;
-	xCTest2: BOOL;
-	xCTest5: BOOL;
 	
 	a: SEC_DIAG_DEVS.SEC_DIAG_ITF.ET_Criticality;
 	TON_RstBottleSorter: TON;
@@ -60,21 +54,8 @@ InOut ();
 
 MOTIONS_MAIN ();
 
-FillerToCapper ();
-
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-
-
-IF xTest1 THEN	fillerMachine.nozzles[1].open:= TRUE;		xTest1:= FALSE;	END_IF
-IF xTest2 THEN	fillerMachine.nozzles[2].open:= TRUE;		xTest2:= FALSE;	END_IF
-IF xTest5 THEN	fillerMachine.nozzles[5].open:= TRUE;		xTest5:= FALSE;	END_IF
-
-IF xCTest1 THEN	fillerMachine.nozzles[1].close:= TRUE;	xCTest1:= FALSE;	END_IF
-IF xCTest2 THEN	fillerMachine.nozzles[2].close:= TRUE;	xCTest2:= FALSE;	END_IF
-IF xCTest5 THEN	fillerMachine.nozzles[5].close:= TRUE;	xCTest5:= FALSE;	END_IF
-
-
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
