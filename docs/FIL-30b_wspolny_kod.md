@@ -22,4 +22,8 @@ Skrypt sam rozpoznaje, który projekt był zmieniony od ostatniego commitu. Jeś
 
 `tools/fl_sync_wyjatki.txt` zawiera pliki, które mogą się różnić, oraz pliki istniejące tylko w jednym projekcie. W etapach 3 i 4 lista ma się skracać.
 
+Jeśli plik z listy zmieniono tylko w jednym projekcie, `przenies` wypisze go jako WYJATEK. Trzeba wtedy samemu sprawdzić, czy drugi projekt potrzebuje tej samej zmiany.
+
+Gałąź twin-simulation ma dodatkową listę `tools/fl_sync_wyjatki_twin.txt` dla kodu symulacji w FL1.
+
 Skrypt nie obejmuje konfiguracji urządzeń, zadań, list zmiennych sieciowych (NVL), trace'ów ani wizualizacji.
