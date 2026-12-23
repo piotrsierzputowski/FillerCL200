@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_Filler_PML_station_ctrl
 (*
-	Purpose     : Handles station-level PackML state transitions (clearing, resetting, starting, stopping, aborting, completing) and done flags.
+	Purpose     : Executes filler station PackML state transitions (clearing, resetting, starting, stopping, aborting, completing) and reports done/error.
 	Called from : worker_Filler_PackML_U2
 *)
 VAR
@@ -22,11 +22,11 @@ VAR
 	distep_StationCtrl : DINT:=0;
 	stateChangeAborted : BOOL;
 	stepTimeout : TON;
-	iCntAbort1: INT;
-	iCntAbort2: INT;
-	iCntAbort3: INT;
-	iCntAbort4: INT;
-	inx: INT;
+	
+	stepDelay	: TON;
+	wClearingExitCode: WORD;
+	
+	inx				: INT;
 END_VAR
 __IMPLEMENTATION__
 (*Station PackML control*)
@@ -70,7 +70,7 @@ CASE distep_StationCtrl OF
 		ELSIF machine.packML_u2.state.workState.completing AND NOT machine.packML_u2.state.xCompletingDone THEN
 			stateChangeAborted := FALSE;
 			distep_StationCtrl := 1000;
-		ELSIF NOT machine.packML_u2.state.stationAborted  THEN
+		ELSIF NOT machine.packML_u2.state.stationAborted AND machine.packML_u2.state.workMode.auto THEN
 			stateChangeAborted := FALSE;
 			distep_StationCtrl := 0;
 		END_IF
@@ -78,24 +78,41 @@ CASE distep_StationCtrl OF
 	100:
 		stationPML.clearingRequest := TRUE;
 		clearPMLStatus ();
-		distep_StationCtrl := 110;
+		stepDelay(IN:=FALSE, PT:=T#0S);
+		IF (NOT stepDelay.Q) THEN
+			distep_StationCtrl := 105;
+		END_IF
+	
+	105:
+		stepDelay(IN:=TRUE, PT:=T#10S);
+		IF stepDelay.Q THEN
+			distep_StationCtrl := 110;	
+		ELSIF machine.packML_u2.state.workState.clearing THEN
+			distep_StationCtrl := 110;
+		ELSIF stationPML.clearingDone THEN
+			distep_StationCtrl := 110;	
+		END_IF
+		
 			
 	110:
 		IF stationPML.clearingDone THEN
 			stationPML.clearingRequest := FALSE;
 			machine.packML_u2.drive.setClearingDone();
+			wClearingExitCode:= 10;
 			distep_StationCtrl := 0;
 		END_IF
 		IF stationPML.clearingError THEN
 			stationPML.clearingRequest := FALSE;
 			machine.packML_u2.drive.resetClearingDone();
 			machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Abort);
+			wClearingExitCode:= 20;
 			distep_StationCtrl := 0;
 		END_IF
-		IF NOT machine.packML_u2.state.workState.clearing THEN
+		IF NOT machine.packML_u2.state.workState.clearing AND (NOT machine.packML_u2.state.workState.stopped) THEN
 			machine.packML_u2.drive.resetClearingDone();
 			stationPML.clearingRequest := FALSE;
 			stateChangeAborted := TRUE;
+			wClearingExitCode:= 30;
 			distep_StationCtrl := 0;
 		END_IF
 		
@@ -229,4 +246,7 @@ CASE distep_StationCtrl OF
 			distep_StationCtrl := 0;
 		END_IF			
 			
+	1100:
+		
+
 END_CASE
