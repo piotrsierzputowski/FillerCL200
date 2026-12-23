@@ -1,0 +1,167 @@
+# Testy na maszynie po zmianach w PLC
+
+Lista testów FL1 i FL2 po zmianach od 14.12.2026. Kod się kompiluje, ale **żadnej z tych zmian nie sprawdzono jeszcze na maszynie**.
+
+Stan listy: 23.12.2026, `main` `bf5a3b4`. Każda kolejna zmiana w PLC, która wymaga testu, trafia tutaj.
+
+**Jak używać**
+- Rób testy w kolejności rozdziałów: najpierw bezpieczeństwo i wejścia, potem ruch bez produktu, woda i na końcu produkcja.
+- W kolumnie „Wynik” wpisz datę oraz `OK` albo `NOK` z krótkim opisem.
+- Numery testów są stałe. Nowy test dostaje kolejny numer w swoim rozdziale.
+- Jeśli późniejsza zmiana dotyczy już zaliczonego testu, wynik jest kasowany z dopiskiem „powtórzyć” i numerem zadania.
+- „FL1+FL2” oznacza osobny test na każdym fillerze.
+
+## 0. Przed uruchomieniem
+
+| Nr | Filler | Co zrobić | Dlaczego | Zadanie | Wynik |
+|---|---|---|---|---|---|
+| 0.1 | FL1+FL2 | Wgrać oba programy razem, z gałęzi `main` | Zmieniły się listy zmiennych między fillerami. Gałąź `twin-simulation` jest tylko do symulacji | FIL-30a, FIL-56 | |
+| 0.2 | FL1+FL2 | Ustalić źródło sygnałów CIP. Teraz `machine.lineConfig.MES = SIMULATION`: PLC sam udaje stację CIP (`worker_MES_Sim`), a innego trybu nie ma | Bez zmiany mycie ruszy według symulowanych etapów, a nie prawdziwej stacji. **Nie uruchamiać mycia z prawdziwą stacją CIP przed wyjaśnieniem** | FIL-55 | |
+| 0.3 | FL1+FL2 | Zdecydować, czy `machine.config.factorySim` ma zostać TRUE | Przy równych pozycjach napełniania i oczekiwania osi P otwiera w produkcji zawór J (dozowanie w kolektor) | – | |
+| 0.4 | FL1+FL2 | Zdecydować o `machine.config.enableValveT` (teraz FALSE) | Krańcówki zaworu T nie są sprawdzane, więc nie będzie alarmu tego zaworu | – | |
+| 0.5 | FL1 | Potwierdzić czas odświeżania (RPI) osi PSE `FillerCentr_L/M/R` i `RotatorAdj`: 100 ms, wcześniej 10 ms | Wolniejsza komunikacja opóźnia sterowanie tymi osiami | FIL-69 | |
+| 0.6 | FL2 | Sprawdzić, czy wyspa TM5 jest jeszcze na pierścieniu Sercos | Usunięto ją z konfiguracji FL2. Jeśli tam jest, Sercos może nie dojść do pracy. Moduły bezpieczeństwa TM5 sprawdzić osobno | FIL-41 | |
+| 0.7 | FL1+FL2 | Sprawdzić maksymalne poziomy zbiornika na HMI: %MW3153 (produkcja) i %MW3148 (mycie) | Muszą być wyraźnie poniżej 99 %, bo od 99 % jest alarm przepełnienia | FIL-19 | |
+| 0.8 | FL1+FL2 | Sprawdzić w recepturach, czy dawka leży między min i max. Do poprawy znalezione: „6.3.5 OZ”, „5. JAR DV 15z” i kopia, „lux 500ml”, „tulip atomizer”, „SUNSILK”, „SAIDECAR” | Dawka poza zakresem odrzuca wszystkie butelki, teraz także w FL2 | FIL-30a | |
+| 0.9 | FL1 | Zmienić w `mechsettings.xml` dwa przyciski Bürkertów FL1 według [HMI_zmiany.md](HMI_zmiany.md) | Do tego czasu przyciski konfiguracji i strojenia FL1 nic nie robią | FIL-30a | |
+| 0.10 | FL1+FL2 | Wgrać na panel aktualną konfigurację HMI i otworzyć wszystkie ekrany | Nowe ostrzeżenia, przepływomierze, usunięte zawory i parametry. Pełna lista w [HMI_zmiany.md](HMI_zmiany.md) | FIL-20, 52, 63, 68, 69 | |
+| 0.11 | FL2 | Włączyć na HMI kontrolę zamknięcia centrownika (%MW170, bit 14) | Potrzebna do testów 3.10–3.14 | FIL-30a | |
+
+## 1. Bezpieczeństwo, sieć i wejścia
+
+| Nr | Filler | Co zrobić | Oczekiwany wynik | Zadanie | Wynik |
+|---|---|---|---|---|---|
+| 1.1 | FL1+FL2 | Uruchomić sterownik i sprawdzić Sercos | Faza CP4, bez błędów topologii (w FL2 tylko N1 i P1) | FIL-41 | |
+| 1.2 | FL1+FL2 | Monitor tasków w Machine Expert: Fastest, Faster, SR | Fastest średnio wyraźnie poniżej 2 ms, brak przekroczeń watchdog | FIL-03, FIL-04 | |
+| 1.3 | FL1+FL2 | Porównać stany wejść z ekranem diagnostyki, wysterować ręcznie po jednym wyjściu z każdego modułu (TM3, Festo, E3D) | Reaguje właściwy element, także przesunięte adresy Festo dysz i zaworów według schematu | FIL-24, FIL-30a | |
+| 1.4 | FL1+FL2 | Sprawdzić czujnik HH zbiornika z PDP (403029.0) przy niepełnym zbiorniku | Wartość 1. **Sprawdzić przed resztą:** przy 0 alarm zatrzyma filler 2 min po starcie PLC | FIL-19 | |
+| 1.5 | FL1+FL2 | E-stop na postoju w stanie Stopped, przy gotowym zbiorniku | Stan Aborted, napędy bez zezwolenia | FIL-30a | |
+| 1.6 | FL1+FL2 | E-stop w pracy (najpierw bez produktu) | Stan Aborted, napędy bez zezwolenia | FIL-30a, FIL-29 | |
+| 1.7 | FL2 | Otworzyć osłonę w pracy | Maszyna się zatrzymuje | FIL-30a | |
+| 1.8 | FL1+FL2 | Po E-stopie przywrócić zasilanie, odczekać 2 s, Reset i start | Przejście przez Clearing do Stopped, potem normalny start bez nowych alarmów | FIL-30a, FIL-30b | |
+| 1.9 | FL2 | Odłączyć na ponad 5 s komunikację kolejno z MC, PDP i FL1, potem ją przywrócić | Alarm pojawia się i zostaje po powrocie komunikacji. Po skasowaniu znika i nie wraca | FIL-30a | |
+| 1.10 | FL1+FL2 | Zdjąć powietrze i safety przy otwartych zaworach zbiornika, potem przywrócić | Brak alarmów pozycji zaworów | FIL-62 | |
+| 1.11 | FL1+FL2 | Zablokować mechanicznie jeden zawór zbiornika i wydać polecenie ruchu | Alarm po czasie, przy właściwym zaworze | FIL-58, FIL-62 | |
+| 1.12 | FL1+FL2 | Wysterować ręcznie z HMI wszystkie zawory zbiornika | Rusza właściwy zawór, wskazanie zgodne. K w FL1 działa z nowego wyjścia, J z przycisku dawnego J1 | FIL-58, 59, 63 | |
+
+## 2. Inicjalizacja, reset i napędy
+
+| Nr | Filler | Co zrobić | Oczekiwany wynik | Zadanie | Wynik |
+|---|---|---|---|---|---|
+| 2.1 | FL1+FL2 | Zwykły Reset z pełną inicjalizacją | Reset kończy się dopiero po inicjalizacji i ustawieniu zaworów Bürkert | FIL-72, 18b, 44 | |
+| 2.2 | FL1+FL2 | Reset w trakcie trwającej inicjalizacji | Czeka na jej koniec, osie nie bazują się drugi raz | FIL-72 | |
+| 2.3 | FL1+FL2 | Reset tak, żeby inicjalizacja skończyła się w czasie czekania na powietrze | Rusza nowa inicjalizacja, a reset czeka na jej koniec | FIL-72 | |
+| 2.4 | FL1+FL2 | Wywołać alarm w trakcie inicjalizacji | Reset kończy się błędem | FIL-72 | |
+| 2.5 | FL1 | Otworzyć ręcznie dyszę w trakcie inicjalizacji | Na końcu inicjalizacji dysza jest zamknięta | FIL-30a | |
+| 2.6 | FL2 | Stop w trakcie mycia i od razu Reset | Osie ruszają dopiero po zakończeniu mycia i powrocie dysz | FIL-30a | |
+| 2.7 | FL2 | Reset w trybie produkcji przy opuszczonym centrowniku. Powtórzyć z centrownikiem już na wysokości pracy | Centrownik jedzie na wysokość pracy. Za drugim razem inicjalizacja przechodzi bez ruchu | FIL-30a | |
+| 2.8 | FL2 | Reset w trybie mycia | Centrownik stoi | FIL-30a | |
+| 2.9 | FL1 | PSE centrownika: bazowanie, pozycja pracy i domowa, stop w trakcie ruchu, zmiana formatu z HMI i z FL2 | Ruchy poprawne, stop bez alarmu | FIL-48, FIL-49 | |
+| 2.10 | FL1 | Ruch grupowy PSE przy L/M/R rozjechanych o ponad 1 mm | Błąd różnicy pozycji | FIL-49 | |
+| 2.11 | FL1 | Odłączyć zasilanie silnika jednego PSE, potem komunikację z jednym PSE | Alarm właściwego napędu, napęd nie wznawia ruchu sam | FIL-48, FIL-49 | |
+| 2.12 | FL1 | Tryb ustawiania zera PSE: zjazd poniżej zera, „Ustaw 0”, wyjście z trybu (potrzebne przyciski na HMI) | Pozycja 0, limity 0–250 mm wracają. Napęd przyjmuje zmianę limitu (Par. 38) i daje się odjechać w górę | FIL-54 | |
+| 2.13 | FL1 | Po ustawieniu zera sprawdzić wysokości centrownika z receptur | Zgodne z butelką, inaczej przekalibrować receptury | FIL-54 | |
+| 2.14 | FL1 | Odczytać parametr napędu PSE, najlepiej ujemny | Zgodny z wartością w napędzie | FIL-71 | |
+| 2.15 | FL1+FL2 | Trace osi N1: moment i błąd nadążania | Brak błędów napędu, moment poniżej 80 % maksymalnego | FIL-10 | |
+| 2.16 | FL1+FL2 | Pozycja mycia dysz 2700 (oś P) | Dysze stoją nad właściwym miejscem, bez kolizji. Do weryfikacji po zmontowaniu maszyny | FIL-30a | |
+
+## 3. Cykl bez produktu
+
+Najpierw wolno i bez butelek.
+
+| Nr | Filler | Co zrobić | Oczekiwany wynik | Zadanie | Wynik |
+|---|---|---|---|---|---|
+| 3.1 | FL1+FL2 | Cykl z wyłączonymi skrótami: %MW115, %MW128 i %MW130 = 0 | Pełna sekwencja bez zmian względem dawnego działania | FIL-05, 06, 08, 18a | |
+| 3.2 | FL1+FL2 | Ustawić %MW115 (bezpieczny zjazd przed zamknięciem centrownika), mała prędkość | N1 rusza po wycofaniu rynienki i zatrzymuje się na zadanej pozycji, brak kolizji | FIL-05, FIL-28 | |
+| 3.3 | FL1+FL2 | Ustawić %MW130 (zwolnienie nośnika przy ruchu w górę) tak, żeby dysze były już poza szyjkami | Nośnik odjeżdża dopiero po potwierdzeniu otwarcia centrownika | FIL-08, FIL-28 | |
+| 3.4 | FL1+FL2 | 1000 cykli z MC12 na docelowych ustawieniach | Brak kolizji | FIL-05, FIL-08 | |
+| 3.5 | FL2 | Wyłączyć filler na HMI i nacisnąć Start | FL2 nie rusza, tryb pokazuje Manual | FIL-30b | |
+| 3.6 | FL2 | Włączyć filler z powrotem na produkcję, Reset i Start | Normalny start | FIL-30b | |
+| 3.7 | FL2 | Zatrzymać MC w produkcji, potem uruchomić | Suspended, potem powrót do Execute i dokończenie cyklu | FIL-30a | |
+| 3.8 | FL2 | Uruchomić FL2 przy stojącym MC | Execute, potem Suspended. Start linii nie zgłasza błędu | FIL-30a | |
+| 3.9 | FL2 | Start przy niezaryglowanej osłonie, potem przy blokadzie UNS | Start odrzucony, rygiel sprawdzany jako pierwszy | FIL-30a, FIL-30b | |
+| 3.10 | FL1+FL2 | Cykl z odłączonym czujnikiem zamknięcia centrownika | Alarm po ok. 3 s, dysze nie zjeżdżają do butelek, nośniki stoją | FIL-30a | |
+| 3.11 | FL1+FL2 | Cykl z odłączonym czujnikiem otwarcia centrownika | Alarm po ok. 3 s, nośniki nie są zwalniane | FIL-30a | |
+| 3.12 | FL1+FL2 | Produkcja na jednym fillerze, drugi w myciu, i odwrotnie | Alarm centrownika zgłasza tylko filler, który nim steruje | FIL-30a | |
+| 3.13 | FL1+FL2 | Powtórzyć 3.10 i 3.11 z wyłączoną opcją kontroli zamknięcia | Brak alarmu zamknięcia, kontrola otwarcia działa dalej | FIL-30a | |
+| 3.14 | FL2 | Początek i koniec produkcji z kontrolą zamknięcia | Do fillera nie wjeżdżają celowo puste nośniki, inaczej się na nich zatrzyma | FIL-30a | |
+| 3.15 | FL1 | Włączyć tryb transparentny | Przy pierwszym dozowaniu pojawia się pytanie o pierwszy cykl | FIL-30b | |
+| 3.16 | FL1+FL2 | Reset z MC po Abort. Powtórzyć przy wciśniętym E-stopie | Pierwszy: bez błędu, na końcu potwierdzenie. Drugi: błąd od razu | FIL-30a | |
+| 3.17 | FL1+FL2 | Start, Stop, Reset i Abort z przycisków globalnych na HMI | Ustalić, które działają na FL2. Według kodu FL2 wykonuje z nich tylko Abort | FIL-30a | |
+
+## 4. Alarmy, ostrzeżenia i HMI
+
+| Nr | Filler | Co zrobić | Oczekiwany wynik | Zadanie | Wynik |
+|---|---|---|---|---|---|
+| 4.1 | FL1+FL2 | Wywołać ostrzeżenia z listy FIL-52 w [HMI_zmiany.md](HMI_zmiany.md) | Ostrzeżenie widoczne na HMI, maszyna pracuje dalej, kasowanie działa | FIL-52 | |
+| 4.2 | FL1+FL2 | Wywołać błąd Festo CPX, np. odłączając czujnik lub zawór | Ostrzeżenie pojawia się razem z opisem. Jeśli bez opisu, wydłużyć 500 ms w `MB_SendAlarm` | FIL-30b | |
+| 4.3 | FL1+FL2 | Wywołać błąd napędu osi Y i P | Opis przy alarmie właściwego fillera: FL1 `52A1`/`54A1`, FL2 `56A1`/`58A1` | FIL-30b | |
+| 4.4 | FL1 | Wywołać alarm osi R1–R4 i pompy próżniowej rotatora | Opis na panelu PDP przy właściwym alarmie. PLC wysyła numery 11–14 dla osi oraz 10 i 32 dla pomp | FIL-30b | |
+| 4.5 | FL1 | Wywołać błąd PSE centrownika L, M i R | Opis przy właściwym alarmie (ALARM.43–45) | FIL-30b | |
+| 4.6 | FL1+FL2 | Restart panelu HMI, potem wywołać alarm z opisem | Połączenie wraca, opis dochodzi. Znane ryzyko: tekst wysłany w chwili ponownego łączenia może przepaść | FIL-30b | |
+| 4.7 | FL1+FL2 | Ustawić licznik na 65530 i przejść przez 65535 i 65536 | HMI liczy dalej poprawnie | FIL-71 | |
+| 4.8 | FL2 | Zatrzymać i uruchomić produkcję | Statystyka wydajności zaczyna od zera | FIL-30b | |
+| 4.9 | FL1 | Praca rotatora, pomp próżniowych i PSE kamery rotatora | Bez zmian: ruchy, alarmy i dane pomp na HMI. Kod przeniesiono do `worker_station` i `MB_SendAlarm_PDP` | FIL-30b, 48, 65 | |
+
+## 5. Zbiornik, mycie i odpowietrzanie (na wodzie)
+
+Warunek: wyjaśniony punkt 0.2.
+
+| Nr | Filler | Co zrobić | Oczekiwany wynik | Zadanie | Wynik |
+|---|---|---|---|---|---|
+| 5.1 | FL1+FL2 | Regulacja poziomu w produkcji | Zawór A otwiera się poniżej MIN i zamyka ok. 1 s po MAX | FIL-51 | |
+| 5.2 | FL1+FL2 | Stop, alarm i E-stop w trakcie napełniania | Zawór A się zamyka | FIL-51 | |
+| 5.3 | FL1+FL2 | Tryb zbiornika 2 „Keep level” | Tylko regulacja poziomu, ciśnienie zrzucone na starcie | – | |
+| 5.4 | FL1+FL2 | Zrzut ciśnienia przy pełnym zbiorniku | Odczyt wyraźnie poniżej 0,2 bar. Inaczej mycie i opróżnianie będą czekać bez limitu czasu i bez alarmu | FIL-19 | |
+| 5.5 | FL1+FL2 | Zasymulować przepełnienie (czujnik HH = 0) | Alarm, zawory zamknięte, A zamknięty do skasowania. Alarm wraca, jeśli stan trwa | FIL-19 | |
+| 5.6 | FL2 | Stop w trakcie opróżniania zbiornika | Opróżnianie się kończy | FIL-30a | |
+| 5.7 | FL2 | Start mycia i start odpowietrzania | Sekwencja rusza, HMI nie pokazuje pracy fillera | FIL-30a | |
+| 5.8 | FL1+FL2 | Pełne mycie CIP: przyłącze, zbiornik, dysze, przedmuch, dren | Wszystkie etapy po kolei, sygnały zgodne ze stacją CIP | FIL-50, 55, 63 | |
+| 5.9 | FL1+FL2 | Stop w różnych krokach mycia | Brak rozlania, mycie można wznowić albo bezpiecznie zakończyć | FIL-50b | |
+| 5.10 | FL1+FL2 | Przerwać komunikację ze stacją CIP w trakcie mycia i ją przywrócić | Po 5 s `CIP_CommOk` = FALSE, mycie czeka i potem rusza dalej | FIL-50c | |
+| 5.11 | FL1+FL2 | Czasy mycia: jedna sekcja kolektora (%MW475), opróżnianie jedną dyszą (%MW3144), mycie wlotu A (%MW474) | Czasy zgodne z HMI. Uwaga: opróżnianie trwa teraz 32 × ustawiony czas | FIL-50 | |
+| 5.12 | FL1+FL2 | Przedmuch | Najpierw 30 s dmuchania przez wlot, potem tyle cykli dysz, ile ustawiono | FIL-50 | |
+| 5.13 | FL1+FL2 | Mycie dysz i odpowietrzanie: obserwować grupy wylewek | Grupy i kolejność jak w tabeli FIL-70 w [HMI_zmiany.md](HMI_zmiany.md) | FIL-66, FIL-70 | |
+| 5.14 | FL1+FL2 | Odpowietrzanie: ciśnienie, poziom i czas jednej grupy | Stabilne, czas grupy wyraźnie poniżej 180 s | FIL-66, FIL-70 | |
+| 5.15 | FL1+FL2 | Odpowietrzanie bez przepływu na jednej dyszy | Alarm braku przepływu po ok. 10 s, odpowietrzanie się kończy | FIL-53b | |
+| 5.16 | FL1+FL2 | Mycie lub odpowietrzanie na jednym fillerze i produkcja lub opróżnianie na drugim, w obie strony | Fillery nie blokują się nawzajem, dreny są osobne | FIL-56 | |
+
+## 6. Dozowanie
+
+| Nr | Filler | Co zrobić | Oczekiwany wynik | Zadanie | Wynik |
+|---|---|---|---|---|---|
+| 6.1 | FL1+FL2 | Ustawić i sprawdzić pozycje wszystkich 32 zaworów Bürkert | Każdy zawór potwierdza pozycję | FIL-25, FIL-61 | |
+| 6.2 | FL1+FL2 | Wysłać parametry Bürkertów po zmianie receptury i po restarcie | Odczyt zwrotny zgodny, bez błędów komunikacji | FIL-61 | |
+| 6.3 | FL1+FL2 | Konfiguracja i strojenie Bürkertów z ekranu fillera (FL1 po zmianie z punktu 0.9) | Ruszają się tylko zawory tego fillera, po strojeniu parametry zapisują się ponownie | FIL-30a | |
+| 6.4 | FL1+FL2 | To samo polecenie podczas produkcji tego fillera, potem podczas produkcji drugiego | Pierwsze jest ignorowane. Drugie działa i nie wpływa na produkujący filler | FIL-30a | |
+| 6.5 | FL1+FL2 | Produkcja 30 min: rozrzut dawki i trend korekty, ważenie próbek z 32 dysz | Dawki w tolerancji, rozrzut nie większy niż przed zmianami | FIL-04, FIL-07 | |
+| 6.6 | FL1+FL2 | Ustawić %MW128 (start dozowania podczas zjazdu) i powtórzyć ważenie | Dawka bez zmian, brak rozprysku | FIL-06 | |
+| 6.7 | FL1+FL2 | Trace końca dozowania | N1 rusza w górę zaraz po zamknięciu ostatniego zaworu | FIL-07 | |
+| 6.8 | FL1+FL2 | Zmiana pozycji Bürkerta w trakcie dozowania (%MW422–424), kilka receptur | Zawór otwiera się dodatkowo w zadanym zakresie dawki i wraca. Krótszy czas, dawka w tolerancji | FIL-60 | |
+| 6.9 | FL2 | Zakres min/max: min tuż powyżej dawki, potem powrót | Wszystkie butelki NOK, filler pracuje dalej. Po powrocie OK | FIL-30a | |
+| 6.10 | FL1+FL2 | Normalne dozowanie z kontrolą braku impulsów | Brak fałszywych NOT_OK. Bez impulsu przez 500 ms dysza się zamyka i jest ostrzeżenie | FIL-68 | |
+| 6.11 | FL1+FL2 | Wykrywanie wycieków: szczelne dysze, mały wyciek, duży wyciek | Bez alarmu; ostrzeżenie z numerem dyszy; alarm 146 i zamknięty zawór N. Dobrać progi 50 i 200 impulsów | FIL-68 | |
+| 6.12 | FL1+FL2 | Kapanie z dysz między zwolnieniem nośnika a wyjazdem rynienki | Brak kropel na nośniku i butelkach | FIL-08 | |
+
+## 7. Przepływomierze IO-Link
+
+| Nr | Filler | Co zrobić | Oczekiwany wynik | Zadanie | Wynik |
+|---|---|---|---|---|---|
+| 7.1 | FL1+FL2 | Odczyt 32 dysz na wodzie | Gęstość ok. 998 g/l, sensowna temperatura i przepływ, wartości ujemne wyświetlane poprawnie | FIL-69 | |
+| 7.2 | FL1+FL2 | Próg gęstości > 0, odłączyć jeden przepływomierz, potem kabel Ethernet modułu | Po 10 s ostrzeżenie WARN.8. `xFlowIOL_ModuleOk` = FALSE po odłączeniu modułu | FIL-69 | |
+| 7.3 | FL1+FL2 | Próg poniżej gęstości produktu: dozowanie, mycie, odpowietrzanie | Brak ostrzeżenia WARN.7 | FIL-69 | |
+| 7.4 | FL1+FL2 | Próg powyżej gęstości produktu | Ostrzeżenie WARN.7 z numerem dyszy, maszyna pracuje dalej | FIL-69 | |
+
+## 8. Test końcowy
+
+| Nr | Filler | Co zrobić | Oczekiwany wynik | Zadanie | Wynik |
+|---|---|---|---|---|---|
+| 8.1 | FL1+FL2 | Trace czasów faz cyklu | Tabela czasów i porównanie z budżetem cyklu | FIL-01, FIL-02 | |
+| 8.2 | FL1+FL2 | E-stop, osłony i rygle przy każdym kroku cyklu | Bezpieczne zatrzymanie, lista kontrolna podpisana | FIL-29 | |
+| 8.3 | FL1+FL2 | Praca przez 2 h na docelowej wydajności 200 szt./min | Brak zgubionych sztuk i alarmów krytycznych, dawki w tolerancji | FIL-13 | |
+
+## Historia listy
+
+| Data | Zmiana |
+|---|---|
+| 23.12.2026 | Pierwsza wersja: testy po zadaniach FIL-03 do FIL-72 i FIL-30b do partii 2 grupy C |
