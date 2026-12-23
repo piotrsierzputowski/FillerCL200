@@ -478,6 +478,10 @@ wMB_Burkert30ActPos					AT	%MW1279:WORD;
 wMB_Burkert31ActPos					AT	%MW1280:WORD;
 wMB_Burkert32ActPos					AT	%MW1281:WORD;
 wMB_BurkertAllActPos				AT	%MW1282:WORD;
+
+(* ######################################################################################### *)
+// FIL-54: 41284: bit 0 zero setting mode active, 1/2/3 drive L/M/R homed, 4 zero setting running
+wMB_StateCentrZero					AT	%MW1283:WORD;
 	
 (* ######################################################################################### *)
 wMB_AvgFlowNozzle1				AT	%MW1300:WORD;

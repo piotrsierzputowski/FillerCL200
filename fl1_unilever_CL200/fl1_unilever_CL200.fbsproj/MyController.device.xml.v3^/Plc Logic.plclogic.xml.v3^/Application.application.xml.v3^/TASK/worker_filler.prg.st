@@ -32,7 +32,6 @@ VAR
 	F_TRIG_FILLER					: F_TRIG;
 	xw								: INT;
 	rPerformanceFillerCycleAvr: REAL;
-	R_TRIG_InputPaxSensor: R_TRIG;
 	
 	
 	a1: BOOL;

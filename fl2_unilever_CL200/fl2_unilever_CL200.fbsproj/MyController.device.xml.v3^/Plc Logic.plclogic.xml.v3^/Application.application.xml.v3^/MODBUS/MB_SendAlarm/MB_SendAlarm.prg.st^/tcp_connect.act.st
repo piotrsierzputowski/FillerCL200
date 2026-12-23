@@ -13,7 +13,17 @@ __METADATA__
 __IMPLEMENTATION__
 IF HMI_OK AND HMI_push THEN
 	
-	FOR idx:=0 TO G_AlarmDetailsMax DO
+	FOR idx:=Y_Drive TO CPX_3 DO
+		IF G_Alarm_Array[idx].toSend THEN
+			HMI_dataStr := G_Alarm_Array[idx].details;
+			HMI_dataLen := len(HMI_dataStr);
+			HMI_data := String_TO_ArrayOfByte(HMI_dataStr, TRUE);
+			HMI.Send(ADR(HMI_data), HMI_dataLen);
+			G_Alarm_Array[idx].toSend:=FALSE;
+		END_IF
+	END_FOR	
+
+	FOR idx:=PSE_Centr_L TO PSE_Centr_Verif DO
 		IF G_Alarm_Array[idx].toSend THEN
 			HMI_dataStr := G_Alarm_Array[idx].details;
 			HMI_dataLen := len(HMI_dataStr);

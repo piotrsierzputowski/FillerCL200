@@ -59,7 +59,14 @@ VAR_GLOBAL
 	xMoveWorkPosFillerCentrR	 : BOOL;
 	xHomeSetupFillerCentrR	 	: BOOL;
 	xStopFillerCentrR		 	: BOOL;
-	
+
+	// FIL-54: zero setting of the centring PSE drives
+	xCentrZeroMode				: BOOL;					// zero setting mode active (jog below zero allowed)
+	rCentrZeroMargin			: REAL := 20.0;			// [mm] how far below the current zero the drives may go in this mode
+	iCentrZeroAllStep			: INT;					// 0 = idle, 10 = zero of all three drives running
+	TON_CentrZeroAll			: TON;
+	xCentrZeroCanSet			: BOOL;
+
 	xMoveHomePosRotatorAdj		: BOOL;
 	xMoveWorkPosRotatorAdj		: BOOL;
 	xHomeSetupRotatorAdj	 	: BOOL;
@@ -93,7 +100,7 @@ VAR_GLOBAL
 	
 	xJogCwRotatorAdj			: BOOL;
 	xJogCcwRotatorAdj			: BOOL;
-	
+
 END_VAR
 
 VAR_GLOBAL CONSTANT
@@ -103,6 +110,18 @@ VAR_GLOBAL CONSTANT
 	// group 1: 1,5,9,13,19,23,27,31   group 2: 2,6,10,14,20,24,28,32   group 3: 3,7,11,15,17,21,25,29   group 4: 4,8,12,16,18,22,26,30
 	aiNozzleGroup			: ARRAY [1..MAX_NR_NOZZLES] OF INT:= [	1,2,3,4, 1,2,3,4, 1,2,3,4, 1,2,3,4,		// nozzles 1..16
 																	3,4,1,2, 3,4,1,2, 3,4,1,2, 3,4,1,2];	// nozzles 17..32
+
+	// FIL-19: centring PSE drives L / M / R (worker_pse_motors)
+	CENTR_HOME_POS			: REAL := 79.0;		// [mm] home position of the three drives and of the group
+	CENTR_SAFETY_POS		: REAL := 80.0;		// [mm] below this: machine.state.centerPseSafetyPos (must be > CENTR_HOME_POS)
+	CENTR_HOME_DONE_TOL		: REAL := 10.0;		// [mm] closer to home: homing step done (MAN_INIT, MAN_AX_NOZZLES)
+	CENTR_POS_MAX			: REAL := 250.0;	// [mm] upper position limit
+	CENTR_GROUP_TOL			: REAL := 1.0;		// [mm] in position
+	CENTR_GROUP_MAX_DIFF	: REAL := 1.0;		// [mm] max difference between the drives in a group move
+	CENTR_SPEED				: REAL := 500.0;	// speedManual and speedAuto
+	CENTR_RATIO_ROT			: UINT := 1000;		// ratioRotations
+	CENTR_RATIO_MM			: UINT := 4026;		// ratioMillimeters
+	CENTR_MOVE_TIMEOUT		: TIME := T#120S;	// = move timeout in FB_PSE_x3
 END_VAR
 
 VAR_GLOBAL RETAIN

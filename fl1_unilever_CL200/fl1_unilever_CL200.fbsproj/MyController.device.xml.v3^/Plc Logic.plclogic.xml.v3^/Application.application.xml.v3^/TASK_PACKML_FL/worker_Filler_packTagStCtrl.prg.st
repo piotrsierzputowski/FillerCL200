@@ -32,17 +32,8 @@ VAR
 	R_TRIG_abortGlobal: R_TRIG;
 	R_TRIG_finishProd: R_TRIG;
 	
-	R_TRIG_resetCmd: R_TRIG;
-	R_TRIG_stopCmd: R_TRIG;
-	R_TRIG_startCmd: R_TRIG;
-	R_TRIG_abortCmd: R_TRIG;
-	
 	xAbortTrig		: BOOL;
 	
-	iCheckReset		: INT;
-	
-	F_TRIG_stopTL	: F_TRIG;
-
 	TP_resetCmd	: TP;
 	TP_stopCmd	: TP;
 	TP_startCmd	: TP;

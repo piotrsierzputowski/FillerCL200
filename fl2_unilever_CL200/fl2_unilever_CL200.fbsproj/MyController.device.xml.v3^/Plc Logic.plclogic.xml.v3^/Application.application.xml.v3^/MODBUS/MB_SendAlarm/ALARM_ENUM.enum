@@ -17,6 +17,16 @@ TYPE ALARM_ENUM :
 	P_Drive	:= 1,
 	CPX_1	:= 2,
 	CPX_2	:= 3,
-	CPX_3	:= 4
+	CPX_3	:= 4,
+	R1		:= 5,
+	R2		:= 6,
+	R3		:= 7,
+	R4		:= 8,
+	ATV_R1R2:= 9,
+	ATV_R3R4:=10,
+	PSE_Centr_L:=11,
+	PSE_Centr_M:=12,
+	PSE_Centr_R:=13,
+	PSE_Centr_Verif:=14
 	);
 END_TYPE

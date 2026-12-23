@@ -32,7 +32,6 @@ VAR
 	F_TRIG_FILLER					: F_TRIG;
 	xw								: INT;
 	rPerformanceFillerCycleAvr: REAL;
-	R_TRIG_InputPaxSensor: R_TRIG;
 	
 	
 	a1: BOOL;
@@ -54,9 +53,9 @@ VAR
 	WDW_NS16						: WORD_AS_DWORD;
 	TON_EncdCycle: TON;
 	TON_EndCycle: TON;
-
-	rTotalDoseMin					: REAL;
-	rTotalDoseMax					: REAL;
+	
+	rTotalDoseMin					 : REAL;
+	rTotalDoseMax					 : REAL;
 
 	
 END_VAR
@@ -77,9 +76,7 @@ rPerformanceFillerCycleAvr:= machine.performanceFiller.main.state.avr_OneCycle;
 
 wFillerPerformance:= REAL_TO_WORD (rPerformanceFillerCycle * 1);
 wFillerPerformanceAvr:= REAL_TO_WORD (rPerformanceFillerCycleAvr * 1);
-IF R_TRIG_InputPaxSensor.Q THEN
-	machine.performanceFiller.main.trig (machine.config.iNozzleNumbers);	
-END_IF
+
 
 
 IF machine.packML_u2.state.workState.execute OR machine.packML_u2.state.workState.starting OR 
@@ -89,6 +86,7 @@ rGlobalFillerPerformance:= (rPerformanceFillerCycle * 1);
 ELSE
 	rGlobalFillerPerformance:= 0.0;
 END_IF
+
 
 
 (* ############################################################################################################## *)
@@ -184,20 +182,19 @@ rTotalDoseMax:= UDINT_TO_REAL(WORD_TO_UDINT(wMB_Plc_TotalDoseMax_L) + WORD_TO_UD
 (* ############################################################################################################## *)
 fillerMachine.dosingModule.param.dosingON					:= xMBPar_DosingON;
 fillerMachine.dosingModule.param.externalPump				:= xMB_ExtPump_ON;
-fillerMachine.dosingModule.param.pumpStartStop			:= xMB_PumpStartStop;
-fillerMachine.dosingModule.param.spillwayCloseCycle		:= xMB_OverflowCloseCycle;
-fillerMachine.dosingModule.param.spillwayPressureDownEN	:= xSpillwayPressureDownEN;
+fillerMachine.dosingModule.param.pumpStartStop				:= xMB_PumpStartStop;
+fillerMachine.dosingModule.param.spillwayCloseCycle			:= xMB_OverflowCloseCycle;
+fillerMachine.dosingModule.param.spillwayPressureDownEN		:= xSpillwayPressureDownEN;
 fillerMachine.dosingModule.param.maxTimeCycle				:= WORD_TO_REAL(wMB_Plc_DosMaxTimeCycle)/100;
 
 	
 fillerMachine.dosingModule.param.firstDose				:= 0.1;
 fillerMachine.dosingModule.param.totalDose				:= 0.9;
-fillerMachine.dosingModule.param.simulateTimeCycle		:= 4.01;
+fillerMachine.dosingModule.param.simulateTimeCycle		:= 3.0;
 
 fillerMachine.dosingModule.param.totalDoseMin			:= rTotalDoseMin/10;
 fillerMachine.dosingModule.param.totalDoseMax			:= rTotalDoseMax/10;
-fillerMachine.dosingModule.param.checkMinMax			:= TRUE;	// FIL-30a: dose outside min/max from the recipe = ProductOk NOT_OK, as in FL1
-
+fillerMachine.dosingModule.param.checkMinMax			:= TRUE;
 
 fillerMachine.dosingModule.param.numberOfNozzles := machine.config.iNozzleNumbers;
 
@@ -212,7 +209,9 @@ fillerMachine.dosingModule.drive(
 	TankBuffer:= machine.TankBuffer, 
 	xSpillwayPressureDownTrig:= xSpillwayPressureDownTrig, 
 	plcNozzleDosing:=fillerMachine.nozzleDosing,
-	fl_ProductOk:= fl_ProductOk,
+	fl_ProductOk:= fl_ProductOk, 
+	//flowWork=> xOut_FlowStart, 
+	//flowDosing=> xOut_FlowDosing, 
 	state=> fillerMachine.dosingModule.state);
 	
 // FIL-52: dosing cycle timeout is a warning - the cycle ends normally, unfinished nozzles get ProductOk NOT_OK
@@ -243,18 +242,18 @@ END_IF
 fillerMachine.fillerModule.param.fillerON							:= xMBPar_FillerON;
 
 fillerMachine.fillerModule.param.dosingON							:= xMBPar_DosingON;
-fillerMachine.fillerModule.param.pumpStartStop					:= xMB_PumpStartStop;
-fillerMachine.fillerModule.param.spillwayCloseCycle				:= xMB_OverflowCloseCycle;
-fillerMachine.fillerModule.param.spillwayPressureDownEN			:= xSpillwayPressureDownEN;
+fillerMachine.fillerModule.param.pumpStartStop						:= xMB_PumpStartStop;
+fillerMachine.fillerModule.param.spillwayCloseCycle					:= xMB_OverflowCloseCycle;
+fillerMachine.fillerModule.param.spillwayPressureDownEN				:= xSpillwayPressureDownEN;
 fillerMachine.fillerModule.param.externalPump						:= xMB_ExtPump_ON;
 
 fillerMachine.fillerModule.param.centrON							:= xMB_CentringDevice;
 fillerMachine.fillerModule.param.centrCtrlCloseON					:= xMBPar_CheckCentrClose;
-fillerMachine.fillerModule.param.centrDelayOFF					:= TRUE;
+fillerMachine.fillerModule.param.centrDelayOFF						:= TRUE;
 fillerMachine.fillerModule.param.flowmetersON						:= TRUE;
 fillerMachine.fillerModule.param.nozzlesCount						:= WORD_TO_INT (wMB_NozzleCount);
 
-fillerMachine.fillerModule.param.delayCentrDown					:= 0.0;
+fillerMachine.fillerModule.param.delayCentrDown						:= 0.0;
 fillerMachine.fillerModule.param.delayNozzlesDown					:= WORD_TO_REAL (wMB_Delay_NOZZLE_CENTR)/ 10;
 fillerMachine.fillerModule.param.delayNozzlesUpAfterFirstDose		:= WORD_TO_REAL (wMB_DelayNozzleLiftBeforeCycle)/ 100;
 fillerMachine.fillerModule.param.delayNozzlesUpAfterDosin			:= WORD_TO_REAL (wMB_DelayNozzleLift)/ 100;
@@ -262,15 +261,15 @@ fillerMachine.fillerModule.param.delayNozzlesUpAfterDosin			:= WORD_TO_REAL (wMB
 
 
 fillerMachine.fillerModule.param.NozzlesPos_Wait					:= WORD_TO_REAL (wMB_NozzleMinPos);
-fillerMachine.fillerModule.param.NozzlesPos_StartDosing			:= WORD_TO_REAL (wMB_NozzleMaxPos);
-fillerMachine.fillerModule.param.NozzlesPos_SafeDown				:= WORD_TO_REAL (wMB_NozzleSafeDownPos);
-fillerMachine.fillerModule.param.NozzlesPos_DosingTrigger			:= WORD_TO_REAL (wMB_NozzleDosingTriggerPos);
-fillerMachine.fillerModule.param.NozzlesPos_ReleaseCarrier		:= WORD_TO_REAL (wMB_NozzleReleaseCarrierPos);
+fillerMachine.fillerModule.param.NozzlesPos_StartDosing				:= WORD_TO_REAL (wMB_NozzleMaxPos);
+fillerMachine.fillerModule.param.NozzlesPos_SafeDown					:= WORD_TO_REAL (wMB_NozzleSafeDownPos);
+fillerMachine.fillerModule.param.NozzlesPos_DosingTrigger				:= WORD_TO_REAL (wMB_NozzleDosingTriggerPos);
+fillerMachine.fillerModule.param.NozzlesPos_ReleaseCarrier			:= WORD_TO_REAL (wMB_NozzleReleaseCarrierPos);
 fillerMachine.fillerModule.param.NozzlesPos_InCycle1				:= WORD_TO_REAL (wMB_NozzleMiddlePos1);
 fillerMachine.fillerModule.param.NozzlesPos_InCycle2				:= WORD_TO_REAL (wMB_NozzleMiddlePos2);
 fillerMachine.fillerModule.param.NozzlesDownSpeed					:= WORD_TO_REAL (wMB_NozzleSpeed_Down);
-fillerMachine.fillerModule.param.NozzlesUpSpeedInCycle1			:= WORD_TO_REAL (wMB_NozzleSpeedMainDose1);
-fillerMachine.fillerModule.param.NozzlesUpSpeedInCycle2			:= WORD_TO_REAL (wMB_NozzleSpeedMainDose2);
+fillerMachine.fillerModule.param.NozzlesUpSpeedInCycle1				:= WORD_TO_REAL (wMB_NozzleSpeedMainDose1);
+fillerMachine.fillerModule.param.NozzlesUpSpeedInCycle2				:= WORD_TO_REAL (wMB_NozzleSpeedMainDose2);
 fillerMachine.fillerModule.param.NozzlesUpSpeedAfterCycle			:= WORD_TO_REAL (wMB_NozzleSpeed_Up);
 
 fillerMachine.fillerModule.param.centerCheckCycleCnt				:= 6;
@@ -289,18 +288,19 @@ fillerMachine.fillerModule.drive (
 	pressureOK:= machine.tankVolume.state.tankPressureOK OR (NOT xMBPar_DosingON),
 	liquidRefilling:= xMBPar_DosingStopDuringRefill AND machine.io.out.ProductFeedingBuffertank,
 	stopping:= machine.state.stoping,
-	centerOnlyCheck:= FALSE,	// FIL-30a: centring device not closed = alarm and stop, as in FL1 (was: dosing skipped without alarm)
+	centerOnlyCheck:=  FALSE,//(*ETH_EndProduction_PaxFeeder.endProdActive OR*) machine.state.startProduction,
+	
  	param:= fillerMachine.fillerModule.param, 
 	MovePos_Nozzle:= machine.MovePos_Nozzle, 
 	tray:= machine.tray, 
 	center:= machine.center,
 	dosingModule:= fillerMachine.dosingModule, 
 	pumpDryControl:= machine.pumpDryControl,
-	vN_ManifoldValve:= machine.vN_ManifoldValve,
+	vN_ManifoldValve:=machine.vN_ManifoldValve,
 	TankBuffer:= machine.TankBuffer,
 	tankPressureLevel:= machine.tankVolume,
 	lowlevelIgnore:= xTank_MB_IgnoreLowLevel,
-	cycleCounter:= traversingCycleCounter, 
+	cycleCounter:= traversingCycleCounter,
 	fillingCycleCounter:= machine.state.fillerCycleCounter,
 	fl_ProductOk:= fl_ProductOk, 
 	state=> fillerMachine.fillerModule.state);

@@ -45,10 +45,8 @@ IF wMBDos_NozzleClose01_16.8 THEN	fillerMachine.nozzleDosing[9].drive.closeNozzl
 IF wMBDos_NozzleOpen01_16.9 THEN	fillerMachine.nozzleDosing[10].drive.openNozzle(TRUE);	wMBDos_NozzleOpen01_16.9 := FALSE;	END_IF
 IF wMBDos_NozzleClose01_16.9 THEN	fillerMachine.nozzleDosing[10].drive.closeNozzle();		wMBDos_NozzleClose01_16.9 := FALSE;	END_IF
 //Nozzle 11
-IF wMBDos_NozzleOpen01_16.10 THEN
-	fillerMachine.nozzleDosing[11].drive.openNozzle(TRUE);	wMBDos_NozzleOpen01_16.10 := FALSE;	END_IF
-IF wMBDos_NozzleClose01_16.10 THEN	
-	fillerMachine.nozzleDosing[11].drive.closeNozzle();		wMBDos_NozzleClose01_16.10 := FALSE;	END_IF
+IF wMBDos_NozzleOpen01_16.10 THEN	fillerMachine.nozzleDosing[11].drive.openNozzle(TRUE);	wMBDos_NozzleOpen01_16.10 := FALSE;	END_IF
+IF wMBDos_NozzleClose01_16.10 THEN	fillerMachine.nozzleDosing[11].drive.closeNozzle();		wMBDos_NozzleClose01_16.10 := FALSE;	END_IF
 //Nozzle 12
 IF wMBDos_NozzleOpen01_16.11 THEN	fillerMachine.nozzleDosing[12].drive.openNozzle(TRUE);	wMBDos_NozzleOpen01_16.11 := FALSE;	END_IF
 IF wMBDos_NozzleClose01_16.11 THEN	fillerMachine.nozzleDosing[12].drive.closeNozzle();		wMBDos_NozzleClose01_16.11 := FALSE;	END_IF
