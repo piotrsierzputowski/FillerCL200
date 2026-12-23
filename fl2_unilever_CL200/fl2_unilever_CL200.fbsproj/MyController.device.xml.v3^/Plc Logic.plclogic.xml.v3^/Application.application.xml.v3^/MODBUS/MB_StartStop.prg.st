@@ -14,25 +14,17 @@ __METADATA__
 __DECLARATION__
 PROGRAM MB_StartStop
 (*
-	Purpose     : Translates HMI start/stop/reset/abort and transparent-mode commands for filler, FL2 (via Ethernet) and rotator.
+	Purpose     : Translates HMI start/stop/reset/abort and transparent-mode commands for filler and the station part.
 	Called from : POU_Slow
 *)
 VAR
-	TON_StartPulse: TON;
-	TON_StopPulse: TON;
-	R_TRIG_PaxFlowMode: R_TRIG;
-	F_TRIG_PaxFlowMode: F_TRIG;
-	iResetCnt: INT;
-	iLongStopCnt: INT;
-	TON_cmdStop: TON;
-	TON_StartPulseCDP: TON;
-	TON_StopPulseCDP: TON;
-	
-	iResetGlobalCnt : INT;
-	iLongStopGlobalCnt : INT;
+	iResetCnt		: INT;
+	iLongStopCnt	: INT;
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
+worker_station.stHmiCmd ();
+
 (* ###################################################################################################################### *)
 // START/STOP  from HMI
 xMBRun_START_HMI					:= wMBRun_StartReset.0;
@@ -41,31 +33,19 @@ xMBStop_START_HMI					:= wMBStop_StartReset.0;
 xMB_START_HMI:= machine.state.active;
 
 (* ###################################################################################################################### *)
-
-
-
-(* ###################################################################################################################### *)
-IF xMBRun_START_HMI  THEN
+IF xMBRun_START_HMI THEN
  	xMBRun_START_HMI:= FALSE;
 	xStartHMI:= TRUE;
 	wMBRun_StartReset.0 := FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
-
-
-(* ###################################################################################################################### *)
-IF xMBStop_START_HMI (*OR (ETH_CapperToFiller.alarmStopNextMachine AND machine.state.active AND (NOT machine.state.stoping)) OR
- 		(ETH_CDPToFiller.alarmStopNextMachine AND machine.state.active AND (NOT machine.state.stoping)) OR
-			xGlobalSTOP OR ETH_LabellerToFiller_stopByCounterDown*) THEN
+IF xMBStop_START_HMI THEN
 	xMBStop_START_HMI:= FALSE;
 	xStopHMI:= TRUE;
 	wMBStop_StartReset.0 := FALSE;
 END_IF
 
-
-
-(* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 xMBRun_RESET_HMI					:= wMBRun_StartReset.1;
 
@@ -76,10 +56,6 @@ IF xMBRun_RESET_HMI THEN
 	wMBRun_StartReset.1 := FALSE;
 END_IF
 
-
-
-
-(* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 xMBStop_START_LongStop_HMI			:= wMBStop_StartReset.1;
 
@@ -90,22 +66,16 @@ IF xMBStop_START_LongStop_HMI THEN
 	wMBStop_StartReset.1 := FALSE;
 END_IF
 
-
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
-
-(* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 xMBStr_TransparentMode		:= wMBStr_Production.11;
 
 xMB_TransparentMode:= machine.state.transparentMode;
 (* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
 IF xMBStr_TransparentMode THEN
 	xMBStr_TransparentMode:= FALSE;
 	IF machine.state.initializationStatus THEN
 		IF (NOT machine.state.transparentMode) THEN
-			machine.state.firstCycle:= TRUE;
+			machine.state.firstCycle:= TRUE;	// FIL-30b: as in FL2
 		END_IF
 		machine.state.transparentMode:= (NOT machine.state.transparentMode);	
 	ELSE
@@ -114,6 +84,4 @@ IF xMBStr_TransparentMode THEN
 	wMBStr_Production.11 := FALSE;
 END_IF
 
-
-(* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

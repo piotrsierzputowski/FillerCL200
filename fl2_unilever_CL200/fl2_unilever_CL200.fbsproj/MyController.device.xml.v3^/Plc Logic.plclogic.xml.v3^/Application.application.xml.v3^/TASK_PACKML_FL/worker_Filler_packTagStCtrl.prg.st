@@ -54,10 +54,12 @@ VAR
 	
 END_VAR
 __IMPLEMENTATION__
+worker_station.stCmdIn();
 abort();
 reset();
 start();
 stop();
+worker_station.stCmdAck();
 complete ();
 stationPackTagIn();
 stationPackTagOut();
