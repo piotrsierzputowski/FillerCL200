@@ -171,6 +171,9 @@ xMB_TransparentMode:= machine.state.transparentMode;
 IF xMBStr_TransparentMode THEN
 	xMBStr_TransparentMode:= FALSE;
 	IF machine.state.initializationStatus THEN
+		IF (NOT machine.state.transparentMode) THEN
+			machine.state.firstCycle:= TRUE;	// FIL-30b: as in FL2
+		END_IF
 		machine.state.transparentMode:= (NOT machine.state.transparentMode);	
 	ELSE
 		machine.state.transparentMode:= FALSE;
