@@ -302,3 +302,16 @@ Bez zmian w konfiguracji HMI, alarmy już istnieją:
 - „Center device - no signal from close sensors” (401012.1) działa teraz także w FL2, po 3 s, przy włączonej opcji kontroli zamknięcia (%MW170, bit 14).
 - „Center device - no signal from open sensors” (401012.0) działa zawsze, także w FL1 przy wyłączonej opcji.
 - Alarm zgłasza tylko filler, który steruje centrownikiem. Nie da się go skasować, dopóki centrownik nie potwierdzi otwarcia.
+
+## FIL-30a: konfiguracja i strojenie Bürkertów osobno w FL1 i FL2 (23.12.2026)
+
+Każdy filler obsługuje tylko swoje zawory. W `mechsettings.xml` trzeba zmienić dwa przyciski FL1, bo wysyłały polecenie do FL2:
+
+| Przycisk | Było | Ma być | Status HMI |
+|---|---|---|---|
+| `FL1.MECH.BURKERT.ALL.CONFIG` | `SetReg="[w:[FL2]400067]" SetVal="4096"` | `SetReg="[w:[FL1]400067]" SetVal="16384"` | **do zrobienia** |
+| `FL1.MECH.BURKERT.ALL.TUNE` | `SetReg="[w:[FL2]400067]" SetVal="2048"` | `SetReg="[w:[FL1]400067]" SetVal="8192"` | **do zrobienia** |
+
+- Przyciski FL2 bez zmian (`[FL2]400067`, 16384 i 8192).
+- Do czasu zmiany przyciski FL1 nic nie robią: FL2 nie obsługuje już bitów 11 i 12.
+- Podczas produkcji danego fillera polecenie jest kasowane bez komunikatu.

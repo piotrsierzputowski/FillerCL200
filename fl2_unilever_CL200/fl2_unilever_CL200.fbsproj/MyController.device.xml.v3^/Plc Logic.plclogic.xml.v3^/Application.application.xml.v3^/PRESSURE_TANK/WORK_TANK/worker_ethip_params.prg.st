@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_ethip_params
 (*
-	Purpose     : Writes configuration and tuning parameters to Burkert nozzle positioner valves of FL1/FL2 over EtherNet/IP.
+	Purpose     : Writes configuration and tuning parameters to Burkert nozzle positioner valves of this filler over EtherNet/IP.
 	Called from : POU_Tank_Main
 *)
 VAR
@@ -22,10 +22,8 @@ VAR
 	IPArr			: ARRAY [1..4] OF BYTE;
 	IPAddress		: TCP_ADDR;
 	
-	xStartParamsFl2		: BOOL;
-	xStartTuningFl2		: BOOL;	
-	xStartParamsFl1		: BOOL;
-	xStartTuningFl1		: BOOL;	
+	xStartParams		: BOOL;
+	xStartTuning		: BOOL;	
 
 	idx					: USINT;
 	port				: USINT;
@@ -47,91 +45,66 @@ VAR
 	// FIL-61 (from CL100): after the autotune the parameters are written again
 	inx					: USINT;
 	xTuningDone			: BOOL;
-	TON_TuneMinWait		: TON;	// tuning flags (sw.XTune / NVL) need time to come up
-	TON_TuneTimeout		: TON;	// tuning not finished -> give up, parameters not written (errorstep 120 / 1120)
+	TON_TuneMinWait		: TON;	// tuning flags (sw.XTune) need time to come up
+	TON_TuneTimeout		: TON;	// tuning not finished -> give up, parameters not written (errorstep 120)
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 	
-xMBRun_BurkertAll_ConfigFl2:=wMBStr_PositionerAll.14;
+xMBRun_BurkertAll_Config:=wMBStr_PositionerAll.14;
 
-IF xMBRun_BurkertAll_ConfigFl2 THEN
-	xMBRun_BurkertAll_ConfigFl2:=FALSE;
+// FIL-30a: started only when this filler is not producing, otherwise the command is only cleared
+IF xMBRun_BurkertAll_Config THEN
+	xMBRun_BurkertAll_Config:=FALSE;
 	wMBStr_PositionerAll.14 := FALSE;
-	xStartParamsFl2:=TRUE;
+	IF NOT machine.state.active THEN
+		xStartParams:=TRUE;
+	END_IF
 END_IF
 
 (* ###################################################################################################################### *)
 	
-xMBRun_BurkertAll_TuneFl2:=wMBStr_PositionerAll.13;
+xMBRun_BurkertAll_Tune:=wMBStr_PositionerAll.13;
 
-IF xMBRun_BurkertAll_TuneFl2 THEN
-	xMBRun_BurkertAll_TuneFl2:=FALSE;
+IF xMBRun_BurkertAll_Tune THEN
+	xMBRun_BurkertAll_Tune:=FALSE;
 	wMBStr_PositionerAll.13 := FALSE;
-	xStartTuningFl2:=TRUE;
-END_IF
-
-(* ###################################################################################################################### *)
-	
-xMBRun_BurkertAll_ConfigFl1:=wMBStr_PositionerAll.12;
-
-IF xMBRun_BurkertAll_ConfigFl1 THEN
-	xMBRun_BurkertAll_ConfigFl1:=FALSE;
-	wMBStr_PositionerAll.12 := FALSE;
-	xStartParamsFl1:=TRUE;
-END_IF
-
-(* ###################################################################################################################### *)
-	
-xMBRun_BurkertAll_TuneFl1:=wMBStr_PositionerAll.11;
-
-IF xMBRun_BurkertAll_TuneFl1 THEN
-	xMBRun_BurkertAll_TuneFl1:=FALSE;
-	wMBStr_PositionerAll.11 := FALSE;
-	xStartTuningFl1:=TRUE;
+	IF NOT machine.state.active THEN
+		xStartTuning:=TRUE;
+	END_IF
 END_IF
 
 Comm_delay(IN:= NOT WriteEthip.i_xExecute, PT:=T#200MS);
-TON_TuneMinWait(IN:= (comm_step = 120) OR (comm_step = 1120), PT:= T#5S);
-TON_TuneTimeout(IN:= (comm_step = 120) OR (comm_step = 1120), PT:= T#10M);
+TON_TuneMinWait(IN:= (comm_step = 120), PT:= T#5S);
+TON_TuneTimeout(IN:= (comm_step = 120), PT:= T#10M);
 
 //Parameter write queue
 
-IPArr:=FL_CPX_1_RemoteAdapter.IpAddress;
+// own CPX modules: FL_CPX_1 = Burkert 1-16, FL_CPX_2 = Burkert 17-32
+IF idx <= 16 THEN
+	port:=idx;
+	IPArr:=FL_CPX_1_RemoteAdapter.IpAddress;
+ELSE
+	port:=idx-16;
+	IPArr:=FL_CPX_2_RemoteAdapter.IpAddress;
+END_IF
 IPAddress.A:=IPArr[1];
 IPAddress.B:=IPArr[2];
 IPAddress.C:=IPArr[3];
-
-IF idx <= 16 THEN
-	port:=idx;
-ELSE
-	port:=idx-16;
-END_IF
+IPAddress.D:=IPArr[4];
 
 NumberOfValves:=32;
 
 CASE comm_step OF
 	
-	0:  IF xStartParamsFl2 THEN
-			IPAddress.D:=83; //81, 82, 83, 84
+	0:  IF xStartParams THEN
 			comm_step := 10;
 			idx:=1;
-			xStartParamsFl2:=FALSE;
-		ELSIF xStartTuningFl2 THEN
-			IPAddress.D:=83;
+			xStartParams:=FALSE;
+		ELSIF xStartTuning THEN
 			comm_step := 100;
 			idx:=1;
-			xStartTuningFl2:=FALSE;		
-		ELSIF xStartParamsFl1 THEN
-			IPAddress.D:=81; //81, 82, 83, 84
-			comm_step := 1010;
-			idx:=1;
-			xStartParamsFl1:=FALSE;
-		ELSIF xStartTuningFl1 THEN
-			IPAddress.D:=81;
-			comm_step := 1100;
-			idx:=1;
-			xStartTuningFl1:=FALSE;		
+			xStartTuning:=FALSE;		
 		END_IF
 		
 			
@@ -330,11 +303,6 @@ CASE comm_step OF
 			idx:=1;
 		ELSE
 			idx:=idx+1;
-			IF idx <= 16 THEN
-				IPAddress.D:=83; //82, 83, 84
-			ELSIF idx <= 32 THEN
-				IPAddress.D:=84; //82, 83, 84
-			END_IF
 			comm_step := 10;
 		END_IF
 	
@@ -369,15 +337,10 @@ CASE comm_step OF
 			idx:=1;
 		ELSE
 			idx:=idx+1;
-			IF idx <= 16 THEN
-				IPAddress.D:=83; //82, 83, 84
-			ELSIF idx <= 32 THEN
-				IPAddress.D:=84;
-			END_IF
 			comm_step := 100;
 		END_IF
 
-	120: // FIL-61 (from CL100): wait until the autotune of all FL2 valves is finished, then write the parameters again
+	120: // FIL-61 (from CL100): wait until the autotune of all valves is finished, then write the parameters again
 		xTuningDone:= TRUE;
 		FOR inx:= 1 TO INT_TO_USINT(NumberOfValves) DO
 			IF machine.vBurkPos[inx].sw.XTune THEN
@@ -385,263 +348,10 @@ CASE comm_step OF
 			END_IF
 		END_FOR
 		IF TON_TuneMinWait.Q AND xTuningDone THEN
-			xStartParamsFl2:= TRUE;
+			xStartParams:= TRUE;
 			comm_step := 0;
 		ELSIF TON_TuneTimeout.Q THEN
 			errorstep:= 120;
-			comm_step := 0;
-		END_IF
-	
-	1010:	//Write Control Deviation - 0,1 - FL32
-		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
-		WriteArr[1]:=0;
-		RealToBytes.rRealValue:=0.1; //Write Control Deviation - 0,1
-		WriteArr[2]:=RealToBytes.abyte[3];
-		WriteArr[3]:=RealToBytes.abyte[2];
-		WriteArr[4]:=RealToBytes.abyte[1];
-		WriteArr[5]:=RealToBytes.abyte[0];
-		
-		dwInstanceNr:=11314;
-		dwAttributeNr:=1;
-		wDataSize:=6;
-		
-		WriteEthip.i_xExecute:=TRUE;
-		IF (NOT WriteEthip.q_xbusy AND (WriteEthip.q_xDone (*THEN//*) OR WriteEthip.q_xError)) THEN
-			WriteEthip.i_xExecute:=FALSE;
-			comm_step := 1015;
-		END_IF
-		
-	1015: IF Comm_delay.Q THEN
-			comm_step := 1020;
-		END_IF
-			
-	1020: 	//Write Control Bits - UI32 - 16#0000_0C80 (as in CL100)
-	
-		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
-		
-		WriteArr[1]:=0;
-		WriteArr[2]:=0;
-		WriteArr[3]:=0;
-		WriteArr[4]:=12;
-		WriteArr[5]:=128;
-		
-		dwInstanceNr:=11281;
-		dwAttributeNr:=1;
-		wDataSize:=6;
-		
-		WriteEthip.i_xExecute:=TRUE;
-		IF (NOT WriteEthip.q_xbusy AND (WriteEthip.q_xDone (*THEN//*) OR WriteEthip.q_xError)) THEN
-			WriteEthip.i_xExecute:=FALSE;
-			comm_step := 1025;
-		END_IF
-		
-	1025: IF Comm_delay.Q THEN
-			comm_step := 1030;
-		END_IF
-			
-	1030: 	//Write Valve closed orange - 5
-		
-		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
-		WriteArr[1]:=0;
-		WriteArr[2]:=16;
-		WriteArr[3]:=0;
-		WriteArr[4]:=0;
-		WriteArr[5]:=5;
-		
-		dwInstanceNr:=8481;
-		dwAttributeNr:=1;
-		wDataSize:=6;
-		
-		WriteEthip.i_xExecute:=TRUE;
-		IF (NOT WriteEthip.q_xbusy AND (WriteEthip.q_xDone (*THEN//*) OR WriteEthip.q_xError)) THEN
-			WriteEthip.i_xExecute:=FALSE;
-			comm_step := 1035;
-		END_IF
-		
-	1035: IF Comm_delay.Q THEN
-			comm_step := 1040;
-		END_IF
-			
-	1040: 	//Write Valve middle white - 1
-	
-		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
-		WriteArr[1]:=0;
-		WriteArr[2]:=16;
-		WriteArr[3]:=0;
-		WriteArr[4]:=0;
-		WriteArr[5]:=1;
-		
-		dwInstanceNr:=8481;
-		dwAttributeNr:=2;
-		wDataSize:=6;
-		
-		WriteEthip.i_xExecute:=TRUE;
-		IF (NOT WriteEthip.q_xbusy AND (WriteEthip.q_xDone (*THEN//*) OR WriteEthip.q_xError)) THEN
-			WriteEthip.i_xExecute:=FALSE;
-			comm_step := 1045;
-		END_IF
-		
-	1045: IF Comm_delay.Q THEN
-			comm_step := 1050;
-		END_IF
-			
-	1050: 	//Write Valve opened green - 2
-		
-		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
-		WriteArr[1]:=0;
-		WriteArr[2]:=16;
-		WriteArr[3]:=0;
-		WriteArr[4]:=0;
-		WriteArr[5]:=2;
-		
-		dwInstanceNr:=8481;
-		dwAttributeNr:=3;
-		wDataSize:=6;
-		
-		WriteEthip.i_xExecute:=TRUE;
-		IF (NOT WriteEthip.q_xbusy AND (WriteEthip.q_xDone (*THEN//*) OR WriteEthip.q_xError)) THEN
-			WriteEthip.i_xExecute:=FALSE;
-			comm_step := 1055;
-		END_IF
-		
-	1055: IF Comm_delay.Q THEN
-			comm_step := 1060;
-		END_IF
-
-
-	1060:	//Write Insensitivity range - 0,2 - FL32
-		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
-		WriteArr[1]:=0;
-		RealToBytes.rRealValue:=0.2; //Insensitivity range - 0,2
-		WriteArr[2]:=RealToBytes.abyte[3];
-		WriteArr[3]:=RealToBytes.abyte[2];
-		WriteArr[4]:=RealToBytes.abyte[1];
-		WriteArr[5]:=RealToBytes.abyte[0];
-		
-		dwInstanceNr:=11276;
-		dwAttributeNr:=1;
-		wDataSize:=6;
-		
-		WriteEthip.i_xExecute:=TRUE;
-		IF (NOT WriteEthip.q_xbusy AND (WriteEthip.q_xDone (*THEN//*) OR WriteEthip.q_xError)) THEN
-			WriteEthip.i_xExecute:=FALSE;
-			comm_step := 1065;
-		END_IF
-		
-	1065: IF Comm_delay.Q THEN
-			comm_step := 1070;
-		END_IF
-
-
-	1070:	//Write amplification factor - 10 - FL32
-		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
-		WriteArr[1]:=0;
-		RealToBytes.rRealValue:=10; //amplification factor - 10 (CL100)
-		WriteArr[2]:=RealToBytes.abyte[3];
-		WriteArr[3]:=RealToBytes.abyte[2];
-		WriteArr[4]:=RealToBytes.abyte[1];
-		WriteArr[5]:=RealToBytes.abyte[0];
-		
-		dwInstanceNr:=11276;
-		dwAttributeNr:=2;
-		wDataSize:=6;
-		
-		WriteEthip.i_xExecute:=TRUE;
-		IF (NOT WriteEthip.q_xbusy AND (WriteEthip.q_xDone (*THEN//*) OR WriteEthip.q_xError)) THEN
-			WriteEthip.i_xExecute:=FALSE;
-			comm_step := 1075;
-		END_IF
-		
-	1075: IF Comm_delay.Q THEN
-			comm_step := 1080;
-		END_IF
-
-
-	1080:	//Write amplification factor - 10 - FL32
-		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
-		WriteArr[1]:=0;
-		RealToBytes.rRealValue:=10; //amplification factor - 10 (CL100)
-		WriteArr[2]:=RealToBytes.abyte[3];
-		WriteArr[3]:=RealToBytes.abyte[2];
-		WriteArr[4]:=RealToBytes.abyte[1];
-		WriteArr[5]:=RealToBytes.abyte[0];
-		
-		dwInstanceNr:=11276;
-		dwAttributeNr:=3;
-		wDataSize:=6;
-		
-		WriteEthip.i_xExecute:=TRUE;
-		IF (NOT WriteEthip.q_xbusy AND (WriteEthip.q_xDone (*THEN//*) OR WriteEthip.q_xError)) THEN
-			WriteEthip.i_xExecute:=FALSE;
-			comm_step := 1085;
-		END_IF
-		
-	1085: IF Comm_delay.Q THEN
-			comm_step := 1090;
-		END_IF
-
-	1090: 
-		WriteEthip.i_xExecute	:=FALSE;
-		
-		IF idx >= NumberOfValves THEN
-			comm_step := 0;
-			idx:=1;
-		ELSE
-			idx:=idx+1;
-			IF idx <= 16 THEN
-				IPAddress.D:=81; //82, 83, 84
-			ELSIF idx <= 32 THEN
-				IPAddress.D:=82; //82, 83, 84
-			END_IF
-			comm_step := 1010;
-		END_IF
-	
-	1100: //autotune - 3	
-		WriteArr[0]:=port; 	// Port Number of the CPX-AP IO-Link Master Module, 1..4 First IO-Link Master, 5..8 Second IO-Link Master, ....
-		WriteArr[1]:=0;
-		WriteArr[2]:=3;
-		WriteArr[3]:=0;
-		WriteArr[4]:=0;
-		WriteArr[5]:=0;
-				
-		dwInstanceNr:=11273;
-		dwAttributeNr:=6;
-		wDataSize:=3;
-		
-		WriteEthip.i_xExecute:=TRUE;
-		IF (NOT WriteEthip.q_xbusy AND (WriteEthip.q_xDone (*THEN//*) OR WriteEthip.q_xError)) THEN
-			WriteEthip.i_xExecute:=FALSE;
-			comm_step := 1105;
-		END_IF
-		
-	1105: IF Comm_delay.Q THEN
-			comm_step := 1110;
-		END_IF
-		
-
-	1110: 
-		WriteEthip.i_xExecute	:=FALSE;
-		
-		IF idx >= NumberOfValves THEN
-			comm_step := 1120;	// FIL-61
-			idx:=1;
-		ELSE
-			idx:=idx+1;
-			IF idx <= 16 THEN
-				IPAddress.D:=81; //82, 83, 84
-			ELSIF idx <= 32 THEN
-				IPAddress.D:=82;
-			END_IF
-			comm_step := 1100;
-		END_IF
-
-	1120: // FIL-61 (from CL100): wait until the autotune of all FL1 valves is finished, then write the parameters again
-		xTuningDone:= NOT ETH_FL1ToFL2_BurkertTuning;	// OR of sw.XTune of all FL1 Burkerts, from FL1 (NVL)
-		IF TON_TuneMinWait.Q AND xTuningDone THEN
-			xStartParamsFl1:= TRUE;
-			comm_step := 0;
-		ELSIF TON_TuneTimeout.Q THEN
-			errorstep:= 1120;
 			comm_step := 0;
 		END_IF
 	

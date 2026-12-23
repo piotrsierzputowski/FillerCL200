@@ -74,6 +74,7 @@ machine.io.out.ProductFeedingBuffertank:= TOF_ProductFeeding.Q;
 WORK_TANK_DRIVES ();
 worker_tank_valves ();
 worker_positioner_valves();
+worker_ethip_params();
 
 WORK_TANK_AUTO ();
 
