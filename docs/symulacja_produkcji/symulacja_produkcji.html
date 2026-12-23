@@ -1097,7 +1097,7 @@ function blowing(st,ph){
     st(Object.assign({plc:'610–620',ph,n:`N otwarty (${fmt(q.sqBPump,0)} s, %MW3137)`,d:q.sqBPump,open:['N'],src:['air']},a));
     st(Object.assign({plc:'1100–1130',ph,n:'Zrzut ciśnienia: Bürkert 100 %, R i S otwarte 5 s; Bürkert do nastawy',d:5,open:['N','R','S'],src:['tank']},a));
   } else if(IS200){
-    st(Object.assign({plc:'400–410',ph,n:'Zrzut ciśnienia, nalewaki zamknięte; O, P, R, S otwarte do spadku ciśnienia < 0,1 bar (5 s)',d:5,open:['N',...SEGV],src:['tank']},a));
+    st(Object.assign({plc:'400–410',ph,n:'Zrzut ciśnienia, nalewaki zamknięte; O, P, R, S otwarte do spadku ciśnienia < 0,2 bar (5 s)',d:5,open:['N',...SEGV],src:['tank']},a));
     st(Object.assign({plc:'420–430',ph,n:'O, P, R, S zamknięte, 15 s',d:15},a));
     st(Object.assign({plc:'1000–1240',ph,n:'Bürkert do nastawy, zamknięcie zaworów i nalewaków, J otwarty jeszcze 5 s, potem zamknięty; CIP_supply, pompa i Blow request OFF',d:5,open:[...JV]},a));
   } else st(Object.assign({plc:'400–430',ph,n:'Zrzut ciśnienia, nalewaki zamknięte, 5 s + 15 s; Bürkert do nastawy',d:20},a));
