@@ -48,6 +48,12 @@ def plc_mw_map():
     for f in files:
         text = re.sub(r"\(\*.*?\*\)", "", read(f), flags=re.S)
         for m in re.finditer(r"^[ \t]*([A-Za-z_]\w*)\s+AT\s+%MW(\d+)\s*:\s*(\w+)", text, re.M):
+            if m.group(3).upper() == "ARRAY":   # AT %MWn : ARRAY[a..b] OF WORD/INT - one register per element
+                a = re.match(r"\s*\[(\d+)\.\.(\d+)\]\s*OF\s+(WORD|INT|UINT)\b", text[m.end():])
+                if a:
+                    for k in range(int(a.group(1)), int(a.group(2)) + 1):
+                        mw.setdefault(int(m.group(2)) + k - int(a.group(1)), ("%s[%d]" % (m.group(1), k), a.group(3).upper()))
+                continue
             mw.setdefault(int(m.group(2)), (m.group(1), m.group(3).upper()))
     return mw
 

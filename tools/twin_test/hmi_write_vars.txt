@@ -75,7 +75,6 @@ wMBRun_CentrMove
 wMBRun_CentrStep
 wMBRun_Cleaning
 wMBRun_Confirm
-wMBRun_Container
 wMBRun_Manual
 wMBRun_NozzleAxis
 wMBRun_RotatorZero
@@ -156,11 +155,11 @@ wMB_CleaningPumpAcc
 wMB_CleaningPumpDcc
 wMB_CleaningPumpSpeed
 wMB_CntNozzleCycleClean
-wMB_ContainerAddValue
 wMB_DelayNozzleLift
 wMB_DelayNozzleLiftBeforeCycle
 wMB_Delay_NOZZLE_CENTR
 wMB_Delay_NOZZLE_CENTR_mm
+wMB_DensityLimit
 wMB_DosingSpeedEnum
 wMB_DrainWay
 wMB_DryRunCheckTimeOFF
