@@ -79,7 +79,7 @@ TYPE E_ManInitStep :
 	CENTR_PSE_WAIT_WORK      := 2020,  // wait for centring PSE at work position
 	PASS_2100                := 2100,  // pass-through
 	MANIFOLD_VALVE_START     := 2200,  // start manifold valve N
-	PASS_2500                := 2500,  // pass-through
+	CLOSE_NOZZLES            := 2500,  // close all nozzles
 	BURKERT_TIMER_RESET      := 3200,  // Burkert positioning: reset timer (no transition leads here)
 	BURKERT_SET_POS          := 3210,  // set Burkert positions
 	BURKERT_WAIT_POS         := 3220,  // wait for Burkert positions (10 s)
