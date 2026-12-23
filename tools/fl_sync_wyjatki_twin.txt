@@ -23,3 +23,5 @@ ROZNE TASK_FLOWMETER/FBs_PLC_DOSING/FB_PLC_NOZZLE_DOSING/FB_PLC_NozzleDosing.fb.
 ROZNE TASK_FLOWMETER/FBs_PLC_DOSING/FB_PLC_NOZZLE_DOSING/FB_PLC_NozzleDosing.fb.st^/work_state.meth.st
 ROZNE TASK_FLOWMETER/worker_flowIOL.prg.st
 ROZNE TASK_FLOWMETER/worker_flowmeter.prg.st^/FBhandling.act.st
+ROZNE POU_Medium.prg.st
+ROZNE POU_Slow.prg.st
