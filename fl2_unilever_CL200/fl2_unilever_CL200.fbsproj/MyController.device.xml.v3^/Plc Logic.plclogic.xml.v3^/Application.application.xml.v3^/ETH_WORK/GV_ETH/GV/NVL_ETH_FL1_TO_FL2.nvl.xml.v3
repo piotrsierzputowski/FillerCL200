@@ -52,7 +52,7 @@ END_VAR</Single>
   <Single Name="TaskName" Type="string">ETH_CHG</Single>
   <Single Name="GuidTaskSlot" Type="System.Guid">2548df5c-cb4c-44f7-b248-0bc142efb837</Single>
   <Single Name="ImportFileName" Type="string">C:\PLC_ETH\4105\ETH_FL1_TO_FL2.gvl</Single>
-  <Single Name="ImportFileTimestamp" Type="long">639334467681090102</Single>
+  <Single Name="ImportFileTimestamp" Type="long">639336208957990316</Single>
   <Single Name="ImportNetVarProperties" Type="{8f15ad89-8dd4-4cde-8ce8-e2f84059acb3}" Method="IArchivable">
     <Single Name="ProtocolName" Type="string">UDP</Single>
     <Single Name="TaskName" Type="string"></Single>
