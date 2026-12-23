@@ -31,7 +31,7 @@ Sprawdzone przeze mnie w kodzie (poprawiają raporty cząstkowe):
 | D2 | Enable napędów P1/N1: FL1 status safety, FL2 `emergencyDelayed` (ten sam status z opóźnieniem załączenia 2 s) | safety/ruch | **zrobione 2026-12-23** (FL2): `emergencyDelayed` AND status safety; opóźnienie 2 s zostaje celowo |
 | D3 | MAN_INIT FL2 w `fl2_production`: pomija sekwencję P1, PSE→praca inaczej | ruch | wziąć FL1 (smoke test na FL2) |
 | D4 | MAN_INIT FL2: `CLOSE_NOZZLES` na końcu init, brak `TRAY_WAIT` i `CLEANING_OFF`, timeout N1 60 vs 120 s | dozowanie | wziąć FL1, ale sprawdzić, czy zamykanie dysz to poprawka |
-| D5 | Dozowanie FL2: `containerOK` TRUE, `checkMinMax:= FALSE`, `totalDoseMin/Max` bez /10, `centerOnlyCheck` inny | dozowanie | wziąć FL1; sprawdzić jednostki dawki na HMI FL2 |
+| D5 | Dozowanie FL2: `containerOK` TRUE, `checkMinMax:= FALSE`, `totalDoseMin/Max` bez /10; `centerOnlyCheck` **zrobione 2026-12-23** (FALSE jak w FL1) | dozowanie | wziąć FL1; sprawdzić jednostki dawki na HMI FL2 |
 | D6 | Centrownik FL2: sprawdzanie zamknięcia wyłączone | ruch | wziąć FL1 (czujniki z FL1 przez ETH) |
 | D7 | `ETH_FL2ToFL1_ClnVentActive` nie wysyłany przez FL2 | blokada | dodać do FL2 (jak FL1) |
 | D8 | Zawór K mycia: w FL1 wyjście `qwModule_12_QW0.5:= FALSE`, w FL2 sterowany | mycie | do schematu (Y1710 na FL1) |

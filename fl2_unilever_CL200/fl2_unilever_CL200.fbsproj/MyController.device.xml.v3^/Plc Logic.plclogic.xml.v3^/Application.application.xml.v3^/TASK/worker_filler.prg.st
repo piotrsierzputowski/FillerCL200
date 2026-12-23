@@ -292,7 +292,7 @@ fillerMachine.fillerModule.drive (
 	containerOK:= TRUE,//machine.state.containerOK OR (NOT xMBPar_DosingON),
 	liquidRefilling:= xMBPar_DosingStopDuringRefill AND machine.io.out.ProductFeedingBuffertank,
 	stopping:= machine.state.stoping,
-	centerOnlyCheck:= (*ETH_EndProduction_PaxFeeder.endProdActive OR*) machine.state.startProduction,
+	centerOnlyCheck:= FALSE,	// FIL-30a: centring device not closed = alarm and stop, as in FL1 (was: dosing skipped without alarm)
  	param:= fillerMachine.fillerModule.param, 
 	MovePos_Nozzle:= machine.MovePos_Nozzle, 
 	tray:= machine.tray, 
