@@ -25,7 +25,7 @@ Sprawdzone przeze mnie w kodzie (poprawiają raporty cząstkowe):
 - FL2: `containerOK:= TRUE` na sztywno w `worker_filler`, `worker_container` nie jest wywoływany (potwierdzone). **Usunięte 2026-12-23 z obu projektów.**
 - FL2 nie przypisuje nigdzie `ETH_FL2ToFL1_ClnVentActive` – blokada mycia/odpowietrzania w kierunku FL2→FL1 nie działa (potwierdzone; FL1 ma przypisanie w `WORK_ETH_CHG`). **Nieaktualne: blokada usunięta w FIL-56 (22a49ee), dreny są osobne.**
 - FL1: `iwEthernetIP_IW9` czytane jednocześnie jako sygnały Rotator2 i jako `ProductOk[1..8]` (potwierdzone).
-- `worker_ethip_params` (strojenie Burkertów, IP na sztywno .81 i .83) istnieje i jest wywoływany tylko w FL2.
+- `worker_ethip_params` (strojenie Burkertów): od 2026-12-23 taki sam w FL1 i FL2, każdy obsługuje tylko swoje zawory (D12).
 
 | # | Temat | Ryzyko | Propozycja |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Sprawdzone przeze mnie w kodzie (poprawiają raporty cząstkowe):
 | D9 | Zawór X kolektora płukania | mycie | **nieaktualne**: zawór usunięty w FIL-56 (22a49ee) |
 | D10 | Mapowanie Festo dysz/zaworów przesunięte | I/O | nie ujednolicać; zostawić, potwierdzić ze schematem |
 | D11 | `nozzlesPos_Clean` 2850 vs 2700 | ruch | potwierdzić na maszynie, czy to różnica mechaniczna |
-| D12 | `worker_ethip_params` tylko w FL2 (może pisać do zaworów FL1) | dozowanie | przenieść do obu z IP własnego CPX albo usunąć |
+| D12 | `worker_ethip_params` tylko w FL2 (pisał do zaworów obu fillerów) | dozowanie | **zrobione 2026-12-23** (FL1 = FL2, do testu na maszynie): każdy filler konfiguruje i stroi tylko swoje Bürkerty, IP z własnych `FL_CPX_1` / `FL_CPX_2`, start zablokowany podczas produkcji (`machine.state.active`); bit `ETH_FL1ToFL2_BurkertTuning` usunięty |
 | D13 | FL2 poprawki do ewentualnego przeniesienia do FL1: reset `clearingDone`, `xResetFromAborted`, pętla szczegółów alarmów 0..max | – | do decyzji, po kolei |
 | D14 | FL1 IW9: Rotator2 i `ProductOk[1..8]` na tym samym słowie | komunikacja | sprawdzić z assembly MC (poza FL2) |
 | D15 | Nazwy POU PackML (`worker_Filler_*` vs `worker_*`), trace, Visu, DataLog, E3D | – | nazwy wg FL1; trace usunąć z obu (lub wspólny minimalny zestaw); Visu/DataLog/E3D do decyzji |

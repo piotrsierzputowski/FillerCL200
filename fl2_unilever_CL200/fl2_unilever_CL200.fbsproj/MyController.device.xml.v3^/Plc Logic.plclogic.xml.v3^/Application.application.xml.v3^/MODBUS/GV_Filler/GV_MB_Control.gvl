@@ -219,10 +219,8 @@ VAR_GLOBAL
 
 	xMBClose_BurkertAll						(*AT  %MX66.8*) : BOOL;
 	xMBOpen_BurkertAll						(*AT  %MX66.9*) : BOOL;
-	xMBRun_BurkertAll_ConfigFl1				(*AT  %MX66.11*) : BOOL;		(* Start PUMP in PAUSE state *)
-	xMBRun_BurkertAll_TuneFl1				(*AT  %MX66.12*) : BOOL;		(* Start PUMP in RUN state *)
-	xMBRun_BurkertAll_ConfigFl2				(*AT  %MX66.13*) : BOOL;
-	xMBRun_BurkertAll_TuneFl2				(*AT  %MX66.14*) : BOOL;
+	xMBRun_BurkertAll_Config				(*AT %MX66.14*) : BOOL;
+	xMBRun_BurkertAll_Tune				(*AT %MX66.13*) : BOOL;
 	xMBRun_BurkertAll_Setpoint				(*AT  %MX66.15*) : BOOL;
 	
 
