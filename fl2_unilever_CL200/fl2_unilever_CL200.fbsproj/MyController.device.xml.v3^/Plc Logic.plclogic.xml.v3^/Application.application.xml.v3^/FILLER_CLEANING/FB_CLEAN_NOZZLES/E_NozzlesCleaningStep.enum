@@ -16,7 +16,7 @@ TYPE E_NozzlesCleaningStep :
 (
 	IDLE                       := 0,     // wait for start
 	WAIT_CIP_READY             := 5,     // set drain / blow request, wait for CIP route and ready
-	WAIT_PRESSURE_LOW          := 10,    // wait for tank pressure < 10
+	WAIT_PRESSURE_LOW          := 10,    // wait for tank pressure < TANK_PRESSURE_RELEASED
 	RESET_TIMERS               := 20,    // reset timers
 	SET_PRESSURE               := 30,    // start pressure or release it
 	CHECK_START                := 40,    // start still active?

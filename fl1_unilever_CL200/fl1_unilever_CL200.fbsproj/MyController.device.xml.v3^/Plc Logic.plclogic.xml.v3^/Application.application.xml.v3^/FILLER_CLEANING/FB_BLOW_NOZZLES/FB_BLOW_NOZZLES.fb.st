@@ -71,7 +71,6 @@ VAR
 END_VAR
 VAR CONSTANT	// FIL-19
 	TANK_EMPTY_LEVEL		: REAL := 5.0;		// tank level at or below this = empty
-	PRESSURE_RELEASED		: REAL := 0.1;		// [bar] tank pressure below this = released
 	TIM_FINAL_WAIT			: TIME := T#15S;
 	TIM_END_WAIT			: TIME := T#5S;
 END_VAR

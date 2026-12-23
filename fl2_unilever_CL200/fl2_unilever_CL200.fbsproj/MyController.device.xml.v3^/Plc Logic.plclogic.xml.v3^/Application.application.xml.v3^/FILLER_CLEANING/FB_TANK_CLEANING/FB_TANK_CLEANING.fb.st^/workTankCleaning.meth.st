@@ -50,7 +50,7 @@ distep_FB_TankCleaning:= E_TankCleaningStep.WAIT_PRESSURE_LOW;
 
 (* ################################################# *)
 E_TankCleaningStep.WAIT_PRESSURE_LOW:
-IF tankPressure.state.rPressureValue < 10 THEN
+IF tankPressure.state.rPressureValue < TANK_PRESSURE_RELEASED THEN
 	distep_FB_TankCleaning:= E_TankCleaningStep.RESET_TIMERS;
 ELSIF NOT(xStartTankCleaning) THEN
 	distep_FB_TankCleaning:= E_TankCleaningStep.END;	

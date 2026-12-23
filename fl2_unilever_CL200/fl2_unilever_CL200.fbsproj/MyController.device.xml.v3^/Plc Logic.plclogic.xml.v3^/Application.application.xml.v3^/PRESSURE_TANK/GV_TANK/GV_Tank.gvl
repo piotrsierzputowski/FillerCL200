@@ -16,6 +16,7 @@ VAR_GLOBAL CONSTANT
 	iTankZeroLevel				: INT := 10;	// tank level at or below this = empty (unit of rVolumeMeasureBuffertank_L)
 	// cleaning, blowing, emptying
 	TIM_TANK_EMPTY				: TIME := T#1S;	// level below the "empty" limit longer than this = tank empty
+	TANK_PRESSURE_RELEASED		: REAL := 0.2;	// [bar] tank pressure below this = released (cleaning, blowing, emptying)
 	TANK_LEVEL_HYST				: REAL := 2.0;	// maintainTankLevel: back to filling below setTankLvlMin + this
 	TIM_COLLECTOR_RELEASE		: TIME := T#10S;	// stop / alarm: J kept open before the sealing is released
 	TIM_COLLECTOR_RELEASE_START	: TIME := T#500MS;	// time for the FB to start the collector release

@@ -23,7 +23,7 @@ Legenda zaworów (pełna w S3 §0.2): **A** wlot główny zbiornika, **D** spust
 ## 2. Problemy wspólne (sprawdzone w kodzie)
 
 1. **Sygnały stacji CIP pochodzą tylko z symulacji** (`worker_MES_Sim`, `lineConfig.MES = SIMULATION`). `CIP_BlowReady` i `CIP_Stage` nie są zapisywane nigdzie – sprawdzone w FL1 i FL2. Z prawdziwą stacją CIP sekwencje stanęłyby bez timeoutu.
-2. **Warunek zrzutu ciśnienia jest zawsze spełniony:** `rPressureValue < 10`, a `rPressureValue` jest w barach (`…_Bar/100`, `worker_tank_pressure`) – 4 miejsca (Emptying ×2, Tank, Nozzles). Sekwencje nie czekają na zrzut ciśnienia.
+2. *(Poprawione w FIL-19: próg `TANK_PRESSURE_RELEASED` = 0,2 bar w `GV_Tank`, wspólny z przedmuchem; opis niżej i w tabelach kroków to stan z analizy.)* **Warunek zrzutu ciśnienia jest zawsze spełniony:** `rPressureValue < 10`, a `rPressureValue` jest w barach (`…_Bar/100`, `worker_tank_pressure`) – 4 miejsca (Emptying ×2, Tank, Nozzles). Sekwencje nie czekają na zrzut ciśnienia.
 3. **Brak kontrolowanego stopu:** stop = jeden cykl `fastStop` wszystkich zaworów + zrzut ciśnienia. Brak opróżnienia, kolejności zamykania i powrotu dysz; FB-y i master piszą równolegle do tych samych zaworów.
 4. **ERROR ustawia `done := TRUE`** we wszystkich FB – wywołujący nie odróżnia błędu od sukcesu.
 5. **Zawór D zostaje otwarty** po zakończeniu Connection, Tank i Nozzles (END/ERROR go pomijają, `STAGE_END_CLOSE_VALVES` wręcz go otwiera).
