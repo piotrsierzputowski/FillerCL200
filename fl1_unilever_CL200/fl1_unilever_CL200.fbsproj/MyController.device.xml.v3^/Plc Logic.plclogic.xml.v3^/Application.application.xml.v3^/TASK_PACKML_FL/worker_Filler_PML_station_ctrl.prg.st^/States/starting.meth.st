@@ -79,6 +79,9 @@ CASE stationPML.distep_Starting OF
 
 	2000:
 		// cleaning or venting mode
+		IF xMBParam_CleaningParamLatch THEN
+			worker_cip_param ();
+		END_IF
 		stationPML.startingError:= FALSE;
 		stationPML.startingDone := TRUE;
 		stationPML.distep_Starting := 0;
