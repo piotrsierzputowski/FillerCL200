@@ -315,3 +315,9 @@ Każdy filler obsługuje tylko swoje zawory. W `mechsettings.xml` trzeba zmieni�
 - Przyciski FL2 bez zmian (`[FL2]400067`, 16384 i 8192).
 - Do czasu zmiany przyciski FL1 nic nie robią: FL2 nie obsługuje już bitów 11 i 12.
 - Podczas produkcji danego fillera polecenie jest kasowane bez komunikatu.
+
+## FIL-30a: start mycia i odpowietrzania w FL2 (23.12.2026)
+
+Bez zmian w konfiguracji HMI. Start w trybie Cleaning lub Venting nie uruchamia w FL2 sekwencji startu produkcji, tak jak w FL1:
+- filler nie pokazuje pracy (400002.15) podczas mycia i odpowietrzania;
+- rygiel osłon i blokada UNS nie są sprawdzane przy tym starcie.
