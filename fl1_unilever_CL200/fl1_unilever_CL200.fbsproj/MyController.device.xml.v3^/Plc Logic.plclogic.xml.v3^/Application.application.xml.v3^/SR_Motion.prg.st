@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM SR_Motion
 (*
-	Purpose     : Copies rotator current/torque limits and actuals, maps physical or E3D emulated I/O, then calls the main motion program.
+	Purpose     : Copies rotator current/torque limits and actuals, maps physical I/O, then calls the main motion program.
 	Called from : SR_Main
 *)
 VAR
@@ -75,11 +75,7 @@ iCurrentRotator4	:= iuDRV_R4_ActCurrent;
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 
-IF GVL_E3D.EmulationEnabled THEN
-	E3D_InOut ();
-ELSE
-	InOut ();	
-END_IF
+InOut ();
 
 
 (* ############################################################################################################## *)
