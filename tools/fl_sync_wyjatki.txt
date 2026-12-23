@@ -40,8 +40,6 @@ ROZNE TASK/worker_mc_filler.prg.st
 ROZNE TASK/worker_pump.prg.st
 ROZNE TASK_PACKML_FL/GVL_PackML.gvl
 ROZNE TASK_PACKML_FL/worker_Filler_PML_station_ctrl.prg.st^/States/clearing.meth.st
-ROZNE TASK_PACKML_FL/worker_Filler_PML_station_ctrl.prg.st^/States/starting.meth.st
-ROZNE TASK_PACKML_FL/worker_Filler_PML_station_ctrl.prg.st^/States/stopping.meth.st
 ROZNE TASK_PACKML_FL/worker_Filler_PackML_U2.prg.st
 ROZNE TASK_PACKML_FL/worker_Filler_PackML_U2.prg.st^/controlStateFullVer.act.st
 ROZNE TASK_PACKML_FL/worker_Filler_packTagStCtrl.prg.st^/common/abort.act.st

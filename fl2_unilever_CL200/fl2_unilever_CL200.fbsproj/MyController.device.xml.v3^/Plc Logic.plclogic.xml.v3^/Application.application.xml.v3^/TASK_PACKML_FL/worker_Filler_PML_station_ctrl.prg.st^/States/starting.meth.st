@@ -21,29 +21,31 @@ CASE stationPML.distep_Starting OF
 	0:		
 		IF stationPML.startingRequest THEN
 			clearPMLStatus ();
-			// FIL-30a: cleaning and venting do not start the production sequence, as in FL1
 			IF machine.packML_u2.state.workMode.cleaning OR machine.packML_u2.state.workMode.venting THEN
 				stationPML.distep_Starting := 2000;
 			ELSE
-				stationPML.distep_Starting := 10;
+				stationPML.distep_Starting := 5;	
 			END_IF
 		END_IF
 		
+	5:
+		IF machine.state.traplockStatus THEN
+			stationPML.distep_Starting := 10;	
+		ELSE
+			machine.state.hmiReset:= TRUE;
+			stationPML.distep_Starting := 5000;
+		END_IF
+	
 	10: 
 		IF (NOT uns_blockTag) THEN
-			stationPML.distep_Starting := 20;
+			stationPML.distep_Starting := 100;
 		ELSE
 			xMB_UNS_Block:= TRUE;
 			stationPML.distep_Starting := 5000;
 		END_IF
 		
-	20:
-		IF machine.state.traplockStatus THEN
-			stationPML.distep_Starting := 500;	
-		ELSE
-			machine.state.hmiReset:= TRUE;
-			stationPML.distep_Starting := 5000;
-		END_IF
+	100:
+			stationPML.distep_Starting := 500;
 		
 	500:	
 		IF machine.state.finishProduction THEN
@@ -65,6 +67,7 @@ CASE stationPML.distep_Starting OF
 		END_IF
 		
 	1000:
+		machine.performanceFiller.main.clear ();
 		IF xMBParam_CleaningParamLatch THEN
 			worker_cip_param ();
 		END_IF
@@ -85,6 +88,7 @@ CASE stationPML.distep_Starting OF
 		IF stateChangeAborted THEN
 			stationPML.distep_Starting := 5000;
 		END_IF
+
 
 	5000:
 		machine.state.transparentMode:= FALSE;

@@ -23,12 +23,9 @@ CASE stationPML.distep_Stopping OF
 			clearPMLStatus ();
 			stationPML.timeout(IN:=FALSE, PT:=T#0S);
 			IF (NOT stationPML.timeout.Q) THEN
-				stationPML.distep_Stopping := 10;
+				stationPML.distep_Stopping := 100;
 			END_IF
 		END_IF
-		
-	10:
-		stationPML.distep_Stopping := 100;	
 		
 	100:
 		machine.state.stoping:= TRUE;
@@ -52,9 +49,9 @@ CASE stationPML.distep_Stopping OF
 		IF stateChangeAborted THEN
 			stationPML.distep_Stopping := 5000;
 		END_IF
-		
 	
 	500:
+		machine.state.stoping:= TRUE;
 		g_b_StartTankWithMFill:= FALSE;
 		stationPML.distep_Stopping := 510;
 		IF stateChangeAborted THEN
