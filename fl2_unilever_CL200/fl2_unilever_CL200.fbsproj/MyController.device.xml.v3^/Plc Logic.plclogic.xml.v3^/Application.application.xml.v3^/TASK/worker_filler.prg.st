@@ -196,9 +196,9 @@ fillerMachine.dosingModule.param.firstDose				:= 0.1;
 fillerMachine.dosingModule.param.totalDose				:= 0.9;
 fillerMachine.dosingModule.param.simulateTimeCycle		:= 4.01;
 
-fillerMachine.dosingModule.param.totalDoseMin			:= rTotalDoseMin;
-fillerMachine.dosingModule.param.totalDoseMax			:= rTotalDoseMax;
-fillerMachine.dosingModule.param.checkMinMax			:= FALSE;
+fillerMachine.dosingModule.param.totalDoseMin			:= rTotalDoseMin/10;
+fillerMachine.dosingModule.param.totalDoseMax			:= rTotalDoseMax/10;
+fillerMachine.dosingModule.param.checkMinMax			:= TRUE;	// FIL-30a: dose outside min/max from the recipe = ProductOk NOT_OK, as in FL1
 
 
 fillerMachine.dosingModule.param.numberOfNozzles := machine.config.iNozzleNumbers;
