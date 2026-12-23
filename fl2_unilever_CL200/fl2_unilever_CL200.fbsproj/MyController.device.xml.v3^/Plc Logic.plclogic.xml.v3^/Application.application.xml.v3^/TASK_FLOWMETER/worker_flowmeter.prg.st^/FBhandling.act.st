@@ -70,7 +70,7 @@ FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	
 	fillerMachine.nozzleDosing[idxNozzle].param.simON					:= FALSE;
 	fillerMachine.nozzleDosing[idxNozzle].param.leakDetectionON			:= xMBPar_LeakDetection;
-	fillerMachine.nozzleDosing[idxNozzle].param.simulateTimeCycle		:= 5.0;
+	fillerMachine.nozzleDosing[idxNozzle].param.simulateTimeCycle		:= WORD_TO_REAL(wMB_PosValveCorrDosingTime)/10.0;
 	
 	IF xMB_AutoVentingStart AND machine.fillerAutoVenting.state.firstNozzleTestCycles THEN
 		fillerMachine.nozzleDosing[idxNozzle].param.totalDose				:= 1000;	

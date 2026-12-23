@@ -190,7 +190,7 @@ fillerMachine.dosingModule.param.maxTimeCycle				:= WORD_TO_REAL(wMB_Plc_DosMaxT
 	
 fillerMachine.dosingModule.param.firstDose				:= 0.1;
 fillerMachine.dosingModule.param.totalDose				:= 0.9;
-fillerMachine.dosingModule.param.simulateTimeCycle		:= 3.0;
+fillerMachine.dosingModule.param.simulateTimeCycle		:= WORD_TO_REAL(wMB_PosValveCorrDosingTime)/10.0;	// [s] target dosing time of the Burkert position correction
 
 fillerMachine.dosingModule.param.totalDoseMin			:= rTotalDoseMin/10;
 fillerMachine.dosingModule.param.totalDoseMax			:= rTotalDoseMax/10;
