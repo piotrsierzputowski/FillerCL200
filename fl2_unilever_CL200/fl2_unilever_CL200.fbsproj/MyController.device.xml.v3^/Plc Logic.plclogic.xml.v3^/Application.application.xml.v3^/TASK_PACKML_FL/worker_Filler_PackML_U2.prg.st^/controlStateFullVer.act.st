@@ -111,12 +111,22 @@ distep_CheckFillerMode:= 30;
 
 30:
 IF (actFillerMode = 0) THEN
+	xMB_AutoVentingStart:= FALSE;
+	xMB_AutoCleaning:= FALSE;
 	machine.packML_u2.drive.changeWorkMode(select := ET_UnitModes.Production);
 ELSIF (actFillerMode = 1) THEN
+	xMB_AutoVentingStart:= FALSE;
 	machine.packML_u2.drive.changeWorkMode(select := ET_UnitModes.Cleaning);
 ELSIF (actFillerMode = 2) THEN
+	xMB_AutoCleaning:= FALSE;
 	machine.packML_u2.drive.changeWorkMode(select := ET_UnitModes.Venting);
+ELSIF (actFillerMode = 3) THEN	// FIL-30b: filler switched off = Manual, as in FL1
+	xMB_AutoVentingStart:= FALSE;
+	xMB_AutoCleaning:= FALSE;
+	machine.packML_u2.drive.changeWorkMode(select := ET_UnitModes.Manual);
 ELSE
+	xMB_AutoVentingStart:= FALSE;
+	xMB_AutoCleaning:= FALSE;
 	machine.packML_u2.drive.changeWorkMode(select := ET_UnitModes.Production);
 END_IF
 distep_CheckFillerMode:= 0;
