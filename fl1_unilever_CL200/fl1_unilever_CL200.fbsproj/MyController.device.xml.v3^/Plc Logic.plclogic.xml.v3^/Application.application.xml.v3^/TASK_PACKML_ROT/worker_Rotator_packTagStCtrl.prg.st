@@ -404,7 +404,9 @@ CASE distep_packTagCtrlLine OF
 		distep_packTagCtrlLine := 5100;
 		IF xStopGlobal OR xAbortGlobal THEN
 			packtag.stationMaster.cmd.stop := FALSE;
-			machine.packTagStCtrl[i].drive.cmd.stop := FALSE;
+			FOR i:=0 TO NBR_STATIONS_1 DO
+				machine.packTagStCtrl[i].drive.cmd.stop := FALSE;
+			END_FOR
 			distep_packTagCtrlLine := 0;
 		END_IF
 		
