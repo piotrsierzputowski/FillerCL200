@@ -75,7 +75,7 @@ wMB_Plc_TotalDoseMax_H			:= wMBDos_TotalDoseMax_H;
 xClrCorDosing					:= wMBDos_Cmd.10;
 wMBDos_Cmd.10 := FALSE;
 
-rTotalDose := wMB_Plc_TotalDoseL + wMB_Plc_TotalDoseH*16#FFFF;
+rTotalDose := UDINT_TO_REAL(WORD_TO_UDINT(wMB_Plc_TotalDoseL) + WORD_TO_UDINT(wMB_Plc_TotalDoseH) * UDINT#65536);
 FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	rNozzleCorr[idxNozzle] := INT_TO_REAL(WORD_TO_INT(wMB_Plc_NozzleCorr[idxNozzle]));
 END_FOR

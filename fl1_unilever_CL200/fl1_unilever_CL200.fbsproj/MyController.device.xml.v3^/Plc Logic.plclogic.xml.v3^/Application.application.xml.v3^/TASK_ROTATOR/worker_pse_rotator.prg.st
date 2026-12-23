@@ -78,7 +78,7 @@ rotatorMachine.pseRotatorCamera.ethIP.wActualPosH				:= iwPSE_RotatorAdj_actual_
 rotatorMachine.pseRotatorCamera.InSingleMot.ActualSpeed			:= iwPSE_RotatorAdj_actual_speed;
 rotatorMachine.pseRotatorCamera.InSingleMot.ParamIdent			:= iwPSE_RotatorAdj_PKE;
 rotatorMachine.pseRotatorCamera.InSingleMot.Index				:= iwPSE_RotatorAdj_IND;
-rotatorMachine.pseRotatorCamera.InSingleMot.ParamValue			:= iwPSE_RotatorAdj_PWE_L + (16#FFFF * iwPSE_RotatorAdj_PWE_H);
+rotatorMachine.pseRotatorCamera.InSingleMot.ParamValue			:= WORD_TO_UDINT(iwPSE_RotatorAdj_PWE_L) + WORD_TO_UDINT(iwPSE_RotatorAdj_PWE_H) * UDINT#65536;
 
 rotatorMachine.pseRotatorCamera.ethIP.wStatusWord				:=  iwPSE_RotatorAdj_status_word;
 

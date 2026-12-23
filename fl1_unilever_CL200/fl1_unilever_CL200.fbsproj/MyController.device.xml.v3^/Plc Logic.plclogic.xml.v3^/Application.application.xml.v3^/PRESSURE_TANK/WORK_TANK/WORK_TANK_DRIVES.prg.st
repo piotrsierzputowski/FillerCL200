@@ -76,7 +76,7 @@ machine.tankVolume.param.setPointVENTING		:= 190.0;
 
 iCycleDuringCompleting:= 4;
 rTankTotal:= 700.0;
-rOneBottleVolume:= WORD_TO_REAL(wMB_Plc_TotalDoseL + wMB_Plc_TotalDoseH*16#FFFF) / 10000;
+rOneBottleVolume:= UDINT_TO_REAL(WORD_TO_UDINT(wMB_Plc_TotalDoseL) + WORD_TO_UDINT(wMB_Plc_TotalDoseH) * UDINT#65536) / 10000;
 rOneCycleVolume:= 32 * rOneBottleVolume;
 rCompletingVolume:=  iCycleDuringCompleting * rOneCycleVolume;
 rPiggingLevelNeed:= (rCompletingVolume/rTankTotal) * 100.0;

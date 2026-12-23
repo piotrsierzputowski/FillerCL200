@@ -179,8 +179,8 @@ xSpillwayPressureDownEN:= 	TRUE;
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-rTotalDoseMin:= wMB_Plc_TotalDoseMin_L + wMB_Plc_TotalDoseMin_H * 16#FFFF;
-rTotalDoseMax:= wMB_Plc_TotalDoseMax_L + wMB_Plc_TotalDoseMax_H * 16#FFFF;
+rTotalDoseMin:= UDINT_TO_REAL(WORD_TO_UDINT(wMB_Plc_TotalDoseMin_L) + WORD_TO_UDINT(wMB_Plc_TotalDoseMin_H) * UDINT#65536);
+rTotalDoseMax:= UDINT_TO_REAL(WORD_TO_UDINT(wMB_Plc_TotalDoseMax_L) + WORD_TO_UDINT(wMB_Plc_TotalDoseMax_H) * UDINT#65536);
 
 (* ############################################################################################################## *)
 fillerMachine.dosingModule.param.dosingON					:= xMBPar_DosingON;

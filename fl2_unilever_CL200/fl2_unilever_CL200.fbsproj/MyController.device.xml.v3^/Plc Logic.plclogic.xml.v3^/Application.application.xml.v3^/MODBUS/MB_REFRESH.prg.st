@@ -298,10 +298,10 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################### *)
 wCNT_CONST_L:= DINT_TO_WORD (constCounter);
-wCNT_CONST_H:= DINT_TO_WORD (constCounter/16#FFFF);
+wCNT_CONST_H:= DINT_TO_WORD (constCounter/65536);
 
 wCNT_GOOD_L:= DINT_TO_WORD (userCounter);
-wCNT_GOOD_H:= DINT_TO_WORD (userCounter/16#FFFF);
+wCNT_GOOD_H:= DINT_TO_WORD (userCounter/65536);
 	
 g_W_Performance_ALL:= wFillerPerformance;
 

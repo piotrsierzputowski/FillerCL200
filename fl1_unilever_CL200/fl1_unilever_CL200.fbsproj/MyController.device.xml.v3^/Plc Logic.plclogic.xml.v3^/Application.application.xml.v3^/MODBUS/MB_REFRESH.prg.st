@@ -296,17 +296,17 @@ END_IF
 (* ###################################################################################################################### *)
 (* ###################################### *)
 wCNT_CONST_L:= DINT_TO_WORD (constCounter);
-wCNT_CONST_H:= DINT_TO_WORD (constCounter/16#FFFF);
+wCNT_CONST_H:= DINT_TO_WORD (constCounter/65536);
 
 IF machine.param.fl1_production THEN
 wCNT_GOOD_L:= DINT_TO_WORD (userCounter);
-wCNT_GOOD_H:= DINT_TO_WORD (userCounter/16#FFFF);
+wCNT_GOOD_H:= DINT_TO_WORD (userCounter/65536);
 ELSIF machine.param.fl2_production THEN
 	wCNT_GOOD_L:= DINT_TO_WORD (ETH_FL2ToFL1_UserCounter);
-	wCNT_GOOD_H:= DINT_TO_WORD (ETH_FL2ToFL1_UserCounter/16#FFFF);
+	wCNT_GOOD_H:= DINT_TO_WORD (ETH_FL2ToFL1_UserCounter/65536);
 ELSE
 	wCNT_GOOD_L:= DINT_TO_WORD (userCounter);
-	wCNT_GOOD_H:= DINT_TO_WORD (userCounter/16#FFFF);
+	wCNT_GOOD_H:= DINT_TO_WORD (userCounter/65536);
 END_IF
 	
 IF machine.param.fl1_production THEN
