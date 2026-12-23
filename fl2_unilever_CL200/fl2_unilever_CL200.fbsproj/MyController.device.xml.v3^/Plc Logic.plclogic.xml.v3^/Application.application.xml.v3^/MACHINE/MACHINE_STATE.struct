@@ -94,18 +94,10 @@ STRUCT
 	paxFeederTrig					: BOOL;
 	
 	
-	containerLevel					: REAL;
-	liquidCycleVolume				: REAL;
-	containerOK						: BOOL;
-	containerCmdSubLiquidCycle		: BOOL;
-	
-	
 	paxChangingMode					: BOOL;
 	paxAdjustingCounter				: INT;
 	paxAdjustingenableMovePax		: BOOL;
 	
-	
-	containerEmpty					: BOOL;
 	
 	
 	

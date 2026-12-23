@@ -20,7 +20,7 @@ Rozszerzona lista różnic zamierzonych (dopisać do FIL-30a): FL1 jest masterem
 
 Sprawdzone przeze mnie w kodzie (poprawiają raporty cząstkowe):
 - `safetyStatus.estopComplete` w FL2 jest zasilane: cała struktura `machine.safetyStatus:= ETH_PDPToFl2_safetyStatus`. Przejście FL2 na enable napędów jak w FL1 (G1 #27) jest więc możliwe.
-- FL2: `containerOK:= TRUE` na sztywno w `worker_filler`, `worker_container` nie jest wywoływany (potwierdzone).
+- FL2: `containerOK:= TRUE` na sztywno w `worker_filler`, `worker_container` nie jest wywoływany (potwierdzone). **Usunięte 2026-12-23 z obu projektów.**
 - FL2 nie przypisuje nigdzie `ETH_FL2ToFL1_ClnVentActive` – blokada mycia/odpowietrzania w kierunku FL2→FL1 nie działa (potwierdzone; FL1 ma przypisanie w `WORK_ETH_CHG`).
 - FL1: `iwEthernetIP_IW9` czytane jednocześnie jako sygnały Rotator2 i jako `ProductOk[1..8]` (potwierdzone).
 - `worker_ethip_params` (strojenie Burkertów, IP na sztywno .81 i .83) istnieje i jest wywoływany tylko w FL2.
@@ -31,7 +31,7 @@ Sprawdzone przeze mnie w kodzie (poprawiają raporty cząstkowe):
 | D2 | Enable napędów P1/N1: FL1 status safety, FL2 `emergencyDelayed` (ten sam status z opóźnieniem załączenia 2 s) | safety/ruch | **zrobione 2026-12-23** (FL2): `emergencyDelayed` AND status safety; opóźnienie 2 s zostaje celowo |
 | D3 | MAN_INIT FL2 w `fl2_production`: pomija sekwencję P1, PSE→praca inaczej | ruch | wziąć FL1 (smoke test na FL2) |
 | D4 | MAN_INIT FL2: `CLOSE_NOZZLES` na końcu init, brak `TRAY_WAIT` i `CLEANING_OFF`, timeout N1 60 vs 120 s | dozowanie | wziąć FL1, ale sprawdzić, czy zamykanie dysz to poprawka |
-| D5 | Dozowanie FL2: `containerOK` TRUE, `checkMinMax:= FALSE`, `totalDoseMin/Max` bez /10; `centerOnlyCheck` **zrobione 2026-12-23** (FALSE jak w FL1) | dozowanie | wziąć FL1; sprawdzić jednostki dawki na HMI FL2 |
+| D5 | Dozowanie FL2: kontrola dawki min/max, `centerOnlyCheck`, pojemnik | dozowanie | **zrobione 2026-12-23**: `checkMinMax` TRUE i limity /10 jak w FL1, `centerOnlyCheck` FALSE jak w FL1, obsługa pojemnika usunięta z FL1 i FL2 |
 | D6 | Centrownik FL2: sprawdzanie zamknięcia wyłączone | ruch | wziąć FL1 (czujniki z FL1 przez ETH) |
 | D7 | `ETH_FL2ToFL1_ClnVentActive` nie wysyłany przez FL2 | blokada | dodać do FL2 (jak FL1) |
 | D8 | Zawór K mycia: w FL1 wyjście `qwModule_12_QW0.5:= FALSE`, w FL2 sterowany | mycie | do schematu (Y1710 na FL1) |
@@ -199,12 +199,12 @@ FL1 = wzorzec. „FL1 only” / „FL2 only” = kod istnieje tylko w jednym pro
 
 - **#18** – ES12–14 / ES15–17: na której stacji fizycznie są skrzynki kluczy i czy FL2 ma je czytać z PDP `stopStatus.11–13`; trzeba schematu safety.
 - **#20** – lampki ES12–14: wersja FL1 zakłada wspólne skrzynki dla FL1+FL2+MC. Jeśli każda nalewaczka ma własne, wersja FL2 (DoorLock) może być poprawna dla FL2.
-- **#24** – `centerOnlyCheck`: FL2 ma „cykl tylko-centrowanie” na starcie produkcji (wykrywanie braku butelek). FL1 to wyłączył; nie wiadomo, czy celowo.
-- **#23** – skala `totalDoseMin/Max` (/10) i `checkMinMax`: FL1 wygląda na nowszy, ale trzeba sprawdzić jednostki na HMI FL2, zanim kontrola zacznie generować błędy dawki.
+- **#24** – `centerOnlyCheck`: FL2 ma „cykl tylko-centrowanie” na starcie produkcji (wykrywanie braku butelek). FL1 to wyłączył; nie wiadomo, czy celowo. **Rozstrzygnięte 2026-12-23: jak FL1.**
+- **#23** – skala `totalDoseMin/Max` (/10) i `checkMinMax`: FL1 wygląda na nowszy, ale trzeba sprawdzić jednostki na HMI FL2, zanim kontrola zacznie generować błędy dawki. **Rozstrzygnięte 2026-12-23: jak FL1.**
 - **#29** – `center.init()` po błędzie czujnika (FL2) może być poprawką; FL1 tego nie ma.
 - **#35** – maska `estopStatus OR 2#1111_1111_11...` w FL1: nie wiadomo, czy FL2 PDP ma te same bity nieużywane.
 - **#27/#28/#51** – źródło `TrayInSens` na FL2 oraz `inEndSensor OR NOT fl2_production`: po przejściu na FL1 sprawdzić, że FL2 nie zgłasza alarmów rynienki/centrownika, gdy produkuje FL1.
-- **#7/#22** – włączenie `worker_container` na FL2 i odblokowanie `containerOK`: najpierw sprawdzić, czy operator na FL2 obsługuje dodawanie pojemnika w HMI.
+- **#7/#22** – włączenie `worker_container` na FL2 i odblokowanie `containerOK`: najpierw sprawdzić, czy operator na FL2 obsługuje dodawanie pojemnika w HMI. **Rozstrzygnięte 2026-12-23: obsługa pojemnika usunięta z FL1 i FL2.**
 - **#52/#53/#59** – mapowanie I/O Festo (dysze, zawór X): przesunięcia wyglądają na różnicę modułów sprzętowych. Potwierdzić z konfiguracją CPX-AP/schematem; nie ujednolicać w ciemno.
 - **#40/#41** – czujniki hamulców dysz FL1/FL2 i wspólna kolumna sygnalizacyjna tylko na FL1: prawdopodobnie zamierzone (zasoby wspólne), ale nie ma ich na liście różnic zamierzonych.
 

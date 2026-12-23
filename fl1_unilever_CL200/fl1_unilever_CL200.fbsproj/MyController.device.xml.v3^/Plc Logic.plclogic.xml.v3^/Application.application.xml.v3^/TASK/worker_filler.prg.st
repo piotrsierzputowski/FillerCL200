@@ -137,8 +137,6 @@ IF xMBPar_DosingON THEN
 			END_IF
 		END_IF
 		
-		machine.state.containerCmdSubLiquidCycle:=  TRUE;
-		
 	END_IF
 ELSE
 	IF machine.state.active OR machine.state.transparentMode THEN
@@ -289,7 +287,6 @@ fillerMachine.fillerModule.drive (
 	testCycle:= xMB_FillerTestCycleRunning,
 	prodEnd:= machine.state.finishProduction,
 	pressureOK:= machine.tankVolume.state.tankPressureOK OR (NOT xMBPar_DosingON),
-	containerOK:= machine.state.containerOK OR (NOT xMBPar_DosingON),
 	liquidRefilling:= xMBPar_DosingStopDuringRefill AND machine.io.out.ProductFeedingBuffertank,
 	stopping:= machine.state.stoping,
 	centerOnlyCheck:=  FALSE,//(*ETH_EndProduction_PaxFeeder.endProdActive OR*) machine.state.startProduction,

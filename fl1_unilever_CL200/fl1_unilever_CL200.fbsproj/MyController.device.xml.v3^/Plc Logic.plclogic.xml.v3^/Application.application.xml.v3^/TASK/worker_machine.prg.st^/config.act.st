@@ -133,8 +133,6 @@ machine.config.startFromCapper			:= TRUE;
 machine.config.fp60Mode					:= FALSE;
 machine.config.capperEn					:= FALSE;
 
-machine.config.containerEn				:= FALSE;
-
 machine.config.centerDownDuringHMove	:= FALSE;
 
 	

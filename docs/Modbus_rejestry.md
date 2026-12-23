@@ -129,7 +129,7 @@ Kolumna FL: rejestr używany w kodzie FL1, FL2 lub obu. Rejestry, których kod n
 | 403001 | 3000 | `wMB_TankState` | tank state: work, start, auto/manual, stop, power, low level | oba |
 | 403008 | 3007 | `wMB_TankStateManual` | tank manual functions, water / buffer tank air, pumps | oba |
 | 403009 | 3008 | `wMB_TankStateOptions` | tank options and forced functions, confirm step window | oba |
-| 403010 | 3009 | `wMB_TankStateContainer` | container empty, buffer tank pressure control valve | oba |
+| 403010 | 3009 | `wMB_TankStateAdjValve` | buffer tank pressure control valve | oba |
 | 403014 | 3013 | `wMB_TankStateAuxValves` | dosing speed, refill pump, washing, prop cleaning, sprayball valves | oba |
 | 403029 | 3028 | `wMB_TankStatePumps` | high max level, pump leak / feedback | oba |
 | 403030 | 3029 | `wMB_TankStateBufferValvesOpen` | buffer tank valves open | oba |
@@ -146,8 +146,6 @@ Kolumna FL: rejestr używany w kodzie FL1, FL2 lub obu. Rejestry, których kod n
 | 403071 | 3070 | `wMBStop_BufferValves` | buffer tank valves, rinsing, CIP valve T - reset | oba |
 | 403072 | 3071 | `wMBRun_TankValves` | tank valves A ... S - set | oba |
 | 403073 | 3072 | `wMBStop_TankValves` | tank valves A ... S - reset | oba |
-| 403074 | 3073 | `wMBRun_Container` | container add / clear - set | oba |
-| 403075 | 3074 | `wMBStop_Container` | container add / clear - reset | oba |
 | 403076 | 3075 | `wMBRun_TankAuxValves` | refill pump, washing, prop cleaning valves - set | oba |
 | 403077 | 3076 | `wMBStop_TankAuxValves` | refill pump, washing, prop cleaning valves - reset | oba |
 | 403100 | 3099 | `wMBPar_Tank` | tank parameters: fast flow, water for cleaning, clean in loop | oba |

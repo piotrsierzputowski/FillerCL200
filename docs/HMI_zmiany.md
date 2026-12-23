@@ -277,3 +277,21 @@ Bez zmian w konfiguracji HMI: adresy i teksty zostają, ale poniższe elementy z
 
 - Przy przepełnieniu mogą pojawić się dwa alarmy: ten i `xMBErr_TankOverfill` (401004.2) albo `xMBErr_Tank_HHLevelSesnor` (401012.15).
 - Parametry maks. poziomu %MW3153 (produkcja) i %MW3148 (mycie) muszą być wyraźnie poniżej 99 %.
+
+## FIL-30a: usunięta obsługa pojemnika (23.12.2026, FL1 = FL2)
+
+Funkcja była wyłączona w konfiguracji obu fillerów (`containerEn` = FALSE). Adresy są wolne, PLC ich nie używa. Elementy HMI do usunięcia:
+
+| Co | Adres | Plik HMI | Status HMI |
+|---|---|---|---|
+| Okno „Container empty” (`FUN.WINDOW.CONTAINER.EMPTY`) | `[PTANK1]400010.0` (403010.0), zawsze 0 | `fun.xml` | do usunięcia |
+| Przyciski „Add” i „Clear” pojemnika (`FLn.FL.CONTAINER.ADD`, `FLn.FL.CONTAINER.CLR`) | `[PTANKn]400074`, `400075` (403074, 403075) | `mechsettings.xml` | do usunięcia |
+| „Air pressure dropping valve opening level” (`FLn.MECH.PTANK.PRESSURE.DROP.VALVE.OPENING.LEVEL`) | `[PTANKn]400116` (403116) | `menu.xml` | do usunięcia: w PLC pod tym adresem była tylko ilość dodawana do pojemnika, parametr nie sterował zaworem |
+
+- Poziom pojemnika 403034 (%MW3033) usunięty z PLC, HMI go nie używało.
+- Bit 403010.14 (zawór regulacji ciśnienia zbiornika buforowego) bez zmian.
+- „Feeding source” (`[PTANKn]400100.1`, Pipeline/Container) to inna funkcja, bez zmian w tym zadaniu.
+
+## FIL-30a: kontrola dawki min/max w FL2 (23.12.2026)
+
+Bez zmian w konfiguracji HMI. „Total dose minimum/maximum” (`[DOS2]400157`, `400159`) zaczynają działać w FL2 tak jak w FL1: dawka poza zakresem = ProductOk NOT_OK, bez alarmu. W każdej recepturze dawka musi leżeć między min i max.

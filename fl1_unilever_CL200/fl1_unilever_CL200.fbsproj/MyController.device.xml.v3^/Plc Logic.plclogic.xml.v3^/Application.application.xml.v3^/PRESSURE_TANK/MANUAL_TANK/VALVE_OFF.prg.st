@@ -24,7 +24,7 @@ PROGRAM VALVE_OFF
 	              WORK_TST_DOSING, work_ethIP_mc_in, work_ethIP_mc_out, worker_Filler_PML_station_ctrl,
 	              worker_Filler_PackML_U2, worker_Filler_packTagStCtrl, worker_MES_Sim, worker_PackOS,
 	              worker_Rotator_PML_station_ctrl, worker_Rotator_PackML_U2, worker_Rotator_packTagStCtrl,
-	              worker_alrArray, worker_autoVenting, worker_container, worker_festo_in, worker_festo_out,
+	              worker_alrArray, worker_autoVenting, worker_festo_in, worker_festo_out,
 	              worker_filler, worker_flowmeter, worker_machine, worker_mc_filler, worker_modbusMaster,
 	              worker_nozzle_for_clean, worker_positioner_valves, worker_printf, worker_production,
 	              worker_pse_motors, worker_pse_rotator, worker_rotatorStation1,

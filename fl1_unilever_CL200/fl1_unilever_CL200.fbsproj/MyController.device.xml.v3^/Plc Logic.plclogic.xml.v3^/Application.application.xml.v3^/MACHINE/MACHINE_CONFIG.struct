@@ -64,7 +64,6 @@ STRUCT
 	
 	fp60Mode					: BOOL;
 	
-	containerEn					: BOOL;
 	centerDownDuringHMove		: BOOL;
 	
 	uiMachineNr					: UINT;

@@ -21,7 +21,7 @@ PROGRAM Rotator_ClrAlarmAuto
 	              WORK_TANK_DRIVES, WORK_TST_DOSING, work_ethIP_mc_in, work_ethIP_mc_out,
 	              worker_Filler_PML_station_ctrl, worker_Filler_PackML_U2, worker_MES_Sim, worker_PackOS,
 	              worker_Rotator_PML_station_ctrl, worker_Rotator_PackML_U2, worker_alrArray, worker_autoVenting,
-	              worker_cip_param, worker_container, worker_festo_in, worker_festo_out, worker_filler,
+	              worker_cip_param, worker_festo_in, worker_festo_out, worker_filler,
 	              worker_flowmeter, worker_machine, worker_modbusMaster, worker_nozzle_for_clean,
 	              worker_positioner_valves, worker_production, worker_rotatorStation1, worker_rotatorStation2,
 	              worker_safety_hmi
