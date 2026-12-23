@@ -31,7 +31,6 @@ IF xResetHMI OR (TP_resetCmd.Q AND (NOT tpTrig_resetCmd)) THEN
 	IF TP_resetCmd.Q THEN
 		tpTrig_resetCmd:= TRUE;
 	END_IF
-	iCntReset:= iCntReset + 1;
 
 		IF machine.safetyStatus.estopComplete AND machine.safetyStatus.fillerRDY THEN
 			IF machine.packML_u2.state.workState.aborted THEN

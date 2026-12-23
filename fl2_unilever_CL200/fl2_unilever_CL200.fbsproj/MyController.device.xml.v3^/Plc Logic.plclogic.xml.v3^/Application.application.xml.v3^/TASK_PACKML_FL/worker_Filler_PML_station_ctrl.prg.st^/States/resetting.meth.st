@@ -26,15 +26,15 @@ CASE stationPML.distep_Resetting OF
 			stationPML.distep_Resetting := 100;
 		END_IF
 		
-	100:	
+	100:		
 		stationPML.timeout(IN:=FALSE, PT:=T#0S);
 		IF machine.param.fl1_production AND machine.param.fl2_production THEN
 			xMBErr_WorkModeSetFault:= TRUE;	
 			stationPML.distep_Resetting := 5000;
 		ELSE
 			IF (NOT stationPML.timeout.Q) THEN
-				stationPML.distep_Resetting := 200;
-			END_IF
+			stationPML.distep_Resetting := 200;
+		END_IF
 		END_IF
 		
 	200:
@@ -51,7 +51,8 @@ CASE stationPML.distep_Resetting OF
 		IF (NOT stationPML.timeout.Q) THEN
 			stationPML.distep_Resetting := 500;
 		END_IF
-	
+		
+		
 	500:
 		IF (NOT machine.state.active) THEN
 			// FIL-72: initialization already running: wait for its end, otherwise clear the old status and start it
@@ -69,7 +70,7 @@ CASE stationPML.distep_Resetting OF
 		IF stateChangeAborted THEN
 			stationPML.distep_Resetting := 5000;
 		END_IF
-	
+		
 	510:
 		stationPML.timeout(IN:=TRUE, PT:=T#10S);
 		IF machine.state.initializationRunning THEN
@@ -92,6 +93,7 @@ CASE stationPML.distep_Resetting OF
 			stationPML.distep_Resetting := 5000;
 		END_IF
 	
+	
 	600:
 		stationPML.timeout(IN:= FALSE, PT:= , Q=> , ET=> );
 		IF (NOT stationPML.timeout.Q) THEN
@@ -104,8 +106,8 @@ CASE stationPML.distep_Resetting OF
 				machine.vBurkPos[inx].openValve();
 				wMB_BurkertAllActPos:=1000;
 			ELSE 
-		wMB_BurkertAllActPos:=wMB_BurkertAllSetPoint;
-			machine.vBurkPos[inx].setPosition ();	
+				wMB_BurkertAllActPos:=wMB_BurkertAllSetPoint;
+				machine.vBurkPos[inx].setPosition ();	
 			END_IF		
 		END_FOR
 		stationPML.distep_Resetting := 620;	
@@ -127,7 +129,7 @@ CASE stationPML.distep_Resetting OF
 			stationPML.distep_Resetting := 5000;
 		ELSIF machine.state.globalAlarm THEN
 			stationPML.distep_Resetting := 5000;
-		ELSIF (NOT machine.safetyStatus.fillerRDY) OR ETH_PDPToFl2_SafetyOff THEN
+		ELSIF (NOT machine.safetyStatus.fillerRDY) OR ETH_PDPToFl_SafetyOff THEN
 			stationPML.distep_Resetting := 5000;
 		END_IF 
 		IF stateChangeAborted THEN
@@ -136,6 +138,7 @@ CASE stationPML.distep_Resetting OF
 		
 	630:
 		stationPML.distep_Resetting := 1000;
+
 	
 	
 	1000:

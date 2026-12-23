@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_Filler_packTagStCtrl
 (*
-	Purpose     : Coordinates line-wide reset/start/stop/abort/finish production commands across PackML stations via pack tags.
+	Purpose     : Coordinates filler PackML station commands (abort, reset, start, stop, complete) with line PackTags.
 	Called from : worker_Filler_PackML_U2
 *)
 VAR
@@ -32,18 +32,7 @@ VAR
 	R_TRIG_abortGlobal: R_TRIG;
 	R_TRIG_finishProd: R_TRIG;
 	
-	R_TRIG_resetCmd: R_TRIG;
-	R_TRIG_stopCmd: R_TRIG;
-	R_TRIG_startCmd: R_TRIG;
-	R_TRIG_abortCmd: R_TRIG;
-	
 	xAbortTrig		: BOOL;
-	
-	TON_TraplockOff	: TON;
-	xTraplockOff	: BOOL;
-	iCntAbort1: INT;
-
-	iCntReset: INT;
 	
 	TP_resetCmd	: TP;
 	TP_stopCmd	: TP;
@@ -56,7 +45,10 @@ VAR
 	tpTrig_abortCmd	: BOOL;
 	
 	xTrapLockStop : BOOL;
-	
+
+	TON_TraplockOff	: TON;
+	xTraplockOff	: BOOL;
+
 	diStep_MCComplete: DINT := 0;	
 	xTestComplete : BOOL;
 	

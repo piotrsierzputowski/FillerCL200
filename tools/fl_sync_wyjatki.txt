@@ -19,15 +19,10 @@ ROZNE UA_DATA/worker_UAData.prg.st
 
 # --- Etap 3: male roznice, do zastapienia parametrami stacji
 ROZNE CONFIG_LINE/worker_line_config.prg.st^/simulation_config.meth.st
-ROZNE GV/GVL.gvl
 ROZNE MACHINE/MACHINE_GENERAL.struct
 ROZNE MANUAL/MAN_AX_NOZZLES.prg.st
-ROZNE MODBUS/GV_Filler/GV_MB_Param.gvl
-ROZNE MODBUS/GV_Filler/GV_MB_State.gvl
 ROZNE MODBUS/MB_REFRESH.prg.st
-ROZNE MODBUS/MB_SendAlarm/ALARM_ENUM.enum
 ROZNE MODBUS/MB_SendAlarm/MB_SendAlarm.prg.st
-ROZNE MODBUS/MB_SendAlarm/MB_SendAlarm.prg.st^/tcp_connect.act.st
 ROZNE MODBUS/MB_SendAlarm/MB_SendAlarm.prg.st^/write_alarms_array.act.st
 ROZNE MODBUS/MB_StartStop.prg.st
 ROZNE MOTIONS/MOTIONS_INIT.prg.st
@@ -41,19 +36,15 @@ ROZNE SR_Motion.prg.st
 ROZNE SR_Motion.prg.st^/InOut.act.st
 ROZNE TASK/worker_actuators.prg.st
 ROZNE TASK/worker_drives.prg.st
-ROZNE TASK/worker_filler.prg.st
 ROZNE TASK/worker_mc_filler.prg.st
 ROZNE TASK/worker_pump.prg.st
-ROZNE TASK_FLOWMETER/worker_flowmeter.prg.st^/manual.act.st
 ROZNE TASK_PACKML_FL/GVL_PackML.gvl
 ROZNE TASK_PACKML_FL/worker_Filler_PML_station_ctrl.prg.st
 ROZNE TASK_PACKML_FL/worker_Filler_PML_station_ctrl.prg.st^/States/clearing.meth.st
-ROZNE TASK_PACKML_FL/worker_Filler_PML_station_ctrl.prg.st^/States/resetting.meth.st
 ROZNE TASK_PACKML_FL/worker_Filler_PML_station_ctrl.prg.st^/States/starting.meth.st
 ROZNE TASK_PACKML_FL/worker_Filler_PML_station_ctrl.prg.st^/States/stopping.meth.st
 ROZNE TASK_PACKML_FL/worker_Filler_PackML_U2.prg.st
 ROZNE TASK_PACKML_FL/worker_Filler_PackML_U2.prg.st^/controlStateFullVer.act.st
-ROZNE TASK_PACKML_FL/worker_Filler_packTagStCtrl.prg.st
 ROZNE TASK_PACKML_FL/worker_Filler_packTagStCtrl.prg.st^/common/abort.act.st
 ROZNE TASK_PACKML_FL/worker_Filler_packTagStCtrl.prg.st^/common/reset.act.st
 ROZNE TASK_PACKML_FL/worker_Filler_packTagStCtrl.prg.st^/common/start.act.st

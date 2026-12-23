@@ -45,7 +45,6 @@ IF xAbortHMI  OR xAbortTrig OR (TP_abortCmd.Q AND (NOT tpTrig_abortCmd)) THEN
 	END_IF
 	IF NOT machine.packML_u2.state.workState.aborted THEN
 		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Abort);
-		iCntAbort1:= iCntAbort1 + 1;
 	END_IF
 END_IF
 IF packTag.stations[STATION_FILLER].cmd.abort AND machine.packML_u2.state.workState.aborted THEN

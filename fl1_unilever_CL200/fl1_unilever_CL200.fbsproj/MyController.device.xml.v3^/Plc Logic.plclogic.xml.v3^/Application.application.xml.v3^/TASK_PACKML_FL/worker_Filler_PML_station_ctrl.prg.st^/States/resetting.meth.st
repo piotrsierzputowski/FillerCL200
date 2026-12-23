@@ -129,7 +129,7 @@ CASE stationPML.distep_Resetting OF
 			stationPML.distep_Resetting := 5000;
 		ELSIF machine.state.globalAlarm THEN
 			stationPML.distep_Resetting := 5000;
-		ELSIF (NOT machine.safetyStatus.fillerRDY) OR ETH_PDPToFl1_SafetyOff THEN
+		ELSIF (NOT machine.safetyStatus.fillerRDY) OR ETH_PDPToFl_SafetyOff THEN
 			stationPML.distep_Resetting := 5000;
 		END_IF 
 		IF stateChangeAborted THEN

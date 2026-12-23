@@ -604,6 +604,12 @@ wMB_RotatorCamPosition			AT		%MW497:	WORD;
 
 
 (* ########################################################## *)
+// FIL-54: zero setting of the centring device PSE drives
+wMBRun_CentrZero		AT		%MW498:	WORD;	// 40499: set - bit 0 zero setting mode, 1 set zero L+M+R, 2 set zero L, 3 set zero M, 4 set zero R
+wMBStop_CentrZero		AT		%MW499:	WORD;	// 40500: reset - bit 0 zero setting mode off
+
+
+(* ########################################################## *)
 (*
 wMBRun_CentrStep		AT		%MW489:	WORD;
 

@@ -16,8 +16,6 @@ IF NOT packTag.stations[STATION_FILLER].cmd.stop THEN
 	packTag.stations[STATION_FILLER].sts.error.stop := FALSE;
 END_IF
 
-F_TRIG_stopTL(CLK:= machine.safetyStatus.traplockStatus.3 AND machine.safetyStatus.traplockStatus.2 , Q=> );
-
 xTraplockOff:= (NOT machine.safetyStatus.traplockStatus.3) OR (NOT machine.safetyStatus.traplockStatus.2);
 TON_TraplockOff (IN:= xTraplockOff, PT:= T#200MS, Q=> , ET=> );
 

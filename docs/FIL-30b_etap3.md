@@ -35,7 +35,7 @@ Drobne, z propozycją FL1:
 
 Abort po zaniku `emergencyDelayed` jest w FL1 rozbity na dwa miejsca (`controlStateFullVer` i `abort`), w FL2 jest jedno. Wynik jest ten sam.
 
-## A. Do wyrównania od razu
+## A. Do wyrównania od razu (wdrożone 2026-12-23)
 
 | Plik | Różnica | Co zrobić |
 |---|---|---|

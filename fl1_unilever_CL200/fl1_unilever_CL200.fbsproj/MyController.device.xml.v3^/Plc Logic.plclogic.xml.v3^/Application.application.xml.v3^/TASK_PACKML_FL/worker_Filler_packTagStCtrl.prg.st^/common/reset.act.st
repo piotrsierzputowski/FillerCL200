@@ -22,7 +22,6 @@ END_IF
 
 IF xResetHMI OR (TP_resetCmd.Q AND (NOT tpTrig_resetCmd)) THEN
 	xResetHMI := FALSE;
-	iCheckReset:= iCheckReset + 1;
 	IF TP_resetCmd.Q THEN
 		tpTrig_resetCmd:= TRUE;
 	END_IF
