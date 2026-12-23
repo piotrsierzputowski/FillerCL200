@@ -62,7 +62,7 @@ END_CASE
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 machine.axis_P1_PwrON.drive(
-	enable:= machine.state.emergencyDelayed, 
+	enable:= machine.state.emergencyDelayed AND machine.safetyStatus.estopComplete AND machine.safetyStatus.fillerRDY, 	// FIL-30a: 2 s delay after power on, off at once
 	connectionState:= P1_Axis.SercosDiagnostics.ConnectionState, 
 	param:= machine.axis_P1_PwrON.param, 
 	ifAxisDevice:= P1_Axis, 
@@ -72,7 +72,7 @@ machine.axis_P1_PwrON.drive(
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 machine.axis_N1_PwrON.drive(
-	enable:= machine.state.emergencyDelayed, 
+	enable:= machine.state.emergencyDelayed AND machine.safetyStatus.estopComplete AND machine.safetyStatus.fillerRDY, 	// FIL-30a: 2 s delay after power on, off at once
 	connectionState:= N1_Axis.SercosDiagnostics.ConnectionState, 
 	param:= machine.axis_N1_PwrON.param, 
 	ifAxisDevice:= N1_Axis, 

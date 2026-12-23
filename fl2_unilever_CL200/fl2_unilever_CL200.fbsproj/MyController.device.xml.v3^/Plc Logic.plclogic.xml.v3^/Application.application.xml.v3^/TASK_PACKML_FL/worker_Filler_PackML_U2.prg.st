@@ -33,6 +33,7 @@ VAR
 	iCntAbort2	: INT;
 	iCntAbort3	: INT;
 	iCntAbort4	: INT;
+	iCntAbort5	: INT;
 
 END_VAR
 __IMPLEMENTATION__
