@@ -295,3 +295,10 @@ Funkcja była wyłączona w konfiguracji obu fillerów (`containerEn` = FALSE). 
 ## FIL-30a: kontrola dawki min/max w FL2 (23.12.2026)
 
 Bez zmian w konfiguracji HMI. „Total dose minimum/maximum” (`[DOS2]400157`, `400159`) zaczynają działać w FL2 tak jak w FL1: dawka poza zakresem = ProductOk NOT_OK, bez alarmu. W każdej recepturze dawka musi leżeć między min i max.
+
+## FIL-30a: kontrola czujników centrownika (23.12.2026, FL1 = FL2)
+
+Bez zmian w konfiguracji HMI, alarmy już istnieją:
+- „Center device - no signal from close sensors” (401012.1) działa teraz także w FL2, po 3 s, przy włączonej opcji kontroli zamknięcia (%MW170, bit 14).
+- „Center device - no signal from open sensors” (401012.0) działa zawsze, także w FL1 przy wyłączonej opcji.
+- Alarm zgłasza tylko filler, który steruje centrownikiem. Nie da się go skasować, dopóki centrownik nie potwierdzi otwarcia.
