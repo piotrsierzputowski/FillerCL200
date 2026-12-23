@@ -296,6 +296,9 @@ END_CASE
 		timOn:= 0.3, 
 		timOff:= 0.6, 
 		out=> machine.io.out.LampWhite);
+
+// FIL-30a: MC not running -> filler Suspended, as in FL1
+machine.state.suspendCondition:= ((NOT ETH_PackMLToFl_MCpackMLState.execute) AND (NOT ETH_PackMLToFl_MCpackMLState.completing) AND (NOT ETH_PackMLToFl_MCpackMLState.stopping));
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 
