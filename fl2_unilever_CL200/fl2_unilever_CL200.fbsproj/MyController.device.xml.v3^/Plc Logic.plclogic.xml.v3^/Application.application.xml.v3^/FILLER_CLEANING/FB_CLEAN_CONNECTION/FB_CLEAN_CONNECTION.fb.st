@@ -59,6 +59,10 @@ VAR
 	
 	idx						: INT;
 END_VAR
+VAR CONSTANT	// FIL-19
+	TANK_EMPTY_LEVEL		: REAL := 10.0;		// tank level at or below this = empty
+	TIM_STAGE_DELAY			: TIME := T#1S;		// delay after the valve changes between the stages
+END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
@@ -71,15 +75,15 @@ state.drain:= vF_TankDrainValve.state.out;
 state.distep:= distep_FB_ConnectionClean;
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-IF (volumeMeasureBuffertank <= 10) THEN
+IF (volumeMeasureBuffertank <= TANK_EMPTY_LEVEL) THEN
 	xCheckTankEmpty:= TRUE;	
 ELSE
 	xCheckTankEmpty:= FALSE;
 END_IF
 
-TON_CheckTankEmpty (IN:= xCheckTankEmpty, PT:= T#1S, Q=> , ET=> );
+TON_CheckTankEmpty (IN:= xCheckTankEmpty, PT:= TIM_TANK_EMPTY, Q=> , ET=> );
 
-IF (volumeMeasureBuffertank <= 10) AND TON_CheckTankEmpty.Q THEN
+IF (volumeMeasureBuffertank <= TANK_EMPTY_LEVEL) AND TON_CheckTankEmpty.Q THEN
 	xTankEmpty:= TRUE;
 ELSE
 	xTankEmpty:= FALSE;

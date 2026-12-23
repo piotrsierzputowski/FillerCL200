@@ -225,7 +225,7 @@ IF (iDrainSection = 1 AND vO_ManifoldValve.state.inOK) OR
 	(iDrainSection = 3 AND vR_ManifoldValve.state.inOK) OR
 	(iDrainSection = 4 AND vS_ManifoldValve.state.inOK) THEN
 	iDrainSection := iDrainSection + 1;
-	IF iDrainSection > 4 THEN
+	IF iDrainSection > NR_MANIFOLD_SECTIONS THEN
 		iDrainSection := 1;
 		iDrainNozzle := 1;
 		distep_FB_TankEmptying:= E_TankEmptyingStep.OPEN_NOZZLES;
@@ -272,7 +272,7 @@ E_TankEmptyingStep.NOZZLE_CLOSE:
 nozzles[iDrainNozzle].open:= FALSE;
 nozzles[iDrainNozzle].close:= TRUE;
 
-TON_NozzleCloseDelay(IN:= TRUE, PT:= T#500MS);
+TON_NozzleCloseDelay(IN:= TRUE, PT:= TIM_NOZZLE_CLOSE);
 IF TON_NozzleCloseDelay.Q THEN
 	TON_NozzleCloseDelay(IN:= FALSE);
 	iDrainNozzle := iDrainNozzle + 1;
@@ -308,14 +308,14 @@ END_IF
 
 (* ################################################# *)
 E_TankEmptyingStep.MANIFOLD_TIMER_RESET:
-TON_WaitForPressurInManifoldOff (IN:= FALSE, PT:= T#1S, Q=> , ET=> );
+TON_WaitForPressurInManifoldOff (IN:= FALSE, PT:= TIM_DRAIN_VALVE_MAX, Q=> , ET=> );
 IF (NOT TON_WaitForPressurInManifoldOff.Q) THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.WAIT_DRAIN_VALVE_OPEN;	
 END_IF
 
 (* ################################################# *)
 E_TankEmptyingStep.WAIT_DRAIN_VALVE_OPEN:
-TON_WaitForPressurInManifoldOff (IN:= TRUE, PT:= T#30S, Q=> , ET=> );
+TON_WaitForPressurInManifoldOff (IN:= TRUE, PT:= TIM_DRAIN_VALVE_MAX, Q=> , ET=> );
 IF TON_WaitForPressurInManifoldOff.Q THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;	
 ELSIF draingValveOpen THEN
@@ -329,14 +329,14 @@ END_IF
 (* ################################################# *)
 E_TankEmptyingStep.CIP_OFF:
 CIP_output.CIP_purge_request:=FALSE;
-TON_WaitForPressurInManifoldOff (IN:= FALSE, PT:= T#1S, Q=> , ET=> );
+TON_WaitForPressurInManifoldOff (IN:= FALSE, PT:= TIM_DRAIN_VALVE_MAX, Q=> , ET=> );
 IF (NOT TON_WaitForPressurInManifoldOff.Q) THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.WAIT_DRAIN_VALVE_OPEN_2;	
 END_IF
 
 (* ################################################# *)
 E_TankEmptyingStep.WAIT_DRAIN_VALVE_OPEN_2:
-TON_WaitForPressurInManifoldOff (IN:= TRUE, PT:= T#30S, Q=> , ET=> );
+TON_WaitForPressurInManifoldOff (IN:= TRUE, PT:= TIM_DRAIN_VALVE_MAX, Q=> , ET=> );
 IF TON_WaitForPressurInManifoldOff.Q THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;	
 ELSIF draingValveOpen THEN
@@ -349,14 +349,14 @@ END_IF
 
 (* ################################################# *)
 E_TankEmptyingStep.TIMER_RESET_2:
-TON_WaitForPressurInManifoldOff (IN:= FALSE, PT:= T#1S, Q=> , ET=> );
+TON_WaitForPressurInManifoldOff (IN:= FALSE, PT:= TIM_DRAIN_VALVE_MAX, Q=> , ET=> );
 IF (NOT TON_WaitForPressurInManifoldOff.Q) THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.WAIT_DRAIN_VALVE_CLOSED;	
 END_IF
 
 (* ################################################# *)
 E_TankEmptyingStep.WAIT_DRAIN_VALVE_CLOSED:
-TON_WaitForPressurInManifoldOff (IN:= TRUE, PT:= T#30S, Q=> , ET=> );
+TON_WaitForPressurInManifoldOff (IN:= TRUE, PT:= TIM_DRAIN_VALVE_MAX, Q=> , ET=> );
 IF TON_WaitForPressurInManifoldOff.Q THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
 ELSIF (NOT draingValveOpen) THEN
@@ -406,7 +406,7 @@ END_FOR
 vJ_collectorDrainValve.fastStart ();
 state.collectorRelease:= TRUE;
 
-TON_CollectorRelease(IN:= TRUE, PT:= T#10S);
+TON_CollectorRelease(IN:= TRUE, PT:= TIM_COLLECTOR_RELEASE);
 IF TON_CollectorRelease.Q OR (NOT xEmergencyOk) THEN
 	TON_CollectorRelease(IN:= FALSE);
 	state.collectorRelease:= FALSE;
@@ -426,14 +426,14 @@ distep_FB_TankEmptying:= E_TankEmptyingStep.END_CIP_OFF;
 (* ################################################# *)
 E_TankEmptyingStep.END_CIP_OFF:
 CIP_output.CIP_purge_request:=FALSE;
-TON_WaitForPressurInManifoldOff (IN:= FALSE, PT:= T#1S, Q=> , ET=> );
+TON_WaitForPressurInManifoldOff (IN:= FALSE, PT:= TIM_DRAIN_VALVE_MAX, Q=> , ET=> );
 IF (NOT TON_WaitForPressurInManifoldOff.Q) THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_WAIT_DRAIN_VALVE;	
 END_IF
 
 (* ################################################# *)
 E_TankEmptyingStep.END_WAIT_DRAIN_VALVE:
-TON_WaitForPressurInManifoldOff (IN:= TRUE, PT:= T#30S, Q=> , ET=> );
+TON_WaitForPressurInManifoldOff (IN:= TRUE, PT:= TIM_DRAIN_VALVE_MAX, Q=> , ET=> );
 IF TON_WaitForPressurInManifoldOff.Q THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_DONE;	
 ELSIF draingValveOpen THEN

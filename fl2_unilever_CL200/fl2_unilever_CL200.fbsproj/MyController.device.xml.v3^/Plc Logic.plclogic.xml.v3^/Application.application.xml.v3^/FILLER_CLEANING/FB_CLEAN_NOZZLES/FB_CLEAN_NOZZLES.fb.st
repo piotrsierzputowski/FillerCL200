@@ -58,7 +58,6 @@ VAR
 	TON_CheckTankEmpty		: TON;
 	TON_CollectorRelease	: TON;
 	
-	timWaitAfterEmptying		: TIME;
 	timNozzlesOpen			: TIME;
 	timNozzlesDelayClose	: TIME;
 	timManifoldCleaning		: TIME;
@@ -69,10 +68,14 @@ VAR
 	iManifoldSection		: INT;		// manifold section in cleaning: 1 = O, 2 = P, 3 = R, 4 = S
 	timManifoldDone			: TIME;		// cleaning time of the section done before a pause (low level)
 END_VAR
+VAR CONSTANT	// FIL-19
+	timWaitAfterEmptying	: TIME := T#5S;
+	TANK_EMPTY_LEVEL		: REAL := 5.0;		// tank level at or below this = empty
+	TIM_INLET_DRAIN_OPEN	: TIME := T#1S;		// D open before A is closed
+END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-timWaitAfterEmptying			:= T#5s;
 timNozzlesOpen				:= REAL_TO_TIME (param.timeNozzlesOpen * 1000);
 timNozzlesDelayClose		:= REAL_TO_TIME (param.timeNozzleDelayClose * 1000);
 timManifoldCleaning			:= REAL_TO_TIME (param.timeManifoldCleaning * 1000);
@@ -82,15 +85,15 @@ state.drain:= vF_TankDrainValve.state.out;
 state.distep:= distep_FB_NozzlesCleaning;
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-IF (volumeMeasureBuffertank <= 5) THEN
+IF (volumeMeasureBuffertank <= TANK_EMPTY_LEVEL) THEN
 	xCheckTankEmpty:= TRUE;	
 ELSE
 	xCheckTankEmpty:= FALSE;
 END_IF
 
-TON_CheckTankEmpty (IN:= xCheckTankEmpty, PT:= T#1S, Q=> , ET=> );
+TON_CheckTankEmpty (IN:= xCheckTankEmpty, PT:= TIM_TANK_EMPTY, Q=> , ET=> );
 
-IF (volumeMeasureBuffertank <= 5) AND TON_CheckTankEmpty.Q THEN
+IF (volumeMeasureBuffertank <= TANK_EMPTY_LEVEL) AND TON_CheckTankEmpty.Q THEN
 	xTankEmpty:= TRUE;
 ELSE
 	xTankEmpty:= FALSE;

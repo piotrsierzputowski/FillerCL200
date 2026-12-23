@@ -57,15 +57,22 @@ VAR
 	timSprayballBreakDuration	: TIME;
 	timAirReleaseValveDuration	: TIME;
 	timWaitAfterEmptying		: TIME;
-	timVentingValveCleaning	: TIME;
 	
 	idx						: INT;
 	iActSprayballCycle		: INT;
 END_VAR
+VAR CONSTANT	// FIL-19
+	TANK_EMPTY_LEVEL		: REAL := 10.0;		// tank level at or below this = empty
+	timVentingValveCleaning	: TIME := T#100MS;	// SPRAY_VENTING_VALVE
+	TIM_SPRAY_I_STOP		: TIME := T#200MS;
+	TIM_SPRAY_K_STOP		: TIME := T#100MS;
+	TIM_SPRAY_H_STOP		: TIME := T#1S;
+	TIM_K_PULSE				: TIME := T#400MS;	// SPRAYBALLS_CLEAN: K open pulse
+	TIM_INLET_VALVE			: TIME := T#1S;		// after the opening of D / A
+END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-timVentingValveCleaning		:= T#100MS;
 timWaitAfterEmptying			:= REAL_TO_TIME (param.timeAfterEmptying * 1000);
 timSprayballDuration		:= REAL_TO_TIME (param.sprayballDuration * 1000);
 timSprayballBreakDuration	:= REAL_TO_TIME (param.sprayballBreakDuration * 1000);
@@ -76,15 +83,15 @@ state.drain:= vF_TankDrainValve.state.out;
 state.distep:= distep_FB_TankCleaning;
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-IF (volumeMeasureBuffertank <= 10) THEN
+IF (volumeMeasureBuffertank <= TANK_EMPTY_LEVEL) THEN
 	xCheckTankEmpty:= TRUE;	
 ELSE
 	xCheckTankEmpty:= FALSE;
 END_IF
 
-TON_CheckTankEmpty (IN:= xCheckTankEmpty, PT:= T#1S, Q=> , ET=> );
+TON_CheckTankEmpty (IN:= xCheckTankEmpty, PT:= TIM_TANK_EMPTY, Q=> , ET=> );
 
-IF (volumeMeasureBuffertank <= 10) AND TON_CheckTankEmpty.Q THEN
+IF (volumeMeasureBuffertank <= TANK_EMPTY_LEVEL) AND TON_CheckTankEmpty.Q THEN
 	xTankEmpty:= TRUE;
 ELSE
 	xTankEmpty:= FALSE;

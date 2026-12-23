@@ -75,6 +75,10 @@ VAR
 	TON_WaitForPressurInManifoldOff		: TON;
 	
 END_VAR
+VAR CONSTANT	// FIL-19
+	TIM_NOZZLE_CLOSE		: TIME := T#500MS;
+	TIM_DRAIN_VALVE_MAX		: TIME := T#30S;	// max. wait for the CIP drain valve open / closed
+END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
@@ -95,7 +99,7 @@ ELSE
 	xCheckTankEmpty:= FALSE;
 END_IF
 
-TON_CheckTankEmpty (IN:= xCheckTankEmpty, PT:= T#1S, Q=> , ET=> );
+TON_CheckTankEmpty (IN:= xCheckTankEmpty, PT:= TIM_TANK_EMPTY, Q=> , ET=> );
 
 IF (volumeMeasureBuffertank <= param.tankEmptyLevel) AND TON_CheckTankEmpty.Q THEN
 	xTankEmpty:= TRUE;

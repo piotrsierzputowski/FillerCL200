@@ -13,12 +13,7 @@ __METADATA__
 __DECLARATION__
 TYPE AUTO_VENTING_PARAM :
 STRUCT
-	deltaModeStop		: BOOL;
 	testCyclesOnly		: BOOL;
-	setPointSTOP		: REAL;
-	deltaLevel			: REAL;
-	maxTimeWork			: REAL;
-	delayStartVenting	: REAL;	
 	finalrinse			: REAL;
 	ventingDose			: DWORD;
 	cycleRepeat			: INT;

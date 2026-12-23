@@ -22,22 +22,20 @@ VAR
 	TON_delay					: TON;
 	inx							: INT;
 END_VAR
+VAR CONSTANT	// FIL-19
+	VENTING_DOSE			: DWORD := 20000;	// [flowmeter pulses, 0.1 g] per nozzle = 2000 g
+	TIM_STEP_DELAY			: TIME := T#2S;
+END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 xMBParam_TestCyclesOnlyVenting:=wMBPar_Venting.3;
 
-machine.fillerAutoVenting.param.deltaModeStop		:= TRUE;
-machine.fillerAutoVenting.param.delayStartVenting	:= 2.0;
-machine.fillerAutoVenting.param.setPointSTOP		:= 177.0;	
-machine.fillerAutoVenting.param.deltaLevel			:= 13.0;
-machine.fillerAutoVenting.param.maxTimeWork			:= 60.0;
-
 machine.fillerAutoVenting.param.finalrinse			:=WORD_TO_REAL(wMB_AutoVentFinalRinse)/10;
 machine.fillerAutoVenting.param.testCycles			:=wMB_TestCyclesVenting;
 machine.fillerAutoVenting.param.testCyclesOnly		:=xMBParam_TestCyclesOnlyVenting;
 machine.fillerAutoVenting.param.cycleRepeat			:= WORD_TO_INT (wMB_AutoVentCycleRepeat);
-machine.fillerAutoVenting.param.ventingDose			:= INT_TO_DWORD(20000);
+machine.fillerAutoVenting.param.ventingDose			:= VENTING_DOSE;
 
 machine.fillerAutoVenting.drive(
 	xAlarm:= machine.state.globalAlarm, 
@@ -98,7 +96,7 @@ distep_AutoVenting:= 28;
 
 (* ################################################# *)
 28: // wait 2 s, go 30
-TON_delay(IN:=TRUE,PT:=T#2S);
+TON_delay(IN:=TRUE,PT:= TIM_STEP_DELAY);
 IF TON_delay.Q THEN
 	TON_delay(IN:=FALSE);
 	distep_AutoVenting:= 30;	
@@ -170,7 +168,7 @@ distep_AutoVenting:= 200;
 (* ################################################# *)
 200: machine.fillerAutoVenting.drive.stop();
 machine.sealingCleanValve.fastStop ();
-TON_delay(IN:=TRUE,PT:=T#2S);
+TON_delay(IN:=TRUE,PT:= TIM_STEP_DELAY);
 machine.sealingCleanValve.fastStop ();
 IF TON_delay.Q AND machine.sealingCleanValve.state.inOK THEN
 	TON_delay(IN:=FALSE);

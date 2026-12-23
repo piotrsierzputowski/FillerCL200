@@ -53,11 +53,7 @@ VAR
 	xStartVenting				: BOOL;
 	distep_FB_AutoVenting		: E_VentingStep:= E_VentingStep.IDLE;
 
-	timDelayStartVenting		: TIME;
-	rStartVentingLevel			: REAL;
-	TON_DelayStartVenting		: TON;
 
-	timMaxTimeVenting			: TIME;
 	TON_MaxTimeVenting			: TON;
 	inx							: INT;
 
@@ -86,6 +82,21 @@ END_VAR
 VAR CONSTANT
 	timLowLevelTolerance	: TIME := T#6S;	// nozzles close when tank low level or CIP purge ready is missing longer than this
 	timNoFlow				: TIME := T#10S;	// no flow on an open nozzle below the dose longer than this -> errNoFlow
+	// FIL-19
+	MAX_LEVEL_FIRST_PHASE	: REAL := 3.0;	// level above this: first mixed phase dropped through F
+	MIN_LEVEL_FIRST_PHASE	: REAL := 1.0;	// level below this: end of DRAIN_FIRST_PHASE
+	FIRST_TEST_CYCLES		: INT := 5;	// test cycles with nozzle 1 only
+	timDrainFirstPhase		: TIME := T#20S;	// max. time of DRAIN_FIRST_PHASE
+	timManifoldOpen			: TIME := T#200MS;	// MANIFOLD_x_OPEN
+	timRstHSC				: TIME := T#50MS;	// HSC_SYNC_WAIT
+	timGroupDoseMax			: TIME := T#180S;	// max. dose time of one group -> errDosingTime
+	timFlowSample			: TIME := T#1S;	// flow check period
+	timGroupClose			: TIME := T#2S;	// BY_8_DOSE_CLOSE
+	timTestDrain			: TIME := T#6S;	// FIRST_TEST_WAIT_DRAIN, TEST_WAIT_DRAIN
+	timRinseValves			: TIME := T#3S;	// RINSE_WAIT_VALVES
+	timDrainWait			: TIME := T#10S;	// DRAIN_WAIT
+	timEndDelay1			: TIME := T#5S;	// END_DELAY_1, ERROR_END_DELAY_1
+	timEndDelay2			: TIME := T#10S;	// END_DELAY_2, ERROR_END_DELAY_2
 END_VAR
 
 __IMPLEMENTATION__
@@ -105,8 +116,6 @@ FOR twin_inx := 1 TO MAX_NR_NOZZLES DO
 END_FOR
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-timDelayStartVenting	:= REAL_TO_TIME (param.delayStartVenting * 1000);
-timMaxTimeVenting		:= REAL_TO_TIME (param.maxTimeWork * 1000);
 timFinalRinse			:= REAL_TO_TIME (param.finalrinse * 1000);
 
 state.step				:= distep_FB_AutoVenting;
@@ -180,7 +189,7 @@ distep_FB_AutoVenting:= E_VentingStep.DRAIN_FIRST_PHASE_START;
 
 (* ################################################# *)
 E_VentingStep.DRAIN_FIRST_PHASE_START:
-IF tankVolume.state.tankActlevel > 3.0 THEN
+IF tankVolume.state.tankActlevel > MAX_LEVEL_FIRST_PHASE THEN
 	vF_TankDrainValve.fastStart();
 	TON_DrainFirstPhase(IN:= FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.DRAIN_FIRST_PHASE;
@@ -196,9 +205,9 @@ IF NOT vF_TankDrainValve.state.out THEN
 	vF_TankDrainValve.fastStart();
 END_IF
 
-TON_DrainFirstPhase(IN:= TRUE, PT:= T#20S);
+TON_DrainFirstPhase(IN:= TRUE, PT:= timDrainFirstPhase);
 
-IF (tankVolume.state.tankActlevel < 1.0) OR TON_DrainFirstPhase.Q THEN	// level reached or step takes longer than 20 s
+IF (tankVolume.state.tankActlevel < MIN_LEVEL_FIRST_PHASE) OR TON_DrainFirstPhase.Q THEN	// level reached or step takes longer than 20 s
 	vF_TankDrainValve.fastStop();
 	TON_DrainFirstPhase(IN:= FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.WAIT_PRESSURE_LEVEL;
@@ -252,7 +261,7 @@ IF param.testCyclesOnly THEN
 		FOR inx:=1 TO MAX_NR_NOZZLES DO
 			positionerValves[inx].setPosition();
 		END_FOR
-		iCycleCount:=5;
+		iCycleCount:= FIRST_TEST_CYCLES;
 		distep_FB_AutoVenting:= E_VentingStep.FIRST_TEST_PREPARE;
 	ELSE
 		distep_FB_AutoVenting:= E_VentingStep.RINSE_START;
@@ -269,7 +278,7 @@ E_VentingStep.MANIFOLD_O_OPEN:
 collectorDrainValve.fastStart ();
 
 manifoldvalveO.fastStart();
-TON_NozzleOpen(IN:= NOT manifoldvalveO.inEndSensor, PT:=T#200MS);
+TON_NozzleOpen(IN:= NOT manifoldvalveO.inEndSensor, PT:= timManifoldOpen);
 
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:=FALSE);
@@ -286,7 +295,7 @@ END_IF
 (* ################################################# *)
 E_VentingStep.MANIFOLD_P_OPEN:
 manifoldvalveP.fastStart();
-TON_NozzleOpen(IN:= NOT manifoldvalveP.inEndSensor, PT:=T#200MS);
+TON_NozzleOpen(IN:= NOT manifoldvalveP.inEndSensor, PT:= timManifoldOpen);
 
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:=FALSE);
@@ -303,7 +312,7 @@ END_IF
 (* ################################################# *)
 E_VentingStep.MANIFOLD_R_OPEN:
 manifoldvalveR.fastStart();
-TON_NozzleOpen(IN:= NOT manifoldvalveR.inEndSensor, PT:=T#200MS);
+TON_NozzleOpen(IN:= NOT manifoldvalveR.inEndSensor, PT:= timManifoldOpen);
 
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:=FALSE);
@@ -320,7 +329,7 @@ END_IF
 (* ################################################# *)
 E_VentingStep.MANIFOLD_S_OPEN:
 manifoldvalveS.fastStart();
-TON_NozzleOpen(IN:= NOT manifoldvalveS.inEndSensor, PT:=T#200MS);
+TON_NozzleOpen(IN:= NOT manifoldvalveS.inEndSensor, PT:= timManifoldOpen);
 
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:=FALSE);
@@ -364,7 +373,7 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.HSC_SYNC_WAIT:
-TON_RstHSC(IN:= TRUE, PT:= T#50MS, Q=> , ET=> );
+TON_RstHSC(IN:= TRUE, PT:= timRstHSC, Q=> , ET=> );
 IF TON_RstHSC.Q THEN
 	FOR inx := 1 TO MAX_NR_NOZZLES DO
 		HSCSimFlow[inx].Sync:= FALSE;
@@ -391,7 +400,7 @@ END_IF
 
 ventingByDosingDone:=TRUE;
 
-TON_MaxTimeVenting(IN:=CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLevel AND collectorDrainValve.state.outOK,PT:=T#180S);	// per group
+TON_MaxTimeVenting(IN:=CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLevel AND collectorDrainValve.state.outOK,PT:= timGroupDoseMax);	// per group
 
 IF tankVolume.state.tankLowLevel THEN
 	FOR inx :=1 TO MAX_NR_NOZZLES DO
@@ -420,7 +429,7 @@ IF NOT CIP_input.CIP_Purge_ready OR TON_tankLowLevel.Q OR NOT (collectorDrainVal
 END_IF
 
 // no flow: every 1 s check that each open nozzle below the dose got flow pulses; counts only while venting conditions are OK
-TON_FlowSample(IN:= TRUE, PT:= T#1S);
+TON_FlowSample(IN:= TRUE, PT:= timFlowSample);
 IF TON_FlowSample.Q THEN
 	TON_FlowSample(IN:= FALSE);
 	ventingFlowChanging:= TRUE;
@@ -461,7 +470,7 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.BY_8_DOSE_CLOSE:
-TON_NozzleOpen(IN:= TRUE, PT:= T#2S , Q=> , ET=> );
+TON_NozzleOpen(IN:= TRUE, PT:= timGroupClose , Q=> , ET=> );
 
 FOR inx :=1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= FALSE;
@@ -500,7 +509,7 @@ ELSE
 		FOR inx:=1 TO MAX_NR_NOZZLES DO
 			positionerValves[inx].setPosition();
 		END_FOR
-		iCycleCount:=5;
+		iCycleCount:= FIRST_TEST_CYCLES;
 		distep_FB_AutoVenting:= E_VentingStep.FIRST_TEST_PREPARE;
 	ELSE
 		distep_FB_AutoVenting:= E_VentingStep.RINSE_START;
@@ -518,7 +527,7 @@ dosingModule.drive.init ();
 distep_FB_AutoVenting:= E_VentingStep.FIRST_TEST_WAIT_DRAIN;
 
 E_VentingStep.FIRST_TEST_WAIT_DRAIN:
-TON_NozzleOpen(IN:= TRUE, PT:= T#6S);
+TON_NozzleOpen(IN:= TRUE, PT:= timTestDrain);
 
 IF NOT collectorDrainValve.state.out THEN
 	collectorDrainValve.fastStart ();
@@ -610,7 +619,7 @@ dosingModule.drive.init ();
 distep_FB_AutoVenting:= E_VentingStep.TEST_WAIT_DRAIN;
 
 E_VentingStep.TEST_WAIT_DRAIN:
-TON_NozzleOpen(IN:= TRUE, PT:= T#6S);
+TON_NozzleOpen(IN:= TRUE, PT:= timTestDrain);
 
 IF NOT collectorDrainValve.state.out THEN
 	collectorDrainValve.fastStart ();
@@ -703,7 +712,7 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.RINSE_WAIT_VALVES:
-TON_RinseOn(IN:=TRUE,PT:=T#3S);
+TON_RinseOn(IN:=TRUE,PT:= timRinseValves);
 IF TON_RinseOn.Q AND waterRinsingValveY.state.inOK AND waterRinsingValveZ.state.inOK THEN
 	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_RinseOn(IN:=FALSE);
@@ -731,7 +740,7 @@ IF (NOT TON_NozzleOpen.Q) THEN
 	distep_FB_AutoVenting:= E_VentingStep.DRAIN_WAIT;
 END_IF
 E_VentingStep.DRAIN_WAIT:
-TON_NozzleOpen(IN:= TRUE, PT:= T#10S, Q=> , ET=> );
+TON_NozzleOpen(IN:= TRUE, PT:= timDrainWait, Q=> , ET=> );
 IF TON_NozzleOpen.Q THEN
 	distep_FB_AutoVenting:= E_VentingStep.FINISH_PREPARE;
 ELSIF (NOT draingValveOpen) THEN
@@ -786,7 +795,7 @@ distep_FB_AutoVenting:= E_VentingStep.END_DELAY_1;
 
 (* ################################################# *)
 E_VentingStep.END_DELAY_1:
-TON_NozzleOpen(IN:= TRUE, PT:= T#5S, Q=> , ET=> );
+TON_NozzleOpen(IN:= TRUE, PT:= timEndDelay1, Q=> , ET=> );
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:= FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.END_STOP_VALVES;
@@ -819,7 +828,7 @@ distep_FB_AutoVenting:= E_VentingStep.END_DELAY_2;
 
 (* ################################################# *)
 E_VentingStep.END_DELAY_2:
-TON_NozzleOpen(IN:= TRUE, PT:= T#10S, Q=> , ET=> );
+TON_NozzleOpen(IN:= TRUE, PT:= timEndDelay2, Q=> , ET=> );
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:= FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.END_DONE;
@@ -875,7 +884,7 @@ distep_FB_AutoVenting:= E_VentingStep.ERROR_END_DELAY_1;
 
 (* ################################################# *)
 E_VentingStep.ERROR_END_DELAY_1:
-TON_NozzleOpen(IN:= TRUE, PT:= T#5S, Q=> , ET=> );
+TON_NozzleOpen(IN:= TRUE, PT:= timEndDelay1, Q=> , ET=> );
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:= FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.ERROR_END_STOP_VALVES;
@@ -908,7 +917,7 @@ distep_FB_AutoVenting:= E_VentingStep.ERROR_END_DELAY_2;
 
 (* ################################################# *)
 E_VentingStep.ERROR_END_DELAY_2:
-TON_NozzleOpen(IN:= TRUE, PT:= T#10S, Q=> , ET=> );
+TON_NozzleOpen(IN:= TRUE, PT:= timEndDelay2, Q=> , ET=> );
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:= FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.ERROR_END_DONE;

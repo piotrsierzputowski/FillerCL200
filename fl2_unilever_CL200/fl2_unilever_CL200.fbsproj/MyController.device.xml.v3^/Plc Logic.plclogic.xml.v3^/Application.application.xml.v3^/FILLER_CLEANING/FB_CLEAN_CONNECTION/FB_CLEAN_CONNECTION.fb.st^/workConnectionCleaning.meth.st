@@ -90,7 +90,7 @@ END_IF
 
 (* ################################################# *)
 E_ConnectionCleaningStep.CLOSE_INLET_VALVE:
-TON_ConnectionCleaning(IN:= TRUE, PT:=T#1S);
+TON_ConnectionCleaning(IN:= TRUE, PT:= TIM_STAGE_DELAY);
 IF TON_ConnectionCleaning.Q THEN
 	vA_MainInletValve.fastStop();
 	vN_ManifoldValve.fastStop();
@@ -165,7 +165,7 @@ END_IF
 
 (* ################################################# *)
 E_ConnectionCleaningStep.CLOSE_INLET_DRAIN:
-TON_ConnectionCleaning(IN:= TRUE, PT:=T#1S);
+TON_ConnectionCleaning(IN:= TRUE, PT:= TIM_STAGE_DELAY);
 IF TON_ConnectionCleaning.Q THEN
 	vD_tankInletDrain.fastStop();
 
@@ -227,7 +227,7 @@ END_IF
 
 (* ################################################# *)
 E_ConnectionCleaningStep.CLOSE_DRAIN:
-TON_ConnectionCleaning(IN:= TRUE, PT:=T#1S);
+TON_ConnectionCleaning(IN:= TRUE, PT:= TIM_STAGE_DELAY);
 IF TON_ConnectionCleaning.Q THEN
 	vF_TankDrainValve.fastStop();
 	IF vF_TankDrainValve.state.inOK THEN
@@ -285,7 +285,7 @@ END_IF
 
 (* ################################################# *)
 E_ConnectionCleaningStep.CLOSE_MANIFOLD_O:
-TON_ConnectionCleaning(IN:= TRUE, PT:=T#1S);
+TON_ConnectionCleaning(IN:= TRUE, PT:= TIM_STAGE_DELAY);
 IF TON_ConnectionCleaning.Q THEN
 	vO_ManifoldValve.fastStop();
 	IF vO_ManifoldValve.state.inOK THEN
@@ -344,7 +344,7 @@ END_IF
 
 (* ################################################# *)
 E_ConnectionCleaningStep.CLOSE_MANIFOLD_P:
-TON_ConnectionCleaning(IN:= TRUE, PT:=T#1S);
+TON_ConnectionCleaning(IN:= TRUE, PT:= TIM_STAGE_DELAY);
 IF TON_ConnectionCleaning.Q THEN
 	vP_ManifoldValve.fastStop();
 	IF vP_ManifoldValve.state.inOK THEN
@@ -403,7 +403,7 @@ END_IF
 
 (* ################################################# *)
 E_ConnectionCleaningStep.CLOSE_MANIFOLD_R:
-TON_ConnectionCleaning(IN:= TRUE, PT:=T#1S);
+TON_ConnectionCleaning(IN:= TRUE, PT:= TIM_STAGE_DELAY);
 IF TON_ConnectionCleaning.Q THEN
 	vR_ManifoldValve.fastStop();
 	IF vR_ManifoldValve.state.inOK THEN
@@ -460,7 +460,7 @@ vD_tankInletDrain.fastStart();
 
 (* ################################################# *)
 E_ConnectionCleaningStep.STAGE_END_DELAY:
-TON_ConnectionCleaning(IN:= TRUE, PT:=T#1S);
+TON_ConnectionCleaning(IN:= TRUE, PT:= TIM_STAGE_DELAY);
 IF TON_ConnectionCleaning.Q THEN
 	TON_ConnectionCleaning(IN:= FALSE);
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.STAGE_END_CLOSE_VALVES;

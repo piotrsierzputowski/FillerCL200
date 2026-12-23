@@ -69,6 +69,12 @@ VAR
 	TON_PressureRelease		: TON;
 	inx						: INT;
 END_VAR
+VAR CONSTANT	// FIL-19
+	TANK_EMPTY_LEVEL		: REAL := 5.0;		// tank level at or below this = empty
+	PRESSURE_RELEASED		: REAL := 0.1;		// [bar] tank pressure below this = released
+	TIM_FINAL_WAIT			: TIME := T#15S;
+	TIM_END_WAIT			: TIME := T#5S;
+END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
@@ -83,15 +89,15 @@ state.drain:= vF_TankDrainValve.state.out;
 state.distep:= distep_FB_NozzlesBlowing;
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
-IF (volumeMeasureBuffertank <= 5) THEN
+IF (volumeMeasureBuffertank <= TANK_EMPTY_LEVEL) THEN
 	xCheckTankEmpty:= TRUE;	
 ELSE
 	xCheckTankEmpty:= FALSE;
 END_IF
 
-TON_CheckTankEmpty (IN:= xCheckTankEmpty, PT:= T#1S, Q=> , ET=> );
+TON_CheckTankEmpty (IN:= xCheckTankEmpty, PT:= TIM_TANK_EMPTY, Q=> , ET=> );
 
-IF (volumeMeasureBuffertank <= 5) AND TON_CheckTankEmpty.Q THEN
+IF (volumeMeasureBuffertank <= TANK_EMPTY_LEVEL) AND TON_CheckTankEmpty.Q THEN
 	xTankEmpty:= TRUE;
 ELSE
 	xTankEmpty:= FALSE;
