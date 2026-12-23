@@ -20,7 +20,7 @@ rotatorMachine.rotator12VacumPump.driveCtrl.dir				:= FALSE;
 rotatorMachine.rotator34VacumPump.driveCtrl.dir				:= FALSE;		
 
 machine.config.factorySim 								:= TRUE;
-machine.config.nozzlesPos_Clean							:= 2850;
+machine.config.nozzlesPos_Clean							:= 2700;
 machine.config.enableValveT								:= FALSE;
 
 machine.lineConfig.BottleSorter_serverPLC_IPAdr	:= '172.16.111.245';
