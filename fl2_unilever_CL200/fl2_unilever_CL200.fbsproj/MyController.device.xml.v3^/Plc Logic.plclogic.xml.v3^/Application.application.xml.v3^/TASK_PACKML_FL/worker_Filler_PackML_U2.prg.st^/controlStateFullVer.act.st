@@ -62,6 +62,19 @@ IF machine.packML_u2.state.workState.held OR machine.packML_u2.state.workState.h
 	END_IF
 END_IF
 (* ############################################################################################################## *)
+// FIL-30a: Suspended while the MC is not running, as in FL1
+IF machine.packML_u2.state.workState.execute AND machine.packML_u2.state.workMode.auto THEN
+	IF machine.state.suspendCondition THEN
+		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Suspend);
+	END_IF 
+END_IF
+
+IF machine.packML_u2.state.workState.suspended OR machine.packML_u2.state.workState.suspending THEN
+	IF (NOT machine.state.suspendCondition) THEN
+		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.UnSuspend);	
+	END_IF
+END_IF
+(* ############################################################################################################## *)
 IF machine.packML_u2.state.workMode.cleaning OR machine.packML_u2.state.workMode.venting THEN
 	IF machine.packML_u2.state.workState.execute THEN
 		IF (NOT xMB_AutoCleaning) AND (NOT xMB_AutoVentingStart) THEN
