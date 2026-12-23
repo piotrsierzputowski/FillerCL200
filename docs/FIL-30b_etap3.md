@@ -1,0 +1,82 @@
+# FIL-30b etap 3: różnice FL1/FL2 w 40 plikach
+
+Stan na 2026-12-23, main `aae28d8`. Porównano kod bez komentarzy: 122 miejsca w 40 plikach. Kod nie był zmieniany.
+
+| Grupa | Pliki | Wynik |
+|---|---|---|
+| A. Do wyrównania od razu | 9 | plik wspólny, bez zmiany działania produkcji |
+| B. Do decyzji, potem wspólne | 3 | plik wspólny, zmienia się działanie |
+| C. Do wydzielenia części stacji | 24 | reszta pliku wspólna |
+| D. Zostają osobne | 4 | bez zmian |
+
+## Dlaczego nie same parametry `hasRotator`
+
+Parametr nie wystarczy tam, gdzie kod FL1 używa osi, zmiennych lub bloków, których w FL2 nie ma (`Rotator1_Axis`, `rotatorMachine`, `machine.pseCentrFiller`). Taki plik nie skompiluje się w FL2, nawet jeśli warunek jest zawsze FALSE. Dlatego kod rotatora i PSE trafi do osobnych programów stacji, wywoływanych tylko w FL1. Dla sygnałów różniących się tylko nazwą wystarczy istniejący `worker_Filler_mapping`.
+
+## Decyzje
+
+Różnice, które zmieniają działanie. Żadnej nie sprawdzano na maszynie.
+
+| # | Miejsce | FL1 | FL2 | Propozycja |
+|---|---|---|---|---|
+| 1 | `POU_Slow`, `MOTION_DIAG` | wywoływany | nie jest wywoływany, więc opis błędu osi Y i P w alarmie HMI jest pusty | wywołać w FL2 |
+| 2 | `controlStateFullVer`, tryb fillera 3 (wyłączony) | PackML przechodzi w Manual | PackML zostaje w Production | wziąć FL1 |
+| 3 | `worker_Filler_PML_station_ctrl`, Clearing | czeka do 10 s, aż PackML wejdzie w Clearing | nie czeka, może przerwać Clearing zbyt wcześnie | wziąć FL1 |
+| 4 | `starting`, krok 1000 | kasuje statystykę wydajności przy każdym starcie | nie kasuje | wziąć FL1 |
+| 5 | `MB_StartStop`, włączenie trybu transparentnego | nic | ustawia `firstCycle`, więc dozowanie zaczyna od pierwszego cyklu z decyzją operatora | wziąć FL2 do obu |
+| 6 | `MOTIONS_PWR`, załączenie napędów Y i P | E-stop i gotowość fillera | dodatkowo `emergencyDelayed` (2 s po załączeniu zasilania) | zostawić do etapu 4, bo sygnał liczy `worker_machine` |
+
+Punkt 3 obejmuje też dwa warunki FL1: przejście tylko w trybie auto i niezgłaszanie przerwania, gdy PackML jest już w Stopped. Przed wdrożeniem trzeba przejść całą sekwencję Clearing.
+
+Drobne, z propozycją FL1:
+- kolejność kontroli przy starcie: najpierw traplock, potem blokada UNS (zmienia się tylko kolejność komunikatów);
+- kasowanie żądania mycia i odpowietrzania przy zmianie trybu (w FL2 kasuje je dopiero stan Aborted, który i tak następuje);
+- ponowne ustawienie `stoping` w kroku 500 zatrzymania (bez praktycznego efektu, `WORK_ALL` kasuje je w następnym cyklu).
+
+Abort po zaniku `emergencyDelayed` jest w FL1 rozbity na dwa miejsca (`controlStateFullVer` i `abort`), w FL2 jest jedno. Wynik jest ten sam.
+
+## A. Do wyrównania od razu
+
+| Plik | Różnica | Co zrobić |
+|---|---|---|
+| `GV/GVL.gvl` | stałe `CENTR_*` i zmienne zerowania tylko w FL1 | dodać do FL2, tam nieużywane |
+| `GV_MB_Param.gvl` | `%MW498`, `%MW499` tylko w FL1 | jak wyżej, adresy w FL2 są wolne |
+| `GV_MB_State.gvl` | `%MW1283` tylko w FL1 | jak wyżej, adres w FL2 jest wolny |
+| `ALARM_ENUM.enum` | numery alarmów rotatora i PSE tylko w FL1 | jak wyżej |
+| `MB_SendAlarm/tcp_connect` | inny zakres pętli wysyłania | wziąć FL1, w FL2 dochodzą tylko puste pozycje |
+| `worker_flowmeter/manual` | podział linii | wziąć FL1 |
+| `worker_filler` | czas symulacji dozowania 3,0 / 4,01 s, nieużywany `R_TRIG_InputPaxSensor` | wziąć FL1, usunąć trigger w obu |
+| `States/resetting` | `ETH_PDPToFl1_SafetyOff` / `ETH_PDPToFl2_SafetyOff` | użyć wspólnego `ETH_PDPToFl_SafetyOff` z mapowania |
+| `worker_Filler_packTagStCtrl` | tylko deklaracje, liczniki testowe | jedna lista zmiennych, usunąć nieużywane |
+
+## B. Do decyzji, potem wspólne
+
+- `worker_Filler_PML_station_ctrl` (decyzja 3)
+- `States/starting` (decyzja 4 i kolejność kontroli)
+- `States/stopping`
+
+## C. Do wydzielenia części stacji
+
+| Pliki | Część stacji |
+|---|---|
+| `MOTIONS_INIT`, `MOTIONS_MAIN`, `MOTIONS_PWR`, `MOTION_DIAG`, `SR_Motion` | osie rotatora R1–R4, emulacja E3D |
+| `POU_Main`, `POU_Medium`, `POU_Slow`, `worker_drives`, `worker_pump` | wywołania rotatora i PSE |
+| `MB_SendAlarm`, `write_alarms_array` | alarmy rotatora i PSE, drugi HMI (PDP) |
+| `MAN_AX_NOZZLES`, `States/clearing` | ruch PSE centrownika, kontrola kamery rotatora |
+| `MB_StartStop` | przyciski globalne i rotatora (FL1) |
+| `common/abort`, `reset`, `start`, `stop` | potwierdzenia komend dla FL1 (FL2) |
+| `MB_REFRESH`, `worker_Filler_PackML_U2`, `controlStateFullVer` | dane drugiego fillera na HMI, rotator, numer trybu fillera |
+| `worker_mc_filler`, `worker_actuators` | nazwy sygnałów ETH, wyjścia rynienki i centrownika |
+
+## D. Zostają osobne
+
+- `simulation_config`: numery urządzeń i napędów stacji
+- `SR_Motion/InOut`: wejścia i wyjścia
+- `GVL_PackML.gvl`: liczba stacji (FL1 ma też rotator)
+- `MACHINE_GENERAL.struct`: napędy PSE tylko w FL1
+
+## Kolejność
+
+1. Grupa A: jeden commit, po nim 9 plików schodzi z listy wyjątków.
+2. Grupa B i zaakceptowane decyzje: osobny commit na każdą zmianę działania.
+3. Grupa C: partiami według tabeli, po każdej kompilacja FL1 i FL2.
