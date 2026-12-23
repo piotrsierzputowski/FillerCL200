@@ -39,7 +39,8 @@ VAR
 	
 	xAbortTrig		: BOOL;
 	
-	F_TRIG_stopTL	: F_TRIG;
+	TON_TraplockOff	: TON;
+	xTraplockOff	: BOOL;
 	iCntAbort1: INT;
 
 	iCntReset: INT;

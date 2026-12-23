@@ -29,6 +29,13 @@ IF (NOT machine.state.emergencyDelayed)  THEN
 	END_IF		
 END_IF
 
+// FIL-30a: E-stop aborts in every state, as in FL1
+IF (NOT machine.safetyStatus.estopComplete) THEN
+	IF (NOT machine.packML_u2.state.workState.aborted) AND (NOT machine.packML_u2.state.workState.aborting) THEN
+		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Abort);
+		iCntAbort5:= iCntAbort5 + 1;
+	END_IF
+END_IF
 
 F_TRIG_Init(CLK:= machine.state.initializationStatus, Q=> );
 IF F_TRIG_Init.Q AND (NOT machine.state.initializationRunning) AND (NOT machine.packML_u2.state.workState.resetting) THEN

@@ -27,8 +27,8 @@ Sprawdzone przeze mnie w kodzie (poprawiają raporty cząstkowe):
 
 | # | Temat | Ryzyko | Propozycja |
 |---|---|---|---|
-| D1 | PackML: FL2 nie robi Abort przy zaniku E-stop/`emergencyDelayed`, brak filtra traplock 200 ms, brak Suspend | safety | wziąć FL1 |
-| D2 | Enable napędów P1/N1: FL1 status safety, FL2 `xMB_PWR`/`safetySim` | safety/ruch | wziąć FL1 |
+| D1 | PackML: Abort i Stop w FL2. Sprostowanie: FL2 robił już Abort po E-stopie w czasie pracy (`controlStateFullVer`), brakowało go tylko w stanie Stopped | safety | **zrobione 2026-12-23** (FL2): Abort też w Stopped, filtr traplock 200 ms, Stop kasuje opróżnianie zbiornika. Suspend: otwarte |
+| D2 | Enable napędów P1/N1: FL1 status safety, FL2 `emergencyDelayed` (ten sam status z opóźnieniem załączenia 2 s) | safety/ruch | **zrobione 2026-12-23** (FL2): `emergencyDelayed` AND status safety; opóźnienie 2 s zostaje celowo |
 | D3 | MAN_INIT FL2 w `fl2_production`: pomija sekwencję P1, PSE→praca inaczej | ruch | wziąć FL1 (smoke test na FL2) |
 | D4 | MAN_INIT FL2: `CLOSE_NOZZLES` na końcu init, brak `TRAY_WAIT` i `CLEANING_OFF`, timeout N1 60 vs 120 s | dozowanie | wziąć FL1, ale sprawdzić, czy zamykanie dysz to poprawka |
 | D5 | Dozowanie FL2: `containerOK` TRUE, `checkMinMax:= FALSE`, `totalDoseMin/Max` bez /10, `centerOnlyCheck` inny | dozowanie | wziąć FL1; sprawdzić jednostki dawki na HMI FL2 |

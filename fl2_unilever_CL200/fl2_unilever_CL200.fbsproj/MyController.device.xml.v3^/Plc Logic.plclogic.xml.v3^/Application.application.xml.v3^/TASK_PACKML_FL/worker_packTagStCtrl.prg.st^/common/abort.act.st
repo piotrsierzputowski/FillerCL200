@@ -26,7 +26,8 @@ IF (NOT packTag.stations[STATION_FILLER].cmd.abort) AND (NOT TP_abortCmd.Q) THEN
 END_IF
 
 
-IF machine.state.globalAlarm  AND 
+// FIL-30a: abort also without safety power (E-stop, guards), in Stopped state too, as in FL1
+IF (machine.state.globalAlarm OR (NOT machine.state.emergencyDelayed)) AND 
 	(NOT machine.packML_u2.state.workState.aborted) AND (NOT machine.packML_u2.state.workState.aborting) THEN
 	xAbortTrig:= TRUE;	
 END_IF
