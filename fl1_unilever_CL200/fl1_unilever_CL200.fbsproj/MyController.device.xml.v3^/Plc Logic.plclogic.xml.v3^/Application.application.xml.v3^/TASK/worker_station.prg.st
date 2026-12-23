@@ -1,0 +1,24 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "15aba37b-5d82-47ac-be38-a7e12fe74228",
+    "objectTypeGuid": "6f9dac99-8de1-4efc-8465-68ac443b7d08",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94",
+      "3b83b776-fb25-43b8-99f2-3c507c9143fc"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+PROGRAM worker_station
+(*
+	Purpose     : FIL-30b: code that exists on one filler only. FL1: rotators and centring PSE drives. FL2: empty actions.
+				  The program itself is not called, only its actions, from the common programs.
+	Called from : POU_Main (stMachine, stPackML), POU_Medium (stMedium), POU_Slow (stSlow), worker_drives (stPump)
+*)
+VAR
+END_VAR
+__IMPLEMENTATION__
+;

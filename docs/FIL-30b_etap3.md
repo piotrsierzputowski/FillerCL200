@@ -72,6 +72,8 @@ Abort po zaniku `emergencyDelayed` jest w FL1 rozbity na dwa miejsca (`controlSt
 | `MB_REFRESH`, `worker_Filler_PackML_U2`, `controlStateFullVer` | dane drugiego fillera na HMI, rotator, numer trybu fillera |
 | `worker_mc_filler`, `worker_actuators` | nazwy sygnałów ETH, wyjścia rynienki i centrownika |
 
+**Partia 1, wdrożona 2026-12-23:** `POU_Main`, `POU_Medium`, `POU_Slow`, `worker_drives`, `worker_pump`. Kod stacji jest w akcjach programu `TASK/worker_station` (`stMachine`, `stPackML`, `stMedium`, `stSlow`, `stPump`). W FL2 akcje są puste.
+
 ## D. Zostają osobne
 
 - `simulation_config`: numery urządzeń i napędów stacji

@@ -17,6 +17,9 @@ ROZNE TASK_ETHIP/worker_festo_io.prg.st
 ROZNE TASK_ETHIP/worker_festo_out.prg.st
 ROZNE UA_DATA/worker_UAData.prg.st
 
+# --- Program stacji: kod tylko jednego fillera
+ROZNE TASK/worker_station.prg.st^/*
+
 # --- Etap 3: male roznice, do zastapienia parametrami stacji
 ROZNE CONFIG_LINE/worker_line_config.prg.st^/simulation_config.meth.st
 ROZNE MACHINE/MACHINE_GENERAL.struct
@@ -29,15 +32,10 @@ ROZNE MOTIONS/MOTIONS_INIT.prg.st
 ROZNE MOTIONS/MOTIONS_MAIN.prg.st
 ROZNE MOTIONS/MOTIONS_PWR.prg.st
 ROZNE MOTIONS/MOTION_DIAG.prg.st
-ROZNE POU_Main.prg.st
-ROZNE POU_Medium.prg.st
-ROZNE POU_Slow.prg.st
 ROZNE SR_Motion.prg.st
 ROZNE SR_Motion.prg.st^/InOut.act.st
 ROZNE TASK/worker_actuators.prg.st
-ROZNE TASK/worker_drives.prg.st
 ROZNE TASK/worker_mc_filler.prg.st
-ROZNE TASK/worker_pump.prg.st
 ROZNE TASK_PACKML_FL/GVL_PackML.gvl
 ROZNE TASK_PACKML_FL/worker_Filler_PML_station_ctrl.prg.st^/States/clearing.meth.st
 ROZNE TASK_PACKML_FL/worker_Filler_PackML_U2.prg.st

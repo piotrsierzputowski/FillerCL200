@@ -15,7 +15,7 @@ __DECLARATION__
 PROGRAM worker_pse_rotator
 (*
 	Purpose     : Controls PSE rotator camera adjustment drive: HMI jog and target moves, parameters and EtherNet/IP I/O mapping.
-	Called from : POU_Medium
+	Called from : worker_station
 *)
 VAR
 END_VAR
