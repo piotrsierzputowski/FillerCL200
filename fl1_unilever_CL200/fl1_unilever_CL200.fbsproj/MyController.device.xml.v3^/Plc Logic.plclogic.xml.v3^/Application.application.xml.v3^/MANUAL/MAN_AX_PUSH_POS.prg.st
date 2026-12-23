@@ -20,9 +20,6 @@ PROGRAM MAN_AX_PUSH_POS
 VAR
 	distep_ManMovePush 	: DINT:= 0;
 	iCntMoveP1:  INT;
-	rNozzleHomeSpeed: REAL;
-	rNozzleHomePos: REAL;
-	rNozzleP1Safety: REAL;
 	
 END_VAR
 __IMPLEMENTATION__
@@ -32,11 +29,6 @@ xMBRun_PushPosIn			:= wMBRun_Cleaning.11;
 
 xMBStop_PushPosOut			:= wMBStop_Cleaning.10;
 xMBStop_PushPosIn			:= wMBStop_Cleaning.11;
-
-(* ################################################################################################################################ *)
-rNozzleHomeSpeed:=	1000;
-rNozzleHomePos:= 0;
-rNozzleP1Safety:= -100.0;
 
 (* ################################################################################################################################ *)
 CASE distep_ManMovePush OF
@@ -62,8 +54,8 @@ END_IF
 (* ################### *)
 10:
 machine.MovePos_Nozzle.drive.init ();
-machine.MovePos_Nozzle.param.speed:= rNozzleHomeSpeed/2;
-machine.MovePos_Nozzle.param.target:= rNozzleP1Safety;
+machine.MovePos_Nozzle.param.speed:= N1_HOME_SPEED/2;
+machine.MovePos_Nozzle.param.target:= N1_P1_SAFETY_POS;
 distep_ManMovePush:= 20;
 
 (* ################### *)
@@ -109,8 +101,8 @@ END_IF
 (* ################### *)
 50:
 machine.MovePos_Nozzle.drive.init ();
-machine.MovePos_Nozzle.param.speed:= rNozzleHomeSpeed/2;
-machine.MovePos_Nozzle.param.target:= rNozzleHomePos;
+machine.MovePos_Nozzle.param.speed:= N1_HOME_SPEED/2;
+machine.MovePos_Nozzle.param.target:= N1_HOME_POS;
 distep_ManMovePush:= 60;
 
 (* ################### *)

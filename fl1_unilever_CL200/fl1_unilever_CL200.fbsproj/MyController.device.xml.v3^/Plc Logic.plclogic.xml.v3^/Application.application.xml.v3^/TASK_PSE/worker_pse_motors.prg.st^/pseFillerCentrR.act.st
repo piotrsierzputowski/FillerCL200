@@ -14,13 +14,13 @@ __IMPLEMENTATION__
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
 // Setup adjMotor parameters
-machine.pseFillerCentr_R.param.homePos					:= 79;
+machine.pseFillerCentr_R.param.homePos					:= CENTR_HOME_POS;
 // Calculated work pos include user offset
 
-machine.pseFillerCentr_R.param.speedManual				:= 500;
-machine.pseFillerCentr_R.param.speedAuto				:= 500;
-machine.pseFillerCentr_R.param.ratioRotations			:= 1000;
-machine.pseFillerCentr_R.param.ratioMillimeters			:= 4026;
+machine.pseFillerCentr_R.param.speedManual				:= CENTR_SPEED;
+machine.pseFillerCentr_R.param.speedAuto				:= CENTR_SPEED;
+machine.pseFillerCentr_R.param.ratioRotations			:= CENTR_RATIO_ROT;
+machine.pseFillerCentr_R.param.ratioMillimeters			:= CENTR_RATIO_MM;
 machine.pseFillerCentr_R.param.direction				:= FALSE;
 // zero setting mode (FIL-54): lower limit lowered by the margin, so the drive can be jogged below the current zero
 IF xCentrZeroMode THEN
@@ -28,7 +28,7 @@ IF xCentrZeroMode THEN
 ELSE
 	machine.pseFillerCentr_R.param.negMoveLimit			:= 0;
 END_IF
-machine.pseFillerCentr_R.param.posMoveLimit				:= 250; //setup according TO mode (work, homing) AND machine LIMIT;
+machine.pseFillerCentr_R.param.posMoveLimit				:= CENTR_POS_MAX; //setup according TO mode (work, homing) AND machine LIMIT;
 
 machine.pseFillerCentr_R.InSingleMot.StatusWord			:= iwPSE_FillerCentrR_status_word;
 machine.pseFillerCentr_R.InSingleMot.ActualPosition		:= DWORD_TO_DINT(SHL(WORD_TO_DWORD(iwPSE_FillerCentrR_actual_PosH), 16) OR WORD_TO_DWORD(iwPSE_FillerCentrR_actual_PosL));
@@ -52,7 +52,7 @@ qwPSE_FilllerCentrR_PWE_H								:= DINT_TO_WORD(SHR (machine.pseFillerCentr_R.O
 
 machine.pseFillerCentr_R.drive(
 	iConnectionID:= 259,	// EtherNet/IP Scanner connection ID (FIL-48)
-	tMoveTimeout:= T#120S,	// = move timeout of FB_PSE_x3
+	tMoveTimeout:= CENTR_MOVE_TIMEOUT,
 	enable:= machine.safetyStatus.fillerRDY, 
 	alarm:= machine.state.globalAlarm, 
 	bZeroSetup:= xCentrZeroMode, 

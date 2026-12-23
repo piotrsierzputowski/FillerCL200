@@ -45,13 +45,8 @@ rVolumeMeasureBuffertank_Hist_Low:= WORD_TO_REAL (wMB_PressureMeasureBuffertank_
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-iTankZeroLevel:= 10;
 (* 0 - 100 % *)
 (*wMB_AdjValvePressureControlBuffertank*)
-iMax_AdjValvePressureControlBuffertank:= 32767;
-iMin_AdjValvePressureControlBuffertank:= 0;
-iOffset_AdjValvePressureControlBuffertank:= 7500;
-i50_AdjValvePressureControlBuffertank:= 32767;
 IF (wMB_AdjValvePressureControlBuffertank > 100) THEN
 	iSetPointPercent_AdjValvePressureControlBuffertank:= WORD_TO_INT (100);
 ELSE

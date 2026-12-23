@@ -96,7 +96,7 @@ machine.nozzleManagement.param.pushON:= TRUE;
 machine.nozzleManagement.param.maxMoveTime:= 30.0;
 
 machine.nozzleManagement.param.nozzle_PosHome			:= 0.0;
-machine.nozzleManagement.param.nozzle_PosSafetyPush		:= rNozzleP1Safety;
+machine.nozzleManagement.param.nozzle_PosSafetyPush		:= N1_P1_SAFETY_POS;
 machine.nozzleManagement.param.nozzle_PosCleaning		:= 1000;
 machine.nozzleManagement.param.nozzle_PosWait			:= WORD_TO_REAL (wMB_NozzleMinPos);
 machine.nozzleManagement.param.nozzle_SpeedHome			:= 1000;
