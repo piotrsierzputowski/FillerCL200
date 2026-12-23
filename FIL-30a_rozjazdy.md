@@ -42,7 +42,7 @@ Sprawdzone przeze mnie w kodzie (poprawiają raporty cząstkowe):
 | D11 | `nozzlesPos_Clean` 2850 vs 2700 | ruch | potwierdzić na maszynie, czy to różnica mechaniczna |
 | D12 | `worker_ethip_params` tylko w FL2 (pisał do zaworów obu fillerów) | dozowanie | **zrobione 2026-12-23** (FL1 = FL2, do testu na maszynie): każdy filler konfiguruje i stroi tylko swoje Bürkerty, IP z własnych `FL_CPX_1` / `FL_CPX_2`, start zablokowany podczas produkcji (`machine.state.active`); bit `ETH_FL1ToFL2_BurkertTuning` usunięty |
 | D13 | Poprawki z FL2 do ewentualnego przeniesienia do FL1 | – | **zrobione 2026-12-23** (do testu na maszynie): `xResetFromAborted` w FL1 i FL2 (błąd resetu tylko przy odmowie albo nowym Abort); `clearingDone` zbędne (kasuje je `clearPMLStatus`); pętla alarmów bez zmian (R1..ATV_R3R4 idą w FL1 do HMI PDP). Przy okazji start mycia i odpowietrzania w FL2 jak w FL1. Otwarte: globalny Start/Stop/Reset z HMI (przez `ETH_FL1ToFL2_Cmd`) nie uruchamia FL2, działa tylko Abort |
-| D14 | FL1 IW9: Rotator2 i `ProductOk[1..8]` na tym samym słowie | komunikacja | sprawdzić z assembly MC (poza FL2) |
+| D14 | FL1 IW9: Rotator2 i `ProductOk[1..8]` na tym samym słowie (także IW10, IW11) | komunikacja | **zrobione 2026-12-23** (FL1 = FL2): odczyt `ProductOk` z MC był nieużywany, usunięty razem z `WORD_TO_ProductOK`; IW9–IW11 w FL1 należą do rotatora |
 | D15 | Nazwy POU PackML (`worker_Filler_*` vs `worker_*`), trace, Visu, DataLog, E3D | – | nazwy wg FL1; trace usunąć z obu (lub wspólny minimalny zestaw); Visu/DataLog/E3D do decyzji |
 
 ## Kolejność ujednolicania (po zatwierdzeniu)
