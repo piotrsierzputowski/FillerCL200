@@ -55,8 +55,14 @@ CASE stationPML.distep_Resetting OF
 		
 	500:
 		IF (NOT machine.state.active) THEN
-			machine.cmd.init:= TRUE;
-			stationPML.distep_Resetting := 510;
+			// FIL-72: initialization already running: wait for its end, otherwise clear the old status and start it
+			IF machine.state.initializationRunning THEN
+				stationPML.distep_Resetting := 520;
+			ELSE
+				machine.state.initializationStatus:= FALSE;
+				machine.cmd.init:= TRUE;
+				stationPML.distep_Resetting := 510;
+			END_IF
 		ELSE
 			stationPML.distep_Resetting := 5000;
 		END_IF
@@ -69,8 +75,6 @@ CASE stationPML.distep_Resetting OF
 		stationPML.timeout(IN:=TRUE, PT:=T#10S);
 		IF machine.state.initializationRunning THEN
 			stationPML.distep_Resetting := 520;	
-		ELSIF machine.state.initializationStatus THEN
-			stationPML.distep_Resetting := 1000;
 		ELSIF stationPML.timeout.Q THEN
 			stationPML.distep_Resetting := 5000;
 		END_IF
