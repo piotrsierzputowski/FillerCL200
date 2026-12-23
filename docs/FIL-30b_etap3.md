@@ -84,6 +84,8 @@ Abort po zaniku `emergencyDelayed` jest w FL1 rozbity na dwa miejsca (`controlSt
 
 Zauważone w `MB_REFRESH`, bez zmian (oba fillery): kasowanie okna czasu pracy pompy zeruje bit 10 zamiast 11 słowa `wMBStr_ClearAck` (decyzja 2026-12-23: bez poprawki); `xMBHoldUp_NoPackage` nigdy się nie włączy, bo jego timer nie jest wywoływany.
 
+**Partia 6, wdrożona 2026-12-23, grupa C zakończona:** `MAN_AX_NOZZLES`, `States/clearing`, `worker_mc_filler`, `worker_actuators`. Akcje `stCentrHomeCmd`, `stCentrHome`, `stClearing`, `stActSens`, `stActOut`, `stComm`. Razem z nią poprawka w FL1: pozycja kamery rotatora była zaokrąglana do pełnych milimetrów, a Clearing porównywał ją z zadaną z dokładnością 0,1 mm i mógł zbędnie wysłać Abort do rotatora. Teraz Clearing używa `inWorkPosition` napędu (0,25 mm).
+
 ## D. Zostają osobne
 
 - `simulation_config`: numery urządzeń i napędów stacji

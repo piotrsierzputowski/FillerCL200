@@ -346,3 +346,8 @@ Bez zmian w konfiguracji HMI.
 - FL1: opis błędu osi Y ma numer 9 (`FL1.ALARM.2`), osi P numer 10 (`FL1.ALARM.128`). Wcześniej FL1 wysyłał 11 i 12, czyli numery alarmów FL2.
 - FL1 i FL2: tekst alarmu jest wysyłany 500 ms po wykryciu alarmu, żeby nie dotarł do HMI przed bitem alarmu.
 - FL1: PLC łączy się z panelem PDP pod jego adresem (`172.16.111.215`), wcześniej krok 30 podawał adres głównego HMI. Teksty alarmów rotatora mogą zacząć pojawiać się na panelu PDP, numery tekstów do sprawdzenia na maszynie.
+
+## FIL-30b: kamera rotatora i pozycja mycia centrownika (23.12.2026, FL1)
+
+- Pozycja kamery rotatora (%MW1247, `[FL1]401248`) ma teraz dokładność 0,1 mm, wcześniej pełne milimetry. Jednostka bez zmian: 0,1 mm.
+- **Do zrobienia w `menu.xml`:** wpis `FL1.MECH.CENTR.PSE.SAFEPOS` („Centering device - go to cleaning position”, 2 miejsca, linie 1204 i 1636) ma adres `[FL1]400498`, czyli pozycję zadaną kamery rotatora (`wMB_RotatorCamPosition`, %MW497). Zmiana na HMI przestawia kamerę, a nie centrownik. Pozycja mycia centrownika jest stała w PLC (`CENTR_SAFETY_POS`), więc wpis trzeba usunąć.
