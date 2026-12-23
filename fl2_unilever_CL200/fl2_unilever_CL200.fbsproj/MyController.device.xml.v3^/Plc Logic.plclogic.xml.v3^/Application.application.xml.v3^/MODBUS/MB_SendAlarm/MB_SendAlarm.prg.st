@@ -103,4 +103,8 @@ __IMPLEMENTATION__
 HMI_IP:= machine.lineConfig.hmi_ip;
 
 write_alarms_array();
+// text only after the HMI has read the alarm register
+FOR idx:=0 TO G_AlarmDetailsMax DO
+	G_Alarm_Array[idx].sendDelay(IN:= G_Alarm_Array[idx].toSend, PT:= T#500MS);
+END_FOR
 tcp_connect ();
