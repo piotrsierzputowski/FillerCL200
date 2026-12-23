@@ -1,0 +1,25 @@
+# Dodatkowe wyjatki na galezi twin-simulation: FL1 ma w tych plikach kod symulacji.
+# Poprawki logiki w tych plikach wprowadzac na main. Nie przenosic tej listy na main.
+FL1 TWIN_TEST/*
+ROZNE ETH_IP_MC_WORK/work_ethIP_mc_io.prg.st
+ROZNE FBs_POU/FB_EncoderSetPosition_SIII_M262_1v2.fb.st
+ROZNE FBs_POU/FB_MOVE_POS/FB_MOVE_POS.fb.st
+ROZNE FBs_POU/FB_MOVE_POS/FB_MOVE_POS.fb.st^/init.meth.st
+ROZNE FBs_POU/FB_SERVO_PWR/FB_SERVO_PWR.fb.st
+ROZNE GV/GV_Axis_Nozzle.gvl
+ROZNE GV/GV_Axis_PushMotor.gvl
+ROZNE MOTIONS/DRV_RESET.prg.st
+ROZNE MOTIONS/DRV_STOP_ALL.prg.st
+ROZNE MOTIONS/MOTIONS_MAIN_MFILL.prg.st
+ROZNE MOTIONS/MOTIONS_MAIN_P1.prg.st
+ROZNE MOTIONS/XYZ_Jog/XYZ_Jog_FB.fb.st
+ROZNE PRESSURE_TANK/FB_AUTO_VENTING/FB_AUTO_VENTING.fb.st
+ROZNE PRESSURE_TANK/POU_Tank_Slow.prg.st
+ROZNE PRESSURE_TANK/WORK_TANK/worker_positioner_valves.prg.st^/mapInputs.act.st
+ROZNE TASK_FLOWMETER/FBs_PLC_DOSING/FB_PLC_NOZZLE_DOSING/FB_PLC_NozzleDosing.fb.st
+ROZNE TASK_FLOWMETER/FBs_PLC_DOSING/FB_PLC_NOZZLE_DOSING/FB_PLC_NozzleDosing.fb.st^/work_leakDetection.meth.st
+ROZNE TASK_FLOWMETER/FBs_PLC_DOSING/FB_PLC_NOZZLE_DOSING/FB_PLC_NozzleDosing.fb.st^/work_nozzleDosing.meth.st
+ROZNE TASK_FLOWMETER/FBs_PLC_DOSING/FB_PLC_NOZZLE_DOSING/FB_PLC_NozzleDosing.fb.st^/work_nozzleOpenAvgFlow.meth.st
+ROZNE TASK_FLOWMETER/FBs_PLC_DOSING/FB_PLC_NOZZLE_DOSING/FB_PLC_NozzleDosing.fb.st^/work_state.meth.st
+ROZNE TASK_FLOWMETER/worker_flowIOL.prg.st
+ROZNE TASK_FLOWMETER/worker_flowmeter.prg.st^/FBhandling.act.st
