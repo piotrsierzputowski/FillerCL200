@@ -321,3 +321,7 @@ Każdy filler obsługuje tylko swoje zawory. W `mechsettings.xml` trzeba zmieni�
 Bez zmian w konfiguracji HMI. Start w trybie Cleaning lub Venting nie uruchamia w FL2 sekwencji startu produkcji, tak jak w FL1:
 - filler nie pokazuje pracy (400002.15) podczas mycia i odpowietrzania;
 - rygiel osłon i blokada UNS nie są sprawdzane przy tym starcie.
+
+## FIL-30a: stan Suspended w FL2 (23.12.2026)
+
+Bez zmian w konfiguracji HMI. Gdy w produkcji MC nie pracuje, FL2 pokazuje stan Suspended zamiast Execute i wraca do Execute po starcie MC, tak jak FL1. Ten sam stan widzą MC i OPC UA, a w produkcji FL2 także kolumna świetlna.
