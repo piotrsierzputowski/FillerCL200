@@ -21,10 +21,10 @@ PROGRAM VALVE_OFF
 	              MOTIONS_INIT, MOTIONS_MAIN_MFILL, MOTIONS_PWR, POU_Main, POU_Tank_Main, SR_Main, WORK_ALL,
 	              WORK_ALL_TANK, WORK_AUTO_FILLER_TEST, WORK_CTRL_ESTOP, WORK_CTRL_LEVEL, WORK_TANK_AUTO,
 	              WORK_TANK_DRIVES, WORK_TST_DOSING, work_ethIP_mc_in, work_ethIP_mc_out, worker_Filler_PackML_U2,
-	              worker_MES_Sim, worker_PML_station_ctrl, worker_PackOS, worker_alrArray, worker_autoVenting,
+	              worker_MES_Sim, worker_Filler_PML_station_ctrl, worker_PackOS, worker_alrArray, worker_autoVenting,
 	              worker_ethip_params, worker_festo_in, worker_festo_out, worker_filler, worker_flowmeter,
 	              worker_machine, worker_mc_filler, worker_modbusMaster, worker_nozzle_for_clean,
-	              worker_packTagStCtrl, worker_positioner_valves, worker_production, worker_safety_hmi,
+	              worker_Filler_packTagStCtrl, worker_positioner_valves, worker_production, worker_safety_hmi,
 	              worker_tank_emptying
 *)
 VAR

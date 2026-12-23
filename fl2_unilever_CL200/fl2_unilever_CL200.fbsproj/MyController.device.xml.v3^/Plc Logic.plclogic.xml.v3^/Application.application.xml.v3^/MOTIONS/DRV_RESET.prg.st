@@ -15,7 +15,7 @@ __DECLARATION__
 PROGRAM DRV_RESET
 (*
 	Purpose     : Runs a step sequence that resets the nozzle axis N1 from ErrorStop and reports done or timeout error.
-	Called from : MOTIONS_INIT, MOTIONS_MAIN, worker_MES_Sim, worker_packTagStCtrl
+	Called from : MOTIONS_INIT, MOTIONS_MAIN, worker_MES_Sim, worker_Filler_packTagStCtrl
 *)
 VAR
 	g_INT_RstCnt		: INT;
