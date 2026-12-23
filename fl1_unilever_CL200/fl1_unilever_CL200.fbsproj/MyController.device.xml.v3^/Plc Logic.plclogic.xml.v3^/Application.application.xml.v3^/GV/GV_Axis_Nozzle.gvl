@@ -35,8 +35,6 @@ xReset_N1				: BOOL;
 xStop_N1				: BOOL;
 	
 (* ############################################################ *)	
-rNozzleP1Safety			: REAL;		
-	
 (* ############################################################ *)
 (* ############################################################ *)	
 (* ############################################################ *)
@@ -102,4 +100,8 @@ VAR_GLOBAL CONSTANT
 	N1_ACC_MAX				: REAL := 100000.0;		// 10 000 mm/s2 (about 1 g)
 	N1_JERK_FACTOR			: REAL := 25.0;			// jerk = acc * 25: acceleration ramps up in 40 ms (was acc * 5 = 200 ms)
 	N1_JERK_MAX				: REAL := 2000000.0;	// 200 000 mm/s3
+	// FIL-19: N1 positions and speed used by MAN_INIT, MAN_AX_PUSH_POS and MOTIONS_DRIVES, in axis units (0.1 mm)
+	N1_HOME_POS				: REAL := 0.0;
+	N1_P1_SAFETY_POS		: REAL := -100.0;		// 10 mm above home - the push axis P1 may move only with the nozzles here
+	N1_HOME_SPEED			: REAL := 1000.0;		// 100 mm/s (half of it for the move to N1_P1_SAFETY_POS)
 END_VAR

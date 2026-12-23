@@ -255,7 +255,7 @@ END_IF
 
 IF machine.pseCentrFiller.state.done THEN
 	distep_NozzleMng:= 60;	
-ELSIF ABS (machine.pseCentrFiller.state.actualPos_mm - machine.pseCentrFiller.param.homePos) < 10 THEN 
+ELSIF ABS (machine.pseCentrFiller.state.actualPos_mm - machine.pseCentrFiller.param.homePos) < CENTR_HOME_DONE_TOL THEN 
 	distep_NozzleMng:= 60;	
 ELSIF machine.pseCentrFiller.state.err THEN
 	machine.pseCentrFiller.drive.stopMove ();

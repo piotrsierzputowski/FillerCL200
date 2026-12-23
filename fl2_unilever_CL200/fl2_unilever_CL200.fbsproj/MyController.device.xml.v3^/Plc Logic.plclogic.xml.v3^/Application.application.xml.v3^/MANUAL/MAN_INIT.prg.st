@@ -25,10 +25,6 @@ VAR
 	
 	TON_WaitForZx_Init: TON;
 	g_W_CntRST: WORD;
-	rNozzleHomeSpeed: REAL;
-	rNozzleHomePos: REAL;
-	rNozzleP1Safety: REAL;
-	rCentrHomePos: REAL;
 	TON_Reseting: TON;
 	
 	TON_WaitForHoming	: TON;
@@ -44,6 +40,19 @@ VAR
 	TON_WaitForCentrStart : TON;
 	
 	inx : INT;
+END_VAR
+VAR CONSTANT	// FIL-19
+	HOMING_OFFSET_DIST		: LREAL := 10.0;		// [0.1 mm] relative move of N1 / P1 after homing
+	HOMING_OFFSET_SPEED		: LREAL := 100.0;		// [0.1 mm/s]
+	HOMING_INIT_SPEED		: REAL := 500.0;		// [0.1 mm/s] MovePos_Nozzle / MovePos_P1 speed set after homing
+	MAX_TRAVERSING_CYCLES	: DINT := 1000000;		// more cycles: xMB_TraversingCycleMax
+	CENTR_POS_TOL			: REAL := 1.0;			// [mm] centring in the home / work position
+	CENTR_WORK_SKIP_TOL		: REAL := 2.0;			// [mm] centring closer to the work position and no start: no move needed
+	TIM_RESET_ONLY			: TIME := T#1S;
+	TIM_CENTR_START			: TIME := T#3S;
+	TIM_N1_HOMING			: TIME := T#60S;
+	TIM_P1_HOMING			: TIME := T#240S;
+	TIM_BURKERT_POS			: TIME := T#10S;
 END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
@@ -78,7 +87,7 @@ IF xTestMoveHome THEN
 	ETH_FL2ToFL1_CentrPSE_MoveHome:= TRUE;
 	xTestMoveHome:= FALSE;
 END_IF
-IF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= 1 THEN
+IF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= CENTR_POS_TOL THEN
 	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
 END_IF
 
@@ -87,7 +96,7 @@ IF xTestMoveWork THEN
 	xTestMoveWork:= FALSE;
 END_IF
 
-IF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEPos) <= 1 THEN
+IF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEPos) <= CENTR_POS_TOL THEN
 	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
 END_IF
 
@@ -99,11 +108,6 @@ xMB_Vent_Stop:= TRUE;
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-rNozzleHomeSpeed:=	1000;
-rNozzleHomePos:= 0;
-rNozzleP1Safety:= -100;
-rCentrHomePos:= 0;
-
 IF machine.state.globalAlarm AND machine.state.initializationRunning THEN
 	machine.state.initializationRunning:= FALSE;
 	machine.state.initializationStatus:= FALSE;
@@ -206,7 +210,7 @@ END_IF
 
 (* ###################################### *)
 E_ManInitStep.RESET_ONLY_WAIT:
-TON_Reseting(IN:= TRUE, PT:= T#1S, Q=> , ET=> );
+TON_Reseting(IN:= TRUE, PT:= TIM_RESET_ONLY, Q=> , ET=> );
 IF TON_Reseting.Q THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.INIT_DONE;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
@@ -284,7 +288,7 @@ END_IF
 E_ManInitStep.N1_HOME:
 MC_Home_N1.Execute:= TRUE;
 
-TON_WaitForHoming(IN:= TRUE, PT:= T#60S, Q=> , ET=> );
+TON_WaitForHoming(IN:= TRUE, PT:= TIM_N1_HOMING, Q=> , ET=> );
 IF MC_Home_N1.Done THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.N1_HOME_DONE;
 ELSIF MC_Home_N1.Error THEN
@@ -316,11 +320,11 @@ distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_REL_INIT;
 (* ###################################### *)
 E_ManInitStep.N1_MOVE_REL_INIT:
 machine.MovePos_Nozzle.drive.init ();
-machine.MovePos_Nozzle.param.speed:= 500;
+machine.MovePos_Nozzle.param.speed:= HOMING_INIT_SPEED;
 machine.MovePos_Nozzle.param.target:= 0;
 MC_MoveRel_N1.Execute:= FALSE;
-MC_MoveRel_N1.Distance:= 10.0;
-MC_MoveRel_N1.Velocity:= 100;
+MC_MoveRel_N1.Distance:= HOMING_OFFSET_DIST;
+MC_MoveRel_N1.Velocity:= HOMING_OFFSET_SPEED;
 distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_REL;
 
 (* ###################################### *)
@@ -382,8 +386,8 @@ distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_P1_SAFE_INIT;
 (* ###################################### *)
 E_ManInitStep.N1_MOVE_HOME_POS_INIT:
 machine.MovePos_Nozzle.drive.init ();
-machine.MovePos_Nozzle.param.speed:= rNozzleHomeSpeed;
-machine.MovePos_Nozzle.param.target:= rNozzleHomePos;
+machine.MovePos_Nozzle.param.speed:= N1_HOME_SPEED;
+machine.MovePos_Nozzle.param.target:= N1_HOME_POS;
 distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_HOME_POS;
 
 (* ###################################### *)
@@ -424,8 +428,8 @@ END_IF
 (* ###################################### *)
 E_ManInitStep.N1_MOVE_P1_SAFE_INIT:
 machine.MovePos_Nozzle.drive.init ();
-machine.MovePos_Nozzle.param.speed:= rNozzleHomeSpeed/2;
-machine.MovePos_Nozzle.param.target:= rNozzleP1Safety;
+machine.MovePos_Nozzle.param.speed:= N1_HOME_SPEED/2;
+machine.MovePos_Nozzle.param.target:= N1_P1_SAFETY_POS;
 distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_P1_SAFE;
 
 (* ###################################### *)
@@ -495,7 +499,7 @@ E_ManInitStep.CENTR_PSE_MOVE_HOME:
 ETH_FL2ToFL1_CentrPSE_MoveHome:= TRUE;
 IF (NOT ETH_FL1ToFL2_CenterPSEDone) THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WAIT_HOME;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= 1 THEN 
+ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= CENTR_POS_TOL THEN 
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WAIT_HOME;
 END_IF
 
@@ -505,7 +509,7 @@ E_ManInitStep.CENTR_PSE_WAIT_HOME:
 IF ETH_FL1ToFL2_CenterPSEDone THEN
 	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_HOME_DONE;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= 1 THEN 
+ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= CENTR_POS_TOL THEN 
 	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_HOME_DONE;
 ELSIF ETH_FL1ToFL2_CenterPSEError THEN
@@ -561,7 +565,7 @@ E_ManInitStep.P1_HOME:
 IF machine.state.nozzleSafetyPos THEN
 	MC_Home_P1.Execute:= TRUE;
 END_IF
-TON_WaitForHoming(IN:= TRUE, PT:= T#240S, Q=> , ET=> );
+TON_WaitForHoming(IN:= TRUE, PT:= TIM_P1_HOMING, Q=> , ET=> );
 IF MC_Home_P1.Done THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_REL_INIT;
 ELSIF MC_Home_P1.Error THEN
@@ -594,11 +598,11 @@ END_IF
 E_ManInitStep.P1_MOVE_REL_INIT:
 MC_Home_P1.Execute:= FALSE;
 machine.MovePos_P1.drive.init ();
-machine.MovePos_P1.param.speed:= 500;
+machine.MovePos_P1.param.speed:= HOMING_INIT_SPEED;
 machine.MovePos_P1.param.target:= 0;
 MC_MoveRel_P1.Execute:= FALSE;
-MC_MoveRel_P1.Distance:= 10.0;
-MC_MoveRel_P1.Velocity:= 100;
+MC_MoveRel_P1.Distance:= HOMING_OFFSET_DIST;
+MC_MoveRel_P1.Velocity:= HOMING_OFFSET_SPEED;
 distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_REL;
 
 (* ###################################### *)
@@ -726,20 +730,20 @@ E_ManInitStep.CENTR_PSE_3_MOVE_HOME:
 ETH_FL2ToFL1_CentrPSE_MoveHome:= TRUE;
 IF (NOT ETH_FL1ToFL2_CenterPSEDone) THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_3_WAIT_HOME;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= 1 THEN 
+ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= CENTR_POS_TOL THEN 
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_3_WAIT_HOME;
 END_IF
 
 
 (* ###################################### *)
 E_ManInitStep.CENTR_PSE_3_WAIT_HOME:
-IF (NOT ETH_FL1ToFL2_CenterPSEDone) AND (ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos)> 1) THEN
+IF (NOT ETH_FL1ToFL2_CenterPSEDone) AND (ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) > CENTR_POS_TOL) THEN
 	ETH_FL2ToFL1_CentrPSE_MoveHome:= TRUE;	
 END_IF
 IF ETH_FL1ToFL2_CenterPSEDone THEN
 	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_3_HOME_DONE;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= 1 THEN 
+ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= CENTR_POS_TOL THEN 
 	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_3_HOME_DONE;
 ELSIF ETH_FL1ToFL2_CenterPSEError THEN
@@ -852,7 +856,7 @@ E_ManInitStep.CENTR_PSE_2_MOVE_HOME:
 ETH_FL2ToFL1_CentrPSE_MoveHome:= TRUE;
 IF (NOT ETH_FL1ToFL2_CenterPSEDone) THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_2_WAIT_HOME;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= 1 THEN 
+ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= CENTR_POS_TOL THEN 
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_2_WAIT_HOME;
 END_IF
 
@@ -862,7 +866,7 @@ E_ManInitStep.CENTR_PSE_2_WAIT_HOME:
 IF ETH_FL1ToFL2_CenterPSEDone THEN
 	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_2_HOME_DONE;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= 1 THEN 
+ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= CENTR_POS_TOL THEN 
 	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_2_HOME_DONE;
 ELSIF ETH_FL1ToFL2_CenterPSEError THEN
@@ -919,8 +923,8 @@ distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_HOME_POS_2_INIT;
 (* ###################################### *)
 E_ManInitStep.N1_MOVE_HOME_POS_2_INIT:
 machine.MovePos_Nozzle.drive.init ();
-machine.MovePos_Nozzle.param.speed:= rNozzleHomeSpeed;
-machine.MovePos_Nozzle.param.target:= rNozzleHomePos;
+machine.MovePos_Nozzle.param.speed:= N1_HOME_SPEED;
+machine.MovePos_Nozzle.param.target:= N1_HOME_POS;
 distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_HOME_POS_2;	
 
 (* ###################################### *)
@@ -970,10 +974,10 @@ END_IF
 E_ManInitStep.CENTR_PSE_MOVE_WORK:
 ETH_FL2ToFL1_CentrPSE_MoveWork:= TRUE;
 
-TON_WaitForCentrStart(IN:= TRUE, PT:= T#3S, Q=> , ET=> );
+TON_WaitForCentrStart(IN:= TRUE, PT:= TIM_CENTR_START, Q=> , ET=> );
 IF (NOT ETH_FL1ToFL2_CenterPSEDone) THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WAIT_WORK;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEPos) <= 2 THEN 
+ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEPos) <= CENTR_WORK_SKIP_TOL THEN 
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WAIT_WORK;
 ELSIF TON_WaitForCentrStart.Q THEN
 	xMBErr_PozCentr:= TRUE;
@@ -986,7 +990,7 @@ E_ManInitStep.CENTR_PSE_WAIT_WORK:
 IF ETH_FL1ToFL2_CenterPSEDone THEN
 	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WORK_DONE;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEPos) <= 1 THEN 
+ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEPos) <= CENTR_POS_TOL THEN 
 	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WORK_DONE;
 ELSIF ETH_FL1ToFL2_CenterPSEError THEN
@@ -1015,7 +1019,7 @@ distep_Work_MAN_INIT:= E_ManInitStep.TRAY_OUT_CENTR_OPEN;
 E_ManInitStep.TRAY_OUT_CENTR_OPEN:
 machine.center.fastStop ();
 machine.tray.fastStart ();
-IF (traversingCycleCounter > 1000000) THEN
+IF (traversingCycleCounter > MAX_TRAVERSING_CYCLES) THEN
 	xMB_TraversingCycleMax:= TRUE;	
 END_IF 
 distep_Work_MAN_INIT:= E_ManInitStep.PASS_1820;
@@ -1076,7 +1080,7 @@ distep_Work_MAN_INIT:= E_ManInitStep.BURKERT_WAIT_POS;
 
 (* ###################################### *)
 E_ManInitStep.BURKERT_WAIT_POS:
-TON_WaitForBrukert(IN:= TRUE, PT:= T#10S, Q=> , ET=> );
+TON_WaitForBrukert(IN:= TRUE, PT:= TIM_BURKERT_POS, Q=> , ET=> );
 
 (*IF machine.vBurkPos[1].state.posOk AND machine.vBurkPos[2].state.posOk AND machine.vBurkPos[3].state.posOk AND machine.vBurkPos[4].state.posOk AND
 	 machine.vBurkPos[5].state.posOk AND machine.vBurkPos[6].state.posOk AND machine.vBurkPos[7].state.posOk AND machine.vBurkPos[8].state.posOk AND

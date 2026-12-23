@@ -25,10 +25,6 @@ VAR
 	
 	TON_WaitForZx_Init: TON;
 	g_W_CntRST: WORD;
-	rNozzleHomeSpeed: REAL;
-	rNozzleHomePos: REAL;
-	rNozzleP1Safety: REAL;
-	rCentrHomePos: REAL;
 	TON_Reseting: TON;
 	
 	TON_WaitForHoming	: TON;
@@ -42,6 +38,21 @@ VAR
 	inx : UINT;
 	
 	TON_WaitForCleanOff: TON;
+END_VAR
+VAR CONSTANT	// FIL-19
+	HOMING_OFFSET_DIST		: LREAL := 10.0;		// [0.1 mm] relative move of N1 / P1 after homing
+	HOMING_OFFSET_SPEED		: LREAL := 100.0;		// [0.1 mm/s]
+	HOMING_INIT_SPEED		: REAL := 500.0;		// [0.1 mm/s] MovePos_Nozzle / MovePos_P1 speed set after homing
+	MAX_TRAVERSING_CYCLES	: DINT := 1000000;		// more cycles: xMB_TraversingCycleMax
+	P1_FL2_PUSH_LIMIT		: REAL := 250.0;		// [0.1 mm] push of FL2 farther than this: P1 of FL1 is stopped
+	CENTR_WORK_SKIP_TOL		: WORD := 15;			// [0.1 mm] centring closer to the work position: no move
+	CENTR_WORK_DONE_TOL		: WORD := 10;			// [0.1 mm] centring closer to the work position: move done
+	BURKERT_FULL_OPEN		: WORD := 1000;		// [0.1 %]
+	TIM_TRAY_WAIT			: TIME := T#2S;
+	TIM_CLEANING_OFF		: TIME := T#20S;
+	TIM_N1_HOMING			: TIME := T#120S;
+	TIM_P1_HOMING			: TIME := T#240S;
+	TIM_BURKERT_POS			: TIME := T#10S;
 END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
@@ -74,11 +85,6 @@ END_IF
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-rNozzleHomeSpeed:=	1000;
-rNozzleHomePos:= 0;
-rNozzleP1Safety:= -100;
-rCentrHomePos:= 0;
-
 IF machine.state.globalAlarm AND machine.state.initializationRunning THEN
 	machine.state.initializationRunning:= FALSE;
 	machine.state.initializationStatus:= FALSE;
@@ -148,7 +154,7 @@ distep_Work_MAN_INIT:= E_ManInitStep.TRAY_WAIT;
 
 (* ###################################### *)
 E_ManInitStep.TRAY_WAIT:
-TON_WaitForRynWys(IN:=TRUE,PT:=T#2S);
+TON_WaitForRynWys(IN:=TRUE,PT:= TIM_TRAY_WAIT);
 IF TON_WaitForRynWys.Q THEN
 	TON_WaitForRynWys(IN:=FALSE);
 distep_Work_MAN_INIT:= E_ManInitStep.RESET_AXES_ERRORS;
@@ -185,7 +191,7 @@ END_IF
 
 (* ###################################### *)
 E_ManInitStep.WAIT_CLEANING_OFF:
-TON_WaitForCleanOff(IN:= TRUE, PT:= T#20S, Q=> , ET=> );
+TON_WaitForCleanOff(IN:= TRUE, PT:= TIM_CLEANING_OFF, Q=> , ET=> );
 
 IF (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_AutoCleaning) AND (NOT xMB_AutoVentingStart) AND
 	(NOT machine.nozzlePosCleaning.state.runing) AND (NOT machine.tankEmptying.state.running) THEN
@@ -268,7 +274,7 @@ END_IF
 E_ManInitStep.N1_HOME:
 MC_Home_N1.Execute:= TRUE;
 
-TON_WaitForHoming(IN:= TRUE, PT:= T#120S, Q=> , ET=> );
+TON_WaitForHoming(IN:= TRUE, PT:= TIM_N1_HOMING, Q=> , ET=> );
 IF MC_Home_N1.Done THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.N1_HOME_DONE;
 ELSIF MC_Home_N1.Error THEN
@@ -300,11 +306,11 @@ distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_REL_INIT;
 (* ###################################### *)
 E_ManInitStep.N1_MOVE_REL_INIT:
 machine.MovePos_Nozzle.drive.init ();
-machine.MovePos_Nozzle.param.speed:= 500;
+machine.MovePos_Nozzle.param.speed:= HOMING_INIT_SPEED;
 machine.MovePos_Nozzle.param.target:= 0;
 MC_MoveRel_N1.Execute:= FALSE;
-MC_MoveRel_N1.Distance:= 10.0;
-MC_MoveRel_N1.Velocity:= 100;
+MC_MoveRel_N1.Distance:= HOMING_OFFSET_DIST;
+MC_MoveRel_N1.Velocity:= HOMING_OFFSET_SPEED;
 distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_REL;
 
 (* ###################################### *)
@@ -366,8 +372,8 @@ distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_P1_SAFE_INIT;
 (* ###################################### *)
 E_ManInitStep.N1_MOVE_HOME_POS_INIT:
 machine.MovePos_Nozzle.drive.init ();
-machine.MovePos_Nozzle.param.speed:= rNozzleHomeSpeed;
-machine.MovePos_Nozzle.param.target:= rNozzleHomePos;
+machine.MovePos_Nozzle.param.speed:= N1_HOME_SPEED;
+machine.MovePos_Nozzle.param.target:= N1_HOME_POS;
 distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_HOME_POS;
 
 (* ###################################### *)
@@ -403,8 +409,8 @@ distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_P1_SAFE_INIT;
 (* ###################################### *)
 E_ManInitStep.N1_MOVE_P1_SAFE_INIT:
 machine.MovePos_Nozzle.drive.init ();
-machine.MovePos_Nozzle.param.speed:= rNozzleHomeSpeed/2;
-machine.MovePos_Nozzle.param.target:= rNozzleP1Safety;
+machine.MovePos_Nozzle.param.speed:= N1_HOME_SPEED/2;
+machine.MovePos_Nozzle.param.target:= N1_P1_SAFETY_POS;
 distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_P1_SAFE;
 
 (* ###################################### *)
@@ -471,7 +477,7 @@ END_IF
 
 IF machine.pseCentrFiller.state.done THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_HOME_DONE;
-ELSIF ABS (machine.pseCentrFiller.state.actualPos_mm - machine.pseCentrFiller.param.homePos) < 10 THEN 
+ELSIF ABS (machine.pseCentrFiller.state.actualPos_mm - machine.pseCentrFiller.param.homePos) < CENTR_HOME_DONE_TOL THEN 
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_HOME_DONE;
 ELSIF machine.pseCentrFiller.state.err THEN
 	machine.pseCentrFiller.drive.stopMove ();
@@ -524,7 +530,7 @@ E_ManInitStep.P1_HOME:
 IF machine.state.nozzleSafetyPos THEN
 	MC_Home_P1.Execute:= TRUE;
 END_IF
-TON_WaitForHoming(IN:= TRUE, PT:= T#240S, Q=> , ET=> );
+TON_WaitForHoming(IN:= TRUE, PT:= TIM_P1_HOMING, Q=> , ET=> );
 IF MC_Home_P1.Done THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_REL_INIT;
 ELSIF MC_Home_P1.Error THEN
@@ -557,11 +563,11 @@ END_IF
 E_ManInitStep.P1_MOVE_REL_INIT:
 MC_Home_P1.Execute:= FALSE;
 machine.MovePos_P1.drive.init ();
-machine.MovePos_P1.param.speed:= 500;
+machine.MovePos_P1.param.speed:= HOMING_INIT_SPEED;
 machine.MovePos_P1.param.target:= 0;
 MC_MoveRel_P1.Execute:= FALSE;
-MC_MoveRel_P1.Distance:= 10.0;
-MC_MoveRel_P1.Velocity:= 100;
+MC_MoveRel_P1.Distance:= HOMING_OFFSET_DIST;
+MC_MoveRel_P1.Velocity:= HOMING_OFFSET_SPEED;
 distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_REL;
 
 (* ###################################### *)
@@ -738,7 +744,7 @@ END_IF
 
 IF machine.pseCentrFiller.state.done THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_2_HOME_DONE;
-ELSIF ABS (machine.pseCentrFiller.state.actualPos_mm - machine.pseCentrFiller.param.homePos) < 10 THEN 
+ELSIF ABS (machine.pseCentrFiller.state.actualPos_mm - machine.pseCentrFiller.param.homePos) < CENTR_HOME_DONE_TOL THEN 
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_2_HOME_DONE;
 ELSIF machine.pseCentrFiller.state.err THEN
 	machine.pseCentrFiller.drive.stopMove ();
@@ -791,8 +797,8 @@ distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_HOME_POS_2_INIT;
 (* ###################################### *)
 E_ManInitStep.N1_MOVE_HOME_POS_2_INIT:
 machine.MovePos_Nozzle.drive.init ();
-machine.MovePos_Nozzle.param.speed:= rNozzleHomeSpeed;
-machine.MovePos_Nozzle.param.target:= rNozzleHomePos;
+machine.MovePos_Nozzle.param.speed:= N1_HOME_SPEED;
+machine.MovePos_Nozzle.param.target:= N1_HOME_POS;
 distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_HOME_POS_2;	
 
 (* ###################################### *)
@@ -855,7 +861,7 @@ ELSIF ETH_FL2ToFL1_PushRuning THEN
 	machine.MovePos_P1.drive.stopMove ();
 	xMBErr_PushMotorSafety:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF (ETH_FL2ToFL1_PushActPos > 250) THEN
+ELSIF (ETH_FL2ToFL1_PushActPos > P1_FL2_PUSH_LIMIT) THEN
 	machine.MovePos_P1.drive.stopMove ();
 	xMBErr_PushMotorSafety:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
@@ -877,7 +883,7 @@ E_ManInitStep.TRAY_OUT_CENTR_OPEN:
 machine.center.init();
 machine.center.fastStop ();
 machine.tray.fastStart ();
-IF (traversingCycleCounter > 1000000) THEN
+IF (traversingCycleCounter > MAX_TRAVERSING_CYCLES) THEN
 	xMB_TraversingCycleMax:= TRUE;	
 END_IF 
 distep_Work_MAN_INIT:= E_ManInitStep.CHECK_PRODUCTION_MODE_2;
@@ -896,7 +902,7 @@ END_IF
 (* ###################################### *)
 (* ###################################### *)
 E_ManInitStep.CENTR_PSE_CHECK_WORK_POS:
-IF ABS (wMB_ActPosFillerCentr_PSE - wMB_FillerCentrPosition) < 15 THEN
+IF ABS (wMB_ActPosFillerCentr_PSE - wMB_FillerCentrPosition) < CENTR_WORK_SKIP_TOL THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;	
 ELSE
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_MOVE_WORK;
@@ -918,7 +924,7 @@ END_IF
 
 IF machine.pseCentrFiller.state.done THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;
-ELSIF ABS (wMB_ActPosFillerCentr_PSE - wMB_FillerCentrPosition) < 10 THEN 
+ELSIF ABS (wMB_ActPosFillerCentr_PSE - wMB_FillerCentrPosition) < CENTR_WORK_DONE_TOL THEN 
 	distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;	
 ELSIF machine.pseCentrFiller.state.err THEN
 	machine.pseCentrFiller.drive.stopMove ();
@@ -962,12 +968,12 @@ END_IF
 	
 (* ###################################### *)
 E_ManInitStep.BURKERT_SET_POS:
-TON_WaitForBrukert(IN:= TRUE, PT:= T#10S, Q=> , ET=> );
+TON_WaitForBrukert(IN:= TRUE, PT:= TIM_BURKERT_POS, Q=> , ET=> );
 
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	IF machine.packML_u2.state.workMode.cleaning THEN
 		machine.vBurkPos[inx].openValve();
-		wMB_BurkertAllActPos:=1000;
+		wMB_BurkertAllActPos:= BURKERT_FULL_OPEN;
 	ELSE 
 		wMB_BurkertAllActPos:=wMB_BurkertAllSetPoint;
 		machine.vBurkPos[inx].setPosition ();	

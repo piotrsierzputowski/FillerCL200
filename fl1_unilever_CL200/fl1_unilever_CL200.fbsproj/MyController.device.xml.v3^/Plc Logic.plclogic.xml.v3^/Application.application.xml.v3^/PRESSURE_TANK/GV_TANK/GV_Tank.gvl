@@ -11,6 +11,11 @@ __METADATA__
   }
 }
 __DECLARATION__
+(* FIL-19 *)
+VAR_GLOBAL CONSTANT
+	iTankZeroLevel				: INT := 10;	// tank level at or below this = empty (unit of rVolumeMeasureBuffertank_L)
+END_VAR
+
 VAR_GLOBAL
 	
 	//tankPressureBuffer
@@ -31,7 +36,6 @@ VAR_GLOBAL
 	xStopTank					: BOOL;
 	xPressureContinuousRelease 	: BOOL;
 	xNoSignalFromPressureSensor	: BOOL;
-	iTankZeroLevel				: INT;
 
 	xMan_AirpressureFeedingBuffertank : BOOL;
 

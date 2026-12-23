@@ -35,6 +35,13 @@ VAR
 	wMask					: WORD;
 	xAnyBurkertTuning		: BOOL;	// FIL-61
 END_VAR
+VAR CONSTANT	// FIL-19
+	BURKERT_MAX_TIME		: REAL := 10.0;		// [s] FB_POS_VALVE param.maxTime
+	BURKERT_MIN_POS			: REAL := 130.0;		// [0.1 %] minimum work position (13 %, as in FB_POS_VALVE)
+	BURKERT_MAX_POS			: REAL := 1000.0;	// [0.1 %] full open
+	DOSING_ERR_CORR_STEP	: REAL := 50.0;		// [0.1 %] valve opened more after a dosing cycle time error
+	VENTING_TEST_DOSE		: REAL := 100.0;		// [ml] dose of the test cycles in venting
+END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 IF NOT machine.config.burkertEn THEN
@@ -126,7 +133,7 @@ FOR inx:= 1 TO MAX_NR_NOZZLES DO
 		END_IF
 	END_IF
 
-	machine.vBurkPos[inx].param.maxTime:= 10.0;
+	machine.vBurkPos[inx].param.maxTime:= BURKERT_MAX_TIME;
 	IF machine.safetyStatus.fillerRDY THEN
 		machine.vBurkPos[inx].param.workPosition:= (aiSetpoint[inx] + wMB_BurkertAllSetPoint + machine.correctionValves[inx]
 			+ fillerMachine.nozzleDosing[inx].state.rPosValveOffset) / 10.0;	// FIL-60: offset during dosing
@@ -194,8 +201,8 @@ IF xMBPar_BurkertCorrection_Enable AND xMBPar_DosingON  THEN
 	IF R_TRIG_Error.Q THEN
 		FOR inx:= 1 TO MAX_NR_NOZZLES DO
 			IF fillerMachine.nozzleDosing[inx].state.err_DosingCycle THEN
-				// dosing cycle time error: open the Burkert by 5 % (1000 = 100 %), not above maxCorr
-				machine.correctionValves[inx]:=MIN(machine.correctionValves[inx]+50.0, machine.CorrectPositions.param.maxCorr);
+				// dosing cycle time error: open the Burkert more by DOSING_ERR_CORR_STEP, not above maxCorr
+				machine.correctionValves[inx]:=MIN(machine.correctionValves[inx] + DOSING_ERR_CORR_STEP, machine.CorrectPositions.param.maxCorr);
 			END_IF	
 		END_FOR
 	END_IF
@@ -215,11 +222,11 @@ rTotalDose := wMB_Plc_TotalDoseL + wMB_Plc_TotalDoseH*16#FFFF;
 machine.CorrectPositions.param.deadband:=wMB_PosValveCorrDeadband;
 
 IF xMB_AutoVentingStart AND machine.fillerAutoVenting.state.firstNozzleTestCycles THEN
-	machine.CorrectPositions.param.dosingTime:=1000.0/(rTotalDose)*WORD_TO_REAL(wMB_PosValveCorrDosingTime)/10.0;
-	machine.CorrectPositions.param.dose:=100.0;
+	machine.CorrectPositions.param.dosingTime:= (VENTING_TEST_DOSE * 10.0)/(rTotalDose)*WORD_TO_REAL(wMB_PosValveCorrDosingTime)/10.0;
+	machine.CorrectPositions.param.dose:= VENTING_TEST_DOSE;
 ELSIF xMB_AutoVentingStart AND NOT machine.fillerAutoVenting.state.firstNozzleTestCycles THEN
-	machine.CorrectPositions.param.dosingTime:=1000.0/(rTotalDose)*WORD_TO_REAL(wMB_PosValveCorrDosingTime)/10.0;
-	machine.CorrectPositions.param.dose:=100.0;
+	machine.CorrectPositions.param.dosingTime:= (VENTING_TEST_DOSE * 10.0)/(rTotalDose)*WORD_TO_REAL(wMB_PosValveCorrDosingTime)/10.0;
+	machine.CorrectPositions.param.dose:= VENTING_TEST_DOSE;
 ELSE
 	machine.CorrectPositions.param.dosingTime:=WORD_TO_REAL(wMB_PosValveCorrDosingTime)/10.0;
 machine.CorrectPositions.param.dose:=(wMB_Plc_TotalDoseL + wMB_Plc_TotalDoseH*16#FFFF)/10;
@@ -227,8 +234,8 @@ END_IF
 
 machine.CorrectPositions.param.positionChange:=wMB_PosValveCorrDeltaPos;
 machine.CorrectPositions.param.positionChangeProduction:=wMB_PosValveDeltaPosProduction;
-machine.CorrectPositions.param.minCorr:= 130.0-WORD_TO_REAL(wMB_BurkertAllSetPoint);
-machine.CorrectPositions.param.maxCorr:= 1000.0-WORD_TO_REAL(wMB_BurkertAllSetPoint);
+machine.CorrectPositions.param.minCorr:= BURKERT_MIN_POS - WORD_TO_REAL(wMB_BurkertAllSetPoint);
+machine.CorrectPositions.param.maxCorr:= BURKERT_MAX_POS - WORD_TO_REAL(wMB_BurkertAllSetPoint);
 
 machine.CorrectPositions(
 	nozzleOpenTimeActual:= fillerMachine.arrCycleTime,

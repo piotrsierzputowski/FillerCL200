@@ -25,7 +25,7 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
-machine.param.centerPSE_SafetyPosition:= 80.0;
+machine.param.centerPSE_SafetyPosition:= CENTR_SAFETY_POS;
 
 IF (machine.pseCentrFiller.state.actualPos_mm < machine.param.centerPSE_SafetyPosition) THEN
 	machine.state.centerPseSafetyPos:= TRUE;

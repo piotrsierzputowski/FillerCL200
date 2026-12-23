@@ -276,13 +276,13 @@ END_IF
 
 
 (* ################################################################################################################################ *)
-machine.pseCentrFiller.param.margin			:= 1.0;
-machine.pseCentrFiller.param.maxDiff		:= 1.0;
+machine.pseCentrFiller.param.margin			:= CENTR_GROUP_TOL;
+machine.pseCentrFiller.param.maxDiff		:= CENTR_GROUP_MAX_DIFF;
 machine.pseCentrFiller.param.targetPos		:= WORD_TO_REAL (wMB_FillerCentrPosition) /10;;
 machine.pseCentrFiller.param.targetLPos		:= WORD_TO_REAL (wMB_FillerCentrLPosition) /10;;
 machine.pseCentrFiller.param.targetMPos		:= WORD_TO_REAL (wMB_FillerCentrMPosition) /10;;
 machine.pseCentrFiller.param.targetRPos		:= WORD_TO_REAL (wMB_FillerCentrRPosition) /10;;
-machine.pseCentrFiller.param.homePos		:= 79.0;
+machine.pseCentrFiller.param.homePos		:= CENTR_HOME_POS;
 
 machine.pseCentrFiller.drive(
 	enable:= TRUE,//machine.safetyStatus.fillerRDY, 

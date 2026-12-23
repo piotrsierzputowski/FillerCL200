@@ -11,6 +11,12 @@ __METADATA__
   }
 }
 __DECLARATION__
+(* FIL-19: analog output range of the tank pressure proportional valve *)
+VAR_GLOBAL CONSTANT
+	iMax_AdjValvePressureControlBuffertank			: INT := 32767;	// 100 %
+	iMin_AdjValvePressureControlBuffertank			: INT := 0;		// 0 %
+END_VAR
+
 VAR_GLOBAL
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
@@ -66,10 +72,6 @@ rPressureMeasureBuffertank_Hist_Low			: REAL; 		(* 0.01 Bar *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* Proportional valve *)
-iMax_AdjValvePressureControlBuffertank				: INT;
-iMin_AdjValvePressureControlBuffertank				: INT;
-iOffset_AdjValvePressureControlBuffertank			: INT;
-i50_AdjValvePressureControlBuffertank				: INT;
 iSetPointPercent_AdjValvePressureControlBuffertank	: INT;
 rSetPoint_AdjValvePressureControlBuffertank			: REAL;
 rSetPointPLC_AdjValvePressureControlBuffertank		: REAL:= 0;
