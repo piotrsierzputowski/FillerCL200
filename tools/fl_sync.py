@@ -20,6 +20,7 @@ APP = ("fl{0}_unilever_CL200/fl{0}_unilever_CL200.fbsproj/MyController.device.xm
        "Plc Logic.plclogic.xml.v3^/Application.application.xml.v3^/")
 EXT = (".st", ".gvl", ".struct", ".enum", ".union", ".alias")
 RULES = "tools/fl_sync_wyjatki.txt"
+RULES_TWIN = "tools/fl_sync_wyjatki_twin.txt"  # tylko na galezi twin-simulation
 HOOK = """#!/bin/sh
 # FIL-30b: zatrzymuje push, gdy wspolny kod FL1 i FL2 sie rozni (tools/fl_sync.py)
 while read lref lsha rref rsha; do
@@ -80,15 +81,25 @@ def load(n, ref):
     return out
 
 
+def read(path, ref):
+    if ref:
+        return norm(git("-C", ROOT, "show", ref + ":" + path))
+    with open(disk(path), "rb") as f:
+        return norm(f.read())
+
+
 def rules(ref):
-    text = norm(git("-C", ROOT, "show", ref + ":" + RULES)) if ref else norm(open(disk(RULES), "rb").read())
+    text = read(RULES, ref)
+    twin = git("-C", ROOT, "ls-tree", "--name-only", ref, RULES_TWIN) if ref else os.path.exists(disk(RULES_TWIN))
+    if twin:
+        text += "\n" + read(RULES_TWIN, ref)
     out = {"ROZNE": [], "FL1": [], "FL2": []}
     for nr, line in enumerate(text.split("\n"), 1):
         line = line.split("#")[0].strip()
         if line:
             kind, _, pattern = line.partition(" ")
             if kind not in out or not pattern.strip():
-                raise ValueError("%s, linia %d: nieznany wpis" % (RULES, nr))
+                raise ValueError("lista wyjatkow, linia %d: nieznany wpis: %s" % (nr, line))
             out[kind].append(pattern.strip())
     return out
 
@@ -140,8 +151,12 @@ def write(n, path, body):
 
 def transfer(source):
     a, b, diff, lone, _, _, _ = compare(None)
-    old_a, old_b = (load(1, "HEAD"), load(2, "HEAD")) if diff and not source else ({}, {})
+    old_a, old_b = load(1, "HEAD"), load(2, "HEAD")
     blocked = 0
+    allowed = rules(None)["ROZNE"]
+    for p in sorted(set(a) & set(b)):
+        if match(p, allowed) and (a[p] != old_a.get(p)) != (b[p] != old_b.get(p)):
+            print("WYJATEK zmieniony tylko w FL%d, sprawdz recznie: %s" % (1 if a[p] != old_a.get(p) else 2, p))
     for p in diff:
         src = source
         if not src:
