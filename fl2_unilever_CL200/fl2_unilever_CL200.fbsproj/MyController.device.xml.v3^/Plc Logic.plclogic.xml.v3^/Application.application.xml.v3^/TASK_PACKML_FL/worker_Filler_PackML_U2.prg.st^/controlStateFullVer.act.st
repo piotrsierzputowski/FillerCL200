@@ -55,8 +55,8 @@ IF machine.packML_u2.state.workState.execute AND machine.packML_u2.state.workMod
 	END_IF 
 END_IF
 (* ############################################################################################################## *)
-IF machine.packML_u2.state.workState.held OR machine.packML_u2.state.workState.holding OR 
-	machine.packML_u2.state.workState.stopped OR machine.packML_u2.state.workState.aborted  THEN
+// FIL-30a: not sent in Stopped / Aborted - there it only overwrote the Abort command set above
+IF machine.packML_u2.state.workState.held OR machine.packML_u2.state.workState.holding THEN
 	IF fillerMachine.fillerModule.state.readyForFilling AND (NOT xMB_FirstCycle) THEN
 		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.UnHold);	
 	END_IF
