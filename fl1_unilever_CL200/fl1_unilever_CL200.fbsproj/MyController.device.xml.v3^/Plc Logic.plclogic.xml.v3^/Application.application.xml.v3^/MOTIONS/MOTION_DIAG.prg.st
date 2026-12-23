@@ -24,14 +24,14 @@ machine.Y_errorCode(
 	wErrorCode:=iuiDRV_Y_ErrorCode,
 	wDriveStatus:=iuiDRV_Y_Status,
 	xAlarm := xMBErr_NozzleAxis,
-	dynamicTextNumber:=11);
+	dynamicTextNumber:=9);	// HMI FL1.ALARM.2 (11 = FL2.ALARM.2)
 	
 (* ################################################################ *)
 machine.P_errorCode(
 	wErrorCode:=iuiDRV_P_ErrorCode,
 	wDriveStatus:=iuiDRV_P_Status,
 	xAlarm := xMBErr_HNozzleDriveAxis,
-	dynamicTextNumber:=12);
+	dynamicTextNumber:=10);	// HMI FL1.ALARM.128 (12 = FL2.ALARM.128)
 
 (* ################################################################ *)
 rotatorMachine.R1_errorCode(
