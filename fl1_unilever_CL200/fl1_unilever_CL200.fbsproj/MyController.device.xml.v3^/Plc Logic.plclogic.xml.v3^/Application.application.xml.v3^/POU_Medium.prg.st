@@ -14,13 +14,12 @@ __METADATA__
 __DECLARATION__
 PROGRAM POU_Medium
 (*
-	Purpose     : Medium-priority task body: calls printf, PSE motor/rotator, OPC UA, PackOS workers and MES simulation if configured.
+	Purpose     : Medium-priority task body: calls PSE motor/rotator, OPC UA, PackOS workers and MES simulation if configured.
 	Task        : Task_Modbus (cyclic)
 *)
 VAR
 END_VAR
 __IMPLEMENTATION__
-worker_printf ();
 // Digital twin link test (branch twin-simulation)
 worker_twinTest ();
 worker_twinUdpTest ();
