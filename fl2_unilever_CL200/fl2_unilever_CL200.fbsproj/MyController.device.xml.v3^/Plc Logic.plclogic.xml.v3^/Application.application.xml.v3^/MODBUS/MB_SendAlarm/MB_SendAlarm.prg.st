@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM MB_SendAlarm
 (*
-	Purpose     : Builds the active alarm array and sends alarm texts over TCP to the HMI and PDP panels.
+	Purpose     : Builds the active alarm array and sends alarm texts over TCP to the HMI, station texts through worker_station.
 	Called from : POU_Slow
 *)
 VAR_INPUT
@@ -82,9 +82,6 @@ VAR
 	HMI_TON_Resend	: TON;	
 	HMI_bool	: TON;	
 	idx			: INT;
-	Test1		: BOOL;
-	Test2		: BOOL;
-	sTest		: STRING;
 	
 	mb_bitDelay					: BOOL;			
 	mb_bitDelayTimer			: TON;		
@@ -97,6 +94,7 @@ VAR
 	mb_globalTemp				: BOOL;
 	
 	fb_TON_TCP_CommDelay		: TON;
+	
 
 END_VAR
 __IMPLEMENTATION__
@@ -108,3 +106,4 @@ FOR idx:=0 TO G_AlarmDetailsMax DO
 	G_Alarm_Array[idx].sendDelay(IN:= G_Alarm_Array[idx].toSend, PT:= T#500MS);
 END_FOR
 tcp_connect ();
+worker_station.stAlarmSend ();

@@ -41,3 +41,4 @@ IF G_Alarm_Array[CPX_3].trigger.Q THEN
 	G_Alarm_Array[CPX_3].toSend:=TRUE;
 END_IF
 
+worker_station.stAlarmText ();

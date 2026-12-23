@@ -74,6 +74,8 @@ Abort po zaniku `emergencyDelayed` jest w FL1 rozbity na dwa miejsca (`controlSt
 
 **Partia 1, wdrożona 2026-12-23:** `POU_Main`, `POU_Medium`, `POU_Slow`, `worker_drives`, `worker_pump`. Kod stacji jest w akcjach programu `TASK/worker_station` (`stMachine`, `stPackML`, `stMedium`, `stSlow`, `stPump`). W FL2 akcje są puste.
 
+**Partia 2, wdrożona 2026-12-23:** `MB_SendAlarm`, `write_alarms_array`, `MOTION_DIAG`. Akcje `stAxisDiag`, `stAlarmText`, `stAlarmSend`; wysyłka na panel PDP to osobny program FL1 `MB_SendAlarm_PDP`. Numery tekstów osi Y i P są w `worker_line_config`.
+
 ## D. Zostają osobne
 
 - `simulation_config`: numery urządzeń i napędów stacji

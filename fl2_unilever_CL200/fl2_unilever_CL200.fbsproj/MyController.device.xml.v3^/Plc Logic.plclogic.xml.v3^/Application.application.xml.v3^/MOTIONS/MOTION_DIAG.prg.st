@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM MOTION_DIAG
 (*
-	Purpose     : Evaluates drive error codes and status for nozzle (Y) and centring (P) drives, error text for MB_SendAlarm.
+	Purpose     : Evaluates drive error codes and status for nozzle (Y), centring (P) and station (rotator) drives, error text for MB_SendAlarm.
 	Called from : POU_Slow
 *)
 VAR
@@ -23,14 +23,13 @@ __IMPLEMENTATION__
 machine.Y_errorCode(
 	wErrorCode:=iuiDRV_Y_ErrorCode,
 	wDriveStatus:=iuiDRV_Y_Status,
-	xAlarm := xMBErr_NozzleAxis,
-	dynamicTextNumber:=11);
-
+	xAlarm := xMBErr_NozzleAxis);
+	
 (* ################################################################ *)
 machine.P_errorCode(
 	wErrorCode:=iuiDRV_P_ErrorCode,
 	wDriveStatus:=iuiDRV_P_Status,
-	xAlarm := xMBErr_HNozzleDriveAxis,
-	dynamicTextNumber:=12);
+	xAlarm := xMBErr_HNozzleDriveAxis);
 
-
+(* ################################################################ *)
+worker_station.stAxisDiag ();

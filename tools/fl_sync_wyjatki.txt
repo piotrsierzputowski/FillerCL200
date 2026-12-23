@@ -25,13 +25,10 @@ ROZNE CONFIG_LINE/worker_line_config.prg.st^/simulation_config.meth.st
 ROZNE MACHINE/MACHINE_GENERAL.struct
 ROZNE MANUAL/MAN_AX_NOZZLES.prg.st
 ROZNE MODBUS/MB_REFRESH.prg.st
-ROZNE MODBUS/MB_SendAlarm/MB_SendAlarm.prg.st
-ROZNE MODBUS/MB_SendAlarm/MB_SendAlarm.prg.st^/write_alarms_array.act.st
 ROZNE MODBUS/MB_StartStop.prg.st
 ROZNE MOTIONS/MOTIONS_INIT.prg.st
 ROZNE MOTIONS/MOTIONS_MAIN.prg.st
 ROZNE MOTIONS/MOTIONS_PWR.prg.st
-ROZNE MOTIONS/MOTION_DIAG.prg.st
 ROZNE SR_Motion.prg.st
 ROZNE SR_Motion.prg.st^/InOut.act.st
 ROZNE TASK/worker_actuators.prg.st
@@ -72,7 +69,7 @@ FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLc.struct
 FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLdescriptor.struct
 FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLeqpitlk.struct
 FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLs.struct
-FL1 MODBUS/MB_SendAlarm/MB_SendAlarm.prg.st^/tcp_connect_hmi_pdp.act.st
+FL1 MODBUS/MB_SendAlarm/MB_SendAlarm_PDP.prg.st
 FL1 SR_Motion.prg.st^/E3D_InOut.act.st
 FL1 TASK/worker_machine.prg.st^/worker_stacklight.meth.st
 FL1 UA_DATA/GVL_UAData_Fl1.gvl

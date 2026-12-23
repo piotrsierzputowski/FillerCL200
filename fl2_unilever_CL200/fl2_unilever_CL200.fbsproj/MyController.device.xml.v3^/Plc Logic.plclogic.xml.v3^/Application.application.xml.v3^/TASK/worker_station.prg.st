@@ -16,7 +16,8 @@ PROGRAM worker_station
 (*
 	Purpose     : FIL-30b: code that exists on one filler only. FL1: rotators and centring PSE drives. FL2: empty actions.
 				  The program itself is not called, only its actions, from the common programs.
-	Called from : POU_Main (stMachine, stPackML), POU_Medium (stMedium), POU_Slow (stSlow), worker_drives (stPump)
+	Called from : POU_Main (stMachine, stPackML), POU_Medium (stMedium), POU_Slow (stSlow), worker_drives (stPump),
+				  MOTION_DIAG (stAxisDiag), MB_SendAlarm (stAlarmText, stAlarmSend)
 *)
 VAR
 END_VAR

@@ -1,16 +1,44 @@
 __METADATA__
 {
   "v3Meta": {
-    "objectGuid": "d316d416-4b13-466c-b872-37717fd004e6",
-    "objectTypeGuid": "8ac092e5-3128-4e26-9e7e-11016c6684f2",
+    "objectGuid": "3d759efd-6144-489e-a7a7-228c1fa901e5",
+    "objectTypeGuid": "6f9dac99-8de1-4efc-8465-68ac443b7d08",
     "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94",
       "3b83b776-fb25-43b8-99f2-3c507c9143fc"
     ],
     "properties": {},
     "subObjects": {}
   }
 }
+__DECLARATION__
+PROGRAM MB_SendAlarm_PDP
+(*
+	Purpose     : FL1 only: sends rotator alarm texts over TCP to the PDP panel.
+	Called from : worker_station (stAlarmSend)
+*)
+VAR
+	HMI_PDP					: TCPUDP.FB_TCPClient;	
+	HMI_udpRxBuff_PDP		: ARRAY[1..255] OF BYTE;
+	HMI_data_PDP 			: ARRAY[1..255] OF BYTE;
+	HMI_dataStr_PDP			: STRING(255);
+	HMI_dataLen_PDP			: UDINT:= 255;
+	HMI_OK_PDP		: BOOL := FALSE;
+	HMI_process_PDP		: DINT;	
+	HMI_TON_WaitForConnect_PDP	: TON;
+	HMI_IP_PDP			: 	STRING(80) := '172.16.141.215';
+	fb_TON_TCP_CommDelay_PDP	: TON;
+	HMI_rcvTxt			: STRING;
+	HMI_rcvCnt			: UDINT;
+	HMI_i 				: INT;
+	HMI_port		:	UINT:=	2002;	
+	HMI_push	: BOOL := TRUE;	
+	HMI_ready		: BOOL;	
+	idx			: INT;
+END_VAR
 __IMPLEMENTATION__
+HMI_IP_PDP:= machine.lineConfig.hmi_pdp_ip;
+
 IF HMI_OK_PDP AND HMI_push THEN
 	
 	FOR idx:=R1 TO ATV_R3R4 DO
@@ -71,7 +99,7 @@ CASE HMI_process_PDP OF
 	110:
 		HMI_rcvCnt := HMI_PDP.BytesAvailableToRead; 
 		HMI_PDP.Receive(ADR (HMI_udpRxBuff_PDP),HMI_PDP.BytesAvailableToRead, HMI_rcvCnt);		
-		FOR HMI_i:=1 TO 255 BY 1 DO HMI_udpRxBuff[HMI_i]:= 0; END_FOR	
+		FOR HMI_i:=1 TO 255 BY 1 DO HMI_udpRxBuff_PDP[HMI_i]:= 0; END_FOR	
 					
 		HMI_ready := TRUE;	
 		HMI_process_PDP:= 120;	
