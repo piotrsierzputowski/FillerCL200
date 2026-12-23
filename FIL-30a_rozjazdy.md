@@ -31,8 +31,8 @@ Sprawdzone przeze mnie w kodzie (poprawiają raporty cząstkowe):
 |---|---|---|---|
 | D1 | PackML: Abort i Stop w FL2. Sprostowanie: FL2 robił już Abort po E-stopie w czasie pracy (`controlStateFullVer`), brakowało go tylko w stanie Stopped | safety | **zrobione 2026-12-23** (FL2): Abort też w Stopped, filtr traplock 200 ms, Stop kasuje opróżnianie zbiornika. Suspend: otwarte |
 | D2 | Enable napędów P1/N1: FL1 status safety, FL2 `emergencyDelayed` (ten sam status z opóźnieniem załączenia 2 s) | safety/ruch | **zrobione 2026-12-23** (FL2): `emergencyDelayed` AND status safety; opóźnienie 2 s zostaje celowo |
-| D3 | MAN_INIT FL2 w `fl2_production`: pomija sekwencję P1, PSE→praca inaczej | ruch | wziąć FL1 (smoke test na FL2) |
-| D4 | MAN_INIT FL2: `CLOSE_NOZZLES` na końcu init, brak `TRAY_WAIT` i `CLEANING_OFF`, timeout N1 60 vs 120 s | dozowanie | wziąć FL1, ale sprawdzić, czy zamykanie dysz to poprawka |
+| D3 | MAN_INIT FL2: PSE centrownika nie jechał do pozycji pracy, skróty P1 | ruch | **zrobione 2026-12-23** (FL2, do testu na maszynie): w produkcji FL2 na końcu init PSE jedzie do pozycji pracy przez FL1 (limit 130 s, alarm `xMBErr_PozCentr`), P1 zawsze dojeżdża do pozycji |
+| D4 | MAN_INIT FL2: brak `TRAY_WAIT` i `CLEANING_OFF`, timeout N1 60 vs 120 s; `CLOSE_NOZZLES` tylko w FL2 | dozowanie | **zrobione 2026-12-23** (FL2, do testu na maszynie): kroki i czasy jak w FL1, `center.init()` przed otwarciem. `CLOSE_NOZZLES` zostaje w FL2, przeniesienie do FL1 otwarte |
 | D5 | Dozowanie FL2: kontrola dawki min/max, `centerOnlyCheck`, pojemnik | dozowanie | **zrobione 2026-12-23**: `checkMinMax` TRUE i limity /10 jak w FL1, `centerOnlyCheck` FALSE jak w FL1, obsługa pojemnika usunięta z FL1 i FL2 |
 | D6 | Centrownik FL2: sprawdzanie zamknięcia wyłączone | ruch | wziąć FL1 (czujniki z FL1 przez ETH) |
 | D7 | Blokada mycia i odpowietrzania między fillerami (`ClnVentActive`) | – | **nieaktualne**: usunięta z obu projektów w FIL-56 (22a49ee), fillery mają osobne dreny i są rozdzielone hydraulicznie. Nie przywracać |
