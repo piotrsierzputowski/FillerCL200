@@ -47,7 +47,7 @@ CASE HMI_process_PDP OF
 		HMI_process_PDP:= 30; 
 			
 	30:
-		HMI_PDP.Connect(HMI_IP, HMI_port);
+		HMI_PDP.Connect(HMI_IP_PDP, HMI_port);
 		HMI_TON_WaitForConnect_PDP(IN:= TRUE, PT:= T#10S, Q=> , ET=> );
 		IF HMI_PDP.State = TCPUDP.ET_STATE.Connected THEN
 			HMI_OK_PDP:= TRUE;

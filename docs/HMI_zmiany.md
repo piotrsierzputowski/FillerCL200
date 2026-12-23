@@ -345,3 +345,4 @@ Bez zmian w konfiguracji HMI.
 
 - FL1: opis błędu osi Y ma numer 9 (`FL1.ALARM.2`), osi P numer 10 (`FL1.ALARM.128`). Wcześniej FL1 wysyłał 11 i 12, czyli numery alarmów FL2.
 - FL1 i FL2: tekst alarmu jest wysyłany 500 ms po wykryciu alarmu, żeby nie dotarł do HMI przed bitem alarmu.
+- FL1: PLC łączy się z panelem PDP pod jego adresem (`172.16.111.215`), wcześniej krok 30 podawał adres głównego HMI. Teksty alarmów rotatora mogą zacząć pojawiać się na panelu PDP, numery tekstów do sprawdzenia na maszynie.
