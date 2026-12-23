@@ -14,44 +14,30 @@ __METADATA__
 __DECLARATION__
 PROGRAM SR_Motion
 (*
-	Purpose     : Copies rotator current/torque limits and actuals, maps physical or E3D emulated I/O, then calls the main motion program.
+	Purpose     : Copies the station axes current/torque data, maps physical I/O, then calls the main motion program.
 	Called from : SR_Main
 *)
 VAR
-	
-	iActTrq: INT;
-	iActErr: DINT;
-
-	TON_NozzleOpen				: ARRAY[1..8] OF TON;
-	TON_NozzleClose				: ARRAY[1..8] OF TON;	
-	ix							: INT;
-	
-	
-	a: SEC_DIAG_DEVS.SEC_DIAG_ITF.ET_Criticality;
-	TON_RstBottleSorter: TON;
-	xTestAir: BOOL;
-	xTestFeeding: BOOL;
-	xTestDrain: BOOL;
-	xTestTankDirect: BOOL;
-	ETH_PDPToFiller_safetyStatus: BOOL;
 END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
-
-a:= Ethernet_2_Status.Status;
-
-
 (* ############################################################################################################## *)
 stepVelXY1MAN	:= 100;
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 
+worker_station.stMotionData ();
+
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
+
 InOut ();
 
+
+(* ############################################################################################################## *)
+(* ############################################################################################################## *)
 MOTIONS_MAIN ();
 
 (* ###################################################################################################################### *)

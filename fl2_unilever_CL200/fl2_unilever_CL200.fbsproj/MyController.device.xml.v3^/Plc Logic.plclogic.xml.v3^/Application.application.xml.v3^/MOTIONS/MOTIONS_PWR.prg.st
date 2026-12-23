@@ -14,12 +14,12 @@ __METADATA__
 __DECLARATION__
 PROGRAM MOTIONS_PWR
 (*
-	Purpose     : Re-initializes the Sercos bus on lost axis communication and enables power for P1, N1 and rotator 1-4 axes when safety is OK.
+	Purpose     : Re-initializes the Sercos bus on lost axis communication and enables power for P1, N1 and the station axes when safety is OK.
 	Called from : MOTIONS_MAIN
 *)
 VAR
-distep_CheckConnection 	: DINT:= 0;
-initSercos				: FB_Init_Sercos_PLC;
+	distep_CheckConnection 	: DINT:= 0;
+	initSercos				: FB_Init_Sercos_PLC;
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
@@ -31,11 +31,14 @@ initSercos(
 	xInitSercos3Error=> , 
 	xInitSercos3Done=> );
 (* ###################################################################################################################### *)
+worker_station.stSercosCheck ();
+
 CASE distep_CheckConnection OF
 	
 0:
 IF (P1_Axis.SercosDiagnostics.ConnectionState =  S3M.ET_SlaveCommunicationState.NoCommunication) OR 
-	( N1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoCommunication) THEN
+	( N1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoCommunication) OR 
+		worker_station.xSercosLost THEN
 	distep_CheckConnection:= 10;
 ELSIF (P1_Axis.SercosDiagnostics.ConnectionState =  S3M.ET_SlaveCommunicationState.NoData) OR 	
 	( N1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoData) THEN
@@ -78,6 +81,9 @@ machine.axis_N1_PwrON.drive(
 	ifAxisDevice:= N1_Axis, 
 	state=> machine.axis_N1_PwrON.state);
 
+(* ###################################################################################################################### *)
+worker_station.stAxisPower ();
+	
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

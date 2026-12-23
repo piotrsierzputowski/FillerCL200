@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM MOTIONS_PWR
 (*
-	Purpose     : Re-initializes the Sercos bus on lost axis communication and enables power for P1, N1 and rotator 1-4 axes when safety is OK.
+	Purpose     : Re-initializes the Sercos bus on lost axis communication and enables power for P1, N1 and the station axes when safety is OK.
 	Called from : MOTIONS_MAIN
 *)
 VAR
@@ -31,22 +31,17 @@ initSercos(
 	xInitSercos3Error=> , 
 	xInitSercos3Done=> );
 (* ###################################################################################################################### *)
+worker_station.stSercosCheck ();
+
 CASE distep_CheckConnection OF
 	
 0:
 IF (P1_Axis.SercosDiagnostics.ConnectionState =  S3M.ET_SlaveCommunicationState.NoCommunication) OR 
 	( N1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoCommunication) OR 
-		(Rotator1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoCommunication) OR 
-			(Rotator2_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoCommunication) OR 
-				(Rotator3_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoCommunication) OR 
-					(Rotator4_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoCommunication) THEN
+		worker_station.xSercosLost THEN
 	distep_CheckConnection:= 10;
 ELSIF (P1_Axis.SercosDiagnostics.ConnectionState =  S3M.ET_SlaveCommunicationState.NoData) OR 	
-	( N1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoData) OR 
-		(Rotator1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoData) OR 
-			(Rotator2_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoData) OR 
-				(Rotator3_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoData) OR 
-					(Rotator4_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoData) THEN
+	( N1_Axis.SercosDiagnostics.ConnectionState = S3M.ET_SlaveCommunicationState.NoData) THEN
 	distep_CheckConnection:= 10;
 END_IF
 
@@ -87,36 +82,7 @@ machine.axis_N1_PwrON.drive(
 	state=> machine.axis_N1_PwrON.state);
 
 (* ###################################################################################################################### *)
-rotatorMachine.axis_R1_PwrON.drive(
-	enable:= machine.safetyStatus.estopComplete AND machine.safetyStatus.multicarrierRDY, 
-	connectionState:= Rotator1_Axis.SercosDiagnostics.ConnectionState, 
-	param:= rotatorMachine.axis_R1_PwrON.param, 
-	ifAxisDevice:= Rotator1_Axis, 
-	state=> rotatorMachine.axis_R1_PwrON.state);
-
-(* ###################################################################################################################### *)
-rotatorMachine.axis_R2_PwrON.drive(
-	enable:= machine.safetyStatus.estopComplete AND machine.safetyStatus.multicarrierRDY, 
-	connectionState:= Rotator2_Axis.SercosDiagnostics.ConnectionState, 
-	param:= rotatorMachine.axis_R2_PwrON.param, 
-	ifAxisDevice:= Rotator2_Axis, 
-	state=> rotatorMachine.axis_R2_PwrON.state);
-	
-(* ###################################################################################################################### *)
-rotatorMachine.axis_R3_PwrON.drive(
-	enable:= machine.safetyStatus.estopComplete AND machine.safetyStatus.multicarrierRDY, 
-	connectionState:= Rotator3_Axis.SercosDiagnostics.ConnectionState, 
-	param:= rotatorMachine.axis_R3_PwrON.param, 
-	ifAxisDevice:= Rotator3_Axis, 
-	state=> rotatorMachine.axis_R3_PwrON.state);
-
-(* ###################################################################################################################### *)
-rotatorMachine.axis_R4_PwrON.drive(
-	enable:= machine.safetyStatus.estopComplete AND machine.safetyStatus.multicarrierRDY, 
-	connectionState:= Rotator4_Axis.SercosDiagnostics.ConnectionState, 
-	param:= rotatorMachine.axis_R4_PwrON.param, 
-	ifAxisDevice:= Rotator4_Axis, 
-	state=> rotatorMachine.axis_R4_PwrON.state);
+worker_station.stAxisPower ();
 	
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
