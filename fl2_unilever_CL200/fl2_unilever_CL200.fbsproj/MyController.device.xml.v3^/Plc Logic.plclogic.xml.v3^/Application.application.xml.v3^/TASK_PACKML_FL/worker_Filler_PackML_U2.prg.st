@@ -14,30 +14,32 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_Filler_PackML_U2
 (*
-	Purpose     : Runs the filler PackML state machine: config, mode selection, station control and full/simple state control with FL2 state merge.
+	Purpose     : Runs the filler PackML state machine: config, mode selection, station control and full/simple state control.
 	Called from : POU_Main
 *)
 VAR
 	R_TRIG_UnitModeChangeRequest : R_TRIG;
 	R_TRIG_CmdChangeRequest : R_TRIG;	
 	R_TRIG_HMIManualMode : R_TRIG;
-	F_TRIG_HMIManualMode : F_TRIG;	
-
+	F_TRIG_HMIManualMode : F_TRIG;
 	distep_PackMLState	: DINT := 0;	
 	F_TRIG_Init			: F_TRIG;
+
 	distep_CheckFillerMode	: DINT:= 0;
 	oldFillerMode		: WORD;
 	actFillerMode		: WORD;
-	
-	iCntAbort1	: INT;
-	iCntAbort2	: INT;
-	iCntAbort3	: INT;
-	iCntAbort4	: INT;
-	iCntAbort5	: INT;
 
+	// abort sources, diagnostics
+	iCntAbort1	: INT;	// no safety power
+	iCntAbort2	: INT;	// initialisation lost
+	iCntAbort3	: INT;	// E-stop
+	iCntAbort4	: INT;	// alarm
+	iCntAbort5	: INT;	// filler mode change
 END_VAR
 __IMPLEMENTATION__
 xMB_PackMLmodeState := machine.packML_u2.visu.wUnitouchModeState;
+
+worker_station.stPackMLState ();
 
 config();
 modeSelection();

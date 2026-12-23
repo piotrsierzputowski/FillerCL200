@@ -22,47 +22,52 @@ IF machine.state.globalAlarm  THEN
 	iCntAbort4:= iCntAbort4 + 1;
 END_IF
 
-IF (NOT machine.state.emergencyDelayed)  THEN
+IF (NOT machine.state.emergencyDelayed) THEN
 	IF (NOT machine.packML_u2.state.workState.stopped) AND (NOT machine.packML_u2.state.workState.aborted) THEN
-		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Abort);
-		iCntAbort1:= iCntAbort1 + 1;	
+		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Abort);	
+		iCntAbort1:= iCntAbort1 + 1;
 	END_IF		
 END_IF
 
-// FIL-30a: E-stop aborts in every state, as in FL1
 IF (NOT machine.safetyStatus.estopComplete) THEN
-	IF (NOT machine.packML_u2.state.workState.aborted) AND (NOT machine.packML_u2.state.workState.aborting) THEN
-		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Abort);
-		iCntAbort5:= iCntAbort5 + 1;
+	IF (NOT machine.packML_u2.state.workState.aborted) 	AND (NOT machine.packML_u2.state.workState.aborting) THEN
+		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Abort);		
+		iCntAbort3:= iCntAbort3 + 1;
 	END_IF
 END_IF
 
 F_TRIG_Init(CLK:= machine.state.initializationStatus, Q=> );
-IF F_TRIG_Init.Q AND (NOT machine.state.initializationRunning) AND (NOT machine.packML_u2.state.workState.resetting) THEN
+IF F_TRIG_Init.Q  AND (NOT machine.state.initializationRunning) AND (NOT machine.packML_u2.state.workState.resetting) THEN
 	IF (NOT machine.packML_u2.state.workState.idle) AND (NOT  machine.packML_u2.state.workState.stopped) AND
-		(NOT  machine.packML_u2.state.workState.stopping) AND (NOT machine.packML_u2.state.workState.completing) AND
+		(NOT machine.packML_u2.state.workState.stopping) AND (NOT machine.packML_u2.state.workState.completing) AND
 			(NOT machine.packML_u2.state.workState.complete) THEN
+
 		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Abort);	
 		iCntAbort2:= iCntAbort2 + 1;
 	ELSE
 		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Stop);
 	END_IF
+
+	worker_station.stInitLost ();
 END_IF
+
+
 
 IF machine.packML_u2.state.workState.execute AND machine.packML_u2.state.workMode.auto THEN
 	IF (NOT fillerMachine.fillerModule.state.readyForFilling) OR xMB_FirstCycle THEN
 		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Hold);
 	END_IF 
 END_IF
-(* ############################################################################################################## *)
+
 // FIL-30a: not sent in Stopped / Aborted - there it only overwrote the Abort command set above
 IF machine.packML_u2.state.workState.held OR machine.packML_u2.state.workState.holding THEN
 	IF fillerMachine.fillerModule.state.readyForFilling AND (NOT xMB_FirstCycle) THEN
 		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.UnHold);	
 	END_IF
 END_IF
+
 (* ############################################################################################################## *)
-// FIL-30a: Suspended while the MC is not running, as in FL1
+(* ############################################################################################################## *)
 IF machine.packML_u2.state.workState.execute AND machine.packML_u2.state.workMode.auto THEN
 	IF machine.state.suspendCondition THEN
 		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Suspend);
@@ -74,6 +79,8 @@ IF machine.packML_u2.state.workState.suspended OR machine.packML_u2.state.workSt
 		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.UnSuspend);	
 	END_IF
 END_IF
+
+(* ############################################################################################################## *)
 (* ############################################################################################################## *)
 IF machine.packML_u2.state.workMode.cleaning OR machine.packML_u2.state.workMode.venting THEN
 	IF machine.packML_u2.state.workState.execute THEN
@@ -90,7 +97,10 @@ IF xMB_AutoCleaning OR xMB_AutoVentingStart THEN
 	END_IF
 END_IF
 
-actFillerMode:= machine.param.fl2_workMode;
+
+(* ############################################################################################################## *)
+(* ############################################################################################################## *)
+actFillerMode:= worker_station.wFillerMode;
 
 (* ############################################################################################################## *)
 CASE distep_CheckFillerMode OF
@@ -102,7 +112,7 @@ END_IF
 
 10:
 machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Abort);
-iCntAbort3:= iCntAbort3 + 1;
+iCntAbort5:= iCntAbort5 + 1;
 distep_CheckFillerMode:= 20;
 
 20:
@@ -120,7 +130,7 @@ ELSIF (actFillerMode = 1) THEN
 ELSIF (actFillerMode = 2) THEN
 	xMB_AutoCleaning:= FALSE;
 	machine.packML_u2.drive.changeWorkMode(select := ET_UnitModes.Venting);
-ELSIF (actFillerMode = 3) THEN	// FIL-30b: filler switched off = Manual, as in FL1
+ELSIF (actFillerMode = 3) THEN
 	xMB_AutoVentingStart:= FALSE;
 	xMB_AutoCleaning:= FALSE;
 	machine.packML_u2.drive.changeWorkMode(select := ET_UnitModes.Manual);
@@ -130,7 +140,6 @@ ELSE
 	machine.packML_u2.drive.changeWorkMode(select := ET_UnitModes.Production);
 END_IF
 distep_CheckFillerMode:= 0;
-
 
 
 END_CASE

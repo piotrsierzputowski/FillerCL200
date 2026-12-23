@@ -12,3 +12,4 @@ __METADATA__
 }
 __IMPLEMENTATION__
 xAbortCmd:= ETH_FL1ToFL2_Cmd.abortCmd;
+wFillerMode:= machine.param.fl2_workMode;

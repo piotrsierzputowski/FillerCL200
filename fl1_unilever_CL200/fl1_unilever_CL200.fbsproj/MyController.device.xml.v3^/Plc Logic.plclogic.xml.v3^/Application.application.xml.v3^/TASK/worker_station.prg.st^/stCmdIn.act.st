@@ -12,3 +12,4 @@ __METADATA__
 }
 __IMPLEMENTATION__
 xAbortCmd:= FALSE;	// FL1: no commands from the other filler
+wFillerMode:= machine.param.fl1_workMode;
