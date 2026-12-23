@@ -26,6 +26,10 @@ Różnice, które zmieniają działanie. Żadnej nie sprawdzano na maszynie.
 | 5 | `MB_StartStop`, włączenie trybu transparentnego | nic | ustawia `firstCycle`, więc dozowanie zaczyna od pierwszego cyklu z decyzją operatora | wziąć FL2 do obu |
 | 6 | `MOTIONS_PWR`, załączenie napędów Y i P | E-stop i gotowość fillera | dodatkowo `emergencyDelayed` (2 s po załączeniu zasilania) | zostawić do etapu 4, bo sygnał liczy `worker_machine` |
 
+**Stan 2026-12-23:** punkty 1–5 przyjęte i wdrożone, punkt 6 czeka na etap 4.
+
+Uwaga do punktu 3: po przejściu sekwencji wpływ jest mniejszy, niż opisano w tabeli. Krok Clearing zaczyna się dopiero, gdy PackML jest już w Clearing, więc oczekiwanie kończy się zwykle po jednym cyklu.
+
 Punkt 3 obejmuje też dwa warunki FL1: przejście tylko w trybie auto i niezgłaszanie przerwania, gdy PackML jest już w Stopped. Przed wdrożeniem trzeba przejść całą sekwencję Clearing.
 
 Drobne, z propozycją FL1:
@@ -49,7 +53,7 @@ Abort po zaniku `emergencyDelayed` jest w FL1 rozbity na dwa miejsca (`controlSt
 | `States/resetting` | `ETH_PDPToFl1_SafetyOff` / `ETH_PDPToFl2_SafetyOff` | użyć wspólnego `ETH_PDPToFl_SafetyOff` z mapowania |
 | `worker_Filler_packTagStCtrl` | tylko deklaracje, liczniki testowe | jedna lista zmiennych, usunąć nieużywane |
 
-## B. Do decyzji, potem wspólne
+## B. Do decyzji, potem wspólne (wdrożone 2026-12-23)
 
 - `worker_Filler_PML_station_ctrl` (decyzja 3)
 - `States/starting` (decyzja 4 i kolejność kontroli)
