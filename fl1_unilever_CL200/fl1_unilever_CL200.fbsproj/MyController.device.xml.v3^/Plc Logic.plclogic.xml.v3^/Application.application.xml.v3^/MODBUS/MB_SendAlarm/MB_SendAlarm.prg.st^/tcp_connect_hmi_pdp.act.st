@@ -14,7 +14,7 @@ __IMPLEMENTATION__
 IF HMI_OK_PDP AND HMI_push THEN
 	
 	FOR idx:=R1 TO ATV_R3R4 DO
-		IF G_Alarm_Array[idx].toSend THEN
+		IF G_Alarm_Array[idx].toSend AND G_Alarm_Array[idx].sendDelay.Q THEN
 			HMI_dataStr_PDP := G_Alarm_Array[idx].details;
 			HMI_dataLen_PDP := len(HMI_dataStr_PDP);
 			HMI_data_PDP := String_TO_ArrayOfByte(HMI_dataStr_PDP, TRUE);

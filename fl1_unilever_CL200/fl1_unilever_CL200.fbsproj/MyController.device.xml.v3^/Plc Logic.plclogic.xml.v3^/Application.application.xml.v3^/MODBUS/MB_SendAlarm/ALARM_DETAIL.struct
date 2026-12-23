@@ -16,5 +16,6 @@ STRUCT
 	toSend	: BOOL;
 	details	: STRING(255);
 	trigger	: R_TRIG;
+	sendDelay	: TON;	// text is sent after the alarm bit has reached the HMI
 END_STRUCT
 END_TYPE

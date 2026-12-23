@@ -14,7 +14,7 @@ __IMPLEMENTATION__
 IF HMI_OK AND HMI_push THEN
 	
 	FOR idx:=Y_Drive TO CPX_3 DO
-		IF G_Alarm_Array[idx].toSend THEN
+		IF G_Alarm_Array[idx].toSend AND G_Alarm_Array[idx].sendDelay.Q THEN
 			HMI_dataStr := G_Alarm_Array[idx].details;
 			HMI_dataLen := len(HMI_dataStr);
 			HMI_data := String_TO_ArrayOfByte(HMI_dataStr, TRUE);
@@ -24,7 +24,7 @@ IF HMI_OK AND HMI_push THEN
 	END_FOR	
 
 	FOR idx:=PSE_Centr_L TO PSE_Centr_Verif DO
-		IF G_Alarm_Array[idx].toSend THEN
+		IF G_Alarm_Array[idx].toSend AND G_Alarm_Array[idx].sendDelay.Q THEN
 			HMI_dataStr := G_Alarm_Array[idx].details;
 			HMI_dataLen := len(HMI_dataStr);
 			HMI_data := String_TO_ArrayOfByte(HMI_dataStr, TRUE);

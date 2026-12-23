@@ -344,3 +344,4 @@ Bez zmian w konfiguracji HMI, ale zmienia się to, co widać:
 Bez zmian w konfiguracji HMI.
 
 - FL1: opis błędu osi Y ma numer 9 (`FL1.ALARM.2`), osi P numer 10 (`FL1.ALARM.128`). Wcześniej FL1 wysyłał 11 i 12, czyli numery alarmów FL2.
+- FL1 i FL2: tekst alarmu jest wysyłany 500 ms po wykryciu alarmu, żeby nie dotarł do HMI przed bitem alarmu.
