@@ -41,6 +41,8 @@ IF xResetHMI OR (TP_resetCmd.Q AND (NOT tpTrig_resetCmd)) THEN
 				xResetFromAborted := FALSE;
 				machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Reset);
 			END_IF
+		ELSE
+			xResetFromAborted := FALSE;	// FIL-30a: reset refused (safety), reported as error below
 		END_IF
 	IF (NOT machine.safetyStatus.doorsComplete) OR (NOT machine.safetyStatus.estopComplete) OR (NOT machine.state.traplockStatus)
 		OR (NOT machine.airPressure.xAirPressureOK) THEN
@@ -53,8 +55,9 @@ IF packTag.stations[STATION_FILLER].cmd.reset AND NOT xResetFromAborted AND mach
 ELSIF packTag.stations[STATION_FILLER].cmd.reset AND xResetFromAborted AND machine.packML_u2.state.workState.stopped THEN
 	packTag.stations[STATION_FILLER].sts.done.reset := TRUE;
 	packTag.stations[STATION_FILLER].sts.error.reset := FALSE;
-ELSIF packTag.stations[STATION_FILLER].cmd.reset AND NOT xResetFromAborted AND
-	(machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.aborting) THEN
+// FIL-30a: still Aborted right after an accepted reset is not an error, only a refused reset or a new abort
+ELSIF packTag.stations[STATION_FILLER].cmd.reset AND
+	((machine.packML_u2.state.workState.aborted AND NOT xResetFromAborted) OR machine.packML_u2.state.workState.aborting) THEN
 	packTag.stations[STATION_FILLER].sts.done.reset := FALSE;
 	packTag.stations[STATION_FILLER].sts.error.reset := TRUE;
 END_IF
