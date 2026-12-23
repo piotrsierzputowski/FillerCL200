@@ -12,7 +12,7 @@ __METADATA__
 }
 __DECLARATION__
 (* FIL-24: machine outputs. Written by the logic as machine.io.out.<name>, copied to the hardware
-   only by the I/O mapping (SR_Motion.InOut, E3D_InOut, worker_festo_out). *)
+   only by the I/O mapping (SR_Motion.InOut, worker_festo_out). *)
 TYPE IO_OUT :
 STRUCT
 	(* Digital Outputs  *)

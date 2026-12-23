@@ -70,7 +70,6 @@ FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLdescriptor.struct
 FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLeqpitlk.struct
 FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLs.struct
 FL1 MODBUS/MB_SendAlarm/MB_SendAlarm_PDP.prg.st
-FL1 SR_Motion.prg.st^/E3D_InOut.act.st
 FL1 TASK/worker_machine.prg.st^/worker_stacklight.meth.st
 FL1 UA_DATA/GVL_UAData_Fl1.gvl
 FL1 WORK/First_RUN.prg.st
