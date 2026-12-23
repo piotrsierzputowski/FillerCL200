@@ -34,14 +34,14 @@ Sprawdzone przeze mnie w kodzie (poprawiają raporty cząstkowe):
 | D3 | MAN_INIT FL2: PSE centrownika nie jechał do pozycji pracy, skróty P1 | ruch | **zrobione 2026-12-23** (FL2, do testu na maszynie): w produkcji FL2 na końcu init PSE jedzie do pozycji pracy przez FL1 (limit 130 s, alarm `xMBErr_PozCentr`), P1 zawsze dojeżdża do pozycji |
 | D4 | MAN_INIT FL2: brak `TRAY_WAIT` i `CLEANING_OFF`, timeout N1 60 vs 120 s; `CLOSE_NOZZLES` tylko w FL2 | dozowanie | **zrobione 2026-12-23** (FL2, do testu na maszynie): kroki i czasy jak w FL1, `center.init()` przed otwarciem. `CLOSE_NOZZLES` zostaje w FL2, przeniesienie do FL1 otwarte |
 | D5 | Dozowanie FL2: kontrola dawki min/max, `centerOnlyCheck`, pojemnik | dozowanie | **zrobione 2026-12-23**: `checkMinMax` TRUE i limity /10 jak w FL1, `centerOnlyCheck` FALSE jak w FL1, obsługa pojemnika usunięta z FL1 i FL2 |
-| D6 | Centrownik FL2: sprawdzanie zamknięcia wyłączone | ruch | wziąć FL1 (czujniki z FL1 przez ETH) |
+| D6 | Centrownik FL2: sprawdzanie zamknięcia wyłączone | ruch | **zrobione 2026-12-23** (FL1 = FL2, do testu na maszynie): zamknięcie sprawdzane przy `xMBPar_CheckCentrClose`, otwarcie zawsze, obie kontrole pominięte, gdy centrownikiem steruje drugi filler (w FL1 usuwa to możliwy fałszywy alarm); `center.init()` po błędzie usunięty z FL2 |
 | D7 | Blokada mycia i odpowietrzania między fillerami (`ClnVentActive`) | – | **nieaktualne**: usunięta z obu projektów w FIL-56 (22a49ee), fillery mają osobne dreny i są rozdzielone hydraulicznie. Nie przywracać |
 | D8 | Zawór K mycia | mycie | **zrobione w FIL-58** (0df312e): FL1 i FL2 sterują K przez `qwModule_12_QW0.5` |
 | D9 | Zawór X kolektora płukania | mycie | **nieaktualne**: zawór usunięty w FIL-56 (22a49ee) |
 | D10 | Mapowanie Festo dysz/zaworów przesunięte | I/O | nie ujednolicać; zostawić, potwierdzić ze schematem |
 | D11 | `nozzlesPos_Clean` 2850 vs 2700 | ruch | potwierdzić na maszynie, czy to różnica mechaniczna |
 | D12 | `worker_ethip_params` tylko w FL2 (może pisać do zaworów FL1) | dozowanie | przenieść do obu z IP własnego CPX albo usunąć |
-| D13 | FL2 poprawki do ewentualnego przeniesienia do FL1: reset `clearingDone`, `xResetFromAborted`, pętla szczegółów alarmów 0..max, `center.init()` po błędzie czujnika | – | do decyzji, po kolei |
+| D13 | FL2 poprawki do ewentualnego przeniesienia do FL1: reset `clearingDone`, `xResetFromAborted`, pętla szczegółów alarmów 0..max | – | do decyzji, po kolei |
 | D14 | FL1 IW9: Rotator2 i `ProductOk[1..8]` na tym samym słowie | komunikacja | sprawdzić z assembly MC (poza FL2) |
 | D15 | Nazwy POU PackML (`worker_Filler_*` vs `worker_*`), trace, Visu, DataLog, E3D | – | nazwy wg FL1; trace usunąć z obu (lub wspólny minimalny zestaw); Visu/DataLog/E3D do decyzji |
 

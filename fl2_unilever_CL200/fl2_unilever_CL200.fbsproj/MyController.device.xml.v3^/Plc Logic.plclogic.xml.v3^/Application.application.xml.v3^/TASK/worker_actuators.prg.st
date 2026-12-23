@@ -56,11 +56,13 @@ machine.center.param.ctrl			:= TRUE;
 machine.center.sens.disable			:= FALSE;
 machine.center.sens.in				:= FALSE;
 
+// FIL-30a (FL1 = FL2): open sensor always checked, close sensor only with xMBPar_CheckCentrClose;
+// both skipped when FL2 does not produce (then FL1 drives the outputs and checks the sensors)
 machine.center(
 		sens:= machine.center.sens, 
 		active:= machine.state.active OR  machine.state.startDosing, 
 		inEndSensor:= machine.io.in.CentrOpenSensor OR (NOT machine.param.fl2_production),	
-		outEndSensor:= TRUE,//machine.io.in.CentrCloseSensor, 
+		outEndSensor:= machine.io.in.CentrCloseSensor OR (NOT xMBPar_CheckCentrClose) OR (NOT machine.param.fl2_production), 
 		param:= machine.center.param, 
 		state=> );
 
@@ -68,11 +70,9 @@ machine.center(
 
 IF machine.center.state.inErr THEN
 	xMBErr_CenterDeviceOpenSensor:= TRUE;
-	machine.center.init ();
 END_IF
 IF machine.center.state.outErr THEN
 	xMBErr_CenterDeviceCloseSensor:= TRUE;
-	machine.center.init ();
 END_IF
 
 (* ############################################################################################################## *)
