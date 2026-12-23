@@ -369,22 +369,22 @@ IF TON_RstHSC.Q THEN
 	FOR inx := 1 TO MAX_NR_NOZZLES DO
 		HSCSimFlow[inx].Sync:= FALSE;
 	END_FOR
-	distep_FB_AutoVenting:= E_VentingStep.ALL_BY_DOSE_OPEN;
+	distep_FB_AutoVenting:= E_VentingStep.BY_8_DOSE_OPEN;
 END_IF
 
 (* ################################################# *)
-E_VentingStep.ALL_BY_DOSE_OPEN:
+E_VentingStep.BY_8_DOSE_OPEN:
 IF tankVolume.state.tankMinLevel THEN
 	FOR inx :=1 TO MAX_NR_NOZZLES DO
 		nozzles[inx].open:= (aiNozzleGroup[inx] = iVentingGroup);
 		nozzles[inx].close:= (aiNozzleGroup[inx] <> iVentingGroup);
 	END_FOR
 END_IF
-distep_FB_AutoVenting:= E_VentingStep.ALL_BY_DOSE_WAIT;
+distep_FB_AutoVenting:= E_VentingStep.BY_8_DOSE_WAIT;
 
 
 (* ################################################# *)
-E_VentingStep.ALL_BY_DOSE_WAIT:
+E_VentingStep.BY_8_DOSE_WAIT:
 IF NOT collectorDrainValve.state.out THEN
 	collectorDrainValve.fastStart ();
 END_IF
@@ -438,7 +438,7 @@ IF ventingByDosingDone AND iVentingGroup >= NR_NOZZLE_GROUPS THEN
 	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_RinseOn(IN:=FALSE);
 	TON_NoFlow(IN:=FALSE);
-	distep_FB_AutoVenting:= E_VentingStep.ALL_BY_DOSE_CLOSE;
+	distep_FB_AutoVenting:= E_VentingStep.BY_8_DOSE_CLOSE;
 ELSIF TON_MaxTimeVenting.Q THEN
 	state.errDosingTime := TRUE;
 	distep_FB_AutoVenting:= E_VentingStep.END;
@@ -456,11 +456,11 @@ ELSIF ventingByDosingDone THEN	// next group: time limit and flow check start fr
 	TON_FlowSample(IN:=FALSE);
 	ventingFlowChanging:=TRUE;
 	iVentingGroup:= iVentingGroup + 1;
-	distep_FB_AutoVenting:= E_VentingStep.ALL_BY_DOSE_OPEN;
+	distep_FB_AutoVenting:= E_VentingStep.BY_8_DOSE_OPEN;
 END_IF
 
 (* ################################################# *)
-E_VentingStep.ALL_BY_DOSE_CLOSE:
+E_VentingStep.BY_8_DOSE_CLOSE:
 TON_NozzleOpen(IN:= TRUE, PT:= T#2S , Q=> , ET=> );
 
 FOR inx :=1 TO MAX_NR_NOZZLES DO
