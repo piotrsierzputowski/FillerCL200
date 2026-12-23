@@ -80,6 +80,10 @@ Abort po zaniku `emergencyDelayed` jest w FL1 rozbity na dwa miejsca (`controlSt
 
 **Partia 4, wdrożona 2026-12-23:** `MB_StartStop`, `common/abort`, `reset`, `start`, `stop`. Akcje `stHmiCmd` (FL1: przyciski globalne i rotatora), `stCmdIn` i `stCmdAck` (FL2: komenda Abort z FL1 i potwierdzenia). Osobno poprawiony indeks stacji w kroku 5000 `worker_Filler_packTagStCtrl` i `worker_Rotator_packTagStCtrl`.
 
+**Partia 5, wdrożona 2026-12-23:** `MB_REFRESH`, `worker_Filler_PackML_U2`, `controlStateFullVer`. Akcje `stHmiData`, `stPackMLState`, `stInitLost`, numer trybu fillera `wFillerMode`. Abort po zaniku zasilania w obu fillerach jak w FL2.
+
+Zauważone w `MB_REFRESH`, bez zmian (oba fillery): kasowanie okna czasu pracy pompy zeruje bit 10 zamiast 11 słowa `wMBStr_ClearAck` (decyzja 2026-12-23: bez poprawki); `xMBHoldUp_NoPackage` nigdy się nie włączy, bo jego timer nie jest wywoływany.
+
 ## D. Zostają osobne
 
 - `simulation_config`: numery urządzeń i napędów stacji
