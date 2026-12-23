@@ -21,4 +21,4 @@ Przegląd kroków na stronie `docs/symulacja_odpowietrzania_FL1.html` (worker_au
 **Do sprawdzenia przy uruchomieniu:**
 - Symulator ustawia `CIP_Purge_ready` i `CIP_DrainValveOpen` na TRUE. Jeśli liczniki przepływomierzy w symulacji nie rosną, odpowietrzanie skończy się po 10 s alarmem braku przepływu (wcześniej po 180 s błędem czasu dozowania).
 - `inputValve` zostaje w FB_FILLER, FB_PLC_DOSING, MAN_WORK_MFILL, WORK_ALL, WORK_CLR, WORK_ERR i worker_actuators (wyjście PumpInput bez przypisania). Usunięcie całości to osobna zmiana.
-- Nieużywane parametry `deltaModeStop`, `delayStartVenting`, `setPointSTOP`, `deltaLevel`, `maxTimeWork` są nadal ustawiane w worker_autoVenting.
+- Nieużywane parametry `deltaModeStop`, `delayStartVenting`, `setPointSTOP`, `deltaLevel`, `maxTimeWork` usunięte w FIL-19.

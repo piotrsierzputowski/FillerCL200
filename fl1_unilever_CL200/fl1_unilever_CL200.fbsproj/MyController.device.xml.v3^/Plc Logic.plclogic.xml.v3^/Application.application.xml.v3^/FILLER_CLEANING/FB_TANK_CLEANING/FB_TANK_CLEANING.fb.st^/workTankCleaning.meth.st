@@ -111,7 +111,7 @@ END_IF
 
 (* ################################################# *)
 E_TankCleaningStep.SPRAY_I_STOP:
-TON_Sprayball(IN:=TRUE,PT:=T#200MS);
+TON_Sprayball(IN:=TRUE,PT:= TIM_SPRAY_I_STOP);
 IF TON_Sprayball.Q THEN
 	TON_Sprayball(IN:=FALSE);
 	distep_FB_TankCleaning:= E_TankCleaningStep.SPRAY_VENTING_VALVE;
@@ -172,7 +172,7 @@ ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
 END_IF
 (* ################################################# *)
 E_TankCleaningStep.SPRAY_K_STOP:
-TON_Sprayball(IN:=TRUE,PT:=T#100ms);
+TON_Sprayball(IN:=TRUE,PT:= TIM_SPRAY_K_STOP);
 IF TON_Sprayball.Q THEN
 	TON_Sprayball(IN:=FALSE);
 	vK_cleaningValve.fastStop();
@@ -241,7 +241,7 @@ ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
 END_IF
 (* ################################################# *)
 E_TankCleaningStep.SPRAY_H_STOP:
-TON_Sprayball(IN:=TRUE,PT:=T#1S);
+TON_Sprayball(IN:=TRUE,PT:= TIM_SPRAY_H_STOP);
 IF TON_Sprayball.Q THEN
 	TON_Sprayball(IN:=FALSE);
 	distep_FB_TankCleaning:= E_TankCleaningStep.SPRAY_I;
@@ -309,7 +309,7 @@ IF vT_CIPValve.state.outOK AND vF_TankDrainValve.state.outOK AND vN_ManifoldValv
 	vD_tankInletDrain.fastStop();
 END_IF
 
-TON_VentingValveCleaning(IN:= vK_cleaningValve.state.out, PT:= T#400MS);
+TON_VentingValveCleaning(IN:= vK_cleaningValve.state.out, PT:= TIM_K_PULSE);
 TON_VentingValveCleaningDelay(IN:= NOT vK_cleaningValve.state.out, PT:= timSprayballBreakDuration);
 
 IF TON_VentingValveCleaning.Q THEN
@@ -343,7 +343,7 @@ END_IF
 E_TankCleaningStep.OPEN_INLET_DRAIN:
 vD_tankInletDrain.fastStart();
 
-TON_Sprayball(IN:= TRUE, PT:=T#1S);
+TON_Sprayball(IN:= TRUE, PT:= TIM_INLET_VALVE);
 
 IF TON_Sprayball.Q THEN
 	TON_Sprayball(IN:= FALSE);
@@ -417,7 +417,7 @@ distep_FB_TankCleaning:= E_TankCleaningStep.END;
 E_TankCleaningStep.OPEN_INLET_VALVE:
 vA_MainInletValve.fastStart();
 
-TON_Sprayball(IN:= TRUE, PT:=T#1S);
+TON_Sprayball(IN:= TRUE, PT:= TIM_INLET_VALVE);
 
 IF TON_Sprayball.Q THEN
 	TON_Sprayball(IN:= FALSE);

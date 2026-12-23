@@ -39,6 +39,11 @@ VAR
 	TON_CollectorRelease	: TON;		// alarm: J open 10 s before the sealing is released
 	timDrainAfterCipEnd		: TIME;
 END_VAR
+VAR CONSTANT	// FIL-19
+	TIM_DRAIN_DEFAULT		: TIME := T#30S;	// drain after CIP_End when wMB_AutoClean_DrainTime = 0
+	TIM_PRESSURE_OFF		: TIME := T#10S;	// STOP_WAIT_PRESSURE
+	TIM_NOZZLES_OPEN		: TIME := T#2S;		// STOP_WAIT_NOZZLES
+END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 machine.state.clearing:= xMB_EmptyingTankAutoClean OR xMB_PressureTankAutoClean OR xMB_NozzlesAutoClean OR xMB_AutoCleaning; 
@@ -68,7 +73,7 @@ ELSE
 END_IF
 
 xMB_NozzlesState:=FALSE;
-FOR inx:=1 TO 32 DO
+FOR inx:=1 TO MAX_NR_NOZZLES DO
 	IF fillerMachine.nozzles[inx].opened THEN
 		xMB_NozzlesState:=TRUE;
 	END_IF
@@ -115,7 +120,7 @@ END_IF
 
 // Drain time after CIP_End from HMI [s], 0 = default 30 s
 IF wMB_AutoClean_DrainTime = 0 THEN
-	timDrainAfterCipEnd := T#30S;
+	timDrainAfterCipEnd := TIM_DRAIN_DEFAULT;
 ELSE
 	timDrainAfterCipEnd := UDINT_TO_TIME(WORD_TO_UDINT(wMB_AutoClean_DrainTime) * 1000);
 END_IF
@@ -559,7 +564,7 @@ machine.vR_ManifoldValve.fastStart();
 machine.vS_ManifoldValve.fastStart();
 
 // collector pressure release: J open 10 s and until the cleaning FBs finished their own release; no emergency: at once
-TON_WaitForPressureOff (IN:= TRUE, PT:= T#10S, Q=> , ET=> );
+TON_WaitForPressureOff (IN:= TRUE, PT:= TIM_PRESSURE_OFF, Q=> , ET=> );
 IF (TON_WaitForPressureOff.Q AND (NOT machine.nozzlesCleaning.state.collectorRelease) AND (NOT machine.tankEmptying.state.collectorRelease))
 	OR (NOT machine.state.emergencyDelayed) THEN
 	distep_AutoCleaning:= E_AutoCleaningStep.STOP_SEALING_VALVE;	
@@ -590,7 +595,7 @@ FOR inx:= 1 TO machine.config.iNozzleNumbers DO
 	fillerMachine.nozzles[inx].close:= TRUE;	
 END_FOR
 
-TON_NozzleOpenDelay(IN:= TRUE, PT:= T#2S, Q=> , ET=> );
+TON_NozzleOpenDelay(IN:= TRUE, PT:= TIM_NOZZLES_OPEN, Q=> , ET=> );
 IF TON_NozzleOpenDelay.Q THEN
 	distep_AutoCleaning:= E_AutoCleaningStep.NOZZLE_CLEAN_BACK_INIT;
 ELSIF (NOT machine.state.emergencyDelayed) THEN
@@ -644,7 +649,7 @@ distep_AutoCleaning:= E_AutoCleaningStep.IDLE;
 
 (* ################################################# *)
 E_AutoCleaningStep.ERROR:
-FOR inx:= 1 TO 32 DO
+FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	fillerMachine.nozzles[inx].open:= FALSE;
 	fillerMachine.nozzles[inx].close:= TRUE;	
 END_FOR
@@ -677,7 +682,7 @@ machine.tankCleaning.drive.stop ();
 machine.nozzlesCleaning.drive.stop ();
 machine.nozzlesBlowing.drive.stop ();
 
-FOR inx:= 1 TO 32 DO
+FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	fillerMachine.nozzles[inx].open:= FALSE;
 	fillerMachine.nozzles[inx].close:= TRUE;	
 END_FOR
@@ -695,13 +700,13 @@ END_IF
 (* ################################################# *)
 E_AutoCleaningStep.ERROR_COLLECTOR_RELEASE:
 // nozzles closed, J open 10 s and until the cleaning FBs finished their own release, then sealing and J off
-FOR inx:= 1 TO 32 DO
+FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	fillerMachine.nozzles[inx].open:= FALSE;
 	fillerMachine.nozzles[inx].close:= TRUE;	
 END_FOR
 machine.vJ_collectorDrainValve.fastStart();
 
-TON_CollectorRelease(IN:= TRUE, PT:= T#10S);
+TON_CollectorRelease(IN:= TRUE, PT:= TIM_COLLECTOR_RELEASE);
 IF (TON_CollectorRelease.Q AND (NOT machine.nozzlesCleaning.state.collectorRelease) AND (NOT machine.tankEmptying.state.collectorRelease))
 	OR (NOT machine.state.emergencyDelayed) THEN
 	TON_CollectorRelease(IN:= FALSE);

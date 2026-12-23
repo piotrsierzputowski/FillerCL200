@@ -224,7 +224,7 @@ IF (iManifoldSection = 1 AND vO_ManifoldValve.state.inOK) OR
 	(iManifoldSection = 3 AND vR_ManifoldValve.state.inOK) OR
 	(iManifoldSection = 4 AND vS_ManifoldValve.state.inOK) THEN
 	iManifoldSection := iManifoldSection + 1;
-	IF iManifoldSection > 4 THEN
+	IF iManifoldSection > NR_MANIFOLD_SECTIONS THEN
 		// all sections cleaned: N stays open for the nozzles cleaning
 		iManifoldSection := 1;
 		distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.CLOSE_MANIFOLD_VALVES;
@@ -401,14 +401,14 @@ END_IF
 /////////////////////////////////////////////////////////////////////////////////// cleaning all nozzles at once
 (* ################################################# *)
 E_NozzlesCleaningStep.ALL_OPEN:
-FOR idx := 1 TO 32 DO
+FOR idx := 1 TO MAX_NR_NOZZLES DO
 	nozzles[idx].open:= TRUE;
 	nozzles[idx].close:= FALSE;
 END_FOR
 
 TON_NozzleCloseDelay(IN:=TRUE, PT:=timNozzlesDelayClose);
 IF StageEnd THEN //CIP_input.CIP_End THEN
-	FOR idx := 1 TO 32 DO
+	FOR idx := 1 TO MAX_NR_NOZZLES DO
 		nozzles[idx].open:= FALSE;
 		nozzles[idx].close:= TRUE;
 	END_FOR
@@ -430,7 +430,7 @@ END_IF
 (* ################################################# *)
 E_NozzlesCleaningStep.BY_8_OPEN:
 // iActOpenNozzle = group number 1..4, nozzles of the group: aiNozzleGroup
-FOR idx := 1 TO 32 DO
+FOR idx := 1 TO MAX_NR_NOZZLES DO
 	nozzles[idx].open:= (aiNozzleGroup[idx] = iActOpenNozzle);
 	nozzles[idx].close:= (aiNozzleGroup[idx] <> iActOpenNozzle);
 END_FOR
@@ -452,7 +452,7 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesCleaningStep.BY_8_CLOSE_ALL:
-FOR idx := 1 TO 32 DO
+FOR idx := 1 TO MAX_NR_NOZZLES DO
 			nozzles[idx].open:= FALSE;
 			nozzles[idx].close:= TRUE;
 		END_FOR
@@ -504,7 +504,7 @@ END_IF
 E_NozzlesCleaningStep.STAGE_END_OPEN_INLET_DRAIN:
 
 vD_tankInletDrain.fastStart();
-TON_NozzleOpen(IN:=TRUE,PT:=T#1S);
+TON_NozzleOpen(IN:=TRUE,PT:= TIM_INLET_DRAIN_OPEN);
 IF TON_NozzleOpen.Q THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.CLOSE_INLET_VALVE;
 END_IF
@@ -614,7 +614,7 @@ END_FOR
 vJ_collectorDrainValve.fastStart ();
 state.collectorRelease:= TRUE;
 
-TON_CollectorRelease(IN:= TRUE, PT:= T#10S);
+TON_CollectorRelease(IN:= TRUE, PT:= TIM_COLLECTOR_RELEASE);
 IF TON_CollectorRelease.Q OR (NOT xEmergencyOk) THEN
 	TON_CollectorRelease(IN:= FALSE);
 	state.collectorRelease:= FALSE;

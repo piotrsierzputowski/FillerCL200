@@ -235,7 +235,7 @@ END_IF
 E_NozzlesBlowingStep.MANIFOLD_NEXT:
 iActBlowCycle:=iActBlowCycle+1;
 
-IF iActBlowCycle>4 THEN
+IF iActBlowCycle > NR_MANIFOLD_SECTIONS THEN
 	iActBlowCycle:=1;
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.NOZZLES_WAIT_PRESSURE;
 ELSE
@@ -379,7 +379,7 @@ vO_ManifoldValve.fastStart();	// manifold ends open: pressure drops faster
 vP_ManifoldValve.fastStart();
 vR_ManifoldValve.fastStart();
 vS_ManifoldValve.fastStart();
-IF tankPressure.state.rPressureValue < 0.1 THEN	// measured tank pressure below 0.1 bar
+IF tankPressure.state.rPressureValue < PRESSURE_RELEASED THEN
 	TON_EmptyingTank(IN:=FALSE);
 	vO_ManifoldValve.fastStop();
 	vP_ManifoldValve.fastStop();
@@ -400,7 +400,7 @@ distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.FINAL_WAIT;
 
 (* ################################################# *)
 E_NozzlesBlowingStep.FINAL_WAIT:
-TON_EmptyingTank(IN:=TRUE,pt:=T#15S);
+TON_EmptyingTank(IN:=TRUE,PT:= TIM_FINAL_WAIT);
 IF TON_EmptyingTank.Q THEN
 	TON_EmptyingTank(IN:=FALSE);
 	distep_FB_NozzlesBlowing:=E_NozzlesBlowingStep.END_SET_BURKERT;
@@ -451,14 +451,14 @@ distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_TIMER_RESET;
 
 (* ################################################# *)
 E_NozzlesBlowingStep.END_TIMER_RESET:
-TON_EmptyingTank(IN:=FALSE,pt:=T#5S);
+TON_EmptyingTank(IN:=FALSE,PT:= TIM_END_WAIT);
 IF (NOT TON_EmptyingTank.Q) THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_WAIT;		
 END_IF
 
 (* ################################################# *)
 E_NozzlesBlowingStep.END_WAIT:
-TON_EmptyingTank(IN:= TRUE,pt:=T#5S);
+TON_EmptyingTank(IN:= TRUE,PT:= TIM_END_WAIT);
 IF TON_EmptyingTank.Q THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_CLOSE_VALVES;		
 END_IF

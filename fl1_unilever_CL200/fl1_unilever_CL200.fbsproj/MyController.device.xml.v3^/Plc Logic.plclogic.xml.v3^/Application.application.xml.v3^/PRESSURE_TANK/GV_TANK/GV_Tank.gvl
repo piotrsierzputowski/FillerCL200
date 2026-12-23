@@ -14,6 +14,13 @@ __DECLARATION__
 (* FIL-19 *)
 VAR_GLOBAL CONSTANT
 	iTankZeroLevel				: INT := 10;	// tank level at or below this = empty (unit of rVolumeMeasureBuffertank_L)
+	// cleaning, blowing, emptying
+	TIM_TANK_EMPTY				: TIME := T#1S;	// level below the "empty" limit longer than this = tank empty
+	TANK_LEVEL_HYST				: REAL := 2.0;	// maintainTankLevel: back to filling below setTankLvlMin + this
+	TIM_COLLECTOR_RELEASE		: TIME := T#10S;	// stop / alarm: J kept open before the sealing is released
+	TIM_COLLECTOR_RELEASE_START	: TIME := T#500MS;	// time for the FB to start the collector release
+	TIM_COLLECTOR_RELEASE_MAX	: TIME := T#20S;	// max. wait of the worker for the collector release
+	NR_MANIFOLD_SECTIONS		: INT := 4;		// 1 = O, 2 = P, 3 = R, 4 = S
 END_VAR
 
 VAR_GLOBAL
