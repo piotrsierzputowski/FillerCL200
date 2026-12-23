@@ -331,3 +331,7 @@ Bez zmian w konfiguracji HMI. Start w trybie Cleaning lub Venting nie uruchamia 
 ## FIL-30a: stan Suspended w FL2 (23.12.2026)
 
 Bez zmian w konfiguracji HMI. Gdy w produkcji MC nie pracuje, FL2 pokazuje stan Suspended zamiast Execute i wraca do Execute po starcie MC, tak jak FL1. Ten sam stan widzą MC i OPC UA, a w produkcji FL2 także kolumna świetlna.
+
+## FIL-30a: alarmy komunikacji w FL2 (23.12.2026)
+
+Bez zmian w konfiguracji HMI. Alarmy utraty komunikacji z drugim fillerem, PDP i MC (401011, bity 5, 6 i 7) zostają w FL2 aktywne do skasowania, tak jak w FL1. Wcześniej znikały same po powrocie komunikacji.

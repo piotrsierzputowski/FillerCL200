@@ -61,7 +61,10 @@ machine.watchdog_FL.param.watchdog_cnt:=ETH_FL1ToFL2_Cnt;
 machine.watchdog_FL(
 	param:=machine.watchdog_FL.param);
 	
-	xMBErr_CommErrorFL1:=machine.watchdog_FL.state.error;
+// FIL-30a: communication alarms stay until cleared, as in FL1
+IF	machine.watchdog_FL.state.error THEN
+	xMBErr_CommErrorFL1:=TRUE;
+END_IF
 
 (* ######################################################################################################################### *)
 
@@ -71,7 +74,9 @@ machine.watchdog_PDP.param.watchdog_bool:=ETH_PDPToFl2.watchdog;
 machine.watchdog_PDP(
 	param:=machine.watchdog_PDP.param);
 
-	xMBErr_CommErrorPDP:=machine.watchdog_PDP.state.error;
+IF	machine.watchdog_PDP.state.error THEN
+	xMBErr_CommErrorPDP:=TRUE;
+END_IF
 
 (* ######################################################################################################################### *)
 
@@ -81,7 +86,9 @@ machine.watchdog_MC.param.watchdog_bool:=ETH_MCToFl.watchdog;
 machine.watchdog_MC(
 	param:=machine.watchdog_MC.param);
 
-	xMBErr_CommErrorMC:=machine.watchdog_MC.state.error;
+IF	machine.watchdog_MC.state.error THEN
+	xMBErr_CommErrorMC:=TRUE;
+END_IF
 	
 (* ######################################################################################################################### *)
 xMBRun_fillerMCSimulation			:= wMBRun_StartReset.8;
