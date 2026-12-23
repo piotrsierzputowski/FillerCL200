@@ -43,7 +43,6 @@ wTemperatureMeasureBuffertank		: WORD;
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 (* LEVEL *)
-rHIGH_HIGH_Level_VolumeMeasureBuffertank	: REAL;
 
 rSetPointMIN_VolumeMeasureBuffertank		: REAL;
 rSetPointMAX_VolumeMeasureBuffertank		: REAL;
