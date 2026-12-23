@@ -338,3 +338,9 @@ Bez zmian w konfiguracji HMI, ale zmienia się to, co widać:
 - FL2: filler wyłączony (tryb 3) ma tryb PackML Manual zamiast Production i nie przyjmuje Startu.
 - FL2: statystyka wydajności zeruje się przy każdym starcie produkcji.
 - FL1: po włączeniu trybu transparentnego pojawia się pytanie o pierwszy cykl, tak jak w FL2.
+
+## Teksty alarmów wysyłane po TCP (23.12.2026)
+
+Bez zmian w konfiguracji HMI.
+
+- FL1: opis błędu osi Y ma numer 9 (`FL1.ALARM.2`), osi P numer 10 (`FL1.ALARM.128`). Wcześniej FL1 wysyłał 11 i 12, czyli numery alarmów FL2.
