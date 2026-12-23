@@ -946,12 +946,16 @@ distep_Work_MAN_INIT:= E_ManInitStep.MANIFOLD_VALVE_START;
 (* ###################################### *)
 E_ManInitStep.MANIFOLD_VALVE_START:
 machine.vN_ManifoldValve.faststart();
-distep_Work_MAN_INIT:= E_ManInitStep.PASS_2500;
+distep_Work_MAN_INIT:= E_ManInitStep.CLOSE_NOZZLES;
 
 
 (* ############################################################################################################## *)
 (* ###################################### *)
-E_ManInitStep.PASS_2500:
+E_ManInitStep.CLOSE_NOZZLES:
+FOR inx:= 1 TO machine.config.iNozzleNumbers DO
+	fillerMachine.nozzles[inx].open:= FALSE;
+	fillerMachine.nozzles[inx].close:= TRUE;
+END_FOR	
 distep_Work_MAN_INIT:= E_ManInitStep.INIT_DONE;
 
 
