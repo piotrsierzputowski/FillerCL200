@@ -78,6 +78,8 @@ Abort po zaniku `emergencyDelayed` jest w FL1 rozbity na dwa miejsca (`controlSt
 
 **Partia 3, wdrożona 2026-12-23:** `MOTIONS_INIT`, `MOTIONS_MAIN`, `MOTIONS_PWR`, `SR_Motion`. Akcje `stMotionData`, `stSercosCheck`, `stAxisPower`, `stAxisType`, `stAxisInit`, `stMotions` oraz sygnały `xSercosLost`, `xAxesPowered`, `xAxesError` (w FL2 stałe). Emulacja E3D usunięta z FL1.
 
+**Partia 4, wdrożona 2026-12-23:** `MB_StartStop`, `common/abort`, `reset`, `start`, `stop`. Akcje `stHmiCmd` (FL1: przyciski globalne i rotatora), `stCmdIn` i `stCmdAck` (FL2: komenda Abort z FL1 i potwierdzenia). Osobno poprawiony indeks stacji w kroku 5000 `worker_Filler_packTagStCtrl` i `worker_Rotator_packTagStCtrl`.
+
 ## D. Zostają osobne
 
 - `simulation_config`: numery urządzeń i napędów stacji

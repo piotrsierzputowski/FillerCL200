@@ -2,7 +2,7 @@
 
 Lista testów FL1 i FL2 po zmianach od 14.12.2026. Kod się kompiluje, ale **żadnej z tych zmian nie sprawdzono jeszcze na maszynie**.
 
-Stan listy: 23.12.2026, `main` `c823bdc`. Każda kolejna zmiana w PLC, która wymaga testu, trafia tutaj.
+Stan listy: 23.12.2026, `main` `6e6ce76`. Każda kolejna zmiana w PLC, która wymaga testu, trafia tutaj.
 
 **Jak używać**
 - Rób testy w kolejności rozdziałów: najpierw bezpieczeństwo i wejścia, potem ruch bez produktu, woda i na końcu produkcja.
@@ -91,6 +91,10 @@ Najpierw wolno i bez butelek.
 | 3.15 | FL1 | Włączyć tryb transparentny | Przy pierwszym dozowaniu pojawia się pytanie o pierwszy cykl | FIL-30b | |
 | 3.16 | FL1+FL2 | Reset z MC po Abort. Powtórzyć przy wciśniętym E-stopie | Pierwszy: bez błędu, na końcu potwierdzenie. Drugi: błąd od razu | FIL-30a | |
 | 3.17 | FL1+FL2 | Start, Stop, Reset i Abort z przycisków globalnych na HMI | Ustalić, które działają na FL2. Według kodu FL2 wykonuje z nich tylko Abort | FIL-30a | |
+| 3.18 | FL1+FL2 | Start, Stop, Reset i Abort (długi Stop) z przycisków fillera na HMI | Reaguje tylko ten filler, każde naciśnięcie działa raz | FIL-30b | |
+| 3.19 | FL1 | Start, Stop, Reset i Abort z przycisków rotatora na HMI | Reaguje tylko rotator | FIL-30b | |
+| 3.20 | FL1 | Przyciski globalne przy FL2 w trybie innym niż produkcja | Polecenia wykonuje FL1 | FIL-30b | |
+| 3.21 | FL2 | Globalny Abort z HMI FL1, FL2 w produkcji. Potem Reset FL2 i ponownie Abort | FL2 przechodzi w Aborted za każdym razem, FL1 kasuje komendę po odpowiedzi | FIL-30b | |
 
 ## 4. Alarmy, ostrzeżenia i HMI
 
@@ -169,3 +173,4 @@ Warunek: wyjaśniony punkt 0.2.
 |---|---|
 | 23.12.2026 | Pierwsza wersja: testy po zadaniach FIL-03 do FIL-72 i FIL-30b do partii 2 grupy C |
 | 23.12.2026 | FIL-30b, partia 3 grupy C: nowe testy 2.17–2.19, uzupełniony 1.8, z 1.3 usunięta emulacja E3D |
+| 23.12.2026 | FIL-30b, partia 4 grupy C: nowe testy 3.18–3.21 |
