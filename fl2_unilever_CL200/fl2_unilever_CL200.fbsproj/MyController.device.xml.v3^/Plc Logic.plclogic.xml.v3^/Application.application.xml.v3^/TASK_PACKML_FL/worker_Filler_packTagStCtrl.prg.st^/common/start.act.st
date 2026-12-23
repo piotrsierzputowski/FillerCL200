@@ -15,25 +15,22 @@ IF NOT packTag.stations[STATION_FILLER].cmd.start THEN
 	packTag.stations[STATION_FILLER].sts.done.start := FALSE;
 	packTag.stations[STATION_FILLER].sts.error.start := FALSE;
 END_IF
-IF (NOT ETH_FL1ToFL2_Cmd.startCmd) THEN
-	ETH_FL2ToFL1_Ack.startDone:= FALSE;
-	ETH_FL2ToFL1_Ack.startError:= FALSE;
-END_IF
 
 TP_startCmd(IN:= packTag.stations[STATION_FILLER].cmd.start OR packtag.stationMaster.cmd.start, PT:= T#500MS, Q=> , ET=> );
 IF (NOT packTag.stations[STATION_FILLER].cmd.start) AND (NOT TP_startCmd.Q) THEN
 	tpTrig_startCmd:= FALSE;	
 END_IF
 
-IF xStartHMI OR  (TP_startCmd.Q AND (NOT tpTrig_startCmd))  THEN
+
+IF xStartHMI OR (TP_startCmd.Q AND (NOT tpTrig_startCmd))  THEN
 	IF TP_startCmd.Q THEN
 		tpTrig_startCmd:= TRUE;
 	END_IF
+
 	IF machine.packML_u2.state.workState.idle THEN
 		IF machine.packML_u2.state.workMode.auto OR machine.packML_u2.state.workMode.changeover THEN
 			machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Start);
 		END_IF
-		
 	END_IF
 END_IF
 
@@ -57,19 +54,10 @@ IF xStartHMI THEN
 	END_IF
 END_IF
 
-
 IF packTag.stations[STATION_FILLER].cmd.start AND machine.packML_u2.state.workState.execute THEN
 	packTag.stations[STATION_FILLER].sts.done.start := TRUE;
 	packTag.stations[STATION_FILLER].sts.error.start := FALSE;
 ELSIF packTag.stations[STATION_FILLER].cmd.start AND (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.aborting) THEN
 	packTag.stations[STATION_FILLER].sts.done.start := FALSE;
 	packTag.stations[STATION_FILLER].sts.error.start := TRUE;
-END_IF
-
-IF ETH_FL1ToFL2_Cmd.startCmd AND machine.packML_u2.state.workState.execute THEN
-	ETH_FL2ToFL1_Ack.startDone := TRUE;
-	ETH_FL2ToFL1_Ack.startError := FALSE;
-ELSIF ETH_FL1ToFL2_Cmd.startCmd AND (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.aborting) THEN
-	ETH_FL2ToFL1_Ack.startDone := FALSE;
-	ETH_FL2ToFL1_Ack.startError := TRUE;
 END_IF

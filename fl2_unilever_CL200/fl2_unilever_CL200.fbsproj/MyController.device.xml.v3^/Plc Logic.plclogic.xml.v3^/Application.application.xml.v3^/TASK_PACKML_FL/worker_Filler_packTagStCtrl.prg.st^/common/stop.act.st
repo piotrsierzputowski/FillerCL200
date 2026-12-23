@@ -15,20 +15,17 @@ IF NOT packTag.stations[STATION_FILLER].cmd.stop THEN
 	packTag.stations[STATION_FILLER].sts.done.stop := FALSE;
 	packTag.stations[STATION_FILLER].sts.error.stop := FALSE;
 END_IF
-IF (NOT ETH_FL1ToFL2_Cmd.stopCmd) THEN
-	ETH_FL2ToFL1_Ack.stopDone:= FALSE;
-	ETH_FL2ToFL1_Ack.stopError:= FALSE;
-END_IF
 
-// FIL-30a: stop from traplock after 200 ms, as in FL1
+// FIL-30a: stop from traplock after 200 ms
 xTraplockOff:= (NOT machine.safetyStatus.traplockStatus.3) OR (NOT machine.safetyStatus.traplockStatus.2);
 TON_TraplockOff (IN:= xTraplockOff, PT:= T#200MS, Q=> , ET=> );
 
 IF (NOT machine.packML_u2.state.workState.stopped) AND (NOT machine.packML_u2.state.workState.stopping) AND
 	(NOT machine.packML_u2.state.workState.aborted) AND (NOT machine.packML_u2.state.workState.idle) AND
-	xTraplockOff AND TON_TraplockOff.Q THEN
+		xTraplockOff AND TON_TraplockOff.Q THEN
 	xTrapLockStop:= TRUE;		
 END_IF
+
 
 TP_stopCmd(IN:= packTag.stations[STATION_FILLER].cmd.stop OR packtag.stationMaster.cmd.stop, PT:= T#500MS, Q=> , ET=> );
 IF (NOT packTag.stations[STATION_FILLER].cmd.stop) AND (NOT TP_stopCmd.Q) THEN
@@ -36,7 +33,7 @@ IF (NOT packTag.stations[STATION_FILLER].cmd.stop) AND (NOT TP_stopCmd.Q) THEN
 END_IF
 
 
-IF xStopHMI  OR xStopButton OR xTrapLockStop OR (TP_stopCmd.Q AND (NOT tpTrig_stopCmd)) THEN
+IF xStopHMI OR xStopButton OR xTrapLockStop OR (TP_stopCmd.Q AND (NOT tpTrig_stopCmd)) THEN
 	xStopHMI := FALSE;
 	xTrapLockStop:= FALSE;
 	xMB_EmptyingTankAutoClean:= FALSE;
@@ -57,18 +54,11 @@ IF xStopHMI  OR xStopButton OR xTrapLockStop OR (TP_stopCmd.Q AND (NOT tpTrig_st
 	END_IF
 END_IF
 
+
 IF packTag.stations[STATION_FILLER].cmd.stop AND machine.packML_u2.state.workState.stopped THEN
 	packTag.stations[STATION_FILLER].sts.done.stop := TRUE;
 	packTag.stations[STATION_FILLER].sts.error.stop := FALSE;
 ELSIF packTag.stations[STATION_FILLER].cmd.stop AND (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.aborting) THEN
 	packTag.stations[STATION_FILLER].sts.done.stop := FALSE;
 	packTag.stations[STATION_FILLER].sts.error.stop := TRUE;
-END_IF
-
-IF ETH_FL1ToFL2_Cmd.stopCmd AND machine.packML_u2.state.workState.stopped THEN
-	ETH_FL2ToFL1_Ack.stopDone := TRUE;
-	ETH_FL2ToFL1_Ack.stopError := FALSE;
-ELSIF ETH_FL1ToFL2_Cmd.stopCmd AND (machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.aborting) THEN
-	ETH_FL2ToFL1_Ack.stopDone := FALSE;
-	ETH_FL2ToFL1_Ack.stopError := TRUE;
 END_IF

@@ -14,18 +14,19 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_station
 (*
-	Purpose     : FIL-30b: code that exists on one filler only. FL1: rotators and centring PSE drives. FL2: empty actions
-				  and constant axis states.
+	Purpose     : FIL-30b: code that exists on one filler only. FL1: rotators, centring PSE drives and global HMI buttons.
+				  FL2: answers to the FL1 commands, other actions empty, axis states constant.
 				  The program itself is not called, only its actions, from the common programs.
 	Called from : POU_Main (stMachine, stPackML), POU_Medium (stMedium), POU_Slow (stSlow), worker_drives (stPump),
 				  MOTION_DIAG (stAxisDiag), MB_SendAlarm (stAlarmText, stAlarmSend),
 				  SR_Motion (stMotionData), MOTIONS_PWR (stSercosCheck, stAxisPower), MOTIONS_INIT (stAxisType, stAxisInit),
-				  MOTIONS_MAIN (stMotions)
+				  MOTIONS_MAIN (stMotions), MB_StartStop (stHmiCmd), worker_Filler_packTagStCtrl (stCmdIn, stCmdAck)
 *)
 VAR_OUTPUT
 	xSercosLost		: BOOL;		// any station axis without Sercos communication
 	xAxesPowered	: BOOL;		// all station axes powered on
 	xAxesError		: BOOL;		// any station axis in ErrorStop
+	xAbortCmd		: BOOL;		// abort command from the other filler
 END_VAR
 __IMPLEMENTATION__
 ;

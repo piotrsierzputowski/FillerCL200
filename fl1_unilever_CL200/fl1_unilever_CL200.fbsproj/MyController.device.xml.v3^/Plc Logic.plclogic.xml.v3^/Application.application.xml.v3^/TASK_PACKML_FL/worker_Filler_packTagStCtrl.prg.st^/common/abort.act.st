@@ -16,23 +16,18 @@ IF NOT packTag.stations[STATION_FILLER].cmd.abort THEN
 	packTag.stations[STATION_FILLER].sts.error.abort := FALSE;
 END_IF
 
-TP_abortCmd(IN:= packTag.stations[STATION_FILLER].cmd.abort OR packtag.stationMaster.cmd.abort, PT:= T#500MS, Q=> , ET=> );
+TP_abortCmd(IN:= packTag.stations[STATION_FILLER].cmd.abort OR packtag.stationMaster.cmd.abort OR worker_station.xAbortCmd, PT:= T#500MS, Q=> , ET=> );
 IF (NOT packTag.stations[STATION_FILLER].cmd.abort) AND (NOT TP_abortCmd.Q) THEN
 	tpTrig_abortCmd:= FALSE;	
 END_IF
 
+// FIL-30a: abort also without safety power (E-stop, guards), in Stopped state too
 IF (machine.state.globalAlarm OR (NOT machine.state.emergencyDelayed)) AND 
 	(NOT machine.packML_u2.state.workState.aborted) AND (NOT machine.packML_u2.state.workState.aborting) THEN
 	xAbortTrig:= TRUE;	
 END_IF
 IF machine.state.globalAlarm THEN
 	xAbortTrig:= TRUE;
-END_IF
-IF (NOT machine.state.emergencyDelayed) THEN
-	IF (NOT machine.packML_u2.state.workState.aborted) AND (NOT machine.packML_u2.state.workState.aborting) AND
-		(NOT machine.packML_u2.state.workState.stopped) THEN
-		xAbortTrig:= TRUE;	
-	END_IF
 END_IF
 
 

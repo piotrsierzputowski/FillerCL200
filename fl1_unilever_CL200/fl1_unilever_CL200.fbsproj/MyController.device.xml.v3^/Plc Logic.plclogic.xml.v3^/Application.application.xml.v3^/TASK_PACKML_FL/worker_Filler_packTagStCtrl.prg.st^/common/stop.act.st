@@ -16,12 +16,13 @@ IF NOT packTag.stations[STATION_FILLER].cmd.stop THEN
 	packTag.stations[STATION_FILLER].sts.error.stop := FALSE;
 END_IF
 
+// FIL-30a: stop from traplock after 200 ms
 xTraplockOff:= (NOT machine.safetyStatus.traplockStatus.3) OR (NOT machine.safetyStatus.traplockStatus.2);
 TON_TraplockOff (IN:= xTraplockOff, PT:= T#200MS, Q=> , ET=> );
 
 IF (NOT machine.packML_u2.state.workState.stopped) AND (NOT machine.packML_u2.state.workState.stopping) AND
 	(NOT machine.packML_u2.state.workState.aborted) AND (NOT machine.packML_u2.state.workState.idle) AND
-		((NOT machine.safetyStatus.traplockStatus.3) OR (NOT machine.safetyStatus.traplockStatus.2)) AND TON_TraplockOff.Q  THEN
+		xTraplockOff AND TON_TraplockOff.Q THEN
 	xTrapLockStop:= TRUE;		
 END_IF
 

@@ -15,23 +15,16 @@ IF NOT machine.packTagStCtrl[STATION_FILLER].drive.cmd.reset THEN
 	packTag.stations[STATION_FILLER].sts.done.reset := FALSE;
 	packTag.stations[STATION_FILLER].sts.error.reset := FALSE;
 END_IF
-IF (NOT ETH_FL1ToFL2_Cmd.resetCmd) THEN
-	ETH_FL2ToFL1_Ack.resetDone:= FALSE;
-	ETH_FL2ToFL1_Ack.resetError:= FALSE;
-END_IF
-
 TP_resetCmd(IN:= packTag.stations[STATION_FILLER].cmd.reset OR packtag.stationMaster.cmd.reset, PT:= T#500MS, Q=> , ET=> );
 IF (NOT packTag.stations[STATION_FILLER].cmd.reset) AND (NOT TP_resetCmd.Q) THEN
 	tpTrig_resetCmd:= FALSE;	
 END_IF
-
 
 IF xResetHMI OR (TP_resetCmd.Q AND (NOT tpTrig_resetCmd)) THEN
 	xResetHMI := FALSE;
 	IF TP_resetCmd.Q THEN
 		tpTrig_resetCmd:= TRUE;
 	END_IF
-
 		IF machine.safetyStatus.estopComplete AND machine.safetyStatus.fillerRDY THEN
 			IF machine.packML_u2.state.workState.aborted THEN
 				xResetFromAborted := TRUE;
@@ -59,16 +52,4 @@ ELSIF packTag.stations[STATION_FILLER].cmd.reset AND
 	((machine.packML_u2.state.workState.aborted AND NOT xResetFromAborted) OR machine.packML_u2.state.workState.aborting) THEN
 	packTag.stations[STATION_FILLER].sts.done.reset := FALSE;
 	packTag.stations[STATION_FILLER].sts.error.reset := TRUE;
-END_IF
-
-IF  ETH_FL1ToFL2_Cmd.resetCmd AND NOT xResetFromAborted AND machine.packML_u2.state.workState.idle THEN
-	ETH_FL2ToFL1_Ack.resetDone := TRUE;
-	ETH_FL2ToFL1_Ack.resetError := FALSE;
-ELSIF  ETH_FL1ToFL2_Cmd.resetCmd AND xResetFromAborted AND machine.packML_u2.state.workState.stopped THEN
-	ETH_FL2ToFL1_Ack.resetDone := TRUE;
-	ETH_FL2ToFL1_Ack.resetError := FALSE;
-ELSIF  ETH_FL1ToFL2_Cmd.resetCmd AND 
-	(machine.packML_u2.state.workState.aborted OR machine.packML_u2.state.workState.aborting) THEN
-	ETH_FL2ToFL1_Ack.resetDone := FALSE;
-	ETH_FL2ToFL1_Ack.resetError := TRUE;
 END_IF
