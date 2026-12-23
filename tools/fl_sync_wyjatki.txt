@@ -1,0 +1,95 @@
+# FIL-30b: dozwolone roznice miedzy FL1 i FL2. Uzywa tools/fl_sync.py.
+# ROZNE <plik>  wspolny plik, ktory moze sie roznic
+# FL1 <wzorzec>  plik tylko w FL1
+# FL2 <wzorzec>  plik tylko w FL2
+# W wzorcu * oznacza dowolny ciag znakow, takze z /.
+
+# --- Zostaja osobne: wejscia/wyjscia, safety, wymiana ETH i MC, OPC UA
+ROZNE ETH_IP_MC_WORK/work_ethIP_mc_in.prg.st
+ROZNE ETH_IP_MC_WORK/work_ethIP_mc_out.prg.st
+ROZNE ETH_WORK/GV_ETH/worker_Filler_mapping.prg.st
+ROZNE ETH_WORK/WORK_ETH_CHG.prg.st
+ROZNE MACHINE_OPCUA/worker_OpcUA.prg.st
+ROZNE SAFETY/worker_safety.prg.st
+ROZNE SAFETY/worker_unlock.prg.st
+ROZNE TASK_ETHIP/worker_festo_in.prg.st
+ROZNE TASK_ETHIP/worker_festo_io.prg.st
+ROZNE TASK_ETHIP/worker_festo_out.prg.st
+ROZNE UA_DATA/worker_UAData.prg.st
+
+# --- Etap 3: male roznice, do zastapienia parametrami stacji
+ROZNE CONFIG_LINE/worker_line_config.prg.st^/simulation_config.meth.st
+ROZNE GV/GVL.gvl
+ROZNE MACHINE/MACHINE_GENERAL.struct
+ROZNE MANUAL/MAN_AX_NOZZLES.prg.st
+ROZNE MODBUS/GV_Filler/GV_MB_Param.gvl
+ROZNE MODBUS/GV_Filler/GV_MB_State.gvl
+ROZNE MODBUS/MB_REFRESH.prg.st
+ROZNE MODBUS/MB_SendAlarm/ALARM_ENUM.enum
+ROZNE MODBUS/MB_SendAlarm/MB_SendAlarm.prg.st
+ROZNE MODBUS/MB_SendAlarm/MB_SendAlarm.prg.st^/tcp_connect.act.st
+ROZNE MODBUS/MB_SendAlarm/MB_SendAlarm.prg.st^/write_alarms_array.act.st
+ROZNE MODBUS/MB_StartStop.prg.st
+ROZNE MOTIONS/MOTIONS_INIT.prg.st
+ROZNE MOTIONS/MOTIONS_MAIN.prg.st
+ROZNE MOTIONS/MOTIONS_PWR.prg.st
+ROZNE MOTIONS/MOTION_DIAG.prg.st
+ROZNE POU_Main.prg.st
+ROZNE POU_Medium.prg.st
+ROZNE POU_Slow.prg.st
+ROZNE SR_Motion.prg.st
+ROZNE SR_Motion.prg.st^/InOut.act.st
+ROZNE TASK/worker_actuators.prg.st
+ROZNE TASK/worker_drives.prg.st
+ROZNE TASK/worker_filler.prg.st
+ROZNE TASK/worker_mc_filler.prg.st
+ROZNE TASK/worker_pump.prg.st
+ROZNE TASK_FLOWMETER/worker_flowmeter.prg.st^/manual.act.st
+ROZNE TASK_PACKML_FL/GVL_PackML.gvl
+ROZNE TASK_PACKML_FL/worker_Filler_PML_station_ctrl.prg.st
+ROZNE TASK_PACKML_FL/worker_Filler_PML_station_ctrl.prg.st^/States/clearing.meth.st
+ROZNE TASK_PACKML_FL/worker_Filler_PML_station_ctrl.prg.st^/States/resetting.meth.st
+ROZNE TASK_PACKML_FL/worker_Filler_PML_station_ctrl.prg.st^/States/starting.meth.st
+ROZNE TASK_PACKML_FL/worker_Filler_PML_station_ctrl.prg.st^/States/stopping.meth.st
+ROZNE TASK_PACKML_FL/worker_Filler_PackML_U2.prg.st
+ROZNE TASK_PACKML_FL/worker_Filler_PackML_U2.prg.st^/controlStateFullVer.act.st
+ROZNE TASK_PACKML_FL/worker_Filler_packTagStCtrl.prg.st
+ROZNE TASK_PACKML_FL/worker_Filler_packTagStCtrl.prg.st^/common/abort.act.st
+ROZNE TASK_PACKML_FL/worker_Filler_packTagStCtrl.prg.st^/common/reset.act.st
+ROZNE TASK_PACKML_FL/worker_Filler_packTagStCtrl.prg.st^/common/start.act.st
+ROZNE TASK_PACKML_FL/worker_Filler_packTagStCtrl.prg.st^/common/stop.act.st
+
+# --- Etap 4: po testach FIL-30a na maszynie
+ROZNE MANUAL/E_ManInitStep.enum
+ROZNE MANUAL/MAN_INIT.prg.st
+ROZNE TASK/worker_machine.prg.st
+ROZNE TASK/worker_machine.prg.st^/config.act.st
+
+# --- Rotator i PSE centrownika: tylko w FL1
+FL1 FBs_POU/FB_PSE325_MOTOR/*
+FL1 FBs_POU/FB_PSE_x3/*
+FL1 FBs_POU/FB_ROTATOR_MODULE/*
+FL1 MODBUS/ROTATORS/*
+FL1 MOTIONS/MOTIONS_ROTATOR*
+FL1 MOTIONS/MOTIONS_SET_ZERO_ROTATOR.prg.st
+FL1 TASK_PACKML_ROT/*
+FL1 TASK_PSE/*
+FL1 TASK_ROTATOR/*
+FL1 GV/GVL_Rotators.gvl
+
+# --- Pozostale pliki tylko w jednym projekcie
+FL1 ETH_IP_MC_WORK/USE_VIA_ETH_IP/GVL_MC_Complete.gvl
+FL1 ETH_IP_MC_WORK/USE_VIA_ETH_IP/GVL_MC_ROT.gvl
+FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLa.struct
+FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLalarm.struct
+FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLc.struct
+FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLdescriptor.struct
+FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLeqpitlk.struct
+FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLs.struct
+FL1 MODBUS/MB_SendAlarm/MB_SendAlarm.prg.st^/tcp_connect_hmi_pdp.act.st
+FL1 SR_Motion.prg.st^/E3D_InOut.act.st
+FL1 TASK/worker_machine.prg.st^/worker_stacklight.meth.st
+FL1 UA_DATA/GVL_UAData_Fl1.gvl
+FL1 WORK/First_RUN.prg.st
+FL1 worker_TM3_FirmwareRead.prg.st
+FL2 UA_DATA/GVL_UAData_Fl2.gvl
