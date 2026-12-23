@@ -335,3 +335,12 @@ Bez zmian w konfiguracji HMI. Gdy w produkcji MC nie pracuje, FL2 pokazuje stan 
 ## FIL-30a: alarmy komunikacji w FL2 (23.12.2026)
 
 Bez zmian w konfiguracji HMI. Alarmy utraty komunikacji z drugim fillerem, PDP i MC (401011, bity 5, 6 i 7) zostają w FL2 aktywne do skasowania, tak jak w FL1. Wcześniej znikały same po powrocie komunikacji.
+
+## FIL-30b: FL2 jak FL1, tryb transparentny (23.12.2026)
+
+Bez zmian w konfiguracji HMI, ale zmienia się to, co widać:
+
+- FL2: alarmy osi Y i P mają teraz opis błędu napędu.
+- FL2: filler wyłączony (tryb 3) ma tryb PackML Manual zamiast Production i nie przyjmuje Startu.
+- FL2: statystyka wydajności zeruje się przy każdym starcie produkcji.
+- FL1: po włączeniu trybu transparentnego pojawia się pytanie o pierwszy cykl, tak jak w FL2.
