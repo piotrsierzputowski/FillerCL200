@@ -28,6 +28,7 @@ const VALUES=[
   ['twin_rTankQout','Zbiornik – odpływ [l/s] (model twin)'],
   ['twin_rNozFlow','Dysza – średni przepływ [ml/s] (model twin: ciśnienie i pozycja Bürkerta; 0 przy zamkniętym N)'],
   ['rVolumeMeasureBuffertank_L','Zbiornik – poziom w PLC [%]'],
+  ['machine.state.HH_TankLevSensor','Zbiornik – czujnik HH z PDP (TRUE = niezapełniony; symulowany: FALSE od twin_rLevelHH = 99,5 %)'],
   ['machine.tankPressure.state.xStart','Zbiornik – regulacja ciśnienia aktywna'],
   ['machine.tankPressure.state.rPressureValue','Zbiornik – ciśnienie w PLC [bar] (symulowane = zadane)'],
   ['fillerMachine.nozzleDosing[1].state.rDosingActValue','Dysza 1 – impulsy przepływomierza (model twin: 0,1 g/imp.)'],

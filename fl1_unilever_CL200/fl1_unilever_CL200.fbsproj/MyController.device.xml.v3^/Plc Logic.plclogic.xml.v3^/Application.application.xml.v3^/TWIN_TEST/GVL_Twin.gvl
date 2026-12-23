@@ -61,6 +61,7 @@ VAR_GLOBAL
 	twin_xKeyUnlock		: BOOL;		// key switches ES12..ES14 (Unlock cover)
 	// ---- simulated buffer tank level (worker_twinInputs, analog input VolumeMeasureBuffertank)
 	twin_rTankLevel		: REAL:= 20;	// level [%] (0..100), may be set from the twin
+	twin_rLevelHH		: REAL:= 99.5;	// HH level sensor (PDP): switches at this level [%] (assumed); lower it to test the sensor alarm alone
 	// water model: flow from the pressure at each outlet = tank pressure + water column above it (1 m = 0.0981 bar);
 	// geometry measured in the CL200 CAD model, diameters estimated from the flanges (Cd = discharge coefficient)
 	twin_rTankVolume	: REAL:= 650;	// [l] at 100 % level (cylinder about 1.0 m dia. x 0.84 m)

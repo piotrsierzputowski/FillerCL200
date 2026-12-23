@@ -190,6 +190,7 @@ twin_rTankLevel:= LIMIT(0.0, twin_rTankLevel, 100.0);
 // inputs read in InOut (TM3 modules)
 IF twin_xSimInputs THEN
 	machine.io.in.VolumeMeasureBuffertank:= REAL_TO_INT(twin_rTankLevel / 100.0 * 32767.0);	// LIQ_LEVEL_SENS: raw/32767*100 %
+	ETH_PDPToFl1_HH_TankLevSensor:= twin_rTankLevel < twin_rLevelHH;	// from PDP over NVL: TRUE = not overfilled
 	// tank pressure, for now fixed: setpoint while the pressure control (machine.tankPressure) is active
 	IF machine.tankPressure.state.xStart THEN
 		twin_rTankPressure:= LIMIT(0.0, machine.tankPressure.param.rSetPressure, 10.0);
