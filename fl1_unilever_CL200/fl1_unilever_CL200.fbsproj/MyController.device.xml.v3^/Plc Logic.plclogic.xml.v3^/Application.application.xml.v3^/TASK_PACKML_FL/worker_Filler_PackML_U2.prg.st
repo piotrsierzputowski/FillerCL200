@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM worker_Filler_PackML_U2
 (*
-	Purpose     : Runs the filler PackML state machine: config, mode selection, station control and full/simple state control with FL2 state merge.
+	Purpose     : Runs the filler PackML state machine: config, mode selection, station control and full/simple state control.
 	Called from : POU_Main
 *)
 VAR
@@ -28,44 +28,18 @@ VAR
 	distep_CheckFillerMode	: DINT:= 0;
 	oldFillerMode		: WORD;
 	actFillerMode		: WORD;
-	
-	
-	byteMode	: BYTE;
-	wState		: WORD;
-	wGlobalState: WORD;
-	
-	xTestProduction 	: BOOL;
-	xTestManual			: BOOL;
-	xTestMaintanance	: BOOL;
 
-	xTestChangeOver: BOOL;
-	xTestCleaning : BOOL;
-	xTestVenting : BOOL;
-	
-	iCntAbort1:  INT;
-	iCntAbort2:  INT;
-	iCntAbort3:  INT;
-	iCntAbort4:  INT;
-
-	
+	// abort sources, diagnostics
+	iCntAbort1	: INT;	// no safety power
+	iCntAbort2	: INT;	// initialisation lost
+	iCntAbort3	: INT;	// E-stop
+	iCntAbort4	: INT;	// alarm
+	iCntAbort5	: INT;	// filler mode change
 END_VAR
 __IMPLEMENTATION__
 xMB_PackMLmodeState := machine.packML_u2.visu.wUnitouchModeState;
 
-
-wState := 0;
-byteMode := DINT_TO_BYTE(ETH_FL2ToFL1_State.workMode.nMode);
-wGlobalState := SHL(byteMode, 8);
-wState := DINT_TO_WORD(ETH_FL2ToFL1_State.workState.nState);
-wGlobalState:= wGlobalState OR wState;
-
-IF (wMB_Filler2_Mode = 0) THEN
-	xMB_PackMLGLmodeState:=	wGlobalState;
-ELSE
-	xMB_PackMLGLmodeState:= machine.packML_u2.visu.wUnitouchModeState;
-END_IF
-
-
+worker_station.stPackMLState ();
 
 config();
 modeSelection();

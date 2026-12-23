@@ -22,7 +22,7 @@ IF machine.state.globalAlarm  THEN
 	iCntAbort4:= iCntAbort4 + 1;
 END_IF
 
-IF (NOT machine.state.emergencyDelayed) AND machine.state.active  THEN
+IF (NOT machine.state.emergencyDelayed) THEN
 	IF (NOT machine.packML_u2.state.workState.stopped) AND (NOT machine.packML_u2.state.workState.aborted) THEN
 		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Abort);	
 		iCntAbort1:= iCntAbort1 + 1;
@@ -48,15 +48,7 @@ IF F_TRIG_Init.Q  AND (NOT machine.state.initializationRunning) AND (NOT machine
 		machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Stop);
 	END_IF
 
-	IF (NOT rotatorMachine.rotator_packML_u2.state.workState.idle) AND (NOT  rotatorMachine.rotator_packML_u2.state.workState.stopped) AND
-		(NOT rotatorMachine.rotator_packML_u2.state.workState.stopping) AND (NOT rotatorMachine.rotator_packML_u2.state.workState.completing) AND
-			(NOT rotatorMachine.rotator_packML_u2.state.workState.complete) THEN
-
-		rotatorMachine.rotator_packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Abort);	
-		iCntAbort2:= iCntAbort2 + 1;
-	ELSE
-		rotatorMachine.rotator_packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Stop);
-	END_IF
+	worker_station.stInitLost ();
 END_IF
 
 
@@ -108,7 +100,7 @@ END_IF
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-actFillerMode:= machine.param.fl1_workMode;
+actFillerMode:= worker_station.wFillerMode;
 
 (* ############################################################################################################## *)
 CASE distep_CheckFillerMode OF
@@ -120,6 +112,7 @@ END_IF
 
 10:
 machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Abort);
+iCntAbort5:= iCntAbort5 + 1;
 distep_CheckFillerMode:= 20;
 
 20:

@@ -20,13 +20,21 @@ PROGRAM worker_station
 	Called from : POU_Main (stMachine, stPackML), POU_Medium (stMedium), POU_Slow (stSlow), worker_drives (stPump),
 				  MOTION_DIAG (stAxisDiag), MB_SendAlarm (stAlarmText, stAlarmSend),
 				  SR_Motion (stMotionData), MOTIONS_PWR (stSercosCheck, stAxisPower), MOTIONS_INIT (stAxisType, stAxisInit),
-				  MOTIONS_MAIN (stMotions), MB_StartStop (stHmiCmd), worker_Filler_packTagStCtrl (stCmdIn, stCmdAck)
+				  MOTIONS_MAIN (stMotions), MB_StartStop (stHmiCmd), worker_Filler_packTagStCtrl (stCmdIn, stCmdAck),
+				  MB_REFRESH (stHmiData), worker_Filler_PackML_U2 (stPackMLState, stInitLost)
 *)
 VAR_OUTPUT
 	xSercosLost		: BOOL;		// any station axis without Sercos communication
 	xAxesPowered	: BOOL;		// all station axes powered on
 	xAxesError		: BOOL;		// any station axis in ErrorStop
 	xAbortCmd		: BOOL;		// abort command from the other filler
+	wFillerMode		: WORD;		// own mode: 0 production, 1 cleaning, 2 venting, 3 off
+	diGoodCounter	: DINT;		// good bottles shown on HMI
+	wPerformance	: WORD;		// performance shown on HMI
+END_VAR
+VAR
+	byteMode		: BYTE;
+	wGlobalState	: WORD;
 END_VAR
 __IMPLEMENTATION__
 ;

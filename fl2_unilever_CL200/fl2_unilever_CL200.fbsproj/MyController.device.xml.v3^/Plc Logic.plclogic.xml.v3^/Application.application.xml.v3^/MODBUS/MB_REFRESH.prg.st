@@ -19,7 +19,6 @@ PROGRAM MB_REFRESH
 *)
 VAR
 	R_TRIG_1: R_TRIG;
-	R_TRIG_2: R_TRIG;
 
 	TON_FilterPressStartMFill: TON;
 	TON_FilterForPressKeyStartMFill: TON;
@@ -27,14 +26,7 @@ VAR
 	TON_DoorClose_Dis: TON;
 	g_b_CloseAllDoor: BOOL;
 
-	TON_WaitForPackage: TON;
-	TON_WaitForNoPackage: TON;
-	TON_CheckPushSens: TON;
-	TON_CheckQueFiller: TON;
-	TON_PulseCancel: TON;
-	TON_CheckOvrPaxFeeder: TON;
 	
-	xCheckProdBeforeFiller : BOOL;
 	TON_CheckProdBeforeFiller: TON;
 	
 END_VAR
@@ -102,10 +94,8 @@ ELSE
 	xMBHoldUp_TankLowLevel			:= FALSE;
 	xMBHoldUp_TankPressureOutRange	:= FALSE;
 END_IF
+		
 
-(* ############################################################ *)
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
 xMBRun_ConfirmUNSBlock			:= wMBRun_Confirm.0;
 
 IF xMBRun_ConfirmUNSBlock  THEN
@@ -119,7 +109,7 @@ IF (NOT uns_blockTag) THEN
 END_IF
 
 
-(* ###################################################################################################################### *)
+
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 xMBStr_StartProduction				:= wMBStr_Production.6;
@@ -300,11 +290,11 @@ END_IF
 wCNT_CONST_L:= DINT_TO_WORD (constCounter);
 wCNT_CONST_H:= DINT_TO_WORD (constCounter/65536);
 
-wCNT_GOOD_L:= DINT_TO_WORD (userCounter);
-wCNT_GOOD_H:= DINT_TO_WORD (userCounter/65536);
-	
-g_W_Performance_ALL:= wFillerPerformance;
+worker_station.stHmiData ();
+wCNT_GOOD_L:= DINT_TO_WORD (worker_station.diGoodCounter);
+wCNT_GOOD_H:= DINT_TO_WORD (worker_station.diGoodCounter/65536);
 
+g_W_Performance_ALL:= worker_station.wPerformance;
 (* ###################################### *)
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
