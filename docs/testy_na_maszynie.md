@@ -2,7 +2,7 @@
 
 Lista testów FL1 i FL2 po zmianach od 14.12.2026. Kod się kompiluje, ale **żadnej z tych zmian nie sprawdzono jeszcze na maszynie**.
 
-Stan listy: 23.12.2026, `main` `6647b2d`. Każda kolejna zmiana w PLC, która wymaga testu, trafia tutaj.
+Stan listy: 23.12.2026, `main` `d2508c5`. Każda kolejna zmiana w PLC, która wymaga testu, trafia tutaj.
 
 **Jak używać**
 - Rób testy w kolejności rozdziałów: najpierw bezpieczeństwo i wejścia, potem ruch bez produktu, woda i na końcu produkcja.
@@ -67,6 +67,8 @@ Stan listy: 23.12.2026, `main` `6647b2d`. Każda kolejna zmiana w PLC, która wy
 | 2.17 | FL1 | Osie rotatora R1–R4: załączenie po starcie PLC i po E-stopie, ruch, ustawianie zera | Bez zmian względem dawnego działania. Kod przeniesiono do `worker_station` | FIL-30b | |
 | 2.18 | FL1 | Wywołać błąd jednego napędu R1–R4, potem Reset | Alarm właściwej osi, po resecie napęd wraca do pracy | FIL-30b | |
 | 2.19 | FL2 | Załączenie osi N1 i P1 po starcie PLC | Inicjalizacja napędów kończy się bez czekania na osie rotatora | FIL-30b | |
+| 2.20 | FL1+FL2 | Odjazd dysz na zewnątrz z HMI. W FL1 także z alarmem w trakcie | FL1: po odjeździe dysz centrownik PSE wraca do pozycji domowej, alarm zatrzymuje ruch. FL2: sekwencja kończy się po odjeździe dysz | FIL-30b | |
+| 2.21 | FL1+FL2 | Rynienka i centrownik: produkuje FL1, potem FL2 | Wyjściami steruje filler, który produkuje, i on zgłasza alarmy czujników centrownika | FIL-30b | |
 
 ## 3. Cykl bez produktu
 
@@ -97,6 +99,7 @@ Najpierw wolno i bez butelek.
 | 3.21 | FL2 | Globalny Abort z HMI FL1, FL2 w produkcji. Potem Reset FL2 i ponownie Abort | FL2 przechodzi w Aborted za każdym razem, FL1 kasuje komendę po odpowiedzi | FIL-30b | |
 | 3.22 | FL1+FL2 | Przełączyć tryb fillera na HMI: produkcja, mycie, odpowietrzanie, wyłączony | Najpierw Abort, potem właściwy tryb PackML. Drugi filler nie reaguje | FIL-30b | |
 | 3.23 | FL1 | Wywołać utratę inicjalizacji FL1 w czasie pracy rotatora i na jego postoju | Pracujący rotator przechodzi w Aborted, stojący w Stopped | FIL-30b | |
+| 3.24 | FL1 | Clearing FL1 z kamerą rotatora na pozycji zadanej z ułamkiem milimetra (np. 123,4 mm), potem z kamerą odsuniętą | Na pozycji: rotator bez Abort. Odsunięta o ponad 0,25 mm: Abort rotatora | FIL-30b | |
 
 ## 4. Alarmy, ostrzeżenia i HMI
 
@@ -113,6 +116,7 @@ Najpierw wolno i bez butelek.
 | 4.9 | FL1 | Praca rotatora, pomp próżniowych i PSE kamery rotatora | Bez zmian: ruchy, alarmy i dane pomp na HMI. Kod przeniesiono do `worker_station` i `MB_SendAlarm_PDP` | FIL-30b, 48, 65 | |
 | 4.10 | FL1 | Licznik sztuk i wydajność na HMI: produkuje tylko FL1, tylko FL2, potem oba | Tylko FL2: dane FL2. W pozostałych przypadkach dane FL1 | FIL-30b | |
 | 4.11 | FL1 | Globalny stan PackML na HMI (%MW1237) przy FL2 w produkcji i w innym trybie | FL2 w produkcji: tryb i stan FL2, w innym trybie: FL1 | FIL-30b | |
+| 4.12 | FL1 | Pozycja kamery rotatora na HMI (%MW1247) | Zgodna z rzeczywistą, dokładność 0,1 mm | FIL-30b | |
 
 ## 5. Zbiornik, mycie i odpowietrzanie (na wodzie)
 
@@ -179,3 +183,4 @@ Warunek: wyjaśniony punkt 0.2.
 | 23.12.2026 | FIL-30b, partia 3 grupy C: nowe testy 2.17–2.19, uzupełniony 1.8, z 1.3 usunięta emulacja E3D |
 | 23.12.2026 | FIL-30b, partia 4 grupy C: nowe testy 3.18–3.21 |
 | 23.12.2026 | FIL-30b, partia 5 grupy C: nowe testy 3.22, 3.23, 4.10 i 4.11 |
+| 23.12.2026 | FIL-30b, partia 6 grupy C i pozycja kamery rotatora: nowe testy 2.20, 2.21, 3.24 i 4.12 |
