@@ -13,6 +13,10 @@ __METADATA__
 }
 __DECLARATION__
 PROGRAM MOTION_DIAG
+(*
+	Purpose     : Evaluates drive error codes and status for nozzle (Y) and centring (P) drives, error text for MB_SendAlarm.
+	Called from : POU_Slow
+*)
 VAR
 END_VAR
 __IMPLEMENTATION__
