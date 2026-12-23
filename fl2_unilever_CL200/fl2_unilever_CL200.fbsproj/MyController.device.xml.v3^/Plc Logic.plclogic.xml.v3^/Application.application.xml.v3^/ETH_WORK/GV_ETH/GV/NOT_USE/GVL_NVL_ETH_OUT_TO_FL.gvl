@@ -19,4 +19,5 @@ VAR_GLOBAL
 	
 	ETH_OutfeedToFiller_labellerConvRun : BOOL;
 	ETH_OutfeedToFiller_labellerConvSpeed : REAL;
+
 END_VAR

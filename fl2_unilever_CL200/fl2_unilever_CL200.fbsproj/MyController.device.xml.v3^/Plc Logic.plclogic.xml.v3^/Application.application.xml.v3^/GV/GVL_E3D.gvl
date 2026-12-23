@@ -53,7 +53,7 @@ xIn_R_ManifoldValveClose			: BOOL;
 xOut_S_ManifoldValve				: BOOL;	
 xIn_S_ManifoldValveOpen				: BOOL;	
 xIn_S_ManifoldValveClose			: BOOL;	
-                            		
+
 xOut_J_CollectorDrainValve			: BOOL;
 xOut_J_CollectorDrainValveOpen		: BOOL;
 xOut_J_CollectorDrainValveClose	: BOOL;
@@ -77,8 +77,8 @@ xOut_AirpressureFeedingBuffertank	: BOOL;	//FL1-Y1720
 
                            	
  
-xOut_Nozzle							: ARRAY[1..32] OF BOOL;
-xIn_NozzlePresent					: ARRAY[1..32] OF BOOL;
+xOut_Nozzle								: ARRAY[1..32] OF BOOL;
+xIn_NozzlePresent						: ARRAY[1..32] OF BOOL;
         
                         	
 xIn_VericalDrive_PositionZeroSenosr		: BOOL;	
@@ -91,30 +91,30 @@ xIn_HorizontalDrive_PositionZeroSenosr	: BOOL;
 xIn_HorizontalDrive_VerticalBrake1		: BOOL;	
 xIn_HorizontalDrive_VerticalBrake2		: BOOL;	
                                 	
-xOut_CentringDevice			: BOOL;	 
+xOut_CentringDevice						: BOOL;	 
 		
-xIn_CentringDeviceOpen1		: BOOL;
-xIn_CentringDeviceOpen2		: BOOL;
-xIn_CentringDeviceOpen3		: BOOL;
+xIn_CentringDeviceOpen1					: BOOL;
+xIn_CentringDeviceOpen2					: BOOL;
+xIn_CentringDeviceOpen3					: BOOL;
                           		
-xIn_CentringDeviceClose1		: BOOL;
-xIn_CentringDeviceClose2		: BOOL;
-xIn_CentringDeviceClose3		: BOOL;
+xIn_CentringDeviceClose1				: BOOL;
+xIn_CentringDeviceClose2				: BOOL;
+xIn_CentringDeviceClose3				: BOOL;
                                                            
-xOut_Tray					: BOOL;	 	
+xOut_Tray								: BOOL;	 	
                     		
-xIn_TrayOpen1				: BOOL;
-xIn_TrayOpen2				: BOOL;
-xIn_TrayOpen3				: BOOL;
-xIn_TrayOpen4				: BOOL;
-xIn_TrayOpen5				: BOOL;
-xIn_TrayOpen6				: BOOL;
+xIn_TrayOpen1							: BOOL;
+xIn_TrayOpen2							: BOOL;
+xIn_TrayOpen3							: BOOL;
+xIn_TrayOpen4							: BOOL;
+xIn_TrayOpen5							: BOOL;
+xIn_TrayOpen6							: BOOL;
     	            		
-xIn_NozzleBarrier1			: BOOL;	 
-xIn_NozzleBarrier2			: BOOL;	 
-                    		                
-xIn_NozzleBarrier3			: BOOL;	 
-xIn_NozzleBarrier4			: BOOL;	            
+xIn_NozzleBarrier1						: BOOL;	 
+xIn_NozzleBarrier2						: BOOL;	 
+                 		                
+xIn_NozzleBarrier3						: BOOL;	 
+xIn_NozzleBarrier4						: BOOL;	            
                     			
 xOut_FL1_LampGreen						: BOOL;
 xOut_FL1_LampWhite						: BOOL;
@@ -126,8 +126,8 @@ xOut_FL2_LampWhite						: BOOL;
 xOut_FL2_LampRed						: BOOL;
 xOut_FL2_LampBlue						: BOOL;
 
-xIn_MainAirPressureSensor	: BOOL;
-xIn_Tank1AirPressureSensor	: BOOL;
-xIn_Tank2AirPressureSensor	: BOOL;
+xIn_MainAirPressureSensor				: BOOL;
+xIn_Tank1AirPressureSensor				: BOOL;
+xIn_Tank2AirPressureSensor				: BOOL;
 
 END_VAR

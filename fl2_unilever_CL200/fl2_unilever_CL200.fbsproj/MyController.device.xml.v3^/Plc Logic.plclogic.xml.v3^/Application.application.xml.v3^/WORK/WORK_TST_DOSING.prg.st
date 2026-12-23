@@ -129,7 +129,7 @@ distep_WorkDosingTestMode:= 2010;
 (* ###################################### *)
 2010:
 xMB_FillerTestCycleRunning:= FALSE;
-IF (NOT xMBErr_FAULT)  THEN
+IF (NOT xMBErr_FAULT) THEN
 	fillerMachine.dosingModule.drive.init ();
 	fillerMachine.dosingModule.drive.stopModule ();
 	distep_WorkDosingTestMode:= 0;

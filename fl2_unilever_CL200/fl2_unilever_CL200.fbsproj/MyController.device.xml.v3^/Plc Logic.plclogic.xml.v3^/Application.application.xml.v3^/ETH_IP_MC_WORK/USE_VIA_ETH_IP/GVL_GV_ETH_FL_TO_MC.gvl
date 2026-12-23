@@ -22,5 +22,4 @@ VAR_GLOBAL
 	ETH_FLToPackML_State 			: ETH_PACKML_STATE; 
 	ETH_FLToMC_FillingMode			: WORD;
 	
-	
 END_VAR

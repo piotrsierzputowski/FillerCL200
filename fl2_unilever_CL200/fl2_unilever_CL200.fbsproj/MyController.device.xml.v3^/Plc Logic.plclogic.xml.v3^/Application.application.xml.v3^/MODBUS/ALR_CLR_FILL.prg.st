@@ -41,26 +41,28 @@ IF (wErr0_CLR <>0) THEN
 END_IF
 
 
-(* ######################################################################################################### *)
+
 (* ######################################################################################################### *)
 IF (wErr1_CLR <>0) THEN
 	IF (wErr1_CLR.0) THEN		xMBErr_Fal_Trn:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1111_1110);	END_IF
 	IF (wErr1_CLR.1) THEN		xMBErr_DripTray:= FALSE;		wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1111_1101);	END_IF
 	IF (wErr1_CLR.2) THEN		xMBErr_TankOverfill:= FALSE;		wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1111_1011);	END_IF
 	IF (wErr1_CLR.3) THEN		xMBErr_ModDoz_NOT_Rdy:= FALSE;	wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1111_0111);	END_IF
-	IF (wErr1_CLR.4) THEN		xMBErr_ModDoz_Err:= FALSE;		wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1110_1111);	END_IF
-	IF (wErr1_CLR.5) THEN		xMBErr_PozCentr:= FALSE;		wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1101_1111);	END_IF
-	IF (wErr1_CLR.6) THEN		xMBErr_Centr:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1011_1111);	END_IF
-	IF (wErr1_CLR.7) THEN		xMBErr_CollCentrNozzle:= FALSE;		wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_0111_1111);	END_IF
-	IF (wErr1_CLR.8) THEN		xMBErr_CollCentrNozzle_Pos:= FALSE;	wErr1_CLR:= wErr1_CLR AND ( 2#1111_1110_1111_1111);	END_IF
-	IF (wErr1_CLR.9) THEN		xMBErr_NoLiquid:= FALSE;		wErr1_CLR:= wErr1_CLR AND ( 2#1111_1101_1111_1111);	END_IF
-	IF (wErr1_CLR.10) THEN		xMBErr_DosingCycle:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1111_1011_1111_1111);	END_IF
-	IF (wErr1_CLR.11) THEN		xMBErr_LiquidSpill:= FALSE;	wErr1_CLR:= wErr1_CLR AND ( 2#1111_0111_1111_1111);	END_IF
-	IF (wErr1_CLR.12) THEN		xMBErr_CentrLightCurtain:= FALSE;	wErr1_CLR:= wErr1_CLR AND ( 2#1110_1111_1111_1111);	END_IF
+	IF (wErr1_CLR.4) THEN		xMBErr_ModDoz_Err:= FALSE;				wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1110_1111);	END_IF
+	IF (wErr1_CLR.5) THEN		xMBErr_PozCentr:= FALSE;				wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1101_1111);	END_IF
+	IF (wErr1_CLR.6) THEN		xMBErr_Centr:= FALSE;					wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_1011_1111);	END_IF
+	IF (wErr1_CLR.7) THEN		xMBErr_CollCentrNozzle:= FALSE;				wErr1_CLR:= wErr1_CLR AND ( 2#1111_1111_0111_1111);	END_IF
+	IF (wErr1_CLR.8) THEN		xMBErr_CollCentrNozzle_Pos:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1111_1110_1111_1111);	END_IF
+	IF (wErr1_CLR.9) THEN		xMBErr_NoLiquid:= FALSE;				wErr1_CLR:= wErr1_CLR AND ( 2#1111_1101_1111_1111);	END_IF
+	IF (wErr1_CLR.10) THEN		xMBErr_DosingCycle:= FALSE;					wErr1_CLR:= wErr1_CLR AND ( 2#1111_1011_1111_1111);	END_IF
+	IF (wErr1_CLR.11) THEN		xMBErr_LiquidSpill:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1111_0111_1111_1111);	END_IF
+	IF (wErr1_CLR.12) THEN		xMBErr_CentrLightCurtain:= FALSE;			wErr1_CLR:= wErr1_CLR AND ( 2#1110_1111_1111_1111);	END_IF
 	IF (wErr1_CLR.13) THEN		xMBErr_MainAirValveFault:= FALSE;		wErr1_CLR:= wErr1_CLR AND ( 2#1101_1111_1111_1111);	END_IF
 	IF (wErr1_CLR.14) THEN		xMBErr_TankFL1AirValveFault:= FALSE;	wErr1_CLR:= wErr1_CLR AND ( 2#1011_1111_1111_1111);	END_IF
 	IF (wErr1_CLR.15) THEN		xMBErr_TankFL2AirValveFault:= FALSE;	wErr1_CLR:= wErr1_CLR AND ( 2#0111_1111_1111_1111);	END_IF
 END_IF
+
+
 
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
@@ -69,7 +71,7 @@ IF (wErr2_CLR <>0) THEN
 	IF (wErr2_CLR.1) THEN	xMBErr_RotatorVacuumPumpFault:=FALSE;			wErr2_CLR:= wErr2_CLR AND ( 2#1111_1111_1111_1101);	END_IF
 	IF (wErr2_CLR.2) THEN	xMBErr_BreakValveAirPressureFL1:= FALSE;		wErr2_CLR:= wErr2_CLR AND ( 2#1111_1111_1111_1011);	END_IF
 	IF (wErr2_CLR.3) THEN	xMBErr_BreakValveAirPressureFL2:= FALSE;		wErr2_CLR:= wErr2_CLR AND ( 2#1111_1111_1111_0111);	END_IF
-	IF (wErr2_CLR.4) THEN	xMBErr_FestoCPXCommError:=FALSE;				wErr2_CLR:= wErr2_CLR AND ( 2#1111_1111_1110_1111);	END_IF
+	IF (wErr2_CLR.4) THEN	xMBErr_FestoCPXCommError := FALSE;				wErr2_CLR:= wErr2_CLR AND ( 2#1111_1111_1110_1111);	END_IF
 	IF (wErr2_CLR.5) THEN	xMBErr_RotatorAxisError:= FALSE;				wErr2_CLR:= wErr2_CLR AND ( 2#1111_1111_1101_1111);	END_IF
 	IF (wErr2_CLR.6) THEN	xMBErr_RotatorTimeoutError:= FALSE;				wErr2_CLR:= wErr2_CLR AND ( 2#1111_1111_1011_1111);	END_IF
 	IF (wErr2_CLR.7) THEN	xMBErr_RotatorTorqueError:= FALSE;				wErr2_CLR:= wErr2_CLR AND ( 2#1111_1111_0111_1111);	END_IF
@@ -99,7 +101,7 @@ IF (wErr3_CLR <>0) THEN
 	IF (wErr3_CLR.10) THEN		xMBErr_CapperPush:= FALSE;				wErr3_CLR:= wErr3_CLR AND ( 2#1111_1011_1111_1111);	END_IF
 	IF (wErr3_CLR.11) THEN		xMBErr_ToMatchPaxes:= FALSE;			wErr3_CLR:= wErr3_CLR AND ( 2#1111_0111_1111_1111);	END_IF
 	IF (wErr3_CLR.12) THEN		xMBErr_BadPosPaxFeeder:= FALSE;			wErr3_CLR:= wErr3_CLR AND ( 2#1110_1111_1111_1111);	END_IF
-	IF (wErr3_CLR.13) THEN		xMBErr_Vacum:= FALSE;				wErr3_CLR:= wErr3_CLR AND ( 2#1101_1111_1111_1111);	END_IF
+	IF (wErr3_CLR.13) THEN		xMBErr_Vacum:= FALSE;					wErr3_CLR:= wErr3_CLR AND ( 2#1101_1111_1111_1111);	END_IF
 	IF (wErr3_CLR.14) THEN		xMBErr_TimeoutPaxFeeder:= FALSE;		wErr3_CLR:= wErr3_CLR AND ( 2#1011_1111_1111_1111);	END_IF
 	IF (wErr3_CLR.15) THEN		xMBErr_PaxBreak:= FALSE;				wErr3_CLR:= wErr3_CLR AND ( 2#0111_1111_1111_1111);	END_IF
 END_IF
@@ -185,25 +187,24 @@ IF (wErr7_CLR <>0) THEN
 	IF (wErr7_CLR.15) THEN		xMBErr_Nozzle32_Extended:= FALSE;		wErr7_CLR:= wErr7_CLR AND ( 2#0111_1111_1111_1111);	END_IF
 END_IF
 
-
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
 IF (wErr8_CLR <>0) THEN
-	IF (wErr8_CLR.0) THEN		xMBErr_HNozzleDriveAxis:= FALSE;		wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_1111_1110);	END_IF
-	IF (wErr8_CLR.1) THEN		xMBErr_HNozzleDriveTimeOut:= FALSE;		wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_1111_1101);	END_IF
-	IF (wErr8_CLR.2) THEN		xMBErr_HNozzleDriveTorque:= FALSE;		wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_1111_1011);	END_IF
-	IF (wErr8_CLR.3) THEN		xMBErr_HNozzleDriveSafetySensor:= FALSE;wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_1111_0111);	END_IF
-	IF (wErr8_CLR.4) THEN		xMBErr_HNozzleDriveCollision:= FALSE;	wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_1110_1111);	END_IF
-	IF (wErr8_CLR.5) THEN		xMBErr_CommErrorFL1 		:= FALSE;	wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_1101_1111);	END_IF
-	IF (wErr8_CLR.6) THEN		xMBErr_CommErrorPDP			:= FALSE;	wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_1011_1111);	END_IF
-	IF (wErr8_CLR.7) THEN		xMBErr_CommErrorMC			:= FALSE;	wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_0111_1111);	END_IF
-	IF (wErr8_CLR.8) THEN		xMBErr_DosingTimeVenting:= FALSE;		wErr8_CLR:= wErr8_CLR AND ( 2#1111_1110_1111_1111);	END_IF
-	IF (wErr8_CLR.9) THEN		xMBErr_NoFlowDuringVenting:= FALSE;		wErr8_CLR:= wErr8_CLR AND ( 2#1111_1101_1111_1111);	END_IF
-	IF (wErr8_CLR.10) THEN		xMBErr_HNozzleDriveCollision:= FALSE;	wErr8_CLR:= wErr8_CLR AND ( 2#1111_1011_1111_1111);	END_IF
-	IF (wErr8_CLR.11) THEN		xMBErr_HNozzleDriveCollision:= FALSE;	wErr8_CLR:= wErr8_CLR AND ( 2#1111_0111_1111_1111);	END_IF
-	IF (wErr8_CLR.12) THEN		xMBErr_OtherFillerInWrongPos:= FALSE;	wErr8_CLR:= wErr8_CLR AND ( 2#1110_1111_1111_1111);	END_IF
-	IF (wErr8_CLR.13) THEN		xMBErr_BurkerInitFault:= FALSE;			wErr8_CLR:= wErr8_CLR AND ( 2#1101_1111_1111_1111);	END_IF
-	IF (wErr8_CLR.14) THEN		xMBErr_WorkModeSetFault:= FALSE;		wErr8_CLR:= wErr8_CLR AND ( 2#1011_1111_1111_1111);	END_IF
+	IF (wErr8_CLR.0) THEN		xMBErr_HNozzleDriveAxis:= FALSE;			wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_1111_1110);	END_IF
+	IF (wErr8_CLR.1) THEN		xMBErr_HNozzleDriveTimeOut:= FALSE;			wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_1111_1101);	END_IF
+	IF (wErr8_CLR.2) THEN		xMBErr_HNozzleDriveTorque:= FALSE;			wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_1111_1011);	END_IF
+	IF (wErr8_CLR.3) THEN		xMBErr_HNozzleDriveSafetySensor:= FALSE;	wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_1111_0111);	END_IF
+	IF (wErr8_CLR.4) THEN		xMBErr_HNozzleDriveCollision:= FALSE;		wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_1110_1111);	END_IF
+	IF (wErr8_CLR.5) THEN		xMBErr_CommErrorFL1:= FALSE;				wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_1101_1111);	END_IF
+	IF (wErr8_CLR.6) THEN		xMBErr_CommErrorPDP:= FALSE;				wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_1011_1111);	END_IF
+	IF (wErr8_CLR.7) THEN		xMBErr_CommErrorMC:= FALSE;					wErr8_CLR:= wErr8_CLR AND ( 2#1111_1111_0111_1111);	END_IF
+	IF (wErr8_CLR.8) THEN		xMBErr_DosingTimeVenting:=FALSE;			wErr8_CLR:= wErr8_CLR AND ( 2#1111_1110_1111_1111);	END_IF
+	IF (wErr8_CLR.9) THEN		xMBErr_NoFlowDuringVenting:= FALSE;			wErr8_CLR:= wErr8_CLR AND ( 2#1111_1101_1111_1111);	END_IF
+	IF (wErr8_CLR.10) THEN		xMBErr_HNozzleDriveCollision:= FALSE;		wErr8_CLR:= wErr8_CLR AND ( 2#1111_1011_1111_1111);	END_IF
+	IF (wErr8_CLR.11) THEN		xMBErr_HNozzleDriveCollision:= FALSE;		wErr8_CLR:= wErr8_CLR AND ( 2#1111_0111_1111_1111);	END_IF
+	IF (wErr8_CLR.12) THEN		xMBErr_OtherFillerInWrongPos:= FALSE;		wErr8_CLR:= wErr8_CLR AND ( 2#1110_1111_1111_1111);	END_IF
+	IF (wErr8_CLR.13) THEN		xMBErr_BurkerInitFault:= FALSE;				wErr8_CLR:= wErr8_CLR AND ( 2#1101_1111_1111_1111);	END_IF
+	IF (wErr8_CLR.14) THEN		xMBErr_WorkModeSetFault:= FALSE;			wErr8_CLR:= wErr8_CLR AND ( 2#1011_1111_1111_1111);	END_IF
 	IF (wErr8_CLR.15) THEN		xMBErr_PSERotatorCamera:= FALSE;			wErr8_CLR:= wErr8_CLR AND ( 2#0111_1111_1111_1111);	END_IF
 END_IF
 
@@ -244,11 +245,11 @@ IF (wWarn0_CLR <>0) THEN
 	wWarn0_CLR:= 0;
 END_IF
 
+(* ######################################################################################################### *)
+(* ######################################################################################################### *)
+(* ######################################################################################################### *)
+(* ######################################################################################################### *)
 
 
-(* ######################################################################################################### *)
-(* ######################################################################################################### *)
-(* ######################################################################################################### *)
-(* ######################################################################################################### *)
 
 

@@ -83,6 +83,7 @@ fillerMachine.analogLevelSensor(
 	linearization_a:= 0.0187,
 	linearization_b:= - 13.664);
 
+
 // y = 0,0048x + 0,972
 //y = 0,0071x + 55,525			// HG
 // y = 0,0042x + 17,795			// Dursol
@@ -90,7 +91,6 @@ fillerMachine.analogLevelSensor(
 //y = 0,0039x - 3,0816			// Provendi
 //y = 0,0163x + 20  
 //y = 0,0187x - 13,664			// Henkel  3792
-
 
 
 rVolumeMeasureBuffertank_L:= fillerMachine.analogLevelSensor.levelValue;

@@ -11,7 +11,6 @@ __METADATA__
   }
 }
 __IMPLEMENTATION__
-
 // Update the state of the Sercos in variables used in POUs of device modules
 GVL.diSercosStat := SercosMaster.SercosPhaseChanger.ActualState;
 

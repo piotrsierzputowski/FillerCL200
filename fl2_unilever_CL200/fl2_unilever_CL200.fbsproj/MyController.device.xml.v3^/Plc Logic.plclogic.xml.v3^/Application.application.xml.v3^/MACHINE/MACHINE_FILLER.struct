@@ -28,7 +28,7 @@ STRUCT
 	Density						: REAL;
 	
 	arrCycleTime				: ARRAY [1..MAX_NR_NOZZLES] OF REAL;
-	
+	// #############################################################
 	// #############################################################
 	dosingModule				: PLC_DOSING;
 	fillerModule				: FILLER;	

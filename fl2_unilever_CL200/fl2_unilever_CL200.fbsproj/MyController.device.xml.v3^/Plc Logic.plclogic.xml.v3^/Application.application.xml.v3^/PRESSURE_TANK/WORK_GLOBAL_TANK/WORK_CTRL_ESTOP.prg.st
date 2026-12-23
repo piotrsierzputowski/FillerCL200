@@ -25,14 +25,14 @@ __IMPLEMENTATION__
 CASE distep_Tank_WorkCtrlPWR OF
 (* ################################################# *)
 0:
-IF machine.safetyStatus.fillerRDY THEN
+IF  machine.safetyStatus.fillerRDY THEN
 	xAdjValvePressureControlBuffertank_ControlEN:= TRUE;
 	distep_Tank_WorkCtrlPWR:= 10;
 END_IF
 
 (* ################################################# *)
 10:
-IF (NOT machine.safetyStatus.fillerRDY)  THEN
+IF (NOT  machine.safetyStatus.fillerRDY) THEN
 	distep_Tank_WorkCtrlPWR:= 20;
 END_IF
 
@@ -47,7 +47,7 @@ distep_Tank_WorkCtrlPWR:= 30;
 
 (* ################################################# *)
 30:
-IF (NOT xTank_MBErr_FAULT) AND machine.safetyStatus.fillerRDY THEN
+IF (NOT xTank_MBErr_FAULT) AND  machine.safetyStatus.fillerRDY THEN
 	distep_Tank_WorkCtrlPWR:= 0;
 END_IF
 

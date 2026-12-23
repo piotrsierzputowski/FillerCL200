@@ -53,8 +53,8 @@ Refr_1003(
 	B15:= xMBErr_Ext_Err, 
 	W=> wMBErr0);
 
+
 (* ##################################################### *)
-(* 41004 *)
 (* 41004 *)
 Refr_1004(
 	B00:= xMBErr_Fal_Trn, 
@@ -75,8 +75,8 @@ Refr_1004(
 	B15:= xMBErr_TankFL2AirValveFault, 
 	W=> wMBErr1);
 	
-(* ##################################################### *)
-(* 41005 *)
+
+	
 
 (* ##################################################### *)
 (* 41005 *)
@@ -119,7 +119,7 @@ Refr_1006(
 	B14:= xMBErr_TimeoutPaxFeeder, 
 	B15:= xMBErr_PaxBreak, 
 	W=> wMBErr3);
-	
+
 (* ##################################################### *)
 (* 41007 *)
 Refr_1007(
@@ -160,10 +160,10 @@ Refr_1008(
 	B13:= xMBErr_Nozzle30_Burkert, 
 	B14:= xMBErr_Nozzle31_Burkert, 
 	B15:= xMBErr_Nozzle32_Burkert, 
-	W=> wMBErr5);
-	
+	W=> wMBErr5);	
 	
 (* ##################################################### *)
+(* 41009 *)
 Refr_1009(
 	B00:= xMBErr_Nozzle01_Extended, 
 	B01:= xMBErr_Nozzle02_Extended, 
@@ -203,7 +203,7 @@ Refr_1010(
 	B14:= xMBErr_Nozzle31_Extended, 
 	B15:= xMBErr_Nozzle32_Extended, 
 	W=> wMBErr7);
-	
+
 (* ##################################################### *)
 (* 41011 *)
 Refr_1011(
@@ -224,7 +224,7 @@ Refr_1011(
 	B14:= xMBErr_WorkModeSetFault, 
 	B15:= xMBErr_PSERotatorCamera, 
 	W=> wMBErr8);
-		
+	
 (* ##################################################### *)
 (* 41012 *)
 Refr_1012(
@@ -258,7 +258,6 @@ wMBWarn0.6:= xMBErr_LeakSmall;				// FIL-68: small leak of a closed nozzle (numb
 wMBWarn0.7:= xMBErr_LowDensity;				// FIL-69: possible air in the product (number in wMB_LowDensityNozzleNR)
 wMBWarn0.8:= xMBErr_FlowIOL_Comm;			// FIL-69: no IO-Link data from a flowmeter
 
-		
 (* ######################################################################################### *)
 (* ######################################################################################### *)
 

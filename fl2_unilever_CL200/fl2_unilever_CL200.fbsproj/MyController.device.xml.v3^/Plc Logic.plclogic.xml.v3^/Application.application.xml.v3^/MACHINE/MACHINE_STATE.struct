@@ -102,7 +102,6 @@ STRUCT
 	
 	
 	
-	
 	readyForPickPlace				: BOOL;
 	pickPlaceRuning					: BOOL;
 	pickPlaceDone					: BOOL;
@@ -112,9 +111,9 @@ STRUCT
 	startFilling					: BOOL;
 	endFilling						: BOOL;
 	nozzleOnDownPos					: BOOL;
-
-	pushAxisHomed					: BOOL;
 	
+	pushAxisHomed					: BOOL;
+
 	pickPlaceMCSimulation			: BOOL;
 	pickPlaceMCInterface			: BOOL;
 	
@@ -124,9 +123,9 @@ STRUCT
 	nozzleH_FillingPos				: BOOL;
 	nozzleH_CleaningPos				: BOOL;
 	nozzleH_moving					: BOOL;
-
-	centerPseSafetyPos				: BOOL;
 	
+	centerPseSafetyPos				: BOOL;
+
 	nozzleMoveToOutside				: BOOL;
 	
 	hmiSafetyStatus					: SAFETY_STRUCT_STATUS;
@@ -153,7 +152,7 @@ STRUCT
 	pigStart						: BOOL;
 	completingRequest				: BOOL;
 	fillerCycleCounter				: INT;
-	
+
 	vacumPump12Rdy					: BOOL;
 	vacumPump34Rdy					: BOOL;
 	
@@ -161,14 +160,14 @@ STRUCT
 	overflowStopPumps34				: BOOL;
 
 	traplockStatus					: BOOL;
-	
+
 	pigLevel						: REAL;
 	
 	nozzleOnCleaningPos				: BOOL;
 	
 	blockedTime						: REAL;
 	starvedTime						: REAL;
-	
+
 	axisYhomed						: BOOL;	
 	axisPhomed						: BOOL;	
 	

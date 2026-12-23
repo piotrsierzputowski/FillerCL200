@@ -18,7 +18,7 @@ PROGRAM worker_CPX_diagnosis
 	Called from : POU_Slow
 *)
 VAR
-	IP_Address		: TCP_ADDR;
+	IP_Address 		: TCP_ADDR;
 	IP_Add			: ARRAY [0..3] OF BYTE;
 	xTestCPX		: BOOL := TRUE;
 END_VAR
@@ -32,7 +32,7 @@ IP_Address.D:=IP_Add[3];
 IP_Address.port:=502;
 
 machine.CPX_1.drive(
-	i_xEnable := machine.safetyStatus.fillerRDY,//machine.safetyStatus.capperRDY OR xTestCPX,
+	i_xEnable := machine.safetyStatus.fillerRDY,
 	i_IPAddress := IP_Address,
 	i_pDiagData := ADR(CPX_DiagnosticData),
 	q_stState => ,

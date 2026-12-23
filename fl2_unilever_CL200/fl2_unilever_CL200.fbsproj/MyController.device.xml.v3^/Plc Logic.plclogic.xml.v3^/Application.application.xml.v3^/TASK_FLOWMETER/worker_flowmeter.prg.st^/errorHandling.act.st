@@ -11,8 +11,7 @@ __METADATA__
   }
 }
 __IMPLEMENTATION__
-(* ###################################################################################################################### *)
-(* ###################################################################################################################### *)
+
 FOR idxErr:=1 TO machine.config.iNozzleNumbers DO
 	// FIL-68: big leak (or small leak with "Leak detection error" on) -> alarm, valves closed; small leak -> warning only
 	IF fillerMachine.nozzleDosing[idxErr].state.err_LeakDetection OR
@@ -47,7 +46,7 @@ END_IF
 wMB_LeakNozzleNR:= INT_TO_WORD(leakNozzleNR);
 
 
-(* ###################################################################################################################### *)
+
 machine.leakDetectionModule.param.detectionTime:= 10.0;
 machine.leakDetectionModule.param.minPressureDiff:= 0.5;
 
@@ -68,7 +67,7 @@ IF machine.leakDetectionModule.state.error_leak THEN
 END_IF
 
 (* ###################################################################################################################### *)
-
+(* ###################################################################################################################### *)
 
 IF  fillerMachine.nozzleDosing[1].state.err_FlowmeterCount 	THEN	wMBDos_Err1_N01_06.4 := TRUE;	END_IF
 IF wMBDos_Err1Reset_N01_06.4 OR machine.io.in.KeyReset 							THEN	wMBDos_Err1Reset_N01_06.4 := FALSE;	wMBDos_Err1_N01_06.4 := FALSE;		END_IF

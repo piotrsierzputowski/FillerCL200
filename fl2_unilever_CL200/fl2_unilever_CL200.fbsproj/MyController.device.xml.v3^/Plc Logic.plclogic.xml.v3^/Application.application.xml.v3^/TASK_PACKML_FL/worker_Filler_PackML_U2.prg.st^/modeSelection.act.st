@@ -12,6 +12,7 @@ __METADATA__
 }
 __IMPLEMENTATION__
 (*Force Production mode when Undefined mode*)
+
 IF machine.packML_u2.state.workMode.undefined THEN
 	machine.packML_u2.drive.changeWorkMode(select := PackML.ET_Modes.Producing);
 END_IF

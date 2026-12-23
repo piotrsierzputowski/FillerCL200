@@ -18,7 +18,6 @@ VAR_GLOBAL
 	fillerMachine		: MACHINE_FILLER;
 	package				: PACKAGE_DATA;
 	
-(* ########################################################################################################## *)
 	xPushAxisHomed		: BOOL:= FALSE;
 	iAdjValvePressureControl			: INT;
 	iTankLevelAnalogComm			: INT;
@@ -36,16 +35,18 @@ VAR_GLOBAL
 	v_xHscSimpleOneShot2_CV : DWORD := 0; 
 	
 	diTotalDose			: UDINT;
-
-
+	
+	
 	rGlobalFillerPerformance: REAL;
 (* ########################################################################################################## *)
+
 	xCmdFirstRunSercos			: BOOL:= TRUE;
+	
 	iiModule_3_AnalogInput00	: INT;
 	
 (* ########################################################################################################## *)
 	xFirstStartPwr				: BOOL:= TRUE;
-	
+
 (* ########################################################################################################## *)
 	fl_ProductOk 				: ARRAY [ 1 .. 32 ] OF BOOL;
 	
