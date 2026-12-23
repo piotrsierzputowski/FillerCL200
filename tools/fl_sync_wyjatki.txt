@@ -26,10 +26,6 @@ ROZNE MACHINE/MACHINE_GENERAL.struct
 ROZNE MANUAL/MAN_AX_NOZZLES.prg.st
 ROZNE MODBUS/MB_REFRESH.prg.st
 ROZNE MODBUS/MB_StartStop.prg.st
-ROZNE MOTIONS/MOTIONS_INIT.prg.st
-ROZNE MOTIONS/MOTIONS_MAIN.prg.st
-ROZNE MOTIONS/MOTIONS_PWR.prg.st
-ROZNE SR_Motion.prg.st
 ROZNE SR_Motion.prg.st^/InOut.act.st
 ROZNE TASK/worker_actuators.prg.st
 ROZNE TASK/worker_mc_filler.prg.st

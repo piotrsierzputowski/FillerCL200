@@ -26,12 +26,6 @@ VAR
 	TON_TestForAWR_OFF	: TON;
 	TON_WaitForStopAWRPause	: TON;
 	TON_WaitForDrvRestart	: TON;
-	
-	distep_DRV_RotInit 			: DINT:= 0;
-	TON_WaitForRotComm			: TON;
-	TON_TestForAWR_RotOFF		: TON;
-	TON_WaitForDrvRotRestart	: TON;
-	
 END_VAR
 
 __IMPLEMENTATION__
@@ -49,26 +43,18 @@ IF (NOT TON_WaitForComm.Q) AND machine.state.emergencyDelayed THEN
 END_IF
 
 (* ###################################################################### *)
-10: // Set rotator/P1 axis types, init power-on of all drives, go to 20
-Rotator1_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
-Rotator2_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
-Rotator3_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
-Rotator4_Axis.Axis.SetAxisTypeModulo(i_lrPeriod := 3600.0); // unit: deg
+10: // Set station/P1 axis types, init power-on of all drives, go to 20
+worker_station.stAxisType ();
 P1_Axis.Axis.SetAxisTypeLinearWithLimits(i_lrNegativeDirectionLimit:= -10.0, i_lrPositiveDirectionLimit:= 9000.0);
 machine.axis_N1_PwrON.drive.init();
 machine.axis_P1_PwrON.drive.init();
-rotatorMachine.axis_R1_PwrON.drive.init();
-rotatorMachine.axis_R2_PwrON.drive.init();
-rotatorMachine.axis_R3_PwrON.drive.init();
-rotatorMachine.axis_R4_PwrON.drive.init();
+worker_station.stAxisInit ();
 xMB_InitDrives_Zx:= TRUE;
 distep_DRV_Init := 20;
 
 (* ###################################################################### *)
 20: // Wait all drives powered on, go to 30; emergency lost -> 0
-IF machine.axis_N1_PwrON.state.done AND machine.axis_P1_PwrON.state.done AND 
-	rotatorMachine.axis_R1_PwrON.state.done AND rotatorMachine.axis_R2_PwrON.state.done AND 
-		rotatorMachine.axis_R3_PwrON.state.done AND rotatorMachine.axis_R4_PwrON.state.done THEN
+IF machine.axis_N1_PwrON.state.done AND machine.axis_P1_PwrON.state.done AND worker_station.xAxesPowered THEN
 	distep_DRV_Init := 30;	 
 ELSIF (NOT machine.state.emergencyDelayed) THEN
 	distep_DRV_Init := 0;	
@@ -99,10 +85,7 @@ END_IF
 IF machine.io.in.PowerOn AND (NOT machine.io.out.Reset_STO) THEN
 	IF (N1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR
 		(P1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR
-			(Rotator1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR 
-				(Rotator2_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR 
-					(Rotator3_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) OR
-						(Rotator4_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) THEN
+			worker_station.xAxesError THEN
 		distep_DRV_Init := 520;
 	ELSE
 		distep_DRV_Init := 500;
@@ -235,10 +218,7 @@ distep_DRV_Init := 5000;
 xMB_InitDrives_Zx:= TRUE;
 machine.axis_N1_PwrON.drive.init();
 machine.axis_P1_PwrON.drive.init();
-rotatorMachine.axis_R1_PwrON.drive.init();
-rotatorMachine.axis_R2_PwrON.drive.init();
-rotatorMachine.axis_R3_PwrON.drive.init();
-rotatorMachine.axis_R4_PwrON.drive.init();
+worker_station.stAxisInit ();
 distep_DRV_Init := 5010;
 
 (* ###################################################################### *)

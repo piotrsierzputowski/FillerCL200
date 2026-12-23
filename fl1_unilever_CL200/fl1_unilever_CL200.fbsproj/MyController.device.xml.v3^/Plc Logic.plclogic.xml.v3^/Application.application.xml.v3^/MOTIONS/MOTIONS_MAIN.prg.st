@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM MOTIONS_MAIN
 (*
-	Purpose     : Calls all motion programs: drive power, init, reset/stop, filler and push axes, jog, rotators and dosing.
+	Purpose     : Calls all motion programs: drive power, init, reset/stop, filler and push axes, jog, station axes and dosing.
 	Called from : SR_Motion
 *)
 VAR
@@ -56,13 +56,7 @@ MOTIONS_JOG ();
 (* ############################################################################################################################### *)
 (* ############################################################################################################################### *)	
 
-MOTIONS_ROTATORS ();
-MOTIONS_ROTATOR1 ();
-MOTIONS_ROTATOR2 ();
-MOTIONS_ROTATOR3 ();
-MOTIONS_ROTATOR4 ();
-
-MOTIONS_SET_ZERO_ROTATOR ();
+worker_station.stMotions ();
 
 (* ############################################################################################################################### *)
 (* ############################################################################################################################### *)	
