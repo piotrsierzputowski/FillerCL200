@@ -26,7 +26,7 @@ PROGRAM VALVE_OFF
 	              worker_Rotator_PML_station_ctrl, worker_Rotator_PackML_U2, worker_Rotator_packTagStCtrl,
 	              worker_alrArray, worker_autoVenting, worker_festo_in, worker_festo_out,
 	              worker_filler, worker_flowmeter, worker_machine, worker_mc_filler, worker_modbusMaster,
-	              worker_nozzle_for_clean, worker_positioner_valves, worker_printf, worker_production,
+	              worker_nozzle_for_clean, worker_positioner_valves, worker_production,
 	              worker_pse_motors, worker_pse_rotator, worker_rotatorStation1,
 	              worker_rotatorStation2, worker_safety_hmi, worker_tank_emptying
 *)

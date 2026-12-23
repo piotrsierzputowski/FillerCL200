@@ -190,7 +190,6 @@ STRUCT
 	CPX_1_2						: CPX;
 
 	// #############################################################
-	printf_flData				: TCP_PRINTF;
 		
 END_STRUCT
 END_TYPE
