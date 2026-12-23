@@ -31,9 +31,7 @@ CASE stationPML.distep_Clearing OF
 		END_IF
 		
 	10:
-		IF (NOT rotatorMachine.pseRotatorCamera.state.inWorkPosition) THEN
-			rotatormachine.rotator_packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Abort);	
-		END_IF
+		worker_station.stClearing ();
 		stationPML.timeout(IN:=FALSE, PT:=T#0S);
 		IF (NOT stationPML.timeout.Q) THEN
 			stationPML.distep_Clearing := 20;

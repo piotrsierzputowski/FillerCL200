@@ -21,7 +21,9 @@ PROGRAM worker_station
 				  MOTION_DIAG (stAxisDiag), MB_SendAlarm (stAlarmText, stAlarmSend),
 				  SR_Motion (stMotionData), MOTIONS_PWR (stSercosCheck, stAxisPower), MOTIONS_INIT (stAxisType, stAxisInit),
 				  MOTIONS_MAIN (stMotions), MB_StartStop (stHmiCmd), worker_Filler_packTagStCtrl (stCmdIn, stCmdAck),
-				  MB_REFRESH (stHmiData), worker_Filler_PackML_U2 (stPackMLState, stInitLost)
+				  MB_REFRESH (stHmiData), worker_Filler_PackML_U2 (stPackMLState, stInitLost),
+				  worker_Filler_PML_station_ctrl (stClearing), MAN_AX_NOZZLES (stCentrHomeCmd, stCentrHome),
+				  worker_actuators (stActSens, stActOut), worker_mc_filler (stComm)
 *)
 VAR_OUTPUT
 	xSercosLost		: BOOL;		// any station axis without Sercos communication
@@ -31,6 +33,9 @@ VAR_OUTPUT
 	wFillerMode		: WORD;		// own mode: 0 production, 1 cleaning, 2 venting, 3 off
 	diGoodCounter	: DINT;		// good bottles shown on HMI
 	wPerformance	: WORD;		// performance shown on HMI
+	xCentrHomeDone	: BOOL;		// centring PSE drives in home position
+	xCentrHomeError	: BOOL;		// centring PSE drives: homing stopped by error or alarm
+	xCentrSensSkip	: BOOL;		// centring sensors checked by the other filler
 END_VAR
 VAR
 	byteMode		: BYTE;

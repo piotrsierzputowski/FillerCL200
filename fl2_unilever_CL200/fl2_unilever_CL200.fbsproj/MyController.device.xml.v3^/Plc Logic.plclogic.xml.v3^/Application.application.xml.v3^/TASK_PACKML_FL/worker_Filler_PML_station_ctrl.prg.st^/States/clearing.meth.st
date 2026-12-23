@@ -22,7 +22,6 @@ CASE stationPML.distep_Clearing OF
 		IF stationPML.clearingRequest THEN
 			clearPMLStatus ();
 			AlarmAutoClear ();
-			stationPML.clearingDone := FALSE;
 			IF machine.safetyStatus.fillerRDY THEN
 				stationPML.distep_Clearing := 10;
 			ELSE
@@ -32,6 +31,7 @@ CASE stationPML.distep_Clearing OF
 		END_IF
 		
 	10:
+		worker_station.stClearing ();
 		stationPML.timeout(IN:=FALSE, PT:=T#0S);
 		IF (NOT stationPML.timeout.Q) THEN
 			stationPML.distep_Clearing := 20;
