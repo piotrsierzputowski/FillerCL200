@@ -169,19 +169,6 @@ xMBStop_ManifoldValve_S						: BOOL;
 
 
 (* ######################################################################################### *)
-wMBRun_Container		AT		%MW3073:WORD;	// 403074: container add / clear - set
-xMBRun_ContainerAdd					: BOOL;
-xMBRun_ContainerClr					: BOOL;
-xMBRun_EmptyContainerClr			: BOOL;
-
-(* ######################################################################################### *)
-wMBStop_Container		AT		%MW3074:WORD;	// 403075: container add / clear - reset
-
-xMBStop_ContainerAdd				: BOOL;
-xMBStop_ContainerClr				: BOOL;
-xMBStop_EmptyContainerClr			: BOOL;
-
-(* ######################################################################################### *)
 wMBRun_TankAuxValves		AT		%MW3075:WORD;	// 403076: refill pump, washing, prop cleaning valves - set
 
 xMBRun_DosingSpeedValve			: BOOL;

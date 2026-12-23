@@ -66,8 +66,6 @@ worker_drives ();
 worker_machine ();
 worker_rotator_machine ();
 
-worker_container ();
-
 worker_cip_ds ();
 
 

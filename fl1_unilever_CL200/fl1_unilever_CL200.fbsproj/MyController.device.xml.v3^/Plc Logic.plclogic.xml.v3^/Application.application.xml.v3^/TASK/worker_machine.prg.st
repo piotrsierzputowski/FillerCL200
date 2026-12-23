@@ -412,16 +412,15 @@ xGlobalAlarm:= machine.state.globalAlarm OR ETH_FL2ToFL1.globalAlarm;
 (* ############################################################################################################## *)
 machine.lamp.green(
 blink:= xGlobalActive AND (NOT xGlobalAlarm) AND (xMB_FirstCycle OR xMB_FirstPush OR  
-			((NOT machine.tankVolume.state.tankLowLevel) AND xMBPar_DosingON)) AND 
-				(NOT machine.state.containerEmpty) AND machine.state.containerOK,
-const:= xGlobalActive  AND (NOT xGlobalAlarm) AND (NOT xMB_FirstCycle) AND (NOT xMB_FirstPush) AND (NOT machine.state.containerEmpty) AND
-			(machine.tankVolume.state.tankLowLevel OR (NOT xMBPar_DosingON)) AND machine.state.containerOK,
+			((NOT machine.tankVolume.state.tankLowLevel) AND xMBPar_DosingON)),
+const:= xGlobalActive  AND (NOT xGlobalAlarm) AND (NOT xMB_FirstCycle) AND (NOT xMB_FirstPush) AND
+			(machine.tankVolume.state.tankLowLevel OR (NOT xMBPar_DosingON)),
 timOn:= 0.3, 
 timOff:= 0.6, 
 out=> machine.io.out.LampGreen);
 
 machine.lamp.blue(
-blink:= xGlobalActive  AND (NOT xGlobalAlarm) AND (machine.state.containerEmpty OR (NOT machine.state.containerOK)), 
+blink:= FALSE, 
 const:= FALSE, 
 timOn:= 0.3, 
 timOff:= 0.6, 

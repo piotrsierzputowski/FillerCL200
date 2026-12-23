@@ -104,7 +104,7 @@ Refr_009(
 (* ############################################################ *)
 (* 403010 *)
 Refr_010(
-	B00:= xMB_ContainerEmpty, 
+	B00:= FALSE, 
 	B01:= FALSE, 
 	B02:= FALSE, 
 	B03:= FALSE, 
@@ -120,7 +120,7 @@ Refr_010(
 	B13:= FALSE, 
 	B14:= xMB_AdjValvePressureControlBuffertank, 
 	B15:= FALSE, 
-	W=> wMB_TankStateContainer);
+	W=> wMB_TankStateAdjValve);
 
 (* ############################################################ *)
 (* 403014 *)

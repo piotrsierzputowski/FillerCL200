@@ -17,7 +17,7 @@ TYPE E_FillerStep :
 	IDLE                          := 0,     // wait for start command
 	CHECK_START_POS               := 10,    // check C1 and N1 are in wait position, otherwise go to HOME_*
 	PREPARE                       := 20,    // pass-through
-	CHECK_DOSING_COND             := 30,    // check tank level, pressure and container before dosing
+	CHECK_DOSING_COND             := 30,    // check tank level and pressure before dosing
 	START_DOSING_MODULE           := 40,    // run dosing module (pump)
 	CYCLE_START                   := 50,    // set inCycle
 	CENTR_DOWN_INIT               := 100,   // reset centring timers, choose delay

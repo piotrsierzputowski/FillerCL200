@@ -25,7 +25,6 @@ VAR_INPUT
 	testCycle					: BOOL;
 	prodEnd						: BOOL;
 	pressureOK					: BOOL;
-	containerOK					: BOOL;
 	liquidRefilling				: BOOL;
 	stopping					: BOOL;
 	centerOnlyCheck				: BOOL;
@@ -174,7 +173,7 @@ THEN
 END_IF
 
 (* ################################################################################################################# *)
-state.readyForFilling:= (((tankPressureLevel.state.tankLowLevel OR lowlevelIgnore) AND pressureOK AND containerOK AND (NOT liquidRefilling)) OR (NOT param.dosingON));
+state.readyForFilling:= (((tankPressureLevel.state.tankLowLevel OR lowlevelIgnore) AND pressureOK AND (NOT liquidRefilling)) OR (NOT param.dosingON));
 (* ################################################################################################################# *)
 (* ################################################# *)
 (* ################################################# *)
@@ -227,12 +226,10 @@ distep_FB_Filler:= E_FillerStep.CHECK_DOSING_COND;
 (* ################################################# *)
 E_FillerStep.CHECK_DOSING_COND:
 //.IF param.dosingON AND (TankBuffer.state.tankLowLevel (*OR prodEnd*) OR lowlevelIgnore) AND pressureOK AND work THEN
-IF param.dosingON AND (tankPressureLevel.state.tankLowLevel  OR lowlevelIgnore) AND pressureOK AND work AND containerOK AND (NOT liquidRefilling) THEN
+IF param.dosingON AND (tankPressureLevel.state.tankLowLevel  OR lowlevelIgnore) AND pressureOK AND work AND (NOT liquidRefilling) THEN
 	distep_FB_Filler:= E_FillerStep.START_DOSING_MODULE;
 ELSIF param.dosingON AND (NOT tankPressureLevel.state.tankLowLevel) AND work AND stopping THEN	
 	distep_FB_Filler:= E_FillerStep.STOP; 
-ELSIF param.dosingON AND (NOT containerOK) AND work AND stopping THEN
-	distep_FB_Filler:= E_FillerStep.STOP;	
 ELSIF (NOT param.dosingON) THEN
 	distep_FB_Filler:= E_FillerStep.START_DOSING_MODULE;	
 ELSIF (NOT xStartFiller) THEN

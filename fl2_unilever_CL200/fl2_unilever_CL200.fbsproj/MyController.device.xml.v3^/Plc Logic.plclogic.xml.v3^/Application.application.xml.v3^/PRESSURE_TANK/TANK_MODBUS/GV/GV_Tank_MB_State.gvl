@@ -66,9 +66,7 @@ xMB_ConfirmStepWindow							: BOOL;
 
 	
 (* ######################################################################################### *)
-wMB_TankStateContainer 		AT 		%MW3009:WORD;	// 403010: container empty, buffer tank pressure control valve
-xMB_ContainerEmpty								: BOOL;
-
+wMB_TankStateAdjValve 		AT 		%MW3009:WORD;	// 403010: buffer tank pressure control valve
 xMB_AdjValvePressureControlBuffertank			: BOOL;
 	
 (* ######################################################################################### *)
@@ -152,7 +150,6 @@ xMB_RinseValve_Z								: BOOL;
 
 (* ######################################################################################### *)
 (* ######################################################################################### *)
-wMB_VolumeMeasureContainer					AT 	%MW3033:WORD;			
 
 
 (* ######################################################################################### *)

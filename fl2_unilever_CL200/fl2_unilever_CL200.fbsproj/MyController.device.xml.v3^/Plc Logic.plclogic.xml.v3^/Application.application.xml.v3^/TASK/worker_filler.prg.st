@@ -138,8 +138,6 @@ IF xMBPar_DosingON THEN
 			END_IF
 		END_IF
 		
-		machine.state.containerCmdSubLiquidCycle:=  TRUE;
-		
 	END_IF
 ELSE
 	IF machine.state.active OR machine.state.transparentMode THEN
@@ -289,7 +287,6 @@ fillerMachine.fillerModule.drive (
 	testCycle:= xMB_FillerTestCycleRunning,
 	prodEnd:= machine.state.finishProduction,
 	pressureOK:= machine.tankVolume.state.tankPressureOK OR (NOT xMBPar_DosingON),
-	containerOK:= TRUE,//machine.state.containerOK OR (NOT xMBPar_DosingON),
 	liquidRefilling:= xMBPar_DosingStopDuringRefill AND machine.io.out.ProductFeedingBuffertank,
 	stopping:= machine.state.stoping,
 	centerOnlyCheck:= FALSE,	// FIL-30a: centring device not closed = alarm and stop, as in FL1 (was: dosing skipped without alarm)

@@ -267,16 +267,15 @@ END_CASE
 (* ############################################################################################################## *)
 	machine.lamp.green(
 		blink:= machine.state.active AND (NOT machine.state.globalAlarm) AND (xMB_FirstCycle OR xMB_FirstPush OR  
-					((NOT machine.tankVolume.state.tankLowLevel) AND xMBPar_DosingON)) AND  
-						(NOT machine.state.containerEmpty) AND machine.state.containerOK,
-		const:= machine.state.active  AND (NOT machine.state.globalAlarm) AND (NOT xMB_FirstCycle) AND (NOT xMB_FirstPush) AND (NOT machine.state.containerEmpty) AND
-					(machine.tankVolume.state.tankLowLevel OR (NOT xMBPar_DosingON)) AND machine.state.containerOK,
+					((NOT machine.tankVolume.state.tankLowLevel) AND xMBPar_DosingON)),
+		const:= machine.state.active  AND (NOT machine.state.globalAlarm) AND (NOT xMB_FirstCycle) AND (NOT xMB_FirstPush) AND
+					(machine.tankVolume.state.tankLowLevel OR (NOT xMBPar_DosingON)),
 		timOn:= 0.3, 
 		timOff:= 0.6, 
 		out=> machine.io.out.LampGreen);
 	
 	machine.lamp.blue(
-		blink:= machine.state.active  AND (NOT machine.state.globalAlarm) AND (machine.state.containerEmpty OR (NOT machine.state.containerOK)), 
+		blink:= FALSE, 
 		const:= FALSE, 
 		timOn:= 0.3, 
 		timOff:= 0.6, 
