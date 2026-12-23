@@ -42,8 +42,8 @@ xMB_PackMLmodeState := machine.packML_u2.visu.wUnitouchModeState;
 config();
 modeSelection();
 
-worker_packTagStCtrl();
-worker_PML_station_ctrl();
+worker_Filler_packTagStCtrl();
+worker_Filler_PML_station_ctrl();
 
 machine.packML_u2.drive(
 	enable := TRUE,

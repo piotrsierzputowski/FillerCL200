@@ -12,7 +12,7 @@ __METADATA__
   }
 }
 __DECLARATION__
-PROGRAM worker_PML_station_ctrl
+PROGRAM worker_Filler_PML_station_ctrl
 (*
 	Purpose     : Handles station-level PackML state transitions (clearing, resetting, starting, stopping, aborting, completing) and done flags.
 	Called from : worker_Filler_PackML_U2

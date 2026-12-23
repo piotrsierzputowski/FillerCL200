@@ -25,7 +25,7 @@ __V3_CONTENT__
     <Single Name="VariableList" Type="{adcdd50b-433c-4999-986a-b4c67e7333be}" Method="IArchivable">
       <List Name="InnerList" Type="System.Collections.ArrayList">
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">worker_PML_station_ctrl.stationPML.distep_Clearing</Single>
+          <Single Name="VariableName" Type="string">worker_Filler_PML_station_ctrl.stationPML.distep_Clearing</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-16776961</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -61,7 +61,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">worker_PML_station_ctrl.stationPML.distep_Resetting</Single>
+          <Single Name="VariableName" Type="string">worker_Filler_PML_station_ctrl.stationPML.distep_Resetting</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-16744448</Single>
           <Single Name="GraphName" Type="string"></Single>
