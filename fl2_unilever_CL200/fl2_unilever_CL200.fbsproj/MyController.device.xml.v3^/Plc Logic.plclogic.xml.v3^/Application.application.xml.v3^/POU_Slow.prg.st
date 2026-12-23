@@ -45,6 +45,7 @@ ALARMS ();
 POU_Tank_Slow ();
 
 worker_CPX_diagnosis();
+MOTION_DIAG();	// FIL-30b: axis error text for MB_SendAlarm, as in FL1
 MB_SendAlarm();
 
 
