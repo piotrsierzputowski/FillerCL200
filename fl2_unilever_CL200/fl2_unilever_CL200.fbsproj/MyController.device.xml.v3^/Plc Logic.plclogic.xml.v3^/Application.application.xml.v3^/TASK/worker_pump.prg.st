@@ -44,7 +44,7 @@ machine.pumpDryControl.drive (
 	xWorkState:= machine.state.active, 
 	xCleanState:= xZnCleaning OR xZnVenting, 
 	xDosingModeON:= xMBPar_DosingON, 
-	xPumpFlowNC:= FALSE,//(NOT xIn_FlowNC_1), 
+	xPumpFlowNC:= FALSE,// (NOT xIn_FlowNC_1), 
 	xPumpFlowWC:= FALSE,//(NOT xIn_FlowWC_1), 
 	param:= machine.pumpDryControl.param, 
 	state=> machine.pumpDryControl.state);
@@ -109,3 +109,5 @@ END_IF
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
+
+	

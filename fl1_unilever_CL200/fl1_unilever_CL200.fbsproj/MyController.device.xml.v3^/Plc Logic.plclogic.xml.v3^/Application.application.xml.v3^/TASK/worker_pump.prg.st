@@ -110,7 +110,4 @@ END_IF
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 
-wMB_vacumPumpRotator_THR_12 := REAL_TO_WORD(rotatorMachine.rotator12VacumPump.state.THR);
-wMB_vacumPumpRotator_THR_34 := REAL_TO_WORD(rotatorMachine.rotator34VacumPump.state.THR);
-
 	

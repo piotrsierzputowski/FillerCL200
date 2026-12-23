@@ -15,7 +15,7 @@ __DECLARATION__
 PROGRAM worker_pse_motors
 (*
 	Purpose     : Controls the three PSE centring adjustment motors (L/M/R) and the combined centring drive, positions and alarms.
-	Called from : POU_Medium
+	Called from : worker_station
 *)
 VAR
 	R_TRIG_MoveExt		: R_TRIG;

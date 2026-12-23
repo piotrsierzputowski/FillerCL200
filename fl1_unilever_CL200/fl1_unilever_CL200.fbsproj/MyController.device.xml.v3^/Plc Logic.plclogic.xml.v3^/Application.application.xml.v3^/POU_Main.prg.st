@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM POU_Main
 (*
-	Purpose     : Main cyclic program: checks Sercos state and calls all filler, rotator, tank, PackML and production workers.
+	Purpose     : Main cyclic program: checks Sercos state and calls all filler, station (rotator), tank, PackML and production workers.
 	Task        : MAST (cyclic)
 *)
 VAR
@@ -64,7 +64,7 @@ WORK_ALL ();
 (* ###################################################################################################################### *)
 worker_drives ();
 worker_machine ();
-worker_rotator_machine ();
+worker_station.stMachine ();
 
 worker_cip_ds ();
 
@@ -87,7 +87,7 @@ POU_Tank_Main ();
 (* ###################################################################################################################### *)
 worker_Filler_PackML_U2 ();
 
-worker_Rotator_PackML_U2 ();
+worker_station.stPackML ();
 
 (* ###################################################################################################################### *)
 worker_production ();

@@ -15,7 +15,7 @@ __DECLARATION__
 PROGRAM worker_Rotator_PackML_U2
 (*
 	Purpose     : Configures and runs the rotator PackML unit, selects producing mode and aborts on alarm, safety or e-stop.
-	Called from : POU_Main
+	Called from : worker_station
 *)
 VAR
 	distep_PackMLState	: DINT := 0;	

@@ -15,7 +15,7 @@ __DECLARATION__
 PROGRAM worker_TM3_FirmwareRead
 (*
 	Purpose     : Reads firmware versions of the TM3 I/O expansion modules for diagnostics.
-	Called from : POU_Slow
+	Called from : worker_station
 *)
 VAR
 	fw0 : UINT;
