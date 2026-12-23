@@ -271,3 +271,15 @@ Mycie po 8 wylewek i odpowietrzanie dawką używają tego samego podziału na 4 
 
 - Bez zmian w konfiguracji HMI: adresy, parametr grupowania (`[FLn]400486`) i numery kroków zostają.
 - Odpowietrzanie: kroki 275 i 280 powtarzają się teraz 4 razy, po jednym razie dla grupy (wcześniej wszystkie 32 wylewki naraz). Limit czasu 180 s i kontrola braku przepływu liczą się dla każdej grupy osobno.
+
+## FIL-19: alarm przepełnienia zbiornika (23.12.2026, FL1 = FL2)
+
+Bez zmian w konfiguracji HMI: adresy i teksty zostają, ale poniższe elementy zaczynają działać.
+
+| Co | Adres | Opis |
+|---|---|---|
+| Alarm `xTank_MBErr_TankFull` | 400003.5 (PTANK1.ALARM.5) | Wcześniej nie mógł się pojawić. Teraz: poziom > 99 % dłużej niż 1 s albo 0 z czujnika HH, w każdym trybie, od 120 s po starcie PLC. Zatrzymuje zbiornik, zamyka zawory i trzyma A zamknięty do skasowania. Wraca po skasowaniu, jeśli zbiornik nadal jest przepełniony. |
+| Bit `xMB_HIGH_MAX_LEVEL` | 403029.0 | Wcześniej zawsze 1. Teraz stan czujnika HH z PDP: 1 = zbiornik niezapełniony, 0 = przepełniony albo brak danych z PDP od startu PLC. Po zerwaniu łączności zostaje ostatni stan. |
+
+- Przy przepełnieniu mogą pojawić się dwa alarmy: ten i `xMBErr_TankOverfill` (401004.2) albo `xMBErr_Tank_HHLevelSesnor` (401012.15).
+- Parametry maks. poziomu %MW3153 (produkcja) i %MW3148 (mycie) muszą być wyraźnie poniżej 99 %.

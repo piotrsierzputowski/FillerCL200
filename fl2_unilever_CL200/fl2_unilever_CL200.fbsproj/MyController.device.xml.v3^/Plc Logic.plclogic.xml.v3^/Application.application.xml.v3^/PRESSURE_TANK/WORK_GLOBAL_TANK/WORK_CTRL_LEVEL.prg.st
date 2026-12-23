@@ -14,16 +14,19 @@ __METADATA__
 __DECLARATION__
 PROGRAM WORK_CTRL_LEVEL
 (*
-	Purpose     : Monitors buffer tank high-high level/volume after startup delay; stops the tank, closes valves and raises tank-full alarm.
+	Purpose     : Monitors buffer tank high-high level (analog level and HH sensor from PDP) after startup delay;
+	              stops the tank, closes valves and raises tank-full alarm. Works in every mode (production, cleaning, manual).
 	Called from : POU_Tank_Manual
 *)
 VAR
 	TON_WaitForPLCStart: TON;
+	TON_LevelHighHigh: TON;
 	g_b_Flag_CTRL: BOOL:= FALSE;
 END_VAR
+VAR CONSTANT
+	TIM_LEVEL_HIGH_HIGH	: TIME := T#1S;	// level above TANK_LEVEL_HIGH_HIGH longer than this = overfilled
+END_VAR
 __IMPLEMENTATION__
-(* ###################################################################################################################### *)
-rHIGH_HIGH_Level_VolumeMeasureBuffertank:= 6500.0;
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 TON_WaitForPLCStart(IN:= TRUE, PT:= T#120S, Q=> , ET=> );
@@ -33,14 +36,15 @@ END_IF
 
 
 (* ###################################################################################################################### *)
-machine.io.in.HIGH_MAX_LEVEL:= TRUE;
+// HH level sensor of the tank, read by PDP and sent over Ethernet: TRUE = not overfilled, FALSE = overfilled or no data from PDP since PLC start
+machine.io.in.HIGH_MAX_LEVEL:= machine.state.HH_TankLevSensor;
+TON_LevelHighHigh(IN:= rVolumeMeasureBuffertank_L > TANK_LEVEL_HIGH_HIGH, PT:= TIM_LEVEL_HIGH_HIGH);
 
 (* ###################################################################################################################### *)
 CASE distep_Tank_WorkCtrlLEVEL OF
 (* ################################################# *)
 0:
-IF (NOT machine.io.in.HIGH_MAX_LEVEL) OR ((rVolumeMeasureBuffertank_L > rHIGH_HIGH_Level_VolumeMeasureBuffertank) AND
-		(rHIGH_HIGH_Level_VolumeMeasureBuffertank > 0))	 THEN
+IF (NOT machine.io.in.HIGH_MAX_LEVEL) OR TON_LevelHighHigh.Q THEN
 	IF g_b_Flag_CTRL THEN
 		distep_Tank_WorkCtrlLEVEL:= 10;
 	END_IF
@@ -61,7 +65,8 @@ distep_Tank_WorkCtrlLEVEL:= 30;
 30:
 machine.io.out.AirpressureFeedingBuffertank:= FALSE;
 machine.tankVolume.drive.closeInputValve ();
-IF (NOT xTank_MBErr_FAULT) AND machine.io.in.HIGH_MAX_LEVEL THEN
+// alarm cleared: back to monitoring, the alarm returns at once if the tank is still overfilled
+IF (NOT xTank_MBErr_TankFull) AND (NOT xTank_MBErr_FAULT) THEN
 	distep_Tank_WorkCtrlLEVEL:= 0;
 END_IF
 
