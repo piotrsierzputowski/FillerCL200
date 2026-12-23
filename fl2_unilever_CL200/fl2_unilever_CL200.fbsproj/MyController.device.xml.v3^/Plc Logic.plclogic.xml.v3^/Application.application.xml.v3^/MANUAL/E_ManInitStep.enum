@@ -16,10 +16,11 @@ TYPE E_ManInitStep :
 (
 	IDLE                     := 0,     // wait for init command
 	CLEAR                    := 10,    // clear init flags, stop valves
+	TRAY_WAIT                := 15,    // wait 2 s
 	RESET_AXES_ERRORS        := 20,    // reset axes in ErrorStop
 	WAIT_AXES_RESET          := 30,    // wait for axes reset
-	RESET_ONLY_START         := 50,    // reset without homing (no transition leads here)
-	RESET_ONLY_WAIT          := 60,    // reset without homing: wait
+	CLEANING_OFF_INIT        := 40,    // stop cleaning and venting requests
+	WAIT_CLEANING_OFF        := 50,    // wait for cleaning and venting off (20 s)
 	CLEAR_HMI_REGISTERS      := 100,   // clear HMI command registers
 	CHECK_TRAY               := 110,   // check tray in position
 	N1_HOMING_SELECT         := 200,   // N1 homing required?
@@ -34,7 +35,7 @@ TYPE E_ManInitStep :
 	N1_HOMED                 := 290,   // N1 homed
 	N1_MOVE_HOME_POS_INIT    := 300,   // N1 to home position (no homing): init
 	N1_MOVE_HOME_POS         := 310,   // N1 to home position
-	CHECK_PRODUCTION_MODE_N1 := 320,   // filler in production mode? (after N1)
+	N1_AT_HOME_POS           := 320,   // N1 at home position
 	N1_MOVE_P1_SAFE_INIT     := 400,   // N1 to P1 safe position: init
 	N1_MOVE_P1_SAFE          := 410,   // N1 to P1 safe position
 	P1_HOMING_SELECT         := 420,   // P1 homing required?
@@ -71,13 +72,11 @@ TYPE E_ManInitStep :
 	N1_MOVE_HOME_POS_2       := 1510,  // N1 to home position
 	N1_AT_HOME_POS_2         := 1520,  // N1 at home position
 	CHECK_TRAY_2             := 1600,  // check tray in position (replaces C1 axis steps, FIL-44)
-	CENTR_PSE_TIMER_RESET    := 1620,  // reset centring PSE timer
-	CENTR_PSE_MOVE_WORK      := 1700,  // centring PSE to work position (via FL1)
-	CENTR_PSE_WAIT_WORK      := 1710,  // wait for centring PSE at work position
-	CENTR_PSE_WORK_DONE      := 1720,  // centring PSE at work position
 	TRAY_OUT_CENTR_OPEN      := 1800,  // open centring device, tray out
-	PASS_1820                := 1820,  // pass-through
-	PASS_2000                := 2000,  // pass-through
+	CHECK_PRODUCTION_MODE_2  := 1820,  // filler in production mode?
+	CENTR_PSE_CHECK_WORK_POS := 2000,  // centring PSE at work position?
+	CENTR_PSE_MOVE_WORK      := 2010,  // centring PSE to work position (via FL1)
+	CENTR_PSE_WAIT_WORK      := 2020,  // wait for centring PSE at work position (130 s)
 	PASS_2100                := 2100,  // pass-through
 	MANIFOLD_VALVE_START     := 2200,  // start manifold valve N
 	CLOSE_NOZZLES            := 2500,  // close all nozzles

@@ -38,6 +38,8 @@ VAR
 	xTestMoveWork		: BOOL;
 	
 	TON_WaitForCentrStart : TON;
+	TON_CentrStop		: TON;
+	TON_WaitForCleanOff	: TON;
 	
 	inx : INT;
 END_VAR
@@ -47,10 +49,13 @@ VAR CONSTANT	// FIL-19
 	HOMING_INIT_SPEED		: REAL := 500.0;		// [0.1 mm/s] MovePos_Nozzle / MovePos_P1 speed set after homing
 	MAX_TRAVERSING_CYCLES	: DINT := 1000000;		// more cycles: xMB_TraversingCycleMax
 	CENTR_POS_TOL			: REAL := 1.0;			// [mm] centring in the home / work position
-	CENTR_WORK_SKIP_TOL		: REAL := 2.0;			// [mm] centring closer to the work position and no start: no move needed
-	TIM_RESET_ONLY			: TIME := T#1S;
-	TIM_CENTR_START			: TIME := T#3S;
-	TIM_N1_HOMING			: TIME := T#60S;
+	CENTR_WORK_SKIP_TOL		: REAL := 1.5;			// [mm] centring closer to the work position: no move
+	TIM_TRAY_WAIT			: TIME := T#2S;
+	TIM_CLEANING_OFF		: TIME := T#20S;
+	TIM_CENTR_START			: TIME := T#3S;			// FL1 takes the request of the work position
+	TIM_CENTR_WORK			: TIME := T#130S;		// longer than start + move timeout of FB_PSE_x3 (5 s + 120 s)
+	TIM_CENTR_STOP			: TIME := T#500MS;		// stop request long enough for FL1 to read it
+	TIM_N1_HOMING			: TIME := T#120S;
 	TIM_P1_HOMING			: TIME := T#240S;
 	TIM_BURKERT_POS			: TIME := T#10S;
 END_VAR
@@ -104,6 +109,12 @@ END_IF
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
+// stop request to FL1: long enough to be read, then released so that FL1 can move the centring
+TON_CentrStop(IN:= ETH_FL2ToFL1_CentrPSE_Stop, PT:= TIM_CENTR_STOP, Q=> , ET=> );
+IF TON_CentrStop.Q THEN
+	ETH_FL2ToFL1_CentrPSE_Stop:= FALSE;
+END_IF
+
 xMB_Vent_Stop:= TRUE;
 
 (* ############################################################################################################## *)
@@ -173,7 +184,15 @@ machine.state.endProductionTankCancel:= FALSE;
 xMB_Vent_Stop:= TRUE;
 machine.cmd.init:= FALSE;
 iInitRun:= iInitRun + 1;
-distep_Work_MAN_INIT:= E_ManInitStep.RESET_AXES_ERRORS;
+distep_Work_MAN_INIT:= E_ManInitStep.TRAY_WAIT;
+
+(* ###################################### *)
+E_ManInitStep.TRAY_WAIT:
+TON_WaitForRynWys(IN:=TRUE,PT:= TIM_TRAY_WAIT);
+IF TON_WaitForRynWys.Q THEN
+	TON_WaitForRynWys(IN:=FALSE);
+	distep_Work_MAN_INIT:= E_ManInitStep.RESET_AXES_ERRORS;
+END_IF
 
 (* ###################################### *)
 E_ManInitStep.RESET_AXES_ERRORS:
@@ -188,34 +207,34 @@ distep_Work_MAN_INIT:= E_ManInitStep.WAIT_AXES_RESET;
 (* ###################################### *)
 E_ManInitStep.WAIT_AXES_RESET:
 IF (NOT xReset_N1) AND (NOT xReset_P1) THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.CLEAR_HMI_REGISTERS;
+	distep_Work_MAN_INIT:= E_ManInitStep.CLEANING_OFF_INIT;
 ELSIF machine.state.globalAlarm THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 END_IF
 
 (* ################################################### *)
 (* ###################################### *)
-E_ManInitStep.RESET_ONLY_START:
-machine.state.capper_CycleStart:= FALSE;
-machine.state.capper_CycleEnd:= FALSE;
-machine.state.initializationRunning:= TRUE;
-machine.state.convSlowModeForCleaning:= FALSE;
-machine.state.startDosing:= FALSE;
-fillerMachine.dosingModule.drive.init ();
-fillerMachine.fillerModule.drive.init ();
-TON_Reseting(IN:= FALSE, PT:= , Q=> , ET=> );
-IF (NOT TON_Reseting.Q) THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.RESET_ONLY_WAIT;	
+E_ManInitStep.CLEANING_OFF_INIT:
+TON_WaitForCleanOff(IN:= FALSE, PT:= , Q=> , ET=> );
+IF (NOT TON_WaitForCleanOff.Q) THEN
+	xMB_EmptyingTankAutoClean:= FALSE;
+	xMB_AutoCleaning:= FALSE;
+	xMB_AutoVentingStart:= FALSE;
+	distep_Work_MAN_INIT:= E_ManInitStep.WAIT_CLEANING_OFF;	
 END_IF
 
 (* ###################################### *)
-E_ManInitStep.RESET_ONLY_WAIT:
-TON_Reseting(IN:= TRUE, PT:= TIM_RESET_ONLY, Q=> , ET=> );
-IF TON_Reseting.Q THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.INIT_DONE;
-ELSIF (NOT machine.state.emergencyDelayed) THEN
+E_ManInitStep.WAIT_CLEANING_OFF:
+TON_WaitForCleanOff(IN:= TRUE, PT:= TIM_CLEANING_OFF, Q=> , ET=> );
+
+IF (NOT xMB_EmptyingTankAutoClean) AND (NOT xMB_AutoCleaning) AND (NOT xMB_AutoVentingStart) AND
+	(NOT machine.nozzlePosCleaning.state.runing) AND (NOT machine.tankEmptying.state.running) THEN
+	distep_Work_MAN_INIT:= E_ManInitStep.CLEAR_HMI_REGISTERS;
+ELSIF TON_WaitForCleanOff.Q THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 ELSIF machine.state.globalAlarm THEN
+	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
+ELSIF (NOT machine.state.emergencyDelayed) THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 END_IF
 
@@ -400,7 +419,7 @@ ELSE
 END_IF
 IF machine.MovePos_Nozzle.state.done THEN
 	machine.MovePos_Nozzle.drive.init ();
-	distep_Work_MAN_INIT:= E_ManInitStep.CHECK_PRODUCTION_MODE_N1;
+	distep_Work_MAN_INIT:= E_ManInitStep.N1_AT_HOME_POS;
 ELSIF machine.MovePos_Nozzle.state.error THEN
 	xMBErr_NozzlePositioning:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
@@ -414,12 +433,8 @@ ELSIF machine.state.globalAlarm THEN
 END_IF
 
 (* ###################################### *)
-E_ManInitStep.CHECK_PRODUCTION_MODE_N1:
-IF (NOT machine.param.fl2_production) THEN
+E_ManInitStep.N1_AT_HOME_POS:
 distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_P1_SAFE_INIT;
-ELSE
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_MOVE_WORK;
-END_IF
 
 
 
@@ -684,21 +699,17 @@ E_ManInitStep.P1_MOVE_WAIT_INIT:
 machine.MovePos_P1.drive.init ();
 machine.MovePos_P1.param.speed:=  WORD_TO_REAL (wMB_ServoPush_SpeedWait);
 machine.MovePos_P1.param.target:= WORD_TO_REAL (wMB_ServoPush_PosWait);
-IF machine.state.nozzleH_CleaningPos THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_HOME_POS_2_INIT;
-ELSE
-	IF machine.config.centerDownDuringHMove THEN
-		// check center device postion
-		IF machine.state.centerPseSafetyPos THEN
-			distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_WAIT;	
-		ELSE
-			xMB_CenterPseMoveConfirm:= TRUE;
-			distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_3_WAIT_CONFIRM;
-		END_IF
-	ELSE
+IF machine.config.centerDownDuringHMove THEN
+	// check center device postion
+	IF machine.state.centerPseSafetyPos THEN
 		distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_WAIT;	
-	END_IF	
-END_IF
+	ELSE
+		xMB_CenterPseMoveConfirm:= TRUE;
+		distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_3_WAIT_CONFIRM;
+	END_IF
+ELSE
+	distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_WAIT;	
+END_IF	
 
 
 (* ###################################################################### *)
@@ -810,20 +821,16 @@ END_IF
 
 (* ###################################### *)
 E_ManInitStep.CHECK_NOZZLE_FILLING_POS:
-IF machine.state.nozzleH_FillingPos THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_HOME_POS_2_INIT;
-ELSE
-	IF machine.config.centerDownDuringHMove THEN
-		// check center device postion
-		IF machine.state.centerPseSafetyPos THEN
-			distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_FILLING;	
-		ELSE
-			xMB_CenterPseMoveConfirm:= TRUE;
-			distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_2_WAIT_CONFIRM;
-		END_IF
-	ELSE
+IF machine.config.centerDownDuringHMove THEN
+	// check center device postion
+	IF machine.state.centerPseSafetyPos THEN
 		distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_FILLING;	
+	ELSE
+		xMB_CenterPseMoveConfirm:= TRUE;
+		distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_2_WAIT_CONFIRM;
 	END_IF
+ELSE
+	distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_FILLING;	
 END_IF
 
 
@@ -955,89 +962,82 @@ distep_Work_MAN_INIT:= E_ManInitStep.CHECK_TRAY_2;
 (* ###################################### *)
 E_ManInitStep.CHECK_TRAY_2:
 IF machine.tray.state.inOK OR machine.io.in.TrayInSens THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_TIMER_RESET;
+	distep_Work_MAN_INIT:= E_ManInitStep.TRAY_OUT_CENTR_OPEN;
 ELSE
 	xMBErr_DripTray:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 END_IF
 
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_TIMER_RESET:
-TON_WaitForCentrStart(IN:= FALSE, PT:= , Q=> , ET=> );
-IF (NOT TON_WaitForCentrStart.Q) THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.TRAY_OUT_CENTR_OPEN;
-END_IF
-
-(* ############################################################################################################## *)
-(* ############################################################################################################## *)
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_MOVE_WORK:
-ETH_FL2ToFL1_CentrPSE_MoveWork:= TRUE;
-
-TON_WaitForCentrStart(IN:= TRUE, PT:= TIM_CENTR_START, Q=> , ET=> );
-IF (NOT ETH_FL1ToFL2_CenterPSEDone) THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WAIT_WORK;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEPos) <= CENTR_WORK_SKIP_TOL THEN 
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WAIT_WORK;
-ELSIF TON_WaitForCentrStart.Q THEN
-	xMBErr_PozCentr:= TRUE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-END_IF
-
-
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_WAIT_WORK:
-IF ETH_FL1ToFL2_CenterPSEDone THEN
-	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WORK_DONE;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEPos) <= CENTR_POS_TOL THEN 
-	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WORK_DONE;
-ELSIF ETH_FL1ToFL2_CenterPSEError THEN
-	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
-	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF xMBStop_INIT THEN
-	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
-	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF machine.state.globalAlarm THEN
-	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
-	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-END_IF 
-
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_WORK_DONE:
-ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
-distep_Work_MAN_INIT:= E_ManInitStep.TRAY_OUT_CENTR_OPEN;	
-
-
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 (* ###################################### *)
 E_ManInitStep.TRAY_OUT_CENTR_OPEN:
+machine.center.init ();
 machine.center.fastStop ();
 machine.tray.fastStart ();
 IF (traversingCycleCounter > MAX_TRAVERSING_CYCLES) THEN
 	xMB_TraversingCycleMax:= TRUE;	
 END_IF 
-distep_Work_MAN_INIT:= E_ManInitStep.PASS_1820;
+distep_Work_MAN_INIT:= E_ManInitStep.CHECK_PRODUCTION_MODE_2;
 
 
 (* ###################################### *)
-E_ManInitStep.PASS_1820:
-distep_Work_MAN_INIT:= E_ManInitStep.PASS_2000;
-
-
-
+E_ManInitStep.CHECK_PRODUCTION_MODE_2:
+IF (NOT machine.param.fl2_production) THEN
+	distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;
+ELSE
+	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_CHECK_WORK_POS;
+END_IF
 
 
 (* ############################################################################################################## *)
+(* FL2 only: the centring PSE belongs to FL1, moves are requested over ETH *)
 (* ###################################### *)
+E_ManInitStep.CENTR_PSE_CHECK_WORK_POS:
+TON_WaitForCentrStart(IN:= FALSE, PT:= , Q=> , ET=> );
+IF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEPos) < CENTR_WORK_SKIP_TOL THEN
+	distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;
+ELSE
+	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_MOVE_WORK;
+END_IF
+
 (* ###################################### *)
-E_ManInitStep.PASS_2000:
-distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;
+// FL1 clears Done of the previous move when it takes the request
+E_ManInitStep.CENTR_PSE_MOVE_WORK:
+ETH_FL2ToFL1_CentrPSE_MoveWork:= TRUE;
+TON_WaitForCentrStart(IN:= TRUE, PT:= TIM_CENTR_START, Q=> , ET=> );
+IF (NOT ETH_FL1ToFL2_CenterPSEDone) THEN
+	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WAIT_WORK;
+ELSIF TON_WaitForCentrStart.Q THEN
+	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
+	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
+	xMBErr_PozCentr:= TRUE;
+	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
+ELSIF xMBStop_INIT OR machine.state.globalAlarm THEN
+	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
+	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
+	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
+END_IF
+
+(* ###################################### *)
+E_ManInitStep.CENTR_PSE_WAIT_WORK:
+TON_WaitForCentrStart(IN:= TRUE, PT:= TIM_CENTR_WORK, Q=> , ET=> );
+IF ETH_FL1ToFL2_CenterPSEDone THEN
+	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
+	distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;
+ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEPos) <= CENTR_POS_TOL THEN 
+	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
+	distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;
+ELSIF ETH_FL1ToFL2_CenterPSEError OR TON_WaitForCentrStart.Q THEN
+	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
+	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
+	xMBErr_PozCentr:= TRUE;
+	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
+ELSIF xMBStop_INIT OR machine.state.globalAlarm THEN
+	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
+	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
+	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
+END_IF 
 
 (* ############################################################################################################## *)
 (* ###################################### *)
@@ -1153,7 +1153,6 @@ IF (NOT xMBErr_FAULT) THEN
 	machine.cmd.init:= FALSE;
 	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
 	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	ETH_FL2ToFL1_CentrPSE_Stop:= FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.IDLE;	
 END_IF
 
