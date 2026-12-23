@@ -24,9 +24,9 @@ Różnice, które zmieniają działanie. Żadnej nie sprawdzano na maszynie.
 | 3 | `worker_Filler_PML_station_ctrl`, Clearing | czeka do 10 s, aż PackML wejdzie w Clearing | nie czeka, może przerwać Clearing zbyt wcześnie | wziąć FL1 |
 | 4 | `starting`, krok 1000 | kasuje statystykę wydajności przy każdym starcie | nie kasuje | wziąć FL1 |
 | 5 | `MB_StartStop`, włączenie trybu transparentnego | nic | ustawia `firstCycle`, więc dozowanie zaczyna od pierwszego cyklu z decyzją operatora | wziąć FL2 do obu |
-| 6 | `MOTIONS_PWR`, załączenie napędów Y i P | E-stop i gotowość fillera | dodatkowo `emergencyDelayed` (2 s po załączeniu zasilania) | zostawić do etapu 4, bo sygnał liczy `worker_machine` |
+| 6 | `MOTIONS_PWR`, załączenie napędów Y i P | E-stop i gotowość fillera | dodatkowo `emergencyDelayed` (2 s po załączeniu zasilania) | wziąć FL2 do obu, sygnał jest liczony tak samo w obu projektach |
 
-**Stan 2026-12-23:** punkty 1–5 przyjęte i wdrożone, punkt 6 czeka na etap 4.
+**Stan 2026-12-23:** punkty 1–6 przyjęte i wdrożone.
 
 Uwaga do punktu 3: po przejściu sekwencji wpływ jest mniejszy, niż opisano w tabeli. Krok Clearing zaczyna się dopiero, gdy PackML jest już w Clearing, więc oczekiwanie kończy się zwykle po jednym cyklu.
 
@@ -75,6 +75,8 @@ Abort po zaniku `emergencyDelayed` jest w FL1 rozbity na dwa miejsca (`controlSt
 **Partia 1, wdrożona 2026-12-23:** `POU_Main`, `POU_Medium`, `POU_Slow`, `worker_drives`, `worker_pump`. Kod stacji jest w akcjach programu `TASK/worker_station` (`stMachine`, `stPackML`, `stMedium`, `stSlow`, `stPump`). W FL2 akcje są puste.
 
 **Partia 2, wdrożona 2026-12-23:** `MB_SendAlarm`, `write_alarms_array`, `MOTION_DIAG`. Akcje `stAxisDiag`, `stAlarmText`, `stAlarmSend`; wysyłka na panel PDP to osobny program FL1 `MB_SendAlarm_PDP`. Numery tekstów osi Y i P są w `worker_line_config`.
+
+**Partia 3, wdrożona 2026-12-23:** `MOTIONS_INIT`, `MOTIONS_MAIN`, `MOTIONS_PWR`, `SR_Motion`. Akcje `stMotionData`, `stSercosCheck`, `stAxisPower`, `stAxisType`, `stAxisInit`, `stMotions` oraz sygnały `xSercosLost`, `xAxesPowered`, `xAxesError` (w FL2 stałe). Emulacja E3D usunięta z FL1.
 
 ## D. Zostają osobne
 

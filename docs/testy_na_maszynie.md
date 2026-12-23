@@ -2,7 +2,7 @@
 
 Lista testów FL1 i FL2 po zmianach od 14.12.2026. Kod się kompiluje, ale **żadnej z tych zmian nie sprawdzono jeszcze na maszynie**.
 
-Stan listy: 23.12.2026, `main` `bf5a3b4`. Każda kolejna zmiana w PLC, która wymaga testu, trafia tutaj.
+Stan listy: 23.12.2026, `main` `c823bdc`. Każda kolejna zmiana w PLC, która wymaga testu, trafia tutaj.
 
 **Jak używać**
 - Rób testy w kolejności rozdziałów: najpierw bezpieczeństwo i wejścia, potem ruch bez produktu, woda i na końcu produkcja.
@@ -33,12 +33,12 @@ Stan listy: 23.12.2026, `main` `bf5a3b4`. Każda kolejna zmiana w PLC, która wy
 |---|---|---|---|---|---|
 | 1.1 | FL1+FL2 | Uruchomić sterownik i sprawdzić Sercos | Faza CP4, bez błędów topologii (w FL2 tylko N1 i P1) | FIL-41 | |
 | 1.2 | FL1+FL2 | Monitor tasków w Machine Expert: Fastest, Faster, SR | Fastest średnio wyraźnie poniżej 2 ms, brak przekroczeń watchdog | FIL-03, FIL-04 | |
-| 1.3 | FL1+FL2 | Porównać stany wejść z ekranem diagnostyki, wysterować ręcznie po jednym wyjściu z każdego modułu (TM3, Festo, E3D) | Reaguje właściwy element, także przesunięte adresy Festo dysz i zaworów według schematu | FIL-24, FIL-30a | |
+| 1.3 | FL1+FL2 | Porównać stany wejść z ekranem diagnostyki, wysterować ręcznie po jednym wyjściu z każdego modułu (TM3, Festo) | Reaguje właściwy element, także przesunięte adresy Festo dysz i zaworów według schematu | FIL-24, FIL-30a | |
 | 1.4 | FL1+FL2 | Sprawdzić czujnik HH zbiornika z PDP (403029.0) przy niepełnym zbiorniku | Wartość 1. **Sprawdzić przed resztą:** przy 0 alarm zatrzyma filler 2 min po starcie PLC | FIL-19 | |
 | 1.5 | FL1+FL2 | E-stop na postoju w stanie Stopped, przy gotowym zbiorniku | Stan Aborted, napędy bez zezwolenia | FIL-30a | |
 | 1.6 | FL1+FL2 | E-stop w pracy (najpierw bez produktu) | Stan Aborted, napędy bez zezwolenia | FIL-30a, FIL-29 | |
 | 1.7 | FL2 | Otworzyć osłonę w pracy | Maszyna się zatrzymuje | FIL-30a | |
-| 1.8 | FL1+FL2 | Po E-stopie przywrócić zasilanie, odczekać 2 s, Reset i start | Przejście przez Clearing do Stopped, potem normalny start bez nowych alarmów | FIL-30a, FIL-30b | |
+| 1.8 | FL1+FL2 | Po E-stopie przywrócić zasilanie, odczekać 2 s, Reset i start | Przejście przez Clearing do Stopped, potem normalny start bez nowych alarmów. Osie N1 i P1 załączają się ok. 2 s po powrocie zasilania (w FL1 to nowe zachowanie) | FIL-30a, FIL-30b | |
 | 1.9 | FL2 | Odłączyć na ponad 5 s komunikację kolejno z MC, PDP i FL1, potem ją przywrócić | Alarm pojawia się i zostaje po powrocie komunikacji. Po skasowaniu znika i nie wraca | FIL-30a | |
 | 1.10 | FL1+FL2 | Zdjąć powietrze i safety przy otwartych zaworach zbiornika, potem przywrócić | Brak alarmów pozycji zaworów | FIL-62 | |
 | 1.11 | FL1+FL2 | Zablokować mechanicznie jeden zawór zbiornika i wydać polecenie ruchu | Alarm po czasie, przy właściwym zaworze | FIL-58, FIL-62 | |
@@ -64,6 +64,9 @@ Stan listy: 23.12.2026, `main` `bf5a3b4`. Każda kolejna zmiana w PLC, która wy
 | 2.14 | FL1 | Odczytać parametr napędu PSE, najlepiej ujemny | Zgodny z wartością w napędzie | FIL-71 | |
 | 2.15 | FL1+FL2 | Trace osi N1: moment i błąd nadążania | Brak błędów napędu, moment poniżej 80 % maksymalnego | FIL-10 | |
 | 2.16 | FL1+FL2 | Pozycja mycia dysz 2700 (oś P) | Dysze stoją nad właściwym miejscem, bez kolizji. Do weryfikacji po zmontowaniu maszyny | FIL-30a | |
+| 2.17 | FL1 | Osie rotatora R1–R4: załączenie po starcie PLC i po E-stopie, ruch, ustawianie zera | Bez zmian względem dawnego działania. Kod przeniesiono do `worker_station` | FIL-30b | |
+| 2.18 | FL1 | Wywołać błąd jednego napędu R1–R4, potem Reset | Alarm właściwej osi, po resecie napęd wraca do pracy | FIL-30b | |
+| 2.19 | FL2 | Załączenie osi N1 i P1 po starcie PLC | Inicjalizacja napędów kończy się bez czekania na osie rotatora | FIL-30b | |
 
 ## 3. Cykl bez produktu
 
@@ -165,3 +168,4 @@ Warunek: wyjaśniony punkt 0.2.
 | Data | Zmiana |
 |---|---|
 | 23.12.2026 | Pierwsza wersja: testy po zadaniach FIL-03 do FIL-72 i FIL-30b do partii 2 grupy C |
+| 23.12.2026 | FIL-30b, partia 3 grupy C: nowe testy 2.17–2.19, uzupełniony 1.8, z 1.3 usunięta emulacja E3D |
