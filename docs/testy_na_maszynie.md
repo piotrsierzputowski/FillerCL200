@@ -2,7 +2,7 @@
 
 Lista testów FL1 i FL2 po zmianach od 14.12.2026. Kod się kompiluje, ale **żadnej z tych zmian nie sprawdzono jeszcze na maszynie**.
 
-Stan listy: 23.12.2026, `main` `6e6ce76`. Każda kolejna zmiana w PLC, która wymaga testu, trafia tutaj.
+Stan listy: 23.12.2026, `main` `6647b2d`. Każda kolejna zmiana w PLC, która wymaga testu, trafia tutaj.
 
 **Jak używać**
 - Rób testy w kolejności rozdziałów: najpierw bezpieczeństwo i wejścia, potem ruch bez produktu, woda i na końcu produkcja.
@@ -95,6 +95,8 @@ Najpierw wolno i bez butelek.
 | 3.19 | FL1 | Start, Stop, Reset i Abort z przycisków rotatora na HMI | Reaguje tylko rotator | FIL-30b | |
 | 3.20 | FL1 | Przyciski globalne przy FL2 w trybie innym niż produkcja | Polecenia wykonuje FL1 | FIL-30b | |
 | 3.21 | FL2 | Globalny Abort z HMI FL1, FL2 w produkcji. Potem Reset FL2 i ponownie Abort | FL2 przechodzi w Aborted za każdym razem, FL1 kasuje komendę po odpowiedzi | FIL-30b | |
+| 3.22 | FL1+FL2 | Przełączyć tryb fillera na HMI: produkcja, mycie, odpowietrzanie, wyłączony | Najpierw Abort, potem właściwy tryb PackML. Drugi filler nie reaguje | FIL-30b | |
+| 3.23 | FL1 | Wywołać utratę inicjalizacji FL1 w czasie pracy rotatora i na jego postoju | Pracujący rotator przechodzi w Aborted, stojący w Stopped | FIL-30b | |
 
 ## 4. Alarmy, ostrzeżenia i HMI
 
@@ -109,6 +111,8 @@ Najpierw wolno i bez butelek.
 | 4.7 | FL1+FL2 | Ustawić licznik na 65530 i przejść przez 65535 i 65536 | HMI liczy dalej poprawnie | FIL-71 | |
 | 4.8 | FL2 | Zatrzymać i uruchomić produkcję | Statystyka wydajności zaczyna od zera | FIL-30b | |
 | 4.9 | FL1 | Praca rotatora, pomp próżniowych i PSE kamery rotatora | Bez zmian: ruchy, alarmy i dane pomp na HMI. Kod przeniesiono do `worker_station` i `MB_SendAlarm_PDP` | FIL-30b, 48, 65 | |
+| 4.10 | FL1 | Licznik sztuk i wydajność na HMI: produkuje tylko FL1, tylko FL2, potem oba | Tylko FL2: dane FL2. W pozostałych przypadkach dane FL1 | FIL-30b | |
+| 4.11 | FL1 | Globalny stan PackML na HMI (%MW1237) przy FL2 w produkcji i w innym trybie | FL2 w produkcji: tryb i stan FL2, w innym trybie: FL1 | FIL-30b | |
 
 ## 5. Zbiornik, mycie i odpowietrzanie (na wodzie)
 
@@ -174,3 +178,4 @@ Warunek: wyjaśniony punkt 0.2.
 | 23.12.2026 | Pierwsza wersja: testy po zadaniach FIL-03 do FIL-72 i FIL-30b do partii 2 grupy C |
 | 23.12.2026 | FIL-30b, partia 3 grupy C: nowe testy 2.17–2.19, uzupełniony 1.8, z 1.3 usunięta emulacja E3D |
 | 23.12.2026 | FIL-30b, partia 4 grupy C: nowe testy 3.18–3.21 |
+| 23.12.2026 | FIL-30b, partia 5 grupy C: nowe testy 3.22, 3.23, 4.10 i 4.11 |
