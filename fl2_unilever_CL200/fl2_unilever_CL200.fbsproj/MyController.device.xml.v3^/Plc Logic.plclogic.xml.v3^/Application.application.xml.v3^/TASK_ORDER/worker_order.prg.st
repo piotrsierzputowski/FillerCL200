@@ -20,13 +20,13 @@ __IMPLEMENTATION__
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 wCnt_Filled_L:= DINT_TO_WORD (machine.actOrderParam.diCnt_Filled);
-wCnt_Filled_H:= DINT_TO_WORD (machine.actOrderParam.diCnt_Filled/16#FFFF);
+wCnt_Filled_H:= DINT_TO_WORD (machine.actOrderParam.diCnt_Filled/65536);
 
 wCnt_ToProduce_L:= DINT_TO_WORD (machine.actOrderParam.diCnt_ToProduce);
-wCnt_ToProduce_H:= DINT_TO_WORD (machine.actOrderParam.diCnt_ToProduce/16#FFFF);
+wCnt_ToProduce_H:= DINT_TO_WORD (machine.actOrderParam.diCnt_ToProduce/65536);
 
 wCnt_OutProduced_L:= DINT_TO_WORD (machine.actOrderParam.diCnt_Produced);
-wCnt_OutProduced_H:= DINT_TO_WORD (machine.actOrderParam.diCnt_Produced/16#FFFF);
+wCnt_OutProduced_H:= DINT_TO_WORD (machine.actOrderParam.diCnt_Produced/65536);
 
 
 actOrderParam:= machine.actOrderParam;

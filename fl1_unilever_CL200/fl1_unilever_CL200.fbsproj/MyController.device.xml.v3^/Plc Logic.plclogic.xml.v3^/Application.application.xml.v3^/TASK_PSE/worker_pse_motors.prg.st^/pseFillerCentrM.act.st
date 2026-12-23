@@ -37,7 +37,7 @@ machine.pseFillerCentr_M.ethIP.wActualPosH				:= iwPSE_FillerCentrM_actual_PosH;
 machine.pseFillerCentr_M.InSingleMot.ActualSpeed		:= iwPSE_FillerCentrM_actual_speed;
 machine.pseFillerCentr_M.InSingleMot.ParamIdent			:= iwPSE_FillerCentrM_PKE;
 machine.pseFillerCentr_M.InSingleMot.Index				:= iwPSE_FillerCentrM_IND;
-machine.pseFillerCentr_M.InSingleMot.ParamValue			:= iwPSE_FillerCentrM_PWE_L + (16#FFFF * iwPSE_FillerCentrM_PWE_H);
+machine.pseFillerCentr_M.InSingleMot.ParamValue			:= WORD_TO_UDINT(iwPSE_FillerCentrM_PWE_L) + WORD_TO_UDINT(iwPSE_FillerCentrM_PWE_H) * UDINT#65536;
 
 machine.pseFillerCentr_M.ethIP.wStatusWord				:=  iwPSE_FillerCentrM_status_word;
 

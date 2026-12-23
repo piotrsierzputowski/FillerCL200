@@ -217,7 +217,7 @@ ELSE
 	machine.CorrectPositions.ClearCorrection();
 END_IF
 
-rTotalDose := wMB_Plc_TotalDoseL + wMB_Plc_TotalDoseH*16#FFFF;
+rTotalDose := UDINT_TO_REAL(WORD_TO_UDINT(wMB_Plc_TotalDoseL) + WORD_TO_UDINT(wMB_Plc_TotalDoseH) * UDINT#65536);
 
 machine.CorrectPositions.param.deadband:=wMB_PosValveCorrDeadband;
 
@@ -229,7 +229,7 @@ ELSIF xMB_AutoVentingStart AND NOT machine.fillerAutoVenting.state.firstNozzleTe
 	machine.CorrectPositions.param.dose:= VENTING_TEST_DOSE;
 ELSE
 	machine.CorrectPositions.param.dosingTime:=WORD_TO_REAL(wMB_PosValveCorrDosingTime)/10.0;
-machine.CorrectPositions.param.dose:=(wMB_Plc_TotalDoseL + wMB_Plc_TotalDoseH*16#FFFF)/10;
+machine.CorrectPositions.param.dose:= UDINT_TO_REAL((WORD_TO_UDINT(wMB_Plc_TotalDoseL) + WORD_TO_UDINT(wMB_Plc_TotalDoseH) * UDINT#65536)/10);
 END_IF
 
 machine.CorrectPositions.param.positionChange:=wMB_PosValveCorrDeltaPos;
