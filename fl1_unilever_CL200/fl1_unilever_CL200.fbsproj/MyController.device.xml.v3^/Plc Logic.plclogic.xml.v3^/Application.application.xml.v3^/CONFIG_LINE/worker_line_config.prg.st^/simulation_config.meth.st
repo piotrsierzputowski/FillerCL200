@@ -39,6 +39,8 @@ machine.lineConfig.maintainTankLevel_bypass_Cleaning := TRUE; //1 - control leve
 
 machine.Y_errorCode.motorName:='52A1';
 machine.P_errorCode.motorName:='54A1';
+machine.Y_errorCode.dynamicTextNumber:=9;	// HMI FL1.ALARM.2
+machine.P_errorCode.dynamicTextNumber:=10;	// HMI FL1.ALARM.128
 rotatormachine.R1_errorCode.motorName:='82A1';
 rotatormachine.R2_errorCode.motorName:='84A1';
 rotatormachine.R3_errorCode.motorName:='86A1';

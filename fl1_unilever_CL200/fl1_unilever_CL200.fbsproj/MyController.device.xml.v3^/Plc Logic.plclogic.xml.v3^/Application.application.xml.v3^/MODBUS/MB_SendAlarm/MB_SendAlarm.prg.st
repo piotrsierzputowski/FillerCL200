@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM MB_SendAlarm
 (*
-	Purpose     : Builds the active alarm array and sends alarm texts over TCP to the HMI and PDP panels.
+	Purpose     : Builds the active alarm array and sends alarm texts over TCP to the HMI, station texts through worker_station.
 	Called from : POU_Slow
 *)
 VAR_INPUT
@@ -29,23 +29,17 @@ VAR
 	
 	TON_WaitForConnect	: TON;
 	HMI					: TCPUDP.FB_TCPClient;	
-	HMI_PDP					: TCPUDP.FB_TCPClient;	
 		
 	HMI_rcvTxt			: STRING;
 	HMI_rcvCnt			: UDINT;
-	HMI_rcvCnt_PDP		: UDINT;
 	HMI_udpRxBuff		: ARRAY[1..255] OF BYTE;
-	HMI_udpRxBuff_PDP		: ARRAY[1..255] OF BYTE;
 	HMI_i 				: INT;
 	
 	xStartSend			: BOOL;
 	distep_tcp_send		: DINT:= 0;
 	HMI_data 			: ARRAY[1..255] OF BYTE;
-	HMI_data_PDP 			: ARRAY[1..255] OF BYTE;
 	HMI_dataStr			: STRING(255);
-	HMI_dataStr_PDP			: STRING(255);
 	HMI_dataLen			: UDINT:= 255;
-	HMI_dataLen_PDP			: UDINT:= 255;
 	
 	udi_textID			: UDINT;
 	str_text			: STRING(255);
@@ -61,9 +55,7 @@ VAR
 	udiIndex					: UDINT := 0;
 	
 	HMI_OK		: BOOL := FALSE;
-	HMI_OK_PDP		: BOOL := FALSE;
 	HMI_process		: DINT;	
-	HMI_process_PDP		: DINT;	
 	HMI_rcvCode		: STRING;
 	HMI_arrBufSend	: ARRAY[1..255] OF BYTE;
 	HMI_arrBufRcv	: ARRAY[1..255] OF BYTE;
@@ -72,7 +64,6 @@ VAR
 	HMI_testSend	: STRING;
 	HMI_QR_testSend		: UDINT;
 	HMI_TON_WaitForConnect	: TON;
-	HMI_TON_WaitForConnect_PDP	: TON;
 	HMI_rcvTxt_Len		: INT;
 	HMI_send			: BOOL;	
 	HMI_conActive		: INT;
@@ -80,7 +71,6 @@ VAR
 	HMI_acceptCounter	: UDINT;
 	HMI_conOK			: BOOL;
 	HMI_IP			: 	STRING(80) := '172.16.141.251';
-	HMI_IP_PDP			: 	STRING(80) := '172.16.141.215';
 	HMI_subNetMask	:	STRING(80) := '255.255.255.255';
 	HMI_countOK		:	INT:=	16;
 	HMI_port		:	UINT:=	2002;	
@@ -105,12 +95,10 @@ VAR
 	
 	fb_TON_TCP_CommDelay		: TON;
 	
-	fb_TON_TCP_CommDelay_PDP	: TON;
 
 END_VAR
 __IMPLEMENTATION__
 HMI_IP:= machine.lineConfig.hmi_ip;
-HMI_IP_PDP:= machine.lineConfig.hmi_pdp_ip;
 
 write_alarms_array();
 // text only after the HMI has read the alarm register
@@ -118,4 +106,4 @@ FOR idx:=0 TO G_AlarmDetailsMax DO
 	G_Alarm_Array[idx].sendDelay(IN:= G_Alarm_Array[idx].toSend, PT:= T#500MS);
 END_FOR
 tcp_connect ();
-tcp_connect_hmi_pdp();
+worker_station.stAlarmSend ();

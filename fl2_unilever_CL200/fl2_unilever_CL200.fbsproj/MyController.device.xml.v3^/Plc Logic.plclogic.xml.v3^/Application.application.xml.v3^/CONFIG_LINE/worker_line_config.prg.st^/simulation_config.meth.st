@@ -36,6 +36,8 @@ machine.lineConfig.MES							:= LINE_MES_CONFIG_ENUM.SIMULATION;
 
 machine.Y_errorCode.motorName:='56A1';
 machine.P_errorCode.motorName:='58A1';
+machine.Y_errorCode.dynamicTextNumber:=11;	// HMI FL2.ALARM.2
+machine.P_errorCode.dynamicTextNumber:=12;	// HMI FL2.ALARM.128
 
 machine.CPX_1.drive.i_sDeviceName := 'Device 480A1';
 machine.CPX_1.drive.i_iNumberOfModules := 13;
