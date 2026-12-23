@@ -31,7 +31,7 @@ ETH_FLToMC_SDI_Out.Done[0]	:= machine.filler_data_station.StationOut.Done[0];
 ETH_FLToMC_SDI_Out.Done[1]	:= machine.filler_data_station.StationOut.Done[1];
 ETH_FLToMC_SDI_Out.Done[2]	:= machine.filler_data_station.StationOut.Done[2];
 
-ETH_FLToMC_SDI_Out.xSafeToMoveCarriers:=  machine.io.in.CentrOpenSensor AND xNozzleSafetyPos;//machine.io.in.CentrOpenSensor 
+ETH_FLToMC_SDI_Out.xSafeToMoveCarriers:=  machine.io.in.CentrOpenSensor AND xNozzleSafetyPos; 
 
 IF fl_production THEN
 	// FIL-08: with NozzlesPos_ReleaseCarrier set (> Wait), the carriers may move once N1 is at or above it (going up)
@@ -52,13 +52,14 @@ END_IF
 
 (* ######################################################################################################################### *)
 (* ######################################################################################################################### *)
+worker_station.stComm ();
+
 machine.watchdog_FL.param.timeout:=5*1000;
 machine.watchdog_FL.param.watchdog_type:=2;
-machine.watchdog_FL.param.watchdog_bool:=ETH_FL2ToFL1.watchdog;
-machine.watchdog_FL.param.watchdog_cnt:=ETH_FL2ToFL1_Cnt;
 machine.watchdog_FL(
 	param:=machine.watchdog_FL.param);
 	
+// FIL-30a: communication alarms stay until cleared
 IF	machine.watchdog_FL.state.error THEN
 	xMBErr_CommErrorFL1:=TRUE;
 END_IF
@@ -66,7 +67,6 @@ END_IF
 (* ######################################################################################################################### *)
 machine.watchdog_PDP.param.timeout:=5*1000;
 machine.watchdog_PDP.param.watchdog_type:=1;
-machine.watchdog_PDP.param.watchdog_bool:=ETH_PDPToFL1.watchdog;
 machine.watchdog_PDP(
 	param:=machine.watchdog_PDP.param);
 

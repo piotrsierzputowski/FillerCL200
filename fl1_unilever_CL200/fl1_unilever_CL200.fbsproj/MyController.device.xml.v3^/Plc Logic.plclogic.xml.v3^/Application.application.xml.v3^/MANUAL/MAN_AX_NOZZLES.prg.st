@@ -243,27 +243,17 @@ machine.nozzleManagement.drive.stop ();
 distep_NozzleMng:= 40;	
 
 (* ################### *)
-40: // command centring device to home position, go 50
-machine.pseCentrFiller.drive.moveHomePosition();
+40: // command centring device to home position (FL1), go 50
+worker_station.stCentrHomeCmd ();
 distep_NozzleMng:= 50;	
 
 (* ###################################### *)
-50: // wait centring home (or within 10 mm), go 60; error/alarm go 5000
-IF (NOT machine.pseCentrFiller.state.runing) AND (NOT machine.pseCentrFiller.state.done) THEN
-	machine.pseCentrFiller.drive.moveHomePosition();
-END_IF
-
-IF machine.pseCentrFiller.state.done THEN
-	distep_NozzleMng:= 60;	
-ELSIF ABS (machine.pseCentrFiller.state.actualPos_mm - machine.pseCentrFiller.param.homePos) < CENTR_HOME_DONE_TOL THEN 
-	distep_NozzleMng:= 60;	
-ELSIF machine.pseCentrFiller.state.err THEN
-	machine.pseCentrFiller.drive.stopMove ();
-	xMBErr_PozCentr:= TRUE;
-	distep_NozzleMng:= 5000;	
-ELSIF machine.state.globalAlarm THEN
-	machine.pseCentrFiller.drive.stopMove ();
-	distep_NozzleMng:= 5000;	
+50: // wait centring home (FL2: done at once), go 60; error/alarm go 5000
+worker_station.stCentrHome ();
+IF worker_station.xCentrHomeDone THEN
+	distep_NozzleMng:= 60;
+ELSIF worker_station.xCentrHomeError THEN
+	distep_NozzleMng:= 5000;
 END_IF 
 
 (* ###################################### *)

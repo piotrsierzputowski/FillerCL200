@@ -42,7 +42,6 @@ machine.tray(
 		param:= machine.tray.param, 
 		state=> );
 		
-// FL2 has no physical tray: machine.tray.state.out goes to FL1 as ETH_FL2ToFL1_Tray (worker_mc_filler), FIL-59
 
 (* ############################################################################################################## *)
 (* Center *)
@@ -57,22 +56,26 @@ machine.center.sens.disable			:= FALSE;
 machine.center.sens.in				:= FALSE;
 
 // FIL-30a (FL1 = FL2): open sensor always checked, close sensor only with xMBPar_CheckCentrClose;
-// both skipped when FL2 does not produce (then FL1 drives the outputs and checks the sensors)
+// both skipped when the other filler drives the outputs and checks the sensors
+worker_station.stActSens ();
 machine.center(
 		sens:= machine.center.sens, 
 		active:= machine.state.active OR  machine.state.startDosing, 
-		inEndSensor:= machine.io.in.CentrOpenSensor OR (NOT machine.param.fl2_production),	
-		outEndSensor:= machine.io.in.CentrCloseSensor OR (NOT xMBPar_CheckCentrClose) OR (NOT machine.param.fl2_production), 
+		inEndSensor:= machine.io.in.CentrOpenSensor OR worker_station.xCentrSensSkip,	
+		outEndSensor:= machine.io.in.CentrCloseSensor OR (NOT xMBPar_CheckCentrClose) OR worker_station.xCentrSensSkip, 
 		param:= machine.center.param, 
 		state=> );
 
-// FL2 has no physical centring device: machine.center.state.out goes to FL1 as ETH_FL2ToFL1_Center (worker_mc_filler), FIL-59
-
 IF machine.center.state.inErr THEN
 	xMBErr_CenterDeviceOpenSensor:= TRUE;
+	
 END_IF
 IF machine.center.state.outErr THEN
 	xMBErr_CenterDeviceCloseSensor:= TRUE;
+	
 END_IF
 
+(* ############################################################################################################## *)
+(* Outputs *)
+worker_station.stActOut ();
 (* ############################################################################################################## *)

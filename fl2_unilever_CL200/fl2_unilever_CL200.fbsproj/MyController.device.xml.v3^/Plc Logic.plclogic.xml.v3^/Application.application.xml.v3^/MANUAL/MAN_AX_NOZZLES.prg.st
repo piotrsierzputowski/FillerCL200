@@ -39,7 +39,7 @@ xMBStop_Nozzle_HOME:= wMBStop_NozzleAxis.0;
 xMBRun_NozzleMoveToOutside	:= wMBRun_NozzleAxis.5;
 xMBStop_NozzleMoveToOutside	:= wMBStop_NozzleAxis.5;
 
-(* ################################################################################################################################ *)
+
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
@@ -207,7 +207,7 @@ END_CASE
 (* ################################################################################################################################ *)
 
 
-
+(* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)
 CASE distep_NozzleMng OF
@@ -243,7 +243,21 @@ machine.nozzleManagement.drive.stop ();
 distep_NozzleMng:= 40;	
 
 (* ################### *)
-40: // done: clear request, nozzle mgmt errors and init flags, back to 0
+40: // command centring device to home position (FL1), go 50
+worker_station.stCentrHomeCmd ();
+distep_NozzleMng:= 50;	
+
+(* ###################################### *)
+50: // wait centring home (FL2: done at once), go 60; error/alarm go 5000
+worker_station.stCentrHome ();
+IF worker_station.xCentrHomeDone THEN
+	distep_NozzleMng:= 60;
+ELSIF worker_station.xCentrHomeError THEN
+	distep_NozzleMng:= 5000;
+END_IF 
+
+(* ###################################### *)
+60: // done: clear request, nozzle mgmt errors and init flags, back to 0
 xMBRun_NozzleMoveToOutside:= FALSE;
 wMBRun_NozzleAxis.5 := FALSE;
 machine.nozzleManagement.drive.clrErr ();
@@ -251,6 +265,15 @@ CLR_INIT ();
 machine.state.nozzleMoveToOutside:= FALSE;
 distep_NozzleMng:= 0;	
 
+
+(* ###################################### *)
+5000: // error: clear request, nozzle mgmt errors and init flags, back to 0
+xMBRun_NozzleMoveToOutside:= FALSE;
+wMBRun_NozzleAxis.5 := FALSE;
+machine.nozzleManagement.drive.clrErr ();
+CLR_INIT ();
+machine.state.nozzleMoveToOutside:= FALSE;
+distep_NozzleMng:= 0;	
 
 END_CASE
 

@@ -23,12 +23,8 @@ ROZNE TASK/worker_station.prg.st^/*
 # --- Etap 3: male roznice, do zastapienia parametrami stacji
 ROZNE CONFIG_LINE/worker_line_config.prg.st^/simulation_config.meth.st
 ROZNE MACHINE/MACHINE_GENERAL.struct
-ROZNE MANUAL/MAN_AX_NOZZLES.prg.st
 ROZNE SR_Motion.prg.st^/InOut.act.st
-ROZNE TASK/worker_actuators.prg.st
-ROZNE TASK/worker_mc_filler.prg.st
 ROZNE TASK_PACKML_FL/GVL_PackML.gvl
-ROZNE TASK_PACKML_FL/worker_Filler_PML_station_ctrl.prg.st^/States/clearing.meth.st
 
 # --- Etap 4: po testach FIL-30a na maszynie
 ROZNE MANUAL/E_ManInitStep.enum
