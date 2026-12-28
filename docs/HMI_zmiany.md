@@ -31,7 +31,7 @@ Sprawdzone skryptem: poprawność XML, tłumaczenia wszystkich nowych Id, każdy
 
 Do zrobienia przez użytkownika:
 - commit w repozytorium `HMI config`;
-- kolumny nowych parametrów w bazie receptur, jeśli UniTouch nie doda ich sam;
+- skopiowanie baz receptur na panel: 18 nowych parametrów jest dodanych 28.12.2026 w `def.sqlite` i `L7_fl.sqlite` z wartościami domyślnymi. Kolumny, których brakuje w bazie, UniTouch dodaje sam przy starcie;
 - mniejsza wartość „Time of emptying the tank by one nozzle” w recepturach: 30 s × 32 wylewki = 16 min.
 
 ## 1. Parametry (rejestry)
