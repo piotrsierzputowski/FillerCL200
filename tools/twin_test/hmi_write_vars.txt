@@ -73,6 +73,7 @@ wMBPar_Venting
 wMBRun_BufferValves
 wMBRun_CentrMove
 wMBRun_CentrStep
+wMBRun_CentrZero
 wMBRun_Cleaning
 wMBRun_Confirm
 wMBRun_Manual
@@ -85,6 +86,7 @@ wMBRun_TankOptions
 wMBRun_TankValves
 wMBStop_BufferValves
 wMBStop_CentrStep
+wMBStop_CentrZero
 wMBStop_Cleaning
 wMBStop_Manual
 wMBStop_NozzleAxis
@@ -105,6 +107,7 @@ wMBStr_SealingCleanValve
 wMBStr_TankClearAck
 wMB_AirPressureMax
 wMB_AirPressureMin
+wMB_AutoClean_DrainTime
 wMB_AutoVentCycleRepeat
 wMB_AutoVentFinalRinse
 wMB_BlowingPointPressureMeasureBuffertank
@@ -145,6 +148,7 @@ wMB_Burkert7Setpoint
 wMB_Burkert8Setpoint
 wMB_Burkert9Setpoint
 wMB_BurkertAllSetPoint
+wMB_BurkertHighFlowOffset
 wMB_CentringStartDelay
 wMB_CleaingManifoldBlow
 wMB_CleaingTankBlowClose
@@ -231,6 +235,7 @@ wMB_SlideVacumPumpSpeed
 wMB_TankClean_AfterEmptyingTankTime
 wMB_TankClean_CyclesNumber
 wMB_TankClean_EmptyingNozzleTime
+wMB_TankClean_EmptyingSectionTime
 wMB_TankClean_EmptyingTankTime
 wMB_TankClean_InletValveCleaningTime
 wMB_TankClean_SprayballCleanIdleTime
@@ -242,6 +247,8 @@ wMB_TestCyclesVenting
 wMB_TimeForEmpty
 wMB_TimeOFF_AirpressureFeedingBuffertank_S
 wMB_TimeON_AirpressureFeedingBuffertank_S
+wMB_TotalDosePercentageHighFlow
+wMB_TotalDosePercentageLowFlow
 wMB_timeInLoopNozzleClean
 wWarn0_CLR
 xMB_CageConveyorAcc
