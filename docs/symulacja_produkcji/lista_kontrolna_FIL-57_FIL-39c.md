@@ -23,24 +23,32 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 
 | Nr | Czynność | Oczekiwany wynik | FL1 | FL2 |
 |---|---|---|---|---|
-| A1 | Oba projekty w ME: symulacja, Login z pobraniem programu, Start. Uruchomić pośrednik i oba mosty | Pośrednik wypisuje `exchange FL1 <-> FL2: running`, panel PLC zielony dla obu | | |
-| A2 | W panelu PLC każdego fillera: „Safety: wszystko OK”, „Wejścia z modelu”, „Osie symulowane”, „Maskuj komunikację”, „Model MC + interfejs MC” | Brak komunikatu „Brak twin_… w PLC” | | |
-| A3 | Wczytać recepturę, skasować alarmy | Brak aktywnych alarmów | | |
-| A4 | Online w ME: `CIP_CommOk` i `CIP_Inputs.CIP_Purge_ready` | Oba TRUE. Bez `CIP_Purge_ready` opróżnianie czeka na starcie bez alarmu | | |
+| A1 | Oba projekty w ME: symulacja, Login z pobraniem programu, Start. Uruchomić pośrednik i oba mosty | Pośrednik wypisuje `exchange FL1 <-> FL2: running`, panel PLC zielony dla obu | OK | OK |
+| A2 | W panelu PLC każdego fillera: „Safety: wszystko OK”, „Wejścia z modelu”, „Osie symulowane”, „Maskuj komunikację”, „Model MC + interfejs MC” | Brak komunikatu „Brak twin_… w PLC” | OK | OK |
+| A3 | Wczytać recepturę, skasować alarmy | Brak aktywnych alarmów | OK | bez alarmów, brak receptury |
+| A4 | Online w ME: `CIP_CommOk` i `CIP_Inputs.CIP_Purge_ready` | Oba TRUE. Bez `CIP_Purge_ready` opróżnianie czeka na starcie bez alarmu | OK | OK |
 
 ### B. Produkcja
 
 | Nr | Czynność | Oczekiwany wynik | FL1 | FL2 |
 |---|---|---|---|---|
-| B1 | Tryb Production, inicjalizacja z HMI | Osie zbazowane, PackML w Idle | | |
-| B2 | Uruchomić zbiornik | Poziom rośnie do zadanego, ciśnienie równe zadanemu | | |
-| B3 | Start z HMI, potwierdzić pytanie o pierwszy cykl, jeśli się pojawi | PackML w Execute | | |
-| B4 | Co najmniej 10 cykli bez przerwy | Nośniki się zmieniają, żaden krok się nie zatrzymuje | | |
-| B5 | Dawki na HMI | Wszystkie dysze blisko dawki zadanej | | |
-| B6 | Obserwować odjazd nośników | Ruszają dopiero przy `xSafeToMoveCarriers` | | |
-| B7 | Widok 3D „Na żywo z PLC” | Belka, centrownik z listwami, rynienka, zawory dysz i butelki zgodne z krokiem PLC | | |
-| B8 | Lista alarmów po 10 cyklach | Brak alarmów i ostrzeżeń, których nie wywołał test | | |
-| B9 | Stop z HMI, potem Reset i Start | Zatrzymanie do Stopped, produkcja rusza ponownie | | |
+| B1 | Tryb Production, inicjalizacja z HMI | Osie zbazowane, PackML w Idle | OK | |
+| B2 | Uruchomić zbiornik | Poziom rośnie do zadanego, ciśnienie równe zadanemu | OK | |
+| B3 | Start z HMI, potwierdzić pytanie o pierwszy cykl, jeśli się pojawi | PackML w Execute | Cykl OK, stan **Suspended** zamiast Execute (uwaga 1) | |
+| B4 | Co najmniej 10 cykli bez przerwy | Nośniki się zmieniają, żaden krok się nie zatrzymuje | OK, 96 partii | |
+| B5 | Dawki na HMI | Wszystkie dysze blisko dawki zadanej | OK | |
+| B6 | Obserwować odjazd nośników | Ruszają dopiero przy `xSafeToMoveCarriers` | OK | |
+| B7 | Widok 3D „Na żywo z PLC” | Belka, centrownik z listwami, rynienka, zawory dysz i butelki zgodne z krokiem PLC | OK | |
+| B8 | Lista alarmów po 10 cyklach | Brak alarmów i ostrzeżeń, których nie wywołał test | OK | |
+| B9 | Stop z HMI, potem Reset i Start | Zatrzymanie do Stopped, produkcja rusza ponownie | OK | |
+
+### Uwagi z testów 28.12.2026 (FL1, godz. 14:38–14:55)
+
+1. PackML FL1 był przez całą produkcję w stanie Suspended. Filler przechodzi w Suspended, gdy MC nie zgłasza stanu Execute (`machine.state.suspendCondition`), a model MC (`worker_twinMC`) nie ustawia `ETH_PackMLToFl_MCpackMLState.execute`. To brak w symulacji, nie w programie fillera. Do poprawienia przed zamknięciem FIL-57.
+2. Średni odstęp partii w symulacji to 8,6 s (7–10 s). Nie jest to pomiar wydajności maszyny.
+3. Zmiana trybu na Emptying w trakcie produkcji dała Aborted. Po powrocie do Production, Reset i Start produkcja ruszyła.
+4. Stara karta przeglądarki pytała o usuniętą zmienną `wMB_DrainWay`. Most odrzucił listę i nie wylogował ME, czyli poprawka z commita 767497f działa. Kartę trzeba odświeżyć.
+5. Test B5 (dawki) i B7 (widok 3D) ocenione wzrokowo, pozostałe także na podstawie zapisu zmiennych z PLC.
 
 ### C. Alarmy i wymiana między fillerami
 
