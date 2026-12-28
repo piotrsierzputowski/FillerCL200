@@ -385,3 +385,15 @@ Bez zmian w konfiguracji HMI, oba teksty już są.
 - Alarm 140 („Filler … in collision position”) pojawia się teraz także przy ruchu ręcznym i jogu osi P oraz wtedy, gdy drugi filler nie jest zbazowany, ma błąd osi albo nie ma z nim komunikacji.
 - Alarm 132 („Horizontal nozzle drive … collision”) działa. Wcześniej PLC nigdy go nie ustawiał. Oznacza zatrzymanie osi P w ruchu, bo drugi filler jest za blisko albo jego pozycja przestała być znana.
 - Inicjalizacja w trybie produkcji wymaga, żeby drugi filler był zbazowany po włączeniu zasilania.
+
+## Centrownik PSE: jedna pozycja dozowania (28.12.2026)
+
+Zmiana w PLC i w `HMI config/` (niezacommitowane). Nowy program i pliki XML trzeba wgrać razem, do FL1 i FL2.
+
+- **Jedna pozycja dozowania:** `FL1.MECH.CENTR.PSE.TARGETPOS`, `[FL1]400494`, wspólna dla napędów L/M/R.
+- **Usunięte pozycje L/M/R:** `FL1.MECH.CENTR.L/M/R.PSE.TARGETPOS`, `[FL1]400495–400497` (%MW494–496). Rejestry nie są już używane, kolumny w bazie receptur mogą zostać.
+- **Nowe przyciski** `FL1.MECH.CENTR.L/M/R.PSE.GO` („wyrównaj do pozycji dozowania”): „Go” `[FL1]400492` = 2 / 4 / 8, „Stop” `[FL1]400493` = 2 / 4 / 8. Jeden napęd jedzie do wspólnej pozycji dozowania.
+- **Nowe odczyty** `FL1.MECH.CENTR.L/M/R.PSE.ACTPOS`, `[FL1]401242–401244`, 0,1 mm: bieżąca pozycja napędu. Wcześniej pokazywały ją usunięte wpisy.
+- **„Go” działa tylko w trybie ręcznym** FL1 lub FL2 i gdy żaden filler nie pracuje. Niedozwolone polecenie PLC kasuje bez alarmu. FL2 wysyła do FL1 dwa nowe sygnały: `ETH_FL2ToFL1_ManualMode` i `ETH_FL2ToFL1_Active`.
+- **Pozycja mycia:** bit 8 w `[FL1]400492/400493` usunięty z PLC, z `mechsettings.xml` usunięte też nieużywane wpisy `FL2.MECH.CENTR.PSE.SAFEPOS` i `FL2.MECH.CENTR.L/M/R.PSE.TARGETPOS`.
+- **Opisy** EN / PL pozycji dozowania i przycisków góra / dół poprawione. Wcześniej polskie mówiły o opóźnieniu zamknięcia centrownika.
