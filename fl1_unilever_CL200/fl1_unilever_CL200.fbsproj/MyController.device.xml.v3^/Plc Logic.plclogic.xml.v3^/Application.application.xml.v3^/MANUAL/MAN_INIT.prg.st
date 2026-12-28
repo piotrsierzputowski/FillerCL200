@@ -43,8 +43,6 @@ VAR CONSTANT	// FIL-19
 	HOMING_OFFSET_SPEED		: LREAL := 100.0;		// [0.1 mm/s]
 	HOMING_INIT_SPEED		: REAL := 500.0;		// [0.1 mm/s] MovePos_Nozzle / MovePos_P1 speed set after homing
 	MAX_TRAVERSING_CYCLES	: DINT := 1000000;		// more cycles: xMB_TraversingCycleMax
-	CENTR_WORK_SKIP_TOL		: WORD := 15;			// [0.1 mm] centring closer to the work position: no move
-	CENTR_WORK_DONE_TOL		: WORD := 10;			// [0.1 mm] centring closer to the work position: move done
 	TIM_TRAY_WAIT			: TIME := T#2S;
 	TIM_CLEANING_OFF		: TIME := T#20S;
 	TIM_N1_HOMING			: TIME := T#120S;
@@ -56,6 +54,8 @@ __IMPLEMENTATION__
 (* ############################################################################################################## *)
 xMBRun_INIT:= 		wMBRun_Manual.15;
 xMBStop_INIT:= 		wMBStop_Manual.15;
+
+worker_station.stInitIn ();
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
@@ -196,9 +196,9 @@ distep_Work_MAN_INIT:= E_ManInitStep.CHECK_TRAY;
 
 (* ###################################### *)
 E_ManInitStep.CHECK_TRAY:
-IF machine.tray.state.inOK OR machine.io.in.TrayInSens THEN
+IF machine.tray.state.inOK OR machine.io.in.TrayInSens OR (NOT machine.config.trayCheckEn) THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.N1_HOMING_SELECT;
-ELSIF machine.tray.state.inErr THEN
+ELSIF machine.tray.state.inErr AND machine.config.trayCheckEn THEN
 	xMBErr_DripTray:= TRUE;
 	machine.tray.init ();
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
@@ -355,7 +355,7 @@ distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_HOME_POS;
 
 (* ###################################### *)
 E_ManInitStep.N1_MOVE_HOME_POS:
-IF machine.tray.state.inOK OR machine.io.in.TrayInSens THEN
+IF machine.tray.state.inOK OR machine.io.in.TrayInSens OR (NOT machine.config.trayCheckEn) THEN
 	machine.MovePos_Nozzle.drive.startMove ();
 ELSE
 	xMBErr_DripTray:= TRUE;
@@ -551,7 +551,7 @@ distep_Work_MAN_INIT:= E_ManInitStep.CHECK_PRODUCTION_MODE;
 (* ############################################################################################################## *)
 E_ManInitStep.CHECK_PRODUCTION_MODE:
 // check if filler  production mode
-IF (NOT machine.param.fl1_production) THEN
+IF (NOT fl_production) THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_WAIT_INIT;	
 ELSE
 	distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_FILLING_INIT;
@@ -598,7 +598,7 @@ E_ManInitStep.P1_MOVE_FILLING_INIT:
 machine.MovePos_P1.drive.init ();
 machine.MovePos_P1.param.speed:=  WORD_TO_REAL (wMB_ServoPush_SpeedFilling);
 machine.MovePos_P1.param.target:= WORD_TO_REAL (wMB_ServoPush_PosFilling);
-IF ETH_FL2ToFL1_NozzleH_FillingPos THEN
+IF worker_station.xOtherInFillingPos THEN
 	xMBErr_OtherFillerInWrongPos:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;	
 ELSE
@@ -689,7 +689,7 @@ distep_Work_MAN_INIT:= E_ManInitStep.CHECK_PRODUCTION_MODE_2;
 
 (* ###################################### *)
 E_ManInitStep.CHECK_PRODUCTION_MODE_2:
-IF (NOT machine.param.fl1_production) THEN
+IF (NOT fl_production) THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;
 ELSE
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_CHECK_WORK_POS;
@@ -699,41 +699,31 @@ END_IF
 (* ############################################################################################################## *)
 (* ###################################### *)
 E_ManInitStep.CENTR_PSE_CHECK_WORK_POS:
-IF ABS (wMB_ActPosFillerCentr_PSE - wMB_FillerCentrPosition) < CENTR_WORK_SKIP_TOL THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;	
+worker_station.stCentrWorkCheck ();
+IF worker_station.xCentrInWorkPos THEN
+	distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;
 ELSE
 	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_MOVE_WORK;
 END_IF
 
 (* ###################################### *)
 E_ManInitStep.CENTR_PSE_MOVE_WORK:
-xMBErr_pseFillerCentr_MissingPwr:= FALSE;
-machine.pseCentrFiller.drive.init ();
-machine.pseCentrFiller.drive.moveWorkPostion();
-distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WAIT_WORK;
+worker_station.stCentrWorkStart ();
+IF worker_station.xCentrWorkStarted THEN
+	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WAIT_WORK;
+ELSIF worker_station.xCentrWorkError THEN
+	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
+END_IF
 
 (* ###################################### *)
 E_ManInitStep.CENTR_PSE_WAIT_WORK:
-IF (NOT machine.pseCentrFiller.state.runing) AND (NOT machine.pseCentrFiller.state.done) THEN
-	xMBErr_pseFillerCentr_MissingPwr:= FALSE;
-	machine.pseCentrFiller.drive.moveWorkPostion();
-END_IF
-
-IF machine.pseCentrFiller.state.done THEN
+worker_station.stCentrWork ();
+IF worker_station.xCentrWorkDone THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;
-ELSIF ABS (wMB_ActPosFillerCentr_PSE - wMB_FillerCentrPosition) < CENTR_WORK_DONE_TOL THEN 
-	distep_Work_MAN_INIT:= E_ManInitStep.PASS_2100;	
-ELSIF machine.pseCentrFiller.state.err THEN
-	machine.pseCentrFiller.drive.stopMove ();
-	xMBErr_PozCentr:= TRUE;
+ELSIF worker_station.xCentrWorkError THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF xMBStop_INIT THEN
-	machine.pseCentrFiller.drive.stopMove ();
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF machine.state.globalAlarm THEN
-	machine.pseCentrFiller.drive.stopMove ();
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-END_IF 
+END_IF
+ 
 
 (* ############################################################################################################## *)
 (* ###################################### *)
@@ -768,6 +758,7 @@ machine.state.initializationStatus:= TRUE;
 xMB_INIT_Stop:= TRUE;
 machine.cmd.init:= FALSE;
 machine.state.initializationRunning:= FALSE;
+worker_station.stInitEnd ();
 distep_Work_MAN_INIT:= E_ManInitStep.IDLE;
 
 
@@ -785,6 +776,7 @@ E_ManInitStep.ABORT_WAIT_RESET:
 IF (NOT xMBErr_FAULT) THEN
 	machine.MovePos_Nozzle.drive.init ();
 	machine.cmd.init:= FALSE;
+	worker_station.stInitEnd ();
 	distep_Work_MAN_INIT:= E_ManInitStep.IDLE;	
 END_IF
 
