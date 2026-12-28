@@ -83,6 +83,9 @@ Stan listy: 28.12.2026, `main` `0f88e20`. Każda kolejna zmiana w PLC, która wy
 | 2.29 | FL1+FL2 | Jog osi P w stronę butelek przy zbazowanym drugim fillerze, stojącym w połowie drogi | Jog staje przed przekroczeniem sumy pozycji 878 mm, alarm 132 albo 140. Jog do bazy działa | FIL-74 | |
 | 2.30 | FL1+FL2 | Drugi filler wyłączony lub niezbazowany: inicjalizacja w produkcji, ruch ręczny i jog w stronę butelek | Inicjalizacja i ruch ręczny: alarm 140. Jog działa jako serwisowy, **bez kontroli dystansu, obserwować belki** | FIL-74 | |
 | 2.31 | FL1+FL2 | Potwierdzić, że bazowanie osi P i jog „in” odsuwają belkę od drugiego fillera | Oba ruchy prowadzą do własnej bazy. Jeśli nie, blokada nie chroni | FIL-74 | |
+| 2.32 | FL1 | Ustawienia mechaniczne, menu centrownika z FL1 i z FL2: „Go” wspólne, potem „Stop” w trakcie „Go” jednego napędu | Trzy napędy jadą do pozycji dozowania z receptury. „Stop” zatrzymuje napęd bez alarmu | – | |
+| 2.33 | FL1 | Rozsunąć napędy L/M/R przyciskami góra/dół o ponad 1 mm, potem „Go” wyrównania L, M i R | Każdy napęd jedzie sam do wspólnej pozycji dozowania. Potem ruch wspólny działa bez błędu różnicy pozycji | – | |
+| 2.34 | FL1+FL2 | „Go” centrownika, gdy jeden z fillerów pracuje, oraz poza trybem ręcznym | Napędy stoją | – | |
 
 ## 3. Cykl bez produktu
 
@@ -200,3 +203,4 @@ Warunek: wyjaśniony punkt 0.2.
 | 23.12.2026 | FIL-30b, partia 6 grupy C i pozycja kamery rotatora: nowe testy 2.20, 2.21, 3.24 i 4.12 |
 | 28.12.2026 | FIL-30b, etap 4 (`worker_machine`, `MAN_INIT`): nowe testy 1.13–1.15 i 2.22–2.26 |
 | 28.12.2026 | FIL-74, blokada kolizji osi P: nowe testy 0.12 i 2.27–2.31, zmieniony 2.25 |
+| 28.12.2026 | Jedna pozycja dozowania centrownika PSE, „Go” tylko w trybie ręcznym: nowe testy 2.32–2.34 |
