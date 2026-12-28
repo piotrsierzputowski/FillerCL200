@@ -51,7 +51,7 @@ END_IF
 
 (* ################################################# *)
 20: // Start of the measurement: clear the sum, go to 30
-dwLeakWindowStart:= HSCSimFlow.CurrentValue;
+dwLeakWindowStart:= dwFlowCnt;
 dwDeltaLeak:= 0;
 dwLeakSum:= 0;
 dwLeakWindowMax:= 0;
@@ -67,10 +67,10 @@ distep_LeakDetection:= 40;
 (* ################################################# *)
 40: // Window: big leak -> error, go to 0; end of the window -> add to the sum, check the small leak, go to 30
 TON_CheckFlowLeak(IN:= TRUE, PT:= T#1S, Q=> , ET=> );
-IF HSCSimFlow.CurrentValue < dwLeakWindowStart THEN
+IF dwFlowCnt < dwLeakWindowStart THEN
 	distep_LeakDetection:= 20;	// counter was reset
 ELSE
-	dwDeltaLeak:= HSCSimFlow.CurrentValue - dwLeakWindowStart;
+	dwDeltaLeak:= dwFlowCnt - dwLeakWindowStart;
 	IF (dwLeakFlowLevel > 0) AND (dwDeltaLeak >= dwLeakFlowLevel) THEN
 		state.err_LeakDetection:= TRUE;
 		distep_LeakDetection:= 0;

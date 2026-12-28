@@ -82,9 +82,11 @@ ETH_PackMLToFl_OUTpackMLState		:= BYTE_TO_PackML_CurrState (bTempPackMLState);
 
 
 (* ######################################################################## *)
-ETH_MCToFl_SDI_In.Start[0]		:= iwEthernetIP_IW7.8;
-ETH_MCToFl_SDI_In.Start[1]		:= iwEthernetIP_IW7.9;
-ETH_MCToFl_SDI_In.Start[2]		:= iwEthernetIP_IW7.10;
+IF NOT twin_xSimMC THEN		// digital twin: with the MC model the starts come from worker_twinMC
+	ETH_MCToFl_SDI_In.Start[0]		:= iwEthernetIP_IW7.8;
+	ETH_MCToFl_SDI_In.Start[1]		:= iwEthernetIP_IW7.9;
+	ETH_MCToFl_SDI_In.Start[2]		:= iwEthernetIP_IW7.10;
+END_IF
 
 (* ######################################################################## *)
 (* ######################################################################## *)
@@ -92,8 +94,10 @@ ETH_MCToFl_SDI_In.Start[2]		:= iwEthernetIP_IW7.10;
 (* ######################################################################## *)
 
 (* ###################################################################################################################### *)
-ETH_PackMLToFl_FirstCarrierNr		:= WORD_TO_BYTE (iwEthernetIP_IW19) AND 16#00FF;
-ETH_PackMLToFl_LastCarrierNr		:= WORD_TO_BYTE (SHR(iwEthernetIP_IW19,8));
+IF NOT twin_xSimMC THEN		// digital twin: with the MC model the carrier numbers come from worker_twinMC
+	ETH_PackMLToFl_FirstCarrierNr		:= WORD_TO_BYTE (iwEthernetIP_IW19) AND 16#00FF;
+	ETH_PackMLToFl_LastCarrierNr		:= WORD_TO_BYTE (SHR(iwEthernetIP_IW19,8));
+END_IF
 
 
 (* ###################################################################################################################### *)

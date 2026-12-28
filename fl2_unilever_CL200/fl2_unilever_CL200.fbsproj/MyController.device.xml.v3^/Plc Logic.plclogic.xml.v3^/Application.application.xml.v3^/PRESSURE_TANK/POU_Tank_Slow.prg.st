@@ -26,6 +26,7 @@ MB_REFRESH_Tank();		//WB11.07.18
 MB_StateAlarmTank();		//WB11.07.18
 MB_StateRefreshTank();		//WB11.07.18
 MB_StateTank();			//WB11.07.18
+worker_twinAlarmMask (xTank:= TRUE);	// digital twin: alarm mask (inactive unless twin_xAlarmMask)
 ALARMS_TANK ();		//WB11.07.18
 
 CALC_TMR ();

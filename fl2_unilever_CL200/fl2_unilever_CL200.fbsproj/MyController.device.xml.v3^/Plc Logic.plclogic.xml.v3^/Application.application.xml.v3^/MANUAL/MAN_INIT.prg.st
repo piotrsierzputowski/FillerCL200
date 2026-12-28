@@ -141,10 +141,10 @@ END_IF
 
 (* ###################################### *)
 E_ManInitStep.RESET_AXES_ERRORS:
-IF (N1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) AND (NOT xReset_N1) THEN
+IF (TW_AxState(N1_Axis.Axis) = DAL.MOIN.ET_AxisState.ErrorStop) AND (NOT xReset_N1) THEN
 	xReset_N1:= TRUE;
 END_IF
-IF (P1_Axis.Axis.etAxisState = DAL.MOIN.ET_AxisState.ErrorStop) AND (NOT xReset_P1) THEN
+IF (TW_AxState(P1_Axis.Axis) = DAL.MOIN.ET_AxisState.ErrorStop) AND (NOT xReset_P1) THEN
 	xReset_P1:= TRUE;
 END_IF
 distep_Work_MAN_INIT:= E_ManInitStep.WAIT_AXES_RESET;

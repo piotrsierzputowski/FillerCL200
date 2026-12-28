@@ -6,7 +6,7 @@ Symulator `symulacja_produkcji.html` pokazuje maszynę w 3D oraz panele PLC i HM
 Machine Expert (symulacja M262)  ⇄  me_bridge_bg.py (skrypt w ME)  ⇄ UDP 5030/5031 ⇄  twin_relay.py  ⇄ HTTP 8766 ⇄  przeglądarka
 ```
 
-Gałąź: **`twin-simulation`** (tylko tam jest kod twina w PLC: `TWIN_TEST`, `GVL_Twin`).
+Gałąź: **`twin-simulation`** (tylko tam jest kod twina w PLC: `TWIN_TEST`, `GVL_Twin`). Kod twina jest wspólny dla FL1 i FL2, różnice stacji są w akcjach `worker_twinStation`.
 
 ## 1. Machine Expert
 
@@ -75,8 +75,11 @@ ME z FL2 ⇄ me_bridge_bg.py ⇄ UDP 5040/5041 ⇄┘
 5. Stan obu mostów: http://127.0.0.1:8766/status. Start bez wymiany: `python tools\twin_test\twin_relay.py --no-exchange`.
 
 - Opóźnienie między fillerami to ok. 0,5–1 s (na maszynie 50 ms). Symulacja nadaje się do sprawdzania logiki, nie do pomiaru wydajności.
-- Impuls Stop centrownika PSE z FL2 trwa 0,5 s i most może go nie zauważyć.
-- Kod twina i panele w przeglądarce są na razie tylko dla FL1. Z FL2 działa sama wymiana zmiennych.
+- Dlatego w symulacji FL2 dłużej czeka na przyjęcie ruchu centrownika PSE (10 s zamiast 3 s) i dłużej trzyma impuls Stop (2 s zamiast 0,5 s).
+- Sterownik wybierasz przyciskami **FL1 / FL2** w nagłówku panelu **PLC na żywo**. Modele, Safety i maskę alarmów włącz osobno dla każdego filleru.
+- Przycisk **Wymiana FL1–FL2** obok pokazuje stan wymiany i ją wyłącza albo włącza.
+- Centrownik, rynienka i zawory powietrza są podłączone do FL1. FL2 dostaje ich czujniki przez wymianę, więc dla FL2 musi działać też symulacja FL1 z włączonymi modelami.
+- Replika HMI i widok 3D „Na żywo z PLC” pokazują na razie tylko FL1. Każdy filler ma też własny model Multicarriera.
 - Test pośrednika bez ME: `python tools\twin_test\test_twin_relay.py`.
 
 ## Test wykrywania wycieków (FIL-68)
@@ -111,7 +114,7 @@ Zmienne wpisuje się online w ME:
 |---|---|
 | `UDP port 5030 is in use` przy starcie mostu | Most jeszcze działa: uruchom skrypt raz, żeby go zatrzymać, potem drugi raz. Jeśli port trzyma Windows (po zatrzymaniu), odczekaj chwilę i spróbuj ponownie. |
 | „aplikacja wylogowana, most czeka na ponowne zalogowanie” | Po ponownym zalogowaniu (np. po pobraniu programu) most wznawia pracę sam. |
-| Panel pokazuje „Brak twin_… w PLC” | W PLC jest program bez kodu twina: skompiluj i pobierz FL1 z gałęzi `twin-simulation`. |
+| Panel pokazuje „Brak twin_… w PLC” | W PLC jest program bez kodu twina: skompiluj i pobierz projekt wybranego filleru z gałęzi `twin-simulation`. |
 | `subscribe refused … Invalid variable reference` dla poprawnych zmiennych | Uchwyt online ME po pobraniu programu jest nieaktualny: most odnawia go sam; jeśli nie pomaga, zatrzymaj i uruchom most ponownie. |
 | Wpisana wartość z HMI wraca do 0 | Zmienna nie jest na liście zapisu mostu (`tools\twin_test\hmi_write_vars.txt`, generowana przez `build_hmi_data.py`); błąd jest w oknie pośrednika. |
 | Strona nie łączy się z PLC | Sprawdź, czy działa `twin_relay.py` (http://127.0.0.1:8766/status) i czy most w ME jest uruchomiony. |

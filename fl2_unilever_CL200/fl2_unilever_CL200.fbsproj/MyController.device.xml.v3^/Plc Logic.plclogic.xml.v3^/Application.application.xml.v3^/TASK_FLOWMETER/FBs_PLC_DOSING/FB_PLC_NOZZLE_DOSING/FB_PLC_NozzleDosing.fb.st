@@ -22,6 +22,7 @@ VAR_INPUT
 	pressureMeasureBuffertank	: REAL;
 	venting						: BOOL;
 	param						: PLC_NOZZLE_DOSING_PARAM;
+	twin_rLeak					: REAL;		// digital twin: leak of this nozzle while it is closed [pulses/s]
 END_VAR
 VAR_IN_OUT
 	HSCSimFlow					: HSCSimple_TM3;
@@ -111,6 +112,15 @@ VAR
 	iLeakQuiet					: INT;		// windows without pulses in a row
 	dwLeakLevel					: DWORD;	// small leak: limit of dwLeakSum
 	dwLeakFlowLevel				: DWORD;	// big leak: limit of dwDeltaLeak
+	dwFlowCnt					: DWORD;	// flowmeter pulses: HSCSimFlow.CurrentValue, or the digital twin flow model
+	// digital twin flow model (twin_xSimInputs)
+	twin_rCnt					: REAL;
+	twin_rAfter					: REAL;
+	twin_rStep					: REAL;
+	twin_xValveOld				: BOOL;
+	twin_tLast					: TIME;
+	twin_rDt					: REAL;
+	twin_rRate					: REAL;	// flow at the Burkert position of this nozzle [pulses/s]
 	
 END_VAR
 
@@ -119,6 +129,41 @@ __IMPLEMENTATION__
 (* ################################################################################################################# *)
 IF NOT(enable) OR extError THEN
 	nozzleValve := FALSE;
+END_IF
+(* ################################################################################################################# *)
+// flowmeter pulses (0.1 g each): HSC counter, or in the digital twin a flow model - twin_rRate (tank
+// pressure and Burkert position) while the
+// nozzle valve is open, twin_rFlowAfter pulses of after-flow once it closes; Sync (counter reset) clears it
+IF twin_xSimInputs THEN
+	twin_rDt:= TIME_TO_REAL(TIME() - twin_tLast) / 1000.0;
+	twin_tLast:= TIME();
+	IF twin_rDt > 0.1 THEN
+		twin_rDt:= 0.1;
+	END_IF
+	IF HSCSimFlow.Sync THEN
+		twin_rCnt:= 0;
+		twin_rAfter:= 0;
+	END_IF
+	twin_rRate:= twin_rNozDrive * TW_BurkertK(pos_valve.state.actPosition);
+	IF nozzleValve THEN
+		twin_rCnt:= twin_rCnt + twin_rRate * twin_rDt;
+		twin_rAfter:= 0;
+	ELSE
+		IF twin_xValveOld THEN
+			twin_rAfter:= twin_rFlowAfter;
+		END_IF
+		twin_rStep:= MIN(twin_rAfter, twin_rRate * twin_rDt);
+		twin_rCnt:= twin_rCnt + twin_rStep;
+		twin_rAfter:= twin_rAfter - twin_rStep;
+		IF twin_rNozDrive > 0 THEN	// N open and pressure at the nozzle
+			twin_rCnt:= twin_rCnt + twin_rLeak * twin_rDt;
+		END_IF
+	END_IF
+	twin_xValveOld:= nozzleValve;
+	dwFlowCnt:= REAL_TO_DWORD(twin_rCnt);
+ELSE
+	twin_tLast:= TIME();
+	dwFlowCnt:= HSCSimFlow.CurrentValue;
 END_IF
 
 (* ################################################################################################################# *)

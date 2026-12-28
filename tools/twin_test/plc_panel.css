@@ -64,3 +64,8 @@
 #plcCard.folded .plc-fold{transform:rotate(-90deg)}
 #plcCard.folded .plc-body{display:none}
 #plcCard.folded .plc-head{margin-bottom:0}
+/* controller switch FL1 / FL2 and the exchange between them */
+#plcCard .plc-sel{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+#plcCard .plc-sel button{font:inherit;font-size:14px;font-weight:800;padding:5px 16px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+#plcCard .plc-sel button.on{background:#1f5fbf;color:#fff}
+#plcCard .plc-exch .btn{padding:5px 10px;font-size:12.5px}

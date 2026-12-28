@@ -35,7 +35,7 @@ ETH_FLToMC_SDI_Out.xSafeToMoveCarriers:=  machine.io.in.CentrOpenSensor AND xNoz
 
 IF fl_production THEN
 	// FIL-08: with NozzlesPos_ReleaseCarrier set (> Wait), the carriers may move once N1 is at or above it (going up)
-	IF N1_Axis.Axis.lrPosition <= MAX(fillerMachine.fillerModule.param.NozzlesPos_Wait + 10, fillerMachine.fillerModule.param.NozzlesPos_ReleaseCarrier) OR 
+	IF TW_AxPos(N1_Axis.Axis) <= MAX(fillerMachine.fillerModule.param.NozzlesPos_Wait + 10, fillerMachine.fillerModule.param.NozzlesPos_ReleaseCarrier) OR 
 		(machine.packML_u2.state.workMode.cleaning AND machine.state.nozzleH_CleaningPos) THEN
 		xNozzleSafetyPos:= TRUE;
 	ELSE

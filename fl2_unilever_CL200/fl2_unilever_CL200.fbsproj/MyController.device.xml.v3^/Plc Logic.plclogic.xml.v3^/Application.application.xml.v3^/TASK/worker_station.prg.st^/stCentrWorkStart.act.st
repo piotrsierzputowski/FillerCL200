@@ -16,7 +16,7 @@ xCentrWorkStarted:= FALSE;
 xCentrWorkError:= FALSE;
 
 ETH_FL2ToFL1_CentrPSE_MoveWork:= TRUE;
-TON_CentrWork(IN:= TRUE, PT:= TIM_CENTR_START, Q=> , ET=> );
+TON_CentrWork(IN:= TRUE, PT:= SEL(twin_xSimInputs, TIM_CENTR_START, T#10S), Q=> , ET=> );	// digital twin: 10 s, slower relay
 IF (NOT ETH_FL1ToFL2_CenterPSEDone) THEN
 	xCentrWorkStarted:= TRUE;
 ELSIF TON_CentrWork.Q THEN

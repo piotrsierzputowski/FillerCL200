@@ -38,6 +38,9 @@ IF iuDRV_Y_DigInput.0 THEN
 ELSE
 	machine.state.nozzleSafetyPos:= FALSE;	
 END_IF
+IF twin_xSimAxes THEN	// digital twin: no drive, the safety sensor (drive input DI0) follows the N1 axis model
+	machine.state.nozzleSafetyPos:= TW_AxPos(N1_Axis.Axis) <= twin_lrN1SafePos;
+END_IF
 (* ################################################################## *)
 (* ################################################################## *)
 (* NOZZLES *)
@@ -108,7 +111,7 @@ MC_MoveRel_N1(
 	Error=> , 
 	ErrorID=> );	
 
-rActPosNozzle:= N1_Axis.Axis.lrPosition;
+rActPosNozzle:= TW_AxPos(N1_Axis.Axis);
 g_W_Act_Pos_NOZZLE:= LREAL_TO_WORD (rActPosNozzle);
 
 (* ############################################################################################################################### *)

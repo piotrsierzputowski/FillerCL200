@@ -12,7 +12,7 @@ __METADATA__
   }
 }
 __DECLARATION__
-// Digital twin: servo axes N1, P1, Rotator1..4 as a model in the PLC. The M262 simulator cannot bring Sercos up, so the
+// Digital twin: servo axes N1, P1 and on FL1 Rotator1..4 as a model in the PLC. The M262 simulator cannot bring Sercos up, so the
 // DAL axes stay in ErrorStop; with twin_xSimAxes = TRUE every TW_MC_* block runs its command on twin_aAx instead
 // (trapezoid profile with the block's velocity / acceleration / deceleration), and TW_AxState / TW_AxPos / TW_AxVel
 // read the model. Called from worker_twinInputs (SR_Motion.InOut); the time step comes from the clock.
@@ -32,10 +32,7 @@ __IMPLEMENTATION__
 // axes and their models (index = TW_AxIdx)
 twin_aAx[1].itf:= N1_Axis.Axis;			twin_aAx[1].sName:= 'N1';
 twin_aAx[2].itf:= P1_Axis.Axis;			twin_aAx[2].sName:= 'P1';
-twin_aAx[3].itf:= Rotator1_Axis.Axis;	twin_aAx[3].sName:= 'R1';
-twin_aAx[4].itf:= Rotator2_Axis.Axis;	twin_aAx[4].sName:= 'R2';
-twin_aAx[5].itf:= Rotator3_Axis.Axis;	twin_aAx[5].sName:= 'R3';
-twin_aAx[6].itf:= Rotator4_Axis.Axis;	twin_aAx[6].sName:= 'R4';
+worker_twinStation.stAxes ();		// 3..6: rotators (FL1)
 twin_aAx[1].lrHomeStart:= twin_lrHomeStartN1;	twin_aAx[1].lrHomeVel:= twin_lrHomeVelN1;
 twin_aAx[2].lrHomeStart:= twin_lrHomeStartP1;	twin_aAx[2].lrHomeVel:= twin_lrHomeVelP1;
 FOR i:= 3 TO 6 DO

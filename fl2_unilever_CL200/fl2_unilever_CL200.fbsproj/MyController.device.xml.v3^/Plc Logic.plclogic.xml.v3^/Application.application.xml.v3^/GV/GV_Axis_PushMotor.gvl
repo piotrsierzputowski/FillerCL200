@@ -15,14 +15,14 @@ VAR_GLOBAL
 (* ############################################################ *)	
 (*  Axis F1 - caps feeder *)
 (* ############################################################ *)
-MC_STOP_P1				: PLCO.MC_Stop;
-MC_Halt_P1				: PLCO.MC_Halt;
-MC_Reset_P1				: PLCO.MC_Reset;
+MC_STOP_P1				: TW_MC_Stop;
+MC_Halt_P1				: TW_MC_Halt;
+MC_Reset_P1				: TW_MC_Reset;
 
-MC_MoveABS_P1			: PLCO.MC_MoveAbsolute;
-MC_MoveRel_P1			: PLCO.MC_MoveRelative;
-MC_Home_P1				: PLCO.MC_Home;
-MC_SetPos_P1			: PLCO.MC_SetPosition;
+MC_MoveABS_P1			: TW_MC_MoveAbsolute;
+MC_MoveRel_P1			: TW_MC_MoveRelative;
+MC_Home_P1				: TW_MC_Home;
+MC_SetPos_P1			: TW_MC_SetPosition;
 
 (* ############################################################ *)
 xReset_P1				: BOOL;

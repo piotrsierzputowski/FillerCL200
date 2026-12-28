@@ -20,7 +20,7 @@ IF (NOT machine.state.emergencyDelayed) OR (ABS (ETH_FL1ToFL2_CenterPSEActPos - 
 END_IF
 
 // stop request to FL1: long enough to be read, then released so that FL1 can move the centring
-TON_CentrStop(IN:= ETH_FL2ToFL1_CentrPSE_Stop, PT:= TIM_CENTR_STOP, Q=> , ET=> );
+TON_CentrStop(IN:= ETH_FL2ToFL1_CentrPSE_Stop, PT:= SEL(twin_xSimInputs, TIM_CENTR_STOP, T#2S), Q=> , ET=> );	// digital twin: 2 s, slower relay
 IF TON_CentrStop.Q THEN
 	ETH_FL2ToFL1_CentrPSE_Stop:= FALSE;
 END_IF

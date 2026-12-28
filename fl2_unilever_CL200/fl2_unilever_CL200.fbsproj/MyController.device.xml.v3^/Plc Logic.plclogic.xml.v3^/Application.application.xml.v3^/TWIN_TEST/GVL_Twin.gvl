@@ -1,0 +1,115 @@
+__METADATA__
+{
+  "v3Meta": {
+    "objectGuid": "00d5c1f7-bb04-4a9f-8775-23de19c0938d",
+    "objectTypeGuid": "ffbfa93a-b94d-45fc-a329-229860183b1d",
+    "embeddedObjectTypeGuids": [
+      "a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+    ],
+    "properties": {},
+    "subObjects": {}
+  }
+}
+__DECLARATION__
+// Digital twin (branch twin-simulation): written only by tools/twin_test/me_bridge_bg.py in the ME simulator.
+// All FALSE / 0 by default and not retained: on a real controller nothing here changes the machine.
+VAR_GLOBAL
+	twin_xAlarmMask		: BOOL;		// TRUE: alarm bits set in twin_wErrMaskN / twin_wTankMaskN are ignored by ALARMS / ALARMS_TANK
+	twin_wErrMask0		: WORD;		// mask for wMBErr0 (bit = 1 -> alarm ignored)
+	twin_wErrMask1		: WORD;
+	twin_wErrMask2		: WORD;
+	twin_wErrMask3		: WORD;
+	twin_wErrMask4		: WORD;
+	twin_wErrMask5		: WORD;
+	twin_wErrMask6		: WORD;
+	twin_wErrMask7		: WORD;
+	twin_wErrMask8		: WORD;
+	twin_wErrMask9		: WORD;
+	twin_wTankMask0		: WORD;		// mask for g_W_Tank_MBErr0
+	twin_wTankMask1		: WORD;
+	twin_wTankMask2		: WORD;
+	twin_wTankMask3		: WORD;
+	twin_wTankMask4		: WORD;
+	// alarm words before masking (what the HMI would show without the mask)
+	twin_wErrRaw0		: WORD;
+	twin_wErrRaw1		: WORD;
+	twin_wErrRaw2		: WORD;
+	twin_wErrRaw3		: WORD;
+	twin_wErrRaw4		: WORD;
+	twin_wErrRaw5		: WORD;
+	twin_wErrRaw6		: WORD;
+	twin_wErrRaw7		: WORD;
+	twin_wErrRaw8		: WORD;
+	twin_wErrRaw9		: WORD;
+	twin_wTankRaw0		: WORD;
+	twin_wTankRaw1		: WORD;
+	twin_wTankRaw2		: WORD;
+	twin_wTankRaw3		: WORD;
+	twin_wTankRaw4		: WORD;
+	// ---- simulated inputs (worker_twinInputs / worker_twinFestoIn)
+	twin_xSimInputs		: BOOL;		// TRUE: inputs from the twin model instead of the I/O modules
+	twin_dwNoFbActive	: DWORD;	// fault injection per element: active end (open / closed centring / air) never confirms
+	twin_dwNoFbIdle		: DWORD;	// fault injection per element: idle end (closed / open centring / tray in) never confirms
+	twin_dwCmd			: DWORD;	// status: commands of the elements
+	twin_dwFbActive		: DWORD;	// status: active-end feedback
+	twin_dwFbIdle		: DWORD;	// status: idle-end feedback
+	twin_tValve			: TIME:= T#300MS;
+	twin_tCentr			: TIME:= T#400MS;
+	twin_tTray			: TIME:= T#400MS;
+	twin_tAir			: TIME:= T#200MS;
+	twin_xKeyReset		: BOOL;		// key switches ES12..ES14 (Reset)
+	twin_xKeyUnlock		: BOOL;		// key switches ES12..ES14 (Unlock cover)
+	// ---- simulated buffer tank level (worker_twinInputs, analog input VolumeMeasureBuffertank)
+	twin_rTankLevel		: REAL:= 20;	// level [%] (0..100), may be set from the twin
+	twin_rLevelHH		: REAL:= 99.5;	// HH level sensor (PDP): switches at this level [%] (assumed); lower it to test the sensor alarm alone
+	// water model: flow from the pressure at each outlet = tank pressure + water column above it (1 m = 0.0981 bar);
+	// geometry measured in the CL200 CAD model, diameters estimated from the flanges (Cd = discharge coefficient)
+	twin_rTankVolume	: REAL:= 650;	// [l] at 100 % level (cylinder about 1.0 m dia. x 0.84 m)
+	twin_rTankHeight	: REAL:= 0.84;	// [m] water height at 100 % level
+	twin_rHeadNozzle	: REAL:= 0.40;	// [m] tank bottom (0 %) above the nozzle tips while filling
+	twin_rHeadManifold	: REAL:= 0.42;	// [m] tank bottom above the manifold (valve N, drains O, P, R, S)
+	twin_rHeadDrain		: REAL:= 0.58;	// [m] tank bottom above the outlet of drain valve F
+	// nozzle flow [ml/s] = K * SQRT(p [bar]), K from the Burkert position (TW_BurkertK): valve in series with hose, flowmeter and tube
+	// calibrated: 500 ml in 3 s at 0.2 bar, 50 % level and Burkert at 50 %
+	twin_rBurkClosed	: REAL:= 12.0;	// [%] Burkert position at and below which nothing flows (machine tests)
+	twin_rBurkKvs		: REAL:= 4.1;	// [m3/h] Kv of the Burkert valve at 100 % (linear from twin_rBurkClosed), from the calibration
+	twin_rNozKRest		: REAL:= 409;	// [ml/s per SQRT(bar)] hose, flowmeter and nozzle tube without the Burkert valve
+	twin_rCd			: REAL:= 0.6;	// discharge coefficient of an open valve with its short pipe
+	twin_rDiaF			: REAL:= 50;	// [mm] drain valve F (DN50)
+	twin_rDiaN			: REAL:= 50;	// [mm] manifold valve N (DN50): limits the total flow through the manifold
+	twin_rDiaDrain		: REAL:= 40;	// [mm] manifold drains O, P, R, S (DN40)
+	twin_rPumpFlow		: REAL:= 4.0;	// [l/s] external pump through A (assumed; average use at 200 pcs/min x 0.5 l = 1.7 l/s)
+	twin_rTankQin		: REAL;			// status: inflow [l/s] (A open AND ExternalPump)
+	twin_rTankQout		: REAL;			// status: outflow [l/s] (F; N with O, P, R, S and nozzles)
+	twin_rNozFlow		: REAL;			// status: mean flow of the open nozzles [ml/s] (0 while N is closed)
+	twin_rNozDrive		: REAL;			// status: SQRT(p) * 10 (0 while N is closed); * TW_BurkertK = flowmeter pulses/s of one nozzle
+	// ---- simulated Multicarrier (worker_twinMC)
+	twin_xSimMC			: BOOL;			// TRUE: MC inputs (watchdog, station Start[0..2]) from the model instead of EtherNet/IP
+	twin_tMcTransport	: TIME:= T#2S;	// batch transport time between the cycles
+	twin_iMcStep		: INT;			// status: step of the MC model
+	twin_iMcCarriers	: INT:= 40;		// carriers on the MC track (numbers 1..n)
+	twin_iMcBatch		: INT:= 4;		// carriers per batch (First..Last)
+	twin_rFlowRate		: REAL;			// status: mean flow of the open nozzles [flowmeter pulses/s], 1 pulse = 0.1 g = 0.1 ml of water (3D view)
+	twin_rFlowAfter		: REAL:= 20;	// after-flow once the nozzle valve closes [pulses]
+	twin_iLeakNozzle	: INT:= 0;		// FIL-68 test: nozzle (1..32) that leaks while closed, 0 = none
+	twin_rLeakFlow		: REAL:= 20;	// FIL-68 test: leak of that nozzle [pulses/s], 1 pulse = 0.1 g; flows only with N open
+	twin_iAirNozzle		: INT:= 0;		// FIL-69 test: nozzle (1..32) with air in the product, 0 = none
+	twin_rDensity		: REAL:= 998;	// FIL-69: density of the product [kg/m3] (water)
+	twin_rDensityAir	: REAL:= 850;	// FIL-69 test: density read at twin_iAirNozzle [kg/m3]
+	twin_xFlowIOL_NoComm: BOOL;			// FIL-69 test: TRUE = no IO-Link data from the flowmeters
+	twin_rPseSpeed		: REAL:= 20;	// speed of the simulated PSE325 drives (centring height) [mm/s], FB_PSE325_MOTOR
+	twin_rTankPressure	: REAL;			// status: simulated tank pressure [bar] = setpoint while pressure control is active, else 0
+	// ---- simulated servo axes: model in the PLC (worker_twinAxes), the motion blocks are TW_MC_* (PLCO.MC_* when FALSE)
+	twin_xSimAxes		: BOOL;		// TRUE: no Sercos init (g_xSercos3SimulatedMode), axes N1, P1, R1..R4 = twin_aAx, nozzle safety sensor from N1
+	twin_aAx			: ARRAY[1..TW_NAX] OF TW_ST_AXIS;	// 1 N1, 2 P1, 3..6 Rotator1..4
+	twin_lrPosN1		: LREAL;	// position of the N1 model (3D view)
+	twin_lrPosP1		: LREAL;	// position of the P1 model (3D view)
+	twin_lrHomeStartN1	: LREAL:= 80;	// N1 before homing: 80 mm below the zero sensor (down = +)
+	twin_lrHomeStartP1	: LREAL:= 300;	// P1 before homing: 300 mm from the zero sensor
+	twin_lrHomeVelN1	: LREAL:= 50;	// homing speed N1 [mm/s]
+	twin_lrHomeVelP1	: LREAL:= 100;	// homing speed P1 [mm/s]
+	twin_lrN1SafePos	: LREAL:= -50;	// nozzle safety sensor (drive input DI0 of N1) active at N1 position <= this
+END_VAR
+VAR_GLOBAL CONSTANT
+	TW_NAX				: INT:= 6;	// number of modelled axes
+END_VAR

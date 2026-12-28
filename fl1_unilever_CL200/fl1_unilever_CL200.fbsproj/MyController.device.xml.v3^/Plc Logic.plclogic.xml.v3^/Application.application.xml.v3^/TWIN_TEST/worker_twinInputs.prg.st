@@ -12,7 +12,7 @@ __METADATA__
   }
 }
 __DECLARATION__
-// Digital twin (branch twin-simulation): simulated end-position feedback for valves, centring device, tray and
+// Digital twin (branch twin-simulation, common for FL1 and FL2): simulated end-position feedback for valves, centring device, tray and
 // safety air valves. Runs always (status for the twin panel); the inputs are replaced only while
 // twin_xSimInputs = TRUE, and then the physical mapping in InOut / worker_festo_in is skipped.
 // Called at the end of SR_Motion.InOut (TASK_SR_MainMachine, 10 ms); worker_twinFestoIn copies the Festo part.
@@ -31,9 +31,9 @@ __DECLARATION__
 //   11 (free, FIL-63: J2_CollectorDrainValve removed)
 //   12 (free, FIL-63: H_SprayballValve removed)
 //   13 (free, FIL-63: I_SprayballValve removed)
-//   14 CentringDevice
-//   15 Tray
-//   16 AirFL1
+//   14 CentringDevice (FL1 only, FL2 gets the sensors from FL1)
+//   15 Tray (FL1 only)
+//   16 AirFL1 (16..18: sensors connected to FL1 only)
 //   17 AirTank1
 //   18 AirTank2
 // Air valves (16..18) are switched by the safety program: simulated from machine.safetyStatus.fillerRDY.
@@ -190,7 +190,6 @@ twin_rTankLevel:= LIMIT(0.0, twin_rTankLevel, 100.0);
 // inputs read in InOut (TM3 modules)
 IF twin_xSimInputs THEN
 	machine.io.in.VolumeMeasureBuffertank:= REAL_TO_INT(twin_rTankLevel / 100.0 * 32767.0);	// LIQ_LEVEL_SENS: raw/32767*100 %
-	ETH_PDPToFl1_HH_TankLevSensor:= twin_rTankLevel < twin_rLevelHH;	// from PDP over NVL: TRUE = not overfilled
 	// tank pressure, for now fixed: setpoint while the pressure control (machine.tankPressure) is active
 	IF machine.tankPressure.state.xStart THEN
 		twin_rTankPressure:= LIMIT(0.0, machine.tankPressure.param.rSetPressure, 10.0);
@@ -204,15 +203,5 @@ IF twin_xSimInputs THEN
 	machine.io.in.KeyUnlockCoverES12:= twin_xKeyUnlock;
 	machine.io.in.KeyUnlockCoverES13:= twin_xKeyUnlock;
 	machine.io.in.KeyUnlockCoverES14:= twin_xKeyUnlock;
-	machine.io.in.MainValveConfirm1:= aAct[16].xIdle;	// confirm = valve de-energised (FALSE while fillerRDY)
-	machine.io.in.MainValveConfirm2:= aAct[16].xIdle;	// confirm = valve de-energised (FALSE while fillerRDY)
-	machine.io.in.MainValveAirPressureSensor:= aAct[16].xActive;
-	machine.io.in.NozzleBreakFL1AirPressure:= aAct[16].xActive;
-	machine.io.in.NozzleBreakFL2AirPressure:= aAct[16].xActive;
-	machine.io.in.Tank1ValveConfirm1:= aAct[17].xIdle;	// confirm = valve de-energised (FALSE while fillerRDY)
-	machine.io.in.Tank1ValveConfirm2:= aAct[17].xIdle;	// confirm = valve de-energised (FALSE while fillerRDY)
-	machine.io.in.TankFL1AirPressure:= aAct[17].xActive;
-	machine.io.in.Tank2ValveConfirm1:= aAct[18].xIdle;	// confirm = valve de-energised (FALSE while fillerRDY)
-	machine.io.in.Tank2ValveConfirm2:= aAct[18].xIdle;	// confirm = valve de-energised (FALSE while fillerRDY)
-	machine.io.in.TankFL2AirPressure:= aAct[18].xActive;
+	worker_twinStation.stInputs ();		// HH level sensor from PDP, air valves and pressures
 END_IF

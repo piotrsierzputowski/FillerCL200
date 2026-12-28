@@ -20,6 +20,7 @@ PROGRAM worker_festo_in
 VAR
 END_VAR
 __IMPLEMENTATION__
+IF NOT twin_xSimInputs THEN	// digital twin: inputs from worker_twinFestoIn instead of the Festo CPX
 (* ############################################################################################################## *)
 machine.io.in.NozzlePresent[1]:= FL_BeamIn2.0 OR (NOT machine.config.festoEn);
 machine.io.in.NozzlePresent[2]:= FL_BeamIn2.2 OR (NOT machine.config.festoEn);
@@ -125,4 +126,7 @@ machine.io.in.O_Manifold_1_8_DrainValveOpen			:= FL_Valves.9 OR (NOT machine.con
 machine.io.in.P_Manifold_9_16_DrainValveOpen			:= FL_Valves.11 OR (NOT machine.config.festoEn);
 machine.io.in.R_Manifold_17_24_DrainValveOpen			:= FL_Valves.13 OR (NOT machine.config.festoEn);
 machine.io.in.S_Manifold_25_32_DrainValveOpen			:= FL_Valves.15 OR (NOT machine.config.festoEn);
-machine.io.in.J_CollectorDrainValveOpen				:= FL_Valves.1 OR (NOT machine.config.festoEn);	
+machine.io.in.J_CollectorDrainValveOpen				:= FL_Valves.1 OR (NOT machine.config.festoEn);
+ELSE
+	worker_twinFestoIn ();
+END_IF

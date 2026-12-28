@@ -110,8 +110,8 @@ MC_MoveRel_P1(
 	Error=> , 
 	ErrorID=> );		
 
-wActual_Pos_P1:= LREAL_TO_WORD (P1_Axis.Axis.lrPosition);
-wAct_Pos_Push:=  LREAL_TO_WORD (P1_Axis.Axis.lrPosition);
+wActual_Pos_P1:= LREAL_TO_WORD (TW_AxPos(P1_Axis.Axis));
+wAct_Pos_Push:=  LREAL_TO_WORD (TW_AxPos(P1_Axis.Axis));
 
 
 (* ############################################################################################################################### *)

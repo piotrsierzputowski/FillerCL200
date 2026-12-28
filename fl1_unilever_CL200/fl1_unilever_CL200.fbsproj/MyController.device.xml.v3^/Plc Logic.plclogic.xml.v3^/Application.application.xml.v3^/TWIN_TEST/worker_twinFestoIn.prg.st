@@ -41,22 +41,7 @@ machine.io.in.S_Manifold_25_32_DrainValveOpen:= (twin_dwFbActive AND DWORD#16#20
 machine.io.in.S_Manifold_25_32_DrainValveClose:= (twin_dwFbIdle AND DWORD#16#200) <> 0;	// S_Manifold_25_32_DrainValve
 machine.io.in.J_CollectorDrainValveOpen:= (twin_dwFbActive AND DWORD#16#400) <> 0;	// J_CollectorDrainValve
 machine.io.in.J_CollectorDrainValveClose:= (twin_dwFbIdle AND DWORD#16#400) <> 0;	// J_CollectorDrainValve
-machine.io.in.CentrCloseSensor:= (twin_dwFbActive AND DWORD#16#4000) <> 0;	// CentringDevice
-machine.io.in.CentrOpenSensor1:= (twin_dwFbIdle AND DWORD#16#4000) <> 0;	// CentringDevice
-machine.io.in.CentrOpenSensor2:= (twin_dwFbIdle AND DWORD#16#4000) <> 0;	// CentringDevice
-machine.io.in.CentrOpenSensor3:= (twin_dwFbIdle AND DWORD#16#4000) <> 0;	// CentringDevice
-machine.io.in.TrayOpen1:= (twin_dwFbIdle AND DWORD#16#8000) <> 0;	// Tray
-machine.io.in.TrayOpen2:= (twin_dwFbIdle AND DWORD#16#8000) <> 0;	// Tray
-machine.io.in.TrayOpen3:= (twin_dwFbIdle AND DWORD#16#8000) <> 0;	// Tray
-machine.io.in.TrayOpen4:= (twin_dwFbIdle AND DWORD#16#8000) <> 0;	// Tray
-machine.io.in.TrayOpen5:= (twin_dwFbIdle AND DWORD#16#8000) <> 0;	// Tray
-machine.io.in.TrayOpen6:= (twin_dwFbIdle AND DWORD#16#8000) <> 0;	// Tray
-machine.io.in.CentrOpenSensor:= machine.io.in.CentrOpenSensor1 AND machine.io.in.CentrOpenSensor2 AND machine.io.in.CentrOpenSensor3;
-IF machine.param.fl1_production THEN
-	machine.io.in.TrayInSens:= (machine.io.in.TrayOpen1 AND machine.io.in.TrayOpen2 AND machine.io.in.TrayOpen3 AND machine.io.in.TrayOpen4 AND machine.io.in.TrayOpen5 AND machine.io.in.TrayOpen6) OR (NOT machine.config.trayCheckEn);
-ELSE
-	machine.io.in.TrayInSens:= TRUE;
-END_IF
+worker_twinStation.stFesto ();		// centring device and tray
 // valves without position sensors (as in worker_festo_in)
 machine.io.in.F_TankDrainValveClose:= TRUE;
 machine.io.in.F_TankDrainValveOpen:= TRUE;

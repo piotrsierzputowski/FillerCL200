@@ -13,12 +13,14 @@ __METADATA__
 __IMPLEMENTATION__
 (* ################################################################################################################################ *)
 (* TM3DI16G_1 *)
+IF NOT twin_xSimInputs THEN	// digital twin: inputs from worker_twinInputs
 machine.io.in.KeyResetES12				:= iwModule_5_IW0.0;			//805
 machine.io.in.KeyUnlockCoverES12			:= iwModule_5_IW0.1;			//806
 machine.io.in.KeyResetES13				:= iwModule_5_IW0.2;			//807
 machine.io.in.KeyUnlockCoverES13			:= iwModule_5_IW0.3;			//808
 machine.io.in.KeyResetES14				:= iwModule_5_IW0.4;			//809
 machine.io.in.KeyUnlockCoverES14			:= iwModule_5_IW0.5;			//810
+END_IF
 
 (* ################################################################################################################################ *)
 (* TM3DQ16TK_1 *)
@@ -88,3 +90,4 @@ qwModule_12_QW0.15:=machine.io.out.AirpressureFeedingBuffertank;
 
 *)
 
+worker_twinInputs ();	// digital twin: simulated feedback (replaces inputs only while twin_xSimInputs)

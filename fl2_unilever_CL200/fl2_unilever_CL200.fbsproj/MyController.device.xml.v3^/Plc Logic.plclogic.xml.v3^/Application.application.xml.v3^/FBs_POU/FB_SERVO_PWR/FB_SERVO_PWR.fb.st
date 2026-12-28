@@ -30,9 +30,9 @@ VAR
 	xSuccessAxisAccess			: BOOL;
 	ifAxisAccess				: DAL.IF_AxisAccess;
 	
-	MC_PowerOn					: PLCO.MC_Power;
-	MC_SetPosition				: PLCO.MC_SetPosition;
-	MC_ResetFB					: PLCO.MC_Reset;
+	MC_PowerOn					: TW_MC_Power;
+	MC_SetPosition				: TW_MC_SetPosition;
+	MC_ResetFB					: TW_MC_Reset;
 	
 	distep_PwrOn				: DINT:= 0;
 	
@@ -122,7 +122,7 @@ distep_PwrOn := 40;
 (* ###################################################################### *)
 40:
 TON_WaitForComm(IN:= TRUE, PT:= T#10S, Q=> , ET=> );
-MC_SetPosition(Axis := Axis, Execute := TRUE, Position := Axis.lrPosition, Relative := , Done => , Busy => , Error => , ErrorId =>);
+MC_SetPosition(Axis := Axis, Execute := TRUE, Position := TW_AxPos(Axis), Relative := , Done => , Busy => , Error => , ErrorId =>);
 IF MC_SetPosition.Done THEN
 	distep_PwrOn := 50;
 ELSIF TON_WaitForComm.Q THEN
