@@ -60,7 +60,9 @@ bTempPackMLState:= WORD_TO_BYTE (SHR(iwEthernetIP_IW3,8));
 ETH_PackMLToFl_PDPpackMLState	:= BYTE_TO_PackML_CurrState (bTempPackMLState);
 
 bTempPackMLState:= WORD_TO_BYTE (iwEthernetIP_IW4);
-ETH_PackMLToFl_MCpackMLState		:= BYTE_TO_PackML_CurrState (bTempPackMLState);
+IF NOT twin_xSimMC THEN		// digital twin: with the MC model the state comes from worker_twinMC
+	ETH_PackMLToFl_MCpackMLState		:= BYTE_TO_PackML_CurrState (bTempPackMLState);
+END_IF
 
 bTempPackMLState:= WORD_TO_BYTE (SHR(iwEthernetIP_IW4,8));
 ETH_PackMLToFl_FL1packMLState		:= BYTE_TO_PackML_CurrState (bTempPackMLState);

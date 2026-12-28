@@ -18,7 +18,8 @@ __DECLARATION__
 // (twin_tMcTransport, only after xSafeToMoveCarriers from the filler), next batch. Each time Start[0] drops, the next carriers come: ETH_PackMLToFl_FirstCarrierNr /
 // LastCarrierNr move on by twin_iMcBatch carriers (numbers 1..twin_iMcCarriers, wrapping) - MOTIONS_DOSING starts the
 // filler only when both numbers changed. Runs only with the MC interface on (machine.state.pickPlaceMCInterface) and the
-// machine active. Called from work_ethIP_mc_io after work_ethIP_mc_in.
+// machine active. PackML state of the MC: Execute while the model runs, so the filler is not Suspended
+// (machine.state.suspendCondition). Called from work_ethIP_mc_io after work_ethIP_mc_in.
 PROGRAM worker_twinMC
 VAR
 	iStep			: INT;
@@ -43,6 +44,8 @@ IF tonWd.Q THEN
 END_IF
 ETH_MCToFl.watchdog:= xWd;
 ETH_MCToFl.transparentMode:= FALSE;
+// PackML state of the MC (work_ethIP_mc_in does not write it while twin_xSimMC)
+ETH_PackMLToFl_MCpackMLState.execute:= machine.state.pickPlaceMCInterface AND machine.state.active;
 
 IF (NOT machine.state.pickPlaceMCInterface) OR (NOT machine.state.active) THEN
 	iStep:= 0;
