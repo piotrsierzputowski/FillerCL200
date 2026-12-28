@@ -417,7 +417,7 @@ Zmiana w PLC i w `HMI config/` (niezacommitowane). Program FL1 i FL2 oraz pliki 
 
 ## Usunięty wybór drogi opróżniania Shampoo / Conditioner / Drain (28.12.2026, FL1 = FL2)
 
-PLC nie używa tego wyboru: rejestr %MW3126 (`wMB_DrainWay`) jest tylko zadeklarowany. Program bez zmian.
+PLC nie używał tego wyboru: rejestr %MW3126 (`wMB_DrainWay`) był tylko zadeklarowany. Deklaracja usunięta z FL1 i FL2, działanie programu bez zmian.
 
 | Plik | Usunięte | Status |
 |---|---|---|
