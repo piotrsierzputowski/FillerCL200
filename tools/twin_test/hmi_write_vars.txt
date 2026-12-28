@@ -166,7 +166,6 @@ wMB_Delay_NOZZLE_CENTR
 wMB_Delay_NOZZLE_CENTR_mm
 wMB_DensityLimit
 wMB_DosingSpeedEnum
-wMB_DrainWay
 wMB_DryRunCheckTimeOFF
 wMB_DryRunCheckTimeON
 wMB_EmptyingPointPressureMeasureBuffertank
