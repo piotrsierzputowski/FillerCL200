@@ -49,8 +49,8 @@ TYPE E_ManInitStep :
 	P1_HOMED                 := 570,   // P1 homed
 	CHECK_PRODUCTION_MODE    := 600,   // filler in production mode?
 	P1_MOVE_WAIT_INIT        := 610,   // P1 to wait position: init
-	P1_MOVE_WAIT             := 700,   // P1 to wait position
-	P1_AT_WAIT               := 710,   // P1 at wait position
+	P1_MOVE_WAIT             := 620,   // P1 to wait position
+	P1_AT_WAIT               := 630,   // P1 at wait position
 	P1_MOVE_FILLING_INIT     := 1000,  // P1 to filling position: init
 	P1_MOVE_FILLING          := 1100,  // P1 to filling position
 	P1_AT_FILLING            := 1110,  // P1 at filling position
@@ -61,8 +61,8 @@ TYPE E_ManInitStep :
 	TRAY_OUT_CENTR_OPEN      := 1800,  // open centring device, tray out
 	CHECK_PRODUCTION_MODE_2  := 1820,  // filler in production mode?
 	CENTR_PSE_CHECK_WORK_POS := 2000,  // centring PSE at work position?
-	CENTR_PSE_MOVE_WORK      := 2010,  // centring PSE to work position (via FL1)
-	CENTR_PSE_WAIT_WORK      := 2020,  // wait for centring PSE at work position (130 s)
+	CENTR_PSE_MOVE_WORK      := 2010,  // centring PSE to work position
+	CENTR_PSE_WAIT_WORK      := 2020,  // wait for centring PSE at work position
 	PASS_2100                := 2100,  // pass-through
 	MANIFOLD_VALVE_START     := 2200,  // start manifold valve N
 	CLOSE_NOZZLES            := 2500,  // close all nozzles

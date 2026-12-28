@@ -26,10 +26,6 @@ ROZNE MACHINE/MACHINE_GENERAL.struct
 ROZNE SR_Motion.prg.st^/InOut.act.st
 ROZNE TASK_PACKML_FL/GVL_PackML.gvl
 
-# --- Etap 4: po testach FIL-30a na maszynie
-ROZNE MANUAL/E_ManInitStep.enum
-ROZNE MANUAL/MAN_INIT.prg.st
-
 # --- Rotator i PSE centrownika: tylko w FL1
 FL1 FBs_POU/FB_PSE325_MOTOR/*
 FL1 FBs_POU/FB_PSE_x3/*
