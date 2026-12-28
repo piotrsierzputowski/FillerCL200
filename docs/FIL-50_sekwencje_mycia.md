@@ -210,10 +210,10 @@ Wołane w `worker_nozzle_for_clean` (Faster): `enable := emergencyDelayed`, `ext
 
 ### 1.1 Cel i wyzwalanie
 - Cel: wypchnięcie produktu z linii wlotowej (purge do tote, przez A→zbiornik→F), opróżnienie zbiornika przez F pod ciśnieniem, następnie spuszczenie kolektora i dysz (otwarte dysze w pozycji mycia, spust przez O/P/R/S/N/J1/J2), zrzut ciśnienia, handshake zaworu spustowego CIP, powrót urządzenia dysz.
-- Start HMI: `wMBRun_Cleaning.0` (%MW80.0) → `xMBRun_EmptyingTankAutoClean` → `xMB_EmptyingTankAutoClean:=TRUE` **tylko gdy** `NOT xMB_AutoVentingStart AND NOT xMB_AutoCleaning AND NOT xMB_OilFlush AND NOT ETH_OtherFL_ClnVentActive`. Bit HMI kasowany zawsze (odrzucenie startu bez komunikatu).
-- Stop HMI: `wMBStop_Cleaning.0` (%MW81.0) → `xMB_EmptyingTankAutoClean:=FALSE`.
+- Start (FIL-75): tryb PackML Emptying (7, na HMI „Dosing mode” = 4) i Start w stanie Idle → `xMB_EmptyingTankAutoClean:=TRUE` (`start.act`), **tylko gdy** `NOT xMB_AutoVentingStart AND NOT xMB_AutoCleaning` i worker jest w kroku IDLE.
+- Stop (FIL-75): Stop w PackML. Kasuje też zmiana trybu na HMI i stan Aborted (`controlStateFullVer`). Koniec sekwencji → PackML Stop.
 - Inne kasowania `xMB_EmptyingTankAutoClean`: osie Y/P nie zbazowane (POU_Tank_Main), PackML Stop (stop.act), MAN_INIT, worker_autoCleaning STOP/FINISH_RESET/ERROR.
-- Nie jest trybem PackML. W `worker_autoCleaning` kroki `EMPTYING_PREPARE/START/WAIT/STOP` istnieją, ale **żadne przejście nie prowadzi do EMPTYING_PREPARE** (martwe) – FB_TANK_EMPTYING uruchamia wyłącznie worker_tank_emptying.
+- W `worker_autoCleaning` kroki `EMPTYING_PREPARE/START/WAIT/STOP` istnieją, ale **żadne przejście nie prowadzi do EMPTYING_PREPARE** (martwe) – FB_TANK_EMPTYING uruchamia wyłącznie worker_tank_emptying.
 - Task: MAST (`POU_Main → POU_Tank_Main`).
 - Flaga do drugiego fillera: `ETH_FL1ToFL2_ClnVentActive := xMB_EmptyingTankAutoClean OR xMB_AutoVentingStart OR xMB_AutoCleaning OR xMB_OilFlush` (WORK_ETH_CHG, FL1).
 

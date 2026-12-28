@@ -146,7 +146,7 @@ Warunek: wyjaśniony punkt 0.2.
 | 5.3 | FL1+FL2 | Tryb zbiornika 2 „Keep level” | Tylko regulacja poziomu, ciśnienie zrzucone na starcie | – | |
 | 5.4 | FL1+FL2 | Zrzut ciśnienia przy pełnym zbiorniku | Odczyt wyraźnie poniżej 0,2 bar. Inaczej mycie i opróżnianie będą czekać bez limitu czasu i bez alarmu | FIL-19 | |
 | 5.5 | FL1+FL2 | Zasymulować przepełnienie (czujnik HH = 0) | Alarm, zawory zamknięte, A zamknięty do skasowania. Alarm wraca, jeśli stan trwa | FIL-19 | |
-| 5.6 | FL2 | Stop w trakcie opróżniania zbiornika | Opróżnianie się kończy | FIL-30a | |
+| 5.6 | FL1+FL2 | Tryb Emptying: Stop w trakcie opróżniania. Zaraz potem Reset i Start | PackML przechodzi do Stopped, kolektor spuszcza się 10 s bez rozlania. Nowe opróżnianie rusza dopiero po końcu spustu | FIL-30a, FIL-75 | |
 | 5.7 | FL2 | Start mycia i start odpowietrzania | Sekwencja rusza, HMI nie pokazuje pracy fillera | FIL-30a | |
 | 5.8 | FL1+FL2 | Pełne mycie CIP: przyłącze, zbiornik, dysze, przedmuch, dren | Wszystkie etapy po kolei, sygnały zgodne ze stacją CIP | FIL-50, 55, 63 | |
 | 5.9 | FL1+FL2 | Stop w różnych krokach mycia | Brak rozlania, mycie można wznowić albo bezpiecznie zakończyć | FIL-50b | |
@@ -157,6 +157,10 @@ Warunek: wyjaśniony punkt 0.2.
 | 5.14 | FL1+FL2 | Odpowietrzanie: ciśnienie, poziom i czas jednej grupy | Stabilne, czas grupy wyraźnie poniżej 180 s | FIL-66, FIL-70 | |
 | 5.15 | FL1+FL2 | Odpowietrzanie bez przepływu na jednej dyszy | Alarm braku przepływu po ok. 10 s, odpowietrzanie się kończy | FIL-53b | |
 | 5.16 | FL1+FL2 | Mycie lub odpowietrzanie na jednym fillerze i produkcja lub opróżnianie na drugim, w obie strony | Fillery nie blokują się nawzajem, dreny są osobne | FIL-56 | |
+| 5.17 | FL1+FL2 | Wybrać na HMI tryb Emptying, Reset, Start | Zmiana trybu: Aborted. Po Resecie Idle, HMI pokazuje „Emptying”. Start uruchamia opróżnianie, po jego końcu PackML sam przechodzi do Stopped | FIL-75 | |
+| 5.18 | FL1+FL2 | Alarm, E-stop i zmiana trybu na HMI w trakcie opróżniania | Opróżnianie się kończy, PackML w Aborted. Po Resecie nic nie rusza samo | FIL-75 | |
+| 5.19 | FL1+FL2 | Po opróżnianiu wrócić kolejno do trybów Production, Cleaning i Venting | Każdy tryb działa jak wcześniej, zawory Bürkert po Resecie w pozycji dla danego trybu | FIL-75 | |
+| 5.20 | FL1+FL2 | Opróżnianie przy podłączonym MC | MC dostaje tryb fillera 3 (Stop) i tryb PackML 7. Wózki stoją albo jadą tylko przy zgodzie `xSafeToMoveCarriers` | FIL-75 | |
 
 ## 6. Dozowanie
 
@@ -204,3 +208,4 @@ Warunek: wyjaśniony punkt 0.2.
 | 28.12.2026 | FIL-30b, etap 4 (`worker_machine`, `MAN_INIT`): nowe testy 1.13–1.15 i 2.22–2.26 |
 | 28.12.2026 | FIL-74, blokada kolizji osi P: nowe testy 0.12 i 2.27–2.31, zmieniony 2.25 |
 | 28.12.2026 | Jedna pozycja dozowania centrownika PSE, „Go” tylko w trybie ręcznym: nowe testy 2.32–2.34 |
+| 28.12.2026 | FIL-75, Emptying jako tryb PackML: nowe testy 5.17–5.20, zmieniony 5.6 |

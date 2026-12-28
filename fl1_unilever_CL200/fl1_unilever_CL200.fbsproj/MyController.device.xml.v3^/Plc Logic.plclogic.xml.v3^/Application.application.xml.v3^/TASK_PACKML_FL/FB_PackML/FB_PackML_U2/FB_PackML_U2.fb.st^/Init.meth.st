@@ -306,6 +306,54 @@ PackML.FC_InitStateModelChangeStates(
 						i_xAborted 		:= TRUE,
 						i_xClearing 	:= FALSE,
 						iq_stStateModel := astMode[ET_UnitModes.Venting]);
+
+(***************************************************************************************************************************)
+(*																														   *)
+(*												Emptying Mode																*)
+(*																														   *)
+(***************************************************************************************************************************)
+(*Existing States*)
+PackML.FC_InitStateModelExistingStates(
+						i_xModeExistent	:= TRUE,
+						i_xStopping		:= TRUE,
+						i_xStopped		:= TRUE,
+						i_xResetting	:= TRUE,
+						i_xIdle			:= TRUE,
+						i_xStarting		:= TRUE,
+						i_xExecute		:= TRUE,
+						i_xHolding		:= FALSE,
+						i_xHeld			:= FALSE,
+						i_xUnHolding	:= FALSE,
+						i_xSuspending	:= FALSE,
+						i_xSuspended	:= FALSE,
+						i_xUnsuspending	:= FALSE,
+						i_xCompleting	:= FALSE,
+						i_xComplete		:= FALSE,
+						i_xAborting		:= TRUE,
+						i_xAborted		:= TRUE,
+						i_xClearing		:= TRUE,
+						iq_stStateModel	:= astMode[ET_UnitModes.Emptying]);
+
+(*Change States*)
+PackML.FC_InitStateModelChangeStates(	
+						i_xStopping 	:= FALSE,
+						i_xStopped 		:= TRUE,
+						i_xResetting 	:= FALSE,
+						i_xIdle 		:= FALSE,
+						i_xStarting 	:= FALSE,
+						i_xExecute 		:= FALSE,
+						i_xHolding 		:= FALSE,
+						i_xHeld 		:= FALSE,
+						i_xUnHolding 	:= FALSE,
+						i_xSuspending 	:= FALSE,
+						i_xSuspended 	:= FALSE,
+						i_xUnsuspending := FALSE,
+						i_xCompleting 	:= FALSE,
+						i_xComplete 	:= FALSE,
+						i_xAborting 	:= FALSE,
+						i_xAborted 		:= TRUE,
+						i_xClearing 	:= FALSE,
+						iq_stStateModel := astMode[ET_UnitModes.Emptying]);
 				
 //=================================================================================					
 (* Error of FBs *)

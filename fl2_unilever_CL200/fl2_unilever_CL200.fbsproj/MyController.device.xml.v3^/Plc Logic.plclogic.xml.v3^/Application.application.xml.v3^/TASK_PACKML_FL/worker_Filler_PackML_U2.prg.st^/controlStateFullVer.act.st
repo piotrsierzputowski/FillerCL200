@@ -90,10 +90,16 @@ IF machine.packML_u2.state.workMode.cleaning OR machine.packML_u2.state.workMode
 	END_IF	
 END_IF
 
-IF xMB_AutoCleaning OR xMB_AutoVentingStart THEN
+// FIL-75: Emptying mode - end of the sequence stops PackML
+IF machine.packML_u2.state.workMode.emptying AND machine.packML_u2.state.workState.execute AND (NOT xMB_EmptyingTankAutoClean) THEN
+	machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Stop);
+END_IF
+
+IF xMB_AutoCleaning OR xMB_AutoVentingStart OR xMB_EmptyingTankAutoClean THEN
 	IF machine.packML_u2.state.workState.aborted THEN
 		xMB_AutoCleaning:= FALSE;	
 		xMB_AutoVentingStart:= FALSE;
+		xMB_EmptyingTankAutoClean:= FALSE;
 	END_IF
 END_IF
 
@@ -120,6 +126,7 @@ oldFillerMode:= actFillerMode;
 distep_CheckFillerMode:= 30;
 
 30:
+xMB_EmptyingTankAutoClean:= FALSE;
 IF (actFillerMode = 0) THEN
 	xMB_AutoVentingStart:= FALSE;
 	xMB_AutoCleaning:= FALSE;
@@ -134,6 +141,10 @@ ELSIF (actFillerMode = 3) THEN
 	xMB_AutoVentingStart:= FALSE;
 	xMB_AutoCleaning:= FALSE;
 	machine.packML_u2.drive.changeWorkMode(select := ET_UnitModes.Manual);
+ELSIF (actFillerMode = 4) THEN
+	xMB_AutoVentingStart:= FALSE;
+	xMB_AutoCleaning:= FALSE;
+	machine.packML_u2.drive.changeWorkMode(select := ET_UnitModes.Emptying);
 ELSE
 	xMB_AutoVentingStart:= FALSE;
 	xMB_AutoCleaning:= FALSE;

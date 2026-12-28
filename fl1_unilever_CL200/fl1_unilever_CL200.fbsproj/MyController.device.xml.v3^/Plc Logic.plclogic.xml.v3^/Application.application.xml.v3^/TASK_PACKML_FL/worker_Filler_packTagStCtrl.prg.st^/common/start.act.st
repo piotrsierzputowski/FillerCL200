@@ -51,6 +51,12 @@ IF xStartHMI THEN
 				machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Start);
 			END_IF
 		END_IF
+		// FIL-75: Emptying mode - only when the previous emptying (with the collector release) is over
+		IF machine.packML_u2.state.workMode.emptying AND (NOT xMB_AutoCleaning) AND (NOT xMB_AutoVentingStart) AND
+			(worker_tank_emptying.distep_EmptyingTankAutoClean = E_TankEmptyingWorkerStep.IDLE) THEN
+			xMB_EmptyingTankAutoClean:= TRUE;
+			machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Start);
+		END_IF
 	END_IF
 END_IF
 

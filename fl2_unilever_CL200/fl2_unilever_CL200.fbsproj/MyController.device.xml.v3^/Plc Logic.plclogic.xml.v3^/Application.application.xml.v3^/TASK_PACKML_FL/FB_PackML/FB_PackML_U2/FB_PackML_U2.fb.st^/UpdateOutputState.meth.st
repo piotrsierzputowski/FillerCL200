@@ -26,6 +26,7 @@ IF packMLStatus.UnitModeCurrent = PackML.ET_Modes.Manual 		THEN state.workMode.m
 IF packMLStatus.UnitModeCurrent = 4								THEN state.workMode.changeover := TRUE; visu.sCurrentMode := 'Changeover'; 		ELSE state.workMode.changeover := FALSE;	END_IF
 IF packMLStatus.UnitModeCurrent = 5								THEN state.workMode.cleaning := TRUE; 	visu.sCurrentMode := 'Cleaning'; 		ELSE state.workMode.cleaning := FALSE;		END_IF
 IF packMLStatus.UnitModeCurrent = 6								THEN state.workMode.venting := TRUE; 	visu.sCurrentMode := 'Venting'; 		ELSE state.workMode.venting := FALSE;		END_IF
+IF packMLStatus.UnitModeCurrent = 7								THEN state.workMode.emptying := TRUE; 	visu.sCurrentMode := 'Emptying'; 		ELSE state.workMode.emptying := FALSE;		END_IF
 
 // work state
 state.workState.nState := packMLStatus.StateCurrent;

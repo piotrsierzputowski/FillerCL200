@@ -21,6 +21,7 @@ TYPE ET_UnitModes :
 	Manual := 3,
 	Changeover := 4,
 	Cleaning := 5,
-	Venting := 6
+	Venting := 6,
+	Emptying := 7
 )DINT;
 END_TYPE

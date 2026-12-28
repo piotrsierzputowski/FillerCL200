@@ -323,7 +323,7 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 	wMBRun_Cleaning		AT		%MW80:WORD;	// 40081: cleaning sequences, oil flush, slow conveyors, push, filler test - set
 	
-	xMBRun_EmptyingTankAutoClean					: BOOL;		// 0
+	// bit 0 free (FIL-75: emptying is started by PackML)
 	xMBRun_ConnectionTankAutoClean					: BOOL;		// 1
 	xMBRun_PressureTankAutoClean					: BOOL;		// 2
 	xMBRun_NozzlesAutoClean							: BOOL;		// 3
@@ -341,7 +341,7 @@ VAR_GLOBAL
 (* ######################################################################################### *)
 	wMBStop_Cleaning		AT		%MW81:WORD;	// 40082: cleaning sequences, oil flush, slow conveyors, push, filler test - reset
 	
-	xMBStop_EmptyingTankAutoClean					: BOOL;
+	// bit 0 free (FIL-75)
 	xMBStop_ConnectionTankAutoClean					: BOOL;
 	xMBStop_PressureTankAutoClean					: BOOL;
 	xMBStop_NozzlesAutoClean						: BOOL;

@@ -104,7 +104,8 @@ FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	initStatus:= machine.state.initializationStatus, 
 	disableLeakDetection:= (machine.packML_u2.state.workMode.cleaning AND machine.packML_u2.state.workState.execute) OR
 								(machine.packML_u2.state.workMode.venting AND machine.packML_u2.state.workState.execute) OR
-									machine.state.clearing OR xMB_AutoVentingStart OR xMBRun_EmptyingTankAutoClean OR (NOT TON_LeakPressureOk.Q),
+								(machine.packML_u2.state.workMode.emptying AND machine.packML_u2.state.workState.execute) OR
+									machine.state.clearing OR xMB_AutoVentingStart OR (NOT TON_LeakPressureOk.Q),
 	volumeMeasureBuffertank		:= rVolumeMeasureBuffertank_L,
 	pressureMeasureBuffertank	:= rPressureMeasureBuffertank_Bar,
 	venting:= xMB_AutoVentingStart,

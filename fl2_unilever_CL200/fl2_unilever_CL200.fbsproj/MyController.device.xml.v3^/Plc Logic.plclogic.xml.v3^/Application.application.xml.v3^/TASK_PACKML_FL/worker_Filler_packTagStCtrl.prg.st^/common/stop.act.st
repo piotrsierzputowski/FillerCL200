@@ -50,6 +50,8 @@ IF xStopHMI OR xStopButton OR xTrapLockStop OR (TP_stopCmd.Q AND (NOT tpTrig_sto
 		ELSIF machine.packML_u2.state.workMode.venting THEN
 			xMB_AutoVentingStart:= FALSE;
 			machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Stop);
+		ELSIF machine.packML_u2.state.workMode.emptying THEN	// xMB_EmptyingTankAutoClean is cleared above
+			machine.packML_u2.drive.changeStateFullPackML(cmd := PackML.ET_Cmd.Stop);
 		END_IF
 	END_IF
 END_IF

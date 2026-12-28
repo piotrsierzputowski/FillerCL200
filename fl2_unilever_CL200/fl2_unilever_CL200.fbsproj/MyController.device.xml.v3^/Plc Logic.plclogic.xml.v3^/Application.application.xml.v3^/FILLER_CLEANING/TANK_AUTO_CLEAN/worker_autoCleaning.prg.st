@@ -91,7 +91,7 @@ END_IF
 
 
 IF machine.tankPressure.state.xStart AND NOT machine.tankPressure.state.xPressureValueOk AND
-	(xMB_AutoCleaning OR xMB_AutoVentingStart OR xMBRun_EmptyingTankAutoClean) THEN
+	(xMB_AutoCleaning OR xMB_AutoVentingStart OR xMB_EmptyingTankAutoClean) THEN
 	xMB_PressureNotOk := TRUE;
 ELSE
 	xMB_PressureNotOk := FALSE;
