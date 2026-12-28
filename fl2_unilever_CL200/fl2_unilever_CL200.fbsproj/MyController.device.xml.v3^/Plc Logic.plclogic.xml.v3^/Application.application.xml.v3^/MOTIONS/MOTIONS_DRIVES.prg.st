@@ -73,7 +73,7 @@ machine.MovePos_P1.drive (
 	safety:= TRUE, 
 	safetyCtrlDown:= FALSE, 
 	safetyCtrlUp:= FALSE, 
-	autorisation:= TRUE,
+	autorisation:= (NOT MOTIONS_P1_GUARD.xMoveDenied),	// FIL-74
 	param:= machine.MovePos_P1.param, 
 	ifAxisDevice:= P1_Axis, 
 	state=> machine.MovePos_P1.state);	
@@ -85,6 +85,9 @@ IF machine.MovePos_P1.state.error THEN
 	IF machine.MovePos_P1.state.errMaxTorque THEN
 		xMBErr_HNozzleDriveTorque:= TRUE;
 	END_IF	
+	IF machine.MovePos_P1.state.errSafetyUp THEN	// permission lost during the move
+		xMBErr_HNozzleDriveCollision:= TRUE;
+	END_IF
 	machine.MovePos_P1.drive.clrError ();
 END_IF
 	

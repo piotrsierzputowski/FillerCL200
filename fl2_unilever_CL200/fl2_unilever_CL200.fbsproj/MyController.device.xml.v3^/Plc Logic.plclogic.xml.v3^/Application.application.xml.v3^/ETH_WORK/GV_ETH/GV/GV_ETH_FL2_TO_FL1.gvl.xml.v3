@@ -19,6 +19,8 @@ __V3_CONTENT__
 	ETH_FL2ToFL1					: ETH_DATE;
 	ETH_FL2ToFL1_PushActPos			: REAL;
 	ETH_FL2ToFL1_PushRuning			: BOOL;
+	ETH_FL2ToFL1_PushValid			: BOOL;
+	ETH_FL2ToFL1_PushReach			: REAL;
 	ETH_FL2ToFL1_StartDosingPump	: BOOL;
 	
 	ETH_FL2ToFL1_Center				: BOOL;

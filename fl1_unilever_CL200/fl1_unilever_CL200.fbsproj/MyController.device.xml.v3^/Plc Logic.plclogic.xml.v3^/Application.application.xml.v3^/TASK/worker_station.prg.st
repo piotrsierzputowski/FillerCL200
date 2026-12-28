@@ -20,7 +20,7 @@ PROGRAM worker_station
 	Called from : POU_Main (stMachine, stPackML), POU_Medium (stMedium), POU_Slow (stSlow), worker_drives (stPump),
 				  MOTION_DIAG (stAxisDiag), MB_SendAlarm (stAlarmText, stAlarmSend),
 				  SR_Motion (stMotionData), MOTIONS_PWR (stSercosCheck, stAxisPower), MOTIONS_INIT (stAxisType, stAxisInit),
-				  MOTIONS_MAIN (stMotions), MB_StartStop (stHmiCmd), worker_Filler_packTagStCtrl (stCmdIn, stCmdAck),
+				  MOTIONS_MAIN (stMotions), MOTIONS_P1_GUARD (stPushIn), MB_StartStop (stHmiCmd), worker_Filler_packTagStCtrl (stCmdIn, stCmdAck),
 				  MB_REFRESH (stHmiData), worker_Filler_PackML_U2 (stPackMLState, stInitLost),
 				  worker_Filler_PML_station_ctrl (stClearing), MAN_AX_NOZZLES (stCentrHomeCmd, stCentrHome),
 				  worker_actuators (stActSens, stActOut), worker_mc_filler (stComm),
@@ -38,7 +38,9 @@ VAR_OUTPUT
 	xCentrHomeDone	: BOOL;		// centring PSE drives in home position
 	xCentrHomeError	: BOOL;		// centring PSE drives: homing stopped by error or alarm
 	xCentrSensSkip	: BOOL;		// centring sensors checked by the other filler
-	xOtherInFillingPos	: BOOL;	// nozzles of the other filler in filling position
+	xOtherPushValid	: BOOL;		// P1 position of the other filler valid
+	rOtherPushReach	: REAL;		// [0.1 mm] farthest P1 position of the other filler: actual or target
+	iOtherCnt		: INT;		// life counter of the other filler
 	xCentrInWorkPos	: BOOL;		// centring PSE in work position, no move needed
 	xCentrWorkStarted	: BOOL;	// centring PSE: move to work position started
 	xCentrWorkDone	: BOOL;		// centring PSE in work position after the move

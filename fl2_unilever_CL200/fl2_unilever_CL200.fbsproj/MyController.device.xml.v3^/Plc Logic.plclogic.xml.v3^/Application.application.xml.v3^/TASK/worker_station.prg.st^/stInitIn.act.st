@@ -11,7 +11,6 @@ __METADATA__
   }
 }
 __IMPLEMENTATION__
-xOtherInFillingPos:= ETH_FL1ToFL2_NozzleH_FillingPos;
 machine.state.centerPseSafetyPos:= ETH_FL1ToFL2_CenterPseSafetyPos;
 
 // request of the work position to FL1: released without power and in position
