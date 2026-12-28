@@ -255,6 +255,7 @@ class Bridge(object):
         self.t_work = []
         self.writes = 0
         self.errors = 0
+        self.wait_ticks = 0                  # ticks without login
         self.paused = False
         self.stopped = False
         self.in_tick = False
@@ -359,8 +360,12 @@ class Bridge(object):
                 log("Application logged out - bridge waits for login (run the script again to stop)")
                 self.send({"error": "ME: aplikacja wylogowana, most czeka na ponowne zalogowanie"})
             self.drain()
+            self.wait_ticks += 1
+            if self.wait_ticks % 5 == 0:          # a handle created during a download never reports the login: take a new one
+                self.reconnect()
             self.restart(RETRY_MS)
             return
+        self.wait_ticks = 0
         if self.paused:
             self.paused = False
             log("Application logged in again - exchange resumed")
