@@ -205,18 +205,18 @@ machine.io.in.MainValveAirPressureSensor:= ETH_FL1ToFL2_xIn_MainValveAirPressure
 
 machine.airPressure(
 	digitalMode:= TRUE,
-	xAirSensor:= machine.io.in.MainValveAirPressureSensor OR (NOT machine.config.airCheckEn),
+	xAirSensor:= machine.io.in.MainValveAirPressureSensor OR (NOT machine.config.airCheckEn) OR (NOT machine.safetyStatus.fillerRDY) OR (NOT machine.state.mainAirValve_fl),
 	wAirPressureAn:= machine.io.in.Pressure, 
 	wPressureMin:= wMB_AirPressureMin, 
 	wPressuerMax:= wMB_AirPressureMax,
-	xMainValve:= machine.io.in.Estop_OK AND machine.io.in.Guard_OK,
+	xMainValve:= machine.safetyStatus.fillerRDY AND machine.state.mainAirValve_fl,
 	xRun:=  TRUE, 
 	wAirPressure=> wMB_AirPressure,
 	xAirPressureOK=> xAirOK, 
 	xAirError=> );
 	
 IF (machine.state.active OR machine.state.initializationRunning) AND machine.airPressure.xAirError AND (NOT machine.state.globalAlarm) THEN
-	IF  machine.safetyStatus.fillerRDY THEN
+	IF machine.safetyStatus.fillerRDY AND machine.state.mainAirValve_fl THEN
 		xMBErr_AirPressure:= TRUE;	
 	END_IF
 	machine.airPressure.clrError ();
