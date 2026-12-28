@@ -34,7 +34,7 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 |---|---|---|---|---|
 | B1 | Tryb Production, inicjalizacja z HMI | Osie zbazowane, PackML w Idle | OK | |
 | B2 | Uruchomić zbiornik | Poziom rośnie do zadanego, ciśnienie równe zadanemu | OK | |
-| B3 | Start z HMI, potwierdzić pytanie o pierwszy cykl, jeśli się pojawi | PackML w Execute | Cykl OK, stan **Suspended** zamiast Execute (uwaga 1) | |
+| B3 | Start z HMI, potwierdzić pytanie o pierwszy cykl, jeśli się pojawi | PackML w Execute | OK po poprawce modelu MC (uwaga 1) | |
 | B4 | Co najmniej 10 cykli bez przerwy | Nośniki się zmieniają, żaden krok się nie zatrzymuje | OK, 96 partii | |
 | B5 | Dawki na HMI | Wszystkie dysze blisko dawki zadanej | OK | |
 | B6 | Obserwować odjazd nośników | Ruszają dopiero przy `xSafeToMoveCarriers` | OK | |
@@ -44,11 +44,13 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 
 ### Uwagi z testów 28.12.2026 (FL1, godz. 14:38–14:55)
 
-1. PackML FL1 był przez całą produkcję w stanie Suspended. Filler przechodzi w Suspended, gdy MC nie zgłasza stanu Execute (`machine.state.suspendCondition`), a model MC (`worker_twinMC`) nie ustawia `ETH_PackMLToFl_MCpackMLState.execute`. To brak w symulacji, nie w programie fillera. Do poprawienia przed zamknięciem FIL-57.
+1. PackML FL1 był przez całą produkcję w stanie Suspended. Filler przechodzi w Suspended, gdy MC nie zgłasza stanu Execute (`machine.state.suspendCondition`), a model MC (`worker_twinMC`) nie ustawia `ETH_PackMLToFl_MCpackMLState.execute`. To był brak w symulacji, nie w programie fillera. Poprawione w commicie 8907703 i sprawdzone o 15:15: Execute w czasie cykli, Held tylko przy pytaniu o pierwszy cykl.
 2. Średni odstęp partii w symulacji to 8,6 s (7–10 s). Nie jest to pomiar wydajności maszyny.
 3. Zmiana trybu na Emptying w trakcie produkcji dała Aborted. Po powrocie do Production, Reset i Start produkcja ruszyła.
 4. Stara karta przeglądarki pytała o usuniętą zmienną `wMB_DrainWay`. Most odrzucił listę i nie wylogował ME, czyli poprawka z commita 767497f działa. Kartę trzeba odświeżyć.
 5. Test B5 (dawki) i B7 (widok 3D) ocenione wzrokowo, pozostałe także na podstawie zapisu zmiennych z PLC.
+6. **Do wyjaśnienia:** o 15:15:19, przy pierwszej inicjalizacji po zmianie trybu z Venting na Production, pojawił się alarm 131 `HNozzleDriveSafetySensor` (dysze nie w pozycji bezpiecznej na początku ruchu P1). Po skasowaniu druga inicjalizacja przeszła. Wcześniejsze inicjalizacje tego dnia alarmu nie miały. Powtórzyć tę zmianę trybu z zapisem pozycji N1.
+7. Wczytanie receptury ustawia też tryby fillerów (tu FL1 Venting, FL2 Cleaning). Po wczytaniu trzeba wybrać właściwy tryb.
 
 ### C. Alarmy i wymiana między fillerami
 
