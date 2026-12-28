@@ -33,13 +33,12 @@ __IMPLEMENTATION__
 (* ################################################################## *)
 (* ############################################################################################################################### *)
 (* ############################################################################################################################### *)
-IF iuDRV_Y_DigInput.0 THEN
+IF twin_xSimAxes THEN	// digital twin: no drive, the safety sensor (drive input DI0) follows the N1 axis model; one write only - MAN_INIT reads it in another task
+	machine.state.nozzleSafetyPos:= TW_AxPos(N1_Axis.Axis) <= twin_lrN1SafePos;
+ELSIF iuDRV_Y_DigInput.0 THEN
 	machine.state.nozzleSafetyPos:= TRUE;	
 ELSE
 	machine.state.nozzleSafetyPos:= FALSE;	
-END_IF
-IF twin_xSimAxes THEN	// digital twin: no drive, the safety sensor (drive input DI0) follows the N1 axis model
-	machine.state.nozzleSafetyPos:= TW_AxPos(N1_Axis.Axis) <= twin_lrN1SafePos;
 END_IF
 (* ################################################################## *)
 (* ################################################################## *)
