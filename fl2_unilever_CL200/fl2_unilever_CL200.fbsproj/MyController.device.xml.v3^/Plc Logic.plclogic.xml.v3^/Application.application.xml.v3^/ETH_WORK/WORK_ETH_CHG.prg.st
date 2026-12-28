@@ -125,6 +125,8 @@ ETH_FLToPDP.recepNr									:= 1;
 
 ETH_FL2ToFL1_UserCounter	:= userCounter;
 ETH_FL2ToFL1_wFillerPerformance := g_W_Performance_ALL;
+ETH_FL2ToFL1_ManualMode		:= machine.state.manualMode;	// "Go" of the centring drives in FL1 (worker_pse_motors)
+ETH_FL2ToFL1_Active			:= machine.state.active;
 
 (* ######################################################################################################### *)
 (* ######################################################################################################### *)
