@@ -178,8 +178,6 @@ VAR_GLOBAL
 	wMBRun_Confirm		AT		%MW60:WORD;	// 40061: popup confirm / skip (UNS, centring, venting, first cycle)
 	xMBRun_ConfirmUNSBlock				(*AT  %MX60.0*) : BOOL;
 	
-	xMBRun_CenterPseDown_Confirm			: BOOL;
-	xMBRun_CenterPseDown_Skip				: BOOL;
 
 	xMBRun_VentingRequest_Confirm			: BOOL;
 	xMBRun_VentingRequest_Skip				: BOOL;

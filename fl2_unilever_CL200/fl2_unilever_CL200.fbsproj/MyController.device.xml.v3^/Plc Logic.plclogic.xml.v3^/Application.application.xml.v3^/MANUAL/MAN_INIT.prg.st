@@ -14,7 +14,7 @@ __METADATA__
 __DECLARATION__
 PROGRAM MAN_INIT
 (*
-	Purpose     : Runs the machine initialization sequence: resets axes, homes nozzle N1 and push P1 axes, homes centring PSE, positions Burkert valves.
+	Purpose     : Runs the machine initialization sequence: resets axes, homes nozzle N1 and push P1 axes, moves the centring PSE to the work position.
 	Called from : POU_Main
 *)
 VAR
@@ -33,9 +33,6 @@ VAR
 	distep_SetOPosP1 : DINT:=0;
 	xSet0PosP1: BOOL;
 	
-	TON_WaitForBrukert: TON;
-	xTestMoveHome		: BOOL;
-	xTestMoveWork		: BOOL;
 	
 	TON_WaitForCentrStart : TON;
 	TON_CentrStop		: TON;
@@ -57,7 +54,6 @@ VAR CONSTANT	// FIL-19
 	TIM_CENTR_STOP			: TIME := T#500MS;		// stop request long enough for FL1 to read it
 	TIM_N1_HOMING			: TIME := T#120S;
 	TIM_P1_HOMING			: TIME := T#240S;
-	TIM_BURKERT_POS			: TIME := T#10S;
 END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
@@ -66,45 +62,17 @@ __IMPLEMENTATION__
 xMBRun_INIT:= 		wMBRun_Manual.15;
 xMBStop_INIT:= 		wMBStop_Manual.15;
 
-xMBRun_CenterPseDown_Confirm:= 		wMBRun_Confirm.2;
-xMBRun_CenterPseDown_Skip	:= 		wMBRun_Confirm.3;
-
 machine.state.centerPseSafetyPos:= ETH_FL1ToFL2_CenterPseSafetyPos;
 
 IF (NOT machine.state.emergencyDelayed) THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
 	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;	
 END_IF
 
 
 (* ############################################################################################################## *)
-IF xMBRun_CenterPseDown_Skip AND (NOT machine.state.initializationRunning) THEN
-	xMBRun_CenterPseDown_Skip:= FALSE;
-	xMBRun_CenterPseDown_Confirm:= FALSE;
-	wMBRun_Confirm.3 := FALSE;
-	xMB_CenterPseMoveConfirm:= FALSE;
-END_IF
-
-
-(* ############################################################################################################## *)
-(* ############################################################################################################## *)
-IF xTestMoveHome THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= TRUE;
-	xTestMoveHome:= FALSE;
-END_IF
-IF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= CENTR_POS_TOL THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-END_IF
-
-IF xTestMoveWork THEN
-	ETH_FL2ToFL1_CentrPSE_MoveWork:= TRUE;
-	xTestMoveWork:= FALSE;
-END_IF
-
 IF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEPos) <= CENTR_POS_TOL THEN
 	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
 END_IF
-
 
 
 (* ############################################################################################################## *)
@@ -261,7 +229,6 @@ END_IF
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-(* ###################################### *)
 E_ManInitStep.N1_HOMING_SELECT:
 IF machine.config.axisN1Home THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.N1_HOME_INIT;	
@@ -437,10 +404,8 @@ E_ManInitStep.N1_AT_HOME_POS:
 distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_P1_SAFE_INIT;
 
 
-
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-(* ###################################### *)
 E_ManInitStep.N1_MOVE_P1_SAFE_INIT:
 machine.MovePos_Nozzle.drive.init ();
 machine.MovePos_Nozzle.param.speed:= N1_HOME_SPEED/2;
@@ -464,88 +429,11 @@ END_IF
 (* ###################################### *)
 E_ManInitStep.P1_HOMING_SELECT:
 IF machine.config.axisP1Home AND (NOT xPushAxisHomed) THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_CHECK;	
+	distep_Work_MAN_INIT:= E_ManInitStep.P1_HOME_INIT;	
 ELSE
 	distep_Work_MAN_INIT:= E_ManInitStep.CHECK_PRODUCTION_MODE;
 END_IF
 
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_CHECK:
-IF machine.config.centerDownDuringHMove	THEN
-	// check center device postion
-	IF machine.state.centerPseSafetyPos THEN
-		distep_Work_MAN_INIT:= E_ManInitStep.P1_HOME_INIT;	
-	ELSE
-		xMB_CenterPseMoveConfirm:= TRUE;
-		distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WAIT_CONFIRM;
-	END_IF
-ELSE
-	distep_Work_MAN_INIT:= E_ManInitStep.P1_HOME_INIT;	
-END_IF
-
-
-
-(* ###################################################################### *)
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_WAIT_CONFIRM:
-IF xMBRun_CenterPseDown_Confirm THEN
-	xMBRun_CenterPseDown_Confirm:= FALSE;
-	xMBRun_CenterPseDown_Skip:= FALSE;
-	wMBRun_Confirm.2 := FALSE;
-	xMB_CenterPseMoveConfirm:= FALSE;
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_MOVE_HOME;
-ELSIF xMBRun_CenterPseDown_Skip THEN
-	xMBRun_CenterPseDown_Skip:= FALSE;
-	xMBRun_CenterPseDown_Confirm:= FALSE;
-	wMBRun_Confirm.3 := FALSE;
-	xMB_CenterPseMoveConfirm:= FALSE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF machine.state.globalAlarm THEN
-	xMBRun_CenterPseDown_Skip:= FALSE;
-	xMBRun_CenterPseDown_Confirm:= FALSE;
-	xMB_CenterPseMoveConfirm:= FALSE;
-	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1111_1111_0011);
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-END_IF
-
-
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_MOVE_HOME:
-ETH_FL2ToFL1_CentrPSE_MoveHome:= TRUE;
-IF (NOT ETH_FL1ToFL2_CenterPSEDone) THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WAIT_HOME;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= CENTR_POS_TOL THEN 
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_WAIT_HOME;
-END_IF
-
-
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_WAIT_HOME:
-IF ETH_FL1ToFL2_CenterPSEDone THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_HOME_DONE;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= CENTR_POS_TOL THEN 
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_HOME_DONE;
-ELSIF ETH_FL1ToFL2_CenterPSEError THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF xMBStop_INIT THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF machine.state.globalAlarm THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-END_IF 
-
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_HOME_DONE:
-distep_Work_MAN_INIT:= E_ManInitStep.P1_HOME_INIT;
-
-(* ###################################################################### *)
 (* ###################################### *)
 E_ManInitStep.P1_HOME_INIT:
 MC_Home_P1.Execute:= FALSE;
@@ -682,10 +570,8 @@ xPushAxisHomed:= TRUE;
 distep_Work_MAN_INIT:= E_ManInitStep.CHECK_PRODUCTION_MODE;
 
 
-
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-(* ###################################### *)
 E_ManInitStep.CHECK_PRODUCTION_MODE:
 // check if filler  production mode
 IF (NOT machine.param.fl2_production) THEN
@@ -699,82 +585,8 @@ E_ManInitStep.P1_MOVE_WAIT_INIT:
 machine.MovePos_P1.drive.init ();
 machine.MovePos_P1.param.speed:=  WORD_TO_REAL (wMB_ServoPush_SpeedWait);
 machine.MovePos_P1.param.target:= WORD_TO_REAL (wMB_ServoPush_PosWait);
-IF machine.config.centerDownDuringHMove THEN
-	// check center device postion
-	IF machine.state.centerPseSafetyPos THEN
-		distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_WAIT;	
-	ELSE
-		xMB_CenterPseMoveConfirm:= TRUE;
-		distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_3_WAIT_CONFIRM;
-	END_IF
-ELSE
-	distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_WAIT;	
-END_IF	
+distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_WAIT;	
 
-
-(* ###################################################################### *)
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_3_WAIT_CONFIRM:
-IF xMBRun_CenterPseDown_Confirm THEN
-	xMBRun_CenterPseDown_Confirm:= FALSE;
-	xMBRun_CenterPseDown_Skip:= FALSE;
-	wMBRun_Confirm.2 := FALSE;
-	xMB_CenterPseMoveConfirm:= FALSE;
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_3_MOVE_HOME;
-ELSIF xMBRun_CenterPseDown_Skip THEN
-	xMBRun_CenterPseDown_Skip:= FALSE;
-	xMBRun_CenterPseDown_Confirm:= FALSE;
-	wMBRun_Confirm.3 := FALSE;
-	xMB_CenterPseMoveConfirm:= FALSE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF machine.state.globalAlarm THEN
-	xMBRun_CenterPseDown_Skip:= FALSE;
-	xMBRun_CenterPseDown_Confirm:= FALSE;
-	xMB_CenterPseMoveConfirm:= FALSE;
-	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1111_1111_0011);
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-END_IF
-
-
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_3_MOVE_HOME:
-ETH_FL2ToFL1_CentrPSE_MoveHome:= TRUE;
-IF (NOT ETH_FL1ToFL2_CenterPSEDone) THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_3_WAIT_HOME;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= CENTR_POS_TOL THEN 
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_3_WAIT_HOME;
-END_IF
-
-
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_3_WAIT_HOME:
-IF (NOT ETH_FL1ToFL2_CenterPSEDone) AND (ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) > CENTR_POS_TOL) THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= TRUE;	
-END_IF
-IF ETH_FL1ToFL2_CenterPSEDone THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_3_HOME_DONE;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= CENTR_POS_TOL THEN 
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_3_HOME_DONE;
-ELSIF ETH_FL1ToFL2_CenterPSEError THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF xMBStop_INIT THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF machine.state.globalAlarm THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-END_IF 
-
-
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_3_HOME_DONE:
-distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_WAIT;
 
 (* ###################################################################### *)
 (* ###################################### *)
@@ -807,7 +619,6 @@ distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_HOME_POS_2_INIT;
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-(* ###################################### *)
 E_ManInitStep.P1_MOVE_FILLING_INIT:
 machine.MovePos_P1.drive.init ();
 machine.MovePos_P1.param.speed:=  WORD_TO_REAL (wMB_ServoPush_SpeedFilling);
@@ -816,87 +627,9 @@ IF ETH_FL1ToFL2_NozzleH_FillingPos THEN
 	xMBErr_OtherFillerInWrongPos:= TRUE;
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;	
 ELSE
-	distep_Work_MAN_INIT:= E_ManInitStep.CHECK_NOZZLE_FILLING_POS;	
-END_IF
-
-(* ###################################### *)
-E_ManInitStep.CHECK_NOZZLE_FILLING_POS:
-IF machine.config.centerDownDuringHMove THEN
-	// check center device postion
-	IF machine.state.centerPseSafetyPos THEN
-		distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_FILLING;	
-	ELSE
-		xMB_CenterPseMoveConfirm:= TRUE;
-		distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_2_WAIT_CONFIRM;
-	END_IF
-ELSE
 	distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_FILLING;	
 END_IF
 
-
-(* ###################################################################### *)
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_2_WAIT_CONFIRM:
-IF xMBRun_CenterPseDown_Confirm THEN
-	xMBRun_CenterPseDown_Confirm:= FALSE;
-	xMBRun_CenterPseDown_Skip:= FALSE;
-	wMBRun_Confirm.2 := FALSE;
-	xMB_CenterPseMoveConfirm:= FALSE;
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_2_MOVE_HOME;
-ELSIF xMBRun_CenterPseDown_Skip THEN
-	xMBRun_CenterPseDown_Skip:= FALSE;
-	xMBRun_CenterPseDown_Confirm:= FALSE;
-	wMBRun_Confirm.3 := FALSE;
-	xMB_CenterPseMoveConfirm:= FALSE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF machine.state.globalAlarm THEN
-	xMBRun_CenterPseDown_Skip:= FALSE;
-	xMBRun_CenterPseDown_Confirm:= FALSE;
-	xMB_CenterPseMoveConfirm:= FALSE;
-	wMBRun_Confirm:= wMBRun_Confirm AND ( 2#1111_1111_1111_0011);
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-END_IF
-
-
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_2_MOVE_HOME:
-ETH_FL2ToFL1_CentrPSE_MoveHome:= TRUE;
-IF (NOT ETH_FL1ToFL2_CenterPSEDone) THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_2_WAIT_HOME;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= CENTR_POS_TOL THEN 
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_2_WAIT_HOME;
-END_IF
-
-
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_2_WAIT_HOME:
-IF ETH_FL1ToFL2_CenterPSEDone THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_2_HOME_DONE;
-ELSIF ABS (ETH_FL1ToFL2_CenterPSEActPos - ETH_FL1ToFL2_CenterPSEHomePos) <= CENTR_POS_TOL THEN 
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	distep_Work_MAN_INIT:= E_ManInitStep.CENTR_PSE_2_HOME_DONE;
-ELSIF ETH_FL1ToFL2_CenterPSEError THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF xMBStop_INIT THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF machine.state.globalAlarm THEN
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
-	ETH_FL2ToFL1_CentrPSE_Stop:= TRUE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-END_IF 
-
-
-(* ###################################### *)
-E_ManInitStep.CENTR_PSE_2_HOME_DONE:
-distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_FILLING;
-
-
-(* ###################################################################### *)
 (* ###################################### *)
 E_ManInitStep.P1_MOVE_FILLING:
 IF machine.state.nozzleSafetyPos THEN
@@ -927,7 +660,6 @@ distep_Work_MAN_INIT:= E_ManInitStep.N1_MOVE_HOME_POS_2_INIT;
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-(* ###################################### *)
 E_ManInitStep.N1_MOVE_HOME_POS_2_INIT:
 machine.MovePos_Nozzle.drive.init ();
 machine.MovePos_Nozzle.param.speed:= N1_HOME_SPEED;
@@ -959,7 +691,6 @@ distep_Work_MAN_INIT:= E_ManInitStep.CHECK_TRAY_2;
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-(* ###################################### *)
 E_ManInitStep.CHECK_TRAY_2:
 IF machine.tray.state.inOK OR machine.io.in.TrayInSens THEN
 	distep_Work_MAN_INIT:= E_ManInitStep.TRAY_OUT_CENTR_OPEN;
@@ -970,7 +701,6 @@ END_IF
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-(* ###################################### *)
 E_ManInitStep.TRAY_OUT_CENTR_OPEN:
 machine.center.init ();
 machine.center.fastStop ();
@@ -1060,60 +790,8 @@ END_FOR
 distep_Work_MAN_INIT:= E_ManInitStep.INIT_DONE;
 
 
-
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-(* ###################################### *)
-E_ManInitStep.BURKERT_TIMER_RESET:
-TON_WaitForBrukert(IN:= FALSE, PT:= , Q=> , ET=> );
-IF (NOT TON_WaitForBrukert.Q) THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.BURKERT_SET_POS;	
-END_IF
-	
-(* ###################################### *)
-E_ManInitStep.BURKERT_SET_POS:
-wMB_BurkertAllActPos:=wMB_BurkertAllSetPoint;
-FOR inx:= 1 TO MAX_NR_NOZZLES DO
-	machine.vBurkPos[inx].setPosition ();	
-END_FOR
-distep_Work_MAN_INIT:= E_ManInitStep.BURKERT_WAIT_POS;
-
-(* ###################################### *)
-E_ManInitStep.BURKERT_WAIT_POS:
-TON_WaitForBrukert(IN:= TRUE, PT:= TIM_BURKERT_POS, Q=> , ET=> );
-
-(*IF machine.vBurkPos[1].state.posOk AND machine.vBurkPos[2].state.posOk AND machine.vBurkPos[3].state.posOk AND machine.vBurkPos[4].state.posOk AND
-	 machine.vBurkPos[5].state.posOk AND machine.vBurkPos[6].state.posOk AND machine.vBurkPos[7].state.posOk AND machine.vBurkPos[8].state.posOk AND
-	  machine.vBurkPos[9].state.posOk AND machine.vBurkPos[10].state.posOk AND machine.vBurkPos[11].state.posOk AND machine.vBurkPos[12].state.posOk AND
-	   machine.vBurkPos[13].state.posOk AND machine.vBurkPos[14].state.posOk AND machine.vBurkPos[15].state.posOk AND machine.vBurkPos[16].state.posOk AND
-	machine.vBurkPos[17].state.posOk AND machine.vBurkPos[18].state.posOk AND machine.vBurkPos[19].state.posOk AND machine.vBurkPos[20].state.posOk AND
-	 machine.vBurkPos[21].state.posOk AND machine.vBurkPos[22].state.posOk AND machine.vBurkPos[23].state.posOk AND machine.vBurkPos[24].state.posOk AND
-	  machine.vBurkPos[25].state.posOk AND machine.vBurkPos[26].state.posOk AND machine.vBurkPos[27].state.posOk AND machine.vBurkPos[28].state.posOk AND
-	   machine.vBurkPos[29].state.posOk AND machine.vBurkPos[30].state.posOk AND machine.vBurkPos[31].state.posOk AND machine.vBurkPos[32].state.posOk THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.BURKERT_DONE;*)
-IF worker_positioner_valves.xAllBurkertPosOk THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.BURKERT_DONE;  
-ELSIF TON_WaitForBrukert.Q THEN
-	xMBErr_BurkerInitFault:= TRUE;
- 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF xMBStop_INIT THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF machine.state.globalAlarm THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-ELSIF (NOT machine.safetyStatus.fillerRDY) OR ETH_PDPToFl2_SafetyOff THEN
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
-END_IF 
-
-(* ###################################### *)
-E_ManInitStep.BURKERT_DONE:
-distep_Work_MAN_INIT:= E_ManInitStep.INIT_DONE;	
-
-
-
-(* ############################################################################################################## *)
-(* ############################################################################################################## *)
-(* ###################################### *)
-(* ###################################### *)
 E_ManInitStep.INIT_DONE:
 (* Drip tray extended, pumps vented, nozzles in upper position, centring devices in upper position  -  Initialisation OK *)
 xMB_INIT_Start:= FALSE;
@@ -1125,20 +803,14 @@ xMB_INIT_Stop:= TRUE;
 machine.cmd.init:= FALSE;
 machine.state.initializationRunning:= FALSE;
 ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
-ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
 ETH_FL2ToFL1_CentrPSE_Stop:= FALSE;
 
-FOR inx:= 1 TO machine.config.iNozzleNumbers DO
-	fillerMachine.nozzles[inx].open:= FALSE;
-	fillerMachine.nozzles[inx].close:= FALSE;
-END_FOR	
 
 distep_Work_MAN_INIT:= E_ManInitStep.IDLE;
 
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-(* ###################################### *)
 E_ManInitStep.ABORT:
 CLR_INIT ();
 MC_Home_N1.Execute:= FALSE;
@@ -1152,7 +824,6 @@ IF (NOT xMBErr_FAULT) THEN
 	machine.MovePos_Nozzle.drive.init ();
 	machine.cmd.init:= FALSE;
 	ETH_FL2ToFL1_CentrPSE_MoveWork:= FALSE;
-	ETH_FL2ToFL1_CentrPSE_MoveHome:= FALSE;
 	distep_Work_MAN_INIT:= E_ManInitStep.IDLE;	
 END_IF
 
@@ -1160,9 +831,5 @@ END_CASE
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-
-
-
-
 
 
