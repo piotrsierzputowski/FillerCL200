@@ -16,8 +16,8 @@ STRUCT
 	paxCountInCycle					: WORD;
 	paxDistFillerPushEn				: REAL;
 	
-	fl1_workMode					: WORD;			//  0 - dosing ,  1- cleaning ,  2 - venting,	3 - stop
-	fl2_workMode					: WORD;			//  0 - dosing ,  1- cleaning ,  2 - standby,	3 - stop
+	fl1_workMode					: WORD;			//  0 - dosing ,  1- cleaning ,  2 - venting,	3 - stop,	4 - emptying
+	fl2_workMode					: WORD;			//  0 - dosing ,  1- cleaning ,  2 - venting,	3 - stop,	4 - emptying
 	
 	fl1_production					: BOOL;
 	fl1_cleaning					: BOOL;

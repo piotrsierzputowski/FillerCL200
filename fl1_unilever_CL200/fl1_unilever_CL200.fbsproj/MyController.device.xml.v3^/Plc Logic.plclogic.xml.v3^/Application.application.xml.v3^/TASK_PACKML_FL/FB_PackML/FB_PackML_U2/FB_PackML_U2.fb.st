@@ -17,7 +17,7 @@ VAR
 	k : USINT;
 END_VAR
 VAR CONSTANT
-	numberOfModes				: DINT := 6;
+	numberOfModes				: DINT := 7;
 	maxUserAlarms				: DINT := 100;
 END_VAR
 VAR_INPUT
@@ -100,6 +100,7 @@ VAR
 	xUnitModeChangeoverDefined	: BOOL;
 	xUnitModeCleaningDefined	: BOOL;
 	xUnitModeVentingDefined		: BOOL;
+	xUnitModeEmptyingDefined	: BOOL;
 	
 	
 	fbStateModelUnitMode1		 : FB_Production_U2;
@@ -108,6 +109,7 @@ VAR
 	fbStateModelUnitModeChg		 : FB_ChangeOver_U2;
 	fbStateModelUnitModeCleaning : FB_Cleaning_U2;
 	fbStateModelUnitModeVenting	 : FB_Venting_U2;
+	fbStateModelUnitModeEmptying : FB_Emptying_U2;
 	
 	
 	etResultModeManager			: PackML.ET_Result;
@@ -134,6 +136,7 @@ IF enable THEN
 	Changeover ();
 	Cleaning ();
 	Venting ();
+	Emptying ();
 	
 	//=================================================================================
 	UpdateOutputState();

@@ -104,9 +104,9 @@ END_FOR
 // Evaluation: only while the dosing module is in its cycle; not in cleaning, venting and emptying (air in the hoses is normal there)
 rDensityLimit:= WORD_TO_REAL(wMB_DensityLimit);
 xEnable:= (rDensityLimit > 0.0);
-xDosing:= fillerMachine.dosingModule.state.inCycle AND (NOT xMB_AutoVentingStart) AND (NOT xMBRun_EmptyingTankAutoClean) AND
+xDosing:= fillerMachine.dosingModule.state.inCycle AND (NOT xMB_AutoVentingStart) AND
 	(NOT machine.state.clearing) AND
-	(NOT (machine.packML_u2.state.workState.execute AND (machine.packML_u2.state.workMode.cleaning OR machine.packML_u2.state.workMode.venting)));
+	(NOT (machine.packML_u2.state.workState.execute AND (machine.packML_u2.state.workMode.cleaning OR machine.packML_u2.state.workMode.venting OR machine.packML_u2.state.workMode.emptying)));
 
 FOR inx:= 1 TO UINT_TO_INT(MAX_NR_NOZZLES) DO
 	IF (NOT xEnable) OR (inx > machine.config.iNozzleNumbers) THEN

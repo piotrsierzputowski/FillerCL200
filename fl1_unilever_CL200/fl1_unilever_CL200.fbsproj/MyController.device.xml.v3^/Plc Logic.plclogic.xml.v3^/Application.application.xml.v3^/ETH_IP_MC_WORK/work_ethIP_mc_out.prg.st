@@ -21,7 +21,8 @@ VAR
 END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
-ETH_FLToMC_FillingMode				:= machine.param.fl1_workMode;
+// FIL-75: MC knows modes 0-3 only, Emptying (4) is sent as Stop (3)
+ETH_FLToMC_FillingMode				:= MIN(machine.param.fl1_workMode, 3);
 ETH_FLToMC_uns_blockTag			:= uns_blockTag;
 
 (* ###################################################################################################################### *)

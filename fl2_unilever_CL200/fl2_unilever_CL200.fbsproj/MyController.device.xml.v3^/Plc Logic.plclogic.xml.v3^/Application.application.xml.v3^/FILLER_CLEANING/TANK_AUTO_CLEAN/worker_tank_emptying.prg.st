@@ -25,22 +25,7 @@ END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_EmptyingTankAutoClean	:= wMBRun_Cleaning.0;
-xMBStop_EmptyingTankAutoClean	:= wMBStop_Cleaning.0;
-
-IF xMBRun_EmptyingTankAutoClean THEN
-	IF (NOT xMB_AutoVentingStart) AND (NOT xMB_AutoCleaning) THEN
-		xMB_EmptyingTankAutoClean:= TRUE;
-	END_IF
-	xMBRun_EmptyingTankAutoClean:= FALSE;
-	wMBRun_Cleaning.0 := FALSE;
-END_IF
-
-IF xMBStop_EmptyingTankAutoClean THEN
-	xMB_EmptyingTankAutoClean:= FALSE;
-	xMBStop_EmptyingTankAutoClean:= FALSE;
-	wMBStop_Cleaning.0 := FALSE;
-END_IF
+// FIL-75: started and stopped by PackML in Emptying mode (worker_Filler_packTagStCtrl, controlStateFullVer)
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

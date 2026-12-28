@@ -21,7 +21,7 @@ CASE stationPML.distep_Starting OF
 	0:		
 		IF stationPML.startingRequest THEN
 			clearPMLStatus ();
-			IF machine.packML_u2.state.workMode.cleaning OR machine.packML_u2.state.workMode.venting THEN
+			IF machine.packML_u2.state.workMode.cleaning OR machine.packML_u2.state.workMode.venting OR machine.packML_u2.state.workMode.emptying THEN
 				stationPML.distep_Starting := 2000;
 			ELSE
 				stationPML.distep_Starting := 5;	
@@ -78,7 +78,7 @@ CASE stationPML.distep_Starting OF
 		END_IF
 
 	2000:
-		// cleaning or venting mode
+		// cleaning, venting or emptying mode
 		IF xMBParam_CleaningParamLatch THEN
 			worker_cip_param ();
 		END_IF

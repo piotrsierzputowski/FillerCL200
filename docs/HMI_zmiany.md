@@ -403,3 +403,14 @@ Zmiana w PLC i w `HMI config/` (niezacommitowane). Nowy program i pliki XML trze
 - **„Go” działa tylko w trybie ręcznym** FL1 lub FL2 i gdy żaden filler nie pracuje. Niedozwolone polecenie PLC kasuje bez alarmu. FL2 wysyła do FL1 dwa nowe sygnały: `ETH_FL2ToFL1_ManualMode` i `ETH_FL2ToFL1_Active`.
 - **Pozycja mycia:** bit 8 w `[FL1]400492/400493` usunięty z PLC, z `mechsettings.xml` usunięte też nieużywane wpisy `FL2.MECH.CENTR.PSE.SAFEPOS` i `FL2.MECH.CENTR.L/M/R.PSE.TARGETPOS`.
 - **Opisy** EN / PL pozycji dozowania i przycisków góra / dół poprawione. Wcześniej polskie mówiły o opóźnieniu zamknięcia centrownika.
+
+## FIL-75: Emptying jako tryb PackML (28.12.2026, FL1 = FL2)
+
+Zmiana w PLC i w `HMI config/` (niezacommitowane). Program FL1 i FL2 oraz pliki XML trzeba wgrać razem.
+
+- **Nowy tryb na liście** `FL1.PARAM.WORK.MODE` (`[FL1]400127`) i `FL2.PARAM.WORK.MODE` (`[FL1]400128`): 4 = Emptying. Wartości 0–3 bez zmian (Production, Cleaning, Venting, Stop).
+- **Uruchamianie:** wybór trybu → Reset → Start w PackML. Stop przerywa, po końcu sekwencji PackML sam przechodzi do Stopped.
+- **Usunięty przycisk** `FLn.MECH.AUTO.CLEAN.EMPTYING.TANK.START`: bit 0 w `[FLn]400081` (start) i `[FLn]400082` (stop) nie jest już obsługiwany. Parametry opróżniania zostają. Status `[FLn]400045.0` („opróżnianie trwa”) działa dalej.
+- **Status PackML** (`[FL1]401238`, `[FLn]401240`): numer trybu 7 = Emptying. W `mech.xml` i `mechsettings.xml` dopisana czwarta nazwa w `OnStatus`: `Changeover;Cleaning;Venting;Emptying`. Do sprawdzenia, czy UniTouch ją pokaże.
+- **Sygnał złego ciśnienia** (`xMB_PressureNotOk`) działa teraz także podczas opróżniania.
+- **MC:** tryb fillera 4 jest wysyłany jako 3 (Stop), bo MC zna wartości 0–3. Numer trybu PackML (7) idzie do MC bez zmiany. Oba do uzgodnienia z MC.

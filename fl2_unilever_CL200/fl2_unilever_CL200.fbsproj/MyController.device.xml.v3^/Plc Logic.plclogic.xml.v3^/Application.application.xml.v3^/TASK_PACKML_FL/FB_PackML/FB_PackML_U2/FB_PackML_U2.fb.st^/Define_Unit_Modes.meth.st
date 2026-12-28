@@ -135,5 +135,23 @@ IF NOT xUnitModeVentingDefined THEN
 	ELSE
 		xUnitModeVentingDefined := TRUE;
 	END_IF
+END_IF
+
+// Define Unit Mode Emptying
+IF NOT xUnitModeEmptyingDefined THEN								
+	fbUnitModeManager.DefineUnitModeWithHandler(i_sName := TO_STRING(ET_UnitModes.Emptying),
+												i_diValue   := ET_UnitModes.Emptying,
+												i_diStatesDisabled := PackML.ET_StateModelDefinition.SuspendDisabled OR PackML.ET_StateModelDefinition.HoldDisabled OR PackML.ET_StateModelDefinition.CompleteDisabled,
+												i_diStatesModeChangeAllowed := PackML.ET_StateModelDefinition.AbortedAndStopped,
+												i_etInitialState := PackML.ET_States.Stopped,
+												i_ifStateModelHandler := fbStateModelUnitModeEmptying,
+												q_etResult => etResultModeManager,
+												q_sResultMsg => sResultMsgModeManager);	
+										
+	IF etResultModeManager <> PackML.ET_Result.Ok THEN
+		RETURN;
+	ELSE
+		xUnitModeEmptyingDefined := TRUE;
+	END_IF
 END_IF		
 
