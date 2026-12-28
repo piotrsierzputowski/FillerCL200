@@ -351,3 +351,10 @@ Bez zmian w konfiguracji HMI.
 
 - Pozycja kamery rotatora (%MW1247, `[FL1]401248`) ma teraz dokładność 0,1 mm, wcześniej pełne milimetry. Jednostka bez zmian: 0,1 mm.
 - **Do zrobienia w `menu.xml`:** wpis `FL1.MECH.CENTR.PSE.SAFEPOS` („Centering device - go to cleaning position”, 2 miejsca, linie 1204 i 1636) ma adres `[FL1]400498`, czyli pozycję zadaną kamery rotatora (`wMB_RotatorCamPosition`, %MW497). Zmiana na HMI przestawia kamerę, a nie centrownik. Pozycja mycia centrownika jest stała w PLC (`CENTR_SAFETY_POS`), więc wpis trzeba usunąć.
+
+## FIL-30b, etap 4: inicjalizacja i alarm powietrza (28.12.2026, FL1 = FL2)
+
+Bez zmian w konfiguracji HMI.
+
+- Potwierdzenie zjazdu centrownika PSE w czasie inicjalizacji (`xMB_CenterPseMoveConfirm`, odpowiedzi `wMBRun_Confirm` bity 2 i 3) nie jest już używane. Pytanie i tak nigdy się nie pojawiało.
+- FL2: alarm ciśnienia powietrza tylko przy otwartym zaworze głównym, jak w FL1.

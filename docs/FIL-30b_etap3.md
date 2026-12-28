@@ -98,3 +98,15 @@ Zauważone w `MB_REFRESH`, bez zmian (oba fillery): kasowanie okna czasu pracy p
 1. Grupa A: jeden commit, po nim 9 plików schodzi z listy wyjątków.
 2. Grupa B i zaakceptowane decyzje: osobny commit na każdą zmianę działania.
 3. Grupa C: partiami według tabeli, po każdej kompilacja FL1 i FL2.
+
+## Etap 4, wdrożony 2026-12-28
+
+`worker_machine`, `worker_machine/config`, `MAN_INIT` i `E_ManInitStep` są wspólne.
+
+- Akcje dla `worker_machine`: `stSafetyIn`, `stStacklight` (dawna metoda `worker_stacklight` w FL1), `stAirIn`, `stAirCheck`, `stFillerMode`.
+- Akcje dla `MAN_INIT`: `stInitIn`, `stCentrWorkCheck`, `stCentrWorkStart`, `stCentrWork`, `stInitEnd`. FL1 rusza centrownikiem PSE bezpośrednio, FL2 wysyła polecenie do FL1.
+- Usunięte nieosiągalne kroki `MAN_INIT`: zjazd centrownika PSE przed ruchem osi P (opcja `centerDownDuringHMove`), drugi dojazd osi P do pozycji dozowania, ustawianie Bürkertów (robi to Resetting). `P1_MOVE_WAIT` i `P1_AT_WAIT` mają w obu fillerach numery 620 i 630.
+- FL2 jak FL1: polecenie zamknięcia dysz po inicjalizacji kasuje `worker_flowmeter`, alarm ciśnienia powietrza tylko przy otwartym zaworze głównym.
+- Usunięte stare sterowanie lampami i odczyt E-stopów i drzwi z nieustawianych wejść (FL2).
+
+Zostało po usuniętej opcji: polecenie `ETH_FL2ToFL1_CentrPSE_MoveHome` (FL2 już go nie wysyła, obsługa w FL1 bez zmian) i bit HMI `xMB_CenterPseMoveConfirm`, zawsze 0.
