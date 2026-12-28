@@ -23,7 +23,8 @@ PROGRAM worker_station
 				  MOTIONS_MAIN (stMotions), MB_StartStop (stHmiCmd), worker_Filler_packTagStCtrl (stCmdIn, stCmdAck),
 				  MB_REFRESH (stHmiData), worker_Filler_PackML_U2 (stPackMLState, stInitLost),
 				  worker_Filler_PML_station_ctrl (stClearing), MAN_AX_NOZZLES (stCentrHomeCmd, stCentrHome),
-				  worker_actuators (stActSens, stActOut), worker_mc_filler (stComm)
+				  worker_actuators (stActSens, stActOut), worker_mc_filler (stComm),
+				  worker_machine (stSafetyIn, stStacklight, stAirIn, stAirCheck), worker_machine.config (stFillerMode)
 *)
 VAR_OUTPUT
 	xSercosLost		: BOOL;		// any station axis without Sercos communication
@@ -40,6 +41,8 @@ END_VAR
 VAR
 	byteMode		: BYTE;
 	wGlobalState	: WORD;
+	nStackState		: DINT;
+	xStackTankLow	: BOOL;
 END_VAR
 __IMPLEMENTATION__
 ;

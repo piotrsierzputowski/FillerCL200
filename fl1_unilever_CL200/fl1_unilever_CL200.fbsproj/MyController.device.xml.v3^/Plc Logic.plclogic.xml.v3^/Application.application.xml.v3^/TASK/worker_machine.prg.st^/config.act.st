@@ -13,28 +13,24 @@ __METADATA__
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-machine.param.fl1_workMode:= wMB_Filler1_Mode;
-machine.param.fl2_workMode:= wMB_Filler2_Mode;
-
-ETH_FL1ToFL2_fl1_FillingMode:= wMB_Filler1_Mode;
-ETH_FL1ToFL2_fl2_FillingMode:= wMB_Filler2_Mode;
+worker_station.stFillerMode ();
 (* ############################################################################################################## *)
-IF (wMB_Filler1_Mode = 0) THEN
+IF (machine.param.fl1_workMode = 0) THEN
 	machine.param.fl1_production	:= TRUE;
 	machine.param.fl1_cleaning		:= FALSE;
 	machine.param.fl1_venting		:= FALSE;
 	machine.param.fl1_stop			:= FALSE;
-ELSIF (wMB_Filler1_Mode = 1) THEN
+ELSIF (machine.param.fl1_workMode = 1) THEN
 	machine.param.fl1_production	:= FALSE;
 	machine.param.fl1_cleaning		:= TRUE;
 	machine.param.fl1_venting		:= FALSE;
 	machine.param.fl1_stop			:= FALSE;
-ELSIF (wMB_Filler1_Mode = 2) THEN
+ELSIF (machine.param.fl1_workMode = 2) THEN
 	machine.param.fl1_production	:= FALSE;
 	machine.param.fl1_cleaning		:= FALSE;
 	machine.param.fl1_venting		:= TRUE;
 	machine.param.fl1_stop			:= FALSE;
-ELSIF (wMB_Filler1_Mode = 3) THEN
+ELSIF (machine.param.fl1_workMode = 3) THEN
 	machine.param.fl1_production	:= FALSE;
 	machine.param.fl1_cleaning		:= FALSE;
 	machine.param.fl1_venting		:= FALSE;
@@ -47,22 +43,22 @@ ELSE
 END_IF
 
 (* ############################################################################################################## *)
-IF (wMB_Filler2_Mode = 0) THEN
+IF (machine.param.fl2_workMode = 0) THEN
 	machine.param.fl2_production	:= TRUE;
 	machine.param.fl2_cleaning		:= FALSE;
 	machine.param.fl2_venting		:= FALSE;
 	machine.param.fl2_stop			:= FALSE;
-ELSIF (wMB_Filler2_Mode = 1) THEN
+ELSIF (machine.param.fl2_workMode = 1) THEN
 	machine.param.fl2_production	:= FALSE;
 	machine.param.fl2_cleaning		:= TRUE;
 	machine.param.fl2_venting		:= FALSE;
 	machine.param.fl2_stop			:= FALSE;
-ELSIF (wMB_Filler2_Mode = 2) THEN
+ELSIF (machine.param.fl2_workMode = 2) THEN
 	machine.param.fl2_production	:= FALSE;
 	machine.param.fl2_cleaning		:= FALSE;
 	machine.param.fl2_venting		:= TRUE;
 	machine.param.fl2_stop			:= FALSE;
-ELSIF (wMB_Filler2_Mode = 3) THEN
+ELSIF (machine.param.fl2_workMode = 3) THEN
 	machine.param.fl2_production	:= FALSE;
 	machine.param.fl2_cleaning		:= FALSE;
 	machine.param.fl2_venting		:= FALSE;

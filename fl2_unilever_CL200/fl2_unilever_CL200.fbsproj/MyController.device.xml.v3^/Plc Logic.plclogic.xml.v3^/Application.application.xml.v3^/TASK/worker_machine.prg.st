@@ -40,9 +40,11 @@ VAR
 	distep_SafetyON: DINT := 0;
 	TON_ClrAlrAfterPwrOn: TON;
 	
+	
 	xTrigFormatChangeAfterComplete	: BOOL;
 	TON_FormatChgAfterComplete		: TON;
-	
+
+
 END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################## *)
@@ -50,11 +52,10 @@ worker_line_config ();
 config ();
 
 (* ############################################################################################################## *)
-machine.safetyStatus:= ETH_PDPToFl2_safetyStatus;
-machine.safetyStatus.estopStatus:= ETH_PDPToFl2_safetyStatus.estopStatus;
+worker_station.stSafetyIn ();
 
 machine.io.in.Estop_OK:= machine.safetyStatus.estopComplete OR machine.config.safetySim;
-machine.io.in.Guard_OK:= (machine.safetyStatus.fillerRDY ) OR machine.config.safetySim;
+machine.io.in.Guard_OK:= (machine.safetyStatus.fillerRDY) OR machine.config.safetySim;
 
 worker_safety ();
 worker_safety_hmi ();
@@ -63,7 +64,7 @@ worker_unlock ();
 (* ############################################################################################################## *)
 machine.state.ventilationRun:= TRUE;
 
-
+worker_station.stStacklight ();
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
@@ -80,7 +81,6 @@ machine.param.paxCountInCycle		:= xMB_CageConveyorPaxCount;
 machine.conveyorSpeed		:= 130.0;	// input conveyor speed [m/min], fixed (no HMI register)
 machine.conveyorSpeed_m_s	:= machine.conveyorSpeed / 60.0;
 
-
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 IF (NOT machine.state.active) AND machine.MCpackMLState.complete AND (NOT machine.state.stoping) AND (NOT machine.state.initializationRunning) THEN
@@ -90,10 +90,11 @@ END_IF
 TON_FormatChgAfterComplete(IN:= xTrigFormatChangeAfterComplete, PT:= T#2S, Q=> , ET=> );
 IF TON_FormatChgAfterComplete.Q AND xTrigFormatChangeAfterComplete THEN
 	xTrigFormatChangeAfterComplete:= FALSE;
-	IF machine.param.fl2_production THEN
+	IF fl_production THEN
 		machine.state.nozzleMoveToOutside:= TRUE;
 	END_IF
 END_IF
+
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
@@ -162,47 +163,24 @@ IF machine.io.in.Estop_OK AND machine.io.in.Guard_OK AND (NOT machine.airPressur
 END_IF	
 	
 
-IF machine.io.in.KeyReset AND (NOT machine.io.in.Estop_OK) THEN
-	xMB_InitDrives:= FALSE;
-	IF machine.io.in.EstopSwitch1 THEN		xMB_EstopSwitch1:= TRUE;	ELSE	xMB_EstopSwitch1:= FALSE;	END_IF
-	IF machine.io.in.EstopSwitch2 THEN		xMB_EstopSwitch2:= TRUE;	ELSE	xMB_EstopSwitch2:= FALSE;	END_IF
-	IF machine.io.in.EstopSwitch3 THEN		xMB_EstopSwitch3:= TRUE; 	ELSE	xMB_EstopSwitch3:= FALSE;	END_IF
-	IF machine.io.in.EstopSwitch4 THEN		xMB_EstopSwitch4:= TRUE;	ELSE	xMB_EstopSwitch4:= FALSE;	END_IF
-END_IF
-IF machine.io.in.Estop_OK THEN
-	xMB_ESTOP_NotReleased:= FALSE;
-	xMB_EstopSwitch1:= FALSE;
-	xMB_EstopSwitch2:= FALSE;
-	xMB_EstopSwitch3:= FALSE;
-	xMB_EstopSwitch4:= FALSE;
-END_IF	
+xMB_EstopSwitch1:= FALSE;
+xMB_EstopSwitch2:= FALSE;
+xMB_EstopSwitch3:= FALSE;
+xMB_EstopSwitch4:= FALSE;
+xMB_ESTOP_NotReleased:= FALSE;
 
-IF machine.io.in.KeyReset AND machine.io.in.Estop_OK AND (NOT machine.io.in.Guard_OK) THEN
-	xMB_InitDrives:= FALSE;
-	IF machine.io.in.FrontDoor1 	THEN 	xMB_FrontDoor1:= TRUE; 		ELSE 	xMB_FrontDoor1:= FALSE; 	END_IF
-	IF machine.io.in.FrontDoor2 	THEN 	xMB_FrontDoor2:= TRUE;		ELSE 	xMB_FrontDoor2:= FALSE; 	END_IF
-	IF machine.io.in.FrontDoor3	THEN 	xMB_FrontDoor3:= TRUE;		ELSE 	xMB_FrontDoor3:= FALSE; 	END_IF
-	IF machine.io.in.RearDoor1 	THEN 	xMB_RearDoor1:= TRUE;		ELSE 	xMB_RearDoor1:= FALSE; 		END_IF
-	IF machine.io.in.RearDoor2 	THEN 	xMB_RearDoor2:= TRUE;		ELSE 	xMB_RearDoor2:= FALSE; 		END_IF
-	IF machine.io.in.RearDoor3 	THEN 	xMB_RearDoor3:= TRUE;		ELSE 	xMB_RearDoor3:= FALSE; 		END_IF
-END_IF
-
-IF machine.io.in.Guard_OK THEN
-	xMB_GUARD_Opened:= FALSE;
-	xMB_FrontDoor1:= FALSE;
-	xMB_FrontDoor2:= FALSE;
-	xMB_FrontDoor3:= FALSE;
-	xMB_RearDoor1:= FALSE;
-	xMB_RearDoor2:= FALSE;
-	xMB_RearDoor3:= FALSE;	
-END_IF
-
-
+xMB_GUARD_Opened:= FALSE;
+xMB_FrontDoor1:= FALSE;
+xMB_FrontDoor2:= FALSE;
+xMB_FrontDoor3:= FALSE;
+xMB_RearDoor1:= FALSE;
+xMB_RearDoor2:= FALSE;
+xMB_RearDoor3:= FALSE;	
 
 (* ############################################################################################################## *)
-(* ############################################################################################################## *)
-machine.io.in.MainValveAirPressureSensor:= ETH_FL1ToFL2_xIn_MainValveAirPressureSensor;
+worker_station.stAirIn ();
 
+(* ############################################################################################################## *)
 machine.airPressure(
 	digitalMode:= TRUE,
 	xAirSensor:= machine.io.in.MainValveAirPressureSensor OR (NOT machine.config.airCheckEn) OR (NOT machine.safetyStatus.fillerRDY) OR (NOT machine.state.mainAirValve_fl),
@@ -221,6 +199,9 @@ IF (machine.state.active OR machine.state.initializationRunning) AND machine.air
 	END_IF
 	machine.airPressure.clrError ();
 END_IF	
+
+(* ##################################################################### *)
+worker_station.stAirCheck ();	
 
 
 (* ######################################################################################################################### *)
@@ -258,48 +239,17 @@ END_CASE
 (* ######################################################################################################################### *)
 (* ######################################################################################################################### *)
 
-
-
-
-
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-(* ############################################################################################################## *)
-	machine.lamp.green(
-		blink:= machine.state.active AND (NOT machine.state.globalAlarm) AND (xMB_FirstCycle OR xMB_FirstPush OR  
-					((NOT machine.tankVolume.state.tankLowLevel) AND xMBPar_DosingON)),
-		const:= machine.state.active  AND (NOT machine.state.globalAlarm) AND (NOT xMB_FirstCycle) AND (NOT xMB_FirstPush) AND
-					(machine.tankVolume.state.tankLowLevel OR (NOT xMBPar_DosingON)),
-		timOn:= 0.3, 
-		timOff:= 0.6, 
-		out=> machine.io.out.LampGreen);
-	
-	machine.lamp.blue(
-		blink:= FALSE, 
-		const:= FALSE, 
-		timOn:= 0.3, 
-		timOff:= 0.6, 
-		out=> machine.io.out.LampBlue);
-	
-		
-		
-	machine.lamp.red(
-		blink:= machine.state.globalAlarm, 
-		const:= FALSE, 
-		timOn:= 0.3, 
-		timOff:= 0.6, 
-		out=> machine.io.out.LampRed);
-		
-	machine.lamp.white(
-		blink:= FALSE,
-		const:= (NOT machine.state.active) AND (NOT machine.state.globalAlarm),
-		timOn:= 0.3, 
-		timOff:= 0.6, 
-		out=> machine.io.out.LampWhite);
-
-// FIL-30a: MC not running -> filler Suspended, as in FL1
+// FIL-30a: MC not running -> filler Suspended
 machine.state.suspendCondition:= ((NOT ETH_PackMLToFl_MCpackMLState.execute) AND (NOT ETH_PackMLToFl_MCpackMLState.completing) AND (NOT ETH_PackMLToFl_MCpackMLState.stopping));
+(* ###################################################################################################################### *)
+(* ###################################################################################################################### *)
+
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
 
+
+(* ############################################################################################################## *)
+(* ############################################################################################################## *)
 
