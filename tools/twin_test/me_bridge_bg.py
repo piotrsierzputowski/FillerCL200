@@ -259,6 +259,7 @@ class Bridge(object):
         self.names = list(READ_VARS)
         self.exprs = tuple(READ_VARS)
         self.onl = None
+        self.pending = None                       # variable list to try again with a new online handle
         self.sock = open_socket()
         self.seq = 0
         self.t0 = time.time()
@@ -453,28 +454,32 @@ class Bridge(object):
         names = [str(n) for n in names if str(n).strip()]
         if names == self.names:
             return
-        ex = None
         if names:
             try:
                 self.onl.read_values(tuple(names))
-            except Exception as ex:
-                if "Not logged in" in str(ex):
-                    raise                         # not a bad expression: handled as an exchange error
-                # after a download / online change the online handle can refuse valid expressions
-                # ("Invalid variable reference"): try once more with a new handle before blaming an expression
-                try:
-                    self.reconnect()
-                    self.onl = _online.create_online_application(_projects.primary.active_application)
-                    self.onl.read_values(tuple(names))
-                    log("Online handle renewed (%s)" % ex)
-                    ex = None
-                except Exception as ex2:
-                    ex = ex2
-            if ex is not None:
+            except Exception as err:
+                msg = str(err)
+                if "not logged in" in msg.lower():
+                    self.pending = names          # not a bad expression: again after the login
+                    raise
+                # Is it the expression or the online handle (after a download / online change the handle can refuse
+                # valid expressions)? The list read so far tells. Never renew the handle here: a new handle created
+                # in the same tick failed with "Stack empty" and the application was reported as logged out
+                # (28.12.2026, 4 of 4 cases, e.g. one misspelled variable).
+                if self.pending is None:
+                    try:
+                        if self.exprs:
+                            self.onl.read_values(self.exprs)
+                    except Exception as err2:
+                        self.pending = names      # the handle: the next tick takes a new one and tries the list once more
+                        self.reconnect()
+                        raise Exception("online handle refuses known variables: %s" % err2)
+                self.pending = None
                 bad = self.find_bad(names)
-                self.send({"error": "subscribe refused, cannot read '%s': %s" % (bad, ex)})
-                log("Subscribe refused: '%s' (%s)" % (bad, ex))
+                self.send({"error": "subscribe refused, cannot read '%s': %s" % (bad, msg)})
+                log("Subscribe refused: '%s' (%s)" % (bad, msg))
                 return
+        self.pending = None
         self.names = names
         self.exprs = tuple(names)
         log("Subscribed %d variables" % len(names))
@@ -503,6 +508,10 @@ class Bridge(object):
                 sub = req["subscribe"]
             for expr, val in req.get("write", {}).items():
                 writes[str(expr)] = str(val)
+        if sub is not None:
+            self.pending = None                   # a new list replaces the one waiting for a retry
+        elif self.pending is not None:
+            sub = self.pending
         if sub is not None:
             self.subscribe(sub)
         if writes:
