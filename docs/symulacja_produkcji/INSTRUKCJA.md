@@ -1,6 +1,6 @@
 # Symulacja produkcji (cyfrowy bliźniak) – jak uruchomić
 
-Symulator `symulacja_produkcji.html` pokazuje maszynę w 3D oraz panele PLC i HMI. Stan pobiera na żywo z symulacji PLC FL1 w Machine Expert. Pomiędzy nimi działają dwa elementy:
+Symulator `symulacja_produkcji.html` pokazuje maszynę w 3D oraz panele PLC i HMI. Stan pobiera na żywo z symulacji PLC FL1 i FL2 w Machine Expert. Pomiędzy nimi działają dwa elementy:
 
 ```
 Machine Expert (symulacja M262)  ⇄  me_bridge_bg.py (skrypt w ME)  ⇄ UDP 5030/5031 ⇄  twin_relay.py  ⇄ HTTP 8766 ⇄  przeglądarka
@@ -57,7 +57,7 @@ Otwórz `docs\symulacja_produkcji\symulacja_produkcji.html`, np. dwuklikiem. Pli
    - Recepturę wczytasz w zakładce **Ustawienia → Receptura z pliku SQLite**.
    - Popupy, np. e-stopy i osłony, zwiniesz przyciskiem **▾** w nagłówku okna.
 4. Wykonaj inicjalizację, a potem start produkcji, z panelu HMI albo przyciskami w panelu PLC.
-5. Przycisk **Na żywo z PLC** pod widokiem 3D przełącza animację na stan z PLC: belka N1/P1, centrownik (wysokość i listwy), rynienki, zawory dysz i nośniki MC. Dysza pracującej belki jest zielona, gdy jej zawór jest otwarty (w symulacji i na żywo). W modelu CL200 na zielono świecą też otwarte zawory A, T, D, F (przy zbiorniku), N (zasilanie kolektora przepływomierzy, tylko FL1 – w modelu FL2 go nie ma), O, P, R, S (spusty sekcji kolektora), J (oba zawory spustu kolektora myjącego do drenu) oraz Y, Z (płukanie, drugi koniec kolektora myjącego; Y przyjęty na rurze bliżej zbiornika): na żywo dla FL1 (polecenia z `twin_dwCmd`, F z wyjścia `F_TankDrainValve`), w zakładkach Odpowietrzanie i Mycie CIP według kroku sekwencji dla linii myjącej belki. Warstwy „Zbiorniki i rurociągi” oraz „Centrownik i kolektor myjący” muszą być włączone.
+5. Przycisk **Na żywo z PLC** pod widokiem 3D przełącza animację na stan z obu PLC (belka B = FL1, belka A = FL2): belki N1/P1, centrownik (wysokość i listwy), rynienki, zawory dysz i nośniki MC. Dysza pracującej belki jest zielona, gdy jej zawór jest otwarty (w symulacji i na żywo). W modelu CL200 na zielono świecą też otwarte zawory A, T, D, F (przy zbiorniku), N (zasilanie kolektora przepływomierzy, tylko FL1 – w modelu FL2 go nie ma), O, P, R, S (spusty sekcji kolektora), J (oba zawory spustu kolektora myjącego do drenu) oraz Y, Z (płukanie, drugi koniec kolektora myjącego; Y przyjęty na rurze bliżej zbiornika): na żywo dla FL1 (polecenia z `twin_dwCmd`, F z wyjścia `F_TankDrainValve`), w zakładkach Odpowietrzanie i Mycie CIP według kroku sekwencji dla linii myjącej belki. Warstwy „Zbiorniki i rurociągi” oraz „Centrownik i kolektor myjący” muszą być włączone.
    Strumień z dyszy pokazuje charakter przepływu według liczby Reynoldsa w rurce wylewki (Re = 4·ṁ/(π·d·μ)). Poniżej 2300 strumień jest laminarny: gładki, turkusowy. Od 2300 do 4000 jest przejściowy: lekko rozszerzony. Powyżej 4000 jest turbulentny: jasny, rozstrzelony stożek. W symulacji liczba Reynoldsa wynika z przepływu dyszy, średnicy wylewki i lepkości z parametrów. Na żywo przyjmowana jest woda i przepływ z modelu twin (`twin_rFlowRate`). Charakter strumienia i Re widać w polu „Pozycja i centrownik”.
 
 ## Dwa sterowniki: FL1 i FL2
@@ -80,7 +80,8 @@ ME z FL2 ⇄ me_bridge_bg.py ⇄ UDP 5040/5041 ⇄┘
 - Przycisk **Wymiana FL1–FL2** obok pokazuje stan wymiany i ją wyłącza albo włącza.
 - Centrownik, rynienka i zawory powietrza są podłączone do FL1. FL2 dostaje ich czujniki przez wymianę, więc dla FL2 musi działać też symulacja FL1 z włączonymi modelami.
 - Replika HMI obsługuje oba fillery, jak prawdziwy UniTouch: każda pozycja czyta i zapisuje swój sterownik. Inicjalizacja jest na ekranie **Praca**: kafelek **Initialization**, przycisk **Start FL1** w części Filler 1 i **Start FL2** w części Filler 2.
-- Widok 3D „Na żywo z PLC” pokazuje na razie tylko FL1. Każdy filler ma też własny model Multicarriera.
+- Widok 3D „Na żywo z PLC” pokazuje obie belki, każdą ze swojego sterownika, razem z zaworami dysz i zaworami procesowymi. Butelki i nośniki są wspólne, centrownik i taca pochodzą z FL1. Belka bez danych stoi w pozycji wyjściowej. Gdy obie belki są wysunięte nad linię, pojawia się ostrzeżenie.
+- Każdy filler ma na razie własny model Multicarriera. Partia przesuwa się na sygnał dowolnego z nich, więc produkcję sprawdzaj na jednym fillerze naraz.
 - Test pośrednika bez ME: `python tools\twin_test\test_twin_relay.py`.
 
 ## Test wykrywania wycieków (FIL-68)

@@ -202,7 +202,7 @@ input[type=file]::file-selector-button{font:inherit;font-weight:600;border:1px s
         <div class="seg" id="modeSeg" role="group" aria-label="Tryb symulacji"><span class="seg-l">Tryb</span><button type="button" data-m="prod" aria-pressed="true">Produkcja</button><button type="button" data-m="vent" aria-pressed="false">Odpowietrzanie</button><button type="button" data-m="cip" aria-pressed="false">Mycie CIP</button></div>
         <button class="btn primary" id="play" type="button">❚❚ Pauza</button>
         <button class="btn" id="restart" type="button">Od początku</button>
-        <button class="btn live" id="liveBtn" type="button" aria-pressed="false" title="Belka, centrownik, zawory dysz i nośniki według stanu sterownika FL1 (symulacja Machine Expert przez pośrednik twin_relay.py)">● Na żywo z PLC</button>
+        <button class="btn live" id="liveBtn" type="button" aria-pressed="false" title="Belka, centrownik, zawory dysz i nośniki według stanu sterowników FL1 (belka B) i FL2 (belka A), z symulacji Machine Expert przez pośrednik twin_relay.py">● Na żywo z PLC</button>
         <span class="stepctl" role="group" aria-label="Krok po kroku">
           <button class="btn" id="stepPrev" type="button" title="Poprzednia faza (←)">◀ Faza</button>
           <button class="btn" id="stepNext" type="button" title="Następna faza (→)">Faza ▶</button>
@@ -2158,10 +2158,10 @@ function buildValves(){
   for(const id in V.col){ const [x,y,z,r,l]=V.col[id]; pick('FL1',id,x,y,z,r,l); pick('FL2',id,x,y,V.zMirror-z,r,l); }
   for(const id in V.fl1||{}){ const [x,y,z,r,l]=V.fl1[id]; pick('FL1',id,x,y,z,r,l); }
 }
-// line: 'FL1' / 'FL2' / null (all closed), isOpen(valve letter)
+// line: 'FL1' / 'FL2' / '*' (both) / null (all closed), isOpen(valve letter, line)
 function paintValves(line,isOpen){
   if(!MD.valves) return;
-  const on=[]; ['FL1','FL2'].forEach(l=>{ for(const id in VLV[l]) if(l===line&&isOpen(id)) on.push(l+id); });
+  const on=[]; ['FL1','FL2'].forEach(l=>{ for(const id in VLV[l]) if((line==='*'||l===line)&&isOpen(id,l)) on.push(l+id); });
   const key=on.join(); if(key===vlvKey) return; vlvKey=key;
   const W=new THREE.Color(1,1,1), touched=new Set();
   ['FL1','FL2'].forEach(l=>{ for(const id in VLV[l]) VLV[l][id].forEach(([o,i])=>{ o.setColorAt(i,on.includes(l+id)?NOZ_ON:W); touched.add(o); }); });
@@ -2169,7 +2169,7 @@ function paintValves(line,isOpen){
 }
 function paintNozzles(head,isOpen){
   nozzleMeshes.forEach(n=>{ let k=0;
-    for(let r=0;r<2;r++)for(let c=0;c<NCOL;c++){ const i=r*NCOL+c; n.im.setColorAt(k++,n.h===head&&isOpen(i)?NOZ_ON:NOZ_OFF); }
+    for(let r=0;r<2;r++)for(let c=0;c<NCOL;c++){ const i=r*NCOL+c; n.im.setColorAt(k++,(head==='*'||n.h===head)&&isOpen(i,n.h)?NOZ_ON:NOZ_OFF); }
     n.im.instanceColor.needsUpdate=true; });
 }
 function matFor(c,mot){
@@ -2252,13 +2252,13 @@ function buildScene(){
   trackBar=new THREE.Mesh(new THREE.BoxGeometry(MD.track[1],26,230),new THREE.MeshStandardMaterial({color:0x26272c,roughness:.6,metalness:.2}));
   scene.add(trackBar);
   const sg=new THREE.CylinderGeometry(3,3,1,8); sg.translate(0,-.5,0);
-  streamMesh=new THREE.InstancedMesh(sg,new THREE.MeshStandardMaterial({color:0x2ab6c0,roughness:.2,transparent:true,opacity:.85}),NCOL*2);
+  streamMesh=new THREE.InstancedMesh(sg,new THREE.MeshStandardMaterial({color:0x2ab6c0,roughness:.2,transparent:true,opacity:.85}),NCOL*4); streamMesh.count=NCOL*2;   // 2 beams in the live view, otherwise the working beam only
   streamMesh.frustumCulled=false; scene.add(streamMesh);
   // turbulent jet (Re > 2300): a widening cone with a rough surface, lighter and more transparent; turned at random every frame
   const tg=new THREE.CylinderGeometry(1,1,1,12,14,true); tg.translate(0,-.5,0);
   { const a=tg.attributes.position; for(let k=0;k<a.count;k++){ const x=a.getX(k), z=a.getZ(k), t=-a.getY(k), r=Math.hypot(x,z)||1,
       R=3.5+8*t+(Math.random()-.5)*5*Math.sqrt(t); a.setXYZ(k,x/r*R,-t,z/r*R); } tg.computeVertexNormals(); }
-  streamTurb=new THREE.InstancedMesh(tg,new THREE.MeshStandardMaterial({color:0xbfeef2,roughness:.6,transparent:true,opacity:.55,depthWrite:false,side:THREE.DoubleSide}),NCOL*2);
+  streamTurb=new THREE.InstancedMesh(tg,new THREE.MeshStandardMaterial({color:0xbfeef2,roughness:.6,transparent:true,opacity:.55,depthWrite:false,side:THREE.DoubleSide}),NCOL*4); streamTurb.count=NCOL*2;
   streamTurb.frustumCulled=false; scene.add(streamTurb);
   carriers=new THREE.InstancedMesh(new THREE.BoxGeometry(110,30,110),new THREE.MeshStandardMaterial({color:0x1d2329,roughness:.5,metalness:.4}),NBOT);
   carriers.frustumCulled=false; scene.add(carriers);
@@ -2432,24 +2432,31 @@ function hud(st){
 }
 /* ---------- live 3D: machine state from the PLC (Machine Expert simulation, read through the twin relay) ---------- */
 const JET_FLOOR=IS100?0:-1350;   // floor level, end of a jet between the bottles and the collectors
-const LV_HEAD=()=>BEAMZ.B!=null?'B':'A';   // FL1 = beam B of the CL200 model (beam A = FL2); CL100 has one beam
-const LV={bz:[],bp:[],bc:[],on:false,z:null,open:1,noz:new Array(NNOZ).fill(false),fill:new Array(NNOZ).fill(0),n:0,
-  moving:false,mvT:0,sConv:1,lastDone:false,state:'',seen:false,tray:0,tTgt:null};
+// FL1 = beam B, FL2 = beam A of the CL200 model; CL100 has one beam (FL1)
+const LV_BEAM=BEAMZ.B!=null?{FL1:'B',FL2:'A'}:{FL1:'A'}, LV_PLCS=Object.keys(LV_BEAM);
+// state of one filler
+const lvFiller=plc=>({plc,act:LV_BEAM[plc],bz:[],bp:[],z:null,zT:null,h:null,pShow:null,noz:new Array(NNOZ).fill(false),
+  tPk:null,dtPk:null,lastDone:false,lastSt:null,pend:false,state:'',home:'',seen:false,vCmd:null,vF:false,flowRate:null,over:false});
+// shared by both fillers: bottles, carriers, centring device and tray (controlled by FL1)
+const LV={on:false,f:{},bc:[],open:1,fill:new Array(NNOZ).fill(0),n:0,moving:false,mvT:0,sConv:1,by:'',tray:0,tTgt:null,cTgt:null,cAct:null,cSet:null};
+LV_PLCS.forEach(p=>{ LV.f[p]=lvFiller(p); });
 const LV_VBIT={A:0,D:1,T:2,Y:3,Z:4,N:5,O:6,P:7,R:8,S:9,J:10};   // bits of twin_dwCmd (worker_twinInputs); F has no twin model: output
 const LV_DONE=[0,1,2].map(i=>'machine.filler_data_station.StationOut.Done['+i+']');
 const LV_START=[0,1,2].map(i=>'machine.filler_data_station.StationIn.Start['+i+']');
 const LV_SUBS=['rActPosNozzle','twin_lrPosP1','wMB_ServoPush_PosWait','wMB_ServoPush_PosFilling',
-  'twin_aAx[1].iHomeStep','twin_aAx[2].iHomeStep','machine.state.initializationRunning','machine.io.in.CentrOpenSensor','machine.io.in.CentrCloseSensor','twin_dwCmd',
-  'wMBDos_NozzleOut01_16','wMBDos_NozzleOut17_32','xMB_PackMLmodeState','wMB_ActPosFillerCentr_PSE','wMB_FillerCentrPosition','twin_xSimMC','twin_iMcStep','ETH_FLToMC_SDI_Out.xSafeToMoveCarriers','machine.io.out.F_TankDrainValve','twin_rFlowRate'].concat(LV_DONE,LV_START);
+  'twin_aAx[1].iHomeStep','twin_aAx[2].iHomeStep','machine.state.initializationRunning','twin_dwCmd',
+  'wMBDos_NozzleOut01_16','wMBDos_NozzleOut17_32','xMB_PackMLmodeState','twin_xSimMC','twin_iMcStep','ETH_FLToMC_SDI_Out.xSafeToMoveCarriers','machine.io.out.F_TankDrainValve','twin_rFlowRate'].concat(LV_DONE,LV_START);
+const LV_SUBS_FL1=['machine.io.in.CentrOpenSensor','machine.io.in.CentrCloseSensor','wMB_ActPosFillerCentr_PSE','wMB_FillerCentrPosition'];   // centring device
 const LV_STATES=['Undefined','Clearing','Stopped','Starting','Idle','Suspended','Execute','Stopping','Aborting','Aborted','Holding','Held','Unholding','Suspending','Unsuspending','Resetting','Completing','Complete'];
-const TP=()=>window.twinPLC;
+const TP=plc=>(window.twinPLCs||{})[plc];
 function setLive(on){
-  const tp=TP();
-  if(on&&!tp){ alert('Brak panelu PLC w tej stronie.'); return; }
+  if(on&&!TP('FL1')){ alert('Brak panelu PLC w tej stronie.'); return; }
   LV.on=on; $('liveBtn').setAttribute('aria-pressed',String(on)); document.body.classList.toggle('live3d',on);
-  if(on){ if(SEQ.mode!=='prod') setMode('prod'); LV.seen=false; LV.z=null; LV.zT=null; LV.cTgt=null; LV.bz=[]; LV.bp=[]; LV.bc=[]; LV.cAct=null; LV.cSet=null; LV.h=null; LV.tPk=null; LV.dtPk=null;
-    if(!LV.hooked){ LV.hooked=true; tp.onUpdate(lvSample); } }
-  if(tp) tp.setSubs('3d',on?LV_SUBS:[]);
+  if(streamMesh){ streamMesh.count=streamTurb.count=NCOL*(on?4:2); }
+  if(on){ if(SEQ.mode!=='prod') setMode('prod');
+    LV_PLCS.forEach(p=>{ LV.f[p]=lvFiller(p); }); LV.cTgt=null; LV.bc=[]; LV.cAct=null; LV.cSet=null; LV.tTgt=null;
+    if(!LV.hooked){ LV.hooked=true; LV_PLCS.forEach(p=>{ if(TP(p)) TP(p).onUpdate(()=>lvSample(p)); }); } }
+  LV_PLCS.forEach(p=>{ if(TP(p)) TP(p).setSubs('3d',on?LV_SUBS.concat(p==='FL1'?LV_SUBS_FL1:[]):[]); });
 }
 $('liveBtn').addEventListener('click',()=>setLive(!LV.on));
 // PLC samples come in packets a few times per second: the 3D view shows them a little delayed (1.5 packet intervals)
@@ -2458,71 +2465,75 @@ function lvPush(b,v){ const t=performance.now(); if(v==null) return; b.push([t,v
 function lvAt(b,t){ if(!b.length) return null; if(t<=b[0][0]) return b[0][1];
   for(let i=b.length-1;i>=0;i--) if(b[i][0]<=t){ if(i===b.length-1) return b[i][1]; const [t0,v0]=b[i],[t1,v1]=b[i+1]; return t1>t0?v0+(v1-v0)*(t-t0)/(t1-t0):v1; }
   return b[0][1]; }
-function lvNum(e){ const tp=TP(), n=tp?tp.num(tp.val(e)):NaN; return isNaN(n)?null:n; }
-function lvBool(e){ const tp=TP(), v=tp?tp.val(e):undefined; return v==null?null:tp.isT(v); }
 // sampled on every PLC data packet (also while the 3D loop is paused in a background tab), so no edge is lost
-function lvSample(){
+function lvSample(plc){
   if(!LV.on) return;
-  LV.seen=true;
-  const tn=performance.now(); if(LV.tPk!=null){ const d=tn-LV.tPk; if(d>5&&d<3000) LV.dtPk=LV.dtPk==null?d:LV.dtPk*0.8+d*0.2; } LV.tPk=tn;
+  const F=LV.f[plc], tp=TP(plc);
+  const lvNum=e=>{ const n=tp.num(tp.val(e)); return isNaN(n)?null:n; };
+  const lvBool=e=>{ const v=tp.val(e); return v==null?null:tp.isT(v); };
+  const tn=performance.now(); if(F.tPk!=null){ const d=tn-F.tPk; if(d>5&&d<3000) F.dtPk=F.dtPk==null?d:F.dtPk*0.8+d*0.2; } F.tPk=tn;
   // vertical axis of the nozzles: position in mm, down = + (same as the recipe positions)
   // N1 position (rActPosNozzle) is in 0.1 mm: /10 to mm for the beam travel
-  LV.flowRate=lvNum('twin_rFlowRate');
-  const zr=lvNum('rActPosNozzle'), zt=zr==null?null:zr/10; if(zt!=null){ LV.zT=zt; lvPush(LV.bz,zt); }
+  F.flowRate=lvNum('twin_rFlowRate');
+  const zr=lvNum('rActPosNozzle'), zt=zr==null?null:zr/10; if(zt!=null){ F.seen=true; F.zT=zt; lvPush(F.bz,zt); }
   // horizontal drive P1 (0.1 mm): 0 = beam over the cleaning collectors, PosFilling = beam over the bottles
   const p1=lvNum('twin_lrPosP1'), pf=lvNum('wMB_ServoPush_PosFilling');
-  LV.p1=p1; LV.pf=pf!=null&&pf>10?pf:null; lvPush(LV.bp,p1);
+  F.pf=pf!=null&&pf>10?pf:null; lvPush(F.bp,p1);
   const hn=lvNum('twin_aAx[1].iHomeStep'), hp=lvNum('twin_aAx[2].iHomeStep');
-  LV.home=hn===10||hn===20?'homing N1 (przejazd do czujnika zera)':hp===10||hp===20?'homing P1 (przejazd do czujnika zera)':
-    lvBool('machine.state.initializationRunning')?'inicjalizacja':'';
-  // centring device: command (twin model, bit 14 = close) moves it, the end sensors confirm
-  const cmd=lvNum('twin_dwCmd'); LV.oS=lvBool('machine.io.in.CentrOpenSensor'); LV.cS=lvBool('machine.io.in.CentrCloseSensor');
-  LV.cTgt=cmd!=null?((cmd>>>14)&1?0:1):LV.oS?1:LV.cS?0:null;
-  LV.vCmd=cmd; LV.vF=lvBool('machine.io.out.F_TankDrainValve')===true;   // process valves (green in 3D)
-  // drip tray: output Tray (twin model bit 15) = out
-  LV.tTgt=cmd!=null?((cmd>>>15)&1):null;
-  // centring height: PSE drives (0.1 mm, 0 = bottom); at the recipe position the strips are at the neck top
-  const ca=lvNum('wMB_ActPosFillerCentr_PSE'), cs=lvNum('wMB_FillerCentrPosition');
-  if(ca!=null) lvPush(LV.bc,ca); LV.cSet=cs!=null&&cs>0?cs:null;
+  F.home=hn===10||hn===20?'homing N1':hp===10||hp===20?'homing P1':lvBool('machine.state.initializationRunning')?'inicjalizacja':'';
+  const cmd=lvNum('twin_dwCmd'); F.vCmd=cmd; F.vF=lvBool('machine.io.out.F_TankDrainValve')===true;   // process valves (green in 3D)
+  if(plc==='FL1'){
+    // centring device: command (twin model, bit 14 = close) moves it, the end sensors confirm
+    LV.oS=lvBool('machine.io.in.CentrOpenSensor'); LV.cS=lvBool('machine.io.in.CentrCloseSensor');
+    LV.cTgt=cmd!=null?((cmd>>>14)&1?0:1):LV.oS?1:LV.cS?0:null;
+    // drip tray: output Tray (twin model bit 15) = out
+    LV.tTgt=cmd!=null?((cmd>>>15)&1):null;
+    // centring height: PSE drives (0.1 mm, 0 = bottom); at the recipe position the strips are at the neck top
+    const ca=lvNum('wMB_ActPosFillerCentr_PSE'), cs=lvNum('wMB_FillerCentrPosition');
+    if(ca!=null) lvPush(LV.bc,ca); LV.cSet=cs!=null&&cs>0?cs:null;
+  }
   // nozzle valves (outputs machine.io.out.Nozzle[1..32] packed by worker_modbusMaster)
   const w1=lvNum('wMBDos_NozzleOut01_16'), w2=lvNum('wMBDos_NozzleOut17_32');
-  for(let i=0;i<NNOZ;i++){ const w=i<16?w1:w2; LV.noz[i]=w!=null&&((w>>>(i%16))&1)===1; }
+  for(let i=0;i<NNOZ;i++){ const w=i<16?w1:w2; F.noz[i]=w!=null&&((w>>>(i%16))&1)===1; }
   // carriers: the Multicarrier moves the batch only with xSafeToMoveCarriers from the filler (centring open, nozzles up).
   // With the MC model in the PLC (twin_xSimMC) the carriers move when the model enters its transport step (5);
   // otherwise a Done of the station marks the batch done and it leaves at the next xSafeToMoveCarriers.
+  // Each controller has its own MC model: the batch moves with the filler that asks for it.
   const safe=lvBool('ETH_FLToMC_SDI_Out.xSafeToMoveCarriers'), st=lvNum('twin_iMcStep');
   let go=false;
-  if(lvBool('twin_xSimMC')&&st!=null){ go=st===5&&LV.lastSt!==5; LV.lastSt=st; LV.pend=false; }
-  else { const done=LV_DONE.some(e=>lvBool(e)); if(done&&!LV.lastDone) LV.pend=true; LV.lastDone=done; LV.lastSt=null;
-    if(LV.pend&&safe){ go=true; LV.pend=false; } }
-  if(go&&!LV.moving){ LV.moving=true; LV.mvT=0; LV.n++; LV.fill.fill(0); }
-  const ps=lvNum('xMB_PackMLmodeState'); LV.state=ps==null?'':(LV_STATES[ps&255]||String(ps&255));
+  if(lvBool('twin_xSimMC')&&st!=null){ go=st===5&&F.lastSt!==5; F.lastSt=st; F.pend=false; }
+  else { const done=LV_DONE.some(e=>lvBool(e)); if(done&&!F.lastDone) F.pend=true; F.lastDone=done; F.lastSt=null;
+    if(F.pend&&safe){ go=true; F.pend=false; } }
+  if(go&&!LV.moving){ LV.moving=true; LV.mvT=0; LV.n++; LV.by=plc; LV.fill.fill(0); }
+  const ps=lvNum('xMB_PackMLmodeState'); F.state=ps==null?'':(LV_STATES[ps&255]||String(ps&255));
+}
+// beam of one filler: position from the PLC; without data it stays in its CAD position
+function lvBeam(F){
+  const act=F.act, cz=IS100?-2205-BEAMZ.A:0, tShow=performance.now()-Math.max(60,Math.min(800,1.5*(F.dtPk||200)));
+  const zs=lvAt(F.bz,tShow), ps=lvAt(F.bp,tShow); if(zs!=null) F.z=zs;
+  // P1 = 0 over the collectors (beam at its home, cz); without PosFilling the beam distance to the bottles in 0.1 mm
+  F.pShow=ps; F.h=ps==null?null:Math.max(-0.2,Math.min(1.3,ps/(F.pf||Math.abs(DZ[act]-cz)*10)));
+  F.tip=P.zNeck-(F.z==null?P.zWait:F.z);   // tip height above the neck top
+  F.zH=F.h==null?(F.seen?DZ[act]:cz):cz+(DZ[act]-cz)*F.h;   // same horizontal path as in venting / CIP
+  F.over=F.seen&&Math.abs(F.zH-DZ[act])<15; F.col=Math.abs(F.zH-cz)<30;   // over the bottles / over the cleaning collectors
+  (act==='A'?gA:gB).position.z=F.zH; (act==='A'?gAy:gBy).position.y=TM.dyHome+(F.z==null?0:F.tip-P.wait);
 }
 function updateLive(dt){
-  const tp=TP(), live=tp&&tp.live();
-  const tShow=performance.now()-Math.max(60,Math.min(800,1.5*(LV.dtPk||200)));
-  const zs=lvAt(LV.bz,tShow); if(zs!=null) LV.z=zs;
-  const ps=lvAt(LV.bp,tShow), act=LV_HEAD(), cz=IS100?-2205-BEAMZ.A:0;
-  // P1 = 0 over the collectors (beam at its home, cz); without PosFilling the beam distance to the bottles in 0.1 mm
-  const pfill=LV.pf||Math.abs(DZ[act]-cz)*10;
-  LV.pShow=ps; LV.h=ps==null?null:Math.max(-0.2,Math.min(1.3,ps/pfill));
+  const FS=LV_PLCS.map(p=>LV.f[p]);
+  FS.forEach(F=>{ F.live=!!(TP(F.plc)&&TP(F.plc).live()); lvBeam(F); });
   if(LV.cTgt!=null){ const k=dt/0.4; LV.open+=Math.max(-k,Math.min(k,LV.cTgt-LV.open)); if(LV.cTgt===1&&LV.oS) LV.open=1; if(LV.cTgt===0&&LV.cS) LV.open=0; }
   if(LV.moving){ LV.mvT+=dt; LV.sConv=posTrap(LV.mvT,IDX_DIST,P.vC,P.aC); if(LV.mvT>=tTrap(IDX_DIST,P.vC,P.aC)){ LV.moving=false; LV.sConv=1; } }
   else LV.sConv=1;
-  const z=LV.z==null?P.zWait:LV.z, h=P.zNeck-z;   // tip height above the neck top
   const n=LV.n;
-  const zH=LV.h==null?DZ[act]:cz+(DZ[act]-cz)*LV.h;   // same horizontal path as in venting / CIP
-  // nozzles over the bottles / over the cleaning collectors; the bottles fill only with the nozzles over them
-  const dzNoz=zH-DZ[act], overBot=Math.abs(dzNoz)<15, overCol=Math.abs(zH-cz)<30;
-  if(overBot) for(let i=0;i<NNOZ;i++) if(LV.noz[i]) LV.fill[i]=Math.min(1,LV.fill[i]+dt/Math.max(0.3,(TM.tClose[i]||TM.T)-TM.tValve));
-  gA.position.z=act==='A'?zH:0; gB.position.z=act==='B'?zH:0;
-  const dyAct=TM.dyHome+(h-P.wait);
-  gAy.position.y=act==='A'?dyAct:TM.dyHome; gBy.position.y=act==='B'?dyAct:TM.dyHome;
+  // the bottles fill only with the nozzles over them; M = the filler over the bottles, otherwise the one further out
+  FS.forEach(F=>{ if(F.over) for(let i=0;i<NNOZ;i++) if(F.noz[i]) LV.fill[i]=Math.min(1,LV.fill[i]+dt/Math.max(0.3,(TM.tClose[i]||TM.T)-TM.tValve)); });
+  const M=FS.reduce((a,F)=>(F.seen?F.h||0:-1)>(a.seen?a.h||0:-1)?F:a);
+  LV.clash=FS.length>1&&FS.every(F=>F.seen&&F.h>0.5);
   if(LV.tTgt!=null){ const k=dt/0.6; LV.tray+=Math.max(-k,Math.min(k,LV.tTgt-LV.tray)); }
   setCentrTray(LV.open,LV.tray);
-  const cs=lvAt(LV.bc,tShow); LV.cAct=cs;
+  const cs=lvAt(LV.bc,performance.now()-Math.max(60,Math.min(800,1.5*(LV.f.FL1.dtPk||200)))); LV.cAct=cs;
   gCy.position.y=P.neckY-CENTR_SEL.topY+(cs!=null&&LV.cSet!=null?(cs-LV.cSet)/10:0);
-  const by=baseY(), tipZ=P.bottleH+h, lvl=bottleLiq.geometry.attributes.aLvl, Lfull=TM.sub.Lfin, lv=[]; let bi=0;
+  const by=baseY(), tipZ=P.bottleH+M.tip, lvl=bottleLiq.geometry.attributes.aLvl, Lfull=TM.sub.Lfin, lv=[]; let bi=0;
   for(let i=0;i<NNOZ;i++) lv.push(levelFor(LV.fill[i]*Q.vol/P.rho,tipZ));
   for(let m=n-2;m<n-2+NB;m++){
     const slot=(n-m)-1+LV.sConv;
@@ -2538,32 +2549,40 @@ function updateLive(dt){
   }
   bottleBody.instanceMatrix.needsUpdate=true; bottleLiq.instanceMatrix.needsUpdate=true; lvl.needsUpdate=true; carriers.instanceMatrix.needsUpdate=true;
   // PLC twin: water (1 mPa·s), nozzle flow twin_rFlowRate [pulses/s of 0.1 g]
-  const tipY=P.neckY+h, reL=reNoz(LV.flowRate!=null?LV.flowRate/10:0,P.dNoz,1); let si=0, nOn=0;
   // the jets travel with the beam: into the bottle, 60 mm into the cleaning collector, in between down to the floor
-  const yCol=P.neckY+P.zNeck-BEAM_CLEAN;
-  for(let r=0;r<2;r++)for(let c=0;c<NCOL;c++){
-    const i=r*NCOL+c, surf=overBot?by+lv[i]:overCol?Math.min(tipY,yCol)-60:JET_FLOOR, on=LV.noz[i]&&tipY>surf&&LV.flowRate!==0;
-    if(on) nOn++;
-    setJet(si++,COLX0+PITCH*c,tipY,STZ+dzNoz+(r?ROWOFF:-ROWOFF),on?Math.max(1,tipY-surf):0,reL);
-  }
+  const yCol=P.neckY+P.zNeck-BEAM_CLEAN, res=[]; let si=0;
+  FS.forEach(F=>{
+    const tipY=P.neckY+F.tip, reL=reNoz(F.flowRate!=null?F.flowRate/10:0,P.dNoz,1); let nOn=0;
+    for(let r=0;r<2;r++)for(let c=0;c<NCOL;c++){
+      const i=r*NCOL+c, surf=F.over?by+lv[i]:F.col?Math.min(tipY,yCol)-60:JET_FLOOR, on=F.seen&&F.noz[i]&&tipY>surf&&F.flowRate!==0;
+      if(on) nOn++;
+      setJet(si++,COLX0+PITCH*c,tipY,STZ+F.zH-DZ[F.act]+(r?ROWOFF:-ROWOFF),on?Math.max(1,tipY-surf):0,reL);
+    }
+    if(nOn&&reL>0) res.push(reL);
+  });
+  while(si<NCOL*4) setJet(si++,0,0,0,0,0);
+  streamMesh.count=streamTurb.count=NCOL*4;
   streamMesh.instanceMatrix.needsUpdate=true; streamTurb.instanceMatrix.needsUpdate=true;
-  LV.jet=nOn&&reL>0?jetInfo([reL]):'';
-  paintNozzles(LV_HEAD(),i=>LV.noz[i]);
-  paintValves('FL1',id=>id==='F'?LV.vF:LV.vCmd!=null&&((LV.vCmd>>>LV_VBIT[id])&1)===1);
-  return {live,z,h};
+  LV.jet=jetInfo(res);
+  const byBeam={}; FS.forEach(F=>{ byBeam[F.act]=F; });
+  paintNozzles('*',(i,hd)=>!!byBeam[hd]&&byBeam[hd].noz[i]);
+  paintValves('*',(id,l)=>{ const F=LV.f[l]; return !!F&&(id==='F'?F.vF:F.vCmd!=null&&((F.vCmd>>>LV_VBIT[id])&1)===1); });
+  return {FS,M};
 }
 function hudLive(st){
-  const nOpen=LV.noz.filter(Boolean).length;
-  $('phName').textContent=st.live?('PLC: '+(LV.state||'—')):(LV.seen?'PLC: brak nowych danych':'PLC: czekam na dane z pośrednika');
-  $('phDot').style.background=st.live?'var(--ok, #1a8f3a)':'var(--warn, #c77700)';
-  $('phProg').style.width=(100*nOpen/NNOZ)+'%';
-  $('phHead').textContent='Na żywo z PLC · oś N1 '+(LV.z==null?'—':fmt(LV.z,1)+' mm')+' · P1 '+(LV.pShow==null?'—':fmt(LV.pShow/10,1)+' mm')+' · centrownik '+(LV.cAct==null?'—':fmt(LV.cAct/10,1)+(LV.cSet!=null?' / '+fmt(LV.cSet/10,1):'')+' mm')+(LV.home?' · '+LV.home:'');
-  $('sceneBeam').textContent='· na żywo · FL1'+(LV_HEAD()==='B'?' (belka B)':'');
-  $('beamProg').style.width=(100*Math.min(1,Math.max(0,(P.wait-st.h)/Math.max(1,P.wait+P.d1))))+'%';
-  $('posBadge').textContent=`końcówka ${fmt(st.h,0)} mm od krawędzi szyjki · centrownik ${LV.open>.99?'otwarty':LV.open<.01?'zamknięty':'w ruchu'}${LV.jet||''}`;
+  const {FS,M}=st, two=FS.length>1, nOpen=F=>F.noz.filter(Boolean).length, open=Math.max(...FS.map(nOpen));
+  $('phName').textContent='PLC: '+FS.map(F=>(two?F.plc+' ':'')+(F.live&&F.seen?F.state||'—':F.seen?'brak nowych danych':'brak danych')).join(' · ')+(LV.clash?' · ⚠ obie belki wysunięte':'');
+  $('phDot').style.background=FS.some(F=>F.live&&F.seen)&&!LV.clash?'var(--ok, #1a8f3a)':'var(--warn, #c77700)';
+  $('phProg').style.width=(100*open/NNOZ)+'%';
+  const ph=$('phHead'); ph.style.whiteSpace='pre-line';
+  ph.textContent=FS.map(F=>F.plc+(two?' (belka '+F.act+')':'')+(F.seen?' · N1 '+(F.z==null?'—':fmt(F.z,1))+' · P1 '+(F.pShow==null?'—':fmt(F.pShow/10,1))+' mm · zawory '+nOpen(F)+(F.home?' · '+F.home:''):' · brak danych')).join('\n')
+    +'\ncentrownik '+(LV.cAct==null?'—':fmt(LV.cAct/10,1)+(LV.cSet!=null?' / '+fmt(LV.cSet/10,1):'')+' mm');
+  $('sceneBeam').textContent='· na żywo · '+FS.map(F=>F.plc+(two?' (belka '+F.act+')':'')).join(' + ');
+  $('beamProg').style.width=(100*Math.min(1,Math.max(0,(P.wait-M.tip)/Math.max(1,P.wait+P.d1))))+'%';
+  $('posBadge').textContent=`${two?M.plc+': ':''}końcówka ${fmt(M.tip,0)} mm od krawędzi szyjki · centrownik ${LV.open>.99?'otwarty':LV.open<.01?'zamknięty':'w ruchu'}${LV.jet||''}`;
   $('taktProg').style.width=(LV.moving?100*LV.sConv:0)+'%';
-  $('tLbl').textContent=`partia #${LV.n} · zawory ${nOpen}/${NNOZ}`;
-  $('dockFoot').textContent='Stan z PLC FL1: belka (rActPosNozzle), centrownik, zawory dysz, nośniki po sygnale Done stacji'+(LV.moving?' · Multicarrier w ruchu':'');
+  $('tLbl').textContent=`partia #${LV.n} · zawory ${FS.map(nOpen).join(' + ')} / ${NNOZ}`;
+  $('dockFoot').textContent='Stan z PLC: belki, zawory dysz i zawory procesowe z obu fillerów, centrownik i taca z FL1, nośniki po sygnale stacji'+(LV.moving?' · Multicarrier w ruchu ('+LV.by+')':'');
 }
 
 let prev=performance.now(), bgKey='';
