@@ -25,7 +25,7 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 |---|---|---|---|---|
 | A1 | Oba projekty w ME: symulacja, Login z pobraniem programu, Start. Uruchomić pośrednik i oba mosty | Pośrednik wypisuje `exchange FL1 <-> FL2: running`, panel PLC zielony dla obu | OK | OK |
 | A2 | W panelu PLC każdego fillera: „Safety: wszystko OK”, „Wejścia z modelu”, „Osie symulowane”, „Maskuj komunikację”, „Model MC + interfejs MC” | Brak komunikatu „Brak twin_… w PLC” | OK | OK |
-| A3 | Wczytać recepturę, skasować alarmy | Brak aktywnych alarmów | OK | bez alarmów, brak receptury |
+| A3 | Wczytać recepturę, skasować alarmy | Brak aktywnych alarmów | OK | OK, receptura wczytana o 15:14 |
 | A4 | Online w ME: `CIP_CommOk` i `CIP_Inputs.CIP_Purge_ready` | Oba TRUE. Bez `CIP_Purge_ready` opróżnianie czeka na starcie bez alarmu | OK | OK |
 
 ### B. Produkcja
@@ -49,8 +49,9 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 3. Zmiana trybu na Emptying w trakcie produkcji dała Aborted. Po powrocie do Production, Reset i Start produkcja ruszyła.
 4. Stara karta przeglądarki pytała o usuniętą zmienną `wMB_DrainWay`. Most odrzucił listę i nie wylogował ME, czyli poprawka z commita 767497f działa. Kartę trzeba odświeżyć.
 5. Test B5 (dawki) i B7 (widok 3D) ocenione wzrokowo, pozostałe także na podstawie zapisu zmiennych z PLC.
-6. **Do wyjaśnienia:** o 15:15:19, przy pierwszej inicjalizacji po zmianie trybu z Venting na Production, pojawił się alarm 131 `HNozzleDriveSafetySensor` (dysze nie w pozycji bezpiecznej na początku ruchu P1). Po skasowaniu druga inicjalizacja przeszła. Wcześniejsze inicjalizacje tego dnia alarmu nie miały. Powtórzyć tę zmianę trybu z zapisem pozycji N1.
+6. Alarm 131 `HNozzleDriveSafetySensor` przy inicjalizacji FL1: o 15:15:19 i 15:18:42, za każdym razem druga próba przeszła. O 15:18:42 N1 stał w pozycji bezpiecznej (−100), a P1 był w ruchu. Prawdopodobna przyczyna leży w symulacji: `MOTIONS_MAIN_MFILL` najpierw zapisuje stan czujnika z napędu (0), a dopiero potem stan z modelu osi. `MAN_INIT` działa w innym zadaniu i może odczytać to chwilowe 0. Na maszynie jest jeden zapis, więc ten mechanizm tam nie występuje. Do poprawienia.
 7. Wczytanie receptury ustawia też tryby fillerów (tu FL1 Venting, FL2 Cleaning). Po wczytaniu trzeba wybrać właściwy tryb.
+8. FL2, próba o 15:18–15:21: trzy razy alarm 140 `OtherFillerInWrongPos` przy inicjalizacji. To blokada P1 (FIL-74): FL1 stał z P1 nad linią (8170), a potem nie był zbazowany. Przed inicjalizacją FL2 trzeba wycofać i zbazować FL1, np. przez tryb inny niż Production i Reset. Potem FL2 wykonał 3 partie bez alarmu; do zaliczenia B4 potrzeba 10.
 
 ### C. Alarmy i wymiana między fillerami
 
