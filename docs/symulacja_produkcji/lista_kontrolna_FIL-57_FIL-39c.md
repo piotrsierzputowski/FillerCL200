@@ -32,15 +32,15 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 
 | Nr | Czynność | Oczekiwany wynik | FL1 | FL2 |
 |---|---|---|---|---|
-| B1 | Tryb Production, inicjalizacja z HMI | Osie zbazowane, PackML w Idle | OK | |
-| B2 | Uruchomić zbiornik | Poziom rośnie do zadanego, ciśnienie równe zadanemu | OK | |
-| B3 | Start z HMI, potwierdzić pytanie o pierwszy cykl, jeśli się pojawi | PackML w Execute | OK po poprawce modelu MC (uwaga 1) | |
-| B4 | Co najmniej 10 cykli bez przerwy | Nośniki się zmieniają, żaden krok się nie zatrzymuje | OK, 96 partii | |
-| B5 | Dawki na HMI | Wszystkie dysze blisko dawki zadanej | OK | |
-| B6 | Obserwować odjazd nośników | Ruszają dopiero przy `xSafeToMoveCarriers` | OK | |
-| B7 | Widok 3D „Na żywo z PLC” | Belka, centrownik z listwami, rynienka, zawory dysz i butelki zgodne z krokiem PLC | OK | |
-| B8 | Lista alarmów po 10 cyklach | Brak alarmów i ostrzeżeń, których nie wywołał test | OK | |
-| B9 | Stop z HMI, potem Reset i Start | Zatrzymanie do Stopped, produkcja rusza ponownie | OK | |
+| B1 | Tryb Production, inicjalizacja z HMI | Osie zbazowane, PackML w Idle | OK | OK (uwaga 8) |
+| B2 | Uruchomić zbiornik | Poziom rośnie do zadanego, ciśnienie równe zadanemu | OK | OK |
+| B3 | Start z HMI, potwierdzić pytanie o pierwszy cykl, jeśli się pojawi | PackML w Execute | OK po poprawce modelu MC (uwaga 1) | OK |
+| B4 | Co najmniej 10 cykli bez przerwy | Nośniki się zmieniają, żaden krok się nie zatrzymuje | OK, 96 partii | OK, 10 partii bez przerwy |
+| B5 | Dawki na HMI | Wszystkie dysze blisko dawki zadanej | OK | OK |
+| B6 | Obserwować odjazd nośników | Ruszają dopiero przy `xSafeToMoveCarriers` | OK | OK |
+| B7 | Widok 3D „Na żywo z PLC” | Belka, centrownik z listwami, rynienka, zawory dysz i butelki zgodne z krokiem PLC | OK | OK |
+| B8 | Lista alarmów po 10 cyklach | Brak alarmów i ostrzeżeń, których nie wywołał test | OK | OK |
+| B9 | Stop z HMI, potem Reset i Start | Zatrzymanie do Stopped, produkcja rusza ponownie | OK | OK |
 
 ### Uwagi z testów 28.12.2026 (FL1, godz. 14:38–14:55)
 
@@ -49,9 +49,9 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 3. Zmiana trybu na Emptying w trakcie produkcji dała Aborted. Po powrocie do Production, Reset i Start produkcja ruszyła.
 4. Stara karta przeglądarki pytała o usuniętą zmienną `wMB_DrainWay`. Most odrzucił listę i nie wylogował ME, czyli poprawka z commita 767497f działa. Kartę trzeba odświeżyć.
 5. Test B5 (dawki) i B7 (widok 3D) ocenione wzrokowo, pozostałe także na podstawie zapisu zmiennych z PLC.
-6. Alarm 131 `HNozzleDriveSafetySensor` przy inicjalizacji FL1: o 15:15:19 i 15:18:42, za każdym razem druga próba przeszła. O 15:18:42 N1 stał w pozycji bezpiecznej (−100), a P1 był w ruchu. Prawdopodobna przyczyna leży w symulacji: `MOTIONS_MAIN_MFILL` najpierw zapisuje stan czujnika z napędu (0), a dopiero potem stan z modelu osi. `MAN_INIT` działa w innym zadaniu i może odczytać to chwilowe 0. Na maszynie jest jeden zapis, więc ten mechanizm tam nie występuje. Do poprawienia.
+6. Alarm 131 `HNozzleDriveSafetySensor` przy inicjalizacji FL1: o 15:15:19 i 15:18:42, za każdym razem druga próba przeszła. O 15:18:42 N1 stał w pozycji bezpiecznej (−100), a P1 był w ruchu. Prawdopodobna przyczyna leży w symulacji: `MOTIONS_MAIN_MFILL` najpierw zapisuje stan czujnika z napędu (0), a dopiero potem stan z modelu osi. `MAN_INIT` działa w innym zadaniu i może odczytać to chwilowe 0. Na maszynie jest jeden zapis, więc ten mechanizm tam nie występuje. Poprawione w commicie a4e2e9e, do sprawdzenia po wgraniu (kilka inicjalizacji FL1 i FL2 bez alarmu 131).
 7. Wczytanie receptury ustawia też tryby fillerów (tu FL1 Venting, FL2 Cleaning). Po wczytaniu trzeba wybrać właściwy tryb.
-8. FL2, próba o 15:18–15:21: trzy razy alarm 140 `OtherFillerInWrongPos` przy inicjalizacji. To blokada P1 (FIL-74): FL1 stał z P1 nad linią (8170), a potem nie był zbazowany. Przed inicjalizacją FL2 trzeba wycofać i zbazować FL1, np. przez tryb inny niż Production i Reset. Potem FL2 wykonał 3 partie bez alarmu; do zaliczenia B4 potrzeba 10.
+8. FL2, próba o 15:18–15:21: trzy razy alarm 140 `OtherFillerInWrongPos` przy inicjalizacji. To blokada P1 (FIL-74): FL1 stał z P1 nad linią (8170), a potem nie był zbazowany. Przed inicjalizacją FL2 trzeba wycofać i zbazować FL1, np. przez tryb inny niż Production i Reset. Potem FL2 wykonał 3 partie, a po Stop, Reset i Start 10 partii bez przerwy i bez alarmu (15:21:41–15:23:55). Cykl FL2 trwa około 13 s, FL1 około 8,6 s; przyczyna niesprawdzona.
 
 ### C. Alarmy i wymiana między fillerami
 
