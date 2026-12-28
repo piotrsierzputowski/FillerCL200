@@ -70,6 +70,7 @@ Nie używamy już w nowych nazwach: `WORK_`, `work_`, `GV_`, `ET_`, `EN_`, `_enu
 |---|---|
 | `ETH_<nadawca>To<odbiorca>_<sygnał>` | `ETH_FLToMC_FillingMode` |
 | Skróty modułów pisane tak samo wszędzie: `FL1`, `FL2`, `MC`, `PDP`, `CAP1`, `CAP2`, `CDP`, `OUT` | dziś jest i `FL`, i `Fl`, i `Filler` |
+| `FL` oznacza kod wspólny obu fillerów, `FL1` i `FL2` konkretny filler | `ETH_FLToMC`, `ETH_FL1ToFL2` |
 | Ten sam sygnał ma tę samą nazwę po obu stronach | |
 
 ### Język
