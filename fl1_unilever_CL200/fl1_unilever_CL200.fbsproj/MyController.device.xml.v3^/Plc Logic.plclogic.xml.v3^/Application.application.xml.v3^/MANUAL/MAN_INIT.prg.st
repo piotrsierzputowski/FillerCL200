@@ -566,7 +566,7 @@ distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_WAIT;
 
 (* ###################################### *)
 E_ManInitStep.P1_MOVE_WAIT:
-IF machine.state.nozzleSafetyPos THEN
+IF machine.state.nozzleSafetyPos AND (NOT MOTIONS_P1_GUARD.xMoveDenied) THEN
 	machine.MovePos_P1.drive.startMove ();
 END_IF
 IF machine.MovePos_P1.state.done THEN
@@ -579,6 +579,11 @@ ELSIF machine.state.globalAlarm THEN
 	machine.MovePos_P1.drive.stopMove ();
 	machine.MovePos_P1.drive.init ();
 	xStop_P1:= TRUE;
+	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
+ELSIF MOTIONS_P1_GUARD.xMoveDenied AND (NOT MOTIONS_P1_GUARD.xMoveActive) THEN	// FIL-74: start refused
+	IF (NOT xMBErr_HNozzleDriveCollision) THEN
+		xMBErr_OtherFillerInWrongPos:= TRUE;
+	END_IF
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 ELSIF (NOT machine.state.nozzleSafetyPos) THEN
 	machine.MovePos_P1.drive.stopMove ();
@@ -598,17 +603,12 @@ E_ManInitStep.P1_MOVE_FILLING_INIT:
 machine.MovePos_P1.drive.init ();
 machine.MovePos_P1.param.speed:=  WORD_TO_REAL (wMB_ServoPush_SpeedFilling);
 machine.MovePos_P1.param.target:= WORD_TO_REAL (wMB_ServoPush_PosFilling);
-IF worker_station.xOtherInFillingPos THEN
-	xMBErr_OtherFillerInWrongPos:= TRUE;
-	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;	
-ELSE
-	distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_FILLING;	
-END_IF
+distep_Work_MAN_INIT:= E_ManInitStep.P1_MOVE_FILLING;	
 
 	
 (* ###################################### *)
 E_ManInitStep.P1_MOVE_FILLING:
-IF machine.state.nozzleSafetyPos THEN
+IF machine.state.nozzleSafetyPos AND (NOT MOTIONS_P1_GUARD.xMoveDenied) THEN
 	machine.MovePos_P1.drive.startMove ();
 END_IF
 IF machine.MovePos_P1.state.done THEN
@@ -621,6 +621,11 @@ ELSIF machine.state.globalAlarm THEN
 	machine.MovePos_P1.drive.stopMove ();
 	machine.MovePos_P1.drive.init ();
 	xStop_P1:= TRUE;
+	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
+ELSIF MOTIONS_P1_GUARD.xMoveDenied AND (NOT MOTIONS_P1_GUARD.xMoveActive) THEN	// FIL-74: start refused
+	IF (NOT xMBErr_HNozzleDriveCollision) THEN
+		xMBErr_OtherFillerInWrongPos:= TRUE;
+	END_IF
 	distep_Work_MAN_INIT:= E_ManInitStep.ABORT;
 ELSIF (NOT machine.state.nozzleSafetyPos) THEN
 	machine.MovePos_P1.drive.stopMove ();

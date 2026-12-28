@@ -77,6 +77,8 @@ ETH_FL1ToFL2:= ETH_FLToCap1;
 
 ETH_FL1ToFL2_PushActPos			:= machine.MovePos_P1.state.actPos;
 ETH_FL1ToFL2_PushRuning			:= machine.MovePos_P1.state.runing;
+ETH_FL1ToFL2_PushValid			:= MOTIONS_P1_GUARD.xPosValid;	// FIL-74
+ETH_FL1ToFL2_PushReach			:= MOTIONS_P1_GUARD.rReach;		// FIL-74
 
 ETH_FL1ToFL2_TrayInOk 			:= (machine.io.in.TrayOpen1 AND machine.io.in.TrayOpen2 AND machine.io.in.TrayOpen3 AND machine.io.in.TrayOpen4 AND machine.io.in.TrayOpen5 AND machine.io.in.TrayOpen6) OR (NOT machine.config.trayCheckEn);
 

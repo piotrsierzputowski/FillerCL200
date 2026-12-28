@@ -76,6 +76,8 @@ ETH_FL2ToFL1:= ETH_FLToCap1;
 
 ETH_FL2ToFL1_PushActPos:= machine.MovePos_P1.state.actPos;
 ETH_FL2ToFL1_PushRuning:= machine.MovePos_P1.state.runing;
+ETH_FL2ToFL1_PushValid			:= MOTIONS_P1_GUARD.xPosValid;	// FIL-74
+ETH_FL2ToFL1_PushReach			:= MOTIONS_P1_GUARD.rReach;		// FIL-74
 ETH_FL2ToFL1_StartDosingPump:=FALSE;
 
 ETH_FL2ToFL1_NozzleH_WaitPos	:= machine.state.nozzleH_CleaningPos;

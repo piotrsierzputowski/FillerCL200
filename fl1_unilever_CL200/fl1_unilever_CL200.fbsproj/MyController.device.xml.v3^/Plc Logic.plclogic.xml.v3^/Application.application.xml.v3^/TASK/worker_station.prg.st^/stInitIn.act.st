@@ -11,4 +11,4 @@ __METADATA__
   }
 }
 __IMPLEMENTATION__
-xOtherInFillingPos:= ETH_FL2ToFL1_NozzleH_FillingPos;
+;	// FL1: nothing to read

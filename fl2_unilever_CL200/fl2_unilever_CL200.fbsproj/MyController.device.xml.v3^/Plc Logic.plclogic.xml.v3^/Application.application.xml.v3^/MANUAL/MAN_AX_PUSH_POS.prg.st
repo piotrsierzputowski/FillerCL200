@@ -56,7 +56,12 @@ END_IF
 machine.MovePos_Nozzle.drive.init ();
 machine.MovePos_Nozzle.param.speed:= N1_HOME_SPEED/2;
 machine.MovePos_Nozzle.param.target:= N1_P1_SAFETY_POS;
-distep_ManMovePush:= 20;
+IF MOTIONS_P1_GUARD.xMoveDenied THEN	// FIL-74: refused before the nozzles are lifted
+	xMBErr_OtherFillerInWrongPos:= TRUE;
+	distep_ManMovePush:= 1000;
+ELSE
+	distep_ManMovePush:= 20;
+END_IF
 
 (* ################### *)
 20:
@@ -79,7 +84,7 @@ distep_ManMovePush:= 40;
 
 (* ################### *)
 40:
-IF iuDRV_Y_DigInput.0 THEN
+IF iuDRV_Y_DigInput.0 AND (NOT MOTIONS_P1_GUARD.xMoveDenied) THEN
 	machine.MovePos_P1.drive.startMove ();
 END_IF
 IF machine.MovePos_P1.state.done THEN
@@ -91,6 +96,11 @@ ELSIF machine.MovePos_P1.state.error THEN
 ELSIF machine.state.globalAlarm THEN
 	machine.MovePos_P1.drive.stopMove ();
 	machine.MovePos_P1.drive.init ();
+	distep_ManMovePush:= 1000;
+ELSIF MOTIONS_P1_GUARD.xMoveDenied AND (NOT MOTIONS_P1_GUARD.xMoveActive) THEN	// FIL-74: start refused
+	IF (NOT xMBErr_HNozzleDriveCollision) THEN
+		xMBErr_OtherFillerInWrongPos:= TRUE;
+	END_IF
 	distep_ManMovePush:= 1000;
 ELSIF xMBStop_PushPosIn OR xMBStop_PushPosOut THEN
 	distep_ManMovePush:= 1000;
