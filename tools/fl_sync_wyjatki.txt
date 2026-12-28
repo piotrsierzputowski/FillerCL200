@@ -29,8 +29,6 @@ ROZNE TASK_PACKML_FL/GVL_PackML.gvl
 # --- Etap 4: po testach FIL-30a na maszynie
 ROZNE MANUAL/E_ManInitStep.enum
 ROZNE MANUAL/MAN_INIT.prg.st
-ROZNE TASK/worker_machine.prg.st
-ROZNE TASK/worker_machine.prg.st^/config.act.st
 
 # --- Rotator i PSE centrownika: tylko w FL1
 FL1 FBs_POU/FB_PSE325_MOTOR/*
@@ -54,7 +52,6 @@ FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLdescriptor.struct
 FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLeqpitlk.struct
 FL1 MACHINE_MES/PACKTAG/MONTERREY/ISATR880002_PMLs.struct
 FL1 MODBUS/MB_SendAlarm/MB_SendAlarm_PDP.prg.st
-FL1 TASK/worker_machine.prg.st^/worker_stacklight.meth.st
 FL1 UA_DATA/GVL_UAData_Fl1.gvl
 FL1 WORK/First_RUN.prg.st
 FL1 worker_TM3_FirmwareRead.prg.st

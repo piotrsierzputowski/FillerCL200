@@ -98,9 +98,6 @@ STRUCT
 	tankFL1AirValveCheck		: FB_AIR_VALVE_CHECK;
 	tankFL2AirValveCheck		: FB_AIR_VALVE_CHECK;
 	
-	xMainAirValve				: BOOL;
-	xTankFL1AirValveCheck		: BOOL;
-	xTankFL2AirValveCheck		: BOOL;
 	
 	utilSafety					: FB_UTIL_SAFETY;
 	
