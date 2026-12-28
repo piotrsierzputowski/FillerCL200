@@ -1,0 +1,99 @@
+# Lista kontrolna: zamknięcie FIL-57 i FIL-39c (symulacja)
+
+Stan na 28.12.2026, gałąź `twin-simulation`. Uruchomienie symulacji: [INSTRUKCJA.md](INSTRUKCJA.md).
+
+## 1. Kryteria zadań a stan
+
+| Zadanie | Kryterium z monday | Stan | Czego brakuje |
+|---|---|---|---|
+| FIL-57 | Pełny cykl produkcji z MC (model) uruchomiony z HMI | Kod gotowy, brak zapisanego wyniku pełnego testu | Testy B i C |
+| FIL-57 | Poprawny ruch 3D | Poprawiany na bieżąco | Ocena wzrokowa, test B7 (listwy centrownika, rynienka) |
+| FIL-57 | Bez fałszywych alarmów | Maska ukrywa alarmy braku komunikacji | Testy B8 i C5 |
+| FIL-57 | Instrukcja aktualna | Opisuje oba fillery; brakuje Emptying i mycia | Uzupełnić po testach |
+| FIL-57 | Utrata mostu i ponowne połączenie | Most poprawiany 28.12 | Test E |
+| FIL-57 | Decyzja, czy kod symulacji trafia na `main` | Otwarta | Decyzja D1 |
+| FIL-39c | Cykl fillera przechodzi na sterowniku bez maszyny | Przechodzić ma w symulatorze ME | Testy B i C, decyzja D2 |
+| FIL-39c (opis) | Jedna flaga symulacji na moduł | Są cztery: `twin_xSimInputs`, `twin_xSimAxes`, `twin_xSimMC`, `twin_xAlarmMask` | Decyzja D3 |
+
+## 2. Testy
+
+Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Produkcję uruchamiać na jednym fillerze naraz, bo każdy ma własny model MC.
+
+### A. Przygotowanie
+
+| Nr | Czynność | Oczekiwany wynik | FL1 | FL2 |
+|---|---|---|---|---|
+| A1 | Oba projekty w ME: symulacja, Login z pobraniem programu, Start. Uruchomić pośrednik i oba mosty | Pośrednik wypisuje `exchange FL1 <-> FL2: running`, panel PLC zielony dla obu | | |
+| A2 | W panelu PLC każdego fillera: „Safety: wszystko OK”, „Wejścia z modelu”, „Osie symulowane”, „Maskuj komunikację”, „Model MC + interfejs MC” | Brak komunikatu „Brak twin_… w PLC” | | |
+| A3 | Wczytać recepturę, skasować alarmy | Brak aktywnych alarmów | | |
+| A4 | Online w ME: `CIP_CommOk` i `CIP_Inputs.CIP_Purge_ready` | Oba TRUE. Bez `CIP_Purge_ready` opróżnianie czeka na starcie bez alarmu | | |
+
+### B. Produkcja
+
+| Nr | Czynność | Oczekiwany wynik | FL1 | FL2 |
+|---|---|---|---|---|
+| B1 | Tryb Production, inicjalizacja z HMI | Osie zbazowane, PackML w Idle | | |
+| B2 | Uruchomić zbiornik | Poziom rośnie do zadanego, ciśnienie równe zadanemu | | |
+| B3 | Start z HMI, potwierdzić pytanie o pierwszy cykl, jeśli się pojawi | PackML w Execute | | |
+| B4 | Co najmniej 10 cykli bez przerwy | Nośniki się zmieniają, żaden krok się nie zatrzymuje | | |
+| B5 | Dawki na HMI | Wszystkie dysze blisko dawki zadanej | | |
+| B6 | Obserwować odjazd nośników | Ruszają dopiero przy `xSafeToMoveCarriers` | | |
+| B7 | Widok 3D „Na żywo z PLC” | Belka, centrownik z listwami, rynienka, zawory dysz i butelki zgodne z krokiem PLC | | |
+| B8 | Lista alarmów po 10 cyklach | Brak alarmów i ostrzeżeń, których nie wywołał test | | |
+| B9 | Stop z HMI, potem Reset i Start | Zatrzymanie do Stopped, produkcja rusza ponownie | | |
+
+### C. Alarmy i wymiana między fillerami
+
+| Nr | Czynność | Oczekiwany wynik | FL1 | FL2 |
+|---|---|---|---|---|
+| C1 | Wyłączyć jeden sygnał Safety w trakcie cyklu | PackML w Aborted, dysze zamknięte | | |
+| C2 | Przywrócić sygnał, skasować alarmy, Reset, Start | Produkcja rusza ponownie | | |
+| C3 | Zablokować potwierdzenie jednego zaworu w panelu PLC | Pojawia się alarm tego zaworu | | |
+| C4 | Wyłączyć „Wymiana FL1–FL2”, włączyć ponownie | Blokada P1 reaguje na brak danych, po powrocie wymiany można skasować alarm i pracować | | |
+| C5 | Wyłączyć maskę alarmów na postoju | Dochodzą tylko alarmy braku komunikacji (PSE, PDP, drugi filler, MC, CPX, HMI) | | |
+
+### D. Emptying (FIL-75)
+
+| Nr | Czynność | Oczekiwany wynik | FL1 | FL2 |
+|---|---|---|---|---|
+| D-1 | Na HMI wybrać Emptying | PackML w Aborted, tryb EMPTYING w panelu PLC | | |
+| D-2 | Reset, Start | Idle, potem Execute. Dysze jadą do pozycji mycia | | |
+| D-3 | Pełne opróżnianie | Kolejno: F przez 30 s, zbiornik do pustego, sekcje O, P, R, S, dysze 1–32. Kończy się powrotem dysz i stanem Stopped | | |
+| D-4 | Stop podczas opróżniania sekcji O–S | Zawory zamknięte, J otwarty ok. 10 s, potem zamknięty. PackML w Stopped | | |
+| D-5 | Zmiana trybu podczas opróżniania sekcji O–S | Jak D-4, ale PackML w Aborted | | |
+| D-6 | Zmiana trybu na drugim fillerze | Opróżnianie trwa dalej | | |
+| D-7 | Stop podczas dojazdu dysz do pozycji mycia | **Znane zachowanie:** ruch nie zostaje przerwany (`FB_NOZZLE_POS_CLEAN` nie sprawdza `xStopCleanPos`). Poprawka odłożona, nie jest to błąd symulacji | | |
+| D-8 | Powrót do Production, Reset, Start | Produkcja działa jak przed opróżnianiem | | |
+
+D-3 trwa co najmniej 30 s + opróżnienie zbiornika + 4 × czas sekcji + 32 × czas dyszy. Na czas testu warto ustawić na HMI krótkie czasy sekcji i dyszy.
+
+### E. Utrata mostu
+
+| Nr | Czynność | Oczekiwany wynik | FL1 | FL2 |
+|---|---|---|---|---|
+| E1 | Zatrzymać most w ME i uruchomić go ponownie | Panel pomarańczowy, potem zielony, bez błędu zajętego portu (10048) | | |
+| E2 | Zatrzymać i uruchomić pośrednik | Strona łączy się sama | | |
+| E3 | Wylogować ME i zalogować ponownie z pobraniem programu | Most wznawia pracę sam. Flagi symulacji trzeba włączyć od nowa | | |
+
+## 3. Decyzje
+
+| Nr | Pytanie | Propozycja |
+|---|---|---|
+| D1 | Czy kod symulacji ma trafić na `main`? | Nie. Poza katalogiem `TWIN_TEST` zmienia też kilkadziesiąt plików programu, m.in. bloki ruchu osi. Zostaje na `twin-simulation`, a poprawki z `main` są tam przenoszone |
+| D2 | Czy dla FIL-39c wystarczy symulator ME zamiast sterownika M262? | Tak. Próba na prawdziwym sterowniku wymaga osobnego przygotowania: most nie zapisuje zmiennych poza trybem symulacji |
+| D3 | Czy zostają cztery flagi zamiast jednej? | Tak. Pozwalają osobno włączać wejścia, osie, MC i maskę |
+
+## 4. Czego ten test nie potwierdza
+
+- Wydajności: wymiana między fillerami trwa 0,5–1 s, na maszynie 50 ms.
+- Regulacji ciśnienia: model podaje od razu wartość zadaną.
+- Prawdziwych napędów Sercos, zaworów Bürkert, przepływomierzy, MC i stacji CIP.
+- Jednoczesnej produkcji obu fillerów z jednym MC.
+
+Te punkty są w [testach na maszynie](../testy_na_maszynie.md).
+
+## 5. Zamknięcie
+
+1. **FIL-39c**: B1–B6 i B9 OK na FL1 i FL2, decyzje D2 i D3.
+2. **FIL-57**: A, B, C i E OK, instrukcja uzupełniona, decyzja D1.
+3. Testy D dotyczą FIL-75, które jest już zamknięte. Błąd w nich nie blokuje zamknięcia FIL-57, ale wymaga osobnej poprawki.
