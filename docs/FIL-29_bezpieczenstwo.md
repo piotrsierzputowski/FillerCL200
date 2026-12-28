@@ -68,6 +68,8 @@ Propozycja: jeden warunek dla wszystkich ruchów P1 w `MOTIONS_P1_GUARD`.
 
 ## Propozycja poprawek 1–3 (niewdrożona)
 
+**Decyzja z 28.12.2026: zapisane, na razie nie wdrażamy.** Do czasu wdrożenia A wózki MC mogą ruszyć przy opuszczonych dyszach, np. na początku bazowania.
+
 Zmiany są takie same w FL1 i FL2. Nie wymagają zmian w HMI.
 
 **A. Zgoda dla MC** (`worker_mc_filler`, `MAN_INIT`)
@@ -87,7 +89,7 @@ Zmiany są takie same w FL1 i FL2. Nie wymagają zmian w HMI.
 - N1 w dół: tylko po bazowaniu, z limitem pozycji i kontrolą tacy przez cały ruch.
 - Skutek: alarm wyłącza tryb ręczny. Po skasowaniu alarmu trzeba wyjść z „Nastawy FL1/FL2” i wejść ponownie, żeby użyć jogu.
 
-Do ustalenia: najniższa dopuszczalna pozycja N1. W recepturach największa to 390 mm.
+Do ustalenia: najniższa dopuszczalna pozycja N1. W recepturach największa to 390 mm, stąd propozycja 400 mm na początek. To nie jest wartość z mechaniki.
 
 ## Działa poprawnie w kodzie
 
