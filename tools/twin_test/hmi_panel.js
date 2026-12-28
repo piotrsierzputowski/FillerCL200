@@ -456,20 +456,33 @@ function recipeSubs(){
   }));
 })();
 
+// change of the open menu. Entering / leaving "Nastawy FL1 / FL2" switches the manual mode of this filler, as UniTouch does.
+// The mode stays on while another tab (main screen, alarms) is shown: the menu stays open underneath.
+function go(p){
+  const a=path.find(x=>x.enter), b=p.find(x=>x.enter);
+  if(a!==b){
+    if(a&&a.exit&&!window.confirm(clean(a.exit.ConfirmText))) return;
+    if(b&&!window.confirm(clean(b.enter.ConfirmText))){ if(!a) return; p=[D.menu]; }
+    else if(b) writeCmds(b.enter.cmd);
+    if(a&&a.exit) writeCmds(a.exit.cmd);
+  }
+  path=p; built=null; render();
+}
+
 function buildSettings(){
   rowUpd=[]; const n=node();
   if(n.recipe){
-    const crumbs=[h('button',{class:'hmi-crumb',type:'button',onclick:()=>{ path=[D.menu]; built=null; render(); }},'Menu'),h('button',{class:'hmi-crumb',type:'button'},RECIPE.Name)];
+    const crumbs=[h('button',{class:'hmi-crumb',type:'button',onclick:()=>go([D.menu])},'Menu'),h('button',{class:'hmi-crumb',type:'button'},RECIPE.Name)];
     $screen.replaceChildren(h('div',{class:'hmi-crumbs'},crumbs),...buildRecipe());
     built=n; setSubs(recipeSubs());
     return;
   }
-  const crumbs=path.map((p,i)=>h('button',{class:'hmi-crumb',type:'button',onclick:()=>{ path=path.slice(0,i+1); built=null; render(); }},i?T(p):'Menu'));
+  const crumbs=path.map((p,i)=>h('button',{class:'hmi-crumb',type:'button',onclick:()=>go(path.slice(0,i+1))},i?T(p):'Menu'));
   let body;
   if(isList(n)) body=h('div',{class:'hmi-plist'},(n.items||[]).map(paramRow));
   else body=h('div',{class:'hmi-mgrid'},(path.length===1?[h('button',{class:'hmi-mtile rec',type:'button',onclick:()=>{ path.push(RECIPE); built=null; render(); if(!recDb&&!recErr) loadRecipes(recCfg().path||''); }},
       h('b',null,'⤓ '+RECIPE.Name),h('small',null,recDb?recDb.recipes.length+' receptur · '+recDb.path.split(/[\\/]/).pop():'def.sqlite z panelu UniTouch'))]:[]).concat(
-    (n.kids||[]).map(k=>h('button',{class:'hmi-mtile',type:'button',onclick:()=>{ path.push(k); built=null; render(); }},
+    (n.kids||[]).map(k=>h('button',{class:'hmi-mtile',type:'button',onclick:()=>go([...path,k])},
       h('b',null,T(k)),h('small',null,isList(k)?((k.items||[]).length+' pozycji'):((k.kids||[]).length+' grup'))))));
   $screen.replaceChildren(h('div',{class:'hmi-crumbs'},crumbs),body);
   built=n;

@@ -173,6 +173,9 @@ def main():
             it["OnStatus"], it["NoneStatus"], it["FullStatus"] = a.get("OnStatus", ""), a.get("NoneStatus", ""), a.get("FullStatus", "")
             it["status2"] = R(a.get("Status2Reg"))
             mset[a.get("Id")] = it
+            if a.get("Id", "").startswith("MECHANICAL.SETTINGS."):   # "reg;reg" = "val;val": every resolved register
+                it["set"] = [w for r, v in zip(a.get("SetReg", "").split(";"), a.get("SetVal", "").split(";"))
+                             for w in write_cmd(R(r), v) or []]
 
     # parameter menu (menu.xml): nested <node> (MENU.GRID / MENU.LIST) with <Item> parameters
     menu_text = strip_comments(read(os.path.join(cfg, "menu.xml")))
@@ -189,6 +192,10 @@ def main():
             a = dict(re.findall(r'([A-Za-z_][\w.]*)\s*=\s*"([^"]*)"', body))
             n = {k: a.get(k, "") for k in ("Name", "Id", "Type", "Level", "Active")}
             n["kids"], n["items"] = [], []
+            if n["Id"].startswith("MECHANICAL.SETTINGS."):   # manual mode of the filler: on at entry, off at exit
+                for key, mid in (("enter", n["Id"]), ("exit", n["Id"] + ".EXIT")):
+                    if (mset.get(mid) or {}).get("set"):
+                        n[key] = {"cmd": mset[mid]["set"], "ConfirmText": mset[mid]["ConfirmText"]}
             # inactive menus are hidden on the real HMI too: keep them out of the replica
             n["skip"] = stack[-1].get("skip") or a.get("Active", "true").lower() == "false"
             if not n["skip"]:
@@ -268,6 +275,9 @@ def main():
             writes.add(w[0].split(".")[0])
 
     def walk(n):
+        for key in ("enter", "exit"):
+            for w in (n.get(key) or {}).get("cmd") or []:
+                writes.add(w[0].split(".")[0])
         for it in n["items"]:
             mech = it.get("mech")
             if mech:
