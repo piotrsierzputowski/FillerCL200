@@ -46,7 +46,7 @@
 #hmiCard .hmi-alhead small{font-weight:400;color:#777;font-size:11px}
 #hmiCard .hmi-tab b.warn{background:#f0a020}
 #hmiCard .hmi-alnote{font-size:11px;color:#777;margin-top:8px}
-#hmiCard .hmi-footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#hmiCard .hmi-footer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media (max-width:900px){#hmiCard .hmi-footer{grid-template-columns:1fr}}
 #hmiCard .hmi-pk{background:#2c3238;border-radius:7px;padding:7px 9px;display:flex;flex-direction:column;gap:5px}
 #hmiCard .hmi-pkl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#9aa}
@@ -108,3 +108,9 @@
 #hmiCard .hmi-rdy{display:flex;align-items:center;gap:4px;font-size:11.5px;color:#ccd;margin-right:8px;cursor:pointer}
 #hmiCard .hmi-pop.min{inset:auto 8px 8px auto;background:transparent}
 #hmiCard .hmi-popchip{background:#0a84c6;color:#fff;border:0;border-radius:6px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 2px 8px #0005}
+/* one panel for FL1 and FL2 */
+#hmiCard .hmi-lamps{display:grid;gap:3px}
+#hmiCard .hmi-lampgrp{display:flex;gap:10px;align-items:center;white-space:nowrap}
+#hmiCard .hmi-lampgrp>b{font-size:12px;min-width:26px}
+#hmiCard .hmi-page+.hmi-page{margin-top:14px}
+#hmiCard .hmi-pagehd{font-weight:800;font-size:13px;margin:0 0 6px}

@@ -1,8 +1,9 @@
 /* UniTouch HMI replica for the production simulator (digital twin, branch twin-simulation).
    Built from the UniTouch configuration by build_hmi_data.py (window.HMI_DATA): main screen (mech.xml),
-   PackML footer (mechsettings.xml, Type PACKML) and alarms (alarms.xml). Registers of the simulated FL1
-   controller are read / written through the PLC panel (window.twinPLC -> twin_relay.py -> me_bridge_bg.py);
-   registers of other controllers (FL2, MC, PDP, cappers) are shown as unavailable.
+   PackML footer (mechsettings.xml, Type PACKML) and alarms (alarms.xml). One panel for both fillers, as on the machine:
+   every register is read / written in its own simulated controller, FL1 or FL2 (r.plc, third element of a command),
+   through the PLC panel (window.twinPLCs -> twin_relay.py -> me_bridge_bg.py);
+   registers of other controllers (MC, PDP, cappers) are shown as unavailable.
    Settings tab: parameter menu (menu.xml) with editing; only the registers of the open list are read. */
 (function(){
 'use strict';
@@ -12,7 +13,11 @@ if(!card||!D||!P) return;
 const STATES=['Undefined','Clearing','Stopped','Starting','Idle','Suspended','Execute','Stopping','Aborting','Aborted',
   'Holding','Held','Unholding','Suspending','Unsuspending','Resetting','Completing','Complete'];
 const MODES={1:'Production',2:'Maintenance',3:'Manual'};
-const FOOTER=['FILLER.PACKML','FILLERGL.PACKML','ROTATOR.PACKML'];   // the ones the FL1 controller serves
+const FOOTER=['FILLER.PACKML','FILLER2.PACKML','FILLERGL.PACKML','ROTATOR.PACKML'];   // the ones FL1 and FL2 serve
+const PLCS=['FL1','FL2'], PS=window.twinPLCs||{FL1:P};
+const plcOf=r=>(r&&r.plc)||'FL1';
+const liveOf=r=>!!PS[plcOf(r)]&&PS[plcOf(r)].live();
+const anyLive=()=>PLCS.some(n=>PS[n]&&PS[n].live());
 const FOLD_KEY='hmiCardFolded', LANG_KEY='hmiLang';
 
 const h=(tag,attrs,...kids)=>{const e=document.createElement(tag); if(attrs)for(const k in attrs){ if(k==='class')e.className=attrs[k]; else if(k.startsWith('on'))e.addEventListener(k.slice(2),attrs[k]); else if(attrs[k]!=null&&attrs[k]!==false) e.setAttribute(k,attrs[k]); } kids.flat().forEach(c=>e.append(c&&c.nodeType?c:document.createTextNode(c==null?'':String(c)))); return e;};
@@ -22,27 +27,39 @@ let lang=localStorage.getItem(LANG_KEY)||'pl', tab='main';
 
 /* ---------- register access: bits are read through their word (one expression per word) ---------- */
 const base=r=>r&&r.e?r.e.split('.')[0]:null;
-function word(e){ const n=P.num(P.val(e)); return isNaN(n)?null:n; }
+function word(e,r){ const p=PS[plcOf(r)]; if(!p) return null; const n=P.num(p.val(e)); return isNaN(n)?null:n; }
 function rv(r){                        // value of a resolved register: bool for bits, number for words, null if unknown
   if(!r||!r.e) return null;
-  const w=word(base(r)); if(w==null) return null;
+  const w=word(base(r),r); if(w==null) return null;
   if('bit' in r) return ((w&0xFFFF)>>r.bit&1)===1;
-  if(r.e2){ const hi=word(r.e2); return hi==null?null:(hi&0xFFFF)*65536+(w&0xFFFF); }
+  if(r.e2){ const hi=word(r.e2,r); return hi==null?null:(hi&0xFFFF)*65536+(w&0xFFFF); }
   return w;
 }
 const avail=r=>!!(r&&r.e);
 const why=r=>!r?'brak rejestru':(r.why||'');
+// variables to read, per controller
+function subSets(){
+  const s={}; PLCS.forEach(n=>{ s[n]=new Set(); });
+  return {s,add:r=>{ if(avail(r)){ const x=s[plcOf(r)]; x.add(base(r)); if(r.e2) x.add(r.e2); } }};
+}
+const setSubs=extra=>PLCS.forEach(n=>{ if(PS[n]) PS[n].setSubs('hmi',[...new Set([...baseSubs[n],...((extra&&extra[n])||[])])]); });
+// commands [expression, value(, plc)] -> one write per controller
+function writeCmds(cmds,quiet){
+  const o={}; cmds.forEach(([e,v,p])=>{ (o[p||'FL1']=o[p||'FL1']||{})[e]=v; });
+  for(const n in o) if(PS[n]&&(!quiet||PS[n].live())) (quiet?PS[n].writeQuiet:PS[n].write)(o[n]);
+}
+const cmdText=c=>(c||[]).map(w=>(w[2]?w[2]+': ':'')+w[0]+' := '+w[1]).join(', ');
 function subs(){
-  const s=new Set();
-  const add=r=>{ if(avail(r)){ s.add(base(r)); if(r.e2) s.add(r.e2); } };
+  const {s,add}=subSets();
   D.main.forEach(i=>add(i.status)); D.packml.forEach(i=>add(i.status)); D.alarms.forEach(a=>add(a.status));
   (D.popups||[]).forEach(p=>add(p.status)); if(D.onstart) add(D.onstart.window);
-  return [...s];
+  PLCS.forEach(n=>['machine.state.emergencyDelayed','machine.state.active','machine.state.globalAlarm'].forEach(v=>s[n].add(v)));
+  return s;
 }
 function send(cmds,label,confirmText){
   if(!cmds) return;
   if(confirmText&&!window.confirm(clean(confirmText))) return;
-  const o={}; cmds.forEach(([e,v])=>o[e]=v); P.write(o);
+  writeCmds(cmds);
 }
 
 /* ---------- layout ---------- */
@@ -62,27 +79,27 @@ card.append(
       h('div',{class:'hmi-header'},h('div',{class:'hmi-logo'},'UNITouch'),$lamps,$tabs,$lang),
       $blocks,h('div',{class:'hmi-scrwrap'},$screen,$pop),$footer),
     h('div',{class:'note'},'Ekran główny (mech.xml), stopka PackML (mechsettings.xml), alarmy (alarms.xml) i menu parametrów (menu.xml) z konfiguracji UniTouch. ',
-      'Rejestry sterownika FL1 są czytane i zapisywane przez most ME jak przez Modbus; pozycje innych sterowników (FL2, MC, PDP, nakrętarki) są wyszarzone. Poziomy dostępu (Level) są tylko pokazywane.')));
+      'Jeden panel dla obu fillerów, jak na maszynie: każda pozycja czyta i zapisuje swój sterownik (FL1 albo FL2) przez most ME, jak przez Modbus. Pozycje innych sterowników (MC, PDP, nakrętarki) są wyszarzone. Poziomy dostępu (Level) są tylko pokazywane.')));
 function setFold(f){ card.classList.toggle('folded',f); try{ localStorage.setItem(FOLD_KEY,f?'1':'0'); }catch(e){} }
 try{ setFold(localStorage.getItem(FOLD_KEY)==='1'); }catch(e){}
 
 /* ---------- screens ---------- */
 function lamp(label,on,cls){ return h('span',{class:'hmi-lamp'+(on===null?' unk':on?' on '+(cls||''):'')},h('i'),label); }
-function activeOf(t){ return D.alarms.filter(a=>a.Type===t&&a.Active!=='false'&&rv(a.status)===true); }
+function activeOf(t){ return D.alarms.filter(a=>a.Type===t&&a.Active!=='false'&&liveOf(a.status)&&rv(a.status)===true); }
 function activeAlarms(){ return activeOf('ALARM'); }
 function activeWarnings(){ return activeOf('WARN'); }   // FIL-52: Type="WARN" in alarms.xml, latched, no FAULT / globalAlarm
 
 function renderHeader(){
-  const isT=e=>P.isT(P.val(e));
-  $lamps.replaceChildren(
-    lamp('Zasilanie',P.live()?isT('machine.state.emergencyDelayed'):null,'ok'),
-    lamp('Praca',P.live()?isT('machine.state.active'):null,'ok'),
-    lamp('Alarm',P.live()?isT('machine.state.globalAlarm'):null,'bad'),
-    lamp('Ostrzeżenie',P.live()?activeWarnings().length>0:null,'warn'));
+  $lamps.replaceChildren(...PLCS.filter(n=>PS[n]).map(n=>{ const p=PS[n], l=p.live(), st=e=>l?P.isT(p.val(e)):null;
+    return h('div',{class:'hmi-lampgrp',title:l?'':'brak danych z '+n},h('b',null,n),
+      lamp('Zasilanie',st('machine.state.emergencyDelayed'),'ok'),
+      lamp('Praca',st('machine.state.active'),'ok'),
+      lamp('Alarm',st('machine.state.globalAlarm'),'bad'),
+      lamp('Ostrzeżenie',l?activeWarnings().some(a=>plcOf(a.status)===n):null,'warn')); }));
   const n=activeAlarms().length, nw=activeWarnings().length;
   const tb=(id,label,badge,wb)=>h('button',{class:'hmi-tab'+(tab===id?' sel':''),type:'button',onclick:()=>{ tab=id; render(); }},label,badge?h('b',null,String(badge)):'',wb?h('b',{class:'warn',title:'Aktywne ostrzeżenia'},String(wb)):'');
   $tabs.replaceChildren(tb('main','Praca'),tb('alarms','Alarmy',n,nw),tb('settings','Ustawienia'));
-  if((D.interval||[]).some(i=>i.cmd)) $tabs.prepend(h('label',{class:'hmi-rdy',title:'fun.xml INTERVAL: '+(D.interval||[]).filter(i=>i.cmd).map(i=>i.cmd.map(w=>w.join(' := ')).join(', ')).join('; ')+' co 2 s'},
+  if((D.interval||[]).some(i=>i.cmd)) $tabs.prepend(h('label',{class:'hmi-rdy',title:'fun.xml INTERVAL: '+(D.interval||[]).filter(i=>i.cmd).map(i=>cmdText(i.cmd)).join('; ')+' co 2 s'},
     h('input',{type:'checkbox',checked:hmiReady?'':null,onchange:e=>{ hmiReady=e.target.checked; localStorage.setItem(RDY_KEY,hmiReady?'1':'0'); }}),'HMI ready'));
   $lang.textContent=lang==='pl'?'PL':'EN';
 }
@@ -98,33 +115,45 @@ function mechCard(it){
     kids.push(h('div',{class:'hmi-st'+(v===true?' on':'')},v==null?(avail(st)?'—':''):clean(v?it.OnStatus:it.OffStatus)));
   }
   const btns=[];
-  if(it.OnButtonVisu==='True'&&it.OnButton) btns.push(h('button',{class:'hmi-btn on',type:'button',disabled:!it.set,title:(it.set||[]).map(w=>w.join(' := ')).join(', ')||why(st),
+  if(it.Type==='MECH.INIT'){   // on the UniTouch the tile itself starts the initialization
+    btns.push(h('button',{class:'hmi-btn on',type:'button',disabled:!it.set,title:cmdText(it.set)||why(st),
+      onclick:()=>send(it.set,'',it.Confirm==='True'?plcOf(st)+': '+(it.ConfirmText||T(it)+'?'):null)},'Start '+plcOf(st)),
+      h('button',{class:'hmi-btn off',type:'button',disabled:!it.clear,title:cmdText(it.clear),onclick:()=>send(it.clear)},'Stop'));
+  }
+  if(it.OnButtonVisu==='True'&&it.OnButton) btns.push(h('button',{class:'hmi-btn on',type:'button',disabled:!it.set,title:cmdText(it.set)||why(st),
     onclick:()=>send(it.set,it.OnButton,it.Confirm==='True'?(it.ConfirmText||T(it)+'?'):null)},clean(it.OnButton)));
-  if(it.OffButtonVisu==='True'&&it.OffButton) btns.push(h('button',{class:'hmi-btn off',type:'button',disabled:!it.clear,title:(it.clear||[]).map(w=>w.join(' := ')).join(', '),
+  if(it.OffButtonVisu==='True'&&it.OffButton) btns.push(h('button',{class:'hmi-btn off',type:'button',disabled:!it.clear,title:cmdText(it.clear),
     onclick:()=>send(it.clear,it.OffButton,null)},clean(it.OffButton)));
   if(btns.length) kids.push(h('div',{class:'hmi-mb'},btns));
-  return h('div',{class:'hmi-mech'+(ok?'':' na'),title:ok?(it.Id+(st&&st.e?' · '+st.e:'')):(it.Id+': '+why(st))},kids);
+  return h('div',{class:'hmi-mech'+(ok?'':' na'),title:ok?(it.Id+(st&&st.e?' · '+plcOf(st)+' · '+st.e:'')):(it.Id+': '+why(st))},kids);
 }
 
 function renderMain(){
   const cols=parseInt(D.grid.Columns||'4',10)||4;
-  $screen.replaceChildren(h('div',{class:'hmi-grid',style:'grid-template-columns:repeat('+cols+',minmax(0,1fr))'},D.main.map(mechCard)));
+  // mech.xml holds two pages: the second one (Filler 2) starts where the first tile repeats
+  const seen=new Set(), k=D.main.findIndex(i=>{ const r=seen.has(i.Id); seen.add(i.Id); return r; });
+  const pages=k<0?[D.main]:[D.main.slice(0,k),D.main.slice(k)];
+  $screen.replaceChildren(...pages.map((p,i)=>h('section',{class:'hmi-page'},pages.length>1?h('div',{class:'hmi-pagehd'},'Filler '+(i+1)):'',
+    h('div',{class:'hmi-grid',style:'grid-template-columns:repeat('+cols+',minmax(0,1fr))'},p.map(mechCard)))));
 }
 
+const clearAll=list=>writeCmds(list.flatMap(a=>a.clear));
 function renderAlarms(){
   const act=activeAlarms(), warn=activeWarnings(), all=D.alarms.find(a=>a.Type==='AUTOCLEAR');
+  const two=act.filter(a=>plcOf(a.status)==='FL2'&&a.clear);
   const row=(a,w)=>h('div',{class:'hmi-al'+(w?' warn':'')},h('span',{class:'hmi-aid'},a.Id),h('span',null,clean(a.Header).replace(a.Id,'').trim()),
-    h('button',{class:'hmi-btn',type:'button',disabled:!a.clear,title:(a.clear||[]).map(w=>w.join(' := ')).join(', '),onclick:()=>send(a.clear)},'Kasuj'));
+    h('button',{class:'hmi-btn',type:'button',disabled:!a.clear,title:cmdText(a.clear),onclick:()=>send(a.clear)},'Kasuj'));
   const rows=act.map(a=>row(a,false)), wrows=warn.map(a=>row(a,true));
   const nW=D.alarms.filter(a=>a.Type==='WARN'&&a.Active!=='false').length;
   $screen.replaceChildren(h('div',{class:'hmi-alhead'},h('span',null,act.length?('Aktywne alarmy: '+act.length):'Brak aktywnych alarmów'),
       all&&all.clearRaw&&all.clearRaw[0]?h('button',{class:'hmi-btn on',type:'button',title:all.clearRaw[0]+' := '+all.clearRaw[1],
-        onclick:()=>P.write({[all.clearRaw[0]]:'16#'+(parseInt(all.clearRaw[1],10)&0xFFFF).toString(16).toUpperCase()})},'Kasuj wszystkie'):''),
+        onclick:()=>P.write({[all.clearRaw[0]]:'16#'+(parseInt(all.clearRaw[1],10)&0xFFFF).toString(16).toUpperCase()})},'Kasuj wszystkie FL1'):'',
+      two.length?h('button',{class:'hmi-btn on',type:'button',title:'ClearReg każdego aktywnego alarmu FL2 (konfiguracja HMI ma wspólne kasowanie tylko dla FL1)',onclick:()=>clearAll(two)},'Kasuj wszystkie FL2'):''),
     h('div',{class:'hmi-allist'},rows),
     nW?h('div',{class:'hmi-alhead warn'},h('span',null,warn.length?('Aktywne ostrzeżenia: '+warn.length):'Brak aktywnych ostrzeżeń'),
       h('small',null,'maszyna pracuje dalej (bez FAULT / globalAlarm)')):'',
     nW?h('div',{class:'hmi-allist'},wrows):'',
-    h('div',{class:'hmi-alnote'},'Alarmy i ostrzeżenia FL1 i zbiornika 1 ('+D.alarms.filter(a=>avail(a.status)).length+' z '+D.alarms.length+'); pozostałe dotyczą FL2, zbiornika 2 i modułu dozowania.'));
+    h('div',{class:'hmi-alnote'},'Alarmy i ostrzeżenia obu fillerów i zbiorników ('+D.alarms.filter(a=>avail(a.status)).length+' z '+D.alarms.length+'); pozostałe dotyczą innych sterowników.'));
 }
 
 function renderFooter(){
@@ -132,7 +161,7 @@ function renderFooter(){
     const v=rv(it.status); const s=v==null?null:(v&0xFF), m=v==null?null:((v>>8)&0xFF);
     const name=s==null?'—':(STATES[s]||('stan '+s));
     const cls=s===6?'go':(s===9||s===8)?'bad':(s===4||s===2)?'idle':'';
-    const lbl={'FILLER.PACKML':'Nalewak FL1','FILLERGL.PACKML':'Globalnie','ROTATOR.PACKML':'Rotator'}[it.Id]||T(it);
+    const lbl={'FILLER.PACKML':'Nalewak FL1','FILLER2.PACKML':'Nalewak FL2','FILLERGL.PACKML':'Globalnie','ROTATOR.PACKML':'Rotator'}[it.Id]||T(it);
     return h('div',{class:'hmi-pk'},h('div',{class:'hmi-pkl'},lbl),
       h('div',{class:'hmi-pks '+cls},name,h('small',null,m==null?'':' · '+(MODES[m]||('tryb '+m)))),
       h('div',{class:'hmi-mb'},
@@ -150,10 +179,10 @@ function renderFooter(){
 const PU=D.popups||[], hiddenPop=new Set();
 let popIdx=0, startList=null, startSeen=false, popMin=sessionStorage.getItem('hmiPopMin')==='1';
 const setPopMin=v=>{ popMin=v; sessionStorage.setItem('hmiPopMin',v?'1':'0'); render(); };
-const popOn=p=>avail(p.status)&&rv(p.status)===p.show;
-const popTitle=p=>clean(p.Header)||p.Id.replace('FUN.WINDOW.','');
+const popOn=p=>avail(p.status)&&liveOf(p.status)&&rv(p.status)===p.show;
+const popTitle=p=>(plcOf(p.status)==='FL1'?'':'FL2 · ')+(clean(p.Header)||p.Id.replace('FUN.WINDOW.',''));
 function renderPopups(){
-  if(!P.live()){ $pop.replaceChildren(); $blocks.replaceChildren(); return; }
+  if(!anyLive()){ $pop.replaceChildren(); $blocks.replaceChildren(); return; }
   // start request from the PLC: acknowledge and remember the unmet start conditions
   if(D.onstart&&avail(D.onstart.window)){
     const w=rv(D.onstart.window)===true;
@@ -163,10 +192,10 @@ function renderPopups(){
   const act=PU.filter(p=>p.Type==='DIRECT'&&popOn(p)&&!hiddenPop.has(p.Id));
   PU.forEach(p=>{ if(hiddenPop.has(p.Id)&&!popOn(p)) hiddenPop.delete(p.Id); });
   const bl=PU.filter(p=>p.Type==='BLOCK'&&popOn(p));
-  $blocks.replaceChildren(...bl.map(p=>h('span',{class:'hmi-block',title:p.Id+' · '+p.status.e},clean(p.Message)||popTitle(p))));
+  $blocks.replaceChildren(...bl.map(p=>h('span',{class:'hmi-block',title:p.Id+' · '+plcOf(p.status)+' · '+p.status.e},(plcOf(p.status)==='FL1'?'':'FL2 · ')+clean(p.Message)||popTitle(p))));
   const boxes=act.map(p=>({p,title:popTitle(p),msg:clean(p.Message),btns:[
       ...['yes','no'].filter(k=>p[k]).map(k=>h('button',{class:'hmi-btn '+(k==='yes'?'on':'off'),type:'button',disabled:!p[k].cmd,
-        title:(p[k].cmd||[]).map(w=>w.join(' := ')).join(', ')||'rejestr innego sterownika',onclick:()=>send(p[k].cmd)},clean(p[k].name)||k)),
+        title:cmdText(p[k].cmd)||'rejestr innego sterownika',onclick:()=>send(p[k].cmd)},clean(p[k].name)||k)),
       ...(p.yes||p.no?[]:[h('button',{class:'hmi-btn',type:'button',title:'Ukryj do zniknięcia warunku',onclick:()=>{ hiddenPop.add(p.Id); render(); }},'Ukryj')])]}));
   if(startList) boxes.unshift({p:null,title:'Start niemożliwy',msg:'',list:startList.map(p=>(clean(p.Header).replace(/^Info\s+F\d+\s*-?\s*/,'')?popTitle(p)+': ':'')+clean(p.Message)),
     btns:[h('button',{class:'hmi-btn',type:'button',onclick:()=>{ startList=null; render(); }},'Zamknij')]});
@@ -189,7 +218,7 @@ function renderPopups(){
 // HMI ready (fun.xml INTERVAL): the panel writes it periodically; the PLC enables RUN with it
 const RDY_KEY='hmiReady';
 let hmiReady=localStorage.getItem(RDY_KEY)!=='0';
-setInterval(()=>{ if(hmiReady&&P.live()&&!card.classList.contains('folded')) (D.interval||[]).forEach(i=>{ if(i.cmd){ const o={}; i.cmd.forEach(([e,v])=>o[e]=v); (P.writeQuiet||P.write)(o); } }); },2000);
+setInterval(()=>{ if(hmiReady&&!card.classList.contains('folded')) (D.interval||[]).forEach(i=>{ if(i.cmd) writeCmds(i.cmd,true); }); },2000);
 
 /* ---------- settings: parameter menu ---------- */
 let path=[D.menu], built=null, rowUpd=[];
@@ -237,7 +266,7 @@ function rawWrites(it,raw){
   return {[r.e]:'16#'+(raw&0xFFFF).toString(16).toUpperCase()};
 }
 function writeParam(it,valStr){
-  try{ P.write(paramWrites(it,valStr)); }catch(msg){ alert(T(it)+': '+msg); }
+  try{ PS[plcOf(it.reg)].write(paramWrites(it,valStr)); }catch(msg){ alert(T(it)+': '+msg); }
 }
 function mechRow(it){
   const m=it.mech, st=m.status, st2=m.status2;
@@ -254,7 +283,7 @@ function mechRow(it){
   const btns=[];
   const hold=m.Type==='MECH.IMMEDIATE';
   const mk=(label,cmds,cls,confirmText)=>{
-    const b=h('button',{class:'hmi-btn '+cls,type:'button',disabled:!cmds,title:(cmds||[]).map(w=>w.join(' := ')).join(', ')},clean(label));
+    const b=h('button',{class:'hmi-btn '+cls,type:'button',disabled:!cmds,title:cmdText(cmds)},clean(label));
     if(hold&&cls==='on'){ b.title+=' (przytrzymaj)';
       b.addEventListener('pointerdown',()=>send(cmds)); ['pointerup','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{ if(b.dataset.down) send(m.clear); delete b.dataset.down; }));
       b.addEventListener('pointerdown',()=>{ b.dataset.down='1'; });
@@ -266,7 +295,7 @@ function mechRow(it){
     if(/^copy$/i.test(m.OffButton)&&!m.clear&&it.reg&&st){   // Copy: actual value (StatusReg) -> parameter (Address)
       const b=h('button',{class:'hmi-btn off',type:'button',disabled:!(avail(it.reg)&&avail(st)),title:'aktualna wartość → nastawa'},clean(m.OffButton));
       b.addEventListener('click',()=>{ const a=rv(st); if(a==null||typeof a==='boolean') return;
-        try{ P.write(rawWrites(it,a)); }catch(msg){ alert(T(it)+': '+msg); } });
+        try{ PS[plcOf(it.reg)].write(rawWrites(it,a)); }catch(msg){ alert(T(it)+': '+msg); } });
       btns.push(b);
     } else btns.push(mk(m.OffButton,m.clear,'off',null));
   }
@@ -295,7 +324,7 @@ function valueCells(it){
   rowUpd.push(()=>{ const s=shown(it); $v.textContent=s==null?(ok?'—':''):s;
     if($in&&$in.tagName==='SELECT'&&document.activeElement!==$in){ const v=rawOf(it); if(v!=null) $in.value=String(typeof v==='boolean'?(v?1:0):v); } });
   return {ok,$val:h('span',{class:'hmi-pvw'},$v,h('small',null,' '+(it.Unit||''))),$in:$in||h('span'),
-    title:it.Id+(r&&r.reg?' · ['+r.node+'] '+r.reg:'')+(r&&r.e?' · '+r.e:(r?' · '+why(r):''))};
+    title:it.Id+(r&&r.reg?' · ['+r.node+'] '+r.reg:'')+(r&&r.e?' · '+plcOf(r)+' · '+r.e:(r?' · '+why(r):''))};
 }
 function paramRow(it){
   if(it.mech) return mechRow(it);
@@ -304,16 +333,17 @@ function paramRow(it){
     h('span',{class:'hmi-lvl'},'L'+(it.Level||'0')),h('span',{class:'hmi-pn'},T(it)),c.$val,c.$in);
 }
 function listSubs(n){
-  const s=new Set(); const add=r=>{ if(avail(r)){ s.add(base(r)); if(r.e2) s.add(r.e2); } };
+  const {s,add}=subSets();
   (n.items||[]).forEach(it=>{ add(it.reg); if(it.mech){ add(it.mech.status); add(it.mech.status2); } });
-  return [...s];
+  return s;
 }
 /* ---------- recipe from a UniTouch database (def.sqlite, read by the relay) ---------- */
 const RECIPE={Id:'RECIPE',Name:'Receptura z pliku SQLite',recipe:true};
 const REC_KEY='hmiRecipe';                       // {path, id, auto}
 const recCfg=()=>{ try{ return JSON.parse(localStorage.getItem(REC_KEY))||{}; }catch(e){ return {}; } };
 const saveRec=o=>localStorage.setItem(REC_KEY,JSON.stringify(Object.assign(recCfg(),o)));
-let recDb=null, recErr='', onlyDiff=true, autoDone=false;
+let recDb=null, recErr='', onlyDiff=true;
+const autoDone=new Set();
 const PARAMS=(()=>{                              // parameter Id -> {it, group} (first occurrence in the menu)
   const m={};
   let i=0;
@@ -350,10 +380,9 @@ async function loadRecipes(path){
   built=null; render();
 }
 function applyRecipe(rows,why){
-  const o={}, bad=[];
-  rows.forEach(x=>{ try{ Object.assign(o,paramWrites(x.it,x.file)); }catch(msg){ bad.push(T(x.it)+': '+msg); } });
-  const n=Object.keys(o).length;
-  if(n) P.write(o);
+  const by={}, bad=[];
+  rows.forEach(x=>{ const n=plcOf(x.it.reg); try{ by[n]=Object.assign(by[n]||{},paramWrites(x.it,x.file)); }catch(msg){ bad.push(T(x.it)+': '+msg); } });
+  let n=0; for(const k in by){ n+=Object.keys(by[k]).length; PS[k].write(by[k]); }
   const rec=recDb.recipes.find(r=>String(r.id)===String(recCfg().id));
   if(P.log) P.log('Receptura „'+(rec?rec.name:'?')+'”'+(why?' ('+why+')':'')+': zapis '+n+' zmiennych'+(bad.length?', pominięte '+bad.length:''),bad.length>0);
   if(bad.length) console.warn('Receptura - pominięte:',bad);
@@ -381,7 +410,7 @@ function buildRecipe(){
   rows.forEach(x=>{
     const $chk=h('input',{type:'checkbox'}); $chk.checked=true; checks.set(x,$chk);
     const $plc=h('span',{class:'hmi-pv'},'—');
-    const row=h('div',{class:'hmi-prow rec',title:x.id+' · '+x.it.reg.e},$chk,h('span',{class:'hmi-pn'},T(x.it),h('small',null,x.group)),
+    const row=h('div',{class:'hmi-prow rec',title:x.id+' · '+plcOf(x.it.reg)+' · '+x.it.reg.e},$chk,h('span',{class:'hmi-pn'},T(x.it),h('small',null,x.group)),
       h('span',{class:'hmi-pvw'},$plc),h('span',{class:'hmi-pvw file'},recFileText(x.it,x.file)));
     $list.append(row);
     rowUpd.push(()=>{
@@ -394,12 +423,14 @@ function buildRecipe(){
   });
   rowUpd.push(()=>{ const vis=rows.filter(x=>!$list.children[rows.indexOf(x)].hidden);
     const d=rows.filter(x=>same(x.it,x.file)===false).length, u=rows.filter(x=>same(x.it,x.file)==null).length;
-    $cnt.textContent=rows.length+' parametrów FL1 w recepturze · różnice: '+d+(u?' · bez odczytu: '+u:'')+' · pokazane: '+vis.length; });
+    $cnt.textContent=rows.length+' parametrów FL1 i FL2 w recepturze · różnice: '+d+(u?' · bez odczytu: '+u:'')+' · pokazane: '+vis.length; });
   const go=()=>{
     const sel=rows.filter(x=>checks.get(x).checked);
     if(!sel.length) return alert('Nic nie zaznaczono');
-    if(!P.live()&&!confirm('Brak połączenia z PLC - wysłać mimo to?')) return;
-    const bad=applyRecipe(sel,'');
+    const ok=sel.filter(x=>liveOf(x.it.reg)), off=PLCS.filter(n=>sel.some(x=>plcOf(x.it.reg)===n&&!liveOf(x.it.reg)));
+    if(!ok.length) return alert('Brak danych z PLC '+off.join(' i '));
+    if(off.length&&!confirm('Brak danych z PLC '+off.join(' i ')+'. Zapisać tylko parametry drugiego sterownika?')) return;
+    const bad=applyRecipe(ok,'');
     if(bad.length) alert('Pominięte ('+bad.length+'):\n'+bad.slice(0,15).join('\n'));
   };
   kids.push(h('div',{class:'hmi-rtop'},h('span',null,'Receptura'),$sel,h('button',{class:'hmi-btn on',type:'button',onclick:go},'Zapisz zaznaczone do PLC')),
@@ -408,20 +439,21 @@ function buildRecipe(){
   return kids;
 }
 function recipeSubs(){
-  const s=new Set(); recRows().forEach(x=>{ s.add(base(x.it.reg)); if(x.it.reg.e2) s.add(x.it.reg.e2); }); return [...s];
+  const {s,add}=subSets(); recRows().forEach(x=>add(x.it.reg)); return s;
 }
-// automatic load at start: once per page load, when the bridge is live
+// automatic load at start: once per page load and controller, when its bridge is live
 (function autoRecipe(){
   const c=recCfg(); if(!c.auto) return;
   let loading=false;
-  P.onUpdate(()=>{
-    if(autoDone||loading||!P.live()) return;
+  PLCS.filter(n=>PS[n]).forEach(n=>PS[n].onUpdate(()=>{
+    if(autoDone.has(n)||loading||!PS[n].live()) return;
     loading=true;
     (recDb?Promise.resolve():loadRecipes(c.path||'')).then(()=>{
-      loading=false; if(autoDone||!recDb) return;
-      autoDone=true; applyRecipe(recRows(),'automatycznie po połączeniu');
+      loading=false; if(autoDone.has(n)||!recDb) return;
+      autoDone.add(n); const rows=recRows().filter(x=>plcOf(x.it.reg)===n);
+      if(rows.length) applyRecipe(rows,n+', automatycznie po połączeniu');
     });
-  });
+  }));
 })();
 
 function buildSettings(){
@@ -429,7 +461,7 @@ function buildSettings(){
   if(n.recipe){
     const crumbs=[h('button',{class:'hmi-crumb',type:'button',onclick:()=>{ path=[D.menu]; built=null; render(); }},'Menu'),h('button',{class:'hmi-crumb',type:'button'},RECIPE.Name)];
     $screen.replaceChildren(h('div',{class:'hmi-crumbs'},crumbs),...buildRecipe());
-    built=n; P.setSubs('hmi',baseSubs.concat(recipeSubs()));
+    built=n; setSubs(recipeSubs());
     return;
   }
   const crumbs=path.map((p,i)=>h('button',{class:'hmi-crumb',type:'button',onclick:()=>{ path=path.slice(0,i+1); built=null; render(); }},i?T(p):'Menu'));
@@ -441,7 +473,7 @@ function buildSettings(){
       h('b',null,T(k)),h('small',null,isList(k)?((k.items||[]).length+' pozycji'):((k.kids||[]).length+' grup'))))));
   $screen.replaceChildren(h('div',{class:'hmi-crumbs'},crumbs),body);
   built=n;
-  P.setSubs('hmi',baseSubs.concat(isList(n)?listSubs(n):[]));
+  setSubs(isList(n)?listSubs(n):null);
 }
 function renderSettings(){ if(built!==node()||!$screen.querySelector('.hmi-crumbs')) buildSettings(); rowUpd.forEach(f=>f()); }
 
@@ -449,14 +481,14 @@ function render(){
   if(card.classList.contains('folded')) return;
   renderHeader();
   if(tab==='settings') renderSettings();
-  else { if(built){ built=null; P.setSubs('hmi',baseSubs); } if(tab==='alarms') renderAlarms(); else renderMain(); }
+  else { if(built){ built=null; setSubs(null); } if(tab==='alarms') renderAlarms(); else renderMain(); }
   renderFooter();
   renderPopups();
 }
 
-const baseSubs=subs().concat(['machine.state.emergencyDelayed','machine.state.active','machine.state.globalAlarm']);
-P.setSubs('hmi',baseSubs);
-P.onUpdate(render);
+const baseSubs=subs();
+setSubs(null);
+PLCS.forEach(n=>{ if(PS[n]) PS[n].onUpdate(render); });
 card.querySelector('.hmi-fold').addEventListener('click',render);
 render();
 })();

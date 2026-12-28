@@ -103,7 +103,8 @@ async function post(path,body){
 }
 const writeTo=(plc,obj)=>post('/write?plc='+plc,obj).then(ok=>{ if(ok) log('Zapis '+plc+': '+Object.entries(obj).map(([k,v])=>k+' = '+v).join(', ')); });
 const write=obj=>writeTo(sel,obj);
-const allSubs=c=>[...new Set(subsOf(c.plc).concat(...Object.values(c.extra)))];
+// FL1: the list of this panel is always read; FL2: only while the panel shows FL2 (the HMI replica adds its own)
+const allSubs=c=>[...new Set((c.plc==='FL1'||c.plc===sel?subsOf(c.plc):[]).concat(...Object.values(c.extra)))];
 const subscribe=c=>post('/subscribe?plc='+c.plc,{vars:allSubs(c).filter(s=>!c.missing.has(s))});
 // shared access for other panels of the simulator (e.g. the HMI replica, hmi_panel.js)
 const api=c=>({
@@ -112,7 +113,7 @@ const api=c=>({
   log:(msg,err)=>log(msg,err),
   missing:e=>c.missing.has(e),
   live:()=>c.lastAt&&(Date.now()-c.lastAt)<3000,
-  setSubs(owner,list){ c.extra[owner]=list.slice(); clearTimeout(c.subTimer); c.subTimer=setTimeout(()=>subscribe(c),150); },
+  setSubs(owner,list){ c.extra[owner]=list.slice(); clearTimeout(c.subTimer); c.subTimer=setTimeout(()=>c.es?subscribe(c):connect(c),150); },
   onUpdate(cb){ c.listeners.push(cb); },
 });
 window.twinPLCs={}; PLCS.forEach(n=>{ window.twinPLCs[n]=api(conns[n]); });
@@ -141,7 +142,8 @@ function choose(n){
   if(n===sel) return;
   const old=cur(); sel=n; try{ localStorage.setItem(PLC_KEY,n); }catch(e){}
   if(old.plc!=='FL1'&&!old.listeners.length){ old.es&&old.es.close(); old.es=null; old.last=null; old.lastAt=0; post('/subscribe?plc='+old.plc,{vars:[]}); }
-  safLabels(); renderSel(); cleared=false; if(!cur().es) connect(cur()); render();
+  else if(old.plc!=='FL1') subscribe(old);
+  safLabels(); renderSel(); cleared=false; if(!cur().es) connect(cur()); else subscribe(cur()); render();
 }
 let cleared=true;
 const $log=h('pre',{class:'plc-log'},'');

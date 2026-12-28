@@ -1,15 +1,15 @@
 """Build hmi_data.js for the UniTouch HMI replica in the production simulator (digital twin).
 
 Reads the UniTouch configuration (mech.xml, mechsettings.xml, alarms.xml, translations.xml, comm.xml)
-and the FL1 PLC project (AT %MW declarations), and writes tools/twin_test/hmi_data.js:
+and the FL1 and FL2 PLC projects (AT %MW declarations), and writes tools/twin_test/hmi_data.js:
     window.HMI_DATA = {main, packml, alarms, tr, info}
 Every register reference is resolved to a PLC expression (variable or variable.bit) where the register
-belongs to the simulated FL1 controller (socket of node FL1) and an AT %MW variable exists.
+belongs to one of the simulated controllers (socket of node FL1 or FL2) and an AT %MW variable exists there.
+FL2 registers carry "plc": "FL2", FL2 commands a third element: [expression, value, "FL2"]; without it: FL1.
 
 Usage:  python build_hmi_data.py [UniTouch config dir]
         default: <repo>/HMI config (current HMI configuration), else <repo>/UniTouchV12.8.2_dev_and_config_pdp_3792/config
 """
-import glob
 import io
 import json
 import os
@@ -17,8 +17,7 @@ import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-APP = os.path.join(ROOT, "fl1_unilever_CL200", "fl1_unilever_CL200.fbsproj", "MyController.device.xml.v3^",
-                   "Plc Logic.plclogic.xml.v3^", "Application.application.xml.v3^")
+PLCS = ("FL1", "FL2")
 OUT = os.path.join(os.path.dirname(__file__), "hmi_data.js")
 
 
@@ -40,11 +39,15 @@ def nodes(text, tag="node"):
     return out
 
 
-def plc_mw_map():
-    """%MW index -> (variable, type) from the AT declarations of the FL1 project."""
+def plc_mw_map(plc):
+    """%MW index -> (variable, type) from the AT declarations of the project of one filler."""
     mw = {}
-    files = glob.glob(os.path.join(APP, "**", "*.gvl"), recursive=True) + \
-        glob.glob(os.path.join(APP, "**", "*.st"), recursive=True)
+    name = plc.lower() + "_unilever_CL200"
+    app = os.path.join(ROOT, name, name + ".fbsproj", "MyController.device.xml.v3^",
+                       "Plc Logic.plclogic.xml.v3^", "Application.application.xml.v3^")
+    if os.name == "nt":
+        app = "\\\\?\\" + app         # paths longer than 260 characters
+    files = [os.path.join(d, f) for d, _, fs in os.walk(app) for f in fs if f.endswith((".gvl", ".st"))]
     for f in files:
         text = re.sub(r"\(\*.*?\*\)", "", read(f), flags=re.S)
         for m in re.finditer(r"^[ \t]*([A-Za-z_]\w*)\s+AT\s+%MW(\d+)\s*:\s*(\w+)", text, re.M):
@@ -58,8 +61,8 @@ def plc_mw_map():
     return mw
 
 
-def sim_offsets(comm_text):
-    """GlobalOffset of the nodes on the socket of node FL1 (the controller the ME simulator runs)."""
+def sim_nodes(comm_text):
+    """Node -> (plc, GlobalOffset) for the nodes on the sockets of FL1 and FL2 (the simulated controllers)."""
     socket = None
     offs = {}
     for m in re.finditer(r'<node\s+([^>]*)>', strip_comments(comm_text)):
@@ -68,10 +71,12 @@ def sim_offsets(comm_text):
             socket = a["Socket"]
         elif "Node" in a:
             offs.setdefault(socket, {})[a["Node"]] = int(a.get("GlobalOffset", "0") or 0)
-    for sock, nd in offs.items():
-        if "FL1" in nd:
-            return nd
-    return {"FL1": 0}
+    out = {p: (p, 0) for p in PLCS}
+    for nd in offs.values():
+        for p in PLCS:
+            if p in nd:
+                out.update((n, (p, o)) for n, o in nd.items())
+    return out
 
 
 REG = re.compile(r"\[(\w+):\[(\w+)\](\d{6})(?:\.(\d+))?\]?")
@@ -90,7 +95,11 @@ def resolve(ref, offs, mw):
         r["e"] = None
         r["why"] = "inny sterownik"
         return r
-    idx = reg - 400001 + offs[node]
+    plc, offset = offs[node]
+    if plc != "FL1":
+        r["plc"] = plc
+    mw = mw[plc]
+    idx = reg - 400001 + offset
     r["mw"] = idx
     var = mw.get(idx)
     if var:
@@ -121,19 +130,20 @@ def write_cmd(reg, val):
         v = int(val)
     except ValueError:
         return None
+    plc = [reg["plc"]] if "plc" in reg else []
     if "bit" in reg:
-        return [[reg["e"], "TRUE" if v else "FALSE"]]
+        return [[reg["e"], "TRUE" if v else "FALSE"] + plc]
     if v > 0 and v & (v - 1) == 0:          # one bit: set only that bit, like a pulse command
-        return [["%s.%d" % (reg["e"], v.bit_length() - 1), "TRUE"]]
-    return [[reg["e"], "16#%X" % (v & 0xFFFF)]]
+        return [["%s.%d" % (reg["e"], v.bit_length() - 1), "TRUE"] + plc]
+    return [[reg["e"], "16#%X" % (v & 0xFFFF)] + plc]
 
 
 def main():
     cfg = sys.argv[1] if len(sys.argv) > 1 else next(
         d for d in (os.path.join(ROOT, "HMI config"), os.path.join(ROOT, "UniTouchV12.8.2_dev_and_config_pdp_3792", "config"))
         if os.path.isfile(os.path.join(d, "menu.xml")))
-    mw = plc_mw_map()
-    offs = sim_offsets(read(os.path.join(cfg, "comm.xml")))
+    mw = {p: plc_mw_map(p) for p in PLCS}
+    offs = sim_nodes(read(os.path.join(cfg, "comm.xml")))
     R = lambda ref: resolve(ref, offs, mw)
 
     mech_text = read(os.path.join(cfg, "mech.xml"))
@@ -309,7 +319,7 @@ def main():
     data = {"main": main_items, "grid": grid, "packml": packml, "alarms": alarms, "tr": tr, "menu": root, "hidden": hidden,
             "popups": popups, "onstart": onstart, "interval": interval,
             "info": {"source": os.path.basename(os.path.dirname(os.path.abspath(cfg))), "offsets": offs,
-                     "mwVars": len(mw), "writeVars": sorted(writes)}}
+                     "mwVars": {p: len(m) for p, m in mw.items()}, "writeVars": sorted(writes)}}
     data = prune(data)
     js = "/* generated by tools/twin_test/build_hmi_data.py - do not edit */\nwindow.HMI_DATA=" + \
         json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n"   # safe inside <script>
@@ -334,8 +344,8 @@ def main():
             count(k)
     count(root)
     print("menu: %(items)d items, %(resolved)d registers resolved, %(mech)d mechanical buttons" % cnt)
-    print("hidden parameters with an FL1 register (recipes only): %d" % len(hidden))
-    print("popups (fun.xml): %d, FL1 %d; on-start window %s; interval %d"
+    print("hidden parameters with a register (recipes only): %d" % len(hidden))
+    print("popups (fun.xml): %d, resolved %d; on-start window %s; interval %d"
           % (len(popups), sum(1 for p in popups if (p["status"] or {}).get("e")),
              (onstart or {}).get("window", {}).get("e") if onstart else None, len(interval)))
     print("write variables: %d (hmi_write_vars.txt)" % len(writes))

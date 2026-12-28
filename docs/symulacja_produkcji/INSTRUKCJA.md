@@ -79,7 +79,8 @@ ME z FL2 ⇄ me_bridge_bg.py ⇄ UDP 5040/5041 ⇄┘
 - Sterownik wybierasz przyciskami **FL1 / FL2** w nagłówku panelu **PLC na żywo**. Modele, Safety i maskę alarmów włącz osobno dla każdego filleru.
 - Przycisk **Wymiana FL1–FL2** obok pokazuje stan wymiany i ją wyłącza albo włącza.
 - Centrownik, rynienka i zawory powietrza są podłączone do FL1. FL2 dostaje ich czujniki przez wymianę, więc dla FL2 musi działać też symulacja FL1 z włączonymi modelami.
-- Replika HMI i widok 3D „Na żywo z PLC” pokazują na razie tylko FL1. Każdy filler ma też własny model Multicarriera.
+- Replika HMI obsługuje oba fillery, jak prawdziwy UniTouch: każda pozycja czyta i zapisuje swój sterownik. Inicjalizacja jest na ekranie **Praca**: kafelek **Initialization**, przycisk **Start FL1** w części Filler 1 i **Start FL2** w części Filler 2.
+- Widok 3D „Na żywo z PLC” pokazuje na razie tylko FL1. Każdy filler ma też własny model Multicarriera.
 - Test pośrednika bez ME: `python tools\twin_test\test_twin_relay.py`.
 
 ## Test wykrywania wycieków (FIL-68)
