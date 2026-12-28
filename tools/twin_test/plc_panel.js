@@ -81,7 +81,7 @@ const subsOf=plc=>[].concat(
   TWIN_SUBS,plc==='FL1'?AXV_ROT:[],['xMBErr_FAULT','xTank_MBErr_FAULT'],
   FLAGS.map(f=>'machine.state.'+f),
   PACK.map(p=>'machine.packML_u2.state.workState.'+p),
-  ['machine.packML_u2.state.workMode.auto','machine.packML_u2.state.workMode.cleaning'],
+  ['machine.packML_u2.state.workMode.auto','machine.packML_u2.state.workMode.cleaning','machine.packML_u2.state.workMode.venting','machine.packML_u2.state.workMode.emptying'],
   WORDS, VALUES.map(v=>v[0]),
   SAF_BOOL.map(b=>safOf(plc)+b), SAF_WORD.map(w=>safOf(plc)+w));
 // one connection per controller
@@ -281,7 +281,8 @@ function render(){
   $info.textContent=last?`cykl #${last.seq} · ${Math.round(last.dt_ms)} ms`+(age!=null?` · ${age.toFixed(1)} s temu`:''):'';
   if(!last){ if(!cleared){ cleared=true; [$pack,$flags,$vals,$words,$sim,$ax,$alm,$simHead,$axHead,$mcHead,$almHead].forEach(e=>e.replaceChildren()); card.querySelectorAll('.plc-rb').forEach(s=>{ s.textContent=''; }); } return; }
   $pack.replaceChildren(...PACK.map(p=>chip(p,isT(val('machine.packML_u2.state.workState.'+p)),p==='execute'?'go':(p==='aborted'||p==='stopped')?'bad':'')),
-    chip('AUTO',isT(val('machine.packML_u2.state.workMode.auto')),'mode'),chip('CLEANING',isT(val('machine.packML_u2.state.workMode.cleaning')),'mode'));
+    chip('AUTO',isT(val('machine.packML_u2.state.workMode.auto')),'mode'),chip('CLEANING',isT(val('machine.packML_u2.state.workMode.cleaning')),'mode'),
+    chip('VENTING',isT(val('machine.packML_u2.state.workMode.venting')),'mode'),chip('EMPTYING',isT(val('machine.packML_u2.state.workMode.emptying')),'mode'));
   $flags.replaceChildren(...FLAGS.map(f=>chip(f,isT(val('machine.state.'+f)),f==='globalAlarm'?'bad':'')));
   $vals.replaceChildren(...VALUES.map(([e,l])=>[h('span',{title:e},l),h('span',{class:'mono'},missing.has(e)?'niedostępne':(val(e)??'—'))]).flat());
   $words.replaceChildren(...WORDS.map(w=>{ const n=num(val(w)); const bits=isNaN(n)?[]:Array.from({length:16},(_,i)=>(n>>i)&1);

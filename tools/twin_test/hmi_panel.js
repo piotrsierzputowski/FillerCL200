@@ -12,7 +12,7 @@ if(!card||!D||!P) return;
 
 const STATES=['Undefined','Clearing','Stopped','Starting','Idle','Suspended','Execute','Stopping','Aborting','Aborted',
   'Holding','Held','Unholding','Suspending','Unsuspending','Resetting','Completing','Complete'];
-const MODES={1:'Production',2:'Maintenance',3:'Manual'};
+const MODES={1:'Production',2:'Maintenance',3:'Manual',4:'Changeover',5:'Cleaning',6:'Venting',7:'Emptying'};
 const FOOTER=['FILLER.PACKML','FILLER2.PACKML','FILLERGL.PACKML','ROTATOR.PACKML'];   // the ones FL1 and FL2 serve
 const PLCS=['FL1','FL2'], PS=window.twinPLCs||{FL1:P};
 const plcOf=r=>(r&&r.plc)||'FL1';
