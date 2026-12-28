@@ -2,7 +2,7 @@
 
 Lista testów FL1 i FL2 po zmianach od 14.12.2026. Kod się kompiluje, ale **żadnej z tych zmian nie sprawdzono jeszcze na maszynie**.
 
-Stan listy: 23.12.2026, `main` `d2508c5`. Każda kolejna zmiana w PLC, która wymaga testu, trafia tutaj.
+Stan listy: 28.12.2026, `main` `aaba1b0`. Każda kolejna zmiana w PLC, która wymaga testu, trafia tutaj.
 
 **Jak używać**
 - Rób testy w kolejności rozdziałów: najpierw bezpieczeństwo i wejścia, potem ruch bez produktu, woda i na końcu produkcja.
@@ -43,6 +43,9 @@ Stan listy: 23.12.2026, `main` `d2508c5`. Każda kolejna zmiana w PLC, która wy
 | 1.10 | FL1+FL2 | Zdjąć powietrze i safety przy otwartych zaworach zbiornika, potem przywrócić | Brak alarmów pozycji zaworów | FIL-62 | |
 | 1.11 | FL1+FL2 | Zablokować mechanicznie jeden zawór zbiornika i wydać polecenie ruchu | Alarm po czasie, przy właściwym zaworze | FIL-58, FIL-62 | |
 | 1.12 | FL1+FL2 | Wysterować ręcznie z HMI wszystkie zawory zbiornika | Rusza właściwy zawór, wskazanie zgodne. K w FL1 działa z nowego wyjścia, J z przycisku dawnego J1 | FIL-58, 59, 63 | |
+| 1.13 | FL1 | Sygnalizator przy produkcji FL1, potem tylko FL2 | Pokazuje stan fillera, który produkuje. Kod przeniesiono do `worker_station` | FIL-30b | |
+| 1.14 | FL1+FL2 | Zamknąć główny zawór powietrza przy gotowym safety, potem otworzyć i odciąć ciśnienie w trakcie pracy | Zawór zamknięty: brak alarmu ciśnienia w obu fillerach. Zawór otwarty bez ciśnienia: alarm w obu | FIL-30b | |
+| 1.15 | FL1 | Alarmy zaworów i ciśnień powietrza zbiorników FL1 i FL2: odłączać czujniki po kolei | Alarm właściwego zaworu lub ciśnienia | FIL-30b | |
 
 ## 2. Inicjalizacja, reset i napędy
 
@@ -69,6 +72,11 @@ Stan listy: 23.12.2026, `main` `d2508c5`. Każda kolejna zmiana w PLC, która wy
 | 2.19 | FL2 | Załączenie osi N1 i P1 po starcie PLC | Inicjalizacja napędów kończy się bez czekania na osie rotatora | FIL-30b | |
 | 2.20 | FL1+FL2 | Odjazd dysz na zewnątrz z HMI. W FL1 także z alarmem w trakcie | FL1: po odjeździe dysz centrownik PSE wraca do pozycji domowej, alarm zatrzymuje ruch. FL2: sekwencja kończy się po odjeździe dysz | FIL-30b | |
 | 2.21 | FL1+FL2 | Rynienka i centrownik: produkuje FL1, potem FL2 | Wyjściami steruje filler, który produkuje, i on zgłasza alarmy czujników centrownika | FIL-30b | |
+| 2.22 | FL1+FL2 | Pełna inicjalizacja po starcie PLC (z bazowaniem N1 i P1) w każdym trybie: produkcja, mycie, odpowietrzanie, wyłączony | Kończy się bez błędu. Oś P jedzie na pozycję dozowania tylko w produkcji, w innych trybach na pozycję oczekiwania | FIL-30b | |
+| 2.23 | FL1 | Inicjalizacja w produkcji z centrownikiem PSE poza wysokością pracy. Powtórzyć ze Stopem inicjalizacji i z alarmem w czasie jazdy | Centrownik dojeżdża na wysokość pracy. Stop i alarm zatrzymują napędy i przerywają inicjalizację | FIL-30b | |
+| 2.24 | FL2 | Jak 2.23, polecenie idzie do FL1. Dodatkowo odłączyć w FL1 zasilanie jednego PSE, przywrócić, skasować alarm i powtórzyć inicjalizację | Jak 2.23. Bez zasilania: alarm pozycji centrownika. Po przywróceniu inicjalizacja przechodzi za pierwszym razem | FIL-30b | |
+| 2.25 | FL1+FL2 | Inicjalizacja, gdy drugi filler stoi w pozycji dozowania | Alarm „drugi filler w złej pozycji”, oś P nie rusza | FIL-30b | |
+| 2.26 | FL2 | Otworzyć ręcznie dyszę w trakcie inicjalizacji | Na końcu inicjalizacji dysza jest zamknięta | FIL-30b | |
 
 ## 3. Cykl bez produktu
 
@@ -184,3 +192,4 @@ Warunek: wyjaśniony punkt 0.2.
 | 23.12.2026 | FIL-30b, partia 4 grupy C: nowe testy 3.18–3.21 |
 | 23.12.2026 | FIL-30b, partia 5 grupy C: nowe testy 3.22, 3.23, 4.10 i 4.11 |
 | 23.12.2026 | FIL-30b, partia 6 grupy C i pozycja kamery rotatora: nowe testy 2.20, 2.21, 3.24 i 4.12 |
+| 28.12.2026 | FIL-30b, etap 4 (`worker_machine`, `MAN_INIT`): nowe testy 1.13–1.15 i 2.22–2.26 |
