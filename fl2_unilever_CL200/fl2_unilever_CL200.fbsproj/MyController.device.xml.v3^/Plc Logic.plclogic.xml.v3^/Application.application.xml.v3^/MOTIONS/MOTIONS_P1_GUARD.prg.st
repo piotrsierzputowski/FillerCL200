@@ -43,10 +43,11 @@ END_VAR
 __IMPLEMENTATION__
 (* ############################################################################################################################### *)
 // Own position
-rPos:= LREAL_TO_REAL (P1_Axis.Axis.lrPosition);
-xPosValid:= xPushAxisHomed AND (P1_Axis.Axis.etAxisState <> DAL.MOIN.ET_AxisState.ErrorStop) AND
-	(P1_Axis.SercosDiagnostics.ConnectionState <> S3M.ET_SlaveCommunicationState.NoCommunication) AND
-	(P1_Axis.SercosDiagnostics.ConnectionState <> S3M.ET_SlaveCommunicationState.NoData);
+rPos:= LREAL_TO_REAL (TW_AxPos(P1_Axis.Axis));
+xPosValid:= xPushAxisHomed AND (TW_AxState(P1_Axis.Axis) <> DAL.MOIN.ET_AxisState.ErrorStop) AND
+	(twin_xSimInputs OR		// digital twin: no Sercos in the simulator
+	((P1_Axis.SercosDiagnostics.ConnectionState <> S3M.ET_SlaveCommunicationState.NoCommunication) AND
+	(P1_Axis.SercosDiagnostics.ConnectionState <> S3M.ET_SlaveCommunicationState.NoData)));
 
 // step of the block: state.runing is cleared by every call of startMove
 xMoveActive:= (machine.MovePos_P1.state.distep <> 0);
@@ -58,7 +59,7 @@ END_IF
 (* ############################################################################################################################### *)
 // Position of the other filler
 worker_station.stPushIn ();
-TON_OtherData(IN:= (worker_station.iOtherCnt = iOtherCntOld), PT:= TIM_OTHER_DATA, Q=> , ET=> );
+TON_OtherData(IN:= (worker_station.iOtherCnt = iOtherCntOld), PT:= SEL(twin_xSimInputs, TIM_OTHER_DATA, T#3S), Q=> , ET=> );	// digital twin: 3 s, slower relay
 iOtherCntOld:= worker_station.iOtherCnt;
 xOtherKnown:= worker_station.xOtherPushValid AND (NOT TON_OtherData.Q);
 
