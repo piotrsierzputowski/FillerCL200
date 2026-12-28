@@ -32,7 +32,14 @@ W ME wybierz **Tools → Scripting → Execute Script File…** i wskaż `tools\
 - Pierwsze uruchomienie startuje most. W oknie komunikatów pojawi się „Bridge started”.
 - Drugie uruchomienie tego samego skryptu zatrzymuje most.
 - ME działa normalnie, bo most nie blokuje IDE.
-- Log mostu: `%TEMP%\me_bridge_bg.log`.
+- Log mostu: `%TEMP%\me_bridge_bg.log` (FL1), `%TEMP%\me_bridge_bg_FL2.log` (FL2).
+- Most zapisuje zmienne tylko wtedy, gdy sterownik jest w trybie symulacji. Przy prawdziwym sterowniku działa sam odczyt.
+
+Jeśli uruchamiasz most przyciskiem **ME Bridge - Start/Stop**, po każdej zmianie skryptu skopiuj go do folderu przycisków ME:
+
+```powershell
+Copy-Item tools\twin_test\me_bridge_bg.py "C:\Program Files\Schneider Electric\EcoStruxure Machine Expert\V2.6\LogicBuilder\Script Commands\"
+```
 
 ## 4. Symulator w przeglądarce
 
@@ -52,6 +59,25 @@ Otwórz `docs\symulacja_produkcji\symulacja_produkcji.html`, np. dwuklikiem. Pli
 4. Wykonaj inicjalizację, a potem start produkcji, z panelu HMI albo przyciskami w panelu PLC.
 5. Przycisk **Na żywo z PLC** pod widokiem 3D przełącza animację na stan z PLC: belka N1/P1, centrownik (wysokość i listwy), rynienki, zawory dysz i nośniki MC. Dysza pracującej belki jest zielona, gdy jej zawór jest otwarty (w symulacji i na żywo). W modelu CL200 na zielono świecą też otwarte zawory A, T, D, F (przy zbiorniku), N (zasilanie kolektora przepływomierzy, tylko FL1 – w modelu FL2 go nie ma), O, P, R, S (spusty sekcji kolektora), J (oba zawory spustu kolektora myjącego do drenu) oraz Y, Z (płukanie, drugi koniec kolektora myjącego; Y przyjęty na rurze bliżej zbiornika): na żywo dla FL1 (polecenia z `twin_dwCmd`, F z wyjścia `F_TankDrainValve`), w zakładkach Odpowietrzanie i Mycie CIP według kroku sekwencji dla linii myjącej belki. Warstwy „Zbiorniki i rurociągi” oraz „Centrownik i kolektor myjący” muszą być włączone.
    Strumień z dyszy pokazuje charakter przepływu według liczby Reynoldsa w rurce wylewki (Re = 4·ṁ/(π·d·μ)). Poniżej 2300 strumień jest laminarny: gładki, turkusowy. Od 2300 do 4000 jest przejściowy: lekko rozszerzony. Powyżej 4000 jest turbulentny: jasny, rozstrzelony stożek. W symulacji liczba Reynoldsa wynika z przepływu dyszy, średnicy wylewki i lepkości z parametrów. Na żywo przyjmowana jest woda i przepływ z modelu twin (`twin_rFlowRate`). Charakter strumienia i Re widać w polu „Pozycja i centrownik”.
+
+## Dwa sterowniki: FL1 i FL2
+
+```
+ME z FL1 ⇄ me_bridge_bg.py ⇄ UDP 5030/5031 ⇄┐
+                                            twin_relay.py ⇄ HTTP 8766 ⇄ przeglądarka
+ME z FL2 ⇄ me_bridge_bg.py ⇄ UDP 5040/5041 ⇄┘
+```
+
+1. Otwórz FL1 i FL2 w dwóch oknach ME. W obu włącz **Online → Simulation**, zaloguj się i uruchom sterownik.
+2. Uruchom jeden `twin_relay.py`.
+3. W obu oknach ME uruchom ten sam skrypt `me_bridge_bg.py`. Filler rozpoznaje po nazwie otwartego projektu.
+4. Gdy oba mosty działają, pośrednik wypisuje `exchange FL1 <-> FL2: running`. Kopiuje wtedy zmienne sieciowe `ETH_FL1ToFL2…` i `ETH_FL2ToFL1…`, bo symulatory ME nie wysyłają UDP. Listę bierze z projektów PLC.
+5. Stan obu mostów: http://127.0.0.1:8766/status. Start bez wymiany: `python tools\twin_test\twin_relay.py --no-exchange`.
+
+- Opóźnienie między fillerami to ok. 0,5–1 s (na maszynie 50 ms). Symulacja nadaje się do sprawdzania logiki, nie do pomiaru wydajności.
+- Impuls Stop centrownika PSE z FL2 trwa 0,5 s i most może go nie zauważyć.
+- Kod twina i panele w przeglądarce są na razie tylko dla FL1. Z FL2 działa sama wymiana zmiennych.
+- Test pośrednika bez ME: `python tools\twin_test\test_twin_relay.py`.
 
 ## Test wykrywania wycieków (FIL-68)
 
