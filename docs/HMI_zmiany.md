@@ -15,6 +15,25 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 - **gotowe** – zacommitowane w `config/`;
 - **czeka** – zależy od decyzji.
 
+## Zbiorcze uzupełnienie plików XML (28.12.2026)
+
+Wszystkie zaległe zmiany z tego rejestru są wpisane do `HMI config/` (niezacommitowane). Ukryte wpisy mają `Active="false"`, więc łatwo je przywrócić.
+
+| Plik | Dodane / zmienione | Ukryte lub usunięte |
+|---|---|---|
+| `menu.xml` | FIL-60: `FLn.MECH.BURKERT.INIT.DOSE`, `MAIN.DOSE`, `POS.DIFF` (Id jak w CL100). FIL-50: `…EMPTYING.SECTION.TIME`, `…DRAIN.AFTER.CIP.TIME`, nowe nazwy czasów opróżniania jedną wylewką, mycia sekcji kolektora i zaworu A. FIL-54: tryb zera i „Set 0” (wszystkie, L, M, R). J1 → J. | Ukryte: zawory H, I, J2, X, parametry odpowietrzania 400482, 400483, 400485, 400488, oil flush, „Air pressure dropping valve opening level”. Usunięte: `FL1.MECH.CENTR.PSE.SAFEPOS`. |
+| `mechsettings.xml` | FIL-54: 5 przycisków ustawiania zera. FIL-30a: konfiguracja i strojenie Bürkertów FL1 na `[FL1]400067`, 16384 i 8192. | Usunięte: przyciski pojemnika, `MAIN.VALVE`, `PTANK.SPRAYBALL.VALVE`, `CENTR.PSE.SAFEPOS`. |
+| `alarms.xml` | Alarmy 44, 45: J1 → J. | Ukryte: `PTANKn.ALARM.20, 21, 52, 53, 56–59`, `FLn.ALARM.150`. |
+| `fun.xml` | – | Usunięte okno „Container empty”. |
+| `translations.xml` | Opisy EN / PL i nazwy PL nowych oraz zmienionych wpisów. | Teksty `CENTR.PSE.SAFEPOS`. |
+
+Sprawdzone skryptem: poprawność XML, tłumaczenia wszystkich nowych Id, każdy przycisk z menu ma wpis w `mechsettings.xml`, adresy FL i PTANK aktywnych wpisów istnieją w PLC. Wyjątki, sprzed naszych zmian: `400047` (bariera centrownika), `400508` (stan centrownika, „Purge ready”, „Purge request”), `400949` (`PARAM.FILLING.PLC`). Pliki nie były jeszcze uruchomione w UniTouch.
+
+Do zrobienia przez użytkownika:
+- commit w repozytorium `HMI config`;
+- kolumny nowych parametrów w bazie receptur, jeśli UniTouch nie doda ich sam;
+- mniejsza wartość „Time of emptying the tank by one nozzle” w recepturach: 30 s × 32 wylewki = 16 min.
+
 ## 1. Parametry (rejestry)
 
 | Zadanie | Zmienna PLC (FL1 = FL2) | %MW | Adres w `menu.xml` (FL1 / FL2) | Status HMI | Opis / propozycja wpisu |
@@ -22,11 +41,11 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 | FIL-05 | `wMB_NozzleSafeDownPos` | %MW115 | `[FL1]400116` / `[FL2]400116` | w config (niezacommitowane) | `*.MECH.NOZZLE.POS.SAFE.BEFORE.CENTRING`, „Filling pipes safe position before centring is closed”, 0 = wył. |
 | FIL-06 | `wMB_NozzleDosingTriggerPos` | %MW128 | `[FL1]400129` / `[FL2]400129` | w config (niezacommitowane) | `*.MECH.NOZZLE.POS.DOSING.START.LOWERING`, „Filling pipes position to start dosing (during lowering)”, 0 = wył. |
 | FIL-08 | `wMB_NozzleReleaseCarrierPos` | %MW130 | `[FL1]400131` / `[FL2]400131` | w config (niezacommitowane) | `*.MECH.NOZZLE.POS.RELEASE.CARRIER`, „Filling pipes position to release the carrier (going up)”, 0 = wył. |
-| FIL-50 | `wMB_AutoClean_DrainTime` | %MW3110 | `[PTANK1]400111` / `[PTANK2]400111` | **do zrobienia** | Czas drenu po `CIP_End` [s], 0 = 30 s (szczegóły pod tabelą). |
-| FIL-60 | `wMB_TotalDosePercentageLowFlow` | %MW422 | `[FL1]400423` / `[FL2]400423` | **do zrobienia** | Początek zakresu „high flow” Bürkerta, 0,1 % dawki (np. 200 = 20 %). Te same adresy co w CL100. |
-| FIL-60 | `wMB_TotalDosePercentageHighFlow` | %MW423 | `[FL1]400424` / `[FL2]400424` | **do zrobienia** | Koniec zakresu „high flow”, 0,1 % dawki (np. 800 = 80 %). Musi być większy od początku. |
-| FIL-60 | `wMB_BurkertHighFlowOffset` | %MW424 | `[FL1]400425` / `[FL2]400425` | **do zrobienia** | O ile Bürkert jest bardziej otwarty w zakresie, 0,1 % skoku (np. 50 = 5 %), 0 = funkcja wyłączona. %MW422 zajmował wcześniej nieużywany `wMB_ServoPush_DelayFwd`. |
-| FIL-50 | `wMB_TankClean_EmptyingSectionTime` | %MW3111 | `[PTANK1]400112` / `[PTANK2]400112` | **do zrobienia** | Opróżnianie: czas jednej sekcji kolektora (N+O, N+P, N+R, N+S) [s], 0 = 5 s. Propozycja: `Id="FL1.MECH.PARAM.AUTO.CLEAN.TANK.EMPTYING.SECTION.TIME"`, „Time of emptying one manifold section”, 0–600 s, ValueDef 5, menu obok „Time of emptying the tank by nozzles”. |
+| FIL-50 | `wMB_AutoClean_DrainTime` | %MW3110 | `[PTANK1]400111` / `[PTANK2]400111` | w config 28.12.2026 (niezacommitowane) | Czas drenu po `CIP_End` [s], 0 = 30 s (szczegóły pod tabelą). |
+| FIL-60 | `wMB_TotalDosePercentageLowFlow` | %MW422 | `[FL1]400423` / `[FL2]400423` | w config 28.12.2026 (niezacommitowane) | Początek zakresu „high flow” Bürkerta, 0,1 % dawki (np. 200 = 20 %). Te same adresy co w CL100. |
+| FIL-60 | `wMB_TotalDosePercentageHighFlow` | %MW423 | `[FL1]400424` / `[FL2]400424` | w config 28.12.2026 (niezacommitowane) | Koniec zakresu „high flow”, 0,1 % dawki (np. 800 = 80 %). Musi być większy od początku. |
+| FIL-60 | `wMB_BurkertHighFlowOffset` | %MW424 | `[FL1]400425` / `[FL2]400425` | w config 28.12.2026 (niezacommitowane) | O ile Bürkert jest bardziej otwarty w zakresie, 0,1 % skoku (np. 50 = 5 %), 0 = funkcja wyłączona. %MW422 zajmował wcześniej nieużywany `wMB_ServoPush_DelayFwd`. |
+| FIL-50 | `wMB_TankClean_EmptyingSectionTime` | %MW3111 | `[PTANK1]400112` / `[PTANK2]400112` | w config 28.12.2026 (niezacommitowane) | Opróżnianie: czas jednej sekcji kolektora (N+O, N+P, N+R, N+S) [s], 0 = 5 s. Propozycja: `Id="FL1.MECH.PARAM.AUTO.CLEAN.TANK.EMPTYING.SECTION.TIME"`, „Time of emptying one manifold section”, 0–600 s, ValueDef 5, menu obok „Time of emptying the tank by nozzles”. |
 | FIL-50 | `rCipSplitBypass`, `rCipSplitTank` (VAR w `worker_autoCleaning`) | – | – | czeka | Podział czasu etapu CIP: przyłącze 30 %, zbiornik 30 %, dysze reszta. Na razie stałe w PLC; do HMI potrzebne dwa nowe rejestry. |
 
 **Propozycja wpisu dla `wMB_AutoClean_DrainTime`** (menu „Automatic cleaning procedure”):
@@ -107,7 +126,7 @@ Pliki HMI są w osobnym repozytorium `config/` (`menu.xml`, `translations.xml`, 
 
 Nowy tryb „ustawianie zera”, tylko w trybie ręcznym (Mechanical settings) i gdy maszyna nie pracuje. W trybie dolny limit napędów jest obniżony o 20 mm (`rCentrZeroMargin`) w PLC i w napędzie (Par. 38). Dzięki temu istniejące przyciski Up/Down (400490) zjeżdżają poniżej obecnego zera. „Ustaw 0” zapisuje bieżącą pozycję jako 0 i zapisuje do EEPROM napędu. Po wyjściu z trybu limity 0..250 mm wracają do napędów.
 
-**Nowe rejestry (FL1, do zrobienia w `mechsettings.xml` i `menu.xml`):**
+**Nowe rejestry (FL1, w config 28.12.2026, niezacommitowane):**
 
 | Zmienna PLC | %MW | Adres | Znaczenie |
 |---|---|---|---|
@@ -284,9 +303,9 @@ Funkcja była wyłączona w konfiguracji obu fillerów (`containerEn` = FALSE). 
 
 | Co | Adres | Plik HMI | Status HMI |
 |---|---|---|---|
-| Okno „Container empty” (`FUN.WINDOW.CONTAINER.EMPTY`) | `[PTANK1]400010.0` (403010.0), zawsze 0 | `fun.xml` | do usunięcia |
-| Przyciski „Add” i „Clear” pojemnika (`FLn.FL.CONTAINER.ADD`, `FLn.FL.CONTAINER.CLR`) | `[PTANKn]400074`, `400075` (403074, 403075) | `mechsettings.xml` | do usunięcia |
-| „Air pressure dropping valve opening level” (`FLn.MECH.PTANK.PRESSURE.DROP.VALVE.OPENING.LEVEL`) | `[PTANKn]400116` (403116) | `menu.xml` | do usunięcia: w PLC pod tym adresem była tylko ilość dodawana do pojemnika, parametr nie sterował zaworem |
+| Okno „Container empty” (`FUN.WINDOW.CONTAINER.EMPTY`) | `[PTANK1]400010.0` (403010.0), zawsze 0 | `fun.xml` | usunięte 28.12.2026 |
+| Przyciski „Add” i „Clear” pojemnika (`FLn.FL.CONTAINER.ADD`, `FLn.FL.CONTAINER.CLR`) | `[PTANKn]400074`, `400075` (403074, 403075) | `mechsettings.xml` | usunięte 28.12.2026 |
+| „Air pressure dropping valve opening level” (`FLn.MECH.PTANK.PRESSURE.DROP.VALVE.OPENING.LEVEL`) | `[PTANKn]400116` (403116) | `menu.xml` | ukryte 28.12.2026: w PLC pod tym adresem była tylko ilość dodawana do pojemnika, parametr nie sterował zaworem |
 
 - Poziom pojemnika 403034 (%MW3033) usunięty z PLC, HMI go nie używało.
 - Bit 403010.14 (zawór regulacji ciśnienia zbiornika buforowego) bez zmian.
@@ -309,8 +328,8 @@ Każdy filler obsługuje tylko swoje zawory. W `mechsettings.xml` trzeba zmieni�
 
 | Przycisk | Było | Ma być | Status HMI |
 |---|---|---|---|
-| `FL1.MECH.BURKERT.ALL.CONFIG` | `SetReg="[w:[FL2]400067]" SetVal="4096"` | `SetReg="[w:[FL1]400067]" SetVal="16384"` | **do zrobienia** |
-| `FL1.MECH.BURKERT.ALL.TUNE` | `SetReg="[w:[FL2]400067]" SetVal="2048"` | `SetReg="[w:[FL1]400067]" SetVal="8192"` | **do zrobienia** |
+| `FL1.MECH.BURKERT.ALL.CONFIG` | `SetReg="[w:[FL2]400067]" SetVal="4096"` | `SetReg="[w:[FL1]400067]" SetVal="16384"` | w config 28.12.2026 (niezacommitowane) |
+| `FL1.MECH.BURKERT.ALL.TUNE` | `SetReg="[w:[FL2]400067]" SetVal="2048"` | `SetReg="[w:[FL1]400067]" SetVal="8192"` | w config 28.12.2026 (niezacommitowane) |
 
 - Przyciski FL2 bez zmian (`[FL2]400067`, 16384 i 8192).
 - Do czasu zmiany przyciski FL1 nic nie robią: FL2 nie obsługuje już bitów 11 i 12.
@@ -350,7 +369,7 @@ Bez zmian w konfiguracji HMI.
 ## FIL-30b: kamera rotatora i pozycja mycia centrownika (23.12.2026, FL1)
 
 - Pozycja kamery rotatora (%MW1247, `[FL1]401248`) ma teraz dokładność 0,1 mm, wcześniej pełne milimetry. Jednostka bez zmian: 0,1 mm.
-- **Do zrobienia w `menu.xml`:** wpis `FL1.MECH.CENTR.PSE.SAFEPOS` („Centering device - go to cleaning position”, 2 miejsca, linie 1204 i 1636) ma adres `[FL1]400498`, czyli pozycję zadaną kamery rotatora (`wMB_RotatorCamPosition`, %MW497). Zmiana na HMI przestawia kamerę, a nie centrownik. Pozycja mycia centrownika jest stała w PLC (`CENTR_SAFETY_POS`), więc wpis trzeba usunąć.
+- **Usunięte 28.12.2026 z `menu.xml`, `mechsettings.xml` i `translations.xml`:** wpis `FL1.MECH.CENTR.PSE.SAFEPOS` („Centering device - go to cleaning position”, 2 miejsca, linie 1204 i 1636) ma adres `[FL1]400498`, czyli pozycję zadaną kamery rotatora (`wMB_RotatorCamPosition`, %MW497). Zmiana na HMI przestawia kamerę, a nie centrownik. Pozycja mycia centrownika jest stała w PLC (`CENTR_SAFETY_POS`), a przycisk „Go” (`400492` bit 8) i tak nic nie robił: PLC tylko kasuje ten bit.
 
 ## FIL-30b, etap 4: inicjalizacja i alarm powietrza (28.12.2026, FL1 = FL2)
 
