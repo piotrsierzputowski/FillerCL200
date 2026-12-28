@@ -8,6 +8,8 @@ so between ticks Machine Expert works normally (editors, online view, windows).
 Tools > Scripting > Execute Script File... > me_bridge_bg.py
   1st run  -> starts the bridge
   2nd run  -> stops it (toggle)
+Closing the project stops the bridge: after reopening run the script again. (A bridge that stayed in the window
+kept its port, and the projects may come back in the other window.)
 
 Two controllers: run the script in both Machine Expert windows (FL1 and FL2 project). The filler is taken
 from the file name of the open project; each one has its own ports and log file (see STATIONS).
@@ -241,8 +243,19 @@ def open_socket():
         return sock
 
 
+def open_project():
+    """Path of the project open in this window, "" when none."""
+    try:
+        return str(_projects.primary.path)
+    except Exception:
+        return ""
+
+
 class Bridge(object):
     def __init__(self):
+        self.station = STATION
+        self.project = open_project()
+        self.closed_ticks = 0
         self.names = list(READ_VARS)
         self.exprs = tuple(READ_VARS)
         self.onl = None
@@ -345,7 +358,22 @@ class Bridge(object):
             pass
         self.onl = None
 
+    def project_gone(self):
+        """True when the project of this bridge was closed (3 ticks in a row) or another one is open here."""
+        now = open_project()
+        if now == self.project:
+            self.closed_ticks = 0
+            return False
+        self.closed_ticks += 1
+        return bool(now) or self.closed_ticks >= 3
+
     def tick(self):
+        if self.project_gone():                   # release the port, never serve another project
+            log("Project closed - bridge %s stops, run the script again after opening the project" % self.station)
+            if System.AppDomain.CurrentDomain.GetData(KEY) is self:
+                System.AppDomain.CurrentDomain.SetData(KEY, None)
+            self.stop()
+            return
         # The user logged out: wait, never log in by ourselves (the user must be able to log out,
         # e.g. to download a new version). Exchange resumes when the user logs in again.
         try:
@@ -528,7 +556,9 @@ def main():
     if running is not None:
         System.AppDomain.CurrentDomain.SetData(KEY, None)
         running.stop()
-        return
+        if getattr(running, "station", STATION) == STATION:
+            return
+        log("Stopped a bridge of the other filler left in this window - starting %s" % STATION)
     b = Bridge()
     try:
         b.start()
