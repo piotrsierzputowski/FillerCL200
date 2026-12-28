@@ -79,7 +79,7 @@ IF xMoveHomePosFillerCentrR THEN
 END_IF
 
 IF xMoveWorkPosFillerCentrR THEN
-	machine.pseFillerCentr_R.param.workPos				:= WORD_TO_REAL (wMB_FillerCentrRPosition) /10;
+	machine.pseFillerCentr_R.param.workPos				:= WORD_TO_REAL (wMB_FillerCentrPosition) /10;
 	machine.pseFillerCentr_R.drive.moveWorkPostion();
 	xMoveWorkPosFillerCentrR:=FALSE;	
 END_IF

@@ -575,7 +575,6 @@ xMBRun_MoveTargetPos_CapperCentrR	: BOOL;
 xMBRun_MoveTargetPos_OutVerifCam	: BOOL;
 xMBRun_MoveTargetPos_RotatorCam		: BOOL;
 
-xMBRun_MoveCleaningPos_FillerCentr	: BOOL;
 
 
 (* ########################################################## *)
@@ -590,15 +589,14 @@ xMBStop_MoveTargetPos_CapperCentrR	: BOOL;
 xMBStop_MoveTargetPos_OutVerifCam	: BOOL;
 xMBStop_MoveTargetPos_RotatorCam	: BOOL;
 
-xMBStop_MoveCleaningPos_FillerCentr	: BOOL;
 
 
 (* ########################################################## *)
 
-wMB_FillerCentrPosition			AT		%MW493:	WORD;
-wMB_FillerCentrLPosition		AT		%MW494:	WORD;
-wMB_FillerCentrMPosition		AT		%MW495:	WORD;
-wMB_FillerCentrRPosition		AT		%MW496:	WORD;
+wMB_FillerCentrPosition			AT		%MW493:	WORD;	// 40494: filling position, common for drives L / M / R [0.1 mm]
+// %MW494 not used (was: own filling position of drive L)
+// %MW495 not used (was: own filling position of drive M)
+// %MW496 not used (was: own filling position of drive R)
 
 wMB_RotatorCamPosition			AT		%MW497:	WORD;
 

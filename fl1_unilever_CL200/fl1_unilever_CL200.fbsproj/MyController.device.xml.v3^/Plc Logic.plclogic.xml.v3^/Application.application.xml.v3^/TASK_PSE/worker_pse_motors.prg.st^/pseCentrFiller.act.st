@@ -57,9 +57,6 @@ xMBStop_MoveTargetPos_FillerCentrM		:= wMBStop_CentrMove.2;
 xMBRun_MoveTargetPos_FillerCentrR		:= wMBRun_CentrMove.3;
 xMBStop_MoveTargetPos_FillerCentrR		:= wMBStop_CentrMove.3;
 
-xMBRun_MoveCleaningPos_FillerCentr		:= wMBRun_CentrMove.8;
-xMBStop_MoveCleaningPos_FillerCentr		:= wMBStop_CentrMove.8;
-
 (* ################################################################################################################################ *)
 xMBRun_Go_Step_FillerCentr_Up			:= wMBRun_CentrStep.0;
 xMBRun_Go_Step_FillerCentr_Down			:= wMBRun_CentrStep.1;
@@ -174,15 +171,21 @@ END_IF
 
 
 (* ################################################################################################################################ *)
+(* "Go" from HMI: only in manual mode of FL1 or FL2 (the menu is in both), no filler active. The filling position is common (wMB_FillerCentrPosition):
+   the group "Go" moves the three drives together, "Go" of drive L / M / R moves this drive alone to the common position
+   (to align the drives when their difference is above CENTR_GROUP_MAX_DIFF). A command not allowed is only cleared. *)
+xCentrGoAllowed:= (machine.state.manualMode OR ETH_FL2ToFL1_ManualMode) AND (NOT machine.state.active) AND (NOT ETH_FL2ToFL1_Active);
+
 xMBRun_MoveTargetPos_FillerCentrL		:= wMBRun_CentrMove.1;
 xMBStop_MoveTargetPos_FillerCentrL		:= wMBStop_CentrMove.1;
 
-IF  xMBRun_MoveTargetPos_FillerCentrL AND (NOT xMBRun_Go_Step_FillerCentrL_Up) AND (NOT xMBRun_Go_Step_FillerCentrL_Down) THEN
+IF  xMBRun_MoveTargetPos_FillerCentrL AND xCentrGoAllowed AND (NOT machine.pseCentrFiller.state.runing)
+		AND (NOT xMBRun_Go_Step_FillerCentrL_Up) AND (NOT xMBRun_Go_Step_FillerCentrL_Down) THEN
 	xMBRun_MoveTargetPos_FillerCentrL:= FALSE;
-	machine.pseFillerCentr_L.param.workPos				:= WORD_TO_REAL (wMB_FillerCentrLPosition) /10;
+	machine.pseFillerCentr_L.param.workPos				:= WORD_TO_REAL (wMB_FillerCentrPosition) /10;
 	machine.pseFillerCentr_L.drive.moveWorkPostion ();
 	wMBRun_CentrMove.1 := FALSE;
-ELSIF xMBRun_MoveTargetPos_FillerCentrL AND (xMBRun_Go_Step_FillerCentrL_Up OR xMBRun_Go_Step_FillerCentrL_Down) THEN
+ELSIF xMBRun_MoveTargetPos_FillerCentrL THEN
 	xMBRun_MoveTargetPos_FillerCentrL:= FALSE;
 	wMBRun_CentrMove.1 := FALSE;
 END_IF
@@ -197,12 +200,13 @@ END_IF
 xMBRun_MoveTargetPos_FillerCentrM		:= wMBRun_CentrMove.2;
 xMBStop_MoveTargetPos_FillerCentrM		:= wMBStop_CentrMove.2;
 
-IF  xMBRun_MoveTargetPos_FillerCentrM AND (NOT xMBRun_Go_Step_FillerCentrM_Up) AND (NOT xMBRun_Go_Step_FillerCentrM_Down) THEN
+IF  xMBRun_MoveTargetPos_FillerCentrM AND xCentrGoAllowed AND (NOT machine.pseCentrFiller.state.runing)
+		AND (NOT xMBRun_Go_Step_FillerCentrM_Up) AND (NOT xMBRun_Go_Step_FillerCentrM_Down) THEN
 	xMBRun_MoveTargetPos_FillerCentrM:= FALSE;
-	machine.pseFillerCentr_M.param.workPos				:= WORD_TO_REAL (wMB_FillerCentrMPosition) /10;
+	machine.pseFillerCentr_M.param.workPos				:= WORD_TO_REAL (wMB_FillerCentrPosition) /10;
 	machine.pseFillerCentr_M.drive.moveWorkPostion ();
 	wMBRun_CentrMove.2 := FALSE;
-ELSIF xMBRun_MoveTargetPos_FillerCentrM AND (xMBRun_Go_Step_FillerCentrM_Up OR xMBRun_Go_Step_FillerCentrM_Down) THEN
+ELSIF xMBRun_MoveTargetPos_FillerCentrM THEN
 	xMBRun_MoveTargetPos_FillerCentrM:= FALSE;
 	wMBRun_CentrMove.2 := FALSE;
 END_IF
@@ -218,12 +222,13 @@ END_IF
 xMBRun_MoveTargetPos_FillerCentrR		:= wMBRun_CentrMove.3;
 xMBStop_MoveTargetPos_FillerCentrR		:= wMBStop_CentrMove.3;
 
-IF  xMBRun_MoveTargetPos_FillerCentrR AND (NOT xMBRun_Go_Step_FillerCentrR_Up) AND (NOT xMBRun_Go_Step_FillerCentrR_Down) THEN
+IF  xMBRun_MoveTargetPos_FillerCentrR AND xCentrGoAllowed AND (NOT machine.pseCentrFiller.state.runing)
+		AND (NOT xMBRun_Go_Step_FillerCentrR_Up) AND (NOT xMBRun_Go_Step_FillerCentrR_Down) THEN
 	xMBRun_MoveTargetPos_FillerCentrR:= FALSE;
-	machine.pseFillerCentr_R.param.workPos				:= WORD_TO_REAL (wMB_FillerCentrRPosition) /10;
+	machine.pseFillerCentr_R.param.workPos				:= WORD_TO_REAL (wMB_FillerCentrPosition) /10;
 	machine.pseFillerCentr_R.drive.moveWorkPostion ();
 	wMBRun_CentrMove.3 := FALSE;
-ELSIF xMBRun_MoveTargetPos_FillerCentrR AND (xMBRun_Go_Step_FillerCentrR_Up OR xMBRun_Go_Step_FillerCentrR_Down) THEN
+ELSIF xMBRun_MoveTargetPos_FillerCentrR THEN
 	xMBRun_MoveTargetPos_FillerCentrR:= FALSE;
 	wMBRun_CentrMove.3 := FALSE;
 END_IF
@@ -239,11 +244,11 @@ END_IF
 xMBRun_MoveTargetPos_FillerCentr		:= wMBRun_CentrMove.0;
 xMBStop_MoveTargetPos_FillerCentr		:= wMBStop_CentrMove.0;
 
-IF  xMBRun_MoveTargetPos_FillerCentr AND (NOT xMBRun_Go_Step_FillerCentr_Up) AND (NOT xMBRun_Go_Step_FillerCentr_Down) THEN
+IF  xMBRun_MoveTargetPos_FillerCentr AND xCentrGoAllowed AND (NOT xMBRun_Go_Step_FillerCentr_Up) AND (NOT xMBRun_Go_Step_FillerCentr_Down) THEN
 	xMBRun_MoveTargetPos_FillerCentr:= FALSE;
 	machine.pseCentrFiller.drive.moveWorkPostion ();
 	wMBRun_CentrMove.0 := FALSE;
-ELSIF xMBRun_MoveTargetPos_FillerCentr AND (xMBRun_Go_Step_FillerCentr_Up OR xMBRun_Go_Step_FillerCentr_Down) THEN
+ELSIF xMBRun_MoveTargetPos_FillerCentr THEN
 	xMBRun_MoveTargetPos_FillerCentr:= FALSE;
 	wMBRun_CentrMove.0 := FALSE;
 END_IF
@@ -256,32 +261,12 @@ END_IF
 
 
 (* ################################################################################################################################ *)
-xMBRun_MoveCleaningPos_FillerCentr		:= wMBRun_CentrMove.8;
-xMBStop_MoveCleaningPos_FillerCentr		:= wMBStop_CentrMove.8;
-
-IF  xMBRun_MoveCleaningPos_FillerCentr AND (NOT xMBRun_Go_Step_FillerCentr_Up) AND (NOT xMBRun_Go_Step_FillerCentr_Down) THEN
-	xMBRun_MoveCleaningPos_FillerCentr:= FALSE;
-	wMBRun_CentrMove.8 := FALSE;
-ELSIF xMBRun_MoveCleaningPos_FillerCentr AND (xMBRun_Go_Step_FillerCentr_Up OR xMBRun_Go_Step_FillerCentr_Down) THEN
-	xMBRun_MoveCleaningPos_FillerCentr:= FALSE;
-	wMBRun_CentrMove.8 := FALSE;
-END_IF
-
-IF  xMBStop_MoveCleaningPos_FillerCentr THEN
-	xMBStop_MoveCleaningPos_FillerCentr:= FALSE;
-	machine.pseCentrFiller.drive.stopMove ();
-	wMBStop_CentrMove.8 := FALSE;
-END_IF
-
-
-
-(* ################################################################################################################################ *)
 machine.pseCentrFiller.param.margin			:= CENTR_GROUP_TOL;
 machine.pseCentrFiller.param.maxDiff		:= CENTR_GROUP_MAX_DIFF;
 machine.pseCentrFiller.param.targetPos		:= WORD_TO_REAL (wMB_FillerCentrPosition) /10;;
-machine.pseCentrFiller.param.targetLPos		:= WORD_TO_REAL (wMB_FillerCentrLPosition) /10;;
-machine.pseCentrFiller.param.targetMPos		:= WORD_TO_REAL (wMB_FillerCentrMPosition) /10;;
-machine.pseCentrFiller.param.targetRPos		:= WORD_TO_REAL (wMB_FillerCentrRPosition) /10;;
+machine.pseCentrFiller.param.targetLPos		:= WORD_TO_REAL (wMB_FillerCentrPosition) /10;;
+machine.pseCentrFiller.param.targetMPos		:= WORD_TO_REAL (wMB_FillerCentrPosition) /10;;
+machine.pseCentrFiller.param.targetRPos		:= WORD_TO_REAL (wMB_FillerCentrPosition) /10;;
 machine.pseCentrFiller.param.homePos		:= CENTR_HOME_POS;
 
 machine.pseCentrFiller.drive(

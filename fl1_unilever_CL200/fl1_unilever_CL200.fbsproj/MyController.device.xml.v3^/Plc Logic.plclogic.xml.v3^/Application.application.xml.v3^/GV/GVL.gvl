@@ -66,6 +66,7 @@ VAR_GLOBAL
 	iCentrZeroAllStep			: INT;					// 0 = idle, 10 = zero of all three drives running
 	TON_CentrZeroAll			: TON;
 	xCentrZeroCanSet			: BOOL;
+	xCentrGoAllowed				: BOOL;					// "Go" of the centring drives from HMI allowed
 
 	xMoveHomePosRotatorAdj		: BOOL;
 	xMoveWorkPosRotatorAdj		: BOOL;

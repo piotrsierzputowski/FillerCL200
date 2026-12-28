@@ -43,6 +43,8 @@ VAR_GLOBAL
 	ETH_FL2ToFL1_tankLowLevel		: BOOL;
 	ETH_FL2ToFL1_UserCounter		: DINT;
 	ETH_FL2ToFL1_wFillerPerformance : WORD;
+	ETH_FL2ToFL1_ManualMode			: BOOL;
+	ETH_FL2ToFL1_Active				: BOOL;
 	
 END_VAR</Single>
       <Single Name="LineInfoPersistence" Type="string">1c64f402-f73a-4482-a4d7-de5bf4a26497_Decl_LineIds</Single>
