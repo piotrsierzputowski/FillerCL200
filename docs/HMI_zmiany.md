@@ -364,3 +364,11 @@ Bez zmian w konfiguracji HMI.
 
 - Potwierdzenie zjazdu centrownika PSE w czasie inicjalizacji (`xMB_CenterPseMoveConfirm`, odpowiedzi `wMBRun_Confirm` bity 2 i 3) nie jest już używane. Pytanie i tak nigdy się nie pojawiało.
 - FL2: alarm ciśnienia powietrza tylko przy otwartym zaworze głównym, jak w FL1.
+
+## FIL-74: blokada kolizji napędów poziomych (28.12.2026, FL1 = FL2)
+
+Bez zmian w konfiguracji HMI, oba teksty już są.
+
+- Alarm 140 („Filler … in collision position”) pojawia się teraz także przy ruchu ręcznym i jogu osi P oraz wtedy, gdy drugi filler nie jest zbazowany, ma błąd osi albo nie ma z nim komunikacji.
+- Alarm 132 („Horizontal nozzle drive … collision”) działa. Wcześniej PLC nigdy go nie ustawiał. Oznacza zatrzymanie osi P w ruchu, bo drugi filler jest za blisko albo jego pozycja przestała być znana.
+- Inicjalizacja w trybie produkcji wymaga, żeby drugi filler był zbazowany po włączeniu zasilania.

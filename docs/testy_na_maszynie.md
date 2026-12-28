@@ -2,7 +2,7 @@
 
 Lista testów FL1 i FL2 po zmianach od 14.12.2026. Kod się kompiluje, ale **żadnej z tych zmian nie sprawdzono jeszcze na maszynie**.
 
-Stan listy: 28.12.2026, `main` `aaba1b0`. Każda kolejna zmiana w PLC, która wymaga testu, trafia tutaj.
+Stan listy: 28.12.2026, `main` `0f88e20`. Każda kolejna zmiana w PLC, która wymaga testu, trafia tutaj.
 
 **Jak używać**
 - Rób testy w kolejności rozdziałów: najpierw bezpieczeństwo i wejścia, potem ruch bez produktu, woda i na końcu produkcja.
@@ -26,6 +26,7 @@ Stan listy: 28.12.2026, `main` `aaba1b0`. Każda kolejna zmiana w PLC, która wy
 | 0.9 | FL1 | Zmienić w `mechsettings.xml` dwa przyciski Bürkertów FL1 według [HMI_zmiany.md](HMI_zmiany.md) | Do tego czasu przyciski konfiguracji i strojenia FL1 nic nie robią | FIL-30a | |
 | 0.10 | FL1+FL2 | Wgrać na panel aktualną konfigurację HMI i otworzyć wszystkie ekrany | Nowe ostrzeżenia, przepływomierze, usunięte zawory i parametry. Pełna lista w [HMI_zmiany.md](HMI_zmiany.md) | FIL-20, 52, 63, 68, 69 | |
 | 0.11 | FL2 | Włączyć na HMI kontrolę zamknięcia centrownika (%MW170, bit 14) | Potrzebna do testów 3.10–3.14 | FIL-30a | |
+| 0.12 | FL1+FL2 | Zmierzyć rozstaw baz osi P i najmniejszy dopuszczalny dystans osi (z wózkami). Wpisać różnicę w `P1_SUM_MAX` (`MOTIONS_P1_GUARD`), teraz 878 mm | Wartość wzięto z receptur, nie z pomiaru. Suma pozycji dozowania jednej osi i oczekiwania drugiej musi być mniejsza, a pozycja oczekiwania nie większa niż 30 mm | FIL-74 | |
 
 ## 1. Bezpieczeństwo, sieć i wejścia
 
@@ -75,8 +76,13 @@ Stan listy: 28.12.2026, `main` `aaba1b0`. Każda kolejna zmiana w PLC, która wy
 | 2.22 | FL1+FL2 | Pełna inicjalizacja po starcie PLC (z bazowaniem N1 i P1) w każdym trybie: produkcja, mycie, odpowietrzanie, wyłączony | Kończy się bez błędu. Oś P jedzie na pozycję dozowania tylko w produkcji, w innych trybach na pozycję oczekiwania | FIL-30b | |
 | 2.23 | FL1 | Inicjalizacja w produkcji z centrownikiem PSE poza wysokością pracy. Powtórzyć ze Stopem inicjalizacji i z alarmem w czasie jazdy | Centrownik dojeżdża na wysokość pracy. Stop i alarm zatrzymują napędy i przerywają inicjalizację | FIL-30b | |
 | 2.24 | FL2 | Jak 2.23, polecenie idzie do FL1. Dodatkowo odłączyć w FL1 zasilanie jednego PSE, przywrócić, skasować alarm i powtórzyć inicjalizację | Jak 2.23. Bez zasilania: alarm pozycji centrownika. Po przywróceniu inicjalizacja przechodzi za pierwszym razem | FIL-30b | |
-| 2.25 | FL1+FL2 | Inicjalizacja, gdy drugi filler stoi w pozycji dozowania | Alarm „drugi filler w złej pozycji”, oś P nie rusza | FIL-30b | |
+| 2.25 | FL1+FL2 | Inicjalizacja w produkcji, gdy drugi filler stoi w pozycji dozowania. Powtórzyć, gdy stoi w połowie drogi (np. 400 mm) | Alarm 140 „Filler w pozycji kolizyjnej”, oś P nie rusza | FIL-30b, FIL-74 | |
 | 2.26 | FL2 | Otworzyć ręcznie dyszę w trakcie inicjalizacji | Na końcu inicjalizacji dysza jest zamknięta | FIL-30b | |
+| 2.27 | FL1+FL2 | Ruch ręczny osi P na pozycję dozowania, gdy drugi filler stoi w pozycji dozowania albo w połowie drogi. Potem ruch na pozycję oczekiwania | Na zewnątrz: alarm 140, oś P i dysze nie ruszają. Do pozycji oczekiwania: ruch działa | FIL-74 | |
+| 2.28 | FL1+FL2 | Zatrzymanie w ruchu, mała prędkość, **drugi filler w pozycji oczekiwania**: w czasie wyjazdu odłączyć komunikację między fillerami | Oś P staje po ok. 0,3 s, alarm 132 „collision”. Po alarmie działa powrót do bazy | FIL-74 | |
+| 2.29 | FL1+FL2 | Jog osi P w stronę butelek przy zbazowanym drugim fillerze, stojącym w połowie drogi | Jog staje przed przekroczeniem sumy pozycji 878 mm, alarm 132 albo 140. Jog do bazy działa | FIL-74 | |
+| 2.30 | FL1+FL2 | Drugi filler wyłączony lub niezbazowany: inicjalizacja w produkcji, ruch ręczny i jog w stronę butelek | Inicjalizacja i ruch ręczny: alarm 140. Jog działa jako serwisowy, **bez kontroli dystansu, obserwować belki** | FIL-74 | |
+| 2.31 | FL1+FL2 | Potwierdzić, że bazowanie osi P i jog „in” odsuwają belkę od drugiego fillera | Oba ruchy prowadzą do własnej bazy. Jeśli nie, blokada nie chroni | FIL-74 | |
 
 ## 3. Cykl bez produktu
 
@@ -193,3 +199,4 @@ Warunek: wyjaśniony punkt 0.2.
 | 23.12.2026 | FIL-30b, partia 5 grupy C: nowe testy 3.22, 3.23, 4.10 i 4.11 |
 | 23.12.2026 | FIL-30b, partia 6 grupy C i pozycja kamery rotatora: nowe testy 2.20, 2.21, 3.24 i 4.12 |
 | 28.12.2026 | FIL-30b, etap 4 (`worker_machine`, `MAN_INIT`): nowe testy 1.13–1.15 i 2.22–2.26 |
+| 28.12.2026 | FIL-74, blokada kolizji osi P: nowe testy 0.12 i 2.27–2.31, zmieniony 2.25 |
