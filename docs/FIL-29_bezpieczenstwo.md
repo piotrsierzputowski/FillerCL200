@@ -22,7 +22,7 @@ Właściwe funkcje bezpieczeństwa (E-stop, osłony, rygle, STO) realizuje stero
 
 Na początku bazowania PLC wpisuje osi pozycję 0 tam, gdzie akurat stoi (`MAN_INIT`, krok `N1_SET_POS`). Jeśli dysze są wtedy opuszczone, a centrownik otwarty, MC dostaje zgodę na ruch. Podobnie może być po restarcie sterownika, zależnie od pozycji podanej przez napęd.
 
-Skutek zależy od MC: czy rusza wózkami, gdy filler nie jest gotowy.
+Potwierdzone 28.12.2026: MC rusza wózkami, gdy dostanie `xSafeToMoveCarriers`. Wózki mogą więc ruszyć przy opuszczonych dyszach. **To najpilniejsza poprawka.**
 
 Propozycja: zgoda tylko przy zbazowanej N1 i bez trwającego bazowania. `axisYhomed` trzeba wtedy kasować także na początku bazowania.
 
@@ -45,9 +45,9 @@ Prędkość jogu jest mała, najwyżej ok. 12,5 mm/s.
 
 Propozycja: zezwolenie na jog tylko w trybie ręcznym i poza pracą, kasowanie polecenia po alarmie i utracie zasilania, limity N1, nadzór przycisku (HMI odświeża bit, PLC zatrzymuje po ok. 0,5 s ciszy).
 
-### 4. Po utracie komunikacji z PDP zostaje ostatni stan safety (do decyzji)
+### 4. Po utracie komunikacji z PDP zostaje ostatni stan safety (niski priorytet)
 
-`stSafetyIn`, `worker_mc_filler:68–75`. Jeśli PDP przestanie nadawać, PLC dalej widzi ostatnie `fillerRDY` i `estopComplete`. Po 5 s jest alarm, który zatrzymuje pracę, ale nie zdejmuje zezwolenia z napędów N1 i P1. Sprzętowe STO powinno działać niezależnie, do potwierdzenia.
+`stSafetyIn`, `worker_mc_filler:68–75`. Jeśli PDP przestanie nadawać, PLC dalej widzi ostatnie `fillerRDY` i `estopComplete`. Po 5 s jest alarm, który zatrzymuje pracę, ale nie zdejmuje zezwolenia z napędów N1 i P1. N1, P1 i PSE mają sprzętowe STO (potwierdzone 28.12.2026), więc E-stop nie zależy od tej komunikacji. Działanie STO sprawdza próba 4.
 
 Propozycja: brak watchdoga PDP traktować jak brak `fillerRDY`, z krótszym czasem.
 
@@ -66,6 +66,29 @@ Propozycja: jeden warunek dla wszystkich ruchów P1 w `MOTIONS_P1_GUARD`.
 - Wyjścia `SafetyReset`, `ExtEstop`, `Latch`, `ResetSafetyValve` są liczone, ale nie są podłączone do modułów wyjść. `KeyReset` i `UnlockDoor` nie mają źródła.
 - Osłony `CS40_*` mają na stałe TRUE, a wyłączanie osłon z HMI zmienia tylko wskazania. Pozostałość po starej maszynie.
 
+## Propozycja poprawek 1–3 (niewdrożona)
+
+Zmiany są takie same w FL1 i FL2. Nie wymagają zmian w HMI.
+
+**A. Zgoda dla MC** (`worker_mc_filler`, `MAN_INIT`)
+- Filler produkujący: dodatkowo zbazowana N1 (`axisYhomed`) i działająca komunikacja z jej napędem.
+- Filler nieprodukujący i mycie: dodatkowo ważna pozycja P1 (`MOTIONS_P1_GUARD.xPosValid`).
+- `axisYhomed` kasowane w kroku `N1_HOME_INIT`, przed wpisaniem pozycji 0. Wraca po udanym bazowaniu.
+- Skutek: po restarcie PLC wózki ruszą dopiero po inicjalizacji **obu** fillerów, także tego, który nie produkuje.
+
+**B. Jog P1** (`MOTIONS_P1_GUARD`)
+- Oba kierunki tylko przy `nozzleSafetyPos`. Utrata sygnału w trakcie zatrzymuje oś i zgłasza istniejący alarm `xMBErr_HNozzleDriveSafetySensor`.
+- Skutek: przed jogiem P1 trzeba podnieść dysze do czujnika.
+
+**C. Jog N1 i P1** (`MOTIONS_JOG`)
+- Tylko w trybie ręcznym, poza pracą i inicjalizacją, przy załączonym zasilaniu (`emergencyDelayed`). W innym przypadku polecenie jest kasowane, więc oś nie ruszy sama po powrocie zasilania.
+- Jedno naciśnięcie działa najwyżej 10 s (do ok. 12,5 cm), potem trzeba nacisnąć ponownie. To ogranicza ruch po utracie połączenia z HMI.
+- N1 w górę: stop na czujniku góry.
+- N1 w dół: tylko po bazowaniu, z limitem pozycji i kontrolą tacy przez cały ruch.
+- Skutek: alarm wyłącza tryb ręczny. Po skasowaniu alarmu trzeba wyjść z „Nastawy FL1/FL2” i wejść ponownie, żeby użyć jogu.
+
+Do ustalenia: najniższa dopuszczalna pozycja N1. W recepturach największa to 390 mm.
+
 ## Działa poprawnie w kodzie
 
 - N1 i P1 mają zezwolenie tylko przy `estopComplete` i `fillerRDY`. Zanika od razu, wraca po 2 s.
@@ -78,8 +101,8 @@ Propozycja: jeden warunek dla wszystkich ruchów P1 w `MOTIONS_P1_GUARD`.
 
 1. Co oznaczają bity 0–21 `estopStatus`, `doorsStatus` i `traplockStatus`?
 2. Z czego składa się `fillerRDY`: E-stop, osłony, rygle? Czy jest wspólny dla FL1 i FL2?
-3. Czy N1, P1 i napędy PSE mają sprzętowe STO niezależne od sieci?
-4. Czy MC rusza wózkami przy `xSafeToMoveCarriers = 1`, gdy filler nie jest gotowy albo się bazuje?
+3. ~~Czy N1, P1 i napędy PSE mają sprzętowe STO?~~ Tak, wszystkie (28.12.2026).
+4. ~~Czy MC rusza wózkami przy `xSafeToMoveCarriers = 1`?~~ Tak (28.12.2026).
 
 ## Lista kontrolna na maszynie
 
