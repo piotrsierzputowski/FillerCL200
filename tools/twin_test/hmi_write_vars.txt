@@ -85,6 +85,7 @@ wMBRun_TankManual
 wMBRun_TankOptions
 wMBRun_TankValves
 wMBStop_BufferValves
+wMBStop_CentrMove
 wMBStop_CentrStep
 wMBStop_CentrZero
 wMBStop_Cleaning
@@ -171,10 +172,7 @@ wMB_DryRunCheckTimeON
 wMB_EmptyingPointPressureMeasureBuffertank
 wMB_Filler1_Mode
 wMB_Filler2_Mode
-wMB_FillerCentrLPosition
-wMB_FillerCentrMPosition
 wMB_FillerCentrPosition
-wMB_FillerCentrRPosition
 wMB_LevelSensMaxOFF
 wMB_LevelSensMaxON
 wMB_LevelSensMinOFF
