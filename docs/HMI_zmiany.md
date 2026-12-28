@@ -414,3 +414,14 @@ Zmiana w PLC i w `HMI config/` (niezacommitowane). Program FL1 i FL2 oraz pliki 
 - **Status PackML** (`[FL1]401238`, `[FLn]401240`): numer trybu 7 = Emptying. W `mech.xml` i `mechsettings.xml` dopisana czwarta nazwa w `OnStatus`: `Changeover;Cleaning;Venting;Emptying`. Do sprawdzenia, czy UniTouch ją pokaże.
 - **Sygnał złego ciśnienia** (`xMB_PressureNotOk`) działa teraz także podczas opróżniania.
 - **MC:** tryb fillera 4 jest wysyłany jako 3 (Stop), bo MC zna wartości 0–3. Numer trybu PackML (7) idzie do MC bez zmiany. Oba do uzgodnienia z MC.
+
+## Usunięty wybór drogi opróżniania Shampoo / Conditioner / Drain (28.12.2026, FL1 = FL2)
+
+PLC nie używa tego wyboru: rejestr %MW3126 (`wMB_DrainWay`) jest tylko zadeklarowany. Program bez zmian.
+
+| Plik | Usunięte | Status |
+|---|---|---|
+| `menu.xml` | `FL1.MECH.AUTO.PURGE.WAY` i `FL2.MECH.AUTO.PURGE.WAY`, po 3 miejsca: ekran główny, opróżnianie zbiornika, odpowietrzanie | w config (niezacommitowane) |
+| `translations.xml` | 18 wpisów obu parametrów | w config (niezacommitowane) |
+
+Kolumny obu parametrów w bazach receptur zostały. HMI ich już nie pokazuje.
