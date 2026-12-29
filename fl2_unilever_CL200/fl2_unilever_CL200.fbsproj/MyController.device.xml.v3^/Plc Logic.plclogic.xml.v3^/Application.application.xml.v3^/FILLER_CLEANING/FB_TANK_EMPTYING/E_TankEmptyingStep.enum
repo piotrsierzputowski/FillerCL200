@@ -20,7 +20,7 @@ TYPE E_TankEmptyingStep :
 	SELECT_DRAIN_MODE       := 60,    // select drain / tank / nozzle draining (no transition leads here)
 	OPEN_DRAIN_VALVES       := 100,   // close N, open A and F
 	DRAIN_TIMER_RESET       := 110,   // reset drain timer
-	DRAIN_BY_DRAIN          := 130,   // drain through valve F, A open, no pressure in the tank (time from HMI)
+	DRAIN_BY_DRAIN          := 130,   // drain through valve F, A open, no pressure in the tank (time from HMI, 0 = skipped)
 	CLOSE_INLET_VALVE       := 200,   // close A
 	SET_PRESSURE            := 205,   // start the pressure control (set value 0: release)
 	EMPTY_TIMER_RESET       := 210,   // reset emptying timer

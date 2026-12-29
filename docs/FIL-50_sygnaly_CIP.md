@@ -150,7 +150,7 @@ To rozstrzyga K1 z `FIL-50_sekwencje_mycia.md`: kolejność ustala PLC, a stacja
 
 Zmiany w `FB_TANK_EMPTYING` (`workEmptying`), po opróżnieniu zbiornika przez F:
 
-- **Spust przez F (zmiana 29.12.2026):** czas pochodzi z `wMB_TankClean_EmptyingDrainTime` (%MW3112, [s], 0 = 30 s). W tym czasie A jest otwarty, a zbiornik bez ciśnienia. Regulacja ciśnienia startuje dopiero po zamknięciu A (SET_PRESSURE, 205). Kroki WAIT_PRESSURE_OK (30) i DRAIN_SET_PRESSURE (120) usunięte.
+- **Spust przez F (zmiana 29.12.2026):** czas pochodzi z `wMB_TankClean_EmptyingDrainTime` (%MW3112, [s]). Przy 0 etap jest pomijany: A zostaje zamknięty, F otwiera się i od razu zaczyna się opróżnianie zbiornika z regulacją ciśnienia. W czasie spustu A jest otwarty, a zbiornik bez ciśnienia. Regulacja ciśnienia startuje dopiero po zamknięciu A (SET_PRESSURE, 205). Kroki WAIT_PRESSURE_OK (30) i DRAIN_SET_PRESSURE (120) usunięte.
 - **OPEN_MANIFOLD_VALVES (310):** zamyka F, otwiera N, J1 i J2. Zaworów O–S już nie otwiera.
 - **Sekcje kolektora (312–316), po kolei N+O, N+P, N+R, N+S:** otwarcie zaworu sekcji, opróżnianie przez `timDrainingBySection`, zamknięcie.
   - Czas pochodzi z `wMB_TankClean_EmptyingSectionTime` (%MW3111, [s], 0 = 5 s).

@@ -23,7 +23,7 @@ __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 machine.param.cleaning_param.tankEmptying_timeDrainingByNozzle					:= WORD_TO_REAL(wMB_TankClean_EmptyingNozzleTime);
-machine.param.cleaning_param.tankEmptying_timeDrainingByDrain					:= SEL(wMB_TankClean_EmptyingDrainTime = 0, WORD_TO_REAL(wMB_TankClean_EmptyingDrainTime), 30.0);
+machine.param.cleaning_param.tankEmptying_timeDrainingByDrain					:= WORD_TO_REAL(wMB_TankClean_EmptyingDrainTime);
 machine.param.cleaning_param.tankEmptying_timeAfterEmptying						:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
 machine.param.cleaning_param.tankEmptying_tankEmptyLevel							:= INT_TO_REAL(iTankZeroLevel);
 

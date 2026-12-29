@@ -128,7 +128,7 @@ END_IF
 (* ###################################################################################################################### *)
 IF (NOT xMBParam_CleaningParamLatch) THEN
 	machine.tankEmptying.param.timeDrainingByNozzle	:= WORD_TO_REAL(wMB_TankClean_EmptyingNozzleTime);
-	machine.tankEmptying.param.timeDrainingByDrain	:= SEL(wMB_TankClean_EmptyingDrainTime = 0, WORD_TO_REAL(wMB_TankClean_EmptyingDrainTime), 30.0);
+	machine.tankEmptying.param.timeDrainingByDrain	:= WORD_TO_REAL(wMB_TankClean_EmptyingDrainTime);
 	machine.tankEmptying.param.timeDrainingBySection	:= SEL(wMB_TankClean_EmptyingSectionTime = 0, WORD_TO_REAL(wMB_TankClean_EmptyingSectionTime), 5.0);
 	machine.tankEmptying.param.timeTankEmptying		:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
 	machine.tankEmptying.param.tankEmptyLevel		:= INT_TO_REAL(iTankZeroLevel);   
