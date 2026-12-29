@@ -108,7 +108,7 @@ Przygotowanie, dla wybranego filleru:
 3. Po ostatnim etapie filler opróżnia układ, przedmuchuje go i wraca dyszami z pozycji mycia. Po końcu mycia i po Stop PackML jest w Stopping, aż skończy się spust kolektora (10 s) i dysze wrócą, dopiero potem w Stopped.
 4. Długość etapu wynika z czasów mycia dysz na HMI, ale nie jest krótsza niż `tSimCipStageTimeMin`. Tę zmienną i liczbę etapów `iSimCipStages` można zmienić online w ME.
 
-Znane ograniczenie: Stop ani zmiana trybu nie przerywają dojazdu dysz do pozycji mycia (`FB_NOZZLE_POS_CLEAN`). Zatrzymuje go alarm, bariera albo czujnik rynienki.
+Znane ograniczenie: Stop ani zmiana trybu nie przerywają dojazdu dysz do pozycji mycia (`FB_NOZZLE_POS_CLEAN`). PackML czeka wtedy w Stopping albo Clearing, aż dysze dojadą. Uszczelnienia zostają włączone do Reset. Zatrzymuje go alarm, bariera albo czujnik rynienki.
 
 ## Test wykrywania wycieków (FIL-68)
 
