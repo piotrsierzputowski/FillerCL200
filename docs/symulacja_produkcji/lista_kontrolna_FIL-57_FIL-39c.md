@@ -62,6 +62,7 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 16. E1 na FL2 OK: most zatrzymany 08:47:27, uruchomiony 08:47:56 bez błędu portu. E3: most nie wznowił pracy (zgłoszenie z testu; FL2 wylogowany 08:48:24, bez wpisu o wznowieniu). Przyczyna: podczas czekania most co 5 s wyrzucał uchwyt online i tworzył nowy, a ME poza uruchomieniem skryptu odmawia tego błędem „Stack empty”. Teraz most przygotowuje 10 zapasowych uchwytów przy starcie. Sprawdzone tylko na atrapie ME; w prawdziwym ME do potwierdzenia, zwłaszcza po pełnym pobraniu programu.
 17. E3, most z e848bd7: na FL2 wylogowanie i zalogowanie bez pobrania OK (08:58:04–08:58:09, wznowienie samo). Na FL1 pełne pobranie było blokowane (08:56–08:59). ME zgłasza zalogowanie już w trakcie pobierania, most zaczynał wtedy czytać, a odczyt wstrzymywał IDE do 60 s. Teraz most czeka na koniec pobierania i RUN, a limit czekania skrócono do ok. 3 s. Sprawdzone na atrapie ME, w prawdziwym ME do potwierdzenia na obu fillerach.
 18. E3 z mostem 8c3afa1 OK na obu: pełne pobranie przeszło przy działającym moście, a most sam wznowił wymianę po RUN (FL1 09:10:51, FL2 09:12:09). Po każdym pobraniu most zużywa jeden zapasowy uchwyt online, więc po 10 pobraniach trzeba go uruchomić ponownie. Tuż przed pobraniem, po samym zalogowaniu, most zdąży na chwilę ruszyć, stąd pojedyncze błędy w logu.
+19. D-3 na FL1, 29.12.2026: Execute 09:27:03, dysze w pozycji mycia i F otwarty 09:27:10, F zamknięty 09:27:50, sekcje O, P, R, S po ok. 5 s, dysze 1–32 po kolei 09:28:14–09:29:10. Potem ok. 30 s przerwy z otwartymi zaworami, powrót dysz i Stopped 09:29:49. Bez alarmów.
 
 ### C. Alarmy i wymiana między fillerami
 
@@ -77,9 +78,9 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 
 | Nr | Czynność | Oczekiwany wynik | FL1 | FL2 |
 |---|---|---|---|---|
-| D-1 | Na HMI wybrać Emptying | PackML w Aborted, tryb EMPTYING w panelu PLC | | |
-| D-2 | Reset, Start | Idle, potem Execute. Dysze jadą do pozycji mycia | | |
-| D-3 | Pełne opróżnianie | Kolejno: F przez 30 s, zbiornik do pustego, sekcje O, P, R, S, dysze 1–32. Kończy się powrotem dysz i stanem Stopped | | |
+| D-1 | Na HMI wybrać Emptying | PackML w Aborted, tryb EMPTYING w panelu PLC | OK | |
+| D-2 | Reset, Start | Idle, potem Execute. Dysze jadą do pozycji mycia | OK | |
+| D-3 | Pełne opróżnianie | Kolejno: F przez 30 s, zbiornik do pustego, sekcje O, P, R, S, dysze 1–32. Kończy się powrotem dysz i stanem Stopped | OK (uwaga 19) | |
 | D-4 | Stop podczas opróżniania sekcji O–S | Zawory zamknięte, J otwarty ok. 10 s, potem zamknięty. PackML w Stopped | | |
 | D-5 | Zmiana trybu podczas opróżniania sekcji O–S | Jak D-4, ale PackML w Aborted | | |
 | D-6 | Zmiana trybu na drugim fillerze | Opróżnianie trwa dalej | | |
