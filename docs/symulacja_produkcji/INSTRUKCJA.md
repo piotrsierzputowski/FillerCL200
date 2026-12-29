@@ -84,6 +84,32 @@ ME z FL2 ⇄ me_bridge_bg.py ⇄ UDP 5040/5041 ⇄┘
 - Każdy filler ma na razie własny model Multicarriera. Partia przesuwa się na sygnał dowolnego z nich, więc produkcję sprawdzaj na jednym fillerze naraz.
 - Test pośrednika bez ME: `python tools\twin_test\test_twin_relay.py`.
 
+## Emptying i mycie (CIP)
+
+Opis powstał na podstawie programu PLC. Pełny przebieg w symulacji nie był jeszcze sprawdzony (testy D w [liście kontrolnej](lista_kontrolna_FIL-57_FIL-39c.md)).
+
+Przygotowanie, dla wybranego filleru:
+
+1. Włącz modele i **Safety: wszystko OK**, jak do produkcji. Wczytaj recepturę.
+2. Stacji CIP nie trzeba uruchamiać: PLC sam ją symuluje (`worker_MES_Sim`).
+3. Na czas testu skróć czasy na HMI, np. sekcji kolektora i jednej dyszy. Przy 32 dyszach po 30 s samo opróżnianie dysz trwa 16 min.
+
+**Emptying (opróżnianie zbiornika)**
+
+1. Wybierz tryb **Emptying** na HMI. PackML przechodzi w Aborted.
+2. **Reset**, poczekaj na Idle, potem **Start**.
+3. Kolejność: dysze do pozycji mycia, spust przez F, zbiornik do pustego, sekcje O, P, R, S, dysze po kolei. Na końcu dysze wracają i PackML przechodzi w Stopped.
+4. **Stop** albo zmiana trybu przerywa opróżnianie: zawory się zamykają, a J zostaje otwarty jeszcze ok. 10 s. Po Stop jest Stopped, po zmianie trybu Aborted.
+
+**Mycie automatyczne**
+
+1. Wybierz tryb **Cleaning**, zrób **Reset**, poczekaj na Idle i naciśnij **Start**.
+2. Dysze jadą do pozycji mycia. Potem symulowana stacja CIP podaje kolejne etapy. W każdym etapie filler myje po kolei przyłącze, zbiornik i dysze.
+3. Po ostatnim etapie filler opróżnia układ, przedmuchuje go i wraca dyszami z pozycji mycia.
+4. Długość etapu wynika z czasów mycia dysz na HMI, ale nie jest krótsza niż `tSimCipStageTimeMin`. Tę zmienną i liczbę etapów `iSimCipStages` można zmienić online w ME.
+
+Znane ograniczenie: Stop ani zmiana trybu nie przerywają dojazdu dysz do pozycji mycia (`FB_NOZZLE_POS_CLEAN`). Zatrzymuje go alarm, bariera albo czujnik rynienki.
+
 ## Test wykrywania wycieków (FIL-68)
 
 Zmienne wpisuje się online w ME:

@@ -9,7 +9,7 @@ Stan na 28.12.2026, gałąź `twin-simulation`. Uruchomienie symulacji: [INSTRUK
 | FIL-57 | Pełny cykl produkcji z MC (model) uruchomiony z HMI | Kod gotowy, brak zapisanego wyniku pełnego testu | Testy B i C |
 | FIL-57 | Poprawny ruch 3D | Poprawiany na bieżąco | Ocena wzrokowa, test B7 (listwy centrownika, rynienka) |
 | FIL-57 | Bez fałszywych alarmów | Maska ukrywa alarmy braku komunikacji | Testy B8 i C5 |
-| FIL-57 | Instrukcja aktualna | Opisuje oba fillery; brakuje Emptying i mycia | Uzupełnić po testach |
+| FIL-57 | Instrukcja aktualna | Opisuje oba fillery, Emptying i mycie (29.12.2026) | Potwierdzić opis testami D |
 | FIL-57 | Utrata mostu i ponowne połączenie | Most poprawiany 28.12 | Test E |
 | FIL-57 | Decyzja, czy kod symulacji trafia na `main` | Otwarta | Decyzja D1 |
 | FIL-39c | Cykl fillera przechodzi na sterowniku bez maszyny | Przechodzić ma w symulatorze ME | Testy B i C, decyzja D2 |
@@ -58,6 +58,7 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 12. FL2, 29.12.2026, 08:30–08:36: C1 – Safety o 08:32:56, od razu Aborted i zamknięte zawory dysz; C2 i C3 zgodnie z listą. C5 zrobiony w trakcie produkcji: doszedł brak komunikacji z PDP (`wMBErr8` bit 6) i Aborted. C4: Reset był dopiero po ponownym włączeniu wymiany, więc inicjalizacja przeszła i alarm 140 nie miał kiedy się pojawić. Powtórzyć z Reset przy wyłączonej wymianie.
 13. C4 na FL2, powtórka o 08:39: Reset przy wyłączonej wymianie przerwał inicjalizację alarmem 17 `DripTray` w kroku `CHECK_TRAY`, zanim P1 ruszył. FL2 dostaje czujnik rynienki z FL1 (`ETH_FL1ToFL2_TrayInOk`), więc bez wymiany nie dojdzie do ruchu P1 i alarmu 140. Blokadę P1 przy braku danych sprawdzić na FL1: „Maskuj komunikację” na FL1, P1 wycofany, wymiana wyłączona, Reset w Production.
 14. Blokada P1 na FL1 (08:42:26): maska komunikacji włączona, wymiana wyłączona, P1 wycofany (120). Reset w Production przerwał inicjalizację alarmem 140 `OtherFillerInWrongPos`, P1 nie ruszył z miejsca.
+15. E, 29.12.2026: most FL1 zatrzymany i uruchomiony (08:43:57–08:44:13) bez błędu portu, lista 254 zmiennych znaleziona przez nowy skrypt. Pośrednik wznowił pracę po ok. 10 s. FL1 wylogowany o 08:44:49. Most uruchomiono ponownie ręcznie o 08:45:36, a program nie był pobierany (`.compileinfo` z 07:46), więc samodzielne wznowienie nie jest potwierdzone. W FL2 most i logowanie bez prób.
 
 ### C. Alarmy i wymiana między fillerami
 
@@ -88,9 +89,9 @@ D-3 trwa co najmniej 30 s + opróżnienie zbiornika + 4 × czas sekcji + 32 × c
 
 | Nr | Czynność | Oczekiwany wynik | FL1 | FL2 |
 |---|---|---|---|---|
-| E1 | Zatrzymać most w ME i uruchomić go ponownie | Panel pomarańczowy, potem zielony, bez błędu zajętego portu (10048) | | |
-| E2 | Zatrzymać i uruchomić pośrednik | Strona łączy się sama | | |
-| E3 | Wylogować ME i zalogować ponownie z pobraniem programu | Most wznawia pracę sam. Flagi symulacji trzeba włączyć od nowa | | |
+| E1 | Zatrzymać most w ME i uruchomić go ponownie | Panel pomarańczowy, potem zielony, bez błędu zajętego portu (10048) | OK | do zrobienia |
+| E2 | Zatrzymać i uruchomić pośrednik | Strona łączy się sama | OK | OK |
+| E3 | Wylogować ME i zalogować ponownie z pobraniem programu | Most wznawia pracę sam. Flagi symulacji trzeba włączyć od nowa | do powtórzenia (uwaga 15) | do zrobienia |
 
 ## 3. Decyzje
 
