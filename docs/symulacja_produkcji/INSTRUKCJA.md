@@ -99,7 +99,7 @@ Przygotowanie, dla wybranego filleru:
 1. Wybierz tryb **Emptying** na HMI. PackML przechodzi w Aborted.
 2. **Reset**, poczekaj na Idle, potem **Start**.
 3. Kolejność: dysze do pozycji mycia, spust przez F przy otwartym A i bez ciśnienia w zbiorniku (czas z HMI: „Czas spustu przez zawór F”, 0 = etap pominięty), zamknięcie A i start regulacji ciśnienia, zbiornik do pustego, sekcje O, P, R, S, dysze po kolei. Na końcu dysze wracają i PackML przechodzi w Stopped.
-4. **Stop** albo zmiana trybu przerywa opróżnianie: zawory się zamykają, a J zostaje otwarty jeszcze ok. 10 s. Po Stop jest Stopped, po zmianie trybu Aborted.
+4. **Stop** albo zmiana trybu przerywa opróżnianie: zawory się zamykają, a J zostaje otwarty jeszcze ok. 10 s. Po Stop PackML jest przez ten czas w Stopping, potem Stopped. Po zmianie trybu jest Aborted, a Reset trzyma Clearing do końca spustu. Reset naciśnięty w Stopping nic nie robi.
 
 **Mycie automatyczne**
 
