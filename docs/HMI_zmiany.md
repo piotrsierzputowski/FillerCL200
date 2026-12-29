@@ -425,4 +425,4 @@ Kolumny obu parametrów w bazach receptur zostały. HMI ich już nie pokazuje.
 
 Bez zmian w plikach HMI. Po Stop w trybie Emptying status PackML pokazuje Stopping do końca spustu kolektora (ok. 10 s), dopiero potem Stopped. Po alarmie albo zmianie trybu w czasie opróżniania podobnie: Reset trzyma Clearing do końca spustu. Reset naciśnięty w Stopping albo Clearing nic nie robi, trzeba go nacisnąć ponownie w Stopped.
 
-Tak samo w trybie Cleaning: Stopping trwa do końca zatrzymywania mycia, razem z cofnięciem dysz (kilkanaście sekund). Dotyczy też normalnego końca mycia. Jeśli zatrzymywanie nie skończy się w 45 s, PackML przechodzi do Aborted.
+Tak samo w trybie Cleaning: Stopping trwa do końca zatrzymywania mycia, razem z cofnięciem dysz (kilkanaście sekund). Dotyczy też normalnego końca mycia. Stop w czasie dojazdu dysz do pozycji mycia (także w Venting) trzyma Stopping do końca dojazdu. Jeśli zatrzymywanie nie skończy się w 45 s, PackML przechodzi do Aborted.
