@@ -421,6 +421,8 @@ PLC nie używał tego wyboru: rejestr %MW3126 (`wMB_DrainWay`) był tylko zadekl
 
 Kolumny obu parametrów w bazach receptur zostały. HMI ich już nie pokazuje.
 
-## Opróżnianie: PackML czeka na koniec spustu kolektora (29.12.2026, FL1 = FL2)
+## Opróżnianie i mycie: PackML czeka na koniec zatrzymywania (29.12.2026, FL1 = FL2)
 
 Bez zmian w plikach HMI. Po Stop w trybie Emptying status PackML pokazuje Stopping do końca spustu kolektora (ok. 10 s), dopiero potem Stopped. Po alarmie albo zmianie trybu w czasie opróżniania podobnie: Reset trzyma Clearing do końca spustu. Reset naciśnięty w Stopping albo Clearing nic nie robi, trzeba go nacisnąć ponownie w Stopped.
+
+Tak samo w trybie Cleaning: Stopping trwa do końca zatrzymywania mycia, razem z cofnięciem dysz (kilkanaście sekund). Dotyczy też normalnego końca mycia. Jeśli zatrzymywanie nie skończy się w 45 s, PackML przechodzi do Aborted.
