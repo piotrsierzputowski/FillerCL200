@@ -65,6 +65,8 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 19. D-3 na FL1, 29.12.2026: Execute 09:27:03, dysze w pozycji mycia i F otwarty 09:27:10, F zamknięty 09:27:50, sekcje O, P, R, S po ok. 5 s, dysze 1–32 po kolei 09:28:14–09:29:10. Potem ok. 30 s przerwy z otwartymi zaworami, powrót dysz i Stopped 09:29:49. Bez alarmów.
 20. Przerwania na FL1, 29.12.2026. D-6: zmiany trybu FL2 o 09:33:06–09:33:11 nie zatrzymały FL1. D-4: Stop podczas sekcji O o 09:35:01, N i O zamknięte, J otwarty do 09:35:11, Stopped. Stop podczas spustu przez F (09:33:38) też zamyka F i kończy w Stopped. D-7: Stop o 09:35:59, dysze dojechały do 2800. Po Stop dysze zostają w pozycji mycia, bazuje je dopiero następny Reset. D-5 nie ma w zapisie (tryb FL1 nie był zmieniany).
 21. D-3 na FL1 z czasem spustu 0, po zmianie sekwencji, 29.12.2026: dysze w pozycji mycia, F otwarty i start regulacji ciśnienia 10:32:00, A zamknięty przez cały czas, F zamknięty 10:32:10, potem sekcje O, P, R, S po ok. 5 s i dysze. Zbiornik był pusty, więc F był otwarty tylko przez czas po wykryciu pustego zbiornika (10 s). Wcześniejszy przebieg z 10:14 pokazywał F jako zamknięty, bo most czytał stare wartości po online change.
+22. Nowa kolejność opróżniania na FL1, 29.12.2026, czas spustu 5 s: A i F otwarte 10:37:57 bez regulacji ciśnienia, A zamknięty 10:38:02, start regulacji 10:38:03, F zamknięty 10:38:13, potem sekcje. Drugi raz tak samo od 10:39:34. Zbiornik był pusty w każdym przebiegu. Zmiana trybu o 10:39:02 była podczas spustu przez F, nie podczas sekcji O–S: F i A zamknięte od razu, PackML w Aborted (J nie był otwarty, więc bez 10 s spustu kolektora). Produkcji po opróżnianiu nie ma w zapisie do 10:40.
+23. **Do poprawy w PLC:** Reset w ciągu 10 s po Stop wyłącza uszczelnienia dysz, gdy J jest jeszcze otwarty (Stop 10:36:18, Reset i uszczelnienie OFF 10:36:22, J zamknięty 10:36:28). `MAN_INIT` wyłącza `sealingCleanValve` na początku inicjalizacji, a na koniec spustu kolektora (WAIT_CLEANING_OFF) czeka tylko z ruchem osi.
 
 ### C. Alarmy i wymiana między fillerami
 
@@ -82,9 +84,9 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 |---|---|---|---|---|
 | D-1 | Na HMI wybrać Emptying | PackML w Aborted, tryb EMPTYING w panelu PLC | OK | |
 | D-2 | Reset, Start | Idle, potem Execute. Dysze jadą do pozycji mycia | OK | |
-| D-3 | Pełne opróżnianie | Kolejno: F przez czas z HMI (0 = etap pominięty, A się nie otwiera) z otwartym A i bez ciśnienia, zamknięcie A i start regulacji ciśnienia, zbiornik do pustego, sekcje O, P, R, S, dysze 1–32. Kończy się powrotem dysz i stanem Stopped | czas 0 i pusty zbiornik: OK (uwaga 21). Do zrobienia: 30 s oraz 0 z pełnym zbiornikiem | |
+| D-3 | Pełne opróżnianie | Kolejno: F przez czas z HMI (0 = etap pominięty, A się nie otwiera) z otwartym A i bez ciśnienia, zamknięcie A i start regulacji ciśnienia, zbiornik do pustego, sekcje O, P, R, S, dysze 1–32. Kończy się powrotem dysz i stanem Stopped | kolejność OK przy pustym zbiorniku, czas 0 i 5 s (uwagi 21, 22). Do zrobienia: pełny zbiornik | |
 | D-4 | Stop podczas opróżniania sekcji O–S | Zawory zamknięte, J otwarty ok. 10 s, potem zamknięty. PackML w Stopped | OK (uwaga 20) | |
-| D-5 | Zmiana trybu podczas opróżniania sekcji O–S | Jak D-4, ale PackML w Aborted | do zrobienia | |
+| D-5 | Zmiana trybu podczas opróżniania sekcji O–S | Jak D-4, ale PackML w Aborted | podczas spustu przez F: OK (uwaga 22). Do zrobienia: podczas sekcji O–S | |
 | D-6 | Zmiana trybu na drugim fillerze | Opróżnianie trwa dalej | OK (uwaga 20) | |
 | D-7 | Stop podczas dojazdu dysz do pozycji mycia | **Znane zachowanie:** ruch nie zostaje przerwany (`FB_NOZZLE_POS_CLEAN` nie sprawdza `xStopCleanPos`). Poprawka odłożona, nie jest to błąd symulacji | OK, ruch dokończony po Stop | |
 | D-8 | Powrót do Production, Reset, Start | Produkcja działa jak przed opróżnianiem | | |
