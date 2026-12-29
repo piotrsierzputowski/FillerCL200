@@ -63,6 +63,7 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 17. E3, most z e848bd7: na FL2 wylogowanie i zalogowanie bez pobrania OK (08:58:04–08:58:09, wznowienie samo). Na FL1 pełne pobranie było blokowane (08:56–08:59). ME zgłasza zalogowanie już w trakcie pobierania, most zaczynał wtedy czytać, a odczyt wstrzymywał IDE do 60 s. Teraz most czeka na koniec pobierania i RUN, a limit czekania skrócono do ok. 3 s. Sprawdzone na atrapie ME, w prawdziwym ME do potwierdzenia na obu fillerach.
 18. E3 z mostem 8c3afa1 OK na obu: pełne pobranie przeszło przy działającym moście, a most sam wznowił wymianę po RUN (FL1 09:10:51, FL2 09:12:09). Po każdym pobraniu most zużywa jeden zapasowy uchwyt online, więc po 10 pobraniach trzeba go uruchomić ponownie. Tuż przed pobraniem, po samym zalogowaniu, most zdąży na chwilę ruszyć, stąd pojedyncze błędy w logu.
 19. D-3 na FL1, 29.12.2026: Execute 09:27:03, dysze w pozycji mycia i F otwarty 09:27:10, F zamknięty 09:27:50, sekcje O, P, R, S po ok. 5 s, dysze 1–32 po kolei 09:28:14–09:29:10. Potem ok. 30 s przerwy z otwartymi zaworami, powrót dysz i Stopped 09:29:49. Bez alarmów.
+20. Przerwania na FL1, 29.12.2026. D-6: zmiany trybu FL2 o 09:33:06–09:33:11 nie zatrzymały FL1. D-4: Stop podczas sekcji O o 09:35:01, N i O zamknięte, J otwarty do 09:35:11, Stopped. Stop podczas spustu przez F (09:33:38) też zamyka F i kończy w Stopped. D-7: Stop o 09:35:59, dysze dojechały do 2800. Po Stop dysze zostają w pozycji mycia, bazuje je dopiero następny Reset. D-5 nie ma w zapisie (tryb FL1 nie był zmieniany).
 
 ### C. Alarmy i wymiana między fillerami
 
@@ -81,10 +82,10 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 | D-1 | Na HMI wybrać Emptying | PackML w Aborted, tryb EMPTYING w panelu PLC | OK | |
 | D-2 | Reset, Start | Idle, potem Execute. Dysze jadą do pozycji mycia | OK | |
 | D-3 | Pełne opróżnianie | Kolejno: F przez 30 s, zbiornik do pustego, sekcje O, P, R, S, dysze 1–32. Kończy się powrotem dysz i stanem Stopped | OK (uwaga 19) | |
-| D-4 | Stop podczas opróżniania sekcji O–S | Zawory zamknięte, J otwarty ok. 10 s, potem zamknięty. PackML w Stopped | | |
-| D-5 | Zmiana trybu podczas opróżniania sekcji O–S | Jak D-4, ale PackML w Aborted | | |
-| D-6 | Zmiana trybu na drugim fillerze | Opróżnianie trwa dalej | | |
-| D-7 | Stop podczas dojazdu dysz do pozycji mycia | **Znane zachowanie:** ruch nie zostaje przerwany (`FB_NOZZLE_POS_CLEAN` nie sprawdza `xStopCleanPos`). Poprawka odłożona, nie jest to błąd symulacji | | |
+| D-4 | Stop podczas opróżniania sekcji O–S | Zawory zamknięte, J otwarty ok. 10 s, potem zamknięty. PackML w Stopped | OK (uwaga 20) | |
+| D-5 | Zmiana trybu podczas opróżniania sekcji O–S | Jak D-4, ale PackML w Aborted | do zrobienia | |
+| D-6 | Zmiana trybu na drugim fillerze | Opróżnianie trwa dalej | OK (uwaga 20) | |
+| D-7 | Stop podczas dojazdu dysz do pozycji mycia | **Znane zachowanie:** ruch nie zostaje przerwany (`FB_NOZZLE_POS_CLEAN` nie sprawdza `xStopCleanPos`). Poprawka odłożona, nie jest to błąd symulacji | OK, ruch dokończony po Stop | |
 | D-8 | Powrót do Production, Reset, Start | Produkcja działa jak przed opróżnianiem | | |
 
 D-3 trwa co najmniej 30 s + opróżnienie zbiornika + 4 × czas sekcji + 32 × czas dyszy. Na czas testu warto ustawić na HMI krótkie czasy sekcji i dyszy.
