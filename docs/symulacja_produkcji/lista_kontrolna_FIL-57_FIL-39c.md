@@ -57,6 +57,7 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 11. C4 na FL1 (08:28): po wyłączeniu wymiany alarm 133 braku komunikacji z drugim fillerem i Aborted. Po włączeniu wymiany, skasowaniu alarmu i Reset FL1 doszedł do Idle. Alarm 133 nie był maskowany, bo przycisk „Wyłącz maskę” w C5 wyzerował maski. Samej blokady P1 (alarm 140) ta próba nie sprawdza: P1 stał już na pozycji docelowej, a blokada działa przy ruchu w stronę linii. Sprawdzić na FL2: „Maskuj komunikację” na obu fillerach, P1 wycofany, wymiana wyłączona, Reset w Production.
 12. FL2, 29.12.2026, 08:30–08:36: C1 – Safety o 08:32:56, od razu Aborted i zamknięte zawory dysz; C2 i C3 zgodnie z listą. C5 zrobiony w trakcie produkcji: doszedł brak komunikacji z PDP (`wMBErr8` bit 6) i Aborted. C4: Reset był dopiero po ponownym włączeniu wymiany, więc inicjalizacja przeszła i alarm 140 nie miał kiedy się pojawić. Powtórzyć z Reset przy wyłączonej wymianie.
 13. C4 na FL2, powtórka o 08:39: Reset przy wyłączonej wymianie przerwał inicjalizację alarmem 17 `DripTray` w kroku `CHECK_TRAY`, zanim P1 ruszył. FL2 dostaje czujnik rynienki z FL1 (`ETH_FL1ToFL2_TrayInOk`), więc bez wymiany nie dojdzie do ruchu P1 i alarmu 140. Blokadę P1 przy braku danych sprawdzić na FL1: „Maskuj komunikację” na FL1, P1 wycofany, wymiana wyłączona, Reset w Production.
+14. Blokada P1 na FL1 (08:42:26): maska komunikacji włączona, wymiana wyłączona, P1 wycofany (120). Reset w Production przerwał inicjalizację alarmem 140 `OtherFillerInWrongPos`, P1 nie ruszył z miejsca.
 
 ### C. Alarmy i wymiana między fillerami
 
@@ -65,7 +66,7 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 | C1 | Wyłączyć jeden sygnał Safety w trakcie cyklu | PackML w Aborted, dysze zamknięte | OK (uwaga 9) | OK |
 | C2 | Przywrócić sygnał, skasować alarmy, Reset, Start | Produkcja rusza ponownie | OK | OK |
 | C3 | Zablokować potwierdzenie jednego zaworu w panelu PLC | Pojawia się alarm tego zaworu | OK | OK |
-| C4 | Wyłączyć „Wymiana FL1–FL2”, włączyć ponownie | Blokada P1 reaguje na brak danych, po powrocie wymiany można skasować alarm i pracować | OK dla utraty komunikacji (uwaga 11) | OK, zatrzymuje alarm rynienki (uwaga 13) |
+| C4 | Wyłączyć „Wymiana FL1–FL2”, włączyć ponownie | Blokada P1 reaguje na brak danych, po powrocie wymiany można skasować alarm i pracować | OK (uwagi 11 i 14) | OK, zatrzymuje alarm rynienki (uwaga 13) |
 | C5 | Wyłączyć maskę alarmów na postoju | Dochodzą tylko alarmy braku komunikacji (PSE, PDP, drugi filler, MC, CPX, HMI) | OK (uwaga 10) | OK (uwaga 12) |
 
 ### D. Emptying (FIL-75)
