@@ -73,10 +73,11 @@ BRIDGE_ADDR = ("127.0.0.1", STATIONS[STATION][0])
 TWIN_ADDR = ("127.0.0.1", STATIONS[STATION][1])
 PERIOD_MS = 200                       # pause between ticks (the IDE works in this time)
 RETRY_MS = 1000                       # pause after an error (e.g. logout)
-SPARE_HANDLES = 10                    # online handles prepared at the start, see Bridge.next_handle
+SPARE_HANDLES = 20                    # online handles prepared at the start, see Bridge.next_handle
 NOT_LOGGED_RETRY = 3                  # reads refused with "Not logged in" although logged in -> next handle
 BUSY_FLAGS = 2 + 4 + 64 + 256 + 512 + 1024   # OperatingState: download, online change, run after download, exit, delete, reset
 READY_TICKS = 3                       # PLC in RUN for so many checks after a login -> exchange starts again
+FRESH_S = 5.0                         # new program in the PLC: next handle so many seconds after compileinfo was written
 MAX_ERRORS = 60                       # about 1 min without exchange -> stop
 
 READ_VARS = [                         # until the first subscription; variables of both projects
@@ -274,6 +275,22 @@ def open_project():
         return ""
 
 
+def compile_stamp():
+    """Time of the newest compileinfo of the project (ME writes it at every download and online change), 0 = unknown."""
+    P = System.IO.Path
+    try:
+        path = open_project().rstrip("\\/")
+        for d in (path, P.GetDirectoryName(path)):
+            d = P.Combine(d, ".sidecars")
+            if System.IO.Directory.Exists(d):
+                t = [System.IO.File.GetLastWriteTimeUtc(f).Ticks for f in System.IO.Directory.GetFiles(d, "*.compileinfo")]
+                if t:
+                    return max(t)
+    except Exception:
+        pass
+    return 0
+
+
 class Bridge(object):
     def __init__(self):
         self.station = STATION
@@ -283,6 +300,8 @@ class Bridge(object):
         self.exprs = tuple(READ_VARS)
         self.onl = None
         self.spares = []                          # unused online handles
+        self.stamp = compile_stamp()
+        self.fresh_at = 0                         # time to take a fresh handle, 0 = not needed
         self.not_logged = 0
         self.pending = None                       # variable list to try again with a new online handle
         self.sock = open_socket()
@@ -399,6 +418,20 @@ class Bridge(object):
         self.not_logged = 0
         log("Next online handle, %d left (%s)" % (len(self.spares), why))
 
+    def refresh_handle(self):
+        """A used handle can keep the addresses of the old program without any error: after the online change of
+        29.12.2026 all machine.* variables of FL1 stood still. Every new program -> a handle not used before."""
+        now = compile_stamp()
+        if now != self.stamp:
+            self.stamp = now
+            self.fresh_at = time.time() + FRESH_S
+        if self.fresh_at and time.time() >= self.fresh_at:
+            self.fresh_at = 0
+            if self.spares:
+                self.next_handle("new program in the PLC")
+            else:
+                log("WARNING: new program in the PLC and no spare handle - values may be old, run the script twice (stop, start)")
+
     def busy(self, need_run):
         """Reason not to touch the online handle now, "" = free. During a download is_logged_in is already True:
         a read at that moment waits in the IDE thread and blocks the download (29.12.2026)."""
@@ -493,6 +526,7 @@ class Bridge(object):
             self.errors = 0
             log("Application logged in and running - exchange resumed")
             self.check_sim()
+        self.refresh_handle()
         try:
             self.work()
             if self.errors:

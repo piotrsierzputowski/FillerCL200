@@ -142,8 +142,9 @@ Zmienne wpisuje się online w ME:
 |---|---|
 | `UDP port 5030 is in use` przy starcie mostu | Most jeszcze działa: uruchom skrypt raz, żeby go zatrzymać, potem drugi raz. Jeśli port trzyma Windows (po zatrzymaniu), odczekaj chwilę i spróbuj ponownie. |
 | „aplikacja wylogowana, most czeka na ponowne zalogowanie” | Po ponownym zalogowaniu (np. po pobraniu programu) most ma wznowić pracę sam w kilka sekund od uruchomienia PLC (RUN). W trakcie pobierania i do RUN niczego nie czyta („most czeka na koniec pobierania i RUN w PLC”). Jeśli tego nie zrobi, zatrzymaj go i uruchom ponownie. |
-| „most zatrzymany: kliknij ME Bridge - Start/Stop w ME” | Skończyły się zapasowe uchwyty online (10 na jedno uruchomienie mostu) albo wymiana nie działała ok. minuty. Uruchom most ponownie. |
+| „most zatrzymany: kliknij ME Bridge - Start/Stop w ME” | Skończyły się zapasowe uchwyty online (20 na jedno uruchomienie mostu) albo wymiana nie działała ok. minuty. Uruchom most ponownie. |
 | Panel pokazuje „Brak twin_… w PLC” | W PLC jest program bez kodu twina: skompiluj i pobierz projekt wybranego filleru z gałęzi `twin-simulation`. |
+| Część wartości stoi po pobraniu programu lub online change (np. PackML pokazuje inny stan niż `workState`, zawór F nie świeci) | Stary uchwyt online czyta adresy poprzedniego programu bez błędu. Most sam bierze nowy uchwyt ok. 5 s po pobraniu. Jeśli wartości dalej stoją, zatrzymaj i uruchom most ponownie. |
 | `subscribe refused … Invalid variable reference` dla poprawnych zmiennych | Uchwyt online ME po pobraniu programu jest nieaktualny: most bierze zapasowy, przygotowany przy starcie; jeśli nie pomaga, zatrzymaj i uruchom most ponownie. |
 | Wpisana wartość z HMI wraca do 0 | Zmienna nie jest na liście zapisu mostu (`tools\twin_test\hmi_write_vars.txt`, generowana przez `build_hmi_data.py`); błąd jest w oknie pośrednika. |
 | `write refused (not allowed)` dla wszystkich parametrów | Most nie znalazł listy zapisu. W oknie komunikatów ME jest wtedy `HMI write list: 0 variables`, a pod nim miejsca, w których szukał. Uruchom pośrednika z katalogu repo, a potem most ponownie. Po naprawie wczytaj recepturę jeszcze raz. |
