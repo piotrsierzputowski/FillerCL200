@@ -40,7 +40,21 @@ CASE stationPML.distep_Clearing OF
 	20:
 		stationPML.timeout(IN:= TRUE, PT:=T#2S);
 		IF stationPML.timeout.Q THEN
-			stationPML.distep_Clearing := 1000;	
+			stationPML.timeout(IN:=FALSE, PT:=T#0S);
+			stationPML.distep_Clearing := 30;	
+		END_IF
+		IF stateChangeAborted THEN
+			stationPML.distep_Clearing := 5000;
+		END_IF
+
+	30:
+		// Stopped only when the emptying sequence is over (collector release J 10 s, sealing off)
+		stationPML.timeout(IN:=TRUE, PT:=T#45S);
+		IF (worker_tank_emptying.distep_EmptyingTankAutoClean = E_TankEmptyingWorkerStep.IDLE) THEN
+			stationPML.timeout(IN:=FALSE, PT:=T#0S);
+			stationPML.distep_Clearing := 1000;
+		ELSIF stationPML.timeout.Q THEN
+			stationPML.distep_Clearing := 5000;
 		END_IF
 		IF stateChangeAborted THEN
 			stationPML.distep_Clearing := 5000;
