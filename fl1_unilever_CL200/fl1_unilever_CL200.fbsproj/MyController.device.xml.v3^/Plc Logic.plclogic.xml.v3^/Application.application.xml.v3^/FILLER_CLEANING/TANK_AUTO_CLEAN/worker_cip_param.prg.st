@@ -19,14 +19,11 @@ PROGRAM worker_cip_param
 *)
 VAR
 END_VAR
-VAR CONSTANT	// FIL-19
-	DRAIN_BY_DRAIN_TIME		: REAL := 30.0;	// [s]
-END_VAR
 __IMPLEMENTATION__
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 machine.param.cleaning_param.tankEmptying_timeDrainingByNozzle					:= WORD_TO_REAL(wMB_TankClean_EmptyingNozzleTime);
-machine.param.cleaning_param.tankEmptying_timeDrainingByDrain					:= DRAIN_BY_DRAIN_TIME;
+machine.param.cleaning_param.tankEmptying_timeDrainingByDrain					:= SEL(wMB_TankClean_EmptyingDrainTime = 0, WORD_TO_REAL(wMB_TankClean_EmptyingDrainTime), 30.0);
 machine.param.cleaning_param.tankEmptying_timeAfterEmptying						:= WORD_TO_REAL(wMB_TankClean_EmptyingTankTime);
 machine.param.cleaning_param.tankEmptying_tankEmptyLevel							:= INT_TO_REAL(iTankZeroLevel);
 
