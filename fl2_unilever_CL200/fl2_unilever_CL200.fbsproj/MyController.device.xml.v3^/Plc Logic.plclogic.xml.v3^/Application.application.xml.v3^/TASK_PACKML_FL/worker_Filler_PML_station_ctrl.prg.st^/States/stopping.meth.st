@@ -53,6 +53,7 @@ CASE stationPML.distep_Stopping OF
 	500:
 		machine.state.stoping:= TRUE;
 		g_b_StartTankWithMFill:= FALSE;
+		stationPML.timeout(IN:=FALSE, PT:=T#0S);	// step 120 leaves Q = TRUE, step 510 needs a new timer
 		stationPML.distep_Stopping := 510;
 		IF stateChangeAborted THEN
 			stationPML.distep_Stopping := 5000;
