@@ -179,6 +179,7 @@ xMB_SprayballValve_H12					: BOOL;
 xMB_SprayballValve_H13					: BOOL;
 xMB_MainDrainValve_I					: BOOL;
 xMB_CleaningManifoldValve_J1			: BOOL;
+xMB_AddValveForCleaning_J2				: BOOL;
 xMB_ManifoldValve_P						: BOOL;
 xMB_ManifoldValve_R						: BOOL;
 xMB_ManifoldValve_S						: BOOL;

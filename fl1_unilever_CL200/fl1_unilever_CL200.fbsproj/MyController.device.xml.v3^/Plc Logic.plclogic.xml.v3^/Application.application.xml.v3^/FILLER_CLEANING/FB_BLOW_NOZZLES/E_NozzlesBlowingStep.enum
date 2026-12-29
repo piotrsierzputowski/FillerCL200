@@ -35,7 +35,7 @@ TYPE E_NozzlesBlowingStep :
 	MANIFOLD_CLOSE         := 230,   // close O, P, R, S
 	MANIFOLD_NEXT          := 240,   // next manifold valve
 	NOZZLES_WAIT_PRESSURE  := 250,   // wait for pressure OK
-	NOZZLES_OPEN_COLLECTOR := 300,   // open collector drain valve J
+	NOZZLES_OPEN_COLLECTOR := 300,   // open collector drain valves J1, J2
 	NOZZLE_OPEN            := 310,   // open nozzle
 	NOZZLE_NEXT            := 320,   // close previous nozzle, next nozzle
 	NOZZLE_NEXT_CYCLE      := 330,   // next nozzle blow cycle

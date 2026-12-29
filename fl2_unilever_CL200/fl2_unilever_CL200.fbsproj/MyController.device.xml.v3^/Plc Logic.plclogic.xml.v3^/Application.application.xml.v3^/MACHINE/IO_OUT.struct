@@ -37,7 +37,8 @@ STRUCT
 	RunPermissive								: BOOL;
 	A_MainInletValve							: BOOL; // 1705
 	F_TankDrainValve							: BOOL; // 1707
-	J_CollectorDrainValve						: BOOL; // 1709
+	J1_CollectorDrainValve						: BOOL; // 1709
+	J2_CollectorDrainValve						: BOOL;
 	K_cleaningValve								: BOOL; // 1710
 	D_InletDrainValve							: BOOL; // 1714
 	T_CIP_Valve									: BOOL;

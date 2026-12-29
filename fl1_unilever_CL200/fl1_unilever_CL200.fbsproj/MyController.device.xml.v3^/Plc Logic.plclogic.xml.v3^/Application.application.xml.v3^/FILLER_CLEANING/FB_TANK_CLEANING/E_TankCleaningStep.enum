@@ -38,7 +38,7 @@ TYPE E_TankCleaningStep :
 	SET_PRESSURE         := 505,   // start pressure
 	WAIT_TANK_EMPTY      := 510,   // wait for empty tank (no transition leads here)
 	WAIT_AFTER_EMPTYING  := 520,   // wait after emptying
-	STOP_PRESSURE        := 530,   // stop pressure, close F, J and nozzles
+	STOP_PRESSURE        := 530,   // stop pressure, close F, J1, J2 and nozzles
 	OPEN_INLET_VALVE     := 540,   // open A (1 s) (no transition leads here)
 	CLOSE_INLET_DRAIN    := 550,   // close D (no transition leads here)
 	END                  := 1000,  // end or stop: done

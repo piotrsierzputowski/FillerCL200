@@ -124,7 +124,8 @@ STRUCT
 	vP_ManifoldValve			: FB_ACTUATOR;
 	vR_ManifoldValve			: FB_ACTUATOR;
 	vS_ManifoldValve			: FB_ACTUATOR;
-	vJ_collectorDrainValve		: FB_ACTUATOR;	
+	vJ1_collectorDrainValve		: FB_ACTUATOR;	
+	vJ2_collectorDrainValve		: FB_ACTUATOR;	
 	vK_cleaningValve			: FB_ACTUATOR;
 	
 	vY_RinsingCollectorValve	: FB_ACTUATOR;

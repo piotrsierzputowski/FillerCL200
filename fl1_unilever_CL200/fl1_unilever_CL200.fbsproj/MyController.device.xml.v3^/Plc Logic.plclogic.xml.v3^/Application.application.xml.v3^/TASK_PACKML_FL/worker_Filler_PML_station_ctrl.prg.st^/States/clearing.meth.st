@@ -48,7 +48,7 @@ CASE stationPML.distep_Clearing OF
 		END_IF
 
 	30:
-		// Stopped only when the emptying / washing sequence is over (collector release J 10 s, sealing off) and the nozzles stand still
+		// Stopped only when the emptying / washing sequence is over (collector release J1, J2 10 s, sealing off) and the nozzles stand still
 		stationPML.timeout(IN:=TRUE, PT:=T#45S);
 		IF (worker_tank_emptying.distep_EmptyingTankAutoClean = E_TankEmptyingWorkerStep.IDLE) AND
 			(worker_autoCleaning.distep_AutoCleaning = E_AutoCleaningStep.IDLE) AND

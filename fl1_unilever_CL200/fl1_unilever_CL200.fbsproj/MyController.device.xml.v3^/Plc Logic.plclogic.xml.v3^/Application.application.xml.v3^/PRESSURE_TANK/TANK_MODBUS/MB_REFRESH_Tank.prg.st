@@ -73,7 +73,8 @@ IF xTank_MBStr_STOP OR xStopTank THEN
 	xFlag_MaxTime_Pump_STOP:= FALSE;
 	xTank_Flag_MANUAL:= FALSE;
 	
-	machine.vJ_collectorDrainValve.fastStop ();
+	machine.vJ1_collectorDrainValve.fastStop ();
+	machine.vJ2_collectorDrainValve.fastStop ();
 	
 	xAdjValvePressureControlBuffertank_ControlViaHMI:= FALSE;
 	xAdjValvePressureControlBuffertank_ControlViaPLC:= TRUE;

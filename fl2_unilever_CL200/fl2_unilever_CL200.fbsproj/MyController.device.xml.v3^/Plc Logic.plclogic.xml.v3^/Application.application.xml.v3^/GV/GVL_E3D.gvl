@@ -54,9 +54,13 @@ xOut_S_ManifoldValve				: BOOL;
 xIn_S_ManifoldValveOpen				: BOOL;	
 xIn_S_ManifoldValveClose			: BOOL;	
 
-xOut_J_CollectorDrainValve			: BOOL;
-xOut_J_CollectorDrainValveOpen		: BOOL;
-xOut_J_CollectorDrainValveClose	: BOOL;
+xOut_J1_CollectorDrainValve			: BOOL;
+xOut_J1_CollectorDrainValveOpen		: BOOL;
+xOut_J1_CollectorDrainValveClose	: BOOL;
+
+xOut_J2_CollectorDrainValve			: BOOL;
+xOut_J2_CollectorDrainValveOpen		: BOOL;
+xOut_J2_CollectorDrainValveClose	: BOOL;
 
 
 xOut_J_CleaningManifoldValve		: BOOL;	

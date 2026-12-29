@@ -262,11 +262,12 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesBlowingStep.NOZZLES_OPEN_COLLECTOR:
-vJ_collectorDrainValve.fastStart ();
+vJ1_collectorDrainValve.fastStart ();
+vJ2_collectorDrainValve.fastStart ();
 
 
 TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
-IF NOT(TON_NozzleOpen.Q) AND vJ_collectorDrainValve.state.outOK THEN
+IF NOT(TON_NozzleOpen.Q) AND vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.NOZZLE_OPEN;
 END_IF
 
@@ -465,7 +466,8 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesBlowingStep.END_CLOSE_VALVES:
-vJ_collectorDrainValve.fastStop ();
+vJ1_collectorDrainValve.fastStop ();
+vJ2_collectorDrainValve.fastStop ();
 FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;
 	nozzles[idx].close:= TRUE;	

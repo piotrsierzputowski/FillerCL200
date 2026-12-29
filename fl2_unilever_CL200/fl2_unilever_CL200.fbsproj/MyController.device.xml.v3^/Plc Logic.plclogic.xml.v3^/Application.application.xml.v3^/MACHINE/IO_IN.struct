@@ -97,7 +97,8 @@ STRUCT
 	P_Manifold_9_16_DrainValveOpen				: BOOL;
 	R_Manifold_17_24_DrainValveOpen				: BOOL;
 	S_Manifold_25_32_DrainValveOpen				: BOOL;
-	J_CollectorDrainValveOpen					: BOOL;
+	J1_CollectorDrainValveOpen					: BOOL;
+	J2_CollectorDrainValveOpen					: BOOL;
 	A_MainInletValveClose						: BOOL;
 	D_InletDrainValveClose						: BOOL;
 	F_TankDrainValveClose						: BOOL;
@@ -109,7 +110,8 @@ STRUCT
 	P_Manifold_9_16_DrainValveClose				: BOOL;
 	R_Manifold_17_24_DrainValveClose			: BOOL;
 	S_Manifold_25_32_DrainValveClose			: BOOL;
-	J_CollectorDrainValveClose					: BOOL;
+	J1_CollectorDrainValveClose					: BOOL;
+	J2_CollectorDrainValveClose					: BOOL;
 	PowerOn										: BOOL;
 	Estop_OK									: BOOL;
 	Guard_OK									: BOOL;
