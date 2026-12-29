@@ -46,28 +46,9 @@ END_IF
 (* ################################################# *)
 E_TankEmptyingStep.WAIT_PRESSURE_LOW:
 IF tankPressure.state.rPressureValue < TANK_PRESSURE_RELEASED THEN
-	distep_FB_TankEmptying:= E_TankEmptyingStep.SET_PRESSURE;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.OPEN_DRAIN_VALVES;
 ELSIF NOT(xTankStartEmptying) THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;	
-ELSIF xAlarm THEN
-	distep_FB_TankEmptying:= E_TankEmptyingStep.ERROR;	
-END_IF
-
-(* ################################################# *)
-E_TankEmptyingStep.SET_PRESSURE:
-IF rSetPressure > 0 THEN
-	tankPressure.drive.start();
-ELSE
-	tankPressure.drive.releasePressure();
-END_IF
-distep_FB_TankEmptying:= E_TankEmptyingStep.WAIT_PRESSURE_OK;
-
-(* ################################################# *)
-E_TankEmptyingStep.WAIT_PRESSURE_OK:
-IF tankPressure.state.xPressureValueOk THEN
-	distep_FB_TankEmptying:= E_TankEmptyingStep.OPEN_DRAIN_VALVES;
-ELSIF (NOT xTankStartEmptying) THEN
-	distep_FB_TankEmptying:= E_TankEmptyingStep.ERROR;
 ELSIF xAlarm THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.ERROR;	
 END_IF
@@ -102,15 +83,8 @@ END_IF
 E_TankEmptyingStep.DRAIN_TIMER_RESET:
 TON_DrainingByDrain(IN:= FALSE, PT:= );
 IF (NOT TON_DrainingByDrain.Q) THEN
-	distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_SET_PRESSURE;	
+	distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_BY_DRAIN;	
 END_IF
-
-(* ################################################# *)
-E_TankEmptyingStep.DRAIN_SET_PRESSURE:
-IF rSetPressure > 0 THEN
-	tankPressure.drive.start();
-END_IF
-distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_BY_DRAIN;
 
 (* ################################################# *)
 E_TankEmptyingStep.DRAIN_BY_DRAIN:
@@ -129,10 +103,21 @@ E_TankEmptyingStep.CLOSE_INLET_VALVE:
 vA_MainInletValve.fastStop ();
 
 IF vA_MainInletValve.state.inOK THEN
-	distep_FB_TankEmptying:= E_TankEmptyingStep.EMPTY_TIMER_RESET;
+	distep_FB_TankEmptying:= E_TankEmptyingStep.SET_PRESSURE;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
 END_IF
+
+(* ################################################# *)
+E_TankEmptyingStep.SET_PRESSURE:
+// pressure only now: during the draining through F the liquid has to flow from the pipeline into the tank.
+// No wait for the pressure: F is open, an empty tank would never reach the set value.
+IF rSetPressure > 0 THEN
+	tankPressure.drive.start();
+ELSE
+	tankPressure.drive.releasePressure();
+END_IF
+distep_FB_TankEmptying:= E_TankEmptyingStep.EMPTY_TIMER_RESET;
 
 (* ################################################# *)
 E_TankEmptyingStep.EMPTY_TIMER_RESET:

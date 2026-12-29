@@ -161,6 +161,8 @@ Warunek: wyjaśniony punkt 0.2.
 | 5.18 | FL1+FL2 | Alarm, E-stop i zmiana trybu na HMI w trakcie opróżniania | Opróżnianie się kończy, PackML w Aborted. Po Resecie nic nie rusza samo | FIL-75 | |
 | 5.19 | FL1+FL2 | Po opróżnianiu wrócić kolejno do trybów Production, Cleaning i Venting | Każdy tryb działa jak wcześniej, zawory Bürkert po Resecie w pozycji dla danego trybu | FIL-75 | |
 | 5.20 | FL1+FL2 | Opróżnianie przy podłączonym MC | MC dostaje tryb fillera 3 (Stop) i tryb PackML 7. Wózki stoją albo jadą tylko przy zgodzie `xSafeToMoveCarriers` | FIL-75 | |
+| 5.21 | FL1+FL2 | Opróżnianie z różnym czasem spustu przez F (%MW3112: 0, 10 i 60 s), trace ciśnienia w zbiorniku | Spust trwa zadany czas (0 = 30 s), zbiornik bez ciśnienia, ciecz z rurociągu spływa do zbiornika. Regulacja ciśnienia rusza dopiero po zamknięciu A | – | |
+| 5.22 | FL1+FL2 | Opróżnianie, gdy zbiornik jest pusty już po spuście przez F | Sekwencja się nie zatrzymuje. Sprawdzić, czy ciśnienie zdąży narosnąć przed sekcjami O–S | – | |
 
 ## 6. Dozowanie
 
@@ -209,3 +211,4 @@ Warunek: wyjaśniony punkt 0.2.
 | 28.12.2026 | FIL-74, blokada kolizji osi P: nowe testy 0.12 i 2.27–2.31, zmieniony 2.25 |
 | 28.12.2026 | Jedna pozycja dozowania centrownika PSE, „Go” tylko w trybie ręcznym: nowe testy 2.32–2.34 |
 | 28.12.2026 | FIL-75, Emptying jako tryb PackML: nowe testy 5.17–5.20, zmieniony 5.6 |
+| 29.12.2026 | Opróżnianie: czas spustu z HMI, ciśnienie dopiero po spuście: nowe testy 5.21 i 5.22 |
