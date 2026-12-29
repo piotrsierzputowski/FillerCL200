@@ -456,7 +456,7 @@ Opisy zaworów mają literę i numer, np. „A (V1)   Product feeding valve - pi
 | Plik | Zmiana | Status |
 |---|---|---|
 | `menu.xml` | J2 włączony (ręczne sterowanie i stan, FL1 i FL2), numery V w nazwach zaworów i czasów | w config (niezacommitowane) |
-| `alarms.xml` | ALARM.52 i ALARM.53 (J2) włączone dla PTANK1 i PTANK2, numery V w nagłówkach alarmów krańcówek | w config (niezacommitowane) |
+| `alarms.xml` | ALARM.52 i ALARM.53 (J2) włączone dla PTANK1 i PTANK2, ALARM.48 i ALARM.49 (zawór L) wyłączone, numery V w nagłówkach alarmów krańcówek | w config (niezacommitowane) |
 | `translations.xml` | te same numery w nazwach i opisach, opis zaworu T poprawiony (był skopiowany z zaworu S) | w config (niezacommitowane) |
 
-Zawór dopuszczania powietrza ma teraz opis „U (V5)”, a proporcjonalny zawór upuszczania „M (V101)”. Bez numeru zostały zawory X, H, I (ukryte) i alarmy 48/49 zaworu L, bo nie ma ich w nowej numeracji, oraz opisy czasów sekcji „N+O, N+P, N+R, N+S”.
+Zawór dopuszczania powietrza ma teraz opis „U (V5)”, a proporcjonalny zawór upuszczania „M (V101)”. Bez numeru zostały zawory X, H, I i alarmy 48/49 zaworu L (wszystkie ukryte), bo nie ma ich w nowej numeracji, oraz opisy czasów sekcji „N+O, N+P, N+R, N+S”.
