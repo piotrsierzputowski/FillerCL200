@@ -81,7 +81,7 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 |---|---|---|---|---|
 | D-1 | Na HMI wybrać Emptying | PackML w Aborted, tryb EMPTYING w panelu PLC | OK | |
 | D-2 | Reset, Start | Idle, potem Execute. Dysze jadą do pozycji mycia | OK | |
-| D-3 | Pełne opróżnianie | Kolejno: F przez czas z HMI (0 = 30 s) z otwartym A i bez ciśnienia, zamknięcie A i start regulacji ciśnienia, zbiornik do pustego, sekcje O, P, R, S, dysze 1–32. Kończy się powrotem dysz i stanem Stopped | do powtórzenia po zmianie z 29.12.2026 (przed zmianą OK, uwaga 19) | |
+| D-3 | Pełne opróżnianie | Kolejno: F przez czas z HMI (0 = etap pominięty, A się nie otwiera) z otwartym A i bez ciśnienia, zamknięcie A i start regulacji ciśnienia, zbiornik do pustego, sekcje O, P, R, S, dysze 1–32. Kończy się powrotem dysz i stanem Stopped | do powtórzenia po zmianie z 29.12.2026 (przed zmianą OK, uwaga 19) | |
 | D-4 | Stop podczas opróżniania sekcji O–S | Zawory zamknięte, J otwarty ok. 10 s, potem zamknięty. PackML w Stopped | OK (uwaga 20) | |
 | D-5 | Zmiana trybu podczas opróżniania sekcji O–S | Jak D-4, ale PackML w Aborted | do zrobienia | |
 | D-6 | Zmiana trybu na drugim fillerze | Opróżnianie trwa dalej | OK (uwaga 20) | |
