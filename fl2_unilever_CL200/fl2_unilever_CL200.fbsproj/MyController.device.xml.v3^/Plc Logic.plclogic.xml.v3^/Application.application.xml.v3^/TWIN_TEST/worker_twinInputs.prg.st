@@ -27,8 +27,8 @@ __DECLARATION__
 //    7 P_V27_Manifold_9_16_DrainValve
 //    8 R_V28_Manifold_17_24_DrainValve
 //    9 S_V29_Manifold_25_32_DrainValve
-//   10 J_CollectorDrainValve
-//   11 (free, FIL-63: J2_V11_CollectorDrainValve removed)
+//   10 J1_V10_CollectorDrainValve
+//   11 J2_V11_CollectorDrainValve
 //   12 (free, FIL-63: H_SprayballValve removed)
 //   13 (free, FIL-63: I_SprayballValve removed)
 //   14 CentringDevice (FL1 only, FL2 gets the sensors from FL1)
@@ -85,7 +85,8 @@ axCmd[6]:= machine.io.out.O_V26_Manifold_1_8_DrainValve;	// 6 O_V26_Manifold_1_8
 axCmd[7]:= machine.io.out.P_V27_Manifold_9_16_DrainValve;	// 7 P_V27_Manifold_9_16_DrainValve
 axCmd[8]:= machine.io.out.R_V28_Manifold_17_24_DrainValve;	// 8 R_V28_Manifold_17_24_DrainValve
 axCmd[9]:= machine.io.out.S_V29_Manifold_25_32_DrainValve;	// 9 S_V29_Manifold_25_32_DrainValve
-axCmd[10]:= machine.io.out.J_CollectorDrainValve;	// 10 J_CollectorDrainValve
+axCmd[10]:= machine.io.out.J1_V10_CollectorDrainValve;	// 10 J1_V10_CollectorDrainValve
+axCmd[11]:= machine.io.out.J2_V11_CollectorDrainValve;	// 11 J2_V11_CollectorDrainValve
 axCmd[14]:= machine.io.out.CentringDevice;	// 14 CentringDevice
 axCmd[15]:= machine.io.out.Tray;	// 15 Tray
 axCmd[16]:= machine.safetyStatus.fillerRDY;	// 16 AirFL1

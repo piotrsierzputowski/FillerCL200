@@ -601,11 +601,11 @@ const MODELS={
     beamBottom:289,colX0:-809,pitch:160,ncol:16,stz:-1508,rowOff:80,beamZ:{A:-2333,B:-783},
     // process valves of FL1 found in the CAD model (centre of the parts [mm], radius): the parts inside go green while the valve is open.
     // A, T, D, F at the tank (FL2: tank turned by 180 deg), O, R next to nozzles 1 and 17, P, S next to 16 and 32 (FL2: mirrored in Z),
-    // J1/J2 = J at the drain end of the two washing-collector pipes, Y, Z at their other end; N (feed of the flowmeter collector) only in the FL1 CAD.
-    // 5th value = layer (3 tanks and pipes, 6 washing collector), a digit after the letter = another part of the same valve
+    // J1, J2 = drain end of the two washing-collector pipes, Y, Z at their other end; N (feed of the flowmeter collector) only in the FL1 CAD.
+    // 5th value = layer (3 tanks and pipes, 6 washing collector), _2 = another part of the same valve
     valves:{tankC:[-1564,-1557.5],zMirror:-3115,tank:{A:[-1745,620,-28,120],T:[-1770,329,-60,120],D:[-1745,79,-360,120],F:[-1564,-397,-409,170]},
       col:{O:[-1067,-235,-700,150,3],R:[-1067,-250,60,150,3],P:[1930,-235,-700,150,3],S:[1930,-250,60,150,3],
-        J1:[-1104,-180,-706,110,6],J2:[-1104,-180,-866,110,6],J3:[-1100,-410,-703,50,6],J4:[-1100,-410,-863,50,6],Y:[1591,-300,-703,45,6],Z:[1591,-300,-863,45,6]},
+        J1:[-1104,-180,-706,110,6],J2:[-1104,-180,-866,110,6],J1_2:[-1100,-410,-703,50,6],J2_2:[-1100,-410,-863,50,6],Y:[1591,-300,-703,45,6],Z:[1591,-300,-863,45,6]},
       fl1:{N:[-1056,-560,-183,160,3]}},
     frameY:-1215,frame:{od:'dolnej powierzchni profilu ramy',nad:'dolną powierzchnią profilu ramy'},tipAtZero:1170,centr:{yMin:-320,zMin:-2200,zMax:-1250,topY:-65,colYMin:-615,colZMax:-2075,skip:[591],
       // two strip pairs (one per bottle row, movable sets 5 and 6): the strips of a pair close onto the necks from both sides
@@ -891,12 +891,12 @@ function hydroFor(Q){
 /* ---------- maintenance sequences: venting and CIP ----------
    Built from the PLC programs: worker_autoVenting + FB_AUTO_VENTING (venting), worker_autoCleaning + FB_CLEAN_CONNECTION,
    FB_TANK_CLEANING, FB_CLEAN_NOZZLES, FB_BLOW_NOZZLES (CIP), FB_NOZZLE_POS_CLEAN (beam to the cleaning manifold).
-   CL170 runs fl1_unilever, CL200 runs fl1_unilever_CL200 (FIL-56/63: no X, H, I; J instead of J1, J2), CL100 runs fl1_CL100 (one filler with 16 nozzles, CIP signals simulated by signalsSim_MAV).
+   CL170 runs fl1_unilever, CL200 runs fl1_unilever_CL200 (FIL-56/63: no X, H, I), CL100 runs fl1_CL100 (one filler with 16 nozzles, CIP signals simulated by signalsSim_MAV).
    Each step lists the open valves; the flow path is found from them on the piping graph of the schematic. */
 const IS100=MD.key==='cl100';
 const SEGV=NNOZ>16?['O','P','R','S']:['R','S'];          // manifold drain valve per 8 nozzles
-const IS200=MD.key==='cl200';                             // fl1_unilever_CL200 (symulacja_mycia_FL1 / symulacja_odpowietrzania_FL1): FIL-63 no sprayball valves H, I; one drain J instead of J1, J2
-const JV=IS100||IS200?['J']:['J1','J2'];                   // drains of the cleaning collector under the nozzles
+const IS200=MD.key==='cl200';                             // fl1_unilever_CL200 (symulacja_mycia_FL1 / symulacja_odpowietrzania_FL1): FIL-63 no sprayball valves H, I
+const JV=IS100?['J']:['J1','J2'];                   // drains of the cleaning collector under the nozzles
 const HI=IS200?[]:['H','I'];                               // sprayball valves (CL200: T feeds the sprayballs directly)
 const RV=IS200?['Y','Z']:['X','Y','Z'];                    // final rinse of the cleaning collector (CL200: valve X removed, FIL-56)
 const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);   // nozzle numbers (1-based)
@@ -1058,10 +1058,10 @@ function wetStage(st,ph,fl){
   } else if(IS200){
     add({plc:'110',ph,n:'A otwarty, D zamknięty; CIP_supply, CIP_ready, pompa powrotna',d:2,open:['A'],src:['sup']});
     SEGV.forEach((v,k)=>add({plc:'150–180',ph,n:`Sekcja kolektora nalewaków ${k*8+1}–${k*8+8}: CIP → A → zbiornik → N → kolektor → spust ${v} (${fmt(q.sqCMan,0)} s, %MW475); poziom < min zamyka N do odbudowy poziomu`,d:q.sqCMan+1,open:['A','N',v],src:['sup']}));
-    add({plc:'230',ph,n:'Zamknięte O, P, R, S; otwarty J, N zostaje otwarty',d:1,open:['A','N',...JV],src:['sup']});
+    add({plc:'230',ph,n:'Zamknięte O, P, R, S; otwarte '+JV.join(', ')+', N zostaje otwarty',d:1,open:['A','N',...JV],src:['sup']});
     let r=0;
     while(c<T2){ r++; for(const [g,nz] of GRP200.entries()){ if(c>=T2) break;
-      add({plc:'410',ph,n:`Grupa ${g+1} (nalewaki ${nz.join(', ')}; cykl ${r}) otwarta ${fmt(q.sqCNozT,0)} s (%MW486, grupowanie po 8): CIP → A → zbiornik → N → węże → przepływomierze → Bürkert 100 % → nalewaki → kolektor myjący → J`,d:Math.min(q.sqCNozT,Math.max(0.5,T2-c)),open:['A','N',...JV],noz:nz,src:['sup']});
+      add({plc:'410',ph,n:`Grupa ${g+1} (nalewaki ${nz.join(', ')}; cykl ${r}) otwarta ${fmt(q.sqCNozT,0)} s (%MW486, grupowanie po 8): CIP → A → zbiornik → N → węże → przepływomierze → Bürkert 100 % → nalewaki → kolektor myjący → ${JV.join(', ')}`,d:Math.min(q.sqCNozT,Math.max(0.5,T2-c)),open:['A','N',...JV],noz:nz,src:['sup']});
       add({plc:'415–420',ph,n:'Nalewaki zamknięte 0,5 s',d:0.5,open:['A','N',...JV],src:['sup']}); } }
     add({plc:'435',ph,n:'Koniec etapu: Blow request = 1, D otwarty, 1 s i czekanie na CIP_BlowReady',d:1,open:['A','N','D',...JV],src:['sup']});
     add({plc:'440',ph,n:'Zamknięty A, CIP_supply = 0',d:0.5,open:['N','D',...JV],src:['tank']});
@@ -1101,7 +1101,7 @@ function blowing(st,ph){
   } else if(IS200){
     st(Object.assign({plc:'400–410',ph,n:'Zrzut ciśnienia, nalewaki zamknięte; O, P, R, S otwarte do spadku ciśnienia < 0,2 bar (5 s)',d:5,open:['N',...SEGV],src:['tank']},a));
     st(Object.assign({plc:'420–430',ph,n:'O, P, R, S zamknięte, 15 s',d:15},a));
-    st(Object.assign({plc:'1000–1240',ph,n:'Bürkert do nastawy, zamknięcie zaworów i nalewaków, J otwarty jeszcze 5 s, potem zamknięty; CIP_supply, pompa i Blow request OFF',d:5,open:[...JV]},a));
+    st(Object.assign({plc:'1000–1240',ph,n:'Bürkert do nastawy, zamknięcie zaworów i nalewaków, J1 i J2 otwarte jeszcze 5 s, potem zamknięte; CIP_supply, pompa i Blow request OFF',d:5,open:[...JV]},a));
   } else st(Object.assign({plc:'400–430',ph,n:'Zrzut ciśnienia, nalewaki zamknięte, 5 s + 15 s; Bürkert do nastawy',d:20},a));
 }
 
@@ -2154,7 +2154,7 @@ function buildValves(){
   [3,6].forEach(l=>layerGroups[l].traverse(o=>{ if(!o.isInstancedMesh||(MD.seals&&MD.seals.bases.includes(o.userData.b))) return;   // sealing cups: paintSeals
     if(!o.geometry.boundingBox) o.geometry.computeBoundingBox(); o.geometry.boundingBox.getCenter(C);
     for(let i=0;i<o.count;i++){ o.getMatrixAt(i,M); all.push([o,i,p.copy(C).applyMatrix4(M).applyMatrix4(o.matrixWorld).clone(),l]); } }));
-  const pick=(line,key,x,y,z,r,lay)=>{ const c=new THREE.Vector3(x,y,z), id=key.replace(/\d+$/,''), L=VLV[line][id]=VLV[line][id]||[];
+  const pick=(line,key,x,y,z,r,lay)=>{ const c=new THREE.Vector3(x,y,z), id=key.replace(/_\d+$/,''), L=VLV[line][id]=VLV[line][id]||[];
     all.forEach(([o,i,q,l])=>{ if((lay==null||l===lay)&&q.distanceTo(c)<r&&!L.some(e=>e[0]===o&&e[1]===i)){ if(!o.instanceColor){ for(let k=0;k<o.count;k++) o.setColorAt(k,W); o.material.needsUpdate=true; } L.push([o,i]); } }); };
   const [cx,cz]=V.tankC;
   for(const id in V.tank){ const [x,y,z,r]=V.tank[id]; pick('FL1',id,x,y,z,r); pick('FL2',id,2*cx-x,y,2*cz-z,r); }
@@ -2465,12 +2465,12 @@ const lvFiller=plc=>({plc,act:LV_BEAM[plc],bz:[],bp:[],z:null,zT:null,h:null,pSh
 // shared by both fillers: bottles, carriers, centring device and tray (controlled by FL1)
 const LV={on:false,f:{},bc:[],open:1,fill:new Array(NNOZ).fill(0),n:0,moving:false,mvT:0,sConv:1,by:'',tray:0,tTgt:null,cTgt:null,cAct:null,cSet:null};
 LV_PLCS.forEach(p=>{ LV.f[p]=lvFiller(p); });
-const LV_VBIT={A:0,D:1,T:2,Y:3,Z:4,N:5,O:6,P:7,R:8,S:9,J:10};   // bits of twin_dwCmd (worker_twinInputs); F has no twin model: output
+const LV_VBIT={A:0,D:1,T:2,Y:3,Z:4,N:5,O:6,P:7,R:8,S:9,J1:10,J2:11};   // bits of twin_dwCmd (worker_twinInputs); F has no twin model: output
 const LV_DONE=[0,1,2].map(i=>'machine.filler_data_station.StationOut.Done['+i+']');
 const LV_START=[0,1,2].map(i=>'machine.filler_data_station.StationIn.Start['+i+']');
 const LV_SUBS=['rActPosNozzle','twin_lrPosP1','wMB_ServoPush_PosWait','wMB_ServoPush_PosFilling',
   'twin_aAx[1].iHomeStep','twin_aAx[2].iHomeStep','machine.state.initializationRunning','twin_dwCmd',
-  'wMBDos_NozzleOut01_16','wMBDos_NozzleOut17_32','xMB_PackMLmodeState','twin_xSimMC','twin_iMcStep','ETH_FLToMC_SDI_Out.xSafeToMoveCarriers','machine.io.out.F_TankDrainValve','machine.io.out.NozzleSealingCleanValve','twin_rFlowRate'].concat(LV_DONE,LV_START);
+  'wMBDos_NozzleOut01_16','wMBDos_NozzleOut17_32','xMB_PackMLmodeState','twin_xSimMC','twin_iMcStep','ETH_FLToMC_SDI_Out.xSafeToMoveCarriers','machine.io.out.F_V4_TankDrainValve','machine.io.out.NozzleSealingCleanValve','twin_rFlowRate'].concat(LV_DONE,LV_START);
 const LV_SUBS_FL1=['machine.io.in.CentrOpenSensor','machine.io.in.CentrCloseSensor','wMB_ActPosFillerCentr_PSE','wMB_FillerCentrPosition'];   // centring device
 const LV_STATES=['Undefined','Clearing','Stopped','Starting','Idle','Suspended','Execute','Stopping','Aborting','Aborted','Holding','Held','Unholding','Suspending','Unsuspending','Resetting','Completing','Complete'];
 const TP=plc=>(window.twinPLCs||{})[plc];
@@ -2506,7 +2506,7 @@ function lvSample(plc){
   F.pf=pf!=null&&pf>10?pf:null; lvPush(F.bp,p1);
   const hn=lvNum('twin_aAx[1].iHomeStep'), hp=lvNum('twin_aAx[2].iHomeStep');
   F.home=hn===10||hn===20?'homing N1':hp===10||hp===20?'homing P1':lvBool('machine.state.initializationRunning')?'inicjalizacja':'';
-  const cmd=lvNum('twin_dwCmd'); F.vCmd=cmd; F.vF=lvBool('machine.io.out.F_TankDrainValve')===true;   // process valves (green in 3D)
+  const cmd=lvNum('twin_dwCmd'); F.vCmd=cmd; F.vF=lvBool('machine.io.out.F_V4_TankDrainValve')===true;   // process valves (green in 3D)
   F.vSeal=lvBool('machine.io.out.NozzleSealingCleanValve')===true;   // sealing cups (light green in 3D)
   if(plc==='FL1'){
     // centring device: command (twin model, bit 14 = close) moves it, the end sensors confirm
@@ -2773,9 +2773,9 @@ const COMM_MASK={E:{0:0x2002,2:0xF910,8:0x80E0,9:0x0038},T:{0:0x2002}};
 const ALW=[].concat([...Array(10).keys()].map(i=>['E',i,'twin_wErrRaw'+i,'twin_wErrMask'+i,'wMBErr'+i]),
                     [...Array(5).keys()].map(i=>['T',i,'twin_wTankRaw'+i,'twin_wTankMask'+i,'g_W_Tank_MBErr'+i]));
 // simulated feedback (PLC: TWIN_TEST/worker_twinInputs); index = bit in twin_dw*; [name, active end, idle end]; null = free bit (FIL-63)
-const ELM=[['Zawór A','otwarty','zamknięty'],['Zawór D','otwarty','zamknięty'],['Zawór T','otwarty','zamknięty'],['Zawór Y','otwarty','zamknięty'],
-  ['Zawór Z','otwarty','zamknięty'],['Zawór N','otwarty','zamknięty'],['Zawór O','otwarty','zamknięty'],['Zawór P','otwarty','zamknięty'],
-  ['Zawór R','otwarty','zamknięty'],['Zawór S','otwarty','zamknięty'],['Zawór J','otwarty','zamknięty'],null,
+const ELM=[['Zawór A (V1)','otwarty','zamknięty'],['Zawór D (V6)','otwarty','zamknięty'],['Zawór T (V2)','otwarty','zamknięty'],['Zawór Y (V31)','otwarty','zamknięty'],
+  ['Zawór Z (V32)','otwarty','zamknięty'],['Zawór N (V25)','otwarty','zamknięty'],['Zawór O (V26)','otwarty','zamknięty'],['Zawór P (V27)','otwarty','zamknięty'],
+  ['Zawór R (V28)','otwarty','zamknięty'],['Zawór S (V29)','otwarty','zamknięty'],['Zawór J1 (V10)','otwarty','zamknięty'],['Zawór J2 (V11)','otwarty','zamknięty'],
   null,null,['Centrownik','zamknięty','otwarty'],['Rynienka','wysunięta','schowana'],
   ['Powietrze FL1 (fillerRDY)','ciśnienie','zawór zamkn. (Confirm)'],['Powietrze zbiornik 1','ciśnienie','zawór zamkn. (Confirm)'],['Powietrze zbiornik 2','ciśnienie','zawór zamkn. (Confirm)']];
 const SIMV=['twin_xSimInputs','twin_dwCmd','twin_dwFbActive','twin_dwFbIdle','twin_dwNoFbActive','twin_dwNoFbIdle','twin_xKeyReset','twin_xKeyUnlock'];

@@ -57,9 +57,9 @@ const COMM_MASK={E:{0:0x2002,2:0xF910,8:0x80E0,9:0x0038},T:{0:0x2002}};
 const ALW=[].concat([...Array(10).keys()].map(i=>['E',i,'twin_wErrRaw'+i,'twin_wErrMask'+i,'wMBErr'+i]),
                     [...Array(5).keys()].map(i=>['T',i,'twin_wTankRaw'+i,'twin_wTankMask'+i,'g_W_Tank_MBErr'+i]));
 // simulated feedback (PLC: TWIN_TEST/worker_twinInputs); index = bit in twin_dw*; [name, active end, idle end]; null = free bit (FIL-63)
-const ELM=[['Zawór A','otwarty','zamknięty'],['Zawór D','otwarty','zamknięty'],['Zawór T','otwarty','zamknięty'],['Zawór Y','otwarty','zamknięty'],
-  ['Zawór Z','otwarty','zamknięty'],['Zawór N','otwarty','zamknięty'],['Zawór O','otwarty','zamknięty'],['Zawór P','otwarty','zamknięty'],
-  ['Zawór R','otwarty','zamknięty'],['Zawór S','otwarty','zamknięty'],['Zawór J','otwarty','zamknięty'],null,
+const ELM=[['Zawór A (V1)','otwarty','zamknięty'],['Zawór D (V6)','otwarty','zamknięty'],['Zawór T (V2)','otwarty','zamknięty'],['Zawór Y (V31)','otwarty','zamknięty'],
+  ['Zawór Z (V32)','otwarty','zamknięty'],['Zawór N (V25)','otwarty','zamknięty'],['Zawór O (V26)','otwarty','zamknięty'],['Zawór P (V27)','otwarty','zamknięty'],
+  ['Zawór R (V28)','otwarty','zamknięty'],['Zawór S (V29)','otwarty','zamknięty'],['Zawór J1 (V10)','otwarty','zamknięty'],['Zawór J2 (V11)','otwarty','zamknięty'],
   null,null,['Centrownik','zamknięty','otwarty'],['Rynienka','wysunięta','schowana'],
   ['Powietrze FL1 (fillerRDY)','ciśnienie','zawór zamkn. (Confirm)'],['Powietrze zbiornik 1','ciśnienie','zawór zamkn. (Confirm)'],['Powietrze zbiornik 2','ciśnienie','zawór zamkn. (Confirm)']];
 const SIMV=['twin_xSimInputs','twin_dwCmd','twin_dwFbActive','twin_dwFbIdle','twin_dwNoFbActive','twin_dwNoFbIdle','twin_xKeyReset','twin_xKeyUnlock'];

@@ -39,8 +39,10 @@ machine.io.in.R_V28_Manifold_17_24_DrainValveOpen:= (twin_dwFbActive AND DWORD#1
 machine.io.in.R_V28_Manifold_17_24_DrainValveClose:= (twin_dwFbIdle AND DWORD#16#100) <> 0;	// R_V28_Manifold_17_24_DrainValve
 machine.io.in.S_V29_Manifold_25_32_DrainValveOpen:= (twin_dwFbActive AND DWORD#16#200) <> 0;	// S_V29_Manifold_25_32_DrainValve
 machine.io.in.S_V29_Manifold_25_32_DrainValveClose:= (twin_dwFbIdle AND DWORD#16#200) <> 0;	// S_V29_Manifold_25_32_DrainValve
-machine.io.in.J_CollectorDrainValveOpen:= (twin_dwFbActive AND DWORD#16#400) <> 0;	// J_CollectorDrainValve
-machine.io.in.J_CollectorDrainValveClose:= (twin_dwFbIdle AND DWORD#16#400) <> 0;	// J_CollectorDrainValve
+machine.io.in.J1_V10_CollectorDrainValveOpen:= (twin_dwFbActive AND DWORD#16#400) <> 0;	// J1_V10_CollectorDrainValve
+machine.io.in.J1_V10_CollectorDrainValveClose:= (twin_dwFbIdle AND DWORD#16#400) <> 0;	// J1_V10_CollectorDrainValve
+machine.io.in.J2_V11_CollectorDrainValveOpen:= (twin_dwFbActive AND DWORD#16#800) <> 0;	// J2_V11_CollectorDrainValve
+machine.io.in.J2_V11_CollectorDrainValveClose:= (twin_dwFbIdle AND DWORD#16#800) <> 0;	// J2_V11_CollectorDrainValve
 worker_twinStation.stFesto ();		// centring device and tray
 // valves without position sensors (as in worker_festo_in)
 machine.io.in.F_V4_TankDrainValveClose:= TRUE;
