@@ -165,6 +165,7 @@ Warunek: wyjaśniony punkt 0.2.
 | 5.22 | FL1+FL2 | Opróżnianie, gdy zbiornik jest pusty już po spuście przez F | Sekwencja się nie zatrzymuje. Sprawdzić, czy ciśnienie zdąży narosnąć przed sekcjami O–S | – | |
 | 5.23 | FL1+FL2 | Tryb Emptying: w trakcie opróżniania zmiana trybu albo alarm (e-stop wciśnięty: osobno). Zaraz potem Reset | PackML jest w Aborted, po Reset w Clearing do końca spustu kolektora (J 10 s, uszczelnienia wyłączone), dopiero potem Stopped. Po e-stopie zawory i uszczelnienia wyłączają się od razu, bez czekania | FIL-75 | |
 | 5.24 | FL1+FL2 | Pełne mycie do końca, bez Stop. Osobno: alarm albo zmiana trybu w trakcie mycia i zaraz potem Reset | Po końcu mycia PackML jest w Stopping, aż dysze wrócą, potem Stopped. Po alarmie Reset trzyma Clearing do końca spustu kolektora | FIL-50b | |
+| 5.25 | FL1+FL2 | Emptying, mycie i odpowietrzanie: Stop w czasie dojazdu dysz do pozycji mycia. Osobno: zmiana trybu w tym czasie i zaraz potem Reset | Dysze kończą dojazd (ruch nie jest przerywany), PackML do tego czasu jest w Stopping albo Clearing, dopiero potem Stopped. Lampki osłon nie pokazują odblokowania, gdy dysze jadą po Stop. Po dojeździe uszczelnienia zostają włączone do Reset | FIL-75 | |
 
 ## 6. Dozowanie
 
@@ -216,3 +217,4 @@ Warunek: wyjaśniony punkt 0.2.
 | 29.12.2026 | Opróżnianie: czas spustu z HMI, ciśnienie dopiero po spuście: nowe testy 5.21 i 5.22 |
 | 29.12.2026 | Opróżnianie: PackML czeka w Stopping i Clearing na koniec spustu kolektora: zmieniony 5.6, nowy 5.23 |
 | 29.12.2026 | Mycie: PackML czeka w Stopping i Clearing na koniec sekwencji: zmieniony 2.6, nowy 5.24 |
+| 29.12.2026 | PackML czeka w Stopping i Clearing także na koniec ruchu dysz do pozycji mycia: nowy 5.25 |
