@@ -73,6 +73,8 @@ BRIDGE_ADDR = ("127.0.0.1", STATIONS[STATION][0])
 TWIN_ADDR = ("127.0.0.1", STATIONS[STATION][1])
 PERIOD_MS = 200                       # pause between ticks (the IDE works in this time)
 RETRY_MS = 1000                       # pause after an error (e.g. logout)
+SPARE_HANDLES = 10                    # online handles prepared at the start, see Bridge.next_handle
+NOT_LOGGED_RETRY = 3                  # reads refused with "Not logged in" although logged in -> next handle
 MAX_ERRORS = 60                       # about 1 min without exchange -> stop
 
 READ_VARS = [                         # until the first subscription; variables of both projects
@@ -278,6 +280,8 @@ class Bridge(object):
         self.names = list(READ_VARS)
         self.exprs = tuple(READ_VARS)
         self.onl = None
+        self.spares = []                          # unused online handles
+        self.not_logged = 0
         self.pending = None                       # variable list to try again with a new online handle
         self.sock = open_socket()
         self.seq = 0
@@ -288,7 +292,6 @@ class Bridge(object):
         self.t_work = []
         self.writes = 0
         self.errors = 0
-        self.wait_ticks = 0                  # ticks without login
         self.paused = False
         self.stopped = False
         self.in_tick = False
@@ -308,6 +311,8 @@ class Bridge(object):
             log("Login...")
             self.onl.login(_change_option.Keep, False)
         self.onl.read_values(self.exprs)
+        for _ in range(SPARE_HANDLES):
+            self.spares.append(_online.create_online_application(app))
 
     def check_sim(self):
         sim = simulation_mode()
@@ -347,11 +352,13 @@ class Bridge(object):
             self.timer.Dispose()
         except Exception:
             pass
-        try:
-            if self.onl is not None:
-                self.onl.Dispose()
-        except Exception:
-            pass
+        for h in [self.onl] + self.spares:
+            try:
+                if h is not None:
+                    h.Dispose()
+            except Exception:
+                pass
+        self.spares = []
         log("Bridge stopped after %d cycles" % self.seq)
 
     def restart(self, interval):
@@ -370,15 +377,38 @@ class Bridge(object):
         finally:
             self.in_tick = False
 
-    def reconnect(self):
-        """After a logout / download the online handle can stay 'Not logged in' although the application
-        is logged in again: drop it, the next tick creates a new one."""
+    def next_handle(self, why):
+        """Drops the online handle and takes a spare one. After a download the used handle refuses its variables
+        ("Invalid variable reference"). A new handle cannot be created here: outside of a script run (timer tick)
+        create_online_application always fails with "Stack empty", so the spares are created in connect()."""
         try:
             if self.onl is not None:
                 self.onl.Dispose()
         except Exception:
             pass
-        self.onl = None
+        self.onl = self.spares.pop(0) if self.spares else None
+        self.not_logged = 0
+        log("Next online handle, %d left (%s)" % (len(self.spares), why))
+
+    def find_logged(self):
+        """While waiting for the login: a spare handle that reports it goes first, the present one is kept as spare."""
+        for h in list(self.spares):
+            try:
+                if h.is_logged_in:
+                    self.spares.remove(h)
+                    self.spares.append(self.onl)
+                    self.onl = h
+                    return True
+            except Exception:
+                pass
+        return False
+
+    def give_up(self, why):
+        log(why)
+        self.send({"error": "most zatrzymany: kliknij ME Bridge - Start/Stop w ME (%s)" % why})
+        if System.AppDomain.CurrentDomain.GetData(KEY) is self:
+            System.AppDomain.CurrentDomain.SetData(KEY, None)
+        self.stop()
 
     def project_gone(self):
         """True when the project of this bridge was closed (3 ticks in a row) or another one is open here."""
@@ -398,24 +428,25 @@ class Bridge(object):
             return
         # The user logged out: wait, never log in by ourselves (the user must be able to log out,
         # e.g. to download a new version). Exchange resumes when the user logs in again.
+        if self.onl is None:
+            self.give_up("No online handle left - bridge stopped, run the script again")
+            return
+        why = ""
         try:
-            if self.onl is None:                  # new online handle (after reconnect), without logging in
-                self.onl = _online.create_online_application(_projects.primary.active_application)
             logged = self.onl.is_logged_in
-        except Exception:
+        except Exception as ex:
             logged = False
+            why = " (%s)" % ex
+        if not logged:
+            logged = self.paused and self.find_logged()
         if not logged:
             if not self.paused:
                 self.paused = True
-                log("Application logged out - bridge waits for login (run the script again to stop)")
+                log("Application logged out - bridge waits for login (run the script again to stop)" + why)
                 self.send({"error": "ME: aplikacja wylogowana, most czeka na ponowne zalogowanie"})
             self.drain()
-            self.wait_ticks += 1
-            if self.wait_ticks % 5 == 0:          # a handle created during a download never reports the login: take a new one
-                self.reconnect()
             self.restart(RETRY_MS)
             return
-        self.wait_ticks = 0
         if self.paused:
             self.paused = False
             log("Application logged in again - exchange resumed")
@@ -425,22 +456,25 @@ class Bridge(object):
             if self.errors:
                 log("Exchange resumed after %d errors" % self.errors)
             self.errors = 0
+            self.not_logged = 0
             self.timer.Interval = PERIOD_MS
         except Exception as ex:
-            self.errors += 1
-            if "Not logged in" in str(ex) or "Invalid variable reference" in str(ex):
-                self.reconnect()                  # stale online handle (logout, download): a new one next tick
             if self.stopped:
                 return
+            self.errors += 1
             if self.errors == 1 or self.errors % 10 == 0:
                 log("Error (%d): %s" % (self.errors, ex))
                 flog(traceback.format_exc())
             if self.errors >= MAX_ERRORS:
-                log("%d errors in a row - bridge stopped, run the script again" % MAX_ERRORS)
-                if System.AppDomain.CurrentDomain.GetData(KEY) is self:
-                    System.AppDomain.CurrentDomain.SetData(KEY, None)
-                self.stop()
+                self.give_up("%d errors in a row - bridge stopped, run the script again" % MAX_ERRORS)
                 return
+            msg = str(ex).lower()
+            if "invalid variable reference" in msg:
+                self.next_handle(ex)
+            elif "not logged in" in msg:          # a logout: the next tick sees it and waits, the handle stays
+                self.not_logged += 1
+                if self.not_logged >= NOT_LOGGED_RETRY:
+                    self.next_handle(ex)
             self.restart(RETRY_MS)
             return
         self.restart(self.timer.Interval)
@@ -484,16 +518,13 @@ class Bridge(object):
                     self.pending = names          # not a bad expression: again after the login
                     raise
                 # Is it the expression or the online handle (after a download / online change the handle can refuse
-                # valid expressions)? The list read so far tells. Never renew the handle here: a new handle created
-                # in the same tick failed with "Stack empty" and the application was reported as logged out
-                # (28.12.2026, 4 of 4 cases, e.g. one misspelled variable).
+                # valid expressions)? The list read so far tells.
                 if self.pending is None:
                     try:
                         if self.exprs:
                             self.onl.read_values(self.exprs)
                     except Exception as err2:
-                        self.pending = names      # the handle: the next tick takes a new one and tries the list once more
-                        self.reconnect()
+                        self.pending = names      # the handle: tick() takes the next one and tries the list once more
                         raise Exception("online handle refuses known variables: %s" % err2)
                 self.pending = None
                 bad = self.find_bad(names)
@@ -506,8 +537,6 @@ class Bridge(object):
         log("Subscribed %d variables" % len(names))
 
     def work(self):
-        if self.onl is None:
-            self.connect()
         ta = time.time()
         self.seq += 1
         if self.seq % SIM_CHECK_EVERY == 0:
