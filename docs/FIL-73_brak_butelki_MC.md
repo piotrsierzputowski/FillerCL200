@@ -2,6 +2,8 @@
 
 Propozycja do uzgodnienia z MC. Kod nie został zmieniony. Stan programu: FL1 = FL2, 29.12.2026.
 
+**Status (29.12.2026): wstrzymane.** Pytania są zapisane dla ownera MC. Do czasu odpowiedzi nie robimy zmian w PLC, a decyzje po naszej stronie zostają otwarte.
+
 **Cel:** MC przekazuje, na których z 32 pozycji nie ma butelki. Filler nie otwiera tam dysz, a pozostałe dysze dozują normalnie.
 
 ## Propozycja w skrócie
