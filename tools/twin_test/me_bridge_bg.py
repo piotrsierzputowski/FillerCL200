@@ -75,6 +75,8 @@ PERIOD_MS = 200                       # pause between ticks (the IDE works in th
 RETRY_MS = 1000                       # pause after an error (e.g. logout)
 SPARE_HANDLES = 10                    # online handles prepared at the start, see Bridge.next_handle
 NOT_LOGGED_RETRY = 3                  # reads refused with "Not logged in" although logged in -> next handle
+BUSY_FLAGS = 2 + 4 + 64 + 256 + 512 + 1024   # OperatingState: download, online change, run after download, exit, delete, reset
+READY_TICKS = 3                       # PLC in RUN for so many checks after a login -> exchange starts again
 MAX_ERRORS = 60                       # about 1 min without exchange -> stop
 
 READ_VARS = [                         # until the first subscription; variables of both projects
@@ -293,6 +295,8 @@ class Bridge(object):
         self.writes = 0
         self.errors = 0
         self.paused = False
+        self.ready_ticks = 0
+        self.wait_why = None                      # last reported reason of waiting
         self.stopped = False
         self.in_tick = False
         self.sim = None                           # simulation_mode(), read again every SIM_CHECK_EVERY cycles
@@ -313,6 +317,11 @@ class Bridge(object):
         self.onl.read_values(self.exprs)
         for _ in range(SPARE_HANDLES):
             self.spares.append(_online.create_online_application(app))
+        for h in [self.onl] + self.spares:        # default 60 s: a blocked read stops the whole IDE for that time
+            try:
+                h.timeout = max(1, h.timeout // 20)
+            except Exception:
+                pass
 
     def check_sim(self):
         sim = simulation_mode()
@@ -390,6 +399,32 @@ class Bridge(object):
         self.not_logged = 0
         log("Next online handle, %d left (%s)" % (len(self.spares), why))
 
+    def busy(self, need_run):
+        """Reason not to touch the online handle now, "" = free. During a download is_logged_in is already True:
+        a read at that moment waits in the IDE thread and blocks the download (29.12.2026)."""
+        try:
+            if System.Convert.ToInt32(self.onl.operation_state) & BUSY_FLAGS:
+                return "download, online change or reset in progress"
+            state = System.Convert.ToInt32(self.onl.application_state)     # ApplicationState: 0 none, 1 run
+        except Exception as ex:
+            return "state of the application unknown: %s" % ex
+        if state == 0:
+            return "no application in the PLC"
+        if need_run and state != 1:
+            return "PLC not in RUN"
+        return ""
+
+    def wait(self, why, text):
+        """No online access in this tick, next check after RETRY_MS."""
+        self.paused = True
+        self.ready_ticks = 0
+        if why != self.wait_why:
+            self.wait_why = why
+            log("Bridge waits: %s" % why)
+            self.send({"error": text})
+        self.drain()
+        self.restart(RETRY_MS)
+
     def find_logged(self):
         """While waiting for the login: a spare handle that reports it goes first, the present one is kept as spare."""
         for h in list(self.spares):
@@ -440,16 +475,23 @@ class Bridge(object):
         if not logged:
             logged = self.paused and self.find_logged()
         if not logged:
-            if not self.paused:
-                self.paused = True
-                log("Application logged out - bridge waits for login (run the script again to stop)" + why)
-                self.send({"error": "ME: aplikacja wylogowana, most czeka na ponowne zalogowanie"})
-            self.drain()
-            self.restart(RETRY_MS)
+            self.wait("application logged out, login needed" + why,
+                      "ME: aplikacja wylogowana, most czeka na ponowne zalogowanie")
+            return
+        why = self.busy(self.paused)
+        if why:
+            self.wait(why, "ME: most czeka na koniec pobierania i RUN w PLC")
             return
         if self.paused:
+            self.ready_ticks += 1
+            if self.ready_ticks < READY_TICKS:
+                self.drain()
+                self.restart(RETRY_MS)
+                return
             self.paused = False
-            log("Application logged in again - exchange resumed")
+            self.wait_why = None
+            self.errors = 0
+            log("Application logged in and running - exchange resumed")
             self.check_sim()
         try:
             self.work()

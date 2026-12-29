@@ -60,6 +60,7 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 14. Blokada P1 na FL1 (08:42:26): maska komunikacji włączona, wymiana wyłączona, P1 wycofany (120). Reset w Production przerwał inicjalizację alarmem 140 `OtherFillerInWrongPos`, P1 nie ruszył z miejsca.
 15. E, 29.12.2026: most FL1 zatrzymany i uruchomiony (08:43:57–08:44:13) bez błędu portu, lista 254 zmiennych znaleziona przez nowy skrypt. Pośrednik wznowił pracę po ok. 10 s. FL1 wylogowany o 08:44:49. Most uruchomiono ponownie ręcznie o 08:45:36, a program nie był pobierany (`.compileinfo` z 07:46), więc samodzielne wznowienie nie jest potwierdzone. W FL2 most i logowanie bez prób.
 16. E1 na FL2 OK: most zatrzymany 08:47:27, uruchomiony 08:47:56 bez błędu portu. E3: most nie wznowił pracy (zgłoszenie z testu; FL2 wylogowany 08:48:24, bez wpisu o wznowieniu). Przyczyna: podczas czekania most co 5 s wyrzucał uchwyt online i tworzył nowy, a ME poza uruchomieniem skryptu odmawia tego błędem „Stack empty”. Teraz most przygotowuje 10 zapasowych uchwytów przy starcie. Sprawdzone tylko na atrapie ME; w prawdziwym ME do potwierdzenia, zwłaszcza po pełnym pobraniu programu.
+17. E3, most z e848bd7: na FL2 wylogowanie i zalogowanie bez pobrania OK (08:58:04–08:58:09, wznowienie samo). Na FL1 pełne pobranie było blokowane (08:56–08:59). ME zgłasza zalogowanie już w trakcie pobierania, most zaczynał wtedy czytać, a odczyt wstrzymywał IDE do 60 s. Teraz most czeka na koniec pobierania i RUN, a limit czekania skrócono do ok. 3 s. Sprawdzone na atrapie ME, w prawdziwym ME do potwierdzenia na obu fillerach.
 
 ### C. Alarmy i wymiana między fillerami
 
@@ -92,7 +93,7 @@ D-3 trwa co najmniej 30 s + opróżnienie zbiornika + 4 × czas sekcji + 32 × c
 |---|---|---|---|---|
 | E1 | Zatrzymać most w ME i uruchomić go ponownie | Panel pomarańczowy, potem zielony, bez błędu zajętego portu (10048) | OK | OK |
 | E2 | Zatrzymać i uruchomić pośrednik | Strona łączy się sama | OK | OK |
-| E3 | Wylogować ME i zalogować ponownie z pobraniem programu | Most wznawia pracę sam. Flagi symulacji trzeba włączyć od nowa | błąd, poprawione, do powtórzenia (uwaga 16) | błąd, poprawione, do powtórzenia (uwaga 16) |
+| E3 | Wylogować ME i zalogować ponownie z pobraniem programu | Most wznawia pracę sam. Flagi symulacji trzeba włączyć od nowa | błąd, poprawione, do powtórzenia (uwagi 16, 17) | błąd, poprawione, do powtórzenia (uwagi 16, 17) |
 
 ## 3. Decyzje
 
