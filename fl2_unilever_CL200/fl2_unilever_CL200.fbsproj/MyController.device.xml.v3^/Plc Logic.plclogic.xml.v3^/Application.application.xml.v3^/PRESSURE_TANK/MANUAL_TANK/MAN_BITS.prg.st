@@ -26,7 +26,7 @@ xMBRun_TankVolumeMin_LevelMin	:= wMBRun_TankOptions.1;
 xMBStop_TankPressure_OFF		:= wMBStop_TankOptions.2;
 xMBStop_FF_DrainValveBuffertank	:= wMBStop_TankOptions.3;
 xMBStop_FF_ProductFeedingBuffertank		:= wMBStop_TankOptions.4;
-xMBStop_FF_AirpressureFeedingBuffertank	:= wMBStop_TankOptions.5;
+xMBStop_FF_U_V5_AirpressureFeedingBuffertank	:= wMBStop_TankOptions.5;
 
 (* ###################################################################################################################### *)
 (* ######################################################################################### *)

@@ -70,6 +70,6 @@ STRUCT
 	factorySim					: BOOL;
 	
 	nozzlesPos_Clean			: REAL;
-	enableValveT				: BOOL;
+	enableValveT_V2				: BOOL;
 END_STRUCT
 END_TYPE

@@ -21,7 +21,7 @@ rotatorMachine.rotator34VacumPump.driveCtrl.dir				:= FALSE;
 
 machine.config.factorySim 								:= TRUE;
 machine.config.nozzlesPos_Clean							:= 2700;
-machine.config.enableValveT								:= FALSE;
+machine.config.enableValveT_V2								:= FALSE;
 
 machine.lineConfig.BottleSorter_serverPLC_IPAdr	:= '172.16.111.245';
 machine.lineConfig.CapSorter_serverPLC_IPAdr	:= '172.16.111.246';
@@ -33,8 +33,8 @@ machine.lineConfig.hmi_pdp_ip					:= '172.16.111.215';
 
 machine.lineConfig.MES := SIMULATION;
 
-machine.lineConfig.valveA_prod_mode				:= TRUE; //0 - valve A still open during normal production; 1 - valve A opening and closing using hy
-machine.lineConfig.valveF_venting_mode			:= FALSE;//0 - valve F not opening during first phase of filling
+machine.lineConfig.valveA_V1_prod_mode				:= TRUE; //0 - valve A still open during normal production; 1 - valve A opening and closing using hy
+machine.lineConfig.valveF_V4_venting_mode			:= FALSE;//0 - valve F not opening during first phase of filling
 machine.lineConfig.maintainTankLevel_bypass_Cleaning := TRUE; //1 - control level by opening bypass D
 
 machine.Y_errorCode.motorName:='52A1';

@@ -62,12 +62,12 @@ xMB_FF_DrainValveBuffertank:= machine.tankEmptying.state.drain;
 (* ##################################################################################### *)
 IF xMBRun_FF_DrainValveBuffertank AND xMB_FF_DrainValveBuffertank THEN
 	xMBRun_FF_DrainValveBuffertank:= FALSE;
-	machine.vF_TankDrainValve.fastStop ();
+	machine.vF_V4_TankDrainValve.fastStop ();
 	wMBRun_TankOptions.3 := FALSE;
 END_IF
 IF xMBRun_FF_DrainValveBuffertank AND (NOT xMB_FF_DrainValveBuffertank) THEN
 	xMBRun_FF_DrainValveBuffertank:= FALSE;
-	machine.vF_TankDrainValve.fastStart ();
+	machine.vF_V4_TankDrainValve.fastStart ();
 	wMBRun_TankOptions.3 := FALSE;
 END_IF
 (* ###################################################################################################################### *)
@@ -102,18 +102,18 @@ IF xMBStop_ProductFeedingBuffertank THEN
 	wMBStop_BufferValves.0 := FALSE;
 END_IF
 (* ###################################################################################################################### *)
-xMBRun_FF_AirpressureFeedingBuffertank:= wMBRun_TankOptions.5;
+xMBRun_FF_U_V5_AirpressureFeedingBuffertank:= wMBRun_TankOptions.5;
 
-xMB_FF_AirpressureFeedingBuffertank:= machine.io.out.AirpressureFeedingBuffertank;
+xMB_FF_U_V5_AirpressureFeedingBuffertank:= machine.io.out.U_V5_AirpressureFeedingBuffertank;
 (* ##################################################################################### *)
-IF xMBRun_FF_AirpressureFeedingBuffertank AND xMB_FF_AirpressureFeedingBuffertank THEN
-	xMBRun_FF_AirpressureFeedingBuffertank:= FALSE;
-	machine.io.out.AirpressureFeedingBuffertank:= FALSE;
+IF xMBRun_FF_U_V5_AirpressureFeedingBuffertank AND xMB_FF_U_V5_AirpressureFeedingBuffertank THEN
+	xMBRun_FF_U_V5_AirpressureFeedingBuffertank:= FALSE;
+	machine.io.out.U_V5_AirpressureFeedingBuffertank:= FALSE;
 	wMBRun_TankOptions.5 := FALSE;
 END_IF
-IF xMBRun_FF_AirpressureFeedingBuffertank AND (NOT xMB_FF_AirpressureFeedingBuffertank) THEN
-	xMBRun_FF_AirpressureFeedingBuffertank:= FALSE;
-	machine.io.out.AirpressureFeedingBuffertank:= TRUE;
+IF xMBRun_FF_U_V5_AirpressureFeedingBuffertank AND (NOT xMB_FF_U_V5_AirpressureFeedingBuffertank) THEN
+	xMBRun_FF_U_V5_AirpressureFeedingBuffertank:= FALSE;
+	machine.io.out.U_V5_AirpressureFeedingBuffertank:= TRUE;
 	wMBRun_TankOptions.5 := FALSE;
 END_IF
 
@@ -133,22 +133,22 @@ END_IF
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
-xMBRun_AirpressureFeedingBuffertank:= wMBRun_TankManual.5;
-xMBStop_AirpressureFeedingBuffertank:= wMBStop_TankManual.5;
+xMBRun_U_V5_AirpressureFeedingBuffertank:= wMBRun_TankManual.5;
+xMBStop_U_V5_AirpressureFeedingBuffertank:= wMBStop_TankManual.5;
 (* ##################################################################################### *)
-IF xMBRun_AirpressureFeedingBuffertank THEN
-	machine.io.out.AirpressureFeedingBuffertank:= TRUE;
-	xMan_AirpressureFeedingBuffertank:=TRUE;
+IF xMBRun_U_V5_AirpressureFeedingBuffertank THEN
+	machine.io.out.U_V5_AirpressureFeedingBuffertank:= TRUE;
+	xMan_U_V5_AirpressureFeedingBuffertank:=TRUE;
 	wMBRun_TankManual.5 := FALSE;
 END_IF
-IF xMBStop_AirpressureFeedingBuffertank THEN
-	machine.io.out.AirpressureFeedingBuffertank:= FALSE;
-	xMan_AirpressureFeedingBuffertank:=FALSE;
+IF xMBStop_U_V5_AirpressureFeedingBuffertank THEN
+	machine.io.out.U_V5_AirpressureFeedingBuffertank:= FALSE;
+	xMan_U_V5_AirpressureFeedingBuffertank:=FALSE;
 	wMBStop_TankManual.5 := FALSE;
 END_IF
 
 IF NOT machine.state.manualMode OR NOT machine.tankPressure.state.safety THEN
-	xMan_AirpressureFeedingBuffertank:=FALSE;
+	xMan_U_V5_AirpressureFeedingBuffertank:=FALSE;
 END_IF
 
 (* ###################################################################################################################### *)
@@ -164,7 +164,7 @@ xMBStop_DrainValveBuffertank:= wMBStop_BufferValves.1;
 IF xMBRun_DrainValveBuffertank THEN
 	xMBRun_DrainValveBuffertank:= FALSE;
 	IF (wPressureMeasureBuffertank_Bar < 10) AND (NOT xMB_TankPressure_OFF) THEN
-		machine.vF_TankDrainValve.fastStart ();
+		machine.vF_V4_TankDrainValve.fastStart ();
 	ELSE
 		xMB_TankPressure_OFF:= TRUE;
 		machine.tankPressure.drive.stop ();
@@ -173,7 +173,7 @@ IF xMBRun_DrainValveBuffertank THEN
 	wMBRun_BufferValves.1 := FALSE;
 END_IF
 IF xMBStop_DrainValveBuffertank THEN
-	machine.vF_TankDrainValve.fastStop ();
+	machine.vF_V4_TankDrainValve.fastStop ();
 	wMBStop_BufferValves.1 := FALSE;
 END_IF
 
@@ -204,16 +204,16 @@ END_IF
 
 
 (* ###################################################################################################################### *)
-xMBRun_CollectorDrainValve:= wMBRun_BufferValves.9;
-xMBStop_CollectorDrainValve:= wMBStop_BufferValves.9;
+xMBRun_CollectorDrainValve_J1_V10:= wMBRun_BufferValves.9;
+xMBStop_CollectorDrainValve_J1_V10:= wMBStop_BufferValves.9;
 
-xMB_CollectorDrainValve:=  machine.vJ1_collectorDrainValve.state.out;
+xMB_CollectorDrainValve_J1_V10:=  machine.vJ1_V10_collectorDrainValve.state.out;
 
 (* ##################################################################################### *)
-IF xMBRun_CollectorDrainValve THEN
-	xMBRun_CollectorDrainValve:= FALSE;
+IF xMBRun_CollectorDrainValve_J1_V10 THEN
+	xMBRun_CollectorDrainValve_J1_V10:= FALSE;
 	IF (wPressureMeasureBuffertank_Bar < 10) AND (NOT xMB_TankPressure_OFF) THEN
-		machine.vJ1_collectorDrainValve.fastStart ();
+		machine.vJ1_V10_collectorDrainValve.fastStart ();
 	ELSE
 		xMB_TankPressure_OFF:= TRUE;
 		machine.tankPressure.drive.stop ();
@@ -221,9 +221,9 @@ IF xMBRun_CollectorDrainValve THEN
 	END_IF
 	wMBRun_BufferValves.9 := FALSE;
 END_IF
-IF xMBStop_CollectorDrainValve THEN
-	machine.vJ1_collectorDrainValve.fastStop ();
-	xMBStop_CollectorDrainValve:= FALSE;
+IF xMBStop_CollectorDrainValve_J1_V10 THEN
+	machine.vJ1_V10_collectorDrainValve.fastStop ();
+	xMBStop_CollectorDrainValve_J1_V10:= FALSE;
 	wMBStop_BufferValves.9 := FALSE;
 END_IF
 
@@ -236,11 +236,11 @@ xMBStop_SafetyValveCleaning:= wMBStop_BufferValves.2;
 
 (* ##################################################################################### *)
 IF xMBRun_SafetyValveCleaning THEN
-	machine.vK_cleaningValve.fastStart ();
+	machine.vK_V9_cleaningValve.fastStart ();
 	wMBRun_BufferValves.2 := FALSE;
 END_IF
 IF xMBStop_SafetyValveCleaning THEN
-	machine.vK_cleaningValve.fastStop ();
+	machine.vK_V9_cleaningValve.fastStop ();
 	wMBStop_BufferValves.2 := FALSE;
 END_IF
 
@@ -269,16 +269,16 @@ END_IF
 xMBRun_PropCleaningValve	:= wMBRun_TankAuxValves.3;
 xMBStop_PropCleaningValve	:= wMBStop_TankAuxValves.3;
 
-xMB_PropCleaningValve:= machine.vK_cleaningValve.state.out;
+xMB_PropCleaningValve:= machine.vK_V9_cleaningValve.state.out;
 (* ##################################################################################### *)
 IF xMBRun_PropCleaningValve THEN
 	xMBRun_PropCleaningValve:= FALSE;
-	machine.vK_cleaningValve.fastStart ();
+	machine.vK_V9_cleaningValve.fastStart ();
 	wMBRun_TankAuxValves.3 := FALSE;
 END_IF
 IF xMBStop_PropCleaningValve THEN
 	xMBStop_PropCleaningValve:= FALSE;
-	machine.vK_cleaningValve.fastStop ();
+	machine.vK_V9_cleaningValve.fastStop ();
 	wMBStop_TankAuxValves.3 := FALSE;
 END_IF
 

@@ -26,8 +26,8 @@ STRUCT
 	tank_linearization_a			: REAL;
 	tank_linearization_b			: REAL;
 	
-	valveA_prod_mode				: BOOL; //0 - valve A still open during normal production; 1 - valve A opening and closing using hysteresis
-	valveF_venting_mode				: BOOL; //0 - valve F not opening during first phase of filling; 1 - valve F opens if level > 3% and closes if level <2% during filling in venting
+	valveA_V1_prod_mode				: BOOL; //0 - valve A still open during normal production; 1 - valve A opening and closing using hysteresis
+	valveF_V4_venting_mode				: BOOL; //0 - valve F not opening during first phase of filling; 1 - valve F opens if level > 3% and closes if level <2% during filling in venting
 	
 	maintainTankLevel_bypass_Cleaning	: BOOL; //0 - control level by closing valve A; 1 - control level by opening bypass D
 	

@@ -19,32 +19,32 @@ VAR
 	i	: INT;
 END_VAR
 __IMPLEMENTATION__
-machine.io.in.A_MainInletValveOpen:= (twin_dwFbActive AND DWORD#16#1) <> 0;	// A_MainInletValve
-machine.io.in.A_MainInletValveClose:= (twin_dwFbIdle AND DWORD#16#1) <> 0;	// A_MainInletValve
-machine.io.in.D_InletDrainValveOpen:= (twin_dwFbActive AND DWORD#16#2) <> 0;	// D_InletDrainValve
-machine.io.in.D_InletDrainValveClose:= (twin_dwFbIdle AND DWORD#16#2) <> 0;	// D_InletDrainValve
-machine.io.in.T_CIP_ValveOpen:= (twin_dwFbActive AND DWORD#16#4) <> 0;	// T_CIP_Valve
-machine.io.in.T_CIP_ValveClose:= (twin_dwFbIdle AND DWORD#16#4) <> 0;	// T_CIP_Valve
-machine.io.in.Y_Rinse_ValveOpen:= (twin_dwFbActive AND DWORD#16#8) <> 0;	// Y_RinsingValve
-machine.io.in.Y_Rinse_ValveClose:= (twin_dwFbIdle AND DWORD#16#8) <> 0;	// Y_RinsingValve
-machine.io.in.Z_Rinse_ValveOpen:= (twin_dwFbActive AND DWORD#16#10) <> 0;	// Z_RinsingValve
-machine.io.in.Z_Rinse_ValveClose:= (twin_dwFbIdle AND DWORD#16#10) <> 0;	// Z_RinsingValve
-machine.io.in.N_ManifoldValveOpen:= (twin_dwFbActive AND DWORD#16#20) <> 0;	// N_ManifoldValve
-machine.io.in.N_ManifoldValveClose:= (twin_dwFbIdle AND DWORD#16#20) <> 0;	// N_ManifoldValve
-machine.io.in.O_Manifold_1_8_DrainValveOpen:= (twin_dwFbActive AND DWORD#16#40) <> 0;	// O_Manifold_1_8_DrainValve
-machine.io.in.O_Manifold_1_8_DrainValveClose:= (twin_dwFbIdle AND DWORD#16#40) <> 0;	// O_Manifold_1_8_DrainValve
-machine.io.in.P_Manifold_9_16_DrainValveOpen:= (twin_dwFbActive AND DWORD#16#80) <> 0;	// P_Manifold_9_16_DrainValve
-machine.io.in.P_Manifold_9_16_DrainValveClose:= (twin_dwFbIdle AND DWORD#16#80) <> 0;	// P_Manifold_9_16_DrainValve
-machine.io.in.R_Manifold_17_24_DrainValveOpen:= (twin_dwFbActive AND DWORD#16#100) <> 0;	// R_Manifold_17_24_DrainValve
-machine.io.in.R_Manifold_17_24_DrainValveClose:= (twin_dwFbIdle AND DWORD#16#100) <> 0;	// R_Manifold_17_24_DrainValve
-machine.io.in.S_Manifold_25_32_DrainValveOpen:= (twin_dwFbActive AND DWORD#16#200) <> 0;	// S_Manifold_25_32_DrainValve
-machine.io.in.S_Manifold_25_32_DrainValveClose:= (twin_dwFbIdle AND DWORD#16#200) <> 0;	// S_Manifold_25_32_DrainValve
+machine.io.in.A_V1_MainInletValveOpen:= (twin_dwFbActive AND DWORD#16#1) <> 0;	// A_V1_MainInletValve
+machine.io.in.A_V1_MainInletValveClose:= (twin_dwFbIdle AND DWORD#16#1) <> 0;	// A_V1_MainInletValve
+machine.io.in.D_V6_InletDrainValveOpen:= (twin_dwFbActive AND DWORD#16#2) <> 0;	// D_V6_InletDrainValve
+machine.io.in.D_V6_InletDrainValveClose:= (twin_dwFbIdle AND DWORD#16#2) <> 0;	// D_V6_InletDrainValve
+machine.io.in.T_V2_CIP_ValveOpen:= (twin_dwFbActive AND DWORD#16#4) <> 0;	// T_V2_CIP_Valve
+machine.io.in.T_V2_CIP_ValveClose:= (twin_dwFbIdle AND DWORD#16#4) <> 0;	// T_V2_CIP_Valve
+machine.io.in.Y_V31_Rinse_ValveOpen:= (twin_dwFbActive AND DWORD#16#8) <> 0;	// Y_V31_RinsingValve
+machine.io.in.Y_V31_Rinse_ValveClose:= (twin_dwFbIdle AND DWORD#16#8) <> 0;	// Y_V31_RinsingValve
+machine.io.in.Z_V32_Rinse_ValveOpen:= (twin_dwFbActive AND DWORD#16#10) <> 0;	// Z_V32_RinsingValve
+machine.io.in.Z_V32_Rinse_ValveClose:= (twin_dwFbIdle AND DWORD#16#10) <> 0;	// Z_V32_RinsingValve
+machine.io.in.N_V25_ManifoldValveOpen:= (twin_dwFbActive AND DWORD#16#20) <> 0;	// N_V25_ManifoldValve
+machine.io.in.N_V25_ManifoldValveClose:= (twin_dwFbIdle AND DWORD#16#20) <> 0;	// N_V25_ManifoldValve
+machine.io.in.O_V26_Manifold_1_8_DrainValveOpen:= (twin_dwFbActive AND DWORD#16#40) <> 0;	// O_V26_Manifold_1_8_DrainValve
+machine.io.in.O_V26_Manifold_1_8_DrainValveClose:= (twin_dwFbIdle AND DWORD#16#40) <> 0;	// O_V26_Manifold_1_8_DrainValve
+machine.io.in.P_V27_Manifold_9_16_DrainValveOpen:= (twin_dwFbActive AND DWORD#16#80) <> 0;	// P_V27_Manifold_9_16_DrainValve
+machine.io.in.P_V27_Manifold_9_16_DrainValveClose:= (twin_dwFbIdle AND DWORD#16#80) <> 0;	// P_V27_Manifold_9_16_DrainValve
+machine.io.in.R_V28_Manifold_17_24_DrainValveOpen:= (twin_dwFbActive AND DWORD#16#100) <> 0;	// R_V28_Manifold_17_24_DrainValve
+machine.io.in.R_V28_Manifold_17_24_DrainValveClose:= (twin_dwFbIdle AND DWORD#16#100) <> 0;	// R_V28_Manifold_17_24_DrainValve
+machine.io.in.S_V29_Manifold_25_32_DrainValveOpen:= (twin_dwFbActive AND DWORD#16#200) <> 0;	// S_V29_Manifold_25_32_DrainValve
+machine.io.in.S_V29_Manifold_25_32_DrainValveClose:= (twin_dwFbIdle AND DWORD#16#200) <> 0;	// S_V29_Manifold_25_32_DrainValve
 machine.io.in.J_CollectorDrainValveOpen:= (twin_dwFbActive AND DWORD#16#400) <> 0;	// J_CollectorDrainValve
 machine.io.in.J_CollectorDrainValveClose:= (twin_dwFbIdle AND DWORD#16#400) <> 0;	// J_CollectorDrainValve
 worker_twinStation.stFesto ();		// centring device and tray
 // valves without position sensors (as in worker_festo_in)
-machine.io.in.F_TankDrainValveClose:= TRUE;
-machine.io.in.F_TankDrainValveOpen:= TRUE;
+machine.io.in.F_V4_TankDrainValveClose:= TRUE;
+machine.io.in.F_V4_TankDrainValveOpen:= TRUE;
 // nozzles present on the beam
 FOR i:= 1 TO 32 DO
 	machine.io.in.NozzlePresent[i]:= TRUE;

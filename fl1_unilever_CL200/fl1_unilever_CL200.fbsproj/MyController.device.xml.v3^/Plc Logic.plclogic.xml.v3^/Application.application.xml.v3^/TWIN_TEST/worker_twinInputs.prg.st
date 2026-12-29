@@ -17,18 +17,18 @@ __DECLARATION__
 // twin_xSimInputs = TRUE, and then the physical mapping in InOut / worker_festo_in is skipped.
 // Called at the end of SR_Motion.InOut (TASK_SR_MainMachine, 10 ms); worker_twinFestoIn copies the Festo part.
 // Element numbers = bit numbers in twin_dwCmd / twin_dwFbActive / twin_dwFbIdle / twin_dwNoFb*:
-//    0 A_MainInletValve
-//    1 D_InletDrainValve
-//    2 T_CIP_Valve
-//    3 Y_RinsingValve
-//    4 Z_RinsingValve
-//    5 N_ManifoldValve
-//    6 O_Manifold_1_8_DrainValve
-//    7 P_Manifold_9_16_DrainValve
-//    8 R_Manifold_17_24_DrainValve
-//    9 S_Manifold_25_32_DrainValve
+//    0 A_V1_MainInletValve
+//    1 D_V6_InletDrainValve
+//    2 T_V2_CIP_Valve
+//    3 Y_V31_RinsingValve
+//    4 Z_V32_RinsingValve
+//    5 N_V25_ManifoldValve
+//    6 O_V26_Manifold_1_8_DrainValve
+//    7 P_V27_Manifold_9_16_DrainValve
+//    8 R_V28_Manifold_17_24_DrainValve
+//    9 S_V29_Manifold_25_32_DrainValve
 //   10 J_CollectorDrainValve
-//   11 (free, FIL-63: J2_CollectorDrainValve removed)
+//   11 (free, FIL-63: J2_V11_CollectorDrainValve removed)
 //   12 (free, FIL-63: H_SprayballValve removed)
 //   13 (free, FIL-63: I_SprayballValve removed)
 //   14 CentringDevice (FL1 only, FL2 gets the sensors from FL1)
@@ -75,16 +75,16 @@ g_xSercos3SimulatedMode:= twin_xSimAxes;
 worker_twinAxes();
 
 // command of each element (bit i of twin_dwCmd)
-axCmd[0]:= machine.io.out.A_MainInletValve;	// 0 A_MainInletValve
-axCmd[1]:= machine.io.out.D_InletDrainValve;	// 1 D_InletDrainValve
-axCmd[2]:= machine.io.out.T_CIP_Valve;	// 2 T_CIP_Valve
-axCmd[3]:= machine.io.out.Y_RinsingValve;	// 3 Y_RinsingValve
-axCmd[4]:= machine.io.out.Z_RinsingValve;	// 4 Z_RinsingValve
-axCmd[5]:= machine.io.out.N_ManifoldValve;	// 5 N_ManifoldValve
-axCmd[6]:= machine.io.out.O_Manifold_1_8_DrainValve;	// 6 O_Manifold_1_8_DrainValve
-axCmd[7]:= machine.io.out.P_Manifold_9_16_DrainValve;	// 7 P_Manifold_9_16_DrainValve
-axCmd[8]:= machine.io.out.R_Manifold_17_24_DrainValve;	// 8 R_Manifold_17_24_DrainValve
-axCmd[9]:= machine.io.out.S_Manifold_25_32_DrainValve;	// 9 S_Manifold_25_32_DrainValve
+axCmd[0]:= machine.io.out.A_V1_MainInletValve;	// 0 A_V1_MainInletValve
+axCmd[1]:= machine.io.out.D_V6_InletDrainValve;	// 1 D_V6_InletDrainValve
+axCmd[2]:= machine.io.out.T_V2_CIP_Valve;	// 2 T_V2_CIP_Valve
+axCmd[3]:= machine.io.out.Y_V31_RinsingValve;	// 3 Y_V31_RinsingValve
+axCmd[4]:= machine.io.out.Z_V32_RinsingValve;	// 4 Z_V32_RinsingValve
+axCmd[5]:= machine.io.out.N_V25_ManifoldValve;	// 5 N_V25_ManifoldValve
+axCmd[6]:= machine.io.out.O_V26_Manifold_1_8_DrainValve;	// 6 O_V26_Manifold_1_8_DrainValve
+axCmd[7]:= machine.io.out.P_V27_Manifold_9_16_DrainValve;	// 7 P_V27_Manifold_9_16_DrainValve
+axCmd[8]:= machine.io.out.R_V28_Manifold_17_24_DrainValve;	// 8 R_V28_Manifold_17_24_DrainValve
+axCmd[9]:= machine.io.out.S_V29_Manifold_25_32_DrainValve;	// 9 S_V29_Manifold_25_32_DrainValve
 axCmd[10]:= machine.io.out.J_CollectorDrainValve;	// 10 J_CollectorDrainValve
 axCmd[14]:= machine.io.out.CentringDevice;	// 14 CentringDevice
 axCmd[15]:= machine.io.out.Tray;	// 15 Tray
@@ -171,7 +171,7 @@ ELSE		// all nozzles closed: the flow they would have
 	twin_rFlowRate:= twin_rNozDrive * rKAll / 32.0;
 END_IF
 twin_rNozFlow:= twin_rFlowRate / 10.0;
-IF twin_rTankLevel > 0.0 AND machine.io.out.F_TankDrainValve THEN		// F has no simulated feedback: output
+IF twin_rTankLevel > 0.0 AND machine.io.out.F_V4_TankDrainValve THEN		// F has no simulated feedback: output
 	rQF:= twin_rCd * 7.854E-4 * twin_rDiaF * twin_rDiaF * SQRT(200.0 * rPF);
 ELSE
 	rQF:= 0.0;

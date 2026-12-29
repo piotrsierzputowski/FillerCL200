@@ -19,7 +19,7 @@ VAR_GLOBAL
 	package				: PACKAGE_DATA;
 	
 	xPushAxisHomed		: BOOL:= FALSE;
-	iAdjValvePressureControl			: INT;
+	iM_V101_AdjValvePressureControl			: INT;
 	iTankLevelAnalogComm			: INT;
 	
 	xGlobalSTOP			: BOOL;

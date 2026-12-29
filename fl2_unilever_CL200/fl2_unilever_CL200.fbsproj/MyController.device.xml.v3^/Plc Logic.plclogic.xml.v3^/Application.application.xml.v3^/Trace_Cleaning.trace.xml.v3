@@ -601,7 +601,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.vA_MainInletValve.state.out</Single>
+          <Single Name="VariableName" Type="string">machine.vA_V1_MainInletValve.state.out</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-16776961</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -637,7 +637,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.vD_inletDrainValve.state.out</Single>
+          <Single Name="VariableName" Type="string">machine.vD_V6_inletDrainValve.state.out</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-10496</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -673,7 +673,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.vF_TankDrainValve.state.out</Single>
+          <Single Name="VariableName" Type="string">machine.vF_V4_TankDrainValve.state.out</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-65281</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -709,7 +709,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.vT_CIPValve.state.out</Single>
+          <Single Name="VariableName" Type="string">machine.vT_V2_CIPValve.state.out</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-16711936</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -745,7 +745,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.vN_ManifoldValve.state.out</Single>
+          <Single Name="VariableName" Type="string">machine.vN_V25_ManifoldValve.state.out</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-5952982</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -781,7 +781,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.vO_ManifoldValve.state.out</Single>
+          <Single Name="VariableName" Type="string">machine.vO_V26_ManifoldValve.state.out</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-8586240</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -817,7 +817,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.vP_ManifoldValve.state.out</Single>
+          <Single Name="VariableName" Type="string">machine.vP_V27_ManifoldValve.state.out</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-8355712</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -853,7 +853,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.vR_ManifoldValve.state.out</Single>
+          <Single Name="VariableName" Type="string">machine.vR_V28_ManifoldValve.state.out</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-1146130</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -889,7 +889,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.vS_ManifoldValve.state.out</Single>
+          <Single Name="VariableName" Type="string">machine.vS_V29_ManifoldValve.state.out</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-40121</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -925,7 +925,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.vJ1_collectorDrainValve.state.out</Single>
+          <Single Name="VariableName" Type="string">machine.vJ1_V10_collectorDrainValve.state.out</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-4343957</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -961,7 +961,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.vK_cleaningValve.state.out</Single>
+          <Single Name="VariableName" Type="string">machine.vK_V9_cleaningValve.state.out</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-8586240</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -997,7 +997,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.vY_RinsingCollectorValve.state.out</Single>
+          <Single Name="VariableName" Type="string">machine.vY_V31_RinsingCollectorValve.state.out</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-16711681</Single>
           <Single Name="GraphName" Type="string"></Single>
@@ -1033,7 +1033,7 @@ __V3_CONTENT__
           <Single Name="Enabled" Type="bool">True</Single>
         </Single>
         <Single Type="{b6a18d24-a045-4a81-a2ac-7044c6f553c0}" Method="IArchivable">
-          <Single Name="VariableName" Type="string">machine.vZ_RinsingCollectorValve.state.out</Single>
+          <Single Name="VariableName" Type="string">machine.vZ_V32_RinsingCollectorValve.state.out</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="PlotLib" />
           <Single Name="GraphColor" Type="int">-2448096</Single>
           <Single Name="GraphName" Type="string"></Single>

@@ -52,22 +52,22 @@ __IMPLEMENTATION__
 
 (* ############################################################################################################## *)
 
-FL_Out1.0:=	machine.io.out.A_MainInletValve;						 	//
-FL_Out1.1:=	machine.io.out.D_InletDrainValve;							 	//
-FL_Out1.2:=machine.io.out.F_TankDrainValve;						// 
-FL_Out1.5:=machine.io.out.T_CIP_Valve;									// 
-FL_Out1.6:=machine.io.out.N_ManifoldValve;								// 
-FL_Out1.7:=machine.io.out.O_Manifold_1_8_DrainValve;						// 
-FL_Out1.8:=	machine.io.out.P_Manifold_9_16_DrainValve;					// 
-FL_Out1.9:=	machine.io.out.R_Manifold_17_24_DrainValve;					// 
-FL_Out1.10:=machine.io.out.S_Manifold_25_32_DrainValve;					// 
-FL_Out1.11:=machine.io.out.J1_CollectorDrainValve;						// 
-FL_Out1.12:=machine.io.out.J2_CollectorDrainValve;						// 
+FL_Out1.0:=	machine.io.out.A_V1_MainInletValve;						 	//
+FL_Out1.1:=	machine.io.out.D_V6_InletDrainValve;							 	//
+FL_Out1.2:=machine.io.out.F_V4_TankDrainValve;						// 
+FL_Out1.5:=machine.io.out.T_V2_CIP_Valve;									// 
+FL_Out1.6:=machine.io.out.N_V25_ManifoldValve;								// 
+FL_Out1.7:=machine.io.out.O_V26_Manifold_1_8_DrainValve;						// 
+FL_Out1.8:=	machine.io.out.P_V27_Manifold_9_16_DrainValve;					// 
+FL_Out1.9:=	machine.io.out.R_V28_Manifold_17_24_DrainValve;					// 
+FL_Out1.10:=machine.io.out.S_V29_Manifold_25_32_DrainValve;					// 
+FL_Out1.11:=machine.io.out.J1_V10_CollectorDrainValve;						// 
+FL_Out1.12:=machine.io.out.J2_V11_CollectorDrainValve;						// 
 FL_Out1.13:=machine.io.out.NozzleSealingCleanValve;						// 
 FL_Out1.14:=TRUE;//FALSE;//horizontal brake								// 
 FL_Out1.15:= FALSE;	// spare (valve X removed, FIL-56)
-FL_Out2.0:=machine.io.out.Y_RinsingValve;								// 
-FL_Out2.1:=machine.io.out.Z_RinsingValve;								// 
+FL_Out2.0:=machine.io.out.Y_V31_RinsingValve;								// 
+FL_Out2.1:=machine.io.out.Z_V32_RinsingValve;								// 
 
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)

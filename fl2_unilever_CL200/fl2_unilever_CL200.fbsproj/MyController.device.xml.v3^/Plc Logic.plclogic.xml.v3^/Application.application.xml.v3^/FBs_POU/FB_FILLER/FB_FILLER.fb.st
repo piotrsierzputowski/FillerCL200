@@ -36,7 +36,7 @@ VAR_IN_OUT
 	center						: FB_ACTUATOR;
 	dosingModule				: PLC_DOSING;	
 	pumpDryControl				: PUMP_CONTROL;
-	vN_ManifoldValve			: FB_ACTUATOR;	
+	vN_V25_ManifoldValve			: FB_ACTUATOR;	
 	tankBuffer					: TANK;
 	tankPressureLevel			: TANK_VOLUME;	
 	lowlevelIgnore				: BOOL;
@@ -209,10 +209,10 @@ END_IF
 
 (* ################################################# *)
 E_FillerStep.CHECK_START_POS:
-vN_ManifoldValve.fastStart();
+vN_V25_ManifoldValve.fastStart();
 movePos_Nozzle.drive.init ();
 IF CHECK_POSITION(movePos_Nozzle.state.actPos, param.NozzlesPos_Wait, 10, FALSE) AND
-	vN_ManifoldValve.state.outOK THEN
+	vN_V25_ManifoldValve.state.outOK THEN
 	distep_FB_Filler:= E_FillerStep.PREPARE;
 ELSE
 	distep_FB_Filler:= E_FillerStep.HOME_NOZZLES_MOVE;
@@ -837,7 +837,7 @@ tray.deactive ();
 dosingModule.drive.stop ();
 tankBuffer.drive.stop ();
 dosingModule.drive.stopModule ();
-vN_ManifoldValve.fastStop();
+vN_V25_ManifoldValve.fastStop();
 distep_FB_Filler:= E_FillerStep.STOP_END;
 
 (* ################################################# *)

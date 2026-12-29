@@ -93,14 +93,14 @@ E_NozzlesCleaningStep.PASS_100:
 
 (* ################################################# *)
 E_NozzlesCleaningStep.OPEN_INLET_VALVE:
-vA_MainInletValve.fastStart();
-IF vA_MainInletValve.state.outOK THEN
-	vD_tankInletDrain.fastStop();
+vA_V1_MainInletValve.fastStart();
+IF vA_V1_MainInletValve.state.outOK THEN
+	vD_V6_tankInletDrain.fastStop();
 END_IF
 
-IF vA_MainInletValve.state.outOK THEN
+IF vA_V1_MainInletValve.state.outOK THEN
 	CIP_output.CIP_ready:=TRUE;
-	vD_tankInletDrain.fastStop();
+	vD_V6_tankInletDrain.fastStop();
 	
 	IF CIP_input.CIP_running THEN
 		iManifoldSection := 1;
@@ -126,7 +126,7 @@ END_IF
    each once for timManifoldCleaning (wMB_ManifoldCleaningTime). Every section starts at tank level >= setTankLvlMax.
    Level < setTankLvlMin during cleaning: close N, pause the time, wait for setTankLvlMax again. *)
 E_NozzlesCleaningStep.MANIFOLD_WAIT_LVL_MAX:
-vN_ManifoldValve.fastStop();
+vN_V25_ManifoldValve.fastStop();
 TON_ManifoldClean(IN:=FALSE);
 
 maintainTankLevel();
@@ -148,19 +148,19 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesCleaningStep.MANIFOLD_OPEN:
-vN_ManifoldValve.fastStart();
+vN_V25_ManifoldValve.fastStart();
 CASE iManifoldSection OF
-	1: vO_ManifoldValve.fastStart();
-	2: vP_ManifoldValve.fastStart();
-	3: vR_ManifoldValve.fastStart();
-	4: vS_ManifoldValve.fastStart();
+	1: vO_V26_ManifoldValve.fastStart();
+	2: vP_V27_ManifoldValve.fastStart();
+	3: vR_V28_ManifoldValve.fastStart();
+	4: vS_V29_ManifoldValve.fastStart();
 END_CASE
 
-IF vN_ManifoldValve.state.outOK AND
-	((iManifoldSection = 1 AND vO_ManifoldValve.state.outOK) OR
-	 (iManifoldSection = 2 AND vP_ManifoldValve.state.outOK) OR
-	 (iManifoldSection = 3 AND vR_ManifoldValve.state.outOK) OR
-	 (iManifoldSection = 4 AND vS_ManifoldValve.state.outOK)) THEN
+IF vN_V25_ManifoldValve.state.outOK AND
+	((iManifoldSection = 1 AND vO_V26_ManifoldValve.state.outOK) OR
+	 (iManifoldSection = 2 AND vP_V27_ManifoldValve.state.outOK) OR
+	 (iManifoldSection = 3 AND vR_V28_ManifoldValve.state.outOK) OR
+	 (iManifoldSection = 4 AND vS_V29_ManifoldValve.state.outOK)) THEN
 	TON_ManifoldClean(IN:=FALSE);
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.MANIFOLD_CLEAN;
 END_IF
@@ -198,7 +198,7 @@ ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
 	// level too low: pause the cleaning time, close N, wait for setTankLvlMax
 	timManifoldDone := timManifoldDone + TON_ManifoldClean.ET;
 	TON_ManifoldClean(IN:=FALSE);
-	vN_ManifoldValve.fastStop();
+	vN_V25_ManifoldValve.fastStop();
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.MANIFOLD_WAIT_LVL_MAX;
 END_IF
 
@@ -213,16 +213,16 @@ END_IF
 (* ################################################# *)
 E_NozzlesCleaningStep.MANIFOLD_CLOSE:
 CASE iManifoldSection OF
-	1: vO_ManifoldValve.fastStop();
-	2: vP_ManifoldValve.fastStop();
-	3: vR_ManifoldValve.fastStop();
-	4: vS_ManifoldValve.fastStop();
+	1: vO_V26_ManifoldValve.fastStop();
+	2: vP_V27_ManifoldValve.fastStop();
+	3: vR_V28_ManifoldValve.fastStop();
+	4: vS_V29_ManifoldValve.fastStop();
 END_CASE
 
-IF (iManifoldSection = 1 AND vO_ManifoldValve.state.inOK) OR
-	(iManifoldSection = 2 AND vP_ManifoldValve.state.inOK) OR
-	(iManifoldSection = 3 AND vR_ManifoldValve.state.inOK) OR
-	(iManifoldSection = 4 AND vS_ManifoldValve.state.inOK) THEN
+IF (iManifoldSection = 1 AND vO_V26_ManifoldValve.state.inOK) OR
+	(iManifoldSection = 2 AND vP_V27_ManifoldValve.state.inOK) OR
+	(iManifoldSection = 3 AND vR_V28_ManifoldValve.state.inOK) OR
+	(iManifoldSection = 4 AND vS_V29_ManifoldValve.state.inOK) THEN
 	iManifoldSection := iManifoldSection + 1;
 	IF iManifoldSection > NR_MANIFOLD_SECTIONS THEN
 		// all sections cleaned: N stays open for the nozzles cleaning
@@ -258,13 +258,13 @@ END_IF
 (* ################################################# *)
 E_NozzlesCleaningStep.OPEN_MANIFOLD_VALVES:
 
-vN_ManifoldValve.fastStart();
-vO_ManifoldValve.fastStart();
-vP_ManifoldValve.fastStart();
-vR_ManifoldValve.fastStart();
-vS_ManifoldValve.fastStart();
+vN_V25_ManifoldValve.fastStart();
+vO_V26_ManifoldValve.fastStart();
+vP_V27_ManifoldValve.fastStart();
+vR_V28_ManifoldValve.fastStart();
+vS_V29_ManifoldValve.fastStart();
 
-IF vN_ManifoldValve.state.outOK AND vO_ManifoldValve.state.outOK AND vP_ManifoldValve.state.outOK AND vR_ManifoldValve.state.outOK AND vS_ManifoldValve.state.outOK THEN
+IF vN_V25_ManifoldValve.state.outOK AND vO_V26_ManifoldValve.state.outOK AND vP_V27_ManifoldValve.state.outOK AND vR_V28_ManifoldValve.state.outOK AND vS_V29_ManifoldValve.state.outOK THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.MANIFOLD_TIMER_RESET;
 END_IF
 
@@ -303,14 +303,14 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesCleaningStep.CLOSE_MANIFOLD_VALVES:
-vO_ManifoldValve.fastStop();
-vP_ManifoldValve.fastStop();
-vR_ManifoldValve.fastStop();
-vS_ManifoldValve.fastStop();
-vJ1_collectorDrainValve.fastStart();
-vJ2_collectorDrainValve.fastStart();
+vO_V26_ManifoldValve.fastStop();
+vP_V27_ManifoldValve.fastStop();
+vR_V28_ManifoldValve.fastStop();
+vS_V29_ManifoldValve.fastStop();
+vJ1_V10_collectorDrainValve.fastStart();
+vJ2_V11_collectorDrainValve.fastStart();
 
-IF vO_ManifoldValve.state.inOK AND vP_ManifoldValve.state.inOK AND vR_ManifoldValve.state.inOK AND vS_ManifoldValve.state.inOK AND vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK THEN
+IF vO_V26_ManifoldValve.state.inOK AND vP_V27_ManifoldValve.state.inOK AND vR_V28_ManifoldValve.state.inOK AND vS_V29_ManifoldValve.state.inOK AND vJ1_V10_collectorDrainValve.state.outOK AND vJ2_V11_collectorDrainValve.state.outOK THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.SELECT_NOZZLE_MODE;
 END_IF
 
@@ -504,7 +504,7 @@ END_IF
 (* ################################################# *)
 E_NozzlesCleaningStep.STAGE_END_OPEN_INLET_DRAIN:
 
-vD_tankInletDrain.fastStart();
+vD_V6_tankInletDrain.fastStart();
 TON_NozzleOpen(IN:=TRUE,PT:= TIM_INLET_DRAIN_OPEN);
 IF TON_NozzleOpen.Q THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.CLOSE_INLET_VALVE;
@@ -512,7 +512,7 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesCleaningStep.CLOSE_INLET_VALVE:
-vA_MainInletValve.fastStop();
+vA_V1_MainInletValve.fastStop();
 distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.EMPTY_OPEN_NOZZLES;
 
 (* ################################################# *)
@@ -553,16 +553,16 @@ distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.END_CLOSE_VALVES;
 
 (* ################################################# *)
 E_NozzlesCleaningStep.END_CLOSE_VALVES:
-vA_MainInletValve.fastStop ();
-vF_TankDrainValve.fastStop ();
-vJ1_collectorDrainValve.fastStop ();
-vJ2_collectorDrainValve.fastStop ();
-vK_cleaningValve.fastStop();
-vN_ManifoldValve.fastStop();
-vO_ManifoldValve.fastStop();
-vP_ManifoldValve.fastStop();
-vR_ManifoldValve.fastStop();
-vS_ManifoldValve.fastStop();
+vA_V1_MainInletValve.fastStop ();
+vF_V4_TankDrainValve.fastStop ();
+vJ1_V10_collectorDrainValve.fastStop ();
+vJ2_V11_collectorDrainValve.fastStop ();
+vK_V9_cleaningValve.fastStop();
+vN_V25_ManifoldValve.fastStop();
+vO_V26_ManifoldValve.fastStop();
+vP_V27_ManifoldValve.fastStop();
+vR_V28_ManifoldValve.fastStop();
+vS_V29_ManifoldValve.fastStop();
 tankPressure.drive.stop();
 tankPressure.drive.releasePressure();
 
@@ -584,14 +584,14 @@ distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.IDLE;
 (* ################################################# *)
 (* ################################################# *)
 E_NozzlesCleaningStep.ERROR:
-vA_MainInletValve.fastStop ();
-vF_TankDrainValve.fastStop ();
-vK_cleaningValve.fastStop();
-vN_ManifoldValve.fastStop();
-vO_ManifoldValve.fastStop();
-vP_ManifoldValve.fastStop();
-vR_ManifoldValve.fastStop();
-vS_ManifoldValve.fastStop();
+vA_V1_MainInletValve.fastStop ();
+vF_V4_TankDrainValve.fastStop ();
+vK_V9_cleaningValve.fastStop();
+vN_V25_ManifoldValve.fastStop();
+vO_V26_ManifoldValve.fastStop();
+vP_V27_ManifoldValve.fastStop();
+vR_V28_ManifoldValve.fastStop();
+vS_V29_ManifoldValve.fastStop();
 tankPressure.drive.stop();
 tankPressure.drive.releasePressure();
 
@@ -599,7 +599,7 @@ state.done:= TRUE;
 state.running:= FALSE;
 xStartNozzlesCleaning:= FALSE;
 TON_CollectorRelease(IN:= FALSE);
-IF xEmergencyOk AND (vJ1_collectorDrainValve.state.out OR vJ2_collectorDrainValve.state.out) THEN
+IF xEmergencyOk AND (vJ1_V10_collectorDrainValve.state.out OR vJ2_V11_collectorDrainValve.state.out) THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.COLLECTOR_RELEASE;
 ELSE
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.END_CLOSE_VALVES;
@@ -613,8 +613,8 @@ FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;
 	nozzles[idx].close:= TRUE;	
 END_FOR
-vJ1_collectorDrainValve.fastStart ();
-vJ2_collectorDrainValve.fastStart ();
+vJ1_V10_collectorDrainValve.fastStart ();
+vJ2_V11_collectorDrainValve.fastStart ();
 state.collectorRelease:= TRUE;
 
 TON_CollectorRelease(IN:= TRUE, PT:= TIM_COLLECTOR_RELEASE);

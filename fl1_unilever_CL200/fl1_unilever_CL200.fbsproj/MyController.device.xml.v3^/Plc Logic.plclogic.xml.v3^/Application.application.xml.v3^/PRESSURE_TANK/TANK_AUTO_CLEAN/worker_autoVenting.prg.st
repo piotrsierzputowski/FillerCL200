@@ -43,17 +43,17 @@ machine.fillerAutoVenting.drive(
 	param:= machine.fillerAutoVenting.param, 
 	tankVolume:= machine.tankVolume,
 	tankPressure:= machine.tankPressure, 
-	vN_ManifoldValve:= machine.vN_ManifoldValve,
-	vJ1_collectorDrainValve:= machine.vJ1_collectorDrainValve,
-	vJ2_collectorDrainValve:= machine.vJ2_collectorDrainValve,
+	vN_V25_ManifoldValve:= machine.vN_V25_ManifoldValve,
+	vJ1_V10_collectorDrainValve:= machine.vJ1_V10_collectorDrainValve,
+	vJ2_V11_collectorDrainValve:= machine.vJ2_V11_collectorDrainValve,
 	sealingCleanValve:= machine.sealingCleanValve,
-	waterRinsingValveY:=machine.vY_RinsingCollectorValve,
-	waterRinsingValveZ:=machine.vZ_RinsingCollectorValve,
-	manifoldvalveO:=machine.vO_ManifoldValve,
-	manifoldvalveP:=machine.vP_ManifoldValve,
-	manifoldvalveR:=machine.vR_ManifoldValve,
-	manifoldvalveS:=machine.vS_ManifoldValve,
-	vF_TankDrainValve:=machine.vF_TankDrainValve,
+	waterRinsingValveY_V31:=machine.vY_V31_RinsingCollectorValve,
+	waterRinsingValveZ_V32:=machine.vZ_V32_RinsingCollectorValve,
+	manifoldvalveO_V26:=machine.vO_V26_ManifoldValve,
+	manifoldvalveP_V27:=machine.vP_V27_ManifoldValve,
+	manifoldvalveR_V28:=machine.vR_V28_ManifoldValve,
+	manifoldvalveS_V29:=machine.vS_V29_ManifoldValve,
+	vF_V4_TankDrainValve:=machine.vF_V4_TankDrainValve,
 	nozzles:= fillerMachine.nozzles, 
 	positionerValves:=machine.vBurkPos,
 	correction:= machine.correctionValves,
@@ -200,14 +200,14 @@ END_IF
 (* ################################################# *)
 1000: // end: close manifold, rinsing and drain valves, stop venting, to 0
 
-machine.vO_ManifoldValve.fastStop();
-machine.vP_ManifoldValve.fastStop();
-machine.vR_ManifoldValve.fastStop();
-machine.vS_ManifoldValve.fastStop();
-machine.vY_RinsingCollectorValve.fastStop();
-machine.vZ_RinsingCollectorValve.fastStop();
-machine.vJ1_collectorDrainValve.fastStop();
-machine.vJ2_collectorDrainValve.fastStop();
+machine.vO_V26_ManifoldValve.fastStop();
+machine.vP_V27_ManifoldValve.fastStop();
+machine.vR_V28_ManifoldValve.fastStop();
+machine.vS_V29_ManifoldValve.fastStop();
+machine.vY_V31_RinsingCollectorValve.fastStop();
+machine.vZ_V32_RinsingCollectorValve.fastStop();
+machine.vJ1_V10_collectorDrainValve.fastStop();
+machine.vJ2_V11_collectorDrainValve.fastStop();
 
 xMB_AutoVentingStart:= FALSE;
 machine.fillerAutoVenting.drive.stop ();

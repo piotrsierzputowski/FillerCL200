@@ -737,7 +737,7 @@ distep_Work_MAN_INIT:= E_ManInitStep.MANIFOLD_VALVE_START;
 
 (* ###################################### *)
 E_ManInitStep.MANIFOLD_VALVE_START:
-machine.vN_ManifoldValve.faststart();
+machine.vN_V25_ManifoldValve.faststart();
 distep_Work_MAN_INIT:= E_ManInitStep.CLOSE_NOZZLES;
 
 

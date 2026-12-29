@@ -35,7 +35,7 @@ STRUCT
 	delayPumpOn			: REAL;
 	delayValveOff		: REAL;
 	
-	valveA_prod_mode	: BOOL;
+	valveA_V1_prod_mode	: BOOL;
 	
 END_STRUCT
 END_TYPE
