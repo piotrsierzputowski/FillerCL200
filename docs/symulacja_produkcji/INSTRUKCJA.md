@@ -119,4 +119,5 @@ Zmienne wpisuje się online w ME:
 | Panel pokazuje „Brak twin_… w PLC” | W PLC jest program bez kodu twina: skompiluj i pobierz projekt wybranego filleru z gałęzi `twin-simulation`. |
 | `subscribe refused … Invalid variable reference` dla poprawnych zmiennych | Uchwyt online ME po pobraniu programu jest nieaktualny: most odnawia go sam; jeśli nie pomaga, zatrzymaj i uruchom most ponownie. |
 | Wpisana wartość z HMI wraca do 0 | Zmienna nie jest na liście zapisu mostu (`tools\twin_test\hmi_write_vars.txt`, generowana przez `build_hmi_data.py`); błąd jest w oknie pośrednika. |
+| `write refused (not allowed)` dla wszystkich parametrów | Most nie znalazł listy zapisu. W oknie komunikatów ME jest wtedy `HMI write list: 0 variables`, a pod nim miejsca, w których szukał. Uruchom pośrednika z katalogu repo, a potem most ponownie. Po naprawie wczytaj recepturę jeszcze raz. |
 | Strona nie łączy się z PLC | Sprawdź, czy działa `twin_relay.py` (http://127.0.0.1:8766/status) i czy most w ME jest uruchomiony. |

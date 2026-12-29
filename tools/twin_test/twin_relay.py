@@ -30,6 +30,7 @@ import re
 import socket
 import sqlite3
 import sys
+import tempfile
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -42,6 +43,8 @@ RESUBSCRIBE_S = 3.0          # the bridge may be restarted - repeat the subscrip
 ALIVE_S = 3.0                # no data for this time: bridge not running or application logged out
 REFRESH_S = 2.0              # exchange: changed values at once, all values every REFRESH_S
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+HMI_VARS_FILE = os.path.join(ROOT, "tools", "twin_test", "hmi_write_vars.txt")
+HMI_PATH_FILE = os.path.join(tempfile.gettempdir(), "u2_twin_hmi_vars_path.txt")    # read by me_bridge_bg.py
 
 DEFAULT_DB = os.path.join(ROOT, "def.sqlite")
 META_COLS = {"ID", "ID_SORT", "NAME", "LEVEL", "GLOBAL", "PHOTO_NAME", "PDF_NAME", "DESCRIPTION_NAME", "TAGS_NAME"}
@@ -347,6 +350,15 @@ class Handler(BaseHTTPRequestHandler):
         self._json({"error": "unknown path"}, 404)
 
 
+def publish_hmi_path():
+    """The bridge script runs from the Machine Expert folder: tell it where the list of writable HMI variables is."""
+    try:
+        with open(HMI_PATH_FILE, "w", encoding="utf-8") as f:
+            f.write(HMI_VARS_FILE)
+    except OSError as ex:
+        print("cannot write %s: %s" % (HMI_PATH_FILE, ex))
+
+
 def main():
     global HTTP_ADDR
     sys.stdout.reconfigure(line_buffering=True)
@@ -381,6 +393,8 @@ def main():
     srv = ThreadingHTTPServer(HTTP_ADDR, Handler)
     srv.daemon_threads = True
     print(f"Twin relay: http://{HTTP_ADDR[0]}:{HTTP_ADDR[1]}  (bridge UDP in/out: FL1 {PORTS['FL1']}, FL2 {PORTS['FL2']})")
+    if not args.ports:           # not for tests on other ports
+        publish_hmi_path()
     srv.serve_forever()
 
 
