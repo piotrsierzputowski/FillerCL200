@@ -57,7 +57,7 @@ Stan listy: 28.12.2026, `main` `0f88e20`. Każda kolejna zmiana w PLC, która wy
 | 2.3 | FL1+FL2 | Reset tak, żeby inicjalizacja skończyła się w czasie czekania na powietrze | Rusza nowa inicjalizacja, a reset czeka na jej koniec | FIL-72 | |
 | 2.4 | FL1+FL2 | Wywołać alarm w trakcie inicjalizacji | Reset kończy się błędem | FIL-72 | |
 | 2.5 | FL1 | Otworzyć ręcznie dyszę w trakcie inicjalizacji | Na końcu inicjalizacji dysza jest zamknięta | FIL-30a | |
-| 2.6 | FL2 | Stop w trakcie mycia i od razu Reset | Osie ruszają dopiero po zakończeniu mycia i powrocie dysz | FIL-30a | |
+| 2.6 | FL1+FL2 | Stop w trakcie mycia i od razu Reset, po przejściu w Stopped ponownie Reset | PackML zostaje w Stopping do końca zatrzymywania: spust kolektora 10 s, uszczelnienia wyłączone, dysze cofnięte. Reset w Stopping nic nie robi. Osie ruszają dopiero po ponownym Reset. Zmierzyć czas Stopping: ma być wyraźnie poniżej limitu 45 s | FIL-30a | |
 | 2.7 | FL2 | Reset w trybie produkcji przy opuszczonym centrowniku. Powtórzyć z centrownikiem już na wysokości pracy | Centrownik jedzie na wysokość pracy. Za drugim razem inicjalizacja przechodzi bez ruchu | FIL-30a | |
 | 2.8 | FL2 | Reset w trybie mycia | Centrownik stoi | FIL-30a | |
 | 2.9 | FL1 | PSE centrownika: bazowanie, pozycja pracy i domowa, stop w trakcie ruchu, zmiana formatu z HMI i z FL2 | Ruchy poprawne, stop bez alarmu | FIL-48, FIL-49 | |
@@ -164,6 +164,7 @@ Warunek: wyjaśniony punkt 0.2.
 | 5.21 | FL1+FL2 | Opróżnianie z różnym czasem spustu przez F (%MW3112: 0, 10 i 60 s), trace ciśnienia w zbiorniku | Spust trwa zadany czas, przy 0 jest pomijany i A się nie otwiera. Podczas spustu zbiornik bez ciśnienia, ciecz z rurociągu spływa do zbiornika. Regulacja ciśnienia rusza dopiero po zamknięciu A | – | |
 | 5.22 | FL1+FL2 | Opróżnianie, gdy zbiornik jest pusty już po spuście przez F | Sekwencja się nie zatrzymuje. Sprawdzić, czy ciśnienie zdąży narosnąć przed sekcjami O–S | – | |
 | 5.23 | FL1+FL2 | Tryb Emptying: w trakcie opróżniania zmiana trybu albo alarm (e-stop wciśnięty: osobno). Zaraz potem Reset | PackML jest w Aborted, po Reset w Clearing do końca spustu kolektora (J 10 s, uszczelnienia wyłączone), dopiero potem Stopped. Po e-stopie zawory i uszczelnienia wyłączają się od razu, bez czekania | FIL-75 | |
+| 5.24 | FL1+FL2 | Pełne mycie do końca, bez Stop. Osobno: alarm albo zmiana trybu w trakcie mycia i zaraz potem Reset | Po końcu mycia PackML jest w Stopping, aż dysze wrócą, potem Stopped. Po alarmie Reset trzyma Clearing do końca spustu kolektora | FIL-50b | |
 
 ## 6. Dozowanie
 
@@ -214,3 +215,4 @@ Warunek: wyjaśniony punkt 0.2.
 | 28.12.2026 | FIL-75, Emptying jako tryb PackML: nowe testy 5.17–5.20, zmieniony 5.6 |
 | 29.12.2026 | Opróżnianie: czas spustu z HMI, ciśnienie dopiero po spuście: nowe testy 5.21 i 5.22 |
 | 29.12.2026 | Opróżnianie: PackML czeka w Stopping i Clearing na koniec spustu kolektora: zmieniony 5.6, nowy 5.23 |
+| 29.12.2026 | Mycie: PackML czeka w Stopping i Clearing na koniec sekwencji: zmieniony 2.6, nowy 5.24 |
