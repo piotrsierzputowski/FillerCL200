@@ -40,7 +40,7 @@ xMB_AirpressureFeedingWaterpump			: BOOL;
 xMB_ESTOP_ACK_BMS						: BOOL;
 xMB_Mixing_RealeaseFiller_BMS			: BOOL;
 xMB_MixingBMSHighHighlevelFiller		: BOOL;		
-xMB_AirpressureFeedingBuffertank		: BOOL;
+xMB_U_V5_AirpressureFeedingBuffertank		: BOOL;
 xMB_ReleaseHypoPump						: BOOL;
 xMB_ReleaseFillonlyPump					: BOOL;
 xMB_PumpSlow							: BOOL;
@@ -54,12 +54,12 @@ xMB_TankVolumeMin_LevelMin						: BOOL;
 xMB_TankPressure_OFF							: BOOL;
 xMB_FF_DrainValveBuffertank						: BOOL;
 xMB_FF_ProductFeedingBuffertank					: BOOL;
-xMB_FF_AirpressureFeedingBuffertank				: BOOL;
+xMB_FF_U_V5_AirpressureFeedingBuffertank				: BOOL;
 xMB_TankAirpressureFeedingWaterpump_MaxTime		: BOOL;
 xMB_TankAirpressureFeedingWaterpump_MaxTimeS	: BOOL;
 xMB_ManDrainValveBuffertank						: BOOL;
 xMB_SimEndBatch									: BOOL;
-xMB_CollectorDrainValve							: BOOL;
+xMB_CollectorDrainValve_J1_V10							: BOOL;
 
 xMB_SafetyValve									: BOOL;
 xMB_ConfirmStepWindow							: BOOL;
@@ -143,9 +143,9 @@ wMB_TankStateReserved 		AT 		%MW3031:WORD;	// 403032: reserved (all bits FALSE)
 wMB_TankStateRinseValves 		AT 		%MW3032:WORD;	// 403033: rinse valves X / Y / Z, CIP valve T
 
 xMB_CLEAN_AUTO_TANK_ONLY						: BOOL;
-xMB_CIPValve_T									: BOOL;
-xMB_RinseValve_Y								: BOOL;
-xMB_RinseValve_Z								: BOOL;
+xMB_CIPValve_T_V2									: BOOL;
+xMB_RinseValve_Y_V31								: BOOL;
+xMB_RinseValve_Z_V32								: BOOL;
 (* ######################################################################################### *)
 
 (* ######################################################################################### *)
@@ -169,20 +169,20 @@ wCnt_MainCounter				AT	%MW3040:WORD;
 (* ######################################################################################### *)
 wMB_TankStateValves 		AT 		%MW3041:WORD;	// 403042: tank valves A ... S
 
-xMB_InletValve1_A						: BOOL;
-xMB_ManifoldValve_N						: BOOL;
-xMB_ManifoldValve_O						: BOOL;
-xMB_DrainInletValve_D				: BOOL;
-xMB_OverpressureValve_F					: BOOL;
+xMB_InletValve1_A_V1						: BOOL;
+xMB_ManifoldValve_N_V25						: BOOL;
+xMB_ManifoldValve_O_V26						: BOOL;
+xMB_DrainInletValve_D_V6				: BOOL;
+xMB_OverpressureValve_F_V4					: BOOL;
 xMB_SprayballValve_H11					: BOOL;
 xMB_SprayballValve_H12					: BOOL;
 xMB_SprayballValve_H13					: BOOL;
 xMB_MainDrainValve_I					: BOOL;
-xMB_CleaningManifoldValve_J1			: BOOL;
-xMB_AddValveForCleaning_J2				: BOOL;
-xMB_ManifoldValve_P						: BOOL;
-xMB_ManifoldValve_R						: BOOL;
-xMB_ManifoldValve_S						: BOOL;
+xMB_CleaningManifoldValve_J1_V10			: BOOL;
+xMB_AddValveForCleaning_J2_V11				: BOOL;
+xMB_ManifoldValve_P_V27						: BOOL;
+xMB_ManifoldValve_R_V28						: BOOL;
+xMB_ManifoldValve_S_V29						: BOOL;
 
 (* ######################################################################################### *)
 //PLC nozzle dosing, act flow

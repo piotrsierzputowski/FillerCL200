@@ -35,20 +35,20 @@ STRUCT
 	FL2_LampRed									: BOOL;
 	FL2_LampBlue								: BOOL;
 	RunPermissive								: BOOL;
-	A_MainInletValve							: BOOL; // 1705
-	F_TankDrainValve							: BOOL; // 1707
-	J1_CollectorDrainValve						: BOOL; // 1709
-	J2_CollectorDrainValve						: BOOL;
-	K_cleaningValve								: BOOL; // 1710
-	D_InletDrainValve							: BOOL; // 1714
-	T_CIP_Valve									: BOOL;
-	N_ManifoldValve								: BOOL;
-	O_Manifold_1_8_DrainValve					: BOOL;
-	P_Manifold_9_16_DrainValve					: BOOL;
-	R_Manifold_17_24_DrainValve					: BOOL;
-	S_Manifold_25_32_DrainValve					: BOOL;
-	Y_RinsingValve								: BOOL;
-	Z_RinsingValve								: BOOL;
+	A_V1_MainInletValve							: BOOL; // 1705
+	F_V4_TankDrainValve							: BOOL; // 1707
+	J1_V10_CollectorDrainValve						: BOOL; // 1709
+	J2_V11_CollectorDrainValve						: BOOL;
+	K_V9_cleaningValve								: BOOL; // 1710
+	D_V6_InletDrainValve							: BOOL; // 1714
+	T_V2_CIP_Valve									: BOOL;
+	N_V25_ManifoldValve								: BOOL;
+	O_V26_Manifold_1_8_DrainValve					: BOOL;
+	P_V27_Manifold_9_16_DrainValve					: BOOL;
+	R_V28_Manifold_17_24_DrainValve					: BOOL;
+	S_V29_Manifold_25_32_DrainValve					: BOOL;
+	Y_V31_RinsingValve								: BOOL;
+	Z_V32_RinsingValve								: BOOL;
 
 	(* TM3XHSC202 *)
 	Nozzle										: ARRAY[1..32] OF BOOL;
@@ -64,7 +64,7 @@ STRUCT
 
 	(* TM5SDO12T_2 *)
 	AirpressureFeedingWaterpump					: BOOL; // 725
-	AirpressureFeedingBuffertank				: BOOL; // 726
+	U_V5_AirpressureFeedingBuffertank				: BOOL; // 726
 	SafetyReset									: BOOL; // 728
 	SafetyExReset								: BOOL; // 729
 	ExtEstop									: BOOL; // 730

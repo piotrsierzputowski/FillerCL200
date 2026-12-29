@@ -83,18 +83,18 @@ IF g_b_Flag_MAN_Exit    THEN
 	xTank_Flag_MANUAL:= FALSE;
 	xMB_SimEndBatch:= FALSE;
 	
-	machine.vA_MainInletValve.fastStop ();	
-	machine.vD_inletDrainValve.fastStop ();	
-	machine.vF_TankDrainValve.fastStop ();	
-	machine.vT_CIPValve.fastStop ();	
-	machine.vN_ManifoldValve.fastStop ();	
-	machine.vO_ManifoldValve.fastStop ();	
-	machine.vP_ManifoldValve.fastStop ();	
-	machine.vR_ManifoldValve.fastStop ();	
-	machine.vS_ManifoldValve.fastStop ();	
-	machine.vJ1_collectorDrainValve.fastStop ();	
-	machine.vJ2_collectorDrainValve.fastStop ();	
-	machine.vK_cleaningValve.fastStop ();	
+	machine.vA_V1_MainInletValve.fastStop ();	
+	machine.vD_V6_inletDrainValve.fastStop ();	
+	machine.vF_V4_TankDrainValve.fastStop ();	
+	machine.vT_V2_CIPValve.fastStop ();	
+	machine.vN_V25_ManifoldValve.fastStop ();	
+	machine.vO_V26_ManifoldValve.fastStop ();	
+	machine.vP_V27_ManifoldValve.fastStop ();	
+	machine.vR_V28_ManifoldValve.fastStop ();	
+	machine.vS_V29_ManifoldValve.fastStop ();	
+	machine.vJ1_V10_collectorDrainValve.fastStop ();	
+	machine.vJ2_V11_collectorDrainValve.fastStop ();	
+	machine.vK_V9_cleaningValve.fastStop ();	
 
 	
 	machine.state.convSlowModeForCleaning:= FALSE;
@@ -136,18 +136,18 @@ IF xMBStop_MANUAL THEN
 	fillerMachine.dosingModule.drive.init ();
 	CLR_INIT ();
 	
-	machine.vA_MainInletValve.fastStop ();	
-	machine.vD_inletDrainValve.fastStop ();	
-	machine.vF_TankDrainValve.fastStop ();	
-	machine.vT_CIPValve.fastStop ();	
-	machine.vN_ManifoldValve.fastStop ();	
-	machine.vO_ManifoldValve.fastStop ();	
-	machine.vP_ManifoldValve.fastStop ();	
-	machine.vR_ManifoldValve.fastStop ();	
-	machine.vS_ManifoldValve.fastStop ();	
-	machine.vJ1_collectorDrainValve.fastStop ();	
-	machine.vJ2_collectorDrainValve.fastStop ();	
-	machine.vK_cleaningValve.fastStop ();	
+	machine.vA_V1_MainInletValve.fastStop ();	
+	machine.vD_V6_inletDrainValve.fastStop ();	
+	machine.vF_V4_TankDrainValve.fastStop ();	
+	machine.vT_V2_CIPValve.fastStop ();	
+	machine.vN_V25_ManifoldValve.fastStop ();	
+	machine.vO_V26_ManifoldValve.fastStop ();	
+	machine.vP_V27_ManifoldValve.fastStop ();	
+	machine.vR_V28_ManifoldValve.fastStop ();	
+	machine.vS_V29_ManifoldValve.fastStop ();	
+	machine.vJ1_V10_collectorDrainValve.fastStop ();	
+	machine.vJ2_V11_collectorDrainValve.fastStop ();	
+	machine.vK_V9_cleaningValve.fastStop ();	
 	
 	xMBStop_MANUAL:= FALSE;
 	wMBStop_Manual.0 := FALSE;

@@ -39,22 +39,22 @@ __IMPLEMENTATION__
 (* DM72F0 *)
 (* ###################################################################################################################### *)
 (* DM72F1 *)
-machine.io.out.AirpressureFeedingBuffertank:= FALSE;
+machine.io.out.U_V5_AirpressureFeedingBuffertank:= FALSE;
 machine.tankPressure.drive.manualPressureFeedOff();
 (* ###################################################################################################################### *)
 (* DO12TE *)
 machine.tankVolume.drive.closeInputValve ();
-machine.vF_TankDrainValve.fastStop ();
-machine.vK_cleaningValve.fastStop ();
+machine.vF_V4_TankDrainValve.fastStop ();
+machine.vK_V9_cleaningValve.fastStop ();
 machine.io.out.AirpressureFeedingWaterpump:= FALSE;
 
-machine.vN_ManifoldValve.fastStop();
-machine.vA_MainInletValve.fastStop();
-machine.vD_inletDrainValve.fastStop();
-machine.vO_ManifoldValve.fastStop();
-machine.vP_ManifoldValve.fastStop();
-machine.vR_ManifoldValve.fastStop();
-machine.vS_ManifoldValve.fastStop();
+machine.vN_V25_ManifoldValve.fastStop();
+machine.vA_V1_MainInletValve.fastStop();
+machine.vD_V6_inletDrainValve.fastStop();
+machine.vO_V26_ManifoldValve.fastStop();
+machine.vP_V27_ManifoldValve.fastStop();
+machine.vR_V28_ManifoldValve.fastStop();
+machine.vS_V29_ManifoldValve.fastStop();
 (* ###################################################################################################################### *)
 (* TM5C12D8_1 *)
 

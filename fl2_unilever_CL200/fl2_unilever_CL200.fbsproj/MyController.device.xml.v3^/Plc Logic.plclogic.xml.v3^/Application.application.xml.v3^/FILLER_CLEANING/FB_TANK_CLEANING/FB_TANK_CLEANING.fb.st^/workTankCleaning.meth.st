@@ -82,11 +82,11 @@ END_IF
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 (* ################################################# *)
 E_TankCleaningStep.SPRAY_START:
-vN_ManifoldValve.fastStop();
-vF_TankDrainValve.fastStart();
-vK_cleaningValve.fastStart();
-vT_CIPValve.fastStart();
-IF vT_CIPValve.state.outOK AND vK_cleaningValve.state.outOK AND vN_ManifoldValve.state.inOK THEN
+vN_V25_ManifoldValve.fastStop();
+vF_V4_TankDrainValve.fastStart();
+vK_V9_cleaningValve.fastStart();
+vT_V2_CIPValve.fastStart();
+IF vT_V2_CIPValve.state.outOK AND vK_V9_cleaningValve.state.outOK AND vN_V25_ManifoldValve.state.inOK THEN
 	CIP_output.CIP_ready:=TRUE;
 	IF CIP_input.CIP_running THEN
 		distep_FB_TankCleaning:= E_TankCleaningStep.SPRAY_I_STOP;
@@ -104,9 +104,9 @@ ELSIF xAlarm  THEN
 END_IF
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	vD_tankInletDrain.fastStart();
+	vD_V6_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	vD_tankInletDrain.fastStop();
+	vD_V6_tankInletDrain.fastStop();
 END_IF
 
 (* ################################################# *)
@@ -122,9 +122,9 @@ ELSIF xAlarm  THEN
 END_IF;
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	vD_tankInletDrain.fastStart();
+	vD_V6_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	vD_tankInletDrain.fastStop();
+	vD_V6_tankInletDrain.fastStop();
 END_IF
 (* ################################################# *)
 E_TankCleaningStep.SPRAY_VENTING_VALVE:
@@ -146,14 +146,14 @@ ELSIF xAlarm  THEN
 END_IF
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	vD_tankInletDrain.fastStart();
+	vD_V6_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	vD_tankInletDrain.fastStop();
+	vD_V6_tankInletDrain.fastStop();
 END_IF
 (* ################################################# *)
 E_TankCleaningStep.SPRAY_H_OPEN:
 
-IF vT_CIPValve.state.outOK THEN
+IF vT_V2_CIPValve.state.outOK THEN
 	distep_FB_TankCleaning:= E_TankCleaningStep.SPRAY_K_STOP;
 ELSIF NOT(xStartTankCleaning) THEN
 	TON_Sprayball(IN:= FALSE);
@@ -166,16 +166,16 @@ ELSIF xAlarm  THEN
 END_IF
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	vD_tankInletDrain.fastStart();
+	vD_V6_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	vD_tankInletDrain.fastStop();
+	vD_V6_tankInletDrain.fastStop();
 END_IF
 (* ################################################# *)
 E_TankCleaningStep.SPRAY_K_STOP:
 TON_Sprayball(IN:=TRUE,PT:= TIM_SPRAY_K_STOP);
 IF TON_Sprayball.Q THEN
 	TON_Sprayball(IN:=FALSE);
-	vK_cleaningValve.fastStop();
+	vK_V9_cleaningValve.fastStop();
 	distep_FB_TankCleaning:= E_TankCleaningStep.SPRAY_H;
 ELSIF xAlarm  THEN
 	TON_Sprayball(IN:= FALSE);
@@ -184,9 +184,9 @@ ELSIF xAlarm  THEN
 END_IF;
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	vD_tankInletDrain.fastStart();
+	vD_V6_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	vD_tankInletDrain.fastStop();
+	vD_V6_tankInletDrain.fastStop();
 END_IF
 (* ################################################# *)
 E_TankCleaningStep.SPRAY_H:
@@ -204,9 +204,9 @@ ELSIF xAlarm THEN
 END_IF
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	vD_tankInletDrain.fastStart();
+	vD_V6_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	vD_tankInletDrain.fastStop();
+	vD_V6_tankInletDrain.fastStop();
 END_IF
 
 IF NOT(xStartTankCleaning) THEN
@@ -221,7 +221,7 @@ END_IF
 (* ################################################# *)
 E_TankCleaningStep.SPRAY_I_OPEN:
 
-IF vT_CIPValve.state.outOK THEN
+IF vT_V2_CIPValve.state.outOK THEN
 	CIP_output.CIP_ready:=TRUE;
 	distep_FB_TankCleaning:= E_TankCleaningStep.SPRAY_H_STOP;
 ELSIF NOT(xStartTankCleaning) THEN
@@ -235,9 +235,9 @@ ELSIF xAlarm  THEN
 END_IF
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	vD_tankInletDrain.fastStart();
+	vD_V6_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	vD_tankInletDrain.fastStop();
+	vD_V6_tankInletDrain.fastStop();
 END_IF
 (* ################################################# *)
 E_TankCleaningStep.SPRAY_H_STOP:
@@ -252,9 +252,9 @@ ELSIF xAlarm  THEN
 END_IF;
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	vD_tankInletDrain.fastStart();
+	vD_V6_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	vD_tankInletDrain.fastStop();
+	vD_V6_tankInletDrain.fastStop();
 END_IF
 
 E_TankCleaningStep.SPRAY_I:
@@ -272,9 +272,9 @@ ELSIF xAlarm THEN
 END_IF
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	vD_tankInletDrain.fastStart();
+	vD_V6_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	vD_tankInletDrain.fastStop();
+	vD_V6_tankInletDrain.fastStop();
 END_IF
 
 IF NOT(xStartTankCleaning) THEN
@@ -301,22 +301,22 @@ END_IF
 (* ################################################# *)
 E_TankCleaningStep.SPRAYBALLS_CLEAN:
 
-vN_ManifoldValve.fastStop();
-vF_TankDrainValve.fastStart();
-vT_CIPValve.fastStart();
-IF vT_CIPValve.state.outOK AND vF_TankDrainValve.state.outOK AND vN_ManifoldValve.state.inOK THEN
+vN_V25_ManifoldValve.fastStop();
+vF_V4_TankDrainValve.fastStart();
+vT_V2_CIPValve.fastStart();
+IF vT_V2_CIPValve.state.outOK AND vF_V4_TankDrainValve.state.outOK AND vN_V25_ManifoldValve.state.inOK THEN
 	CIP_output.CIP_ready:=TRUE;
-	vD_tankInletDrain.fastStop();
+	vD_V6_tankInletDrain.fastStop();
 END_IF
 
-TON_VentingValveCleaning(IN:= vK_cleaningValve.state.out, PT:= TIM_K_PULSE);
-TON_VentingValveCleaningDelay(IN:= NOT vK_cleaningValve.state.out, PT:= timSprayballBreakDuration);
+TON_VentingValveCleaning(IN:= vK_V9_cleaningValve.state.out, PT:= TIM_K_PULSE);
+TON_VentingValveCleaningDelay(IN:= NOT vK_V9_cleaningValve.state.out, PT:= timSprayballBreakDuration);
 
 IF TON_VentingValveCleaning.Q THEN
-	vK_cleaningValve.fastStop();
+	vK_V9_cleaningValve.fastStop();
 END_IF
 IF TON_VentingValveCleaningDelay.Q THEN
-	vK_cleaningValve.fastStart();
+	vK_V9_cleaningValve.fastStart();
 END_IF
 
 IF StageEnd THEN
@@ -333,15 +333,15 @@ ELSIF xAlarm  THEN
 END_IF
 
 IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-	vD_tankInletDrain.fastStart();
+	vD_V6_tankInletDrain.fastStart();
 ELSIF volumeMeasureBuffertank < param.setTankLvlMin THEN
-	vD_tankInletDrain.fastStop();
+	vD_V6_tankInletDrain.fastStop();
 END_IF
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 (* ################################################# *)
 E_TankCleaningStep.OPEN_INLET_DRAIN:
-vD_tankInletDrain.fastStart();
+vD_V6_tankInletDrain.fastStart();
 
 TON_Sprayball(IN:= TRUE, PT:= TIM_INLET_VALVE);
 
@@ -353,8 +353,8 @@ END_IF
 (* ################################################# *)
 E_TankCleaningStep.CLOSE_SPRAY_VALVES:
 
-vK_cleaningValve.fastStop();
-vT_CIPValve.fastStop();
+vK_V9_cleaningValve.fastStop();
+vT_V2_CIPValve.fastStop();
 
 distep_FB_TankCleaning:= E_TankCleaningStep.PASS_500;
 
@@ -367,8 +367,8 @@ E_TankCleaningStep.PASS_500:
 
 (* ################################################# *)
 E_TankCleaningStep.CLOSE_SPRAY_VALVES_2:
-vK_cleaningValve.fastStop ();
-vT_CIPValve.fastStop();
+vK_V9_cleaningValve.fastStop ();
+vT_V2_CIPValve.fastStop();
 distep_FB_TankCleaning:= E_TankCleaningStep.SET_PRESSURE;//attempt to blow out condensate 530;//505; skip emptying tank because next step is nozzle cleaning
 
 (* ################################################# *)
@@ -405,9 +405,9 @@ END_IF
 E_TankCleaningStep.STOP_PRESSURE:
 tankPressure.drive.stop();
 tankPressure.drive.releasePressure();
-vF_TankDrainValve.fastStop();
-vJ1_collectorDrainValve.fastStop();
-vJ2_collectorDrainValve.fastStop();
+vF_V4_TankDrainValve.fastStop();
+vJ1_V10_collectorDrainValve.fastStop();
+vJ2_V11_collectorDrainValve.fastStop();
 FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;
 	nozzles[idx].close:= TRUE;	
@@ -416,7 +416,7 @@ distep_FB_TankCleaning:= E_TankCleaningStep.END;
 
 (* ################################################# *)
 E_TankCleaningStep.OPEN_INLET_VALVE:
-vA_MainInletValve.fastStart();
+vA_V1_MainInletValve.fastStart();
 
 TON_Sprayball(IN:= TRUE, PT:= TIM_INLET_VALVE);
 
@@ -428,7 +428,7 @@ END_IF
 (* ################################################# *)
 E_TankCleaningStep.CLOSE_INLET_DRAIN:
 
-vD_tankInletDrain.fastStop();
+vD_V6_tankInletDrain.fastStop();
 
 distep_FB_TankCleaning:= E_TankCleaningStep.END;
 
@@ -442,13 +442,13 @@ distep_FB_TankCleaning:= E_TankCleaningStep.END_CLOSE_VALVES;
 
 (* ################################################# *)
 E_TankCleaningStep.END_CLOSE_VALVES:
-vA_MainInletValve.fastStop ();
-vF_TankDrainValve.fastStop ();
-vT_CIPValve.fastStop();
-vJ1_collectorDrainValve.fastStop ();
-vJ2_collectorDrainValve.fastStop ();
-vK_cleaningValve.fastStop();
-vN_ManifoldValve.fastStop();
+vA_V1_MainInletValve.fastStop ();
+vF_V4_TankDrainValve.fastStop ();
+vT_V2_CIPValve.fastStop();
+vJ1_V10_collectorDrainValve.fastStop ();
+vJ2_V11_collectorDrainValve.fastStop ();
+vK_V9_cleaningValve.fastStop();
+vN_V25_ManifoldValve.fastStop();
 tankPressure.drive.stop();
 tankPressure.drive.releasePressure();
 

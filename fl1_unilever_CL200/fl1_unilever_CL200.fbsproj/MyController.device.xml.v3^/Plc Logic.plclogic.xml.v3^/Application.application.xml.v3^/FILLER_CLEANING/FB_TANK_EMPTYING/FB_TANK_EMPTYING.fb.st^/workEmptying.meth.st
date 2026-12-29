@@ -70,15 +70,15 @@ END_IF
 (* ################################################# *)
 E_TankEmptyingStep.OPEN_DRAIN_VALVES:
 // drain time 0: the draining stage is skipped, A stays closed, F opens for the emptying of the tank
-vN_ManifoldValve.fastStop();
-vF_TankDrainValve.fastStart ();
+vN_V25_ManifoldValve.fastStop();
+vF_V4_TankDrainValve.fastStart ();
 IF param.timeDrainingByDrain > 0 THEN
-	vA_MainInletValve.fastStart ();
+	vA_V1_MainInletValve.fastStart ();
 END_IF
 
-IF vF_TankDrainValve.state.outOk AND (param.timeDrainingByDrain <= 0) THEN
+IF vF_V4_TankDrainValve.state.outOk AND (param.timeDrainingByDrain <= 0) THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.CLOSE_INLET_VALVE;
-ELSIF vF_TankDrainValve.state.outOk AND vA_MainInletValve.state.outOK THEN
+ELSIF vF_V4_TankDrainValve.state.outOk AND vA_V1_MainInletValve.state.outOK THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_TIMER_RESET;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
@@ -105,9 +105,9 @@ END_IF
 // draining tank
 (* ################################################# *)
 E_TankEmptyingStep.CLOSE_INLET_VALVE:
-vA_MainInletValve.fastStop ();
+vA_V1_MainInletValve.fastStop ();
 
-IF vA_MainInletValve.state.inOK THEN
+IF vA_V1_MainInletValve.state.inOK THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.SET_PRESSURE;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
@@ -159,12 +159,12 @@ END_IF
 
 (* ################################################# *)
 E_TankEmptyingStep.OPEN_MANIFOLD_VALVES:
-vF_TankDrainValve.fastStop();
-vN_ManifoldValve.fastStart();
-vJ1_collectorDrainValve.fastStart ();
-vJ2_collectorDrainValve.fastStart ();
+vF_V4_TankDrainValve.fastStop();
+vN_V25_ManifoldValve.fastStart();
+vJ1_V10_collectorDrainValve.fastStart ();
+vJ2_V11_collectorDrainValve.fastStart ();
 
-IF vF_TankDrainValve.state.inOK AND vJ1_collectorDrainValve.state.outOk AND vJ2_collectorDrainValve.state.outOk AND vN_ManifoldValve.state.outOK THEN
+IF vF_V4_TankDrainValve.state.inOK AND vJ1_V10_collectorDrainValve.state.outOk AND vJ2_V11_collectorDrainValve.state.outOk AND vN_V25_ManifoldValve.state.outOK THEN
 	iDrainSection := 1;
 	distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_SECTION_OPEN;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
@@ -176,17 +176,17 @@ END_IF
 (* ################################################# *)
 E_TankEmptyingStep.DRAIN_SECTION_OPEN:
 CASE iDrainSection OF
-	1: vO_ManifoldValve.fastStart();
-	2: vP_ManifoldValve.fastStart();
-	3: vR_ManifoldValve.fastStart();
-	4: vS_ManifoldValve.fastStart();
+	1: vO_V26_ManifoldValve.fastStart();
+	2: vP_V27_ManifoldValve.fastStart();
+	3: vR_V28_ManifoldValve.fastStart();
+	4: vS_V29_ManifoldValve.fastStart();
 END_CASE
 TON_DrainingBySection(IN:= FALSE);
 
-IF (iDrainSection = 1 AND vO_ManifoldValve.state.outOK) OR
-	(iDrainSection = 2 AND vP_ManifoldValve.state.outOK) OR
-	(iDrainSection = 3 AND vR_ManifoldValve.state.outOK) OR
-	(iDrainSection = 4 AND vS_ManifoldValve.state.outOK) THEN
+IF (iDrainSection = 1 AND vO_V26_ManifoldValve.state.outOK) OR
+	(iDrainSection = 2 AND vP_V27_ManifoldValve.state.outOK) OR
+	(iDrainSection = 3 AND vR_V28_ManifoldValve.state.outOK) OR
+	(iDrainSection = 4 AND vS_V29_ManifoldValve.state.outOK) THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_SECTION;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
@@ -205,16 +205,16 @@ END_IF
 (* ################################################# *)
 E_TankEmptyingStep.DRAIN_SECTION_CLOSE:
 CASE iDrainSection OF
-	1: vO_ManifoldValve.fastStop();
-	2: vP_ManifoldValve.fastStop();
-	3: vR_ManifoldValve.fastStop();
-	4: vS_ManifoldValve.fastStop();
+	1: vO_V26_ManifoldValve.fastStop();
+	2: vP_V27_ManifoldValve.fastStop();
+	3: vR_V28_ManifoldValve.fastStop();
+	4: vS_V29_ManifoldValve.fastStop();
 END_CASE
 
-IF (iDrainSection = 1 AND vO_ManifoldValve.state.inOK) OR
-	(iDrainSection = 2 AND vP_ManifoldValve.state.inOK) OR
-	(iDrainSection = 3 AND vR_ManifoldValve.state.inOK) OR
-	(iDrainSection = 4 AND vS_ManifoldValve.state.inOK) THEN
+IF (iDrainSection = 1 AND vO_V26_ManifoldValve.state.inOK) OR
+	(iDrainSection = 2 AND vP_V27_ManifoldValve.state.inOK) OR
+	(iDrainSection = 3 AND vR_V28_ManifoldValve.state.inOK) OR
+	(iDrainSection = 4 AND vS_V29_ManifoldValve.state.inOK) THEN
 	iDrainSection := iDrainSection + 1;
 	IF iDrainSection > NR_MANIFOLD_SECTIONS THEN
 		iDrainSection := 1;
@@ -361,16 +361,16 @@ END_IF
 (* ################################################################### *)
 (* ################################################# *)
 E_TankEmptyingStep.END_STOP_VALVES:
-vA_MainInletValve.fastStop ();
-vD_inletDrainValve.fastStop ();
-vF_TankDrainValve.fastStop ();
+vA_V1_MainInletValve.fastStop ();
+vD_V6_inletDrainValve.fastStop ();
+vF_V4_TankDrainValve.fastStop ();
 vE_inletDrainValve.fastStop ();
-vK_cleaningValve.fastStop();
-vN_ManifoldValve.fastStop();
-vO_ManifoldValve.fastStop();
-vP_ManifoldValve.fastStop();
-vR_ManifoldValve.fastStop();
-vS_ManifoldValve.fastStop();
+vK_V9_cleaningValve.fastStop();
+vN_V25_ManifoldValve.fastStop();
+vO_V26_ManifoldValve.fastStop();
+vP_V27_ManifoldValve.fastStop();
+vR_V28_ManifoldValve.fastStop();
+vS_V29_ManifoldValve.fastStop();
 
 tankPressure.drive.stop();
 tankPressure.drive.releasePressure();
@@ -378,12 +378,12 @@ tankPressure.drive.releasePressure();
 CIP_output.CIP_purge_request:=FALSE;
 
 TON_CollectorRelease(IN:= FALSE);
-IF xEmergencyOk AND ((NOT xTankStartEmptying) OR xAlarm) AND (vJ1_collectorDrainValve.state.out OR vJ2_collectorDrainValve.state.out) THEN
+IF xEmergencyOk AND ((NOT xTankStartEmptying) OR xAlarm) AND (vJ1_V10_collectorDrainValve.state.out OR vJ2_V11_collectorDrainValve.state.out) THEN
 	// stop / alarm while the collector is in use
 	distep_FB_TankEmptying:= E_TankEmptyingStep.COLLECTOR_RELEASE;
 ELSE
-	vJ1_collectorDrainValve.fastStop ();
-	vJ2_collectorDrainValve.fastStop ();
+	vJ1_V10_collectorDrainValve.fastStop ();
+	vJ2_V11_collectorDrainValve.fastStop ();
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_CLOSE_NOZZLES;
 END_IF
 
@@ -395,16 +395,16 @@ FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;
 	nozzles[idx].close:= TRUE;	
 END_FOR
-vJ1_collectorDrainValve.fastStart ();
-vJ2_collectorDrainValve.fastStart ();
+vJ1_V10_collectorDrainValve.fastStart ();
+vJ2_V11_collectorDrainValve.fastStart ();
 state.collectorRelease:= TRUE;
 
 TON_CollectorRelease(IN:= TRUE, PT:= TIM_COLLECTOR_RELEASE);
 IF TON_CollectorRelease.Q OR (NOT xEmergencyOk) THEN
 	TON_CollectorRelease(IN:= FALSE);
 	state.collectorRelease:= FALSE;
-	vJ1_collectorDrainValve.fastStop ();
-	vJ2_collectorDrainValve.fastStop ();
+	vJ1_V10_collectorDrainValve.fastStop ();
+	vJ2_V11_collectorDrainValve.fastStop ();
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_CLOSE_NOZZLES;
 END_IF
 

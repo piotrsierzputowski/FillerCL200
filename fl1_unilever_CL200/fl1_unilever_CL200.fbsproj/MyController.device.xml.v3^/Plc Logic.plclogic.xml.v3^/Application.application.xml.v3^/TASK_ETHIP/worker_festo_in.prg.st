@@ -166,33 +166,33 @@ machine.io.in.NozzleBarrierAll:= (machine.io.in.NozzleBarrier1 AND machine.io.in
 
 					
 (* ############################################################################################################## *)					
-machine.io.in.A_MainInletValveClose					:= FL_Center2.4 OR (NOT machine.config.festoEn);			
-machine.io.in.D_InletDrainValveClose					:= FL_Center2.6 OR (NOT machine.config.festoEn);		 
-machine.io.in.F_TankDrainValveClose					:= TRUE;
-machine.io.in.T_CIP_ValveClose						:= FL_BeamIn1.2 OR (NOT machine.config.festoEn);
-machine.io.in.Y_Rinse_ValveClose						:= FL_BeamIn1.4 OR (NOT machine.config.festoEn);
-machine.io.in.Z_Rinse_ValveClose						:= FL_BeamIn1.6 OR (NOT machine.config.festoEn);
-machine.io.in.N_ManifoldValveClose					:= FL_BeamIn1.0 OR (NOT machine.config.festoEn);
-machine.io.in.O_Manifold_1_8_DrainValveClose			:= FL_Center2.8 OR (NOT machine.config.festoEn);
-machine.io.in.P_Manifold_9_16_DrainValveClose			:= FL_Center2.10 OR (NOT machine.config.festoEn);
-machine.io.in.R_Manifold_17_24_DrainValveClose		:= FL_Center2.12 OR (NOT machine.config.festoEn);
-machine.io.in.S_Manifold_25_32_DrainValveClose		:= FL_Center2.14 OR (NOT machine.config.festoEn);
-machine.io.in.J1_CollectorDrainValveClose				:= FL_Center2.0 OR (NOT machine.config.festoEn);		
-machine.io.in.J2_CollectorDrainValveClose				:= FL_Center2.2 OR (NOT machine.config.festoEn);		
+machine.io.in.A_V1_MainInletValveClose					:= FL_Center2.4 OR (NOT machine.config.festoEn);			
+machine.io.in.D_V6_InletDrainValveClose					:= FL_Center2.6 OR (NOT machine.config.festoEn);		 
+machine.io.in.F_V4_TankDrainValveClose					:= TRUE;
+machine.io.in.T_V2_CIP_ValveClose						:= FL_BeamIn1.2 OR (NOT machine.config.festoEn);
+machine.io.in.Y_V31_Rinse_ValveClose						:= FL_BeamIn1.4 OR (NOT machine.config.festoEn);
+machine.io.in.Z_V32_Rinse_ValveClose						:= FL_BeamIn1.6 OR (NOT machine.config.festoEn);
+machine.io.in.N_V25_ManifoldValveClose					:= FL_BeamIn1.0 OR (NOT machine.config.festoEn);
+machine.io.in.O_V26_Manifold_1_8_DrainValveClose			:= FL_Center2.8 OR (NOT machine.config.festoEn);
+machine.io.in.P_V27_Manifold_9_16_DrainValveClose			:= FL_Center2.10 OR (NOT machine.config.festoEn);
+machine.io.in.R_V28_Manifold_17_24_DrainValveClose		:= FL_Center2.12 OR (NOT machine.config.festoEn);
+machine.io.in.S_V29_Manifold_25_32_DrainValveClose		:= FL_Center2.14 OR (NOT machine.config.festoEn);
+machine.io.in.J1_V10_CollectorDrainValveClose				:= FL_Center2.0 OR (NOT machine.config.festoEn);		
+machine.io.in.J2_V11_CollectorDrainValveClose				:= FL_Center2.2 OR (NOT machine.config.festoEn);		
 
 
-machine.io.in.A_MainInletValveOpen					:= FL_Center2.5 OR (NOT machine.config.festoEn);			
-machine.io.in.D_InletDrainValveOpen					:= FL_Center2.7 OR (NOT machine.config.festoEn);				 
-machine.io.in.F_TankDrainValveOpen					:= TRUE;
-machine.io.in.T_CIP_ValveOpen							:= FL_BeamIn1.3 OR (NOT machine.config.festoEn);
-machine.io.in.Y_Rinse_ValveOpen						:= FL_BeamIn1.5 OR (NOT machine.config.festoEn);
-machine.io.in.Z_Rinse_ValveOpen						:= FL_BeamIn1.7 OR (NOT machine.config.festoEn);
-machine.io.in.N_ManifoldValveOpen						:= FL_BeamIn1.1 OR (NOT machine.config.festoEn);
-machine.io.in.O_Manifold_1_8_DrainValveOpen			:= FL_Center2.9 OR (NOT machine.config.festoEn);
-machine.io.in.P_Manifold_9_16_DrainValveOpen			:= FL_Center2.11 OR (NOT machine.config.festoEn);
-machine.io.in.R_Manifold_17_24_DrainValveOpen			:= FL_Center2.13 OR (NOT machine.config.festoEn);
-machine.io.in.S_Manifold_25_32_DrainValveOpen			:= FL_Center2.15 OR (NOT machine.config.festoEn);
-machine.io.in.J1_CollectorDrainValveOpen				:= FL_Center2.1 OR (NOT machine.config.festoEn);	
-machine.io.in.J2_CollectorDrainValveOpen				:= FL_Center2.3 OR (NOT machine.config.festoEn);	
+machine.io.in.A_V1_MainInletValveOpen					:= FL_Center2.5 OR (NOT machine.config.festoEn);			
+machine.io.in.D_V6_InletDrainValveOpen					:= FL_Center2.7 OR (NOT machine.config.festoEn);				 
+machine.io.in.F_V4_TankDrainValveOpen					:= TRUE;
+machine.io.in.T_V2_CIP_ValveOpen							:= FL_BeamIn1.3 OR (NOT machine.config.festoEn);
+machine.io.in.Y_V31_Rinse_ValveOpen						:= FL_BeamIn1.5 OR (NOT machine.config.festoEn);
+machine.io.in.Z_V32_Rinse_ValveOpen						:= FL_BeamIn1.7 OR (NOT machine.config.festoEn);
+machine.io.in.N_V25_ManifoldValveOpen						:= FL_BeamIn1.1 OR (NOT machine.config.festoEn);
+machine.io.in.O_V26_Manifold_1_8_DrainValveOpen			:= FL_Center2.9 OR (NOT machine.config.festoEn);
+machine.io.in.P_V27_Manifold_9_16_DrainValveOpen			:= FL_Center2.11 OR (NOT machine.config.festoEn);
+machine.io.in.R_V28_Manifold_17_24_DrainValveOpen			:= FL_Center2.13 OR (NOT machine.config.festoEn);
+machine.io.in.S_V29_Manifold_25_32_DrainValveOpen			:= FL_Center2.15 OR (NOT machine.config.festoEn);
+machine.io.in.J1_V10_CollectorDrainValveOpen				:= FL_Center2.1 OR (NOT machine.config.festoEn);	
+machine.io.in.J2_V11_CollectorDrainValveOpen				:= FL_Center2.3 OR (NOT machine.config.festoEn);	
 					
 (* ############################################################################################################## *)

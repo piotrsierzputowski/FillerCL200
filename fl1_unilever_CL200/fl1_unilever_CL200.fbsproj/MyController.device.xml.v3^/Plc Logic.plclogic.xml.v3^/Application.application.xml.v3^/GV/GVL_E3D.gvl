@@ -16,51 +16,51 @@ VAR_GLOBAL
 
 EmulationEnabled					: BOOL;
 
-xOut_A_MainInletValve				: BOOL;	
-xIn_A_MainInletValveOpen			: BOOL;	
-xIn_A_MainInletValveClose			: BOOL;	
+xOut_A_V1_MainInletValve				: BOOL;	
+xIn_A_V1_MainInletValveOpen			: BOOL;	
+xIn_A_V1_MainInletValveClose			: BOOL;	
 
-xOut_D_InletDrainValve				: BOOL;	
-xIn_D_InletDrainValveOpen			: BOOL;	
-xIn_D_InletDrainValveClose			: BOOL;	
+xOut_D_V6_InletDrainValve				: BOOL;	
+xIn_D_V6_InletDrainValveOpen			: BOOL;	
+xIn_D_V6_InletDrainValveClose			: BOOL;	
 
-xOut_F_TankDrainValve				: BOOL;				
-xIn_F_TankDrainValveOpen			: BOOL;	//FL1-B1811		
-xIn_F_TankDrainValveClose			: BOOL;	//FL1-B1812
+xOut_F_V4_TankDrainValve				: BOOL;				
+xIn_F_V4_TankDrainValveOpen			: BOOL;	//FL1-B1811		
+xIn_F_V4_TankDrainValveClose			: BOOL;	//FL1-B1812
 
 
 
-xOut_T_CIP_Valve					: BOOL;	
-xIn_T_CIP_ValveOpen					: BOOL;	
-xIn_T_CIP_ValveClose				: BOOL;	
+xOut_T_V2_CIP_Valve					: BOOL;	
+xIn_T_V2_CIP_ValveOpen					: BOOL;	
+xIn_T_V2_CIP_ValveClose				: BOOL;	
 
-xOut_N_ManifoldValve				: BOOL;	
-xIn_N_ManifoldValveOpen				: BOOL;	
-xIn_N_ManifoldValveClose			: BOOL;	
+xOut_N_V25_ManifoldValve				: BOOL;	
+xIn_N_V25_ManifoldValveOpen				: BOOL;	
+xIn_N_V25_ManifoldValveClose			: BOOL;	
                         			
-xOut_O_ManifoldValve				: BOOL;	
-xIn_O_ManifoldValveOpen				: BOOL;	
-xIn_O_ManifoldValveClose			: BOOL;	
+xOut_O_V26_ManifoldValve				: BOOL;	
+xIn_O_V26_ManifoldValveOpen				: BOOL;	
+xIn_O_V26_ManifoldValveClose			: BOOL;	
                         			
-xOut_P_ManifoldValve				: BOOL;	
-xIn_P_ManifoldValveOpen				: BOOL;	
-xIn_P_ManifoldValveClose			: BOOL;	
+xOut_P_V27_ManifoldValve				: BOOL;	
+xIn_P_V27_ManifoldValveOpen				: BOOL;	
+xIn_P_V27_ManifoldValveClose			: BOOL;	
                         			
-xOut_R_ManifoldValve				: BOOL;	
-xIn_R_ManifoldValveOpen				: BOOL;	
-xIn_R_ManifoldValveClose			: BOOL;	
+xOut_R_V28_ManifoldValve				: BOOL;	
+xIn_R_V28_ManifoldValveOpen				: BOOL;	
+xIn_R_V28_ManifoldValveClose			: BOOL;	
                         			
-xOut_S_ManifoldValve				: BOOL;	
-xIn_S_ManifoldValveOpen				: BOOL;	
-xIn_S_ManifoldValveClose			: BOOL;	
+xOut_S_V29_ManifoldValve				: BOOL;	
+xIn_S_V29_ManifoldValveOpen				: BOOL;	
+xIn_S_V29_ManifoldValveClose			: BOOL;	
 
-xOut_J1_CollectorDrainValve			: BOOL;
-xOut_J1_CollectorDrainValveOpen		: BOOL;
-xOut_J1_CollectorDrainValveClose	: BOOL;
+xOut_J1_V10_CollectorDrainValve			: BOOL;
+xOut_J1_V10_CollectorDrainValveOpen		: BOOL;
+xOut_J1_V10_CollectorDrainValveClose	: BOOL;
 
-xOut_J2_CollectorDrainValve			: BOOL;
-xOut_J2_CollectorDrainValveOpen		: BOOL;
-xOut_J2_CollectorDrainValveClose	: BOOL;
+xOut_J2_V11_CollectorDrainValve			: BOOL;
+xOut_J2_V11_CollectorDrainValveOpen		: BOOL;
+xOut_J2_V11_CollectorDrainValveClose	: BOOL;
 
 
 xOut_J_CleaningManifoldValve		: BOOL;	
@@ -75,9 +75,9 @@ iIn_VolumeMeasureBuffertank			: INT;	//FL1-B1802
 iOut_PressureMeasureBuffertank		: INT;
 
 
-xOut_M_AirReleaseValve				: INT;	//FL1-Y1701
-xOut_K_cleaningValve				: BOOL;	//FL1-Y1710
-xOut_AirpressureFeedingBuffertank	: BOOL;	//FL1-Y1720
+xOut_M_V101_AirReleaseValve				: INT;	//FL1-Y1701
+xOut_K_V9_cleaningValve				: BOOL;	//FL1-Y1710
+xOut_U_V5_AirpressureFeedingBuffertank	: BOOL;	//FL1-Y1720
 
                            	
  

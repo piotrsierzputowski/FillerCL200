@@ -57,8 +57,8 @@ machine.tankPressure.drive(
 	param:= machine.tankPressure.param, 
 	state=> machine.tankPressure.state);
 
-machine.io.out.AirpressureFeedingBuffertank	:= machine.tankPressure.state.xPressureIncreaseValve OR (machine.state.manualMode AND xMan_AirpressureFeedingBuffertank AND machine.tankPressure.state.safety);
-iAdjValvePressureControl			:= machine.tankPressure.state.iAdjValvePressureRelease;
+machine.io.out.U_V5_AirpressureFeedingBuffertank	:= machine.tankPressure.state.xPressureIncreaseValve OR (machine.state.manualMode AND xMan_U_V5_AirpressureFeedingBuffertank AND machine.tankPressure.state.safety);
+iM_V101_AdjValvePressureControl			:= machine.tankPressure.state.iAdjValvePressureRelease;
 
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)

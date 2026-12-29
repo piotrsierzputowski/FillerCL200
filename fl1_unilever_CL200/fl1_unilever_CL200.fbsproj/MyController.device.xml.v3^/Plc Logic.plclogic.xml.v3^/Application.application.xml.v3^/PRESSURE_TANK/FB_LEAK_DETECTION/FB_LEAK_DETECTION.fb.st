@@ -23,7 +23,7 @@ VAR_IN_OUT
 	tankPressure				: TANK_PRESSURE;
 	tankVolume					: TANK_VOLUME;
 	nozzles						: ARRAY [1..MAX_NR_NOZZLES] OF ETH_NOZZLE;
-	vN_ManifoldValve			: FB_ACTUATOR;
+	vN_V25_ManifoldValve			: FB_ACTUATOR;
 END_VAR
 VAR_OUTPUT
 	state						: LEAK_DETECTION_STATE;	
@@ -86,7 +86,7 @@ END_IF
 
 (* ################################################# *)
 20: // open manifold valve N, pause tank volume control, remember press. state
-vN_ManifoldValve.fastStart ();
+vN_V25_ManifoldValve.fastStart ();
 tankVolume.drive.runPause ();
 xPressureTankStarted:= tankPressure.state.xStart;
 distepLeakDetectionCheck:= 40;
@@ -183,7 +183,7 @@ state.running:= FALSE;
 state.error:= FALSE;
 xStartTest:= FALSE;
 state.error_leak:= TRUE;
-vN_ManifoldValve.fastStop ();
+vN_V25_ManifoldValve.fastStop ();
 tankVolume.drive.stopPause ();
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();

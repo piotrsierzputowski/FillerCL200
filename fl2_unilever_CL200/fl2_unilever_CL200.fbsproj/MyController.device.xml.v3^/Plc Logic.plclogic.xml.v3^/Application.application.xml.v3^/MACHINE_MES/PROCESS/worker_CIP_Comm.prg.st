@@ -46,7 +46,7 @@ END_IF
 FillerProcessCom.Status.FillerReadyForCIP:= CIP_Outputs.CIP_ready;
 FillerProcessCom.Status.FillerReadyForPig:= FillerProcessCom.Command.RequestToPig;
 FillerProcessCom.Status.FillerReadyForProduct:= machine.tankVolume.state.outProductFeeding AND
-												machine.vA_MainInletValve.state.out AND machine.vA_MainInletValve.state.outOK;
+												machine.vA_V1_MainInletValve.state.out AND machine.vA_V1_MainInletValve.state.outOK;
 FillerProcessCom.Status.RunPermissive:= FillerProcessCom.Status.FillerReadyForProduct OR CIP_Outputs.CIP_ready;
 FillerProcessCom.Status.RequestToPurgeToTote:= CIP_Outputs.CIP_purge_request;
 

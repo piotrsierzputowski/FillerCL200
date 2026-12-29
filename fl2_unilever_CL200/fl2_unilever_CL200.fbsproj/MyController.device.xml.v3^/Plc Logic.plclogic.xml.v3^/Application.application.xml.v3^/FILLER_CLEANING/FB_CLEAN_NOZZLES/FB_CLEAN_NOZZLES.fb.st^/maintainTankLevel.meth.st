@@ -19,14 +19,14 @@ __IMPLEMENTATION__
 // choose which option to use to drain a too high level
 IF machine.lineConfig.maintainTankLevel_bypass_Cleaning THEN
 	IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-		vD_tankInletDrain.fastStart();
+		vD_V6_tankInletDrain.fastStart();
 	ELSIF volumeMeasureBuffertank < param.setTankLvlMin + TANK_LEVEL_HYST THEN
-		vD_tankInletDrain.fastStop();
+		vD_V6_tankInletDrain.fastStop();
 	END_IF
 ELSE	
 	IF volumeMeasureBuffertank > param.setTankLvlMax THEN
-		vA_MainInletValve.fastStop();
+		vA_V1_MainInletValve.fastStop();
 	ELSIF volumeMeasureBuffertank < param.setTankLvlMin + TANK_LEVEL_HYST THEN
-		vA_MainInletValve.fastStart();
+		vA_V1_MainInletValve.fastStart();
 	END_IF
 END_IF

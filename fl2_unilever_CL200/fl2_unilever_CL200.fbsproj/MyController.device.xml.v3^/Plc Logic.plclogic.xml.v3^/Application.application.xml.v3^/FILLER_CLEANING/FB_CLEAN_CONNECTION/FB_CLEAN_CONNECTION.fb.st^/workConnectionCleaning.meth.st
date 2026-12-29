@@ -76,10 +76,10 @@ END_IF
 
 (* ################################################# *)
 E_ConnectionCleaningStep.OPEN_INLET_DRAIN:
-vN_ManifoldValve.fastStop();
-vD_tankInletDrain.fastStart();
+vN_V25_ManifoldValve.fastStop();
+vD_V6_tankInletDrain.fastStart();
 
-IF vD_tankInletDrain.state.outOK THEN
+IF vD_V6_tankInletDrain.state.outOK THEN
 	TON_ConnectionCleaning(IN:= FALSE);
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.CLOSE_INLET_VALVE;
 ELSIF NOT(xStartConnectionClean) THEN
@@ -92,15 +92,15 @@ END_IF
 E_ConnectionCleaningStep.CLOSE_INLET_VALVE:
 TON_ConnectionCleaning(IN:= TRUE, PT:= TIM_STAGE_DELAY);
 IF TON_ConnectionCleaning.Q THEN
-	vA_MainInletValve.fastStop();
-	vN_ManifoldValve.fastStop();
-	vO_ManifoldValve.fastStop();
-	vP_ManifoldValve.fastStop();
-	vR_ManifoldValve.fastStop();
-	vS_ManifoldValve.fastStop();
+	vA_V1_MainInletValve.fastStop();
+	vN_V25_ManifoldValve.fastStop();
+	vO_V26_ManifoldValve.fastStop();
+	vP_V27_ManifoldValve.fastStop();
+	vR_V28_ManifoldValve.fastStop();
+	vS_V29_ManifoldValve.fastStop();
 
 
-	IF vA_MainInletValve.state.inOK THEN
+	IF vA_V1_MainInletValve.state.inOK THEN
 		distep_FB_ConnectionClean:= E_ConnectionCleaningStep.WAIT_CIP_RUNNING;
 	END_IF
 END_IF
@@ -151,11 +151,11 @@ END_IF
 
 (* ################################################# *)
 E_ConnectionCleaningStep.OPEN_DRAIN_INLET:
-vF_TankDrainValve.fastStart();
-vA_MainInletValve.fastStart();
+vF_V4_TankDrainValve.fastStart();
+vA_V1_MainInletValve.fastStart();
 TON_ConnectionCleaning(IN:=FALSE);
 
-IF vF_TankDrainValve.state.outOK AND vA_MainInletValve.state.outOK THEN
+IF vF_V4_TankDrainValve.state.outOK AND vA_V1_MainInletValve.state.outOK THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.CLOSE_INLET_DRAIN;	
 ELSIF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.END;
@@ -167,10 +167,10 @@ END_IF
 E_ConnectionCleaningStep.CLOSE_INLET_DRAIN:
 TON_ConnectionCleaning(IN:= TRUE, PT:= TIM_STAGE_DELAY);
 IF TON_ConnectionCleaning.Q THEN
-	vD_tankInletDrain.fastStop();
+	vD_V6_tankInletDrain.fastStop();
 
 
-	IF vD_tankInletDrain.state.inOK THEN
+	IF vD_V6_tankInletDrain.state.inOK THEN
 		distep_FB_ConnectionClean:= E_ConnectionCleaningStep.INLET_TIMER_RESET;
 	END_IF
 END_IF
@@ -197,7 +197,7 @@ maintainTankLevel();
 IF TON_ConnectionCleaning.Q  THEN
 	TON_ConnectionCleaning(IN:= FALSE);
 	// Manifold cleaning (N + O, P, R, S) moved to FB_CLEAN_NOZZLES: steps OPEN_MANIFOLD_O .. CLEAN_MANIFOLD_S are skipped (kept in code)
-	vF_TankDrainValve.fastStop();
+	vF_V4_TankDrainValve.fastStop();
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.CHECK_STAGE_END;
 ELSIF StageEnd THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.STAGE_END_OPEN_INLET_DRAIN;
@@ -213,11 +213,11 @@ END_IF
 
 (* ################################################# *)
 E_ConnectionCleaningStep.OPEN_MANIFOLD_O:
-vN_ManifoldValve.fastStart();
-vO_ManifoldValve.fastStart();
+vN_V25_ManifoldValve.fastStart();
+vO_V26_ManifoldValve.fastStart();
 TON_ConnectionCleaning(IN:=FALSE);
 
-IF vN_ManifoldValve.state.outOK AND vO_ManifoldValve.state.outOK THEN
+IF vN_V25_ManifoldValve.state.outOK AND vO_V26_ManifoldValve.state.outOK THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.CLOSE_DRAIN;	
 ELSIF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.END;
@@ -229,8 +229,8 @@ END_IF
 E_ConnectionCleaningStep.CLOSE_DRAIN:
 TON_ConnectionCleaning(IN:= TRUE, PT:= TIM_STAGE_DELAY);
 IF TON_ConnectionCleaning.Q THEN
-	vF_TankDrainValve.fastStop();
-	IF vF_TankDrainValve.state.inOK THEN
+	vF_V4_TankDrainValve.fastStop();
+	IF vF_V4_TankDrainValve.state.inOK THEN
 		distep_FB_ConnectionClean:= E_ConnectionCleaningStep.MANIFOLD_O_TIMER_RESET;
 	END_IF
 END_IF
@@ -272,10 +272,10 @@ END_IF
 
 (* ################################################# *)
 E_ConnectionCleaningStep.OPEN_MANIFOLD_P:
-vP_ManifoldValve.fastStart();
+vP_V27_ManifoldValve.fastStart();
 TON_ConnectionCleaning(IN:=FALSE);
 
-IF vN_ManifoldValve.state.outOK AND vP_ManifoldValve.state.outOK THEN
+IF vN_V25_ManifoldValve.state.outOK AND vP_V27_ManifoldValve.state.outOK THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.CLOSE_MANIFOLD_O;	
 ELSIF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.END;
@@ -287,8 +287,8 @@ END_IF
 E_ConnectionCleaningStep.CLOSE_MANIFOLD_O:
 TON_ConnectionCleaning(IN:= TRUE, PT:= TIM_STAGE_DELAY);
 IF TON_ConnectionCleaning.Q THEN
-	vO_ManifoldValve.fastStop();
-	IF vO_ManifoldValve.state.inOK THEN
+	vO_V26_ManifoldValve.fastStop();
+	IF vO_V26_ManifoldValve.state.inOK THEN
 		distep_FB_ConnectionClean:= E_ConnectionCleaningStep.MANIFOLD_P_TIMER_RESET;
 	END_IF
 END_IF
@@ -330,11 +330,11 @@ END_IF
 
 (* ################################################# *)
 E_ConnectionCleaningStep.OPEN_MANIFOLD_R:
-vN_ManifoldValve.fastStart();
-vR_ManifoldValve.fastStart();
+vN_V25_ManifoldValve.fastStart();
+vR_V28_ManifoldValve.fastStart();
 TON_ConnectionCleaning(IN:=FALSE);
 
-IF vN_ManifoldValve.state.outOK AND vR_ManifoldValve.state.outOK THEN
+IF vN_V25_ManifoldValve.state.outOK AND vR_V28_ManifoldValve.state.outOK THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.CLOSE_MANIFOLD_P;	
 ELSIF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.END;
@@ -346,8 +346,8 @@ END_IF
 E_ConnectionCleaningStep.CLOSE_MANIFOLD_P:
 TON_ConnectionCleaning(IN:= TRUE, PT:= TIM_STAGE_DELAY);
 IF TON_ConnectionCleaning.Q THEN
-	vP_ManifoldValve.fastStop();
-	IF vP_ManifoldValve.state.inOK THEN
+	vP_V27_ManifoldValve.fastStop();
+	IF vP_V27_ManifoldValve.state.inOK THEN
 		distep_FB_ConnectionClean:= E_ConnectionCleaningStep.MANIFOLD_R_TIMER_RESET;
 	END_IF
 END_IF
@@ -389,11 +389,11 @@ END_IF
 
 (* ################################################# *)
 E_ConnectionCleaningStep.OPEN_MANIFOLD_S:
-vN_ManifoldValve.fastStart();
-vS_ManifoldValve.fastStart();
+vN_V25_ManifoldValve.fastStart();
+vS_V29_ManifoldValve.fastStart();
 TON_ConnectionCleaning(IN:=FALSE);
 
-IF vN_ManifoldValve.state.outOK AND vS_ManifoldValve.state.outOK THEN
+IF vN_V25_ManifoldValve.state.outOK AND vS_V29_ManifoldValve.state.outOK THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.CLOSE_MANIFOLD_R;	
 ELSIF NOT(xStartConnectionClean) THEN
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.END;
@@ -405,8 +405,8 @@ END_IF
 E_ConnectionCleaningStep.CLOSE_MANIFOLD_R:
 TON_ConnectionCleaning(IN:= TRUE, PT:= TIM_STAGE_DELAY);
 IF TON_ConnectionCleaning.Q THEN
-	vR_ManifoldValve.fastStop();
-	IF vR_ManifoldValve.state.inOK THEN
+	vR_V28_ManifoldValve.fastStop();
+	IF vR_V28_ManifoldValve.state.inOK THEN
 		distep_FB_ConnectionClean:= E_ConnectionCleaningStep.MANIFOLD_S_TIMER_RESET;
 	END_IF
 END_IF
@@ -454,7 +454,7 @@ ELSE
 END_IF;
 (* ################################################# *)
 E_ConnectionCleaningStep.STAGE_END_OPEN_INLET_DRAIN:
-vD_tankInletDrain.fastStart();
+vD_V6_tankInletDrain.fastStart();
 
 	distep_FB_ConnectionClean:= E_ConnectionCleaningStep.STAGE_END_DELAY;
 
@@ -468,14 +468,14 @@ END_IF
 
 (* ################################################# *)
 E_ConnectionCleaningStep.STAGE_END_CLOSE_VALVES:
-vA_MainInletValve.fastStop();
-vD_tankInletDrain.fastStart();
-vF_TankDrainValve.fastStop();
-vN_ManifoldValve.fastStop();
-vO_ManifoldValve.fastStop();
-vP_ManifoldValve.fastStop();
-vR_ManifoldValve.fastStop();
-vS_ManifoldValve.fastStop();
+vA_V1_MainInletValve.fastStop();
+vD_V6_tankInletDrain.fastStart();
+vF_V4_TankDrainValve.fastStop();
+vN_V25_ManifoldValve.fastStop();
+vO_V26_ManifoldValve.fastStop();
+vP_V27_ManifoldValve.fastStop();
+vR_V28_ManifoldValve.fastStop();
+vS_V29_ManifoldValve.fastStop();
 distep_FB_ConnectionClean:= E_ConnectionCleaningStep.END;
 
 
@@ -489,16 +489,16 @@ distep_FB_ConnectionClean:= E_ConnectionCleaningStep.END_CLOSE_VALVES;
 
 (* ################################################# *)
 E_ConnectionCleaningStep.END_CLOSE_VALVES:
-vA_MainInletValve.fastStop ();
-vF_TankDrainValve.fastStop ();
-vJ1_collectorDrainValve.fastStop ();
-vJ2_collectorDrainValve.fastStop ();
-vK_cleaningValve.fastStop();
-vN_ManifoldValve.fastStop();
-vO_ManifoldValve.fastStop();
-vP_ManifoldValve.fastStop();
-vR_ManifoldValve.fastStop();
-vS_ManifoldValve.fastStop();
+vA_V1_MainInletValve.fastStop ();
+vF_V4_TankDrainValve.fastStop ();
+vJ1_V10_collectorDrainValve.fastStop ();
+vJ2_V11_collectorDrainValve.fastStop ();
+vK_V9_cleaningValve.fastStop();
+vN_V25_ManifoldValve.fastStop();
+vO_V26_ManifoldValve.fastStop();
+vP_V27_ManifoldValve.fastStop();
+vR_V28_ManifoldValve.fastStop();
+vS_V29_ManifoldValve.fastStop();
 tankPressure.drive.stop();
 tankPressure.drive.releasePressure();
 

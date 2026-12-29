@@ -22,7 +22,7 @@ FOR idxErr:=1 TO machine.config.iNozzleNumbers DO
 		xMBErr_LeakDetection:= TRUE;
 		fillerMachine.nozzleDosing[idxErr].drive.clr_leakDetectionError ();
 		machine.vBurkPos[idxErr].closeValve ();
-		machine.vN_ManifoldValve.fastStop ();
+		machine.vN_V25_ManifoldValve.fastStop ();
 		machine.tankPressure.drive.releasePressure ();
 	ELSIF fillerMachine.nozzleDosing[idxErr].state.warn_LeakDetection THEN
 		IF (NOT xMBErr_LeakDetection) AND (NOT xMBErr_LeakSmall) THEN
@@ -58,7 +58,7 @@ machine.leakDetectionModule.drive(
 	tankPressure:= machine.tankPressure, 
 	tankVolume:= machine.tankVolume, 
 	nozzles:= fillerMachine.nozzles, 
-	vN_ManifoldValve:= machine.vN_ManifoldValve,
+	vN_V25_ManifoldValve:= machine.vN_V25_ManifoldValve,
 	state=> machine.leakDetectionModule.state);
 
 IF machine.leakDetectionModule.state.error_leak THEN

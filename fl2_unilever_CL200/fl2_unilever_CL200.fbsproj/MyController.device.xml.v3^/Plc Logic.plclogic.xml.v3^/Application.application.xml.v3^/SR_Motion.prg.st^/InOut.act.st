@@ -47,7 +47,7 @@ machine.io.in.PressureMeasureBuffertank				:= iiModule_9_IW0;		//
 machine.io.in.VolumeMeasureBuffertank					:= iiModule_9_IW1;		//
 (* ################################################################################################################################ *)
 (* TM3AQ4G *)
-qiModule_10_QW0				:= iAdjValvePressureControl;		//
+qiModule_10_QW0				:= iM_V101_AdjValvePressureControl;		//
 
 
 (* ################################################################################################################################ *)
@@ -70,7 +70,7 @@ qwModule_12_QW0.1:=FALSE;
 qwModule_12_QW0.2:=FALSE;
 qwModule_12_QW0.3:=FALSE;
 qwModule_12_QW0.4:=FALSE;
-qwModule_12_QW0.5:=machine.io.out.K_cleaningValve;
+qwModule_12_QW0.5:=machine.io.out.K_V9_cleaningValve;
 qwModule_12_QW0.6:=FALSE;
 qwModule_12_QW0.7:=FALSE;
 qwModule_12_QW0.8:=FALSE;
@@ -80,7 +80,7 @@ qwModule_12_QW0.11:=FALSE;
 qwModule_12_QW0.12:=FALSE;
 qwModule_12_QW0.13:=FALSE;
 qwModule_12_QW0.14:=FALSE;
-qwModule_12_QW0.15:=machine.io.out.AirpressureFeedingBuffertank;
+qwModule_12_QW0.15:=machine.io.out.U_V5_AirpressureFeedingBuffertank;
 
 (*
 (* ################################################################################################################################ *)

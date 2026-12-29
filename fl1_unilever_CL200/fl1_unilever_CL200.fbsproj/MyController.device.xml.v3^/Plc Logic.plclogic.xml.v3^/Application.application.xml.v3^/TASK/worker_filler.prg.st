@@ -296,7 +296,7 @@ fillerMachine.fillerModule.drive (
 	center:= machine.center,
 	dosingModule:= fillerMachine.dosingModule, 
 	pumpDryControl:= machine.pumpDryControl,
-	vN_ManifoldValve:=machine.vN_ManifoldValve,
+	vN_V25_ManifoldValve:=machine.vN_V25_ManifoldValve,
 	TankBuffer:= machine.TankBuffer,
 	tankPressureLevel:= machine.tankVolume,
 	lowlevelIgnore:= xTank_MB_IgnoreLowLevel,

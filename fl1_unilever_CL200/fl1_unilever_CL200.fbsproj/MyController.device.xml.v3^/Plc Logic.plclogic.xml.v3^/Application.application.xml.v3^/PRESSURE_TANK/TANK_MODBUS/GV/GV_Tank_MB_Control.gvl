@@ -42,7 +42,7 @@ xTank_MBRun_MANUAL					: BOOL;
 
 xMBRun_AirpressureFeedingWaterpump	: BOOL;
 
-xMBRun_AirpressureFeedingBuffertank	: BOOL;
+xMBRun_U_V5_AirpressureFeedingBuffertank	: BOOL;
 xMBRun_ReleaseHypoPump				: BOOL;
 xMBRun_ReleaseFillonlyPump_AL25MG09	: BOOL;
 xMBRun_PumpSlow						: BOOL;
@@ -55,7 +55,7 @@ xTank_MBStop_MANUAL: BOOL:= wMBStop_TankManual.0;
 xMBStop_AirpressureFeedingWaterpump	: BOOL;
 
 
-xMBStop_AirpressureFeedingBuffertank: BOOL;
+xMBStop_U_V5_AirpressureFeedingBuffertank: BOOL;
 xMBStop_ReleaseHypoPump				: BOOL;
 xMBStop_ReleaseFillonlyPump			: BOOL;
 xMBStop_PumpSlow					: BOOL;
@@ -69,7 +69,7 @@ xMBRun_TankVolumeMin_LevelMin			: BOOL;
 xMBRun_TankPressure_OFF					: BOOL;
 xMBRun_FF_DrainValveBuffertank			: BOOL;
 xMBRun_FF_ProductFeedingBuffertank		: BOOL;
-xMBRun_FF_AirpressureFeedingBuffertank	: BOOL;	
+xMBRun_FF_U_V5_AirpressureFeedingBuffertank	: BOOL;	
 
 
 (* ######################################################################################### *)
@@ -79,7 +79,7 @@ xMBStop_TankVolumeMin_LevelMin			: BOOL;
 xMBStop_TankPressure_OFF				: BOOL;
 xMBStop_FF_DrainValveBuffertank			: BOOL;
 xMBStop_FF_ProductFeedingBuffertank		: BOOL;
-xMBStop_FF_AirpressureFeedingBuffertank	: BOOL;
+xMBStop_FF_U_V5_AirpressureFeedingBuffertank	: BOOL;
 
 xMBStop_ConfirmStepWindow				: BOOL;	
 	
@@ -107,13 +107,13 @@ xMBRun_PressureReliefValvePump				: BOOL;
 xMBRun_ProductPumpMinor						: BOOL;
 xMBRun_ManDrainValveBuffertank				: BOOL;
 xMBRun_SimEndBatch							: BOOL;
-xMBRun_CollectorDrainValve					: BOOL;
+xMBRun_CollectorDrainValve_J1_V10					: BOOL;
 xMBRun_SprayballH11							: BOOL;
 xMBRun_SprayballH12							: BOOL;
 xMBRun_SprayballH13							: BOOL;
-xMBRun_YRinsing								: BOOL;
-xMBRun_ZRinsing								: BOOL;
-xMBRun_CIPValve_T							: BOOL;				// 15
+xMBRun_Y_V31_Rinsing								: BOOL;
+xMBRun_Z_V32_Rinsing								: BOOL;
+xMBRun_CIPValve_T_V2							: BOOL;				// 15
 
 (* ######################################################################################### *)
 wMBStop_BufferValves		AT		%MW3070:WORD;	// 403071: buffer tank valves, rinsing, CIP valve T - reset
@@ -125,49 +125,49 @@ xMBStop_PressureReliefValvePump				: BOOL;
 xMBStop_ProductPumpMinor					: BOOL;
 xMBStop_ManDrainValveBuffertank				: BOOL;
 xMBStop_SimEndBatch							: BOOL;
-xMBStop_CollectorDrainValve					: BOOL;
+xMBStop_CollectorDrainValve_J1_V10					: BOOL;
 xMBStop_SprayballH11						: BOOL;
 xMBStop_SprayballH12						: BOOL;
 xMBStop_SprayballH13						: BOOL;
-xMBStop_YRinsing							: BOOL;
-xMBStop_ZRinsing							: BOOL;
-xMBStop_CIPValve_T							: BOOL;				// 15
+xMBStop_Y_V31_Rinsing							: BOOL;
+xMBStop_Z_V32_Rinsing							: BOOL;
+xMBStop_CIPValve_T_V2							: BOOL;				// 15
 
 (* ######################################################################################### *)
 wMBRun_TankValves		AT		%MW3071:WORD;	// 403072: tank valves A ... S - set
 
-xMBRun_InletValve1_A						: BOOL;				// 0
-xMBRun_ManifoldValve_N						: BOOL;				// 1
-xMBRun_ManifoldValve_O						: BOOL;				// 3
-xMBRun_DrainInletValve_D					: BOOL;				// 4
-xMBRun_OverpressureValve_F					: BOOL;				// 5
+xMBRun_InletValve1_A_V1						: BOOL;				// 0
+xMBRun_ManifoldValve_N_V25						: BOOL;				// 1
+xMBRun_ManifoldValve_O_V26						: BOOL;				// 3
+xMBRun_DrainInletValve_D_V6					: BOOL;				// 4
+xMBRun_OverpressureValve_F_V4					: BOOL;				// 5
 xMBRun_SprayballValve_H11					: BOOL;				// 7
 xMBRun_SprayballValve_H12					: BOOL;				// 8
 xMBRun_SprayballValve_H13					: BOOL;				// 9
 xMBRun_MainDrainValve_I						: BOOL;				// 10
-xMBRun_CleaningManifoldValve_J1				: BOOL;				// 11
-xMBRun_AddValveForCleaning_J2				: BOOL;				// 12
-xMBRun_ManifoldValve_P						: BOOL;				// 13
-xMBRun_ManifoldValve_R						: BOOL;				// 14
-xMBRun_ManifoldValve_S						: BOOL;				// 15
+xMBRun_CleaningManifoldValve_J1_V10				: BOOL;				// 11
+xMBRun_AddValveForCleaning_J2_V11				: BOOL;				// 12
+xMBRun_ManifoldValve_P_V27						: BOOL;				// 13
+xMBRun_ManifoldValve_R_V28						: BOOL;				// 14
+xMBRun_ManifoldValve_S_V29						: BOOL;				// 15
 
 (* ######################################################################################### *)
 wMBStop_TankValves		AT		%MW3072:WORD;	// 403073: tank valves A ... S - reset
 
-xMBStop_InletValve1_A						: BOOL;
-xMBStop_ManifoldValve_N						: BOOL;
-xMBStop_ManifoldValve_O						: BOOL;
-xMBStop_DrainInletValve_D				: BOOL;
-xMBStop_OverpressureValve_F					: BOOL;
+xMBStop_InletValve1_A_V1						: BOOL;
+xMBStop_ManifoldValve_N_V25						: BOOL;
+xMBStop_ManifoldValve_O_V26						: BOOL;
+xMBStop_DrainInletValve_D_V6				: BOOL;
+xMBStop_OverpressureValve_F_V4					: BOOL;
 xMBStop_SprayballValve_H11					: BOOL;
 xMBStop_SprayballValve_H12					: BOOL;
 xMBStop_SprayballValve_H13					: BOOL;
 xMBStop_MainDrainValve_I					: BOOL;
-xMBStop_CleaningManifoldValve_J1			: BOOL;
-xMBStop_AddValveForCleaning_J2				: BOOL;
-xMBStop_ManifoldValve_P						: BOOL;
-xMBStop_ManifoldValve_R						: BOOL;
-xMBStop_ManifoldValve_S						: BOOL;
+xMBStop_CleaningManifoldValve_J1_V10			: BOOL;
+xMBStop_AddValveForCleaning_J2_V11				: BOOL;
+xMBStop_ManifoldValve_P_V27						: BOOL;
+xMBStop_ManifoldValve_R_V28						: BOOL;
+xMBStop_ManifoldValve_S_V29						: BOOL;
 
 
 (* ######################################################################################### *)

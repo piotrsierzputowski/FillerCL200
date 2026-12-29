@@ -46,7 +46,7 @@ VAR_GLOBAL
 	xPressureContinuousRelease 	: BOOL;
 	xNoSignalFromPressureSensor	: BOOL;
 
-	xMan_AirpressureFeedingBuffertank : BOOL;
+	xMan_U_V5_AirpressureFeedingBuffertank : BOOL;
 
 (* ###################################################################### *)
 	TON_MaxTimeFeedingPump		: TON;

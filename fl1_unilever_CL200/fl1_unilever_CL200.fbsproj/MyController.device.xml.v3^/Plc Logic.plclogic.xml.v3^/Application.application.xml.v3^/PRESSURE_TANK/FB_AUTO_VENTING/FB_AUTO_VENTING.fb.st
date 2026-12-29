@@ -28,17 +28,17 @@ END_VAR
 VAR_IN_OUT
 	tankVolume					: TANK_VOLUME;
 	tankPressure				: TANK_PRESSURE;
-	vN_ManifoldValve			: FB_ACTUATOR;
-	vJ1_collectorDrainValve			: FB_ACTUATOR;
-	vJ2_collectorDrainValve			: FB_ACTUATOR;
-	vF_TankDrainValve			: FB_ACTUATOR;
+	vN_V25_ManifoldValve			: FB_ACTUATOR;
+	vJ1_V10_collectorDrainValve			: FB_ACTUATOR;
+	vJ2_V11_collectorDrainValve			: FB_ACTUATOR;
+	vF_V4_TankDrainValve			: FB_ACTUATOR;
 	sealingCleanValve			: FB_ACTUATOR;
-	waterRinsingValveY			: FB_ACTUATOR;
-	waterRinsingValveZ			: FB_ACTUATOR;
-	manifoldvalveO				: FB_ACTUATOR;
-	manifoldvalveP				: FB_ACTUATOR;
-	manifoldvalveR				: FB_ACTUATOR;
-	manifoldvalveS				: FB_ACTUATOR;
+	waterRinsingValveY_V31			: FB_ACTUATOR;
+	waterRinsingValveZ_V32			: FB_ACTUATOR;
+	manifoldvalveO_V26				: FB_ACTUATOR;
+	manifoldvalveP_V27				: FB_ACTUATOR;
+	manifoldvalveR_V28				: FB_ACTUATOR;
+	manifoldvalveS_V29				: FB_ACTUATOR;
 	nozzles						: ARRAY [1..MAX_NR_NOZZLES] OF ETH_NOZZLE;
 	CIP_output					: CIP_OUT;
 	dosingModule				: PLC_DOSING;
@@ -173,7 +173,7 @@ distep_FB_AutoVenting:= E_VentingStep.DRAIN_FIRST_PHASE_START;
 (* ################################################# *)
 E_VentingStep.DRAIN_FIRST_PHASE_START:
 IF tankVolume.state.tankActlevel > MAX_LEVEL_FIRST_PHASE THEN
-	vF_TankDrainValve.fastStart();
+	vF_V4_TankDrainValve.fastStart();
 	TON_DrainFirstPhase(IN:= FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.DRAIN_FIRST_PHASE;
 ELSIF (NOT xStartVenting) THEN
@@ -184,14 +184,14 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.DRAIN_FIRST_PHASE:
-IF NOT vF_TankDrainValve.state.out THEN
-	vF_TankDrainValve.fastStart();
+IF NOT vF_V4_TankDrainValve.state.out THEN
+	vF_V4_TankDrainValve.fastStart();
 END_IF
 
 TON_DrainFirstPhase(IN:= TRUE, PT:= timDrainFirstPhase);
 
 IF (tankVolume.state.tankActlevel < MIN_LEVEL_FIRST_PHASE) OR TON_DrainFirstPhase.Q THEN	// level reached or step takes longer than 20 s
-	vF_TankDrainValve.fastStop();
+	vF_V4_TankDrainValve.fastStop();
 	TON_DrainFirstPhase(IN:= FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.WAIT_PRESSURE_LEVEL;
 ELSIF (NOT xStartVenting) THEN
@@ -204,8 +204,8 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.WAIT_PRESSURE_LEVEL:
-vN_ManifoldValve.fastStart();	// product path tank -> manifold -> nozzles: opened only here, after pressure release and first-phase drain
-IF tankPressure.state.xPressureValueOk AND tankVolume.state.tankMinLevel AND tankVolume.state.done AND vN_ManifoldValve.state.outOK THEN
+vN_V25_ManifoldValve.fastStart();	// product path tank -> manifold -> nozzles: opened only here, after pressure release and first-phase drain
+IF tankPressure.state.xPressureValueOk AND tankVolume.state.tankMinLevel AND tankVolume.state.done AND vN_V25_ManifoldValve.state.outOK THEN
 	distep_FB_AutoVenting:= E_VentingStep.WAIT_CIP_PURGE_READY;
 ELSIF (NOT xStartVenting) THEN
 	distep_FB_AutoVenting:= E_VentingStep.END;
@@ -226,10 +226,10 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.OPEN_DRAIN_VALVES:
-vJ1_collectorDrainValve.fastStart ();
-vJ2_collectorDrainValve.fastStart ();
+vJ1_V10_collectorDrainValve.fastStart ();
+vJ2_V11_collectorDrainValve.fastStart ();
 TON_NozzleOpen(IN:= FALSE);
-IF vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK THEN
+IF vJ1_V10_collectorDrainValve.state.outOK AND vJ2_V11_collectorDrainValve.state.outOK THEN
 	distep_FB_AutoVenting:= E_VentingStep.SELECT_MODE;
 ELSIF (NOT xStartVenting) THEN
 	distep_FB_AutoVenting:= E_VentingStep.END;
@@ -259,15 +259,15 @@ END_IF
 /////////////////////////////////////////////////////////// All by dosing
 (* ################################################# *)
 E_VentingStep.MANIFOLD_O_OPEN:
-vJ1_collectorDrainValve.fastStart ();
-vJ2_collectorDrainValve.fastStart ();
+vJ1_V10_collectorDrainValve.fastStart ();
+vJ2_V11_collectorDrainValve.fastStart ();
 
-manifoldvalveO.fastStart();
-TON_NozzleOpen(IN:= NOT manifoldvalveO.inEndSensor, PT:= timManifoldOpen);
+manifoldvalveO_V26.fastStart();
+TON_NozzleOpen(IN:= NOT manifoldvalveO_V26.inEndSensor, PT:= timManifoldOpen);
 
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:=FALSE);
-	manifoldvalveO.faststop();
+	manifoldvalveO_V26.faststop();
 	distep_FB_AutoVenting:= E_VentingStep.MANIFOLD_P_OPEN;
 END_IF
 
@@ -279,12 +279,12 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.MANIFOLD_P_OPEN:
-manifoldvalveP.fastStart();
-TON_NozzleOpen(IN:= NOT manifoldvalveP.inEndSensor, PT:= timManifoldOpen);
+manifoldvalveP_V27.fastStart();
+TON_NozzleOpen(IN:= NOT manifoldvalveP_V27.inEndSensor, PT:= timManifoldOpen);
 
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:=FALSE);
-	manifoldvalveP.faststop();
+	manifoldvalveP_V27.faststop();
 	distep_FB_AutoVenting:= E_VentingStep.MANIFOLD_R_OPEN;
 END_IF
 
@@ -296,12 +296,12 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.MANIFOLD_R_OPEN:
-manifoldvalveR.fastStart();
-TON_NozzleOpen(IN:= NOT manifoldvalveR.inEndSensor, PT:= timManifoldOpen);
+manifoldvalveR_V28.fastStart();
+TON_NozzleOpen(IN:= NOT manifoldvalveR_V28.inEndSensor, PT:= timManifoldOpen);
 
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:=FALSE);
-	manifoldvalveR.faststop();
+	manifoldvalveR_V28.faststop();
 	distep_FB_AutoVenting:= E_VentingStep.MANIFOLD_S_OPEN;
 END_IF
 
@@ -313,12 +313,12 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.MANIFOLD_S_OPEN:
-manifoldvalveS.fastStart();
-TON_NozzleOpen(IN:= NOT manifoldvalveS.inEndSensor, PT:= timManifoldOpen);
+manifoldvalveS_V29.fastStart();
+TON_NozzleOpen(IN:= NOT manifoldvalveS_V29.inEndSensor, PT:= timManifoldOpen);
 
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:=FALSE);
-	manifoldvalveS.faststop();
+	manifoldvalveS_V29.faststop();
 	distep_FB_AutoVenting:= E_VentingStep.MANIFOLD_CLOSE;
 END_IF
 
@@ -330,10 +330,10 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.MANIFOLD_CLOSE:
-manifoldvalveO.faststop();
-manifoldvalveP.faststop();
-manifoldvalveR.faststop();
-manifoldvalveS.faststop();
+manifoldvalveO_V26.faststop();
+manifoldvalveP_V27.faststop();
+manifoldvalveR_V28.faststop();
+manifoldvalveS_V29.faststop();
 TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 TON_MaxTimeVenting(IN:=FALSE);
 TON_NoFlow(IN:=FALSE);
@@ -377,16 +377,16 @@ distep_FB_AutoVenting:= E_VentingStep.BY_8_DOSE_WAIT;
 
 (* ################################################# *)
 E_VentingStep.BY_8_DOSE_WAIT:
-IF NOT vJ1_collectorDrainValve.state.out THEN
-	vJ1_collectorDrainValve.fastStart ();
+IF NOT vJ1_V10_collectorDrainValve.state.out THEN
+	vJ1_V10_collectorDrainValve.fastStart ();
 END_IF
-IF NOT vJ2_collectorDrainValve.state.out THEN
-	vJ2_collectorDrainValve.fastStart ();
+IF NOT vJ2_V11_collectorDrainValve.state.out THEN
+	vJ2_V11_collectorDrainValve.fastStart ();
 END_IF
 
 ventingByDosingDone:=TRUE;
 
-TON_MaxTimeVenting(IN:=CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLevel AND vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK,PT:= timGroupDoseMax);	// per group
+TON_MaxTimeVenting(IN:=CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLevel AND vJ1_V10_collectorDrainValve.state.outOK AND vJ2_V11_collectorDrainValve.state.outOK,PT:= timGroupDoseMax);	// per group
 
 IF tankVolume.state.tankLowLevel THEN
 	FOR inx :=1 TO MAX_NR_NOZZLES DO
@@ -407,7 +407,7 @@ FOR inx := 1 TO MAX_NR_NOZZLES DO
 END_FOR
 
 TON_tankLowLevel(IN:= NOT (CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLevel), PT:= timLowLevelTolerance, Q=> , ET=> );
-IF NOT CIP_input.CIP_Purge_ready OR TON_tankLowLevel.Q OR NOT (vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK) THEN
+IF NOT CIP_input.CIP_Purge_ready OR TON_tankLowLevel.Q OR NOT (vJ1_V10_collectorDrainValve.state.outOK AND vJ2_V11_collectorDrainValve.state.outOK) THEN
 	FOR inx :=1 TO MAX_NR_NOZZLES DO
 		nozzles[inx].open:= FALSE;
 		nozzles[inx].close:= TRUE;
@@ -427,7 +427,7 @@ IF TON_FlowSample.Q THEN
 	END_FOR
 END_IF
 TON_NoFlow(IN:= NOT ventingFlowChanging AND CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLevel AND
-	vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK, PT:= timNoFlow);
+	vJ1_V10_collectorDrainValve.state.outOK AND vJ2_V11_collectorDrainValve.state.outOK, PT:= timNoFlow);
 
 IF ventingByDosingDone AND iVentingGroup >= NR_NOZZLE_GROUPS THEN
 	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
@@ -462,10 +462,10 @@ FOR inx :=1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= FALSE;
 	nozzles[inx].close:= TRUE;
 END_FOR
-manifoldvalveO.fastStop();
-manifoldvalveP.fastStop();
-manifoldvalveR.fastStop();
-manifoldvalveS.fastStop();
+manifoldvalveO_V26.fastStop();
+manifoldvalveP_V27.fastStop();
+manifoldvalveR_V28.fastStop();
+manifoldvalveS_V29.fastStop();
 
 IF TON_NozzleOpen.Q THEN
 	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
@@ -515,11 +515,11 @@ distep_FB_AutoVenting:= E_VentingStep.FIRST_TEST_WAIT_DRAIN;
 E_VentingStep.FIRST_TEST_WAIT_DRAIN:
 TON_NozzleOpen(IN:= TRUE, PT:= timTestDrain);
 
-IF NOT vJ1_collectorDrainValve.state.out THEN
-	vJ1_collectorDrainValve.fastStart ();
+IF NOT vJ1_V10_collectorDrainValve.state.out THEN
+	vJ1_V10_collectorDrainValve.fastStart ();
 END_IF
-IF NOT vJ2_collectorDrainValve.state.out THEN
-	vJ2_collectorDrainValve.fastStart ();
+IF NOT vJ2_V11_collectorDrainValve.state.out THEN
+	vJ2_V11_collectorDrainValve.fastStart ();
 END_IF
 
 IF TON_NozzleOpen.Q AND CIP_input.CIP_Purge_ready AND  tankVolume.state.tankLowLevel THEN
@@ -610,14 +610,14 @@ distep_FB_AutoVenting:= E_VentingStep.TEST_WAIT_DRAIN;
 E_VentingStep.TEST_WAIT_DRAIN:
 TON_NozzleOpen(IN:= TRUE, PT:= timTestDrain);
 
-IF NOT vJ1_collectorDrainValve.state.out THEN
-	vJ1_collectorDrainValve.fastStart ();
+IF NOT vJ1_V10_collectorDrainValve.state.out THEN
+	vJ1_V10_collectorDrainValve.fastStart ();
 END_IF
-IF NOT vJ2_collectorDrainValve.state.out THEN
-	vJ2_collectorDrainValve.fastStart ();
+IF NOT vJ2_V11_collectorDrainValve.state.out THEN
+	vJ2_V11_collectorDrainValve.fastStart ();
 END_IF
 
-IF TON_NozzleOpen.Q AND CIP_input.CIP_Purge_ready AND  tankVolume.state.tankLowLevel AND (vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK) THEN
+IF TON_NozzleOpen.Q AND CIP_input.CIP_Purge_ready AND  tankVolume.state.tankLowLevel AND (vJ1_V10_collectorDrainValve.state.outOK AND vJ2_V11_collectorDrainValve.state.outOK) THEN
 	TON_NozzleOpen(IN:=FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.TEST_RUN_MODULE;
 END_IF
@@ -641,8 +641,8 @@ END_IF
 
 (* ###################################### *)
 E_VentingStep.TEST_START_DOSING:
-waterRinsingValveY.fastStart();
-waterRinsingValveZ.fastStart();
+waterRinsingValveY_V31.fastStart();
+waterRinsingValveZ_V32.fastStart();
 
 dosingModule.drive.start ();
 distep_FB_AutoVenting:= E_VentingStep.TEST_WAIT_DONE;
@@ -686,13 +686,13 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.RINSE_START:
-waterRinsingValveY.fastStart();
-waterRinsingValveZ.fastStart();
+waterRinsingValveY_V31.fastStart();
+waterRinsingValveZ_V32.fastStart();
 
 TON_RinseOn(IN:=CIP_input.CIP_Purge_ready,PT:=timFinalRinse);
 IF TON_RinseOn.Q THEN
-	waterRinsingValveY.fastStop();
-	waterRinsingValveZ.fastStop();
+	waterRinsingValveY_V31.fastStop();
+	waterRinsingValveZ_V32.fastStop();
 	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_RinseOn(IN:=FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.RINSE_WAIT_VALVES;
@@ -705,7 +705,7 @@ END_IF
 (* ################################################# *)
 E_VentingStep.RINSE_WAIT_VALVES:
 TON_RinseOn(IN:=TRUE,PT:= timRinseValves);
-IF TON_RinseOn.Q AND waterRinsingValveY.state.inOK AND waterRinsingValveZ.state.inOK THEN
+IF TON_RinseOn.Q AND waterRinsingValveY_V31.state.inOK AND waterRinsingValveZ_V32.state.inOK THEN
 	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
 	TON_RinseOn(IN:=FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.WAIT_DRAIN_VALVE;
@@ -755,10 +755,10 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.CLOSE_VALVES:
-vJ1_collectorDrainValve.fastStop ();
-vJ2_collectorDrainValve.fastStop ();
-waterRinsingValveY.fastStop();
-waterRinsingValveZ.fastStop();
+vJ1_V10_collectorDrainValve.fastStop ();
+vJ2_V11_collectorDrainValve.fastStop ();
+waterRinsingValveY_V31.fastStop();
+waterRinsingValveZ_V32.fastStop();
 CIP_output.CIP_purge_request:=FALSE;
 state.runing:= FALSE;
 state.done:= TRUE;
@@ -771,14 +771,14 @@ CIP_output.CIP_purge_request:=FALSE;
 TON_NozzleOpen(IN:= FALSE);
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
-vN_ManifoldValve.fastStop();
-waterRinsingValveY.fastStop();
-waterRinsingValveZ.fastStop();
-manifoldvalveO.fastStop();
-manifoldvalveP.fastStop();
-manifoldvalveR.fastStop();
-manifoldvalveS.fastStop();
-vF_TankDrainValve.fastStop();
+vN_V25_ManifoldValve.fastStop();
+waterRinsingValveY_V31.fastStop();
+waterRinsingValveZ_V32.fastStop();
+manifoldvalveO_V26.fastStop();
+manifoldvalveP_V27.fastStop();
+manifoldvalveR_V28.fastStop();
+manifoldvalveS_V29.fastStop();
+vF_V4_TankDrainValve.fastStop();
 state.firstNozzleTestCycles:=FALSE;
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= FALSE;
@@ -798,14 +798,14 @@ END_IF
 E_VentingStep.END_STOP_VALVES:
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
-vN_ManifoldValve.fastStop();
-waterRinsingValveY.fastStop();
-waterRinsingValveZ.fastStop();
-manifoldvalveO.fastStop();
-manifoldvalveP.fastStop();
-manifoldvalveR.fastStop();
-manifoldvalveS.fastStop();
-vF_TankDrainValve.fastStop();
+vN_V25_ManifoldValve.fastStop();
+waterRinsingValveY_V31.fastStop();
+waterRinsingValveZ_V32.fastStop();
+manifoldvalveO_V26.fastStop();
+manifoldvalveP_V27.fastStop();
+manifoldvalveR_V28.fastStop();
+manifoldvalveS_V29.fastStop();
+vF_V4_TankDrainValve.fastStop();
 CIP_output.CIP_purge_request:=FALSE;
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= FALSE;
@@ -832,16 +832,16 @@ E_VentingStep.END_DONE:
 sealingCleanValve.fastStop ();
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
-vN_ManifoldValve.fastStop();
-vJ1_collectorDrainValve.fastStop ();
-vJ2_collectorDrainValve.fastStop ();
-waterRinsingValveY.fastStop();
-waterRinsingValveZ.fastStop();
-manifoldvalveO.fastStop();
-manifoldvalveP.fastStop();
-manifoldvalveR.fastStop();
-manifoldvalveS.fastStop();
-vF_TankDrainValve.fastStop();
+vN_V25_ManifoldValve.fastStop();
+vJ1_V10_collectorDrainValve.fastStop ();
+vJ2_V11_collectorDrainValve.fastStop ();
+waterRinsingValveY_V31.fastStop();
+waterRinsingValveZ_V32.fastStop();
+manifoldvalveO_V26.fastStop();
+manifoldvalveP_V27.fastStop();
+manifoldvalveR_V28.fastStop();
+manifoldvalveS_V29.fastStop();
+vF_V4_TankDrainValve.fastStop();
 CIP_output.CIP_purge_request:=FALSE;
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= FALSE;
@@ -862,14 +862,14 @@ CIP_output.CIP_purge_request:=FALSE;
 TON_NozzleOpen(IN:= FALSE);
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
-vN_ManifoldValve.fastStop();
-waterRinsingValveY.fastStop();
-waterRinsingValveZ.fastStop();
-manifoldvalveO.fastStop();
-manifoldvalveP.fastStop();
-manifoldvalveR.fastStop();
-manifoldvalveS.fastStop();
-vF_TankDrainValve.fastStop();
+vN_V25_ManifoldValve.fastStop();
+waterRinsingValveY_V31.fastStop();
+waterRinsingValveZ_V32.fastStop();
+manifoldvalveO_V26.fastStop();
+manifoldvalveP_V27.fastStop();
+manifoldvalveR_V28.fastStop();
+manifoldvalveS_V29.fastStop();
+vF_V4_TankDrainValve.fastStop();
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= FALSE;
 	nozzles[inx].close:= TRUE;
@@ -888,14 +888,14 @@ END_IF
 E_VentingStep.ERROR_END_STOP_VALVES:
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
-vN_ManifoldValve.fastStop();
-waterRinsingValveY.fastStop();
-waterRinsingValveZ.fastStop();
-manifoldvalveO.fastStop();
-manifoldvalveP.fastStop();
-manifoldvalveR.fastStop();
-manifoldvalveS.fastStop();
-vF_TankDrainValve.fastStop();
+vN_V25_ManifoldValve.fastStop();
+waterRinsingValveY_V31.fastStop();
+waterRinsingValveZ_V32.fastStop();
+manifoldvalveO_V26.fastStop();
+manifoldvalveP_V27.fastStop();
+manifoldvalveR_V28.fastStop();
+manifoldvalveS_V29.fastStop();
+vF_V4_TankDrainValve.fastStop();
 CIP_output.CIP_purge_request:=FALSE;
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= FALSE;
@@ -922,16 +922,16 @@ E_VentingStep.ERROR_END_DONE:
 sealingCleanValve.fastStop ();
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
-vN_ManifoldValve.fastStop();
-vJ1_collectorDrainValve.fastStop ();
-vJ2_collectorDrainValve.fastStop ();
-waterRinsingValveY.fastStop();
-waterRinsingValveZ.fastStop();
-manifoldvalveO.fastStop();
-manifoldvalveP.fastStop();
-manifoldvalveR.fastStop();
-manifoldvalveS.fastStop();
-vF_TankDrainValve.fastStop();
+vN_V25_ManifoldValve.fastStop();
+vJ1_V10_collectorDrainValve.fastStop ();
+vJ2_V11_collectorDrainValve.fastStop ();
+waterRinsingValveY_V31.fastStop();
+waterRinsingValveZ_V32.fastStop();
+manifoldvalveO_V26.fastStop();
+manifoldvalveP_V27.fastStop();
+manifoldvalveR_V28.fastStop();
+manifoldvalveS_V29.fastStop();
+vF_V4_TankDrainValve.fastStop();
 CIP_output.CIP_purge_request:=FALSE;
 FOR inx:= 1 TO MAX_NR_NOZZLES DO
 	nozzles[inx].open:= FALSE;

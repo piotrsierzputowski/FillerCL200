@@ -73,10 +73,10 @@ END_IF
 (* Blowing of the tank inlets with tank pressure: CIP valve T (sprayballs) and inlet drain D open for timInletBlow (30 s),
    then closed, next tank blowing by the drain F *)
 E_NozzlesBlowingStep.INLET_BLOW_OPEN:
-vT_CIPValve.fastStart ();
-vD_inletDrainValve.fastStart ();
+vT_V2_CIPValve.fastStart ();
+vD_V6_inletDrainValve.fastStart ();
 
-IF vT_CIPValve.state.outOK AND vD_inletDrainValve.state.outOK THEN
+IF vT_V2_CIPValve.state.outOK AND vD_V6_inletDrainValve.state.outOK THEN
 	TON_InletBlow(IN:= FALSE);
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.INLET_BLOW;
 ELSIF (NOT xStartNozzlesBlowing) OR xAlarm THEN
@@ -95,10 +95,10 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesBlowingStep.INLET_BLOW_CLOSE:
-vT_CIPValve.fastStop ();
-vD_inletDrainValve.fastStop ();
+vT_V2_CIPValve.fastStop ();
+vD_V6_inletDrainValve.fastStop ();
 
-IF vT_CIPValve.state.inOK AND vD_inletDrainValve.state.inOK THEN
+IF vT_V2_CIPValve.state.inOK AND vD_V6_inletDrainValve.state.inOK THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.TANK_BLOW_OPEN_DRAIN;
 ELSIF (NOT xStartNozzlesBlowing) OR xAlarm THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_SET_BURKERT;
@@ -107,9 +107,9 @@ END_IF
 (* ################################################# *)
 E_NozzlesBlowingStep.TANK_BLOW_OPEN_DRAIN:
 
-vF_TankDrainValve.fastStart ();
+vF_V4_TankDrainValve.fastStart ();
 
-IF vF_TankDrainValve.state.outOK THEN
+IF vF_V4_TankDrainValve.state.outOK THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.TANK_BLOW_TIMER_RESET;
 ELSIF (NOT xStartNozzlesBlowing) OR xAlarm THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_SET_BURKERT;
@@ -134,9 +134,9 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesBlowingStep.TANK_BLOW_CLOSE_DRAIN:
-vF_TankDrainValve.fastStop ();
+vF_V4_TankDrainValve.fastStop ();
 
-IF vF_TankDrainValve.state.inOK THEN
+IF vF_V4_TankDrainValve.state.inOK THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.TANK_BLOW_CLOSED;
 ELSIF (NOT xStartNozzlesBlowing) OR xAlarm THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_SET_BURKERT;
@@ -175,15 +175,15 @@ END_IF
 (* ################################################# *)
 E_NozzlesBlowingStep.MANIFOLD_OPEN:
 
-vN_ManifoldValve.fastStart();
+vN_V25_ManifoldValve.fastStart();
 CASE iActBlowCycle OF
-	1: vO_ManifoldValve.fastStart();
-	2: vP_ManifoldValve.fastStart();
-	3: vR_ManifoldValve.fastStart();
-	4: vS_ManifoldValve.fastStart();
+	1: vO_V26_ManifoldValve.fastStart();
+	2: vP_V27_ManifoldValve.fastStart();
+	3: vR_V28_ManifoldValve.fastStart();
+	4: vS_V29_ManifoldValve.fastStart();
 END_CASE
 
-IF vN_ManifoldValve.state.outOK AND (vO_ManifoldValve.state.outOK OR vP_ManifoldValve.state.outOK OR vR_ManifoldValve.state.outOK OR vS_ManifoldValve.state.outOK) THEN
+IF vN_V25_ManifoldValve.state.outOK AND (vO_V26_ManifoldValve.state.outOK OR vP_V27_ManifoldValve.state.outOK OR vR_V28_ManifoldValve.state.outOK OR vS_V29_ManifoldValve.state.outOK) THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.MANIFOLD_TIMER_RESET;
 END_IF
 
@@ -216,12 +216,12 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesBlowingStep.MANIFOLD_CLOSE:
-vO_ManifoldValve.fastStop();
-vP_ManifoldValve.fastStop();
-vR_ManifoldValve.fastStop();
-vS_ManifoldValve.fastStop();
+vO_V26_ManifoldValve.fastStop();
+vP_V27_ManifoldValve.fastStop();
+vR_V28_ManifoldValve.fastStop();
+vS_V29_ManifoldValve.fastStop();
 
-IF vO_ManifoldValve.state.inOK AND vP_ManifoldValve.state.inOK AND vR_ManifoldValve.state.inOK AND vS_ManifoldValve.state.inOK THEN
+IF vO_V26_ManifoldValve.state.inOK AND vP_V27_ManifoldValve.state.inOK AND vR_V28_ManifoldValve.state.inOK AND vS_V29_ManifoldValve.state.inOK THEN
 		distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.MANIFOLD_NEXT;
 END_IF
 
@@ -262,12 +262,12 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesBlowingStep.NOZZLES_OPEN_COLLECTOR:
-vJ1_collectorDrainValve.fastStart ();
-vJ2_collectorDrainValve.fastStart ();
+vJ1_V10_collectorDrainValve.fastStart ();
+vJ2_V11_collectorDrainValve.fastStart ();
 
 
 TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
-IF NOT(TON_NozzleOpen.Q) AND vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK THEN
+IF NOT(TON_NozzleOpen.Q) AND vJ1_V10_collectorDrainValve.state.outOK AND vJ2_V11_collectorDrainValve.state.outOK THEN
 	distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.NOZZLE_OPEN;
 END_IF
 
@@ -327,7 +327,7 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesBlowingStep.CLOSE_INLET_VALVE:
-vA_MainInletValve.fastStop();
+vA_V1_MainInletValve.fastStop();
 distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.EMPTY_OPEN_NOZZLES;
 
 (* ################################################# *)
@@ -376,16 +376,16 @@ END_IF
 (* ################################################# *)
 E_NozzlesBlowingStep.RELEASE_WAIT:
 tankPressure.drive.releasePressure();
-vO_ManifoldValve.fastStart();	// manifold ends open: pressure drops faster
-vP_ManifoldValve.fastStart();
-vR_ManifoldValve.fastStart();
-vS_ManifoldValve.fastStart();
+vO_V26_ManifoldValve.fastStart();	// manifold ends open: pressure drops faster
+vP_V27_ManifoldValve.fastStart();
+vR_V28_ManifoldValve.fastStart();
+vS_V29_ManifoldValve.fastStart();
 IF tankPressure.state.rPressureValue < TANK_PRESSURE_RELEASED THEN
 	TON_EmptyingTank(IN:=FALSE);
-	vO_ManifoldValve.fastStop();
-	vP_ManifoldValve.fastStop();
-	vR_ManifoldValve.fastStop();
-	vS_ManifoldValve.fastStop();
+	vO_V26_ManifoldValve.fastStop();
+	vP_V27_ManifoldValve.fastStop();
+	vR_V28_ManifoldValve.fastStop();
+	vS_V29_ManifoldValve.fastStop();
 	distep_FB_NozzlesBlowing:=E_NozzlesBlowingStep.PASS_420;
 END_IF
 
@@ -436,16 +436,16 @@ FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].close:= TRUE;	
 END_FOR
 
-vA_MainInletValve.fastStop ();
-vD_inletDrainValve.fastStop ();
-vF_TankDrainValve.fastStop ();
-vT_CIPValve.fastStop ();
-vK_cleaningValve.fastStop();
-vN_ManifoldValve.fastStop();
-vO_ManifoldValve.fastStop();
-vP_ManifoldValve.fastStop();
-vR_ManifoldValve.fastStop();
-vS_ManifoldValve.fastStop();
+vA_V1_MainInletValve.fastStop ();
+vD_V6_inletDrainValve.fastStop ();
+vF_V4_TankDrainValve.fastStop ();
+vT_V2_CIPValve.fastStop ();
+vK_V9_cleaningValve.fastStop();
+vN_V25_ManifoldValve.fastStop();
+vO_V26_ManifoldValve.fastStop();
+vP_V27_ManifoldValve.fastStop();
+vR_V28_ManifoldValve.fastStop();
+vS_V29_ManifoldValve.fastStop();
 tankPressure.drive.stop();
 tankPressure.drive.releasePressure();
 distep_FB_NozzlesBlowing:= E_NozzlesBlowingStep.END_TIMER_RESET;		
@@ -466,8 +466,8 @@ END_IF
 
 (* ################################################# *)
 E_NozzlesBlowingStep.END_CLOSE_VALVES:
-vJ1_collectorDrainValve.fastStop ();
-vJ2_collectorDrainValve.fastStop ();
+vJ1_V10_collectorDrainValve.fastStop ();
+vJ2_V11_collectorDrainValve.fastStop ();
 FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;
 	nozzles[idx].close:= TRUE;	

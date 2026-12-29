@@ -24,18 +24,18 @@ VAR_INPUT
 	xEmergencyOk			: BOOL;		// emergency OK: on stop / alarm release the collector pressure (J1, J2 open 10 s)
 END_VAR
 VAR_IN_OUT
-	vA_MainInletValve			: FB_ACTUATOR;
-	vD_tankInletDrain		: FB_ACTUATOR;	
-	vF_TankDrainValve		: FB_ACTUATOR;
+	vA_V1_MainInletValve			: FB_ACTUATOR;
+	vD_V6_tankInletDrain		: FB_ACTUATOR;	
+	vF_V4_TankDrainValve		: FB_ACTUATOR;
 	vE_inletDrainValve			: FB_ACTUATOR;
-	vJ1_collectorDrainValve	: FB_ACTUATOR;
-	vJ2_collectorDrainValve	: FB_ACTUATOR;
-	vK_cleaningValve		: FB_ACTUATOR;
-	vN_ManifoldValve		: FB_ACTUATOR;
-	vO_ManifoldValve			: FB_ACTUATOR;
-	vP_ManifoldValve			: FB_ACTUATOR;
-	vR_ManifoldValve			: FB_ACTUATOR;
-	vS_ManifoldValve			: FB_ACTUATOR;
+	vJ1_V10_collectorDrainValve	: FB_ACTUATOR;
+	vJ2_V11_collectorDrainValve	: FB_ACTUATOR;
+	vK_V9_cleaningValve		: FB_ACTUATOR;
+	vN_V25_ManifoldValve		: FB_ACTUATOR;
+	vO_V26_ManifoldValve			: FB_ACTUATOR;
+	vP_V27_ManifoldValve			: FB_ACTUATOR;
+	vR_V28_ManifoldValve			: FB_ACTUATOR;
+	vS_V29_ManifoldValve			: FB_ACTUATOR;
 
 	tankPressure			: TANK_PRESSURE;
 	tankVolume					: TANK_VOLUME;
@@ -82,7 +82,7 @@ timNozzlesDelayClose		:= REAL_TO_TIME (param.timeNozzleDelayClose * 1000);
 timManifoldCleaning			:= REAL_TO_TIME (param.timeManifoldCleaning * 1000);
 
 (* ################################################################################################################################ *)
-state.drain:= vF_TankDrainValve.state.out;
+state.drain:= vF_V4_TankDrainValve.state.out;
 state.distep:= distep_FB_NozzlesCleaning;
 (* ################################################################################################################################ *)
 (* ################################################################################################################################ *)

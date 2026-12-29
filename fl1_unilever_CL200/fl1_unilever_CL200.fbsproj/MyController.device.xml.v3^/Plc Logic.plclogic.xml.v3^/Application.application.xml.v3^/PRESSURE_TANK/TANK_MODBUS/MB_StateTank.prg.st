@@ -114,7 +114,7 @@ machine.io.out.VolumeMeasureBuffertank:= machine.io.in.VolumeMeasureBuffertank;
 (* ######################################################################################### *)
 (* ######################################################################################### *)
 xMB_AirpressureFeedingWaterpump:= machine.io.out.AirpressureFeedingWaterpump;
-xMB_AirpressureFeedingBuffertank:= machine.io.out.AirpressureFeedingBuffertank;
+xMB_U_V5_AirpressureFeedingBuffertank:= machine.io.out.U_V5_AirpressureFeedingBuffertank;
 
 (* ######################################################################################### *)
 (* ######################################################################################### *)

@@ -88,7 +88,7 @@ CASE g_W_ValveMode OF
 	machine.tankVolume.drive.openInputValve ();
 	rSetPointMAX_CLEAN_VolumeMeasureBuffertank_Target:= rSetPointMAX_CLEAN_VolumeMeasureBuffertank*0.2;
 20: 
-	machine.vK_cleaningValve.fastStart ();
+	machine.vK_V9_cleaningValve.fastStart ();
 	rSetPointMAX_CLEAN_VolumeMeasureBuffertank_Target:= rSetPointMAX_CLEAN_VolumeMeasureBuffertank;
 30: 
 	machine.tankVolume.drive.openInputValve ();
@@ -126,7 +126,7 @@ END_IF
 (* ###################################### *)
 240:
 machine.tankVolume.drive.closeInputValve ();
-machine.vK_cleaningValve.fastStop ();
+machine.vK_V9_cleaningValve.fastStop ();
 xFlag_ProductFeedingBuffertank:= FALSE;
 distep_ManTank_ProductFeeding:= 0;
 

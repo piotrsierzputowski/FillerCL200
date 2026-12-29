@@ -63,7 +63,7 @@ distep_Tank_WorkCtrlLEVEL:= 30;
 
 (* ################################################# *)
 30:
-machine.io.out.AirpressureFeedingBuffertank:= FALSE;
+machine.io.out.U_V5_AirpressureFeedingBuffertank:= FALSE;
 machine.tankVolume.drive.closeInputValve ();
 // alarm cleared: back to monitoring, the alarm returns at once if the tank is still overfilled
 IF (NOT xTank_MBErr_TankFull) AND (NOT xTank_MBErr_FAULT) THEN

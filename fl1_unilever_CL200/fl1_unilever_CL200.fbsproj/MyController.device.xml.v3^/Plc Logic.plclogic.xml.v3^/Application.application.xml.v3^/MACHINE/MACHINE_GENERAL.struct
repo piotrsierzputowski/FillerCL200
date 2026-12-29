@@ -117,21 +117,21 @@ STRUCT
 	tankPressure				: TANK_PRESSURE;
 	
 	// #############################################################
-	vA_MainInletValve			: FB_ACTUATOR;
-	vD_inletDrainValve			: FB_ACTUATOR;
-	vF_TankDrainValve			: FB_ACTUATOR;
-	vT_CIPValve					: FB_ACTUATOR;
-	vN_ManifoldValve			: FB_ACTUATOR;
-	vO_ManifoldValve			: FB_ACTUATOR;
-	vP_ManifoldValve			: FB_ACTUATOR;
-	vR_ManifoldValve			: FB_ACTUATOR;
-	vS_ManifoldValve			: FB_ACTUATOR;
-	vJ1_collectorDrainValve		: FB_ACTUATOR;	
-	vJ2_collectorDrainValve		: FB_ACTUATOR;	
-	vK_cleaningValve			: FB_ACTUATOR;
+	vA_V1_MainInletValve			: FB_ACTUATOR;
+	vD_V6_inletDrainValve			: FB_ACTUATOR;
+	vF_V4_TankDrainValve			: FB_ACTUATOR;
+	vT_V2_CIPValve					: FB_ACTUATOR;
+	vN_V25_ManifoldValve			: FB_ACTUATOR;
+	vO_V26_ManifoldValve			: FB_ACTUATOR;
+	vP_V27_ManifoldValve			: FB_ACTUATOR;
+	vR_V28_ManifoldValve			: FB_ACTUATOR;
+	vS_V29_ManifoldValve			: FB_ACTUATOR;
+	vJ1_V10_collectorDrainValve		: FB_ACTUATOR;	
+	vJ2_V11_collectorDrainValve		: FB_ACTUATOR;	
+	vK_V9_cleaningValve			: FB_ACTUATOR;
 	
-	vY_RinsingCollectorValve	: FB_ACTUATOR;
-	vZ_RinsingCollectorValve	: FB_ACTUATOR;
+	vY_V31_RinsingCollectorValve	: FB_ACTUATOR;
+	vZ_V32_RinsingCollectorValve	: FB_ACTUATOR;
 
 	// #############################################################
 	vBurkPos					: ARRAY[1..MAX_NR_NOZZLES] OF FB_POS_VALVE;

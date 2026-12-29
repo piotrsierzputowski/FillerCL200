@@ -149,8 +149,8 @@ END_IF
 60:
 currentStep:= distep_FB_TankVolume;
 state.externalRefillPump:= FALSE;
-// valveA_prod_mode: 1 - valve A start/stop by hysteresis, 0 - valve A open during the whole production
-IF param.valveA_prod_mode THEN
+// valveA_V1_prod_mode: 1 - valve A start/stop by hysteresis, 0 - valve A open during the whole production
+IF param.valveA_V1_prod_mode THEN
 	prodFeeding.fastStop ();
 END_IF
 xFeedRequest:= FALSE;

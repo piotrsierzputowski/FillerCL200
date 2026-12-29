@@ -82,7 +82,7 @@ END_IF
 (*check whether the level in the tank changes*)
 // Conditions active: dosing AND valve OK AND pump
 ConditionsActive := machine.tankVolume.state.outProductFeeding 
-                 AND machine.vA_MainInletValve.state.outOK;
+                 AND machine.vA_V1_MainInletValve.state.outOK;
 
 // Start monitoring on rising edge of the conditions
 IF (ConditionsActive OR TimeoutTimer.Q) AND NOT Monitoring THEN

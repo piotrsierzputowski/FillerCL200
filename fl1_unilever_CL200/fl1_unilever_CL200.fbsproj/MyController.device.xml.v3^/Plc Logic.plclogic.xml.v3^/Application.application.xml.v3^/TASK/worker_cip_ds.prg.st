@@ -29,8 +29,8 @@ __IMPLEMENTATION__
 xCIPCleaningState:= xMB_EmptyingTankAutoClean OR xMB_PressureTankAutoClean OR xMB_ConnectionTankAutoClean OR xMB_NozzlesAutoClean OR xMB_AutoCleaning;
 (* ############################################################################################################## *)
 (* ############################################################################################################## *)
-machine.io.out.ExternalPump			:= (machine.tankVolume.state.outProductFeeding AND machine.vA_MainInletValve.state.outOK) OR 
-			(CIP_Outputs.CIP_ready AND (machine.vA_MainInletValve.state.outOK OR machine.vD_inletDrainValve.state.outOK OR machine.vT_CIPValve.state.outOK));
+machine.io.out.ExternalPump			:= (machine.tankVolume.state.outProductFeeding AND machine.vA_V1_MainInletValve.state.outOK) OR 
+			(CIP_Outputs.CIP_ready AND (machine.vA_V1_MainInletValve.state.outOK OR machine.vD_V6_inletDrainValve.state.outOK OR machine.vT_V2_CIPValve.state.outOK));
 
 
 (* ############################################################################################################## *)

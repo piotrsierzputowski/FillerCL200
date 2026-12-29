@@ -47,30 +47,30 @@ xTank_MBErr_SafetyValveCleaning_O			: BOOL;
 xTank_MBErr_SafetyValveCleaning_C			: BOOL;
 xTank_MBErr_RinsewaterPressureControlBuffertank_O	: BOOL;
 xTank_MBErr_RinsewaterPressureControlBuffertank_C	: BOOL;
-xTank_MBErr_RinseValveY_O					: BOOL;
-xTank_MBErr_RinseValveY_C					: BOOL;
+xTank_MBErr_RinseValveY_V31_O					: BOOL;
+xTank_MBErr_RinseValveY_V31_C					: BOOL;
 
 (* ######################################################################################### *)
 g_W_Tank_MBErr2 								AT  %MW3004 : WORD;	// 403005
-xTank_MBErr_TankDrainValve_I_O			: BOOL;
-xTank_MBErr_TankDrainValve_I_C			: BOOL;
-xTank_MBErr_CIPValve_T_O		: BOOL;
-xTank_MBErr_CIPValve_T_C		: BOOL;
-xTank_MBErr_CleaningValve_O_O				: BOOL;
-xTank_MBErr_CleaningValve_O_C				: BOOL;
-xTank_MBErr_CleaningValve_P_O				: BOOL;
-xTank_MBErr_CleaningValve_P_C				: BOOL;
+xTank_MBErr_TankDrainValve_F_V4_O			: BOOL;
+xTank_MBErr_TankDrainValve_F_V4_C			: BOOL;
+xTank_MBErr_CIPValve_T_V2_O		: BOOL;
+xTank_MBErr_CIPValve_T_V2_C		: BOOL;
+xTank_MBErr_CleaningValve_O_V26_O				: BOOL;
+xTank_MBErr_CleaningValve_O_V26_C				: BOOL;
+xTank_MBErr_CleaningValve_P_V27_O				: BOOL;
+xTank_MBErr_CleaningValve_P_V27_C				: BOOL;
 
-xTank_MBErr_CleaningValve_R_O		: BOOL;
-xTank_MBErr_CleaningValve_R_C		: BOOL;
-xTank_MBErr_CleaningValve_S_O		: BOOL;
-xTank_MBErr_CleaningValve_S_C		: BOOL;
+xTank_MBErr_CleaningValve_R_V28_O		: BOOL;
+xTank_MBErr_CleaningValve_R_V28_C		: BOOL;
+xTank_MBErr_CleaningValve_S_V29_O		: BOOL;
+xTank_MBErr_CleaningValve_S_V29_C		: BOOL;
 
-xTank_MBErr_CollectorDrainValve_J1_O			: BOOL;
-xTank_MBErr_CollectorDrainValve_J1_C			: BOOL;
+xTank_MBErr_CollectorDrainValve_J1_V10_O			: BOOL;
+xTank_MBErr_CollectorDrainValve_J1_V10_C			: BOOL;
 
-xTank_MBErr_ProductFeedingValve_A_O			: BOOL;
-xTank_MBErr_ProductFeedingValve_A_C			: BOOL;
+xTank_MBErr_ProductFeedingValve_A_V1_O			: BOOL;
+xTank_MBErr_ProductFeedingValve_A_V1_C			: BOOL;
 
 xTank_MBErr_ProductFeedingValve_L_O			: BOOL;
 xTank_MBErr_ProductFeedingValve_L_C			: BOOL;
@@ -79,20 +79,20 @@ xTank_MBErr_ProductFeedingValve_L_C			: BOOL;
 (* ######################################################################################### *)
 g_W_Tank_MBErr3 								AT  %MW3005 : WORD;	// 403006
 
-xTank_MBErr_ManifoldValve_N_O			: BOOL;
-xTank_MBErr_ManifoldValve_N_C			: BOOL;
+xTank_MBErr_ManifoldValve_N_V25_O			: BOOL;
+xTank_MBErr_ManifoldValve_N_V25_C			: BOOL;
 
-xTank_MBErr_InletDrainValve_D_O		: BOOL;
-xTank_MBErr_InletDrainValve_D_C		: BOOL;
+xTank_MBErr_InletDrainValve_D_V6_O		: BOOL;
+xTank_MBErr_InletDrainValve_D_V6_C		: BOOL;
 
-xTank_MBErr_CollectorDrainValve_J2_O			: BOOL;
-xTank_MBErr_CollectorDrainValve_J2_C			: BOOL;
-
-
+xTank_MBErr_CollectorDrainValve_J2_V11_O			: BOOL;
+xTank_MBErr_CollectorDrainValve_J2_V11_C			: BOOL;
 
 
-xTank_MBErr_RinseValveZ_O					: BOOL;
-xTank_MBErr_RinseValveZ_C					: BOOL;
+
+
+xTank_MBErr_RinseValveZ_V32_O					: BOOL;
+xTank_MBErr_RinseValveZ_V32_C					: BOOL;
 
 (* ######################################################################################### *)
 g_W_Tank_MBErr4 								AT  %MW3006 : WORD;	// 403007

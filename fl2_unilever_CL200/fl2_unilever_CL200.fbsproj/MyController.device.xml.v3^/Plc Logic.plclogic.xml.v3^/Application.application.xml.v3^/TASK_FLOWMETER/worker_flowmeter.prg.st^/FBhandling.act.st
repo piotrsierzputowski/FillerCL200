@@ -55,7 +55,7 @@ fillerMachine.HSCSimFlow[32]( HSC_REF_TM3:= HscSimple_37,	Enable:= xCntEnable,	S
 (* ###################################################################################################################### *)
 (* ###################################################################################################################### *)
 // FIL-68: no leak detection while the pressure rises - the liquid, the air and the hoses are being compressed and the flowmeters count
-TON_LeakPressureOk(IN:= machine.vN_ManifoldValve.state.outOK AND machine.tankPressure.state.xPressureValueOk, PT:= timLeakPressure, Q=> , ET=> );
+TON_LeakPressureOk(IN:= machine.vN_V25_ManifoldValve.state.outOK AND machine.tankPressure.state.xPressureValueOk, PT:= timLeakPressure, Q=> , ET=> );
 
 FOR idxNozzle:= 1 TO machine.config.iNozzleNumbers DO
 	IF machine.fillerAutoVenting.state.firstNozzleTestCycles THEN

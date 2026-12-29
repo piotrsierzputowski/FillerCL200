@@ -24,7 +24,7 @@ VAR_INPUT
 END_VAR
 VAR_IN_OUT
 	nozzles				: ARRAY [1..MAX_NR_NOZZLES] OF ETH_NOZZLE;
-	vF_TankDrainValve	: FB_ACTUATOR;
+	vF_V4_TankDrainValve	: FB_ACTUATOR;
 END_VAR
 VAR_OUTPUT
 	state				: NOZZLE_SEQUENCE_STATE;
@@ -94,7 +94,7 @@ END_IF
 30: // Keep nozzle open for on-time (drain valve off after overlap), 40
 TON_WaitCloseNozzle(IN:= TRUE, PT:= timTimeOverlap, Q=> , ET=> );
 IF TON_WaitCloseNozzle.Q THEN
-	vF_TankDrainValve.fastStop ();	
+	vF_V4_TankDrainValve.fastStop ();	
 END_IF
 
 TON_WaitOpenNozzle (in:=TRUE,pt:= timTimeOnNozzle);
@@ -232,7 +232,7 @@ distep_nozzles_sequence:= 500;
 
 // ############################################
 500: // Done: close drain valve and all nozzles, set done, return to 0
-vF_TankDrainValve.fastStop ();
+vF_V4_TankDrainValve.fastStop ();
 FOR inx:= 1 TO 8 DO
 	nozzles[inx].close:= TRUE;
 END_FOR
@@ -243,7 +243,7 @@ distep_nozzles_sequence:= 0;
 
 // ############################################
 1000: // Abort: close drain valve and all nozzles, clear running, return to 0
-vF_TankDrainValve.fastStop ();
+vF_V4_TankDrainValve.fastStop ();
 FOR inx:= 1 TO 8 DO
 	nozzles[inx].close:= TRUE;
 END_FOR
