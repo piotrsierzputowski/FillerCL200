@@ -11,9 +11,9 @@ Stan na 29.12.2026, gałąź `twin-simulation`. Uruchomienie symulacji: [INSTRUK
 | FIL-57 | Bez fałszywych alarmów | Testy B8 i C5 OK. Fałszywy alarm 131 usunięty | – |
 | FIL-57 | Instrukcja aktualna | Opisuje oba fillery, Emptying i mycie (29.12.2026) | Potwierdzić opis testami D |
 | FIL-57 | Utrata mostu i ponowne połączenie | Testy E OK na FL1 i FL2 (29.12.2026) | – |
-| FIL-57 | Decyzja, czy kod symulacji trafia na `main` | Otwarta | Decyzja D1 |
-| FIL-39c | Cykl fillera przechodzi na sterowniku bez maszyny | Przechodzi w symulatorze ME na FL1 i FL2 | Decyzja D2 |
-| FIL-39c (opis) | Jedna flaga symulacji na moduł | Są cztery: `twin_xSimInputs`, `twin_xSimAxes`, `twin_xSimMC`, `twin_xAlarmMask` | Decyzja D3 |
+| FIL-57 | Decyzja, czy kod symulacji trafia na `main` | Nie trafia, zostaje na `twin-simulation` (D1) | – |
+| FIL-39c | Cykl fillera przechodzi na sterowniku bez maszyny | Przechodzi w symulatorze ME na FL1 i FL2, to wystarcza (D2) | – |
+| FIL-39c (opis) | Jedna flaga symulacji na moduł | Są cztery: `twin_xSimInputs`, `twin_xSimAxes`, `twin_xSimMC`, `twin_xAlarmMask`; zostają cztery (D3) | – |
 
 ## 2. Testy
 
@@ -98,7 +98,9 @@ D-3 trwa co najmniej 30 s + opróżnienie zbiornika + 4 × czas sekcji + 32 × c
 
 ## 3. Decyzje
 
-| Nr | Pytanie | Propozycja |
+Wszystkie trzy przyjęte 29.12.2026.
+
+| Nr | Pytanie | Decyzja |
 |---|---|---|
 | D1 | Czy kod symulacji ma trafić na `main`? | Nie. Poza katalogiem `TWIN_TEST` zmienia też kilkadziesiąt plików programu, m.in. bloki ruchu osi. Zostaje na `twin-simulation`, a poprawki z `main` są tam przenoszone |
 | D2 | Czy dla FIL-39c wystarczy symulator ME zamiast sterownika M262? | Tak. Próba na prawdziwym sterowniku wymaga osobnego przygotowania: most nie zapisuje zmiennych poza trybem symulacji |
