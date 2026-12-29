@@ -231,6 +231,7 @@ wMB_SlideVacumPumpDcc
 wMB_SlideVacumPumpSpeed
 wMB_TankClean_AfterEmptyingTankTime
 wMB_TankClean_CyclesNumber
+wMB_TankClean_EmptyingDrainTime
 wMB_TankClean_EmptyingNozzleTime
 wMB_TankClean_EmptyingSectionTime
 wMB_TankClean_EmptyingTankTime
