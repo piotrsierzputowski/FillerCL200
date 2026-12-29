@@ -406,7 +406,8 @@ E_TankCleaningStep.STOP_PRESSURE:
 tankPressure.drive.stop();
 tankPressure.drive.releasePressure();
 vF_TankDrainValve.fastStop();
-vJ_collectorDrainValve.fastStop();
+vJ1_collectorDrainValve.fastStop();
+vJ2_collectorDrainValve.fastStop();
 FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;
 	nozzles[idx].close:= TRUE;	
@@ -444,7 +445,8 @@ E_TankCleaningStep.END_CLOSE_VALVES:
 vA_MainInletValve.fastStop ();
 vF_TankDrainValve.fastStop ();
 vT_CIPValve.fastStop();
-vJ_collectorDrainValve.fastStop ();
+vJ1_collectorDrainValve.fastStop ();
+vJ2_collectorDrainValve.fastStop ();
 vK_cleaningValve.fastStop();
 vN_ManifoldValve.fastStop();
 tankPressure.drive.stop();

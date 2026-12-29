@@ -146,6 +146,7 @@ xMBRun_SprayballValve_H12					: BOOL;				// 8
 xMBRun_SprayballValve_H13					: BOOL;				// 9
 xMBRun_MainDrainValve_I						: BOOL;				// 10
 xMBRun_CleaningManifoldValve_J1				: BOOL;				// 11
+xMBRun_AddValveForCleaning_J2				: BOOL;				// 12
 xMBRun_ManifoldValve_P						: BOOL;				// 13
 xMBRun_ManifoldValve_R						: BOOL;				// 14
 xMBRun_ManifoldValve_S						: BOOL;				// 15
@@ -163,6 +164,7 @@ xMBStop_SprayballValve_H12					: BOOL;
 xMBStop_SprayballValve_H13					: BOOL;
 xMBStop_MainDrainValve_I					: BOOL;
 xMBStop_CleaningManifoldValve_J1			: BOOL;
+xMBStop_AddValveForCleaning_J2				: BOOL;
 xMBStop_ManifoldValve_P						: BOOL;
 xMBStop_ManifoldValve_R						: BOOL;
 xMBStop_ManifoldValve_S						: BOOL;

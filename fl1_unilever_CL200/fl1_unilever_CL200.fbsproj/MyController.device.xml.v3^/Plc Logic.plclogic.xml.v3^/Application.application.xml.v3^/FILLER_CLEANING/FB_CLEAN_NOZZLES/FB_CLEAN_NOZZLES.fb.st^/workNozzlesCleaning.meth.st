@@ -307,9 +307,10 @@ vO_ManifoldValve.fastStop();
 vP_ManifoldValve.fastStop();
 vR_ManifoldValve.fastStop();
 vS_ManifoldValve.fastStop();
-vJ_collectorDrainValve.fastStart();
+vJ1_collectorDrainValve.fastStart();
+vJ2_collectorDrainValve.fastStart();
 
-IF vO_ManifoldValve.state.inOK AND vP_ManifoldValve.state.inOK AND vR_ManifoldValve.state.inOK AND vS_ManifoldValve.state.inOK AND vJ_collectorDrainValve.state.outOK THEN
+IF vO_ManifoldValve.state.inOK AND vP_ManifoldValve.state.inOK AND vR_ManifoldValve.state.inOK AND vS_ManifoldValve.state.inOK AND vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.SELECT_NOZZLE_MODE;
 END_IF
 
@@ -554,7 +555,8 @@ distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.END_CLOSE_VALVES;
 E_NozzlesCleaningStep.END_CLOSE_VALVES:
 vA_MainInletValve.fastStop ();
 vF_TankDrainValve.fastStop ();
-vJ_collectorDrainValve.fastStop ();
+vJ1_collectorDrainValve.fastStop ();
+vJ2_collectorDrainValve.fastStop ();
 vK_cleaningValve.fastStop();
 vN_ManifoldValve.fastStop();
 vO_ManifoldValve.fastStop();
@@ -597,21 +599,22 @@ state.done:= TRUE;
 state.running:= FALSE;
 xStartNozzlesCleaning:= FALSE;
 TON_CollectorRelease(IN:= FALSE);
-IF xEmergencyOk AND (vJ_collectorDrainValve.state.out) THEN
+IF xEmergencyOk AND (vJ1_collectorDrainValve.state.out OR vJ2_collectorDrainValve.state.out) THEN
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.COLLECTOR_RELEASE;
 ELSE
 	distep_FB_NozzlesCleaning:= E_NozzlesCleaningStep.END_CLOSE_VALVES;
 END_IF
 
 (* ################################################# *)
-(* Stop / alarm with emergency OK: release the pressure of the cleaning collector (between J valves and nozzles)
-   before the sealing is released - nozzles closed, J open for 10 s. No emergency: close at once. *)
+(* Stop / alarm with emergency OK: release the pressure of the cleaning collector (between J1, J2 valves and nozzles)
+   before the sealing is released - nozzles closed, J1, J2 open for 10 s. No emergency: close at once. *)
 E_NozzlesCleaningStep.COLLECTOR_RELEASE:
 FOR idx:= 1 TO iNrNozzlesInMachine DO
 	nozzles[idx].open:= FALSE;
 	nozzles[idx].close:= TRUE;	
 END_FOR
-vJ_collectorDrainValve.fastStart ();
+vJ1_collectorDrainValve.fastStart ();
+vJ2_collectorDrainValve.fastStart ();
 state.collectorRelease:= TRUE;
 
 TON_CollectorRelease(IN:= TRUE, PT:= TIM_COLLECTOR_RELEASE);

@@ -207,13 +207,13 @@ END_IF
 xMBRun_CollectorDrainValve:= wMBRun_BufferValves.9;
 xMBStop_CollectorDrainValve:= wMBStop_BufferValves.9;
 
-xMB_CollectorDrainValve:=  machine.vJ_collectorDrainValve.state.out;
+xMB_CollectorDrainValve:=  machine.vJ1_collectorDrainValve.state.out;
 
 (* ##################################################################################### *)
 IF xMBRun_CollectorDrainValve THEN
 	xMBRun_CollectorDrainValve:= FALSE;
 	IF (wPressureMeasureBuffertank_Bar < 10) AND (NOT xMB_TankPressure_OFF) THEN
-		machine.vJ_collectorDrainValve.fastStart ();
+		machine.vJ1_collectorDrainValve.fastStart ();
 	ELSE
 		xMB_TankPressure_OFF:= TRUE;
 		machine.tankPressure.drive.stop ();
@@ -222,7 +222,7 @@ IF xMBRun_CollectorDrainValve THEN
 	wMBRun_BufferValves.9 := FALSE;
 END_IF
 IF xMBStop_CollectorDrainValve THEN
-	machine.vJ_collectorDrainValve.fastStop ();
+	machine.vJ1_collectorDrainValve.fastStop ();
 	xMBStop_CollectorDrainValve:= FALSE;
 	wMBStop_BufferValves.9 := FALSE;
 END_IF

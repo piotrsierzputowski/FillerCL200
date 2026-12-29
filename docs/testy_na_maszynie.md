@@ -43,7 +43,7 @@ Stan listy: 28.12.2026, `main` `0f88e20`. Każda kolejna zmiana w PLC, która wy
 | 1.9 | FL2 | Odłączyć na ponad 5 s komunikację kolejno z MC, PDP i FL1, potem ją przywrócić | Alarm pojawia się i zostaje po powrocie komunikacji. Po skasowaniu znika i nie wraca | FIL-30a | |
 | 1.10 | FL1+FL2 | Zdjąć powietrze i safety przy otwartych zaworach zbiornika, potem przywrócić | Brak alarmów pozycji zaworów | FIL-62 | |
 | 1.11 | FL1+FL2 | Zablokować mechanicznie jeden zawór zbiornika i wydać polecenie ruchu | Alarm po czasie, przy właściwym zaworze | FIL-58, FIL-62 | |
-| 1.12 | FL1+FL2 | Wysterować ręcznie z HMI wszystkie zawory zbiornika | Rusza właściwy zawór, wskazanie zgodne. K w FL1 działa z nowego wyjścia, J z przycisku dawnego J1 | FIL-58, 59, 63 | |
+| 1.12 | FL1+FL2 | Wysterować ręcznie z HMI wszystkie zawory zbiornika | Rusza właściwy zawór, wskazanie zgodne. K w FL1 działa z nowego wyjścia, J1 i J2 z osobnych przycisków (bity 11 i 12) | FIL-58, 59, 63 | |
 | 1.13 | FL1 | Sygnalizator przy produkcji FL1, potem tylko FL2 | Pokazuje stan fillera, który produkuje. Kod przeniesiono do `worker_station` | FIL-30b | |
 | 1.14 | FL1+FL2 | Zamknąć główny zawór powietrza przy gotowym safety, potem otworzyć i odciąć ciśnienie w trakcie pracy | Zawór zamknięty: brak alarmu ciśnienia w obu fillerach. Zawór otwarty bez ciśnienia: alarm w obu | FIL-30b | |
 | 1.15 | FL1 | Alarmy zaworów i ciśnień powietrza zbiorników FL1 i FL2: odłączać czujniki po kolei | Alarm właściwego zaworu lub ciśnienia | FIL-30b | |
@@ -166,6 +166,7 @@ Warunek: wyjaśniony punkt 0.2.
 | 5.23 | FL1+FL2 | Tryb Emptying: w trakcie opróżniania zmiana trybu albo alarm (e-stop wciśnięty: osobno). Zaraz potem Reset | PackML jest w Aborted, po Reset w Clearing do końca spustu kolektora (J 10 s, uszczelnienia wyłączone), dopiero potem Stopped. Po e-stopie zawory i uszczelnienia wyłączają się od razu, bez czekania | FIL-75 | |
 | 5.24 | FL1+FL2 | Pełne mycie do końca, bez Stop. Osobno: alarm albo zmiana trybu w trakcie mycia i zaraz potem Reset | Po końcu mycia PackML jest w Stopping, aż dysze wrócą, potem Stopped. Po alarmie Reset trzyma Clearing do końca spustu kolektora | FIL-50b | |
 | 5.25 | FL1+FL2 | Emptying, mycie i odpowietrzanie: Stop w czasie dojazdu dysz do pozycji mycia. Osobno: zmiana trybu w tym czasie i zaraz potem Reset | Dysze kończą dojazd (ruch nie jest przerywany), PackML do tego czasu jest w Stopping albo Clearing, dopiero potem Stopped. Lampki osłon nie pokazują odblokowania, gdy dysze jadą po Stop. Po dojeździe uszczelnienia zostają włączone do Reset | FIL-75 | |
+| 5.26 | FL1+FL2 | Zawory J1 i J2: Emptying, mycie i odpowietrzanie, potem odłączyć krańcówkę J2 i powtórzyć otwarcie i zamknięcie | Oba zawory ruszają razem. Bez krańcówki J2 sekwencja czeka i jest alarm J2 (ALARM.52/53), nie J1. Wyjścia i krańcówki J2 zgodne z docs/HMI_zmiany.md | J1 i J2 z powrotem | |
 
 ## 6. Dozowanie
 
@@ -218,3 +219,4 @@ Warunek: wyjaśniony punkt 0.2.
 | 29.12.2026 | Opróżnianie: PackML czeka w Stopping i Clearing na koniec spustu kolektora: zmieniony 5.6, nowy 5.23 |
 | 29.12.2026 | Mycie: PackML czeka w Stopping i Clearing na koniec sekwencji: zmieniony 2.6, nowy 5.24 |
 | 29.12.2026 | PackML czeka w Stopping i Clearing także na koniec ruchu dysz do pozycji mycia: nowy 5.25 |
+| 29.12.2026 | Zawory J1 i J2 z powrotem zamiast jednego J: zmieniony 1.12, nowy 5.26 |

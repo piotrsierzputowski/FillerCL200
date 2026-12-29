@@ -15,7 +15,7 @@ __DECLARATION__
 FUNCTION_BLOCK FB_AUTO_VENTING
 (*
 	Purpose     : Auto venting by dose: tank level and pressure, purge request to the CIP station, short opening of manifold ends O, P, R, S,
-	              nozzles dose ventingDose in 4 groups of 8 (aiNozzleGroup) into the nozzle cleaning collector (drain J), test cycles with Burkert correction, final rinse Y, Z.
+	              nozzles dose ventingDose in 4 groups of 8 (aiNozzleGroup) into the nozzle cleaning collector (drain J1, J2), test cycles with Burkert correction, final rinse Y, Z.
 	Called from : worker_autoVenting
 *)
 VAR_INPUT
@@ -29,7 +29,8 @@ VAR_IN_OUT
 	tankVolume					: TANK_VOLUME;
 	tankPressure				: TANK_PRESSURE;
 	vN_ManifoldValve			: FB_ACTUATOR;
-	collectorDrainValve			: FB_ACTUATOR;
+	vJ1_collectorDrainValve			: FB_ACTUATOR;
+	vJ2_collectorDrainValve			: FB_ACTUATOR;
 	vF_TankDrainValve			: FB_ACTUATOR;
 	sealingCleanValve			: FB_ACTUATOR;
 	waterRinsingValveY			: FB_ACTUATOR;
@@ -243,9 +244,10 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.OPEN_DRAIN_VALVES:
-collectorDrainValve.fastStart ();
+vJ1_collectorDrainValve.fastStart ();
+vJ2_collectorDrainValve.fastStart ();
 TON_NozzleOpen(IN:= FALSE);
-IF collectorDrainValve.state.outOK THEN
+IF vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK THEN
 	distep_FB_AutoVenting:= E_VentingStep.SELECT_MODE;
 ELSIF (NOT xStartVenting) THEN
 	distep_FB_AutoVenting:= E_VentingStep.END;
@@ -275,7 +277,8 @@ END_IF
 /////////////////////////////////////////////////////////// All by dosing
 (* ################################################# *)
 E_VentingStep.MANIFOLD_O_OPEN:
-collectorDrainValve.fastStart ();
+vJ1_collectorDrainValve.fastStart ();
+vJ2_collectorDrainValve.fastStart ();
 
 manifoldvalveO.fastStart();
 TON_NozzleOpen(IN:= NOT manifoldvalveO.inEndSensor, PT:= timManifoldOpen);
@@ -394,13 +397,16 @@ distep_FB_AutoVenting:= E_VentingStep.BY_8_DOSE_WAIT;
 
 (* ################################################# *)
 E_VentingStep.BY_8_DOSE_WAIT:
-IF NOT collectorDrainValve.state.out THEN
-	collectorDrainValve.fastStart ();
+IF NOT vJ1_collectorDrainValve.state.out THEN
+	vJ1_collectorDrainValve.fastStart ();
+END_IF
+IF NOT vJ2_collectorDrainValve.state.out THEN
+	vJ2_collectorDrainValve.fastStart ();
 END_IF
 
 ventingByDosingDone:=TRUE;
 
-TON_MaxTimeVenting(IN:=CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLevel AND collectorDrainValve.state.outOK,PT:= timGroupDoseMax);	// per group
+TON_MaxTimeVenting(IN:=CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLevel AND vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK,PT:= timGroupDoseMax);	// per group
 
 IF tankVolume.state.tankLowLevel THEN
 	FOR inx :=1 TO MAX_NR_NOZZLES DO
@@ -421,7 +427,7 @@ FOR inx := 1 TO MAX_NR_NOZZLES DO
 END_FOR
 
 TON_tankLowLevel(IN:= NOT (CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLevel), PT:= timLowLevelTolerance, Q=> , ET=> );
-IF NOT CIP_input.CIP_Purge_ready OR TON_tankLowLevel.Q OR NOT (collectorDrainValve.state.outOK) THEN
+IF NOT CIP_input.CIP_Purge_ready OR TON_tankLowLevel.Q OR NOT (vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK) THEN
 	FOR inx :=1 TO MAX_NR_NOZZLES DO
 		nozzles[inx].open:= FALSE;
 		nozzles[inx].close:= TRUE;
@@ -441,7 +447,7 @@ IF TON_FlowSample.Q THEN
 	END_FOR
 END_IF
 TON_NoFlow(IN:= NOT ventingFlowChanging AND CIP_input.CIP_Purge_ready AND tankVolume.state.tankLowLevel AND
-	collectorDrainValve.state.outOK, PT:= timNoFlow);
+	vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK, PT:= timNoFlow);
 
 IF ventingByDosingDone AND iVentingGroup >= NR_NOZZLE_GROUPS THEN
 	TON_NozzleOpen(IN:= FALSE, PT:= , Q=> , ET=> );
@@ -529,8 +535,11 @@ distep_FB_AutoVenting:= E_VentingStep.FIRST_TEST_WAIT_DRAIN;
 E_VentingStep.FIRST_TEST_WAIT_DRAIN:
 TON_NozzleOpen(IN:= TRUE, PT:= timTestDrain);
 
-IF NOT collectorDrainValve.state.out THEN
-	collectorDrainValve.fastStart ();
+IF NOT vJ1_collectorDrainValve.state.out THEN
+	vJ1_collectorDrainValve.fastStart ();
+END_IF
+IF NOT vJ2_collectorDrainValve.state.out THEN
+	vJ2_collectorDrainValve.fastStart ();
 END_IF
 
 IF TON_NozzleOpen.Q AND CIP_input.CIP_Purge_ready AND  tankVolume.state.tankLowLevel THEN
@@ -621,11 +630,14 @@ distep_FB_AutoVenting:= E_VentingStep.TEST_WAIT_DRAIN;
 E_VentingStep.TEST_WAIT_DRAIN:
 TON_NozzleOpen(IN:= TRUE, PT:= timTestDrain);
 
-IF NOT collectorDrainValve.state.out THEN
-	collectorDrainValve.fastStart ();
+IF NOT vJ1_collectorDrainValve.state.out THEN
+	vJ1_collectorDrainValve.fastStart ();
+END_IF
+IF NOT vJ2_collectorDrainValve.state.out THEN
+	vJ2_collectorDrainValve.fastStart ();
 END_IF
 
-IF TON_NozzleOpen.Q AND CIP_input.CIP_Purge_ready AND  tankVolume.state.tankLowLevel AND (collectorDrainValve.state.outOK) THEN
+IF TON_NozzleOpen.Q AND CIP_input.CIP_Purge_ready AND  tankVolume.state.tankLowLevel AND (vJ1_collectorDrainValve.state.outOK AND vJ2_collectorDrainValve.state.outOK) THEN
 	TON_NozzleOpen(IN:=FALSE);
 	distep_FB_AutoVenting:= E_VentingStep.TEST_RUN_MODULE;
 END_IF
@@ -763,7 +775,8 @@ END_IF
 
 (* ################################################# *)
 E_VentingStep.CLOSE_VALVES:
-collectorDrainValve.fastStop ();
+vJ1_collectorDrainValve.fastStop ();
+vJ2_collectorDrainValve.fastStop ();
 waterRinsingValveY.fastStop();
 waterRinsingValveZ.fastStop();
 CIP_output.CIP_purge_request:=FALSE;
@@ -840,7 +853,8 @@ sealingCleanValve.fastStop ();
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
 vN_ManifoldValve.fastStop();
-collectorDrainValve.fastStop ();
+vJ1_collectorDrainValve.fastStop ();
+vJ2_collectorDrainValve.fastStop ();
 waterRinsingValveY.fastStop();
 waterRinsingValveZ.fastStop();
 manifoldvalveO.fastStop();
@@ -929,7 +943,8 @@ sealingCleanValve.fastStop ();
 tankVolume.drive.stop ();
 tankPressure.drive.stop ();
 vN_ManifoldValve.fastStop();
-collectorDrainValve.fastStop ();
+vJ1_collectorDrainValve.fastStop ();
+vJ2_collectorDrainValve.fastStop ();
 waterRinsingValveY.fastStop();
 waterRinsingValveZ.fastStop();
 manifoldvalveO.fastStop();

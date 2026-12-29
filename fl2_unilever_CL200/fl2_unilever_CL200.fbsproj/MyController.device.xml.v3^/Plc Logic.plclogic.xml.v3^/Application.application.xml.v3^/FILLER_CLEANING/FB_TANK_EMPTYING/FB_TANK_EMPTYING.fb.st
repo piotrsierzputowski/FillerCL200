@@ -21,13 +21,14 @@ VAR_INPUT
 	draingValveOpen			: BOOL;
 	param					: TANK_EMPTYING_PARAM;
 	CIP_input				: CIP_IN;
-	xEmergencyOk			: BOOL;		// emergency OK: on stop / alarm release the collector pressure (J open 10 s)
+	xEmergencyOk			: BOOL;		// emergency OK: on stop / alarm release the collector pressure (J1, J2 open 10 s)
 END_VAR
 VAR_IN_OUT
 	vA_MainInletValve		: FB_ACTUATOR;	
 	vD_inletDrainValve		: FB_ACTUATOR;	
 	vF_TankDrainValve		: FB_ACTUATOR;
-	vJ_collectorDrainValve	: FB_ACTUATOR;
+	vJ1_collectorDrainValve	: FB_ACTUATOR;
+	vJ2_collectorDrainValve	: FB_ACTUATOR;
 	vK_cleaningValve		: FB_ACTUATOR;
 	vE_inletDrainValve		: FB_ACTUATOR;
 	vN_ManifoldValve		: FB_ACTUATOR;

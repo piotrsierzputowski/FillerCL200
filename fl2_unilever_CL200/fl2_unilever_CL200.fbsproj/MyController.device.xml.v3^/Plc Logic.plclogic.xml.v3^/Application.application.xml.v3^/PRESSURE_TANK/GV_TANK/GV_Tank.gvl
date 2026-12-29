@@ -19,7 +19,7 @@ VAR_GLOBAL CONSTANT
 	TANK_LEVEL_HIGH_HIGH		: REAL := 99.0;	// [%] level above this = tank overfilled (WORK_CTRL_LEVEL, FB_TANK_VOLUME)
 	TANK_PRESSURE_RELEASED		: REAL := 0.2;	// [bar] tank pressure below this = released (cleaning, blowing, emptying)
 	TANK_LEVEL_HYST				: REAL := 2.0;	// maintainTankLevel: back to filling below setTankLvlMin + this
-	TIM_COLLECTOR_RELEASE		: TIME := T#10S;	// stop / alarm: J kept open before the sealing is released
+	TIM_COLLECTOR_RELEASE		: TIME := T#10S;	// stop / alarm: J1, J2 kept open before the sealing is released
 	TIM_COLLECTOR_RELEASE_START	: TIME := T#500MS;	// time for the FB to start the collector release
 	TIM_COLLECTOR_RELEASE_MAX	: TIME := T#20S;	// max. wait of the worker for the collector release
 	NR_MANIFOLD_SECTIONS		: INT := 4;		// 1 = O, 2 = P, 3 = R, 4 = S

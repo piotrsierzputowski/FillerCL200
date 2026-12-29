@@ -264,6 +264,7 @@ Refr_0342(
 	B09:= xMB_CIPValve_T, 
 	B10:= machine.io.out.NozzleSealingCleanValve, 
 	B11:= xMB_CleaningManifoldValve_J1, 
+	B12:= xMB_AddValveForCleaning_J2, 
 	B13:= xMB_ManifoldValve_P, 
 	B14:= xMB_ManifoldValve_R, 
 	B15:= xMB_ManifoldValve_S, 

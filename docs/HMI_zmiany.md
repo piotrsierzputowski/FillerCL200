@@ -183,6 +183,8 @@ Start produkcji, opróżniania i odpowietrzania nie jest już blokowany, gdy dru
 
 ## FIL-63: usunięte zawory H i I, jeden zawór J zamiast J1 i J2 (21.12.2026, FL1 = FL2)
 
+> **Aktualizacja 29.12.2026:** zawór J2 wrócił. Obowiązuje rozdział „Zawory J1 i J2 z powrotem”. Usunięte są nadal tylko H i I.
+
 Zawory H i I (kule myjące) nie istnieją na maszynie. Kule zasila bezpośrednio zawór T. Zamiast zaworów J1 i J2 jest jeden zawór J (`vJ_collectorDrainValve`), podłączony do wyjścia i krańcówek dawnego J1. Na HMI trzeba usunąć te przyciski, wskazania i alarmy, które od teraz nic nie robią:
 
 - **Przyciski bez reakcji** (otwórz / zamknij):
@@ -432,3 +434,17 @@ Kolumny obu parametrów w bazach receptur zostały. HMI ich już nie pokazuje.
 Bez zmian w plikach HMI. Po Stop w trybie Emptying status PackML pokazuje Stopping do końca spustu kolektora (ok. 10 s), dopiero potem Stopped. Po alarmie albo zmianie trybu w czasie opróżniania podobnie: Reset trzyma Clearing do końca spustu. Reset naciśnięty w Stopping albo Clearing nic nie robi, trzeba go nacisnąć ponownie w Stopped.
 
 Tak samo w trybie Cleaning: Stopping trwa do końca zatrzymywania mycia, razem z cofnięciem dysz (kilkanaście sekund). Dotyczy też normalnego końca mycia. Stop w czasie dojazdu dysz do pozycji mycia (także w Venting) trzyma Stopping do końca dojazdu. Jeśli zatrzymywanie nie skończy się w 45 s, PackML przechodzi do Aborted.
+
+## Zawory J1 i J2 z powrotem (29.12.2026, FL1 = FL2)
+
+Kolektor pod dyszami ma dwa zawory spustowe, J1 i J2. Otwierają się i zamykają razem, a sekwencje czekają na krańcówki obu. Adresy są takie same jak przed FIL-63. Na HMI trzeba z powrotem włączyć J2 i zmienić opis „J” na „J1”:
+
+| Element | J1 (bez zmian) | J2 (wrócił) |
+|---|---|---|
+| Przyciski 403072 / 403073 | bit 11 | bit 12 |
+| Wskazanie 403042 | bit 11 | bit 12 |
+| Alarmy | 403005 bity 12/13 (ALARM.44/45) | 403006 bity 4/5 (ALARM.52/53) |
+
+Przycisk „Collector drain” 403070/403071 bit 9 steruje nadal tylko J1.
+
+Podłączenie J2: FL1 wyjście `FL_Out3.4`, krańcówki `FL_Center2.2` (zamknięty) i `FL_Center2.3` (otwarty). FL2 wyjście `FL_Out1.12`, krańcówki `FL_Valves.2` i `FL_Valves.3`.
