@@ -55,16 +55,17 @@ Wynik: OK / NOK i krótka uwaga. Testy B–D wykonać osobno dla FL1 i FL2. Prod
 9. C1 na FL1 (29.12.2026, przed 07:55) był przed startem zapisu. W odczycie po E-stopie: Aborted, wyjścia zaworów dysz 0. Wynik według oceny użytkownika.
 10. C5 na FL1 zrobiony w trakcie produkcji, nie na postoju: po zdjęciu maski doszedł tylko brak komunikacji z PDP (`wMBErr8` bit 6), a PackML przeszedł w Aborted.
 11. C4 na FL1 (08:28): po wyłączeniu wymiany alarm 133 braku komunikacji z drugim fillerem i Aborted. Po włączeniu wymiany, skasowaniu alarmu i Reset FL1 doszedł do Idle. Alarm 133 nie był maskowany, bo przycisk „Wyłącz maskę” w C5 wyzerował maski. Samej blokady P1 (alarm 140) ta próba nie sprawdza: P1 stał już na pozycji docelowej, a blokada działa przy ruchu w stronę linii. Sprawdzić na FL2: „Maskuj komunikację” na obu fillerach, P1 wycofany, wymiana wyłączona, Reset w Production.
+12. FL2, 29.12.2026, 08:30–08:36: C1 – Safety o 08:32:56, od razu Aborted i zamknięte zawory dysz; C2 i C3 zgodnie z listą. C5 zrobiony w trakcie produkcji: doszedł brak komunikacji z PDP (`wMBErr8` bit 6) i Aborted. C4: Reset był dopiero po ponownym włączeniu wymiany, więc inicjalizacja przeszła i alarm 140 nie miał kiedy się pojawić. Powtórzyć z Reset przy wyłączonej wymianie.
 
 ### C. Alarmy i wymiana między fillerami
 
 | Nr | Czynność | Oczekiwany wynik | FL1 | FL2 |
 |---|---|---|---|---|
-| C1 | Wyłączyć jeden sygnał Safety w trakcie cyklu | PackML w Aborted, dysze zamknięte | OK (uwaga 9) | |
-| C2 | Przywrócić sygnał, skasować alarmy, Reset, Start | Produkcja rusza ponownie | OK | |
-| C3 | Zablokować potwierdzenie jednego zaworu w panelu PLC | Pojawia się alarm tego zaworu | OK | |
-| C4 | Wyłączyć „Wymiana FL1–FL2”, włączyć ponownie | Blokada P1 reaguje na brak danych, po powrocie wymiany można skasować alarm i pracować | OK dla utraty komunikacji (uwaga 11) | |
-| C5 | Wyłączyć maskę alarmów na postoju | Dochodzą tylko alarmy braku komunikacji (PSE, PDP, drugi filler, MC, CPX, HMI) | OK (uwaga 10) | |
+| C1 | Wyłączyć jeden sygnał Safety w trakcie cyklu | PackML w Aborted, dysze zamknięte | OK (uwaga 9) | OK |
+| C2 | Przywrócić sygnał, skasować alarmy, Reset, Start | Produkcja rusza ponownie | OK | OK |
+| C3 | Zablokować potwierdzenie jednego zaworu w panelu PLC | Pojawia się alarm tego zaworu | OK | OK |
+| C4 | Wyłączyć „Wymiana FL1–FL2”, włączyć ponownie | Blokada P1 reaguje na brak danych, po powrocie wymiany można skasować alarm i pracować | OK dla utraty komunikacji (uwaga 11) | Blokada P1 jeszcze niesprawdzona (uwaga 12) |
+| C5 | Wyłączyć maskę alarmów na postoju | Dochodzą tylko alarmy braku komunikacji (PSE, PDP, drugi filler, MC, CPX, HMI) | OK (uwaga 10) | OK (uwaga 12) |
 
 ### D. Emptying (FIL-75)
 
