@@ -600,12 +600,12 @@ const MODELS={
     seals:{bases:[367,798,883,969,970]},
     beamBottom:289,colX0:-809,pitch:160,ncol:16,stz:-1508,rowOff:80,beamZ:{A:-2333,B:-783},
     // process valves of FL1 found in the CAD model (centre of the parts [mm], radius): the parts inside go green while the valve is open.
-    // A, T, D, F at the tank (FL2: tank turned by 180 deg), O, R next to nozzles 1 and 17, P, S next to 16 and 32 (FL2: mirrored in Z, O-R and P-S swapped: nozzles 1-16 are the row at the manifolds),
-    // J1, J2 = drain end of the two washing-collector pipes, Y, Z at their other end; N (feed of the flowmeter collector) only in the FL1 CAD.
+    // A, T, D, F at the tank (FL2: tank turned by 180 deg), O, R next to nozzles 1 and 17, P, S next to 16 and 32 (FL2: mirrored in Z, O-R, P-S, J1-J2, Y-Z swapped: the nozzle rows are not mirrored),
+    // J1, J2 = drain end of the two washing-collector pipes, Y, Z at their other end (J1, Y under nozzles 1-16, J2, Z under 17-32); N (feed of the flowmeter collector) only in the FL1 CAD.
     // 5th value = layer (3 tanks and pipes, 6 washing collector), _2 = another part of the same valve
     valves:{tankC:[-1564,-1557.5],zMirror:-3115,tank:{A:[-1745,620,-28,120],T:[-1770,329,-60,120],D:[-1745,79,-360,120],F:[-1564,-397,-409,170]},
       col:{O:[-1067,-235,-700,150,3],R:[-1067,-250,60,150,3],P:[1930,-235,-700,150,3],S:[1930,-250,60,150,3],
-        J1:[-1104,-180,-706,110,6],J2:[-1104,-180,-866,110,6],J1_2:[-1100,-410,-703,50,6],J2_2:[-1100,-410,-863,50,6],Y:[1591,-300,-703,45,6],Z:[1591,-300,-863,45,6]},
+        J1:[-1104,-180,-866,110,6],J2:[-1104,-180,-706,110,6],J1_2:[-1100,-410,-863,50,6],J2_2:[-1100,-410,-703,50,6],Y:[1591,-300,-863,45,6],Z:[1591,-300,-703,45,6]},
       fl1:{N:[-1056,-560,-183,160,3]}},
     frameY:-1215,frame:{od:'dolnej powierzchni profilu ramy',nad:'dolną powierzchnią profilu ramy'},tipAtZero:1170,centr:{yMin:-320,zMin:-2200,zMax:-1250,topY:-65,colYMin:-615,colZMax:-2075,skip:[591],
       // two strip pairs (one per bottle row, movable sets 5 and 6): the strips of a pair close onto the necks from both sides
@@ -2158,7 +2158,7 @@ function buildValves(){
     all.forEach(([o,i,q,l])=>{ if((lay==null||l===lay)&&q.distanceTo(c)<r&&!L.some(e=>e[0]===o&&e[1]===i)){ if(!o.instanceColor){ for(let k=0;k<o.count;k++) o.setColorAt(k,W); o.material.needsUpdate=true; } L.push([o,i]); } }); };
   const [cx,cz]=V.tankC;
   for(const id in V.tank){ const [x,y,z,r]=V.tank[id]; pick('FL1',id,x,y,z,r); pick('FL2',id,2*cx-x,y,2*cz-z,r); }
-  const V2={O:'R',R:'O',P:'S',S:'P'};   // FL2: the nozzle rows are not mirrored, the manifolds are
+  const V2={O:'R',R:'O',P:'S',S:'P',J1:'J2',J2:'J1',J1_2:'J2_2',J2_2:'J1_2',Y:'Z',Z:'Y'};   // FL2: the nozzle rows are not mirrored, the manifolds are
   for(const id in V.col){ const [x,y,z,r,l]=V.col[id]; pick('FL1',id,x,y,z,r,l); pick('FL2',V2[id]||id,x,y,V.zMirror-z,r,l); }
   for(const id in V.fl1||{}){ const [x,y,z,r,l]=V.fl1[id]; pick('FL1',id,x,y,z,r,l); }
 }
