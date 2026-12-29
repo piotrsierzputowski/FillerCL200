@@ -69,11 +69,16 @@ END_IF
 // draining by drain
 (* ################################################# *)
 E_TankEmptyingStep.OPEN_DRAIN_VALVES:
+// drain time 0: the draining stage is skipped, A stays closed, F opens for the emptying of the tank
 vN_ManifoldValve.fastStop();
-vA_MainInletValve.fastStart ();
 vF_TankDrainValve.fastStart ();
+IF param.timeDrainingByDrain > 0 THEN
+	vA_MainInletValve.fastStart ();
+END_IF
 
-IF vF_TankDrainValve.state.outOk AND vA_MainInletValve.state.outOK THEN
+IF vF_TankDrainValve.state.outOk AND (param.timeDrainingByDrain <= 0) THEN
+	distep_FB_TankEmptying:= E_TankEmptyingStep.CLOSE_INLET_VALVE;
+ELSIF vF_TankDrainValve.state.outOk AND vA_MainInletValve.state.outOK THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.DRAIN_TIMER_RESET;
 ELSIF (NOT xTankStartEmptying) OR xAlarm THEN
 	distep_FB_TankEmptying:= E_TankEmptyingStep.END_STOP_VALVES;
