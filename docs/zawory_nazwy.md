@@ -10,15 +10,15 @@ Od 29.12.2026 zawory mają numery V. W PLC obok numeru zostaje stara litera, np.
 | U | V5 | dopuszczanie powietrza do zbiornika | – | `U_V5_AirpressureFeedingBuffertank` |
 | D | V6 | spust przyłącza wlotowego | `vD_V6_inletDrainValve` | `D_V6_InletDrainValve` |
 | K | V9 | przemywanie | `vK_V9_cleaningValve` | `K_V9_cleaningValve` |
-| J1 | V10 | spust kolektora pod dyszami | `vJ1_V10_collectorDrainValve` | `J1_V10_CollectorDrainValve` |
-| J2 | V11 | spust kolektora pod dyszami | `vJ2_V11_collectorDrainValve` | `J2_V11_CollectorDrainValve` |
+| J1 | V10 | spust kolektora pod dyszami 1–16 | `vJ1_V10_collectorDrainValve` | `J1_V10_CollectorDrainValve` |
+| J2 | V11 | spust kolektora pod dyszami 17–32 | `vJ2_V11_collectorDrainValve` | `J2_V11_CollectorDrainValve` |
 | N | V25 | zbiornik → rozdzielacz dysz | `vN_V25_ManifoldValve` | `N_V25_ManifoldValve` |
 | O | V26 | spust rozdzielacza, dysze 1–8 | `vO_V26_ManifoldValve` | `O_V26_Manifold_1_8_DrainValve` |
 | P | V27 | spust rozdzielacza, dysze 9–16 | `vP_V27_ManifoldValve` | `P_V27_Manifold_9_16_DrainValve` |
 | R | V28 | spust rozdzielacza, dysze 17–24 | `vR_V28_ManifoldValve` | `R_V28_Manifold_17_24_DrainValve` |
 | S | V29 | spust rozdzielacza, dysze 25–32 | `vS_V29_ManifoldValve` | `S_V29_Manifold_25_32_DrainValve` |
-| Y | V31 | płukanie kolektora | `vY_V31_RinsingCollectorValve` | `Y_V31_RinsingValve` |
-| Z | V32 | płukanie kolektora | `vZ_V32_RinsingCollectorValve` | `Z_V32_RinsingValve` |
+| Y | V31 | płukanie kolektora, dysze 1–16 | `vY_V31_RinsingCollectorValve` | `Y_V31_RinsingValve` |
+| Z | V32 | płukanie kolektora, dysze 17–32 | `vZ_V32_RinsingCollectorValve` | `Z_V32_RinsingValve` |
 | M | V101 | proporcjonalny, upuszczanie powietrza ze zbiornika | – | `iM_V101_AdjValvePressureControl` (GVL_MachineGeneral) |
 
 ## Zasady
