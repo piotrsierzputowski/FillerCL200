@@ -105,7 +105,7 @@ Przygotowanie, dla wybranego filleru:
 
 1. Wybierz tryb **Cleaning**, zrób **Reset**, poczekaj na Idle i naciśnij **Start**.
 2. Dysze jadą do pozycji mycia. Potem symulowana stacja CIP podaje kolejne etapy. W każdym etapie filler myje po kolei przyłącze, zbiornik i dysze.
-3. Po ostatnim etapie filler opróżnia układ, przedmuchuje go i wraca dyszami z pozycji mycia.
+3. Po ostatnim etapie filler opróżnia układ, przedmuchuje go i wraca dyszami z pozycji mycia. Po końcu mycia i po Stop PackML jest w Stopping, aż skończy się spust kolektora (10 s) i dysze wrócą, dopiero potem w Stopped.
 4. Długość etapu wynika z czasów mycia dysz na HMI, ale nie jest krótsza niż `tSimCipStageTimeMin`. Tę zmienną i liczbę etapów `iSimCipStages` można zmienić online w ME.
 
 Znane ograniczenie: Stop ani zmiana trybu nie przerywają dojazdu dysz do pozycji mycia (`FB_NOZZLE_POS_CLEAN`). Zatrzymuje go alarm, bariera albo czujnik rynienki.
